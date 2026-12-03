@@ -15,7 +15,7 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
-/** Extended 8-point band used by UKZN & NWU (A+ for 90%+) */
+/** Extended 8-point band used by UKZN (A+ for 90%+) */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
