@@ -171,17 +171,17 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              National Senior Certificate pass level
+              Indicative six-subject points
             </p>
             <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
-              {pass.type}
+              {pass.aps} / 42 points
             </p>
           </div>
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            Standard-scale APS {pass.aps}/42 from your best 6 subjects.
+            A simple six-subject estimate only — this is not an official NSC pass determination.
             {totalQualifying > 0
-              ? ` You meet the published minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' No published minimums met yet — scroll down for your closest routes, or ask the guide.'}
+              ? ` Your marks currently meet the listed minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+              : ' No listed minimums met yet — scroll down for other routes, or ask the guide.'}
           </p>
         </div>
 
