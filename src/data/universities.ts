@@ -80,7 +80,7 @@ export const UNIVERSITIES: University[] = [
     short: 'NWU',
     city: 'Potchefstroom, Mahikeng & Vanderbijlpark',
     province: 'North West',
-    method: 'standard8',
+    method: 'standard7',
     methodNote:
       'Six best subjects excluding Life Orientation on the extended 8-point scale (90%+ = 8 points), max 48. English and Maths or Maths Literacy must be included.',
     scaleLabel: 'out of 48',
