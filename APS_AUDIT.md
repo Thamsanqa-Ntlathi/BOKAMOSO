@@ -41,30 +41,29 @@ Last updated: 3 December 2026.
 Admission year: 2027  
 Verification status: Partially verified
 
-### General APS rules
-- UJ calculates APS using the six best school subjects.
-- Life Orientation is excluded.
-- The six subjects must include any subjects required for the specific programme.
-- For the NSC, the achievement scale is 1–7: 80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
-- The general maximum on this scale is 42 (six subjects × 7).
+### General APS rules (NSC)
+- UJ calculates the APS by adding the achievement ratings of six school subjects.
+- Life Orientation is explicitly excluded.
+- The 2027 prospectus NSC scale is: 80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
+- On this NSC scale, six subjects can contribute up to 42 APS points.
 
 ### Programme-specific requirements
-- UJ's 2027 prospectus lists separate minimum APS and subject-level requirements for each qualification.
-- English, Mathematics, Mathematical Literacy and Technical Mathematics requirements differ by programme.
-- Some programmes cap enrolment or apply additional selection criteria; meeting the minimum requirements does not guarantee a place.
+- UJ publishes a separate minimum APS and subject-level requirements for each qualification.
+- English, Mathematics and Mathematical Literacy thresholds vary by programme. Do not treat them as interchangeable unless the specific programme table permits it.
+- Some programmes have selection requirements and limited places. Meeting minimum academic requirements does not guarantee admission.
 
 ### BOKAMOSO implementation notes
-- The UJ calculation should select the best six eligible subjects, excluding Life Orientation.
-- Required programme subjects must be included in the six counted subjects.
-- Do not assume Mathematics or English must always be included in every UJ APS calculation; use the programme's stated requirements.
-- Programme matching must check subject levels and any additional selection criteria separately from the APS total.
+- For the general UJ NSC APS, select the six best eligible school subjects and exclude Life Orientation.
+- Keep programme subject-level requirements separate from the general APS calculation; verify each qualification's table before deciding which subjects must be present.
+- Do not assume one universal English or Mathematics minimum across all UJ programmes.
+- Do not present the minimum APS as a guarantee of admission.
 
 ### Official sources
-- 2027 UJ Undergraduate Prospectus: https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf
-- UJ APS explanation: https://www.uj.ac.za/frequently-asked-questions
-- UJ undergraduate admissions: https://www.uj.ac.za/admission-aid/undergraduate/
+- 2027 UJ Undergraduate Prospectus (APS explanation and NSC achievement scale, prospectus page 9): https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf
+- 2027 UJ Undergraduate Programmes and admission requirements: https://www.uj.ac.za/wp-content/uploads/2021/10/undergrad-programmes-2027_-mar-2026.pdf
 
 ### Remaining verification
-- Audit every UJ course in BOKAMOSO against its exact 2027 prospectus row.
-- Confirm any programme-specific selection tests, capped enrolment and additional criteria.
-- Confirm whether any programme uses a special APS or subject-selection rule beyond the general six-subject method.
+- Audit every UJ course currently listed in BOKAMOSO against its exact 2027 prospectus entry.
+- Capture each programme's APS threshold, English level, Mathematics/Mathematical Literacy acceptance and level, and any other compulsory subjects.
+- Verify programme-specific selection tests, portfolio requirements, capped enrolment and additional criteria.
+- Confirm whether any individual qualification uses a special calculation beyond the general six-subject APS.
