@@ -100,6 +100,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const chosen: Mark[] = []
       if (english) chosen.push(english)
       if (lo && !chosen.includes(lo)) chosen.push(lo)
+      for (const key of requiredSubjects) {
+        const required = sortedByMark.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
       for (const m of sortedByMark) {
         if (chosen.length >= 7) break
         if (!chosen.includes(m)) chosen.push(m)
@@ -126,6 +130,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       for (const must of [english, maths, lo]) {
         if (must && !chosen.includes(must)) chosen.push(must)
       }
+      for (const key of requiredSubjects) {
+        const required = sortedByMark.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
       for (const m of sortedByMark) {
         if (chosen.length >= 7) break
         if (!chosen.includes(m)) chosen.push(m)
@@ -150,6 +158,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const language = noLO.find((m) => LANGUAGES.includes(m.subject))
       const chosen: Mark[] = []
       if (language) chosen.push(language)
+      for (const key of requiredSubjects) {
+        const required = noLO.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
       for (const m of noLO) {
         if (chosen.length >= 6) break
         if (!chosen.includes(m)) chosen.push(m)
