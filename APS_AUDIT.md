@@ -100,6 +100,10 @@ The following entries were compared with UJ's 2027 programme tables and current 
 - **Diagnostic Radiography:** APS 31; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 60%. Mathematical Literacy is not accepted. Applicants also need a place at an accredited clinical training centre.
 - **BCom Finance:** APS 28; English 50%; Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
 - **BEd:** The current catalogue groups different teaching phases together, although English and Mathematics/Mathematical Literacy thresholds vary by phase and English language level. This entry is now withheld from eligibility matching until it is split into accurate programme-specific rows.
+- **BCom Accounting (CA stream):** APS 33, English 50%, Mathematics 60%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **BCom Accounting:** APS 28, English 50%, Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **BCom Finance:** APS 28, English 50%, Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **Diploma in Sport Management:** The APS differs by Mathematics versus Mathematical Literacy (22 versus 23). This row is now withheld from eligibility matching until conditional APS thresholds are represented accurately.
 
 Sources: [UJ 2027 Undergraduate Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf), [UJ BEng Electrical and Electronic Engineering](https://www.uj.ac.za/university-courses/beng-in-electrical-and-electronic-engineering/), [UJ Nursing](https://www.uj.ac.za/university-courses/bachelor-of-nursing/), [UJ Diagnostic Radiography](https://www.uj.ac.za/university-courses/bachelor-diagnostic-radiography/), [UJ Finance](https://www.uj.ac.za/faculties/college-of-business-and-economics/schools/school-of-management/departments/department-of-finance-and-investment-management/courses-and-programmes/).
 
