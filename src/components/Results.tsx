@@ -52,6 +52,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
   qualify: { label: 'Meets listed minimum', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Near listed minimum', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  incomplete: { label: 'More information needed', bg: 'rgba(91,111,160,0.14)', fg: 'var(--ok-indigo)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -227,6 +228,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const incomplete = matches.filter((m) => m.status === 'incomplete')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -253,7 +255,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </div>
               ) : qualifying.length > 0 && (
                 <>
-                  <p className="label-caps mt-6">You meet the published minimum for</p>
+                  <p className="label-caps mt-6">Your marks currently meet the listed minimum for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
@@ -269,6 +271,22 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {incomplete.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-indigo)' }}>
+                    More information needed
+                  </p>
+                  <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                    These courses have compulsory subject marks that are missing. Add those marks before BOKAMOSO assesses the listed minimums.
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {incomplete.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>
