@@ -82,7 +82,7 @@ export const UNIVERSITIES: University[] = [
     province: 'North West',
     method: 'standard7',
     methodNote:
-      'Six best subjects excluding Life Orientation on the extended 8-point scale (90%+ = 8 points), max 48. English and Maths or Maths Literacy must be included.',
+      'Six best subjects excluding Life Orientation on the standard 7-point scale, maximum 42. Programme-required subjects are included in the calculation.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.nwu.ac.za',
