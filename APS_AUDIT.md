@@ -1,69 +1,92 @@
-# BOKAMOSO — APS Verification Tracker
+# BOKAMOSO — University Admissions Verification Tracker
 
-Purpose: Ensure all university APS calculations and admission requirements are checked against official university sources before implementation.
+Purpose: verify admission scoring and programme requirements against each institution's official 2027 admissions material before enabling eligibility claims.
 
-## Universities
+## Verification standard
 
-| University | APS Rules | Course Requirements | Status |
+A university is not considered verified merely because a general APS formula is known. Verification must cover:
+1. Official scoring formula and applicable qualification type.
+2. Number and selection of subjects counted.
+3. Life Orientation treatment.
+4. Language and Mathematics/Mathematical Literacy rules.
+5. Faculty- or programme-specific score adjustments.
+6. Exact programme APS and subject-level thresholds.
+7. Additional selection requirements (NBTs, portfolios, interviews, tests, capacity limits).
+8. Official source URLs, document year and date checked.
+
+**Safety rule:** BOKAMOSO must never say that a learner is admitted or guaranteed a place. It may only say that entered marks appear to meet verified published minimum requirements. Unknown or incomplete rules must produce an "Information not verified" result, not a guessed score.
+
+## Universities currently represented in the application
+
+| Institution | General scoring method | 2027 verification status | Programme audit |
 |---|---|---|---|
-| University of Cape Town (UCT) | Pending full verification | Pending | In progress |
-| University of the Witwatersrand (Wits) | Pending full verification | Pending | Not verified |
-| University of Pretoria (UP) | Pending | Pending | Not verified |
-| University of Johannesburg (UJ) | 2027 formula checked | Programme rules need course-by-course audit | Partially verified |
-| University of KwaZulu-Natal (UKZN) | Pending full verification | Pending | In progress |
-| North-West University (NWU) | Pending | Pending | Not verified |
-| University of the Western Cape (UWC) | Pending full verification | Pending | In progress |
-| Stellenbosch University | Pending | Pending | Not verified |
-
-## Verification requirements
-
-For every university, verify:
-
-1. Official APS calculation formula.
-2. Number of subjects counted.
-3. Whether Life Orientation counts.
-4. English and Mathematics requirements.
-5. Faculty-specific calculation differences.
-6. Programme-specific subject requirements.
-7. Additional requirements such as NBTs.
-8. Official source links.
-9. Applicable admission year.
-
-## Important rule
-
-BOKAMOSO must never present an unverified admission calculation as an official result.
-
-Last updated: 3 December 2026.
-
+| University of Cape Town (UCT) | UCT-specific APS/FPS | Partially documented; re-check against 2027 prospectus | Not complete |
+| University of the Witwatersrand (Wits) | Wits-specific weighted score | Not verified in this branch | Not complete |
+| University of Pretoria (UP) | Standard 7-point APS is currently configured | Not verified in this branch | Not complete |
+| University of Johannesburg (UJ) | Six-subject NSC APS; LO excluded | General formula partially checked | Not complete |
+| University of KwaZulu-Natal (UKZN) | UKZN-specific score currently configured | Not verified in this branch | Not complete |
+| North-West University (NWU) | Standard 8-point APS currently configured | Not verified in this branch | Not complete |
+| University of the Western Cape (UWC) | UWC-specific weighted score | Not verified in this branch | Not complete |
+| Stellenbosch University | Stellenbosch-specific average currently configured | Not verified in this branch | Not complete |
+| Cape Peninsula University of Technology (CPUT) | Pending | Not verified | Not complete |
+| Central University of Technology (CUT) | Pending | Not verified | Not complete |
+| Durban University of Technology (DUT) | Pending | Not verified | Not complete |
+| Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
+| Nelson Mandela University (NMU) | Pending | Not verified | Not complete |
+| Rhodes University | Pending | Not verified | Not complete |
+| Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
+| Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
+| Tshwane University of Technology (TUT) | Pending | Not verified | Not complete |
+| University of South Africa (UNISA) | Pending | Not verified | Not complete |
+| University of the Free State (UFS) | Pending | Not verified | Not complete |
+| University of Fort Hare (UFH) | Pending | Not verified | Not complete |
+| University of Limpopo (UL) | Pending | Not verified | Not complete |
+| University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
+| University of Venda (UNIVEN) | Pending | Not verified | Not complete |
+| University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
+| Vaal University of Technology (VUT) | Pending | Not verified | Not complete |
+| Walter Sisulu University (WSU) | Pending | Not verified | Not complete |
 
 ## University of Johannesburg (UJ)
 
 Admission year: 2027  
-Verification status: Partially verified
+Verification status: Partially verified — general NSC score only.
 
-### General APS rules (NSC)
-- UJ calculates the APS by adding the achievement ratings of six school subjects.
-- Life Orientation is explicitly excluded.
-- The 2027 prospectus NSC scale is: 80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
-- On this NSC scale, six subjects can contribute up to 42 APS points.
+### General NSC scoring
+- UJ's 2027 undergraduate prospectus describes an APS based on six school subjects.
+- Life Orientation is excluded.
+- The NSC achievement scale is: 80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
+- Six subjects on this scale yield a theoretical maximum of 42.
 
 ### Programme-specific requirements
-- UJ publishes a separate minimum APS and subject-level requirements for each qualification.
-- English, Mathematics and Mathematical Literacy thresholds vary by programme. Do not treat them as interchangeable unless the specific programme table permits it.
-- Some programmes have selection requirements and limited places. Meeting minimum academic requirements does not guarantee admission.
+- APS thresholds and required subject levels vary by qualification.
+- English, Mathematics and Mathematical Literacy must be checked against the individual programme entry; they must not be treated as interchangeable unless UJ explicitly allows it.
+- Meeting published minimum requirements does not guarantee selection or admission.
 
 ### BOKAMOSO implementation notes
-- For the general UJ NSC APS, select the six best eligible school subjects and exclude Life Orientation.
-- Keep programme subject-level requirements separate from the general APS calculation; verify each qualification's table before deciding which subjects must be present.
-- Do not assume one universal English or Mathematics minimum across all UJ programmes.
-- Do not present the minimum APS as a guarantee of admission.
+- The general NSC score should use six eligible subjects and exclude Life Orientation.
+- Keep programme subject requirements separate from the general APS total.
+- Do not infer that every programme requires the same English or Mathematics level.
+- The current course catalogue still needs a programme-by-programme comparison with the 2027 UJ tables.
 
 ### Official sources
-- 2027 UJ Undergraduate Prospectus (APS explanation and NSC achievement scale, prospectus page 9): https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf
-- 2027 UJ Undergraduate Programmes and admission requirements: https://www.uj.ac.za/wp-content/uploads/2021/10/undergrad-programmes-2027_-mar-2026.pdf
+- [UJ 2027 Undergraduate Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
+- [UJ 2027 Undergraduate Programmes and Admission Requirements](https://www.uj.ac.za/wp-content/uploads/2021/10/undergrad-programmes-2027_-mar-2026.pdf)
+- [UJ Undergraduate Admissions](https://www.uj.ac.za/admission-aid/undergraduate/)
 
-### Remaining verification
-- Audit every UJ course currently listed in BOKAMOSO against its exact 2027 prospectus entry.
-- Capture each programme's APS threshold, English level, Mathematics/Mathematical Literacy acceptance and level, and any other compulsory subjects.
-- Verify programme-specific selection tests, portfolio requirements, capped enrolment and additional criteria.
-- Confirm whether any individual qualification uses a special calculation beyond the general six-subject APS.
+### Remaining work
+- Verify every UJ course represented in `src/data/courses.ts` against the exact 2027 programme entry.
+- Record the exact APS, English level, Mathematics/Mathematical Literacy acceptance and level, compulsory subjects and selection criteria.
+- Verify any special calculation exceptions before treating the general six-subject formula as sufficient.
+
+## Known implementation risks requiring correction
+
+- Missing subject marks must not be treated as failed requirements.
+- A valid mark of 0 must not disappear from profile validation or score calculation.
+- A "close" result must not be awarded for a large subject shortfall.
+- Course alternatives must be based on verified subject and programme data, not broad name-keyword similarity.
+- Pending or unverified university methods must not produce a numeric APS or qualification-match claim.
+- Current course catalogue entries are broad groupings in places (for example, "all engineering programmes") and must be split where official programme requirements differ.
+- Subject substitutions (Mathematics/Mathematical Literacy, Physical/Technical Sciences, Life/Agricultural Sciences) must only be allowed where the specific official programme entry permits them.
+
+Last reviewed: 3 December 2026.
