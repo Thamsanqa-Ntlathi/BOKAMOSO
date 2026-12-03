@@ -44,8 +44,9 @@ export function evaluateCourse(
   }
 
   let status: MatchStatus
-  if (!result.complete || missingSubjects > 0) {
+  if (course.needsVerification || !result.complete || missingSubjects > 0) {
     // Do not make an eligibility claim while a compulsory mark is unknown.
+    if (course.needsVerification) gaps.unshift('This course entry still needs programme-specific verification; do not treat the current figures as a confirmed eligibility result.')
     if (!result.complete) gaps.unshift('APS calculation incomplete: enter the full set of subjects required by this university.')
     status = 'incomplete'
   } else if (apsShort === 0 && missedSubjects === 0) {
