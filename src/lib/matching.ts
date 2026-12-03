@@ -71,7 +71,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, incomplete: 2, miss: 3 }
   return out
     .filter((m) => m.status !== 'miss')
     .sort((a, b) => order[a.status] - order[b.status] || a.course.minAps - b.course.minAps)
