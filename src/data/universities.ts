@@ -115,7 +115,7 @@ export const UNIVERSITIES: University[] = [
     max: 100,
     website: 'https://www.sun.ac.za',
     vibe: 'No band boundaries — steady improvement everywhere pays off; some programmes need Maths at 70–80%',
-  },,
+  },
   {
     id: 'cput',
     name: 'Cape Peninsula University of Technology',
