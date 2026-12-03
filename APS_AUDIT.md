@@ -20,14 +20,14 @@ A university is not considered verified merely because a general APS formula is 
 
 | Institution | General scoring method | 2027 verification status | Programme audit |
 |---|---|---|---|
-| University of Cape Town (UCT) | UCT-specific APS/FPS | Partially documented; re-check against 2027 prospectus | Not complete |
-| University of the Witwatersrand (Wits) | Wits-specific weighted score | Not verified in this branch | Not complete |
+| University of Cape Town (UCT) | UCT-specific APS/FPS | 2027 base APS formula verified; faculty FPS/NBT adjustments remain separate | Not complete |
+| University of the Witwatersrand (Wits) | Wits-specific weighted score | General 7-subject method and weighted scale checked against official admissions page | Not complete |
 | University of Pretoria (UP) | Standard 7-point APS is currently configured | Not verified in this branch | Not complete |
-| University of Johannesburg (UJ) | Six-subject NSC APS; LO excluded | General formula partially checked | Not complete |
-| University of KwaZulu-Natal (UKZN) | UKZN-specific score currently configured | Not verified in this branch | Not complete |
-| North-West University (NWU) | Standard 8-point APS currently configured | Not verified in this branch | Not complete |
-| University of the Western Cape (UWC) | UWC-specific weighted score | Not verified in this branch | Not complete |
-| Stellenbosch University | Stellenbosch-specific average currently configured | Not verified in this branch | Not complete |
+| University of Johannesburg (UJ) | Six-subject NSC APS; LO excluded | 2027 general formula verified; programme-level entries not complete | Not complete |
+| University of KwaZulu-Natal (UKZN) | UKZN-specific 8-point score | 2027 six-subject formula and 90%+ band verified | Not complete |
+| North-West University (NWU) | Standard 7-point score | 2027 applicant guide checked; programme-specific rules still require verification | Not complete |
+| University of the Western Cape (UWC) | UWC-specific weighted score | General weighted table checked against official admissions page; confirm current prospectus | Not complete |
+| Stellenbosch University | NSC aggregate average; faculty selection marks vary | General aggregate formula verified; faculty selection formulas remain separate | Not complete |
 | Cape Peninsula University of Technology (CPUT) | Pending | Not verified | Not complete |
 | Central University of Technology (CUT) | Pending | Not verified | Not complete |
 | Durban University of Technology (DUT) | Pending | Not verified | Not complete |
@@ -78,6 +78,29 @@ Verification status: Partially verified — general NSC score only.
 - Verify every UJ course represented in `src/data/courses.ts` against the exact 2027 programme entry.
 - Record the exact APS, English level, Mathematics/Mathematical Literacy acceptance and level, compulsory subjects and selection criteria.
 - Verify any special calculation exceptions before treating the general six-subject formula as sufficient.
+
+## APS formula checks — 3 December 2026
+
+### Confirmed or partially confirmed general rules
+
+- **UCT:** The 2027 prospectus uses English plus the five best other eligible subjects, excluding Life Orientation and AP subjects. Required programme subjects must be included. The base APS is not the whole faculty score: Science and Health Sciences apply separate FPS adjustments, and Health Sciences may add NBT scores. BOKAMOSO now forces each entered programme-required subject into the UCT course-specific six-subject calculation. Source: [UCT 2027 Undergraduate Prospectus](https://www.its.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf).
+- **Wits:** The official admissions page describes the best-seven calculation, includes Life Orientation, and publishes weighted points for English/Mathematics, Life Orientation and other subjects. The calculator now selects a maximum of seven, includes English and Life Orientation, and forces entered programme-required subjects into course-specific calculations. Source: [Wits Entry Requirements](https://www.wits.ac.za/undergraduate/entry-requirements/).
+- **UJ:** The 2027 prospectus confirms six subjects, excludes Life Orientation, and uses the seven-level NSC scale. UJ's official FAQ says programme-required subjects must be included. BOKAMOSO now forces entered programme-required subjects into the six-subject course calculation. Sources: [UJ 2027 Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf) and [UJ APS FAQ](https://www.uj.ac.za/frequently-asked-questions/).
+- **UKZN:** The 2027 prospectus confirms six counted subjects, excludes Life Orientation, and awards eight points for 90–100%. The current standard8 method forces English and Mathematics/Mathematical Literacy, then programme-required subjects, before filling the remaining places. Source: [UKZN 2027 Undergraduate Prospectus](https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf).
+- **NWU:** The 2027 applicant guide describes six best subjects, excluding Life Orientation, on the standard seven-point scale (maximum 42). The application data was corrected from an unsupported eight-point scale to standard7. Programme-specific compulsory subjects are included in course-specific calculations. Source: [NWU 2027 APS Guide](https://blog.nwu.ac.za/blog/undergrad/how-calculate-your-nwu-aps-score-2027-applicant-guide).
+- **UWC:** The official admissions page publishes a weighted points table: English, Mathematics/Mathematical Literacy, Life Orientation and other subjects have different point scales. The calculator requires these components and seven marks before showing a full score. Source: [UWC Application Information](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate-admission/application-information).
+- **Stellenbosch:** The official admissions page confirms the NSC aggregate is the highest English/Afrikaans language-of-learning mark plus the five best other eligible 20-credit subjects, divided by six, excluding Life Orientation. The code now restricts the language component to English/Afrikaans and excludes AP subjects. Faculty selection marks can weight subjects differently and are not represented by this aggregate alone. Source: [Stellenbosch Admission and Selection Requirements](https://www.su.ac.za/en/apply/undergrad/apply-0/admission-and-selection-requirements).
+
+### Calculation safeguards added
+
+- ApsResult.complete now records whether enough marks are present for a full calculation.
+- Results cards no longer display a partial total as a completed APS; they ask for missing marks instead.
+- Course matching is blocked from making a minimum-match claim while the institution's required APS inputs or programme subject marks are missing.
+- Each course now calculates its APS with its own programme-required subjects included, rather than reusing one generic university total.
+- NWU now uses the seven-point scale and a maximum of 42, not an eight-point scale.
+- The former NSC pass banner is now explicitly labelled an indicative six-subject points estimate, not an official NSC pass determination.
+
+**Important:** These are general-formula checks, not a completed programme audit. Exact programme thresholds, subject substitutions, faculty-specific ranking scores, NBTs, portfolios, interviews and selection capacity still need to be checked individually.
 
 ## Implementation progress — 3 December 2026
 
