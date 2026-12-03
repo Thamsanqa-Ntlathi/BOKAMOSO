@@ -5,8 +5,11 @@ type Mark = { subject: string; mark: number }
 
 const validMarks = (profile: LearnerProfile): Mark[] =>
   profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark > 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+    .filter(
+      (s): s is SubjectMark & { mark: number } =>
+        typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
+    )
+    .map((s) => ({ subject: s.subject, mark: s.mark }))
 
 /** Standard NSC 7-point band */
 export const band7 = (pct: number): number =>
