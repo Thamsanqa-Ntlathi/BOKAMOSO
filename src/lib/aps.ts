@@ -1,5 +1,5 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import { ENGLISH, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
@@ -36,6 +36,7 @@ const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
+const STELLENBOSCH_LANGUAGES = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
 
 function baseResult(uni: University): ApsResult {
   return { uni, total: 0, max: uni.max, complete: false, counted: [], excluded: [], notes: [] }
@@ -154,8 +155,8 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 
     case 'maties': {
       // Current model is a provisional six-subject average; credit eligibility needs faculty-level verification.
-      const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.find((m) => LANGUAGES.includes(m.subject))
+      const noLO = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const language = noLO.find((m) => STELLENBOSCH_LANGUAGES.includes(m.subject))
       const chosen: Mark[] = []
       if (language) chosen.push(language)
       for (const key of requiredSubjects) {
@@ -172,7 +173,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       res.complete = Boolean(language && chosen.length === 6)
       if (!language) res.notes.push('Add an eligible language mark for the Stellenbosch calculation.')
       if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subject mark(s) to calculate the full score.`)
-      res.notes.push('This is a provisional average. Stellenbosch programme rules and eligible subject-credit exclusions must be checked before treating it as an official score.')
+      res.notes.push('This is the NSC aggregate estimate. Faculty selection marks can weight subjects differently (for example, Mathematics may count twice), so this is not a programme selection score.')
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : 'Outside the selected six' })
       }
