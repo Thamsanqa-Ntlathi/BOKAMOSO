@@ -52,6 +52,8 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** Keep this match incomplete until programme-specific rules are verified. */
+  needsVerification?: boolean
 }
 
 export interface CountedSubject {
