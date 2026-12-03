@@ -64,10 +64,9 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const aps = computeAps(uni, profile)
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, incomplete: 2, miss: 3 }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, uni.method === 'uct' ? undefined : aps))
+    .map((c) => evaluateCourse(c, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
