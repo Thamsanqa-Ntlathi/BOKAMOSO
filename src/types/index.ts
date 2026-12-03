@@ -69,7 +69,7 @@ export interface ApsResult {
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'incomplete' | 'miss'
 
 export interface CourseMatch {
   course: Course
