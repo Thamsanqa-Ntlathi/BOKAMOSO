@@ -91,6 +91,18 @@ Verification status: Partially verified — general NSC score only.
 - **UWC:** The official admissions page publishes a weighted points table: English, Mathematics/Mathematical Literacy, Life Orientation and other subjects have different point scales. The calculator requires these components and seven marks before showing a full score. Source: [UWC Application Information](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate-admission/application-information).
 - **Stellenbosch:** The official admissions page confirms the NSC aggregate is the highest English/Afrikaans language-of-learning mark plus the five best other eligible 20-credit subjects, divided by six, excluding Life Orientation. The code now restricts the language component to English/Afrikaans and excludes AP subjects. Faculty selection marks can weight subjects differently and are not represented by this aggregate alone. Source: [Stellenbosch Admission and Selection Requirements](https://www.su.ac.za/en/apply/undergrad/apply-0/admission-and-selection-requirements).
 
+### UJ programme spot-check — 2027
+
+The following entries were compared with UJ's 2027 programme tables and current official course pages:
+
+- **BEng Civil, Electrical and Mechanical:** APS 32; English 60%; Mathematics or Technical Mathematics 60%; Physical Sciences 60%. Technical Science is not accepted. The BOKAMOSO entry has been corrected to these requirements and no longer groups unrelated engineering technology degrees into this BEng row.
+- **Nursing:** APS 30; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 50%. Mathematical Literacy, Technical Mathematics and Technical Science are not accepted. The entry note now records interview and English-proficiency selection.
+- **Diagnostic Radiography:** APS 31; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 60%. Mathematical Literacy is not accepted. Applicants also need a place at an accredited clinical training centre.
+- **BCom Finance:** APS 28; English 50%; Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **BEd:** The current catalogue groups different teaching phases together, although English and Mathematics/Mathematical Literacy thresholds vary by phase and English language level. This entry is now withheld from eligibility matching until it is split into accurate programme-specific rows.
+
+Sources: [UJ 2027 Undergraduate Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf), [UJ BEng Electrical and Electronic Engineering](https://www.uj.ac.za/university-courses/beng-in-electrical-and-electronic-engineering/), [UJ Nursing](https://www.uj.ac.za/university-courses/bachelor-of-nursing/), [UJ Diagnostic Radiography](https://www.uj.ac.za/university-courses/bachelor-diagnostic-radiography/), [UJ Finance](https://www.uj.ac.za/faculties/college-of-business-and-economics/schools/school-of-management/departments/department-of-finance-and-investment-management/courses-and-programmes/).
+
 ### Calculation safeguards added
 
 - ApsResult.complete now records whether enough marks are present for a full calculation.
