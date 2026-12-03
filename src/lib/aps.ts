@@ -166,56 +166,7 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
     }
 
     case 'standard7':
-    case 'standard8': {
-      const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      for (const must of [english, mathsAny]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
-      }
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
-      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
-      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      res.complete = Boolean(english && mathsAny && chosen.length === 6)
-      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in the six-subject calculation — add it.`)
-      if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in the six-subject calculation — add it.`)
-      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subject mark(s) to calculate the full ${uni.short} score.`)
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : 'Outside the best 6' })
-      }
-      if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
-      return res
-    }
-    case 'standard8': {
-      const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      for (const must of [english, mathsAny]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
-      }
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
-      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
-      res.total = res.counted.reduce((s, c) => s + c.points, 0)
-      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in your APS — add it.`)
-      if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in your APS — add it.`)
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation does not count here' : 'Outside the best 6' })
-      }
-      if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
-      return res
-    }
+
   }
 }
 
