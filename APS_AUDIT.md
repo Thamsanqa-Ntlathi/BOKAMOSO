@@ -79,11 +79,19 @@ Verification status: Partially verified — general NSC score only.
 - Record the exact APS, English level, Mathematics/Mathematical Literacy acceptance and level, compulsory subjects and selection criteria.
 - Verify any special calculation exceptions before treating the general six-subject formula as sufficient.
 
+## Implementation progress — 3 December 2026
+
+- Valid 0% marks are retained by the APS input validation and the learner wizard.
+- Course matching now distinguishes missing compulsory subject marks as **incomplete information**, rather than treating them as failed requirements.
+- The near-match rule now limits a subject shortfall to 10 percentage points when APS is already met; a larger subject gap is not labelled close.
+- Results labels now describe meeting a listed minimum rather than claiming admission or guaranteed qualification.
+- A build-validation GitHub Actions workflow has been added for the APS development branch. Its run has not yet been confirmed.
+
 ## Known implementation risks requiring correction
 
-- Missing subject marks must not be treated as failed requirements.
+- Missing subject marks must not be treated as failed requirements. (Implemented in the course-matching status; further validation still required.)
 - A valid mark of 0 must not disappear from profile validation or score calculation.
-- A "close" result must not be awarded for a large subject shortfall.
+- A "close" result must not be awarded for a large subject shortfall. (The matching rule now limits this to a maximum 10-percentage-point subject gap.)
 - Course alternatives must be based on verified subject and programme data, not broad name-keyword similarity.
 - Pending or unverified university methods must not produce a numeric APS or qualification-match claim.
 - Current course catalogue entries are broad groupings in places (for example, "all engineering programmes") and must be split where official programme requirements differ.
