@@ -228,8 +228,9 @@ export const COURSES: Course[] = [
     faculty: 'Engineering, Built Environment & IT',
     minAps: 35,
     requirements: [eng(60), pureMaths(70), science(70)],
+    needsVerification: true,
     careers: ['Engineer (civil / mechanical / electrical / chemical)', 'Project engineer', 'Engineering consultant'],
-    note: '2027 four-year BEng minimums: APS 35, English level 5, Mathematics level 6 and Physical Sciences level 6. This still groups engineering disciplines; faculty-specific selection and programme differences need a separate audit.',
+    note: '2027 four-year BEng minimums: APS 35, English level 5, Mathematics level 6 and Physical Sciences level 6. This still groups engineering disciplines, so the catalogue withholds eligibility matching until individual engineering qualifications and any faculty-specific selection rules are checked.',
   },
   {
     id: 'up-llb',
@@ -274,7 +275,7 @@ export const COURSES: Course[] = [
   {
     id: 'up-bcom',
     uni: 'up',
-    name: 'BCom (General & accounting streams)',
+    name: 'BCom (three-year general)',
     faculty: 'Economic & Management Sciences',
     minAps: 30,
     requirements: [eng(60), pureMaths(50)],
