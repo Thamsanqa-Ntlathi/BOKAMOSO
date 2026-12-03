@@ -290,7 +290,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                     More information needed
                   </p>
                   <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                    These courses have compulsory subject marks that are missing. Add those marks before BOKAMOSO assesses the listed minimums.
+                    These entries either need missing subject marks or still require programme-specific verification. BOKAMOSO will not show an eligibility result until the information is sufficient.
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {incomplete.map((m) => (
