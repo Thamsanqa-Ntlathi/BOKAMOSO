@@ -4,6 +4,9 @@ import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './sub
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
 const pureMaths = (min: number) => ({ anyOf: MATHS_PURE, min, label: 'Mathematics' })
+const mathsOrTechnical = (min: number) => ({ anyOf: ['maths', 'tech-maths'], min, label: 'Mathematics or Technical Mathematics' })
+const physicalScience = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
+const lifeScienceOnly = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
 const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
 
@@ -273,11 +276,12 @@ export const COURSES: Course[] = [
   {
     id: 'uj-beng',
     uni: 'uj',
-    name: 'BEng — all engineering programmes',
+    name: 'BEng (Civil, Electrical & Mechanical Engineering)',
     faculty: 'Engineering & the Built Environment',
-    minAps: 35,
-    requirements: [eng(50), pureMaths(60), science(50)],
-    careers: ['Civil engineer', 'Electrical engineer', 'Industrial engineer', 'Mechanical engineer'],
+    minAps: 32,
+    requirements: [eng(60), mathsOrTechnical(60), physicalScience(60)],
+    careers: ['Civil engineer', 'Electrical engineer', 'Mechanical engineer'],
+    note: '2027 minimums: English 60%, Mathematics or Technical Mathematics 60%, and Physical Sciences 60%. Mathematical Literacy and Technical Science are not accepted.',
   },
   {
     id: 'uj-nursing',
@@ -285,7 +289,8 @@ export const COURSES: Course[] = [
     name: 'BHSc (Nursing)',
     faculty: 'Health Sciences',
     minAps: 30,
-    requirements: [eng(50), maths(40), science(40), lifeSci(40)],
+    requirements: [eng(60), pureMaths(50), physicalScience(50), lifeScienceOnly(50)],
+    note: '2027 minimums include English 60%, Mathematics 50%, Physical Sciences 50% and Life Sciences 50%. Mathematical Literacy, Technical Mathematics and Technical Science are not accepted. Selection also includes an interview and English proficiency.',
     careers: ['Professional nurse', 'Critical-care nurse', 'Nurse manager', 'Midwife'],
   },
   {
@@ -294,7 +299,8 @@ export const COURSES: Course[] = [
     name: 'BHSc (Diagnostic Radiography)',
     faculty: 'Health Sciences',
     minAps: 31,
-    requirements: [eng(50), maths(40), science(40), lifeSci(50)],
+    requirements: [eng(60), pureMaths(50), physicalScience(50), lifeScienceOnly(60)],
+    note: '2027 minimums include English 60%, Mathematics 50%, Physical Sciences 50% and Life Sciences 60%. Mathematical Literacy is not accepted. Applicants also need an accredited clinical training placement.',
     careers: ['Radiographer', 'MRI/CT specialist', 'Clinical imaging researcher'],
   },
   {
@@ -321,16 +327,19 @@ export const COURSES: Course[] = [
     name: 'BCom (Finance)',
     faculty: 'College of Business & Economics',
     minAps: 28,
-    requirements: [eng(50), maths(50)],
+    requirements: [eng(50), pureMaths(50)],
     careers: ['Financial analyst', 'Investment advisor', 'Banker', 'Risk manager'],
+    note: 'UJ lists Mathematics at 50%; Mathematical Literacy and Technical Mathematics are not accepted for this programme.',
   },
   {
     id: 'uj-bed',
     uni: 'uj',
     name: 'BEd (Senior Phase & FET)',
     faculty: 'Education',
-    minAps: 26,
-    requirements: [eng(40), maths(40)],
+    minAps: 28,
+    requirements: [],
+    needsVerification: true,
+    note: 'The 2027 English and Mathematics/Mathematical Literacy thresholds differ by teaching phase and English language level. This broad course group is withheld from eligibility matching until the individual BEd programme rules are separated.',
     careers: ['High school teacher', 'Subject specialist', 'Education technologist'],
   },
   {
