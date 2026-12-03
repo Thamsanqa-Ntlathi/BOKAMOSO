@@ -309,7 +309,8 @@ export const COURSES: Course[] = [
     name: 'BCom (Accounting) — CA stream',
     faculty: 'College of Business & Economics',
     minAps: 33,
-    requirements: [eng(50), maths(60)],
+    requirements: [eng(50), pureMaths(60)],
+    note: '2027 minimums: APS 33, English 50% and Mathematics 60%. Mathematical Literacy and Technical Mathematics are not accepted for this programme.',
     careers: ['Chartered accountant', 'Auditor', 'CFO track', 'Forensic accountant'],
   },
   {
@@ -318,7 +319,8 @@ export const COURSES: Course[] = [
     name: 'BCom (Accounting)',
     faculty: 'College of Business & Economics',
     minAps: 28,
-    requirements: [eng(50), maths(50)],
+    requirements: [eng(50), pureMaths(50)],
+    note: '2027 minimums: APS 28, English 50% and Mathematics 50%. Mathematical Literacy and Technical Mathematics are not accepted.',
     careers: ['Accountant', 'Tax practitioner', 'Bookkeeper (CIBA track)', 'Financial administrator'],
   },
   {
@@ -349,9 +351,10 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 22,
     requirements: [eng(30), maths(30)],
+    needsVerification: true,
     careers: ['Sports club manager', 'Event coordinator', 'Fitness business owner', 'Sports marketer'],
     pathway: true,
-    note: 'A diploma route — can ladder into a degree later. 22 with Mathematics or 23 with Maths Literacy.',
+    note: 'The 2027 entry score differs by Mathematics versus Mathematical Literacy (22 versus 23). This course entry is withheld from eligibility matching until the conditional score rule is modelled correctly.',
   },
 ]
 
