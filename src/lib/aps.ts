@@ -45,7 +45,7 @@ function baseResult(uni: University): ApsResult {
  * Compute the APS for one university from the learner's marks,
  * following that university's published method.
  */
-export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
+export function computeAps(uni: University, profile: LearnerProfile, requiredSubjects: string[] = []): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
   if (marks.length === 0) {
@@ -68,6 +68,11 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       const english = pool.find((m) => isEnglish(m.subject))
       const chosen: Mark[] = []
       if (english) chosen.push(english)
+      // UCT includes programme-required subjects before filling the remaining best-six places.
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
       for (const m of pool) {
         if (chosen.length >= 6) break
         if (!chosen.includes(m)) chosen.push(m)
