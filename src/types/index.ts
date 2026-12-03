@@ -64,6 +64,8 @@ export interface ApsResult {
   uni: University
   total: number
   max: number
+  /** Whether enough marks are present to calculate this institution's full score. */
+  complete: boolean
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
