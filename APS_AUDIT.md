@@ -137,3 +137,38 @@ Sources: [UJ 2027 Undergraduate Prospectus](https://www.uj.ac.za/wp-content/uplo
 - Subject substitutions (Mathematics/Mathematical Literacy, Physical/Technical Sciences, Life/Agricultural Sciences) must only be allowed where the specific official programme entry permits them.
 
 Last reviewed: 3 December 2026.
+
+
+## UP and Wits programme audit — 3 December 2026
+
+### University of Pretoria (UP), 2027
+
+Official 2027 admission-requirements tables were used to correct several existing course rows:
+
+- **MBChB:** APS 35; English level 5 (60–69%), Mathematics level 6 (70–79%), Physical Sciences level 5 (60–69%). The row now records the correct Mathematics threshold and is withheld from matching because provisional selection, NBT and value-add criteria are not represented in the calculator.
+- **BEng four-year degrees:** APS 35; English level 5, Mathematics level 6, Physical Sciences level 6. The previous English and Physical Sciences thresholds were too low. The catalogue still groups multiple engineering disciplines, so programme-level distinctions need further verification.
+- **LLB:** APS 35 and English level 6 (70–79%); the English threshold was corrected.
+- **BCom specialising in Law:** APS 32; English level 5 and Mathematics level 5. Mathematics is treated as pure Mathematics, not a generic Mathematics/Maths Literacy choice.
+- **BA specialising in Law:** APS 34 and English level 5; the previous APS 30 was corrected.
+- **BCom (three-year):** APS 30, English level 5 and Mathematics level 4. The general row is no longer treated as a verified accounting-stream entry.
+- **BCom (Accounting Sciences):** added as a separate row at APS 34, English level 5 and Mathematics level 6.
+- **BSc:** biological-sciences requirements are APS 32 with English, Mathematics and Physical Sciences at level 5. Other BSc fields have distinct thresholds; the broad BSc row is withheld pending a proper split.
+- **BEd Senior Phase and FET:** APS 28 and English level 4; the broad row is withheld pending subject-specialisation checks.
+
+Sources: [UP 2027 admission requirements tables](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf), [UP 2027 Law programme requirements](https://drupalwebprod-files.up.ac.za/Public/2026-02/UP_Law%202027_infographic_How%20to%20choose_web.pdf).
+
+### University of the Witwatersrand (Wits), 2027
+
+- Wits' official admissions page confirms that its APS uses the best seven subjects including Life Orientation, with faculty-required subjects included. English and Mathematics receive additional weighting; Life Orientation has a separate lower point scale.
+- The 2027 prospectus lists BCom (General, PPE and Information Systems) at APS 38+, English level 5 and Mathematics level 5. Applicants at APS 35–37 may be wait-listed only if English and Mathematics are at least level 5 and places are available. The previous BCom row was materially too low and has been corrected to the published minimum.
+- Wits Health Sciences applicants must write the NBT in person. The existing MBChB and Nursing catalogue entries do not encode the full programme-specific selection process.
+- Existing Wits rows for MBChB, Engineering, LLB, BCom, BSc, BA and Nursing are broad groupings or lack enough verified programme-specific detail. They are now marked `needsVerification: true` so the matching engine withholds an eligibility result rather than making a false claim. These rows must be split into individual qualifications and rechecked before verification flags are removed.
+
+Sources: [Wits 2027 Guide for Undergraduate Applicants](https://embed-rech-01.dialog.cm/witsmarketing/docs/guide_for_undergrad_applicants_-_2027), [Wits official entry requirements and APS scale](https://www.wits.ac.za/undergraduate/entry-requirements/), [Wits Health Sciences selection tests](https://www.wits.ac.za/undergraduate/entry-requirements/selection-tests/).
+
+### Implementation notes
+- UP programme thresholds corrected to the 2027 official tables where the programme row could be matched exactly.
+- Wits BCom general minimum corrected from APS 35 to APS 38 and English/Mathematics requirements corrected to level 5.
+- Wits catalogue rows with incomplete or grouped requirements are withheld from matching.
+- This is a partial programme audit, not a declaration that either university's entire catalogue is verified.
+
