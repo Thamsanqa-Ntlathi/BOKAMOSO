@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Primitive palette (OKLCH) — section-organised accent system:
+ * education teal-green, admission amber, support indigo-violet, contact coral.
+ */
+:root {
+  --ok-cream: oklch(0.957 0.021 95);
+  --ok-paper: oklch(0.985 0.01 95);
+  --ok-ink: oklch(0.29 0.02 60);
+  --ok-ink-soft: oklch(0.42 0.02 60);
+  --ok-teal: oklch(0.646 0.089 197);
+  --ok-teal-deep: oklch(0.545 0.085 196);
+  --ok-green: oklch(0.721 0.125 162);
+  --ok-amber: oklch(0.778 0.148 84);
+  --ok-amber-deep: oklch(0.682 0.157 55);
+  --ok-indigo: oklch(0.583 0.114 255);
+  --ok-violet: oklch(0.527 0.137 307);
+  --ok-coral: oklch(0.655 0.19 29);
+  --ok-coral-soft: oklch(0.789 0.127 58);
+
+  /* Semantic tier */
+  --background: var(--ok-cream);
+  --foreground: var(--ok-ink);
+  --card: var(--ok-paper);
+  --card-foreground: var(--ok-ink);
+  --popover: var(--ok-paper);
+  --popover-foreground: var(--ok-ink);
+  --primary: var(--ok-teal);
+  --primary-foreground: var(--ok-paper);
+  --secondary: oklch(0.93 0.025 100);
+  --secondary-foreground: var(--ok-ink);
+  --muted: oklch(0.925 0.022 95);
+  --muted-foreground: var(--ok-ink-soft);
+  --accent: var(--ok-teal);
+  --accent-foreground: var(--ok-paper);
+  --destructive: oklch(0.577 0.215 27);
+  --destructive-foreground: var(--ok-paper);
+  --border: oklch(0.88 0.02 90);
+  --input: oklch(0.82 0.03 90);
+  --ring: var(--ok-teal);
+  --radius: 0.625rem;
+
+  --edu: var(--ok-teal);
+  --edu-deep: var(--ok-teal-deep);
+  --growth: var(--ok-green);
+  --admit: var(--ok-amber);
+  --admit-deep: var(--ok-amber-deep);
+  --support: var(--ok-indigo);
+  --support-deep: var(--ok-violet);
+  --contact: var(--ok-coral);
+  --contact-soft: var(--ok-coral-soft);
+  --ok-border: oklch(0.85 0.03 90);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--ok-amber);
+    color: var(--ok-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ok-indigo);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  }
+  .label-caps {
+    @apply text-xs font-semibold uppercase tracking-[0.18em];
+    color: var(--ok-ink-soft);
+  }
+  .section-tint-edu {
+    background: linear-gradient(135deg, oklch(0.721 0.125 162 / 0.16), oklch(0.646 0.089 197 / 0.16));
+  }
+  .section-tint-admit {
+    background: linear-gradient(135deg, oklch(0.778 0.148 84 / 0.2), oklch(0.682 0.157 55 / 0.2));
+  }
+  .section-tint-support {
+    background: linear-gradient(135deg, oklch(0.583 0.114 255 / 0.14), oklch(0.527 0.137 307 / 0.14));
+  }
+  .section-tint-contact {
+    background: linear-gradient(135deg, oklch(0.789 0.127 58 / 0.2), oklch(0.655 0.19 29 / 0.16));
+  }
+  .gradient-wordmark {
+    background: linear-gradient(
+      92deg,
+      var(--ok-green) 0%,
+      var(--ok-teal) 30%,
+      var(--ok-indigo) 58%,
+      var(--ok-violet) 78%,
+      var(--ok-amber-deep) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
+  }
+  .animate-rise {
+    animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
