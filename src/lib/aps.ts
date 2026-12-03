@@ -174,8 +174,16 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const english = pool.find((m) => isEnglish(m.subject))
       const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
       const chosen: Mark[] = []
-      for (const must of [english, maths]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
+      // UKZN's published six-subject formula requires English and Mathematics/Maths Literacy.
+      // Other six-subject institutions force only the subjects specified by the programme.
+      if (uni.method === 'standard8') {
+        for (const must of [english, maths]) {
+          if (must && !chosen.includes(must)) chosen.push(must)
+        }
+      }
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
       }
       for (const m of pool) {
         if (chosen.length >= 6) break
@@ -183,9 +191,9 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       }
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      res.complete = Boolean(english && maths && chosen.length === 6)
-      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in the six-subject calculation.`)
-      if (!maths) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in the six-subject calculation.`)
+      res.complete = chosen.length === 6 && (uni.method !== 'standard8' || Boolean(english && maths))
+      if (uni.method === 'standard8' && !english) res.notes.push(`${uni.short} requires English (HL or FAL) in the six-subject calculation.`)
+      if (uni.method === 'standard8' && !maths) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in the six-subject calculation.`)
       if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subject mark(s) to calculate the full ${uni.short} score.`)
       if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+.`)
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
