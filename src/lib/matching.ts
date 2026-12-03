@@ -23,25 +23,33 @@ export function evaluateCourse(
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
-  // Subject requirements
+  // Subject requirements: an absent mark is unknown, not a failed requirement.
   let missedSubjects = 0
+  let missingSubjects = 0
+  let smallestSubjectGap = Number.POSITIVE_INFINITY
   for (const req of course.requirements) {
     const best = bestIn(profile, req.anyOf)
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
     if (!best) {
-      missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
+      missingSubjects += 1
+      gaps.push(`${label}: mark not entered (or subject not taken); ${req.min}% required`)
     } else if (best.mark < req.min) {
       missedSubjects += 1
+      smallestSubjectGap = Math.min(smallestSubjectGap, req.min - best.mark)
       gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
     }
   }
 
   let status: MatchStatus
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (missingSubjects > 0) {
+    // Do not make an eligibility claim while a compulsory mark is unknown.
+    status = 'incomplete'
+  } else if (apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
-    // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
+  } else if (
+    (apsShort > 0 && apsShort <= 2 && missedSubjects === 0) ||
+    (apsShort === 0 && missedSubjects === 1 && smallestSubjectGap <= 10)
+  ) {
     status = 'close'
   } else {
     status = 'miss'
@@ -53,13 +61,13 @@ export function evaluateCourse(
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
   const aps = computeAps(uni, profile)
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, incomplete: 2, miss: 3 }
   return coursesFor(uni.id)
     .map((c) => evaluateCourse(c, uni, profile, aps))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
-/** All qualify/close matches across every university */
+/** All potentially relevant matches across every university, including incomplete ones. */
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
