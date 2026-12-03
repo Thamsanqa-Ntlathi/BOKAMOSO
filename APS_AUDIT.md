@@ -146,7 +146,7 @@ Last reviewed: 3 December 2026.
 Official 2027 admission-requirements tables were used to correct several existing course rows:
 
 - **MBChB:** APS 35; English level 5 (60–69%), Mathematics level 6 (70–79%), Physical Sciences level 5 (60–69%). The row now records the correct Mathematics threshold and is withheld from matching because provisional selection, NBT and value-add criteria are not represented in the calculator.
-- **BEng four-year degrees:** APS 35; English level 5, Mathematics level 6, Physical Sciences level 6. The previous English and Physical Sciences thresholds were too low. The catalogue still groups multiple engineering disciplines, so programme-level distinctions need further verification.
+- **BEng four-year degrees:** APS 35; English level 5, Mathematics level 6, Physical Sciences level 6. The previous English and Physical Sciences thresholds were too low. The catalogue still groups multiple engineering disciplines, so this row is withheld from matching until each qualification and its faculty-specific selection rules are checked.
 - **LLB:** APS 35 and English level 6 (70–79%); the English threshold was corrected.
 - **BCom specialising in Law:** APS 32; English level 5 and Mathematics level 5. Mathematics is treated as pure Mathematics, not a generic Mathematics/Maths Literacy choice.
 - **BA specialising in Law:** APS 34 and English level 5; the previous APS 30 was corrected.
@@ -160,7 +160,7 @@ Sources: [UP 2027 admission requirements tables](https://drupalwebprod-files.up.
 ### University of the Witwatersrand (Wits), 2027
 
 - Wits' official admissions page confirms that its APS uses the best seven subjects including Life Orientation, with faculty-required subjects included. English and Mathematics receive additional weighting; Life Orientation has a separate lower point scale.
-- The 2027 prospectus lists BCom (General, PPE and Information Systems) at APS 38+, English level 5 and Mathematics level 5. Applicants at APS 35–37 may be wait-listed only if English and Mathematics are at least level 5 and places are available. The previous BCom row was materially too low and has been corrected to the published minimum.
+- The 2027 prospectus lists BCom (General, PPE and Information Systems) at APS 38+, English level 5 and Mathematics level 5. Applicants at APS 35–37 may be wait-listed only if English and Mathematics are at least level 5 and places are available. The previous BCom row was materially too low and has been corrected to the published minimum; the grouped entry remains withheld until individual streams are separated.
 - Wits Health Sciences applicants must write the NBT in person. The existing MBChB and Nursing catalogue entries do not encode the full programme-specific selection process.
 - Existing Wits rows for MBChB, Engineering, LLB, BCom, BSc, BA and Nursing are broad groupings or lack enough verified programme-specific detail. They are now marked `needsVerification: true` so the matching engine withholds an eligibility result rather than making a false claim. These rows must be split into individual qualifications and rechecked before verification flags are removed.
 
