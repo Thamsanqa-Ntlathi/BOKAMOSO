@@ -83,8 +83,8 @@ export const UNIVERSITIES: University[] = [
     method: 'standard7',
     methodNote:
       'Six best subjects excluding Life Orientation on the extended 8-point scale (90%+ = 8 points), max 48. English and Maths or Maths Literacy must be included.',
-    scaleLabel: 'out of 48',
-    max: 48,
+    scaleLabel: 'out of 42',
+    max: 42,
     website: 'https://www.nwu.ac.za',
     vibe: 'Student-friendly multi-campus university — strong teaching, commerce and engineering faculties',
   },
