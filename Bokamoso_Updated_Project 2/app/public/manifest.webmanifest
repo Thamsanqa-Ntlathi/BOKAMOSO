@@ -1,0 +1,15 @@
+{
+  "name": "Bokamoso — Plan Your Future After Matric",
+  "short_name": "Bokamoso",
+  "description": "Calculate your APS across South African universities, find courses you qualify for, and plan your career route.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F1E6",
+  "theme_color": "#47A0A0",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
