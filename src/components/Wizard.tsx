@@ -16,9 +16,13 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
-  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && s.mark > 0).length
+  // A recorded 0% is a real mark, not a missing value.
+  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && Number.isFinite(s.mark)).length
   const hasEnglish = profile.subjects.some(
-    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark > 0,
+    (s) =>
+      (s.subject === 'english-hl' || s.subject === 'english-fal') &&
+      typeof s.mark === 'number' &&
+      Number.isFinite(s.mark),
   )
 
   const canNext = useMemo(() => {
