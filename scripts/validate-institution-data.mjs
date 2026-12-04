@@ -30,7 +30,7 @@ checkUnique('TVET college names', colleges.map(row => row[1]))
 
 for (const [, name, website] of universities) {
   if (!name.trim()) errors.push('University with an empty name found')
-  if (!/^https?:\\/\\//.test(website)) errors.push(`University "${name}" has an invalid website`)
+  if (!(website.startsWith('https://') || website.startsWith('http://'))) errors.push(`University "${name}" has an invalid website`)
 }
 
 for (const [, name, province] of colleges) {
