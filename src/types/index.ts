@@ -52,6 +52,8 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** Keep this match incomplete until programme-specific rules are verified. */
+  needsVerification?: boolean
 }
 
 export interface CountedSubject {
@@ -64,12 +66,14 @@ export interface ApsResult {
   uni: University
   total: number
   max: number
+  /** Whether enough marks are present to calculate this institution's full score. */
+  complete: boolean
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'incomplete' | 'miss'
 
 export interface CourseMatch {
   course: Course

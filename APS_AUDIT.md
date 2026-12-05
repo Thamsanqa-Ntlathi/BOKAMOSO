@@ -1,0 +1,174 @@
+# BOKAMOSO — University Admissions Verification Tracker
+
+Purpose: verify admission scoring and programme requirements against each institution's official 2027 admissions material before enabling eligibility claims.
+
+## Verification standard
+
+A university is not considered verified merely because a general APS formula is known. Verification must cover:
+1. Official scoring formula and applicable qualification type.
+2. Number and selection of subjects counted.
+3. Life Orientation treatment.
+4. Language and Mathematics/Mathematical Literacy rules.
+5. Faculty- or programme-specific score adjustments.
+6. Exact programme APS and subject-level thresholds.
+7. Additional selection requirements (NBTs, portfolios, interviews, tests, capacity limits).
+8. Official source URLs, document year and date checked.
+
+**Safety rule:** BOKAMOSO must never say that a learner is admitted or guaranteed a place. It may only say that entered marks appear to meet verified published minimum requirements. Unknown or incomplete rules must produce an "Information not verified" result, not a guessed score.
+
+## Universities currently represented in the application
+
+| Institution | General scoring method | 2027 verification status | Programme audit |
+|---|---|---|---|
+| University of Cape Town (UCT) | UCT-specific APS/FPS | 2027 base APS formula verified; faculty FPS/NBT adjustments remain separate | Not complete |
+| University of the Witwatersrand (Wits) | Wits-specific weighted score | General 7-subject method and weighted scale checked against official admissions page | Not complete |
+| University of Pretoria (UP) | Standard 7-point APS is currently configured | Not verified in this branch | Not complete |
+| University of Johannesburg (UJ) | Six-subject NSC APS; LO excluded | 2027 general formula verified; programme-level entries not complete | Not complete |
+| University of KwaZulu-Natal (UKZN) | UKZN-specific 8-point score | 2027 six-subject formula and 90%+ band verified | Not complete |
+| North-West University (NWU) | Standard 7-point score | 2027 applicant guide checked; programme-specific rules still require verification | Not complete |
+| University of the Western Cape (UWC) | UWC-specific weighted score | General weighted table checked against official admissions page; confirm current prospectus | Not complete |
+| Stellenbosch University | NSC aggregate average; faculty selection marks vary | General aggregate formula verified; faculty selection formulas remain separate | Not complete |
+| Cape Peninsula University of Technology (CPUT) | Pending | Not verified | Not complete |
+| Central University of Technology (CUT) | Pending | Not verified | Not complete |
+| Durban University of Technology (DUT) | Pending | Not verified | Not complete |
+| Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
+| Nelson Mandela University (NMU) | Pending | Not verified | Not complete |
+| Rhodes University | Pending | Not verified | Not complete |
+| Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
+| Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
+| Tshwane University of Technology (TUT) | Pending | Not verified | Not complete |
+| University of South Africa (UNISA) | Pending | Not verified | Not complete |
+| University of the Free State (UFS) | Pending | Not verified | Not complete |
+| University of Fort Hare (UFH) | Pending | Not verified | Not complete |
+| University of Limpopo (UL) | Pending | Not verified | Not complete |
+| University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
+| University of Venda (UNIVEN) | Pending | Not verified | Not complete |
+| University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
+| Vaal University of Technology (VUT) | Pending | Not verified | Not complete |
+| Walter Sisulu University (WSU) | Pending | Not verified | Not complete |
+
+## University of Johannesburg (UJ)
+
+Admission year: 2027  
+Verification status: Partially verified — general NSC score only.
+
+### General NSC scoring
+- UJ's 2027 undergraduate prospectus describes an APS based on six school subjects.
+- Life Orientation is excluded.
+- The NSC achievement scale is: 80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
+- Six subjects on this scale yield a theoretical maximum of 42.
+
+### Programme-specific requirements
+- APS thresholds and required subject levels vary by qualification.
+- English, Mathematics and Mathematical Literacy must be checked against the individual programme entry; they must not be treated as interchangeable unless UJ explicitly allows it.
+- Meeting published minimum requirements does not guarantee selection or admission.
+
+### BOKAMOSO implementation notes
+- The general NSC score should use six eligible subjects and exclude Life Orientation.
+- Keep programme subject requirements separate from the general APS total.
+- Do not infer that every programme requires the same English or Mathematics level.
+- The current course catalogue still needs a programme-by-programme comparison with the 2027 UJ tables.
+
+### Official sources
+- [UJ 2027 Undergraduate Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
+- [UJ 2027 Undergraduate Programmes and Admission Requirements](https://www.uj.ac.za/wp-content/uploads/2021/10/undergrad-programmes-2027_-mar-2026.pdf)
+- [UJ Undergraduate Admissions](https://www.uj.ac.za/admission-aid/undergraduate/)
+
+### Remaining work
+- Verify every UJ course represented in `src/data/courses.ts` against the exact 2027 programme entry.
+- Record the exact APS, English level, Mathematics/Mathematical Literacy acceptance and level, compulsory subjects and selection criteria.
+- Verify any special calculation exceptions before treating the general six-subject formula as sufficient.
+
+## APS formula checks — 3 December 2026
+
+### Confirmed or partially confirmed general rules
+
+- **UCT:** The 2027 prospectus uses English plus the five best other eligible subjects, excluding Life Orientation and AP subjects. Required programme subjects must be included. The base APS is not the whole faculty score: Science and Health Sciences apply separate FPS adjustments, and Health Sciences may add NBT scores. BOKAMOSO now forces each entered programme-required subject into the UCT course-specific six-subject calculation. Source: [UCT 2027 Undergraduate Prospectus](https://www.its.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf).
+- **Wits:** The official admissions page describes the best-seven calculation, includes Life Orientation, and publishes weighted points for English/Mathematics, Life Orientation and other subjects. The calculator now selects a maximum of seven, includes English and Life Orientation, and forces entered programme-required subjects into course-specific calculations. Source: [Wits Entry Requirements](https://www.wits.ac.za/undergraduate/entry-requirements/).
+- **UJ:** The 2027 prospectus confirms six subjects, excludes Life Orientation, and uses the seven-level NSC scale. UJ's official FAQ says programme-required subjects must be included. BOKAMOSO now forces entered programme-required subjects into the six-subject course calculation. Sources: [UJ 2027 Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf) and [UJ APS FAQ](https://www.uj.ac.za/frequently-asked-questions/).
+- **UKZN:** The 2027 prospectus confirms six counted subjects, excludes Life Orientation, and awards eight points for 90–100%. The current standard8 method forces English and Mathematics/Mathematical Literacy, then programme-required subjects, before filling the remaining places. Source: [UKZN 2027 Undergraduate Prospectus](https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf).
+- **NWU:** The 2027 applicant guide describes six best subjects, excluding Life Orientation, on the standard seven-point scale (maximum 42). The application data was corrected from an unsupported eight-point scale to standard7. Programme-specific compulsory subjects are included in course-specific calculations. Source: [NWU 2027 APS Guide](https://blog.nwu.ac.za/blog/undergrad/how-calculate-your-nwu-aps-score-2027-applicant-guide).
+- **UWC:** The official admissions page publishes a weighted points table: English, Mathematics/Mathematical Literacy, Life Orientation and other subjects have different point scales. The calculator requires these components and seven marks before showing a full score. Source: [UWC Application Information](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate-admission/application-information).
+- **Stellenbosch:** The official admissions page confirms the NSC aggregate is the highest English/Afrikaans language-of-learning mark plus the five best other eligible 20-credit subjects, divided by six, excluding Life Orientation. The code now restricts the language component to English/Afrikaans and excludes AP subjects. Faculty selection marks can weight subjects differently and are not represented by this aggregate alone. Source: [Stellenbosch Admission and Selection Requirements](https://www.su.ac.za/en/apply/undergrad/apply-0/admission-and-selection-requirements).
+
+### UJ programme spot-check — 2027
+
+The following entries were compared with UJ's 2027 programme tables and current official course pages:
+
+- **BEng Civil, Electrical and Mechanical:** APS 32; English 60%; Mathematics or Technical Mathematics 60%; Physical Sciences 60%. Technical Science is not accepted. The BOKAMOSO entry has been corrected to these requirements and no longer groups unrelated engineering technology degrees into this BEng row.
+- **Nursing:** APS 30; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 50%. Mathematical Literacy, Technical Mathematics and Technical Science are not accepted. The entry note now records interview and English-proficiency selection.
+- **Diagnostic Radiography:** APS 31; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 60%. Mathematical Literacy is not accepted. Applicants also need a place at an accredited clinical training centre.
+- **BCom Finance:** APS 28; English 50%; Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **BEd:** The current catalogue groups different teaching phases together, although English and Mathematics/Mathematical Literacy thresholds vary by phase and English language level. This entry is now withheld from eligibility matching until it is split into accurate programme-specific rows.
+- **BCom Accounting (CA stream):** APS 33, English 50%, Mathematics 60%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **BCom Accounting:** APS 28, English 50%, Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **BCom Finance:** APS 28, English 50%, Mathematics 50%; Mathematical Literacy and Technical Mathematics are not accepted.
+- **Diploma in Sport Management:** The APS differs by Mathematics versus Mathematical Literacy (22 versus 23). This row is now withheld from eligibility matching until conditional APS thresholds are represented accurately.
+
+Sources: [UJ 2027 Undergraduate Prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf), [UJ BEng Electrical and Electronic Engineering](https://www.uj.ac.za/university-courses/beng-in-electrical-and-electronic-engineering/), [UJ Nursing](https://www.uj.ac.za/university-courses/bachelor-of-nursing/), [UJ Diagnostic Radiography](https://www.uj.ac.za/university-courses/bachelor-diagnostic-radiography/), [UJ Finance](https://www.uj.ac.za/faculties/college-of-business-and-economics/schools/school-of-management/departments/department-of-finance-and-investment-management/courses-and-programmes/).
+
+### Calculation safeguards added
+
+- ApsResult.complete now records whether enough marks are present for a full calculation.
+- Results cards no longer display a partial total as a completed APS; they ask for missing marks instead.
+- Course matching is blocked from making a minimum-match claim while the institution's required APS inputs or programme subject marks are missing.
+- Each course now calculates its APS with its own programme-required subjects included, rather than reusing one generic university total.
+- NWU now uses the seven-point scale and a maximum of 42, not an eight-point scale.
+- The former NSC pass banner is now explicitly labelled an indicative six-subject points estimate, not an official NSC pass determination.
+
+**Important:** These are general-formula checks, not a completed programme audit. Exact programme thresholds, subject substitutions, faculty-specific ranking scores, NBTs, portfolios, interviews and selection capacity still need to be checked individually.
+
+## Implementation progress — 3 December 2026
+
+- Valid 0% marks are retained by the APS input validation and the learner wizard.
+- Course matching now distinguishes missing compulsory subject marks as **incomplete information**, rather than treating them as failed requirements.
+- The near-match rule now limits a subject shortfall to 10 percentage points when APS is already met; a larger subject gap is not labelled close.
+- Results labels now describe meeting a listed minimum rather than claiming admission or guaranteed qualification.
+- A build-validation GitHub Actions workflow has been added for the APS development branch. Its run has not yet been confirmed.
+
+## Known implementation risks requiring correction
+
+- Missing subject marks must not be treated as failed requirements. (Implemented in the course-matching status; further validation still required.)
+- A valid mark of 0 must not disappear from profile validation or score calculation.
+- A "close" result must not be awarded for a large subject shortfall. (The matching rule now limits this to a maximum 10-percentage-point subject gap.)
+- Course alternatives must be based on verified subject and programme data, not broad name-keyword similarity.
+- Pending or unverified university methods must not produce a numeric APS or qualification-match claim.
+- Current course catalogue entries are broad groupings in places (for example, "all engineering programmes") and must be split where official programme requirements differ.
+- Subject substitutions (Mathematics/Mathematical Literacy, Physical/Technical Sciences, Life/Agricultural Sciences) must only be allowed where the specific official programme entry permits them.
+
+Last reviewed: 3 December 2026.
+
+
+## UP and Wits programme audit — 3 December 2026
+
+### University of Pretoria (UP), 2027
+
+Official 2027 admission-requirements tables were used to correct several existing course rows:
+
+- **MBChB:** APS 35; English level 5 (60–69%), Mathematics level 6 (70–79%), Physical Sciences level 5 (60–69%). The row now records the correct Mathematics threshold and is withheld from matching because provisional selection, NBT and value-add criteria are not represented in the calculator.
+- **BEng four-year degrees:** APS 35; English level 5, Mathematics level 6, Physical Sciences level 6. The previous English and Physical Sciences thresholds were too low. The catalogue still groups multiple engineering disciplines, so this row is withheld from matching until each qualification and its faculty-specific selection rules are checked.
+- **LLB:** APS 35 and English level 6 (70–79%); the English threshold was corrected.
+- **BCom specialising in Law:** APS 32; English level 5 and Mathematics level 5. Mathematics is treated as pure Mathematics, not a generic Mathematics/Maths Literacy choice.
+- **BA specialising in Law:** APS 34 and English level 5; the previous APS 30 was corrected.
+- **BCom (three-year):** APS 30, English level 5 and Mathematics level 4. The general row is no longer treated as a verified accounting-stream entry.
+- **BCom (Accounting Sciences):** added as a separate row at APS 34, English level 5 and Mathematics level 6.
+- **BSc:** biological-sciences requirements are APS 32 with English, Mathematics and Physical Sciences at level 5. Other BSc fields have distinct thresholds; the broad BSc row is withheld pending a proper split.
+- **BEd Senior Phase and FET:** APS 28 and English level 4; the broad row is withheld pending subject-specialisation checks.
+
+Sources: [UP 2027 admission requirements tables](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf), [UP 2027 Law programme requirements](https://drupalwebprod-files.up.ac.za/Public/2026-02/UP_Law%202027_infographic_How%20to%20choose_web.pdf).
+
+### University of the Witwatersrand (Wits), 2027
+
+- Wits' official admissions page confirms that its APS uses the best seven subjects including Life Orientation, with faculty-required subjects included. English and Mathematics receive additional weighting; Life Orientation has a separate lower point scale.
+- The 2027 prospectus lists BCom (General, PPE and Information Systems) at APS 38+, English level 5 and Mathematics level 5. Applicants at APS 35–37 may be wait-listed only if English and Mathematics are at least level 5 and places are available. The previous BCom row was materially too low and has been corrected to the published minimum; the grouped entry remains withheld until individual streams are separated.
+- Wits Health Sciences applicants must write the NBT in person. The existing MBChB and Nursing catalogue entries do not encode the full programme-specific selection process.
+- Existing Wits rows for MBChB, Engineering, LLB, BCom, BSc, BA and Nursing are broad groupings or lack enough verified programme-specific detail. They are now marked `needsVerification: true` so the matching engine withholds an eligibility result rather than making a false claim. These rows must be split into individual qualifications and rechecked before verification flags are removed.
+
+Sources: [Wits 2027 Guide for Undergraduate Applicants](https://embed-rech-01.dialog.cm/witsmarketing/docs/guide_for_undergrad_applicants_-_2027), [Wits official entry requirements and APS scale](https://www.wits.ac.za/undergraduate/entry-requirements/), [Wits Health Sciences selection tests](https://www.wits.ac.za/undergraduate/entry-requirements/selection-tests/).
+
+### Implementation notes
+- UP programme thresholds corrected to the 2027 official tables where the programme row could be matched exactly.
+- Wits BCom general minimum corrected from APS 35 to APS 38 and English/Mathematics requirements corrected to level 5.
+- Wits catalogue rows with incomplete or grouped requirements are withheld from matching.
+- This is a partial programme audit, not a declaration that either university's entire catalogue is verified.
+
