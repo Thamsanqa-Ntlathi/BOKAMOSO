@@ -11,7 +11,7 @@ The application directory contains 50 TVET college names. This register begins t
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
 | Capricorn TVET College | Partially inventoried | Official 2025–2026 prospectus; programme families and course lists available, but current 2027 intake/campus availability still needs confirmation |
-| Lephalale TVET College | Pending identity/source verification | No current official college prospectus or official programme catalogue confirmed in this research batch; do not substitute Waterberg campus data without confirming institutional identity |
+| Lephalale TVET College | Institution verified; programme catalogue pending | DHET's official TVET links directory lists Lephalale TVET College separately, with principal/contact details and Lephalale/Modimolle campus details. The listed college website domain currently displays a parked-domain page, so no programme catalogue or active institutional site was verified in this check |
 | Letaba TVET College | Partially inventoried | Official course page confirms NC(V) and NATED offerings and four campuses; programme names are not exposed in the page's accessible text/tabs |
 | Mopani South East TVET College | Strong initial inventory | Official 2026/2027 prospectus gives campus-level NC(V), NATED and occupational programme lists |
 | Sekhukhune TVET College | Partially inventoried | Official current website lists NC(V) and Report 191 programmes; prospectus found in this batch is 2024 and should not be treated as a 2027 intake list |
@@ -19,6 +19,13 @@ The application directory contains 50 TVET college names. This register begins t
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
 
 ## Initial programme evidence
+
+### Lephalale TVET College
+
+**Institution identity:** Verified against the [DHET TVET links directory](https://www.dhet.gov.za/SitePages/TVETlinks.aspx?hl=en-ZA) and [DHET institutional listing](https://www.dhet.gov.za/SitePages/L.aspx). DHET lists Lephalale TVET College as a distinct Limpopo public TVET college, with contact number 014 763 2252, a Lephalale campus and a Modimolle campus. The directory lists `www.lephalalefetcollege.co.za` as its website; however, that domain currently displays a parked-domain page rather than an institutional prospectus or course catalogue. The college's identity is therefore confirmed, but programme data is **not** verified. Do not copy Waterberg programmes into this record.
+
+**Next evidence action:** Obtain a current prospectus or programme/intake notice from DHET-linked college channels or a directly verified institutional contact. Record programme, qualification family, campus and intake year only when supported by that evidence.
+
 
 ### Capricorn TVET College
 
@@ -99,7 +106,7 @@ Every programme record must preserve:
 
 ## Next research batch
 
-1. Resolve the Lephalale directory entry against the current DHET public-college list and an official institutional source.
+1. Obtain a current Lephalale prospectus or official programme/intake notice; its institutional identity is confirmed by DHET, but the listed website domain currently appears parked.
 2. Extract Letaba's campus-tab programme names from its official portal or obtain its latest prospectus.
 3. Reconcile campus-by-programme availability for Capricorn, Sekhukhune, Vhembe and Waterberg against current registration material.
 4. Continue with the next province only after these records have source year, campus and qualification type captured.
