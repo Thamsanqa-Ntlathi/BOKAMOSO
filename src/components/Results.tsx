@@ -10,6 +10,8 @@ interface Props {
   selected: string[]
   onChat: () => void
   onEdit: () => void
+  shortlistedProgrammeIds: string[]
+  onToggleShortlist: (programmeId: string) => void
 }
 
 /** Animated count-up for the APS number */
@@ -56,7 +58,7 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
-function MatchCard({ match }: { match: CourseMatch }) {
+function MatchCard({ match, isShortlisted, onToggleShortlist }: { match: CourseMatch; isShortlisted: boolean; onToggleShortlist: (programmeId: string) => void }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
@@ -92,6 +94,20 @@ function MatchCard({ match }: { match: CourseMatch }) {
           ›
         </span>
       </button>
+      <div className="px-5 pb-4">
+        <button
+          onClick={() => onToggleShortlist(match.course.id)}
+          aria-pressed={isShortlisted}
+          className="cursor-pointer rounded-full border px-3 py-2 text-xs font-semibold transition-colors"
+          style={{
+            borderColor: isShortlisted ? 'var(--ok-teal-deep)' : 'rgba(0,0,0,0.16)',
+            background: isShortlisted ? 'rgba(71,160,160,0.12)' : 'transparent',
+            color: 'var(--ok-ink)',
+          }}
+        >
+          {isShortlisted ? 'Remove from application shortlist' : 'Add to application shortlist'}
+        </button>
+      </div>
       {open && (
         <div className="animate-rise border-t px-5 pt-4 pb-5" style={{ borderColor: 'rgba(0,0,0,0.07)' }}>
           {match.gaps.length > 0 && (
@@ -124,7 +140,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
   )
 }
 
-export default function Results({ profile, selected, onChat, onEdit }: Props) {
+export default function Results({ profile, selected, onChat, onEdit, shortlistedProgrammeIds, onToggleShortlist }: Props) {
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const pass = matricPassType(profile)
   const matchesByUni = useMemo(
@@ -265,7 +281,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="label-caps mt-6">Your marks currently meet the listed minimum for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} isShortlisted={shortlistedProgrammeIds.includes(m.course.id)} onToggleShortlist={onToggleShortlist} />
                     ))}
                   </div>
                 </>
