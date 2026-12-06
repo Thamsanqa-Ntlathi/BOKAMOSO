@@ -65,6 +65,33 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 
 
 
+
+    case 'mut': {
+      // MUT's current official admissions page states best five subjects.
+      // LO is excluded; its published points table starts at 40% (3 points).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 5) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const mutBand = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
+      for (const m of chosen.slice(0, 5)) res.counted.push({ subject: m.subject, mark: m.mark, points: mutBand(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length >= 5
+      if (chosen.length < 5) res.notes.push(`Add ${5 - chosen.length} more eligible subjects at 40% or above for MUT's five-subject score.`)
+      res.notes.push('MUT’s official admissions page uses the best five subjects and excludes Life Orientation. Faculty-specific subject thresholds, entrance tests and selection ranking still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : isAP(m.subject) ? 'Advanced Programme subject excluded' : m.mark < 40 ? 'Below the minimum scored band (40%)' : 'Outside the best five subjects' })
+      }
+      return res
+    }
+
     case 'unizulu': {
       // UNIZULU's official 2027 undergraduate brochure shows a six-subject
       // calculation, excludes LO from the example, and uses an 8-point scale.
