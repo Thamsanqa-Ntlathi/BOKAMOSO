@@ -3,14 +3,14 @@ import { readFileSync } from 'node:fs'
 const source = readFileSync(new URL('../src/data/tvet-programmes.ts', import.meta.url), 'utf8')
 const colleges = readFileSync(new URL('../src/data/tvet.ts', import.meta.url), 'utf8')
 const errors = []
-const rows = [...source.matchAll(/\{\s*id:\s*'([^']+)',([\s\S]*?)\n  \}/g)].map(([, id, body]) => ({
+const rows = [...source.matchAll(/\{\s*id: "([^"]+)",([\s\S]*?)\n  \}/g)].map(([, id, body]) => ({
   id,
-  institutionId: body.match(/institutionId:\s*'([^']+)'/)?.[1] ?? '',
-  campusId: body.match(/campusId:\s*'([^']+)'/)?.[1] ?? '',
-  sourceUrl: body.match(/sourceUrl:\s*'([^']+)'/)?.[1] ?? '',
-  qualificationType: body.match(/qualificationType:\s*'(NCV|NATED)'/)?.[1] ?? '',
-  level: body.match(/level:\s*'([^']+)'/)?.[1] ?? '',
-  intakeStatus: body.match(/intakeStatus:\s*'([^']+)'/)?.[1] ?? '',
+  institutionId: body.match(/institutionId: "([^"]+)"/)?.[1] ?? '',
+  campusId: body.match(/campusId: "([^"]+)"/)?.[1] ?? '',
+  sourceUrl: body.match(/sourceUrl: "([^"]+)"/)?.[1] ?? '',
+  qualificationType: body.match(/qualificationType: "(NCV|NATED)"/)?.[1] ?? '',
+  level: body.match(/level: "([^"]+)"/)?.[1] ?? '',
+  intakeStatus: body.match(/intakeStatus: '([^']+)'/)?.[1] ?? '',
 }))
 const unique = values => new Set(values).size === values.length
 if (!rows.length) errors.push('No TVET programme listings found')
@@ -31,5 +31,5 @@ if (errors.length) {
   errors.forEach(error => console.error(`- ${error}`))
   process.exitCode = 1
 } else {
-  console.log(`TVET programme validation passed: ${rows.length} source-linked Waterberg listings across four verified college centres; intakes remain unconfirmed.`)
+  console.log(`TVET programme validation passed: ${rows.length} source-linked Waterberg listings across four college centres; intakes remain unconfirmed.`)
 }
