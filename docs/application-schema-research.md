@@ -267,3 +267,29 @@ The prospectus describes NC(V) Level 2 access using a Grade 11 year-end report/G
 **Campus cross-check:** The DHET TVET college directory identifies Capricorn TVET College and lists Polokwane, Senwabarwana and Seshego contact points. The college prospectus also identifies Ramokgopa and maps programmes to that campus; the four campus records therefore cite the college prospectus as their primary campus evidence.
 
 **Not yet verified:** Current 2027 programme availability, current campus-by-campus intake, current application dates, programme-specific capacity and current fees.
+
+## 4. Lephalale TVET College — directory and programme evidence
+
+**Institution ID:** `lephalale-tvet-college`  
+**Directory status:** `verified`  
+**Programme/intake status:** `needs_review`; no programme listings added to the structured catalogue yet.
+
+Official sources reviewed:
+- DHET college directory: https://www.dhet.gov.za/SitePages/L.aspx
+- College website: https://leptvetcol.edu.za/
+- College-published NC(V)/NATED overview: https://leptvetcol.edu.za/uploads/Documents/DIFFERENCE%20BETWEEN%20NATED%20%26%20NCV.pdf
+- College-published National N Diploma guidance: https://leptvetcol.edu.za/uploads/APPLICATION%20NATIONAL%20DIPLOMA.pdf
+
+Evidence recorded:
+- DHET lists Lephalale TVET College and identifies Lephalale and Modimolle as campus locations. The college's website is linked from the DHET directory.
+- The college-published NC(V)/NATED overview names NC(V) offerings including Electrical Infrastructure Construction, Engineering and Related Design, Office Administration and Hospitality. It also names NATED areas including Marketing Management, Financial Management, Management Assistant, Human Resource Management, Educare, Electrical Engineering and Mechanical Engineering.
+- The college-published National N Diploma document describes national qualification and diploma processes and a broad range of specialisation areas. It is not a current programme prospectus and does not establish which courses are open at which campus for a specific intake.
+- The college's 2026 intake notice (published through its official social-media account) identifies a limited set of Level 2 NC(V) offerings and N4 engineering study at named campuses. This is historical evidence only and is not treated as a 2027 intake confirmation.
+
+Why no programme records were added:
+- The official programme overview does not map all named offerings to Lephalale versus Modimolle.
+- The historical 2026 notice does not prove current availability or a 2027 intake.
+- Third-party course directories conflict on programme names, delivery sites and whether additional occupational offerings are available.
+- BOKAMOSO requires a defensible campus-specific source and retains `intakeStatus: not_confirmed`; no campus/programme combination is inferred.
+
+Next evidence needed: a current official prospectus or programme schedule that maps each programme and level to a campus and intake year.
