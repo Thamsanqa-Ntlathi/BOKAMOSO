@@ -158,3 +158,11 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Programme admission thresholds are not inferred from general college FAQ wording. Exact programme-level requirements still need verification.
 - Added `scripts/validate-tvet-programmes.mjs` and included it in `npm run validate:data`, so the existing CI workflow checks both the institution directory and the new TVET programme catalogue.
 - Official source: https://www.waterbergcollege.co.za/study_materials.php
+
+### 13. Waterberg TVET admission-guidance research
+
+- Reviewed the college's official FAQ and recorded its broad Engineering N1, Engineering NC(V), Business Studies N4, study-choice and APS guidance in `docs/application-schema-research.md`.
+- The FAQ wording does not map all thresholds cleanly to every exact course, level and campus. It is therefore recorded as `needs_review` research evidence only and is not used to automatically approve or reject learners.
+- Documented the distinction between programme catalogue evidence and admission eligibility evidence.
+- Added a warning that the FAQ's general application dates must not be represented as a confirmed current intake calendar.
+- Official source: https://waterbergcollege.co.za/faq.php/courses.php
