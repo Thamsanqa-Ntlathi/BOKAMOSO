@@ -2437,7 +2437,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-06",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
   {
     id: "mopani-finance-economics-and-accounting-l2-phalaborwa-campus",
     institutionId: "mopani-south-east-tvet-college",
