@@ -68,9 +68,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 
 
     case 'dut': {
-      // DUT's 2027 programme leaflets use the NSC points scale; the
-      // institution's study-opportunities guidance uses six subjects,
-      // excluding Life Orientation. Programme requirements remain separate.
+      // DUT's official 2027 Study Opportunities prospectus (p. 1) gives
+      // the NSC 1–7 scale and calculates the top six 20-credit subjects,
+      // excluding Life Orientation. The separate Senior Certificate table
+      // uses a different HG/SG conversion and must not be applied to NSC marks.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const chosen: Mark[] = []
       for (const key of requiredSubjects) {
@@ -82,12 +83,12 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
         if (!chosen.includes(m)) chosen.push(m)
       }
       const dutBand = (pct: number): number =>
-        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : pct >= 20 ? 1 : 0
+        pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
       for (const m of chosen.slice(0, 6)) res.counted.push({ subject: m.subject, mark: m.mark, points: dutBand(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       res.complete = chosen.length >= 6
       if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible NSC subject mark(s) for DUT's six-subject score.`)
-      res.notes.push('DUT 2027 career leaflets prescribe programme-specific point totals and compulsory subject levels. Meeting a general points score does not guarantee selection.')
+      res.notes.push('DUT 2027 NSC scoring uses the 1–7 scale. Programme prospectus entries prescribe additional subject levels and selection rules; meeting minimum requirements does not guarantee a place.')
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : isAP(m.subject) ? 'Advanced Programme subject excluded' : 'Outside the best six subjects' })
       }
