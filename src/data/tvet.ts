@@ -36,7 +36,17 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'capricorn-seshego-campus', name: 'Seshego Campus', officialSourceUrl: 'https://capricorncollege.edu.za/wp-content/uploads/2025/04/2025-2026-Capricorn-TVET-Prospectus.pdf', verifiedAt: '2026-12-06' },
     ],
   },
-  { id: 'lephalale-tvet-college', name: "Lephalale TVET College", province: "Limpopo", directoryVerification: 'unverified' },
+  {
+    id: 'lephalale-tvet-college',
+    name: "Lephalale TVET College",
+    province: "Limpopo",
+    website: 'https://leptvetcol.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'lephalale-main-campus', name: 'Lephalale Campus', officialSourceUrl: 'https://www.dhet.gov.za/SitePages/L.aspx', verifiedAt: '2026-12-06' },
+      { id: 'lephalale-modimolle-campus', name: 'Modimolle Campus', officialSourceUrl: 'https://www.dhet.gov.za/SitePages/L.aspx', verifiedAt: '2026-12-06' },
+    ],
+  },
   { id: 'letaba-tvet-college', name: "Letaba TVET College", province: "Limpopo", directoryVerification: 'unverified' },
   { id: 'mopani-south-east-tvet-college', name: "Mopani South East TVET College", province: "Limpopo", directoryVerification: 'unverified' },
   { id: 'sekhukhune-tvet-college', name: "Sekhukhune TVET College", province: "Limpopo", directoryVerification: 'unverified' },
