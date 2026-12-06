@@ -149,6 +149,14 @@ export function evaluateProgrammeVerification(
     }
   }
 
+  const scopedSourceDates = scopedSources
+    .map((source) => parseDate(source.checkedAt))
+    .filter((date): date is Date => Boolean(date))
+
+  if (scopedSourceDates.some((date) => date.getTime() > asOf.getTime())) {
+    issues.push('A supporting source has a future verification date.')
+  }
+
   const validSourceDates = matchingSources
     .map((source) => parseDate(source.checkedAt))
     .filter((date): date is Date => Boolean(date))
@@ -166,9 +174,10 @@ export function evaluateProgrammeVerification(
     issues.push('The programme verification date predates one of its source checks.')
   }
 
-  const isStale = validSourceDates.some(
-    (date) => asOf.getTime() - date.getTime() > MAX_SOURCE_AGE_DAYS * 24 * 60 * 60 * 1000,
-  )
+  const maxAgeMs = MAX_SOURCE_AGE_DAYS * 24 * 60 * 60 * 1000
+  const isStale =
+    Boolean(lastVerifiedAt && asOf.getTime() - lastVerifiedAt.getTime() > maxAgeMs) ||
+    validSourceDates.some((date) => asOf.getTime() - date.getTime() > maxAgeMs)
 
   if (isStale) {
     issues.push('At least one supporting source has not been checked within the last 365 days.')
