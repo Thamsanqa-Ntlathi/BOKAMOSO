@@ -233,3 +233,13 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Every catalogue record retains `intakeStatus: not_confirmed`.
 - Official sources: https://www.sekhukhunetvet.edu.za/home/about-us/executive-summary.html and the four campus pages.
 
+
+
+### 20. Vhembe TVET College directory verification
+
+- Verified Vhembe TVET College's official website and added eight delivery-site records: Makwarela, Tshisimani, Mashamba, Mavhoi, Thengwe, Shingwedzi, Musina and Makhado Hospitality Centre.
+- Evidence comes from the college's official profile, campus directory, contact page and 2025 college flyer.
+- The official college-wide course page lists NC(V), NATED and utility-study programme families. Campus-specific programme transcription remains a separate task; no Vhembe programme catalogue records were added in this directory-only update.
+- Makhado is referred to as both Hospitality Centre and Satellite in different official pages; the record uses the College Profile's Makhado Hospitality Centre label and links to the profile.
+- No current intake is inferred from older prospectus pages.
+
