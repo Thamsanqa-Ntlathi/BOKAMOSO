@@ -37,7 +37,7 @@ A university is not considered verified merely because a general APS formula is 
 | Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
 | Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
 | Tshwane University of Technology (TUT) | Pending | Not verified | Not complete |
-| University of South Africa (UNISA) | Pending | Not verified | Not complete |
+| University of South Africa (UNISA) | Six recognised 20-credit subjects, NSC 1–7 scale; LO excluded | 2027 base APS formula verified; broader selection score and qualification rules remain separate | Not complete |
 | University of the Free State (UFS) | Pending | Not verified | Not complete |
 | University of Fort Hare (UFH) | Pending | Not verified | Not complete |
 | University of Limpopo (UL) | Pending | Not verified | Not complete |
@@ -172,3 +172,21 @@ Sources: [Wits 2027 Guide for Undergraduate Applicants](https://embed-rech-01.di
 - Wits catalogue rows with incomplete or grouped requirements are withheld from matching.
 - This is a partial programme audit, not a declaration that either university's entire catalogue is verified.
 
+
+
+## University of South Africa (UNISA) — 2027 base APS verification
+
+**Status: Base APS formula verified; overall selection process remains separate.**
+
+The official UNISA general admission requirements page confirms that the base APS:
+- Uses six recognised 20-credit NSC subjects.
+- Uses the NSC achievement scale from 1 to 7 (maximum 42).
+- Excludes Life Orientation because it is a 10-credit subject.
+
+BOKAMOSO now configures UNISA's **base APS** using the existing six-subject standard7 calculation. This must not be presented as UNISA's full selection score: UNISA's 2027 application information explains that its selection process can consider additional factors and that qualification-specific APS and statutory requirements still apply. Meeting a minimum does not guarantee a space.
+
+Official sources:
+- [UNISA — General admission requirements and APS calculation](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/)
+- [UNISA — 2027 application information and selection process](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Whats-new-for-2027)
+
+Checked: 6 December 2026.
