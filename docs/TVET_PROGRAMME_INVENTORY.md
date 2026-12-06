@@ -30,9 +30,11 @@ The application directory contains 50 TVET college names. This register begins t
 
 ### Lephalale TVET College
 
-**Institution identity:** Verified against the [DHET TVET links directory](https://www.dhet.gov.za/SitePages/TVETlinks.aspx?hl=en-ZA) and [DHET institutional listing](https://www.dhet.gov.za/SitePages/L.aspx). DHET lists Lephalale TVET College as a distinct Limpopo public TVET college, with contact number 014 763 2252, a Lephalale campus and a Modimolle campus. The directory lists `www.lephalalefetcollege.co.za` as its website; however, that domain currently displays a parked-domain page rather than an institutional prospectus or course catalogue. The college's identity is therefore confirmed, but programme data is **not** verified. Do not copy Waterberg programmes into this record.
+**Institution identity and campus evidence:** Verified against the [DHET TVET links directory](https://www.dhet.gov.za/SitePages/TVETlinks.aspx?hl=en-ZA) and [DHET institutional register](https://www.dhet.gov.za/SitePages/Inst_TVET1.aspx). DHET lists Lephalale TVET College as a distinct Limpopo public college and identifies Lephalale and Modimolle campuses. The DHET register supplies the central office and campus contact details. The website listed in the DHET links directory did not provide an accessible current programme catalogue during this check.
 
-**Next evidence action:** Obtain a current prospectus or programme/intake notice from DHET-linked college channels or a directly verified institutional contact. Record programme, qualification family, campus and intake year only when supported by that evidence.
+**Historical programme lead (2026 only):** The college's own [2026 intake announcement on its official LinkedIn account](https://www.linkedin.com/posts/lephalale-tvet-college_applicationsnowopen-2026applications-applynow-activity-7367096941542801408-jUwg) advertised NC(V) Office Administration Level 2 (Lephalale and Modimolle), Hospitality Level 2 (Lephalale), Engineering and Related Design—Fitting and Fabrication Level 2 (Lephalale), Electrical Infrastructure Construction Level 2 (Lephalale), and Report 191 N4 Electrical and Mechanical Engineering (Lephalale). This is a dated 2026 social-media announcement, not a current prospectus or 2027 intake notice. Retain it as a discovery lead only; do not mark these programmes as currently offered or open for 2027 without a fresh official source.
+
+**Status:** Institution and campus identity verified; programme catalogue partially evidenced historically; current programme/campus/intake matrix pending. Do not copy Waterberg programmes into this record.
 
 
 ### Capricorn TVET College
@@ -46,9 +48,13 @@ The prospectus also identifies NATED/Report 191 offerings including Business Man
 
 ### Letaba TVET College
 
-**Evidence:** [Official courses offered page](https://www.letcol.co.za/COLLEGE_COURSES) and [official college overview](https://www.letcol.co.za/).
+**Evidence:** [Official NC(V) course page](https://www.letcol.co.za/COLLEGE_NCV_COURSES), [official NATED course page](https://www.letcol.co.za/COLLEGE_NATED_COURSES), [official college homepage](https://www.letcol.co.za/), [official FAQ](https://www.letcol.co.za/COLLEGE_FREQUENTLY_ASKED_QUESTIONS), and the [DHET 2026 occupational qualifications list](https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf).
 
-The official site identifies Giyani, Maake, Modjadji and Tzaneen campuses and advertises eight NC(V) courses and ten NATED/Report 191 courses. The accessible course page exposes the programme categories and campus tabs but not the full programme names in its text extraction. Do not invent the missing programme list. Next verification action: inspect the live campus tabs or obtain the current official prospectus/registration notice.
+The current official website identifies Giyani, Maake, Modjadji and Tzaneen campuses. Its homepage advertises eight NC(V) courses and ten NATED/Report 191 courses. The NC(V) and NATED course pages expose campus tabs, but their programme content is not available in the accessible text extraction; do not infer programme names or campus allocations from the tab labels. The official FAQ explains NC(V) as Levels 2–4 and Report 191 as N1–N6, but this is qualification-system context rather than a college-specific programme list.
+
+The DHET's 2026 national occupational qualifications list includes Letaba TVET College among participating colleges for the Occupational Certificate: Bricklayer. This establishes participation in that 2026 national list only; it does not identify a delivery campus or prove a 2027 intake.
+
+**Status:** College, four campuses and programme-family counts verified; specific NC(V)/NATED programme titles and campus mappings remain unverified from accessible official material. Occupational participation is evidenced for Bricklayer in the DHET 2026 list only. Next action: obtain the official current prospectus or accessible campus-tab data and reconcile programme-by-campus and intake year.
 
 ### Mopani South East TVET College
 
