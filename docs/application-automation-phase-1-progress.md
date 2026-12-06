@@ -123,3 +123,11 @@ A source-level assertion pass against the branch files confirmed:
 ## Release status
 
 Engineering foundation only. No application portal has been integrated, no learner application has been submitted, and no production deployment has occurred.
+
+### 8. Competitive research and CI coverage
+
+- Added `docs/competitive-audit-2026-12-06.md`, comparing UniWise, TRY, Applika and CollandUni using publicly advertised capabilities.
+- The audit distinguishes advertised claims from independently verified functionality and records limitations of desk research.
+- Strategic priorities from the audit: programme-level source verification, campus-specific TVET programme depth, transparent eligibility explanations, controlled application preparation and evidence-grounded AI guidance.
+- Updated `.github/workflows/validate.yml` so pushes to `application-automation-foundation` and pull requests targeting `aps-accuracy-upgrade` trigger the quality workflow.
+- GitHub Actions run `47677920325` completed successfully on commit `566c8e2ed4681af7f0cc73e2720902156cf75c1c`: dependency installation, institution-data validation, ESLint, TypeScript check and Vite production build all passed.
