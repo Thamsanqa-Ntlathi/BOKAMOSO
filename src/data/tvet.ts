@@ -73,7 +73,19 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'mopani-hoedspruit-satellite-centre', name: 'Hoedspruit Satellite Centre', officialSourceUrl: 'https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf', verifiedAt: '2026-12-06' },
     ],
   },
-  { id: 'sekhukhune-tvet-college', name: "Sekhukhune TVET College", province: "Limpopo", directoryVerification: 'unverified' },
+  {
+    id: 'sekhukhune-tvet-college',
+    name: "Sekhukhune TVET College",
+    province: "Limpopo",
+    website: 'https://www.sekhukhunetvet.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'sekhukhune-cs-barlow-campus', name: 'CS Barlow Campus', officialSourceUrl: 'https://www.sekhukhunetvet.edu.za/campuses/cs-barlow-campus.html', verifiedAt: '2026-12-06' },
+      { id: 'sekhukhune-cn-phatudi-campus', name: 'CN Phatudi Campus', officialSourceUrl: 'https://www.sekhukhunetvet.edu.za/campuses/cn-phatudi-campus.html', verifiedAt: '2026-12-06' },
+      { id: 'sekhukhune-apel-campus', name: 'Apel Campus', officialSourceUrl: 'https://www.sekhukhunetvet.edu.za/campuses/apel-campus.html', verifiedAt: '2026-12-06' },
+      { id: 'sekhukhune-skills-development-centre', name: 'Sekhukhune Skills Development Centre', officialSourceUrl: 'https://www.sekhukhunetvet.edu.za/campuses/skills-development-centre.html', verifiedAt: '2026-12-06' }
+    ],
+  },
   { id: 'vhembe-tvet-college', name: "Vhembe TVET College", province: "Limpopo", directoryVerification: 'unverified' },
   {
     id: 'waterberg-tvet-college',
