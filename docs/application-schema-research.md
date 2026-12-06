@@ -219,3 +219,36 @@ The listed NC(V) families include Hospitality, Information Technology and Comput
 - Added `TvetProgrammeListing` as a separate data type from university admission requirements.
 - Added `scripts/validate-tvet-programmes.mjs` to check unique programme IDs, valid campus references, HTTPS source URLs, qualification levels and the unconfirmed-intake safeguard.
 - Updated `npm run validate:data` so GitHub Actions runs both the 26-university/50-college directory validator and the TVET programme validator.
+
+## 5. Waterberg TVET College — admission guidance research
+
+**Official FAQ page:** https://waterbergcollege.co.za/faq.php/courses.php  
+**Research date:** 6 December 2026  
+**Research classification:** `needs_review` for programme-level matching
+
+The college FAQ publishes the following broad guidance:
+
+- Engineering N1: Grade 12 with Mathematics and Physical Science.
+- Engineering NC(V): Grade 9, 10, 11 or 12 with Mathematics and Physical Science.
+- Business Studies N4: Grade 12.
+- The same FAQ also lists minimum APS values in a compressed paragraph: 22 for Engineering Studies N1, 26 for NC(V) Engineering Studies, 22 for Business Studies N4 and 26 for NC(V) Business Studies.
+- The FAQ says learners may select two study choices for NC(V) or Report 191 NATED.
+- It describes NC(V) as Levels 2–4 and says NATED programmes are available across several fields.
+
+### Why these rules are not yet attached to every programme
+
+The FAQ does not provide a clean course-by-course table linking each subject/APS threshold to every exact programme and level in the Study Materials catalogue. Its wording combines grade-level and APS guidance, so automatically applying the APS values to all courses could incorrectly screen out or qualify a learner.
+
+Therefore:
+- Do not treat these broad statements as universal admission rules for all 64 catalogue listings.
+- Do not use the FAQ's generic APS values as a substitute for programme-specific prospectus evidence.
+- Keep programme eligibility at `needs_review` until the college confirms the exact course, level, campus, academic year and entry criteria.
+- Recheck application opening/closing dates for each intake. The FAQ's general NC(V) dates are not a confirmed current intake calendar.
+
+### Other official evidence
+
+- The official Study Materials page groups the listed courses beneath the four delivery-centre headings: https://waterbergcollege.co.za/study_materials.php
+- The official FAQ confirms that course availability differs by campus and depends on space availability when changing campuses.
+- The college's published admission-examination requirements PDF concerns assessment/examination progression; it must not be mistaken for the entry requirements to enrol in each programme: https://www.waterbergcollege.co.za/documents/admission_requirements.pdf
+
+**Decision:** Store the broad FAQ guidance as research evidence only. Do not yet use it for automated eligibility decisions.
