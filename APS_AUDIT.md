@@ -29,7 +29,7 @@ A university is not considered verified merely because a general APS formula is 
 | University of the Western Cape (UWC) | UWC-specific weighted score | General weighted table checked against official admissions page; confirm current prospectus | Not complete |
 | Stellenbosch University | NSC aggregate average; faculty selection marks vary | General aggregate formula verified; faculty selection formulas remain separate | Not complete |
 | Cape Peninsula University of Technology (CPUT) | Three qualification-dependent percentage methods; LO excluded | 2027 methods 1–3 verified; exact method must be assigned per programme | Not complete |
-| Central University of Technology (CUT) | Pending | Not verified | Not complete |
+| Central University of Technology (CUT) | Best six on 0–8 scale plus one LO point | General NSC score verified; programme requirements and selection remain separate | Not complete |
 | Durban University of Technology (DUT) | Pending | Not verified | Not complete |
 | Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
 | Nelson Mandela University (NMU) | Pending | Not verified | Not complete |
@@ -250,5 +250,21 @@ BOKAMOSO now supports all three calculation variants. The institution-level defa
 
 Official source:
 - [CPUT 2027 Prospectus — APS calculation methods and programme tables](https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf)
+
+Checked: 6 December 2026.
+
+
+## Central University of Technology (CUT) — NSC admission points verification
+
+**Status: General NSC scoring method verified; programme audit remains incomplete.**
+
+CUT's current official Admission Points page states that the NSC score is based on the six best academic subjects and includes Life Orientation for a maximum of one additional point. The published bands are 8 points for 90–100%, 7 for 80–89%, then 6, 5, 4, 3 and 2 down to 30–39%; marks below 30% receive zero. The maximum is therefore 49. CUT generally expects at least 50% in English, but qualification-specific subject thresholds and selection requirements apply.
+
+BOKAMOSO now uses a dedicated CUT calculation: six best eligible academic subjects, excluding Life Orientation from those six, plus one LO point. It does not treat the general score as proof of eligibility for any particular programme.
+
+Official sources:
+- [CUT — Admission Points and APS calculation](https://www.cut.ac.za/admission-points-ap)
+- [CUT — Programme requirements and admission criteria](https://www.cut.ac.za/programmes-offered/)
+- [CUT — Selection tests and admission assessment](https://www.cut.ac.za/selectiontests/)
 
 Checked: 6 December 2026.
