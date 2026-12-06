@@ -69,6 +69,15 @@ Updated `scripts/validate-institution-data.mjs` to parse the new TVET record sha
 - Added detailed source notes to `docs/application-schema-research.md`, including the 2027 intake's historical deadlines. No closed 2027 cycle is presented as open.
 - These are admissions-requirement safeguards, not verified online application-form schemas. The schema registry remains empty and the submission-review lock remains in place.
 
+
+### 9. Waterberg TVET directory enrichment
+
+- Verified Waterberg TVET College's official website and four delivery sites from the college's own pages: Business Studies Centre (Mahwelereng), IT and Computer Science Centre (Mahwelereng), Engineering and Skills Training Centre (Lebowakgomo), and Thabazimbi Campus (Regorogile).
+- Added the official college website and four source-linked campus records to the TVET directory.
+- Recorded the official study-materials page's NC(V) and Report 191/NATED programme families in the research log.
+- Kept programme/intake admission rules and the online application schema at `needs_review`; older/undated FAQ thresholds are not treated as current.
+- Campus directory verification does not imply every programme is offered at every site or that any intake is currently open.
+
 ## Checks performed in this increment
 
 A source-level assertion pass against the branch files confirmed:
@@ -80,7 +89,7 @@ A source-level assertion pass against the branch files confirmed:
 - The directory validation script now recognises the new TVET record shape.
 - The application workflow module exports the expected validation, approval, freshness and transition functions.\n- The shortlist hook is connected to the learner results and all three result-card groups expose the shortlist action.
 
-**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
+**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. Confirmed Waterberg's official website and four campus records are present with source URLs. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
 
 ## Next implementation work
 
