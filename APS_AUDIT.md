@@ -34,7 +34,7 @@ A university is not considered verified merely because a general APS formula is 
 | Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
 | Nelson Mandela University (NMU) | Six-subject Applicant Score; percentage sum, LO excluded | 2027 general AS formula verified; conditional quintile bonus not yet captured in learner profile | Not complete |
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
-| Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
+| Sefako Makgatho Health Sciences University (SMU) | School-specific NSC points; 8-point conversion; LO included in several programme totals | General conversion and programme examples checked; programme audit remains incomplete | Not complete |
 | Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
 | Tshwane University of Technology (TUT) | Six-subject NSC score; LO and level-1 subjects excluded | 2027 general calculation rule verified; programme audit remains incomplete | Not complete |
 | University of South Africa (UNISA) | Six recognised 20-credit subjects, NSC 1–7 scale; LO excluded | 2027 base APS formula verified; broader selection score and qualification rules remain separate | Not complete |
@@ -354,5 +354,24 @@ BOKAMOSO now uses a dedicated WSU method to include English, another language, a
 
 Official source:
 - [WSU 2027 Undergraduate Information Brochure and Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
+
+Checked: 6 December 2026.
+
+
+## Sefako Makgatho Health Sciences University (SMU) — NSC points verification
+
+**Status: General NSC conversion checked; programme-level calculations remain distinct and incomplete.**
+
+SMU's official school admission pages publish an NSC points conversion that awards 8 points for 90–100%, 7 for 80–89%, 6 for 70–79%, 5 for 60–69%, 4 for 50–59%, 3 for 40–49%, 2 for 30–39% and 1 below 30%. Programme admission tables show that the required subject combinations and totals differ by school. Examples include Medicine, Dentistry, Pharmacy, Health Care Sciences and Science and Technology. Several school-specific tables include Life Orientation as one of the counted subjects; Medicine's preselection also uses a separate Admission Score for its four core subjects.
+
+BOKAMOSO now displays a general seven-subject estimate on the published 8-point conversion scale, including Life Orientation, and forces programme-required subjects into the selection where provided. This is not a universal SMU eligibility formula or a final selection score. Every programme must still be checked against its own official subject table, minimum levels, preselection formula, selection phases and capacity limits. The score should not be used to claim admission eligibility until that programme mapping is complete.
+
+Official sources:
+- [SMU — Medicine Undergraduate Admission Requirements](https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/)
+- [SMU — Dentistry Undergraduate Admission Requirements](https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/)
+- [SMU — Health Care Sciences Undergraduate Admission Requirements](https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/)
+- [SMU — Pharmacy Undergraduate Admission Requirements](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/)
+- [SMU — Science and Technology Undergraduate Admission Requirements](https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/)
+- [SMU — 2026/2027 Undergraduate Prospectus](https://www.smu.ac.za/students/apply/undergraduate-students/)
 
 Checked: 6 December 2026.
