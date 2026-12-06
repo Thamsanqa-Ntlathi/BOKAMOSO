@@ -33,7 +33,7 @@ A university is not considered verified merely because a general APS formula is 
 | Durban University of Technology (DUT) | Pending | Not verified | Not complete |
 | Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
 | Nelson Mandela University (NMU) | Pending | Not verified | Not complete |
-| Rhodes University | Pending | Not verified | Not complete |
+| Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
 | Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
 | Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
 | Tshwane University of Technology (TUT) | Pending | Not verified | Not complete |
@@ -188,5 +188,20 @@ BOKAMOSO now configures UNISA's **base APS** using the existing six-subject stan
 Official sources:
 - [UNISA — General admission requirements and APS calculation](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/)
 - [UNISA — 2027 application information and selection process](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Whats-new-for-2027)
+
+Checked: 6 December 2026.
+
+
+## Rhodes University — 2027 base APS verification
+
+**Status: 2027 base APS formula verified; programme audit remains incomplete.**
+
+The official 2027 undergraduate prospectus confirms that Rhodes calculates the APS by dividing each of the six selected NSC subject percentages by 10 and adding the six results (maximum 60). Life Orientation does not contribute APS points, but the prospectus requires at least Level 4 (50%) in Life Orientation for acceptance. English and programme-required subjects are included in the calculation under the university's admissions guidance.
+
+The calculator now has a dedicated Rhodes method rather than incorrectly using the standard 7-point band. It includes English and any programme-required subjects in the six, excludes Life Orientation and displays the base score out of 60. The result is not a selection guarantee: a bachelor's pass and programme-specific subject thresholds still apply, and Rhodes recommends the NBT; results may inform discretionary decisions.
+
+Official sources:
+- [Rhodes University — 2027 Undergraduate Prospectus, admission requirements, page 6](https://www.ru.ac.za/media/rhodesuniversity/content/registrar/documents/information/studentrecruitment/RU_READY_Undergraduate_Prospectus_2026_DIGITAL_A5_Landscape_24pp_18Mar2026.pdf)
+- [Rhodes University — Entry Requirements and APS guidance](https://www.ru.ac.za/admissiongateway/application/entryrequirements/)
 
 Checked: 6 December 2026.
