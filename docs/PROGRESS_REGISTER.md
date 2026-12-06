@@ -9,7 +9,7 @@ Pull request: [#1 — APS accuracy and course matching safeguards](https://githu
 
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
-| 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | Prioritise the four entries explicitly marked pending in the university summary, then verify implementation against official source evidence |
+| 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | Prioritise the five entries explicitly marked pending in the university summary, then verify implementation against official source evidence |
 | 2 | TVET programme coverage | Directory contains 50 public colleges; programme-level coverage remains to be expanded and verified | Build a college-by-college programme inventory from official college sources |
 | 3 | University programme requirements | Course data exists; full institution-specific requirements are not yet complete | Work through all 26 universities, recording programme, campus, subjects, selection rules, intake year and sources |
 | 4 | Release quality | PR #1 has 17 changed files; latest inspected head `b6d91785` passed the validation workflow (run #158) | Inspect the latest Actions run and require validation on the current head |
