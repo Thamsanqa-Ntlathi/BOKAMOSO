@@ -244,3 +244,18 @@ export interface InstitutionProgramme {
   verificationStatus: VerificationStatus
   lastVerifiedAt?: string
 }
+
+/** Officially listed TVET offering; this is not proof of a live intake or admission eligibility. */
+export interface TvetProgrammeListing {
+  id: string
+  institutionId: string
+  campusId: string
+  officialTitle: string
+  qualificationType: 'NCV' | 'NATED'
+  level: string
+  sourceUrl: string
+  sourceTitle: string
+  lastCheckedAt: string
+  listingStatus: 'officially_listed'
+  intakeStatus: 'not_confirmed'
+}
