@@ -26,20 +26,21 @@ export default function UctMbchbChecker({ profile }: Props) {
   const [redressCategory, setRedressCategory] = useState<UctRedressCategory | ''>('')
   const [redressConfirmed, setRedressConfirmed] = useState(false)
 
+  const hasNbtPercentages = academicLiteracy.trim() !== '' && quantitativeLiteracy.trim() !== '' && nbtMathematics.trim() !== ''
   const score = useMemo(() => calculateUctFacultyScore(
     UNIVERSITY_MAP.uct,
     profile,
     'health-sciences',
     ['maths', 'physical-sciences'],
     {
-      nbt: {
+      ...(hasNbtPercentages ? { nbt: {
         academicLiteracy: Number(academicLiteracy),
         quantitativeLiteracy: Number(quantitativeLiteracy),
         mathematics: Number(nbtMathematics),
-      },
+      } } : {}),
       ...(factor.trim() !== '' ? { disadvantageFactor: Number(factor) } : {}),
     },
-  ), [profile, academicLiteracy, quantitativeLiteracy, nbtMathematics, factor])
+  ), [profile, academicLiteracy, quantitativeLiteracy, nbtMathematics, factor, hasNbtPercentages])
 
   const result = useMemo(() => evaluateUct2027Mbchb({
     profile,
