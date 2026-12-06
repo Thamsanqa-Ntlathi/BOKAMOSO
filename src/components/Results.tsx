@@ -4,6 +4,7 @@ import { UNIVERSITY_MAP } from '@/data/universities'
 import { matricPassType, computeAps } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
+import UctMbchbChecker from '@/components/UctMbchbChecker'
 
 interface Props {
   profile: LearnerProfile
@@ -256,6 +257,7 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
           const incomplete = matches.filter((m) => m.status === 'incomplete')
           return (
             <div key={uni.id} className="mt-12">
+              {uni.id === 'uct' && <UctMbchbChecker profile={profile} />}
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
