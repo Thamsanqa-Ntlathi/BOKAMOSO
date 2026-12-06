@@ -183,3 +183,39 @@ Implementation in `src/lib/uct-scoring.ts`:
 - Does not determine programme-specific eligibility, NBT proficiency, portfolio outcomes or offers. Existing UCT programme entries stay `needsVerification` and the helper is not yet connected to result cards.
 
 The UCT disadvantage factor is based on information about the applicant's school and family and is determined through UCT's process. BOKAMOSO should not collect or infer this sensitive contextual information merely to produce a preliminary score. A learner may enter the factor only if they already have an official result and choose to use it.
+
+## 4. Waterberg TVET College — campus-linked programme catalogue
+
+**Institution ID:** `waterberg-tvet-college`  
+**Source checked:** 6 December 2026  
+**Research status:** `officially_listed` — the college's official Study Materials page groups NC(V) and NATED course levels beneath four training-centre headings.
+
+Official source:
+- Study Materials / programme list: https://www.waterbergcollege.co.za/study_materials.php
+- College FAQ and general entry guidance: https://www.waterbergcollege.co.za/faq.php
+- Engineering and Skills Training Centre description: https://waterbergcollege.co.za/engineering.php/index.php
+
+### Catalogue records added
+
+The new `src/data/tvet-programmes.ts` file contains 64 campus-linked level listings under the four official centre records already represented in `src/data/tvet.ts`:
+
+- IT and Computer Science Centre (Mahwelereng)
+- Business Studies Centre (Mahwelereng)
+- Engineering and Skills Training Centre (Lebowakgomo)
+- Thabazimbi Campus (Regorogile)
+
+The listed NC(V) families include Hospitality, Information Technology and Computer Science, Primary Agriculture, Tourism, Finance, Economics and Accounting, Office Administration, Primary Health, Safety in Society, Civil Engineering and Building Construction, Electrical Infrastructure Construction, Engineering and Related Design, and Education and Development. The listed NATED families include Tourism, Business Management, Management Assistant, Civil Engineering and Millwright.
+
+### Important limits
+
+- These records represent courses and levels displayed on the college's official Study Materials page when checked. They do not prove that every level is open for the next intake.
+- Each record is deliberately marked `intakeStatus: 'not_confirmed'`.
+- The page does not supply a complete programme-specific admission schema for every listed level. No universal APS threshold or subject requirement has been inferred.
+- Waterberg's FAQ contains general entry guidance for broad study categories, but those statements are not automatically attached to every course-level record. Programme-specific eligibility must remain pending until the exact requirement is sourced.
+- Current application dates and campus-level intake availability must be checked with the college for the relevant cycle.
+
+### Validation
+
+- Added `TvetProgrammeListing` as a separate data type from university admission requirements.
+- Added `scripts/validate-tvet-programmes.mjs` to check unique programme IDs, valid campus references, HTTPS source URLs, qualification levels and the unconfirmed-intake safeguard.
+- Updated `npm run validate:data` so GitHub Actions runs both the 26-university/50-college directory validator and the TVET programme validator.
