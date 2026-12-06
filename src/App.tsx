@@ -8,11 +8,13 @@ import ChatDrawer from '@/components/ChatDrawer'
 import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { useApplicationShortlist } from '@/hooks/useApplicationShortlist'
+import { useApplicationDrafts } from '@/hooks/useApplicationDrafts'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
 export default function App() {
   const { profile, update, reset } = useProfile()
   const { programmeIds, toggleProgramme, removeProgramme } = useApplicationShortlist()
+  const { drafts, createDraft, removeDraft } = useApplicationDrafts()
   const [selected, setSelected] = useState<string[]>(['uct', 'wits', 'up', 'uj'])
   const [chatOpen, setChatOpen] = useState(false)
   const [showResults, setShowResults] = useState(false)
@@ -80,7 +82,7 @@ export default function App() {
             shortlistedProgrammeIds={programmeIds}
             onToggleShortlist={toggleProgramme}
           />
-          <ApplicationShortlist programmeIds={programmeIds} onRemove={removeProgramme} />
+          <ApplicationShortlist programmeIds={programmeIds} drafts={drafts} onRemove={removeProgramme} onCreateDraft={createDraft} onRemoveDraft={removeDraft} />
         </>
       )}
       <TvetSection />
