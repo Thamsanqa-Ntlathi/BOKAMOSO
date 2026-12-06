@@ -38,6 +38,13 @@ Updated `scripts/validate-institution-data.mjs` to parse the new TVET record sha
 - Added a shortlist view with official university handoff links and clear wording that a shortlist is not an application or admission offer.
 - No identity documents or sensitive learner data are stored by this shortlist feature.
 
+### 6. Local application-preparation drafts
+- Added `useApplicationDrafts` with local persistence for draft metadata and a generated local learner key.
+- Learners can create a preparation draft from a shortlisted university programme, see its institution and target intake year, and delete it.
+- The application workspace remains visible after a page refresh when a shortlist or draft exists.
+- Drafts are explicitly labelled **Not submitted**; institution-specific fields and document requirements remain unverified until sourced from the institution.
+- No uploaded document contents, portal credentials, or payment details are stored.
+
 ## Checks performed in this increment
 
 A source-level assertion pass against the branch files confirmed:
@@ -53,8 +60,8 @@ A source-level assertion pass against the branch files confirmed:
 
 ## Next implementation work
 
-1. Add a tested learner-facing application preparation/review screen.
-2. Connect the application draft model to persistent storage using the repository's existing architecture.
+1. Build the editable application preparation/review screen and connect only institution-verified fields and requirements.
+2. Add explicit learner review and per-draft approval UI; any edit must invalidate prior approval.
 3. Add source-backed campus and programme records for TVET colleges and expand university programme coverage.
 4. Add application event persistence and deadline/status notifications.
 5. Start a portal integration feasibility register; do not automate a portal until its permission and technical constraints are verified.
