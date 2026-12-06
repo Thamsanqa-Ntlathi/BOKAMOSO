@@ -197,3 +197,50 @@ export interface ApplicationRecord {
   institutionalReference?: string
   events: ApplicationEvent[]
 }
+
+
+export type InstitutionType = 'university' | 'tvet'
+export type VerificationStatus = 'unverified' | 'verified' | 'needs_review'
+
+export interface OfficialSourceRecord {
+  id: string
+  institutionId: string
+  programmeId?: string
+  sourceType: 'official_prospectus' | 'official_admissions_page' | 'official_application_portal'
+  sourceUrl: string
+  documentTitle?: string
+  pageOrSection?: string
+  effectiveAcademicYear: number
+  checkedAt: string
+  verificationStatus: VerificationStatus
+  verificationNotes?: string
+}
+
+export interface AdmissionRequirement {
+  id: string
+  description: string
+  /** Use only when the institution publishes a programme-specific APS threshold. */
+  minimumAps?: number
+  apsMethodId?: string
+  subjectRequirements: SubjectRequirement[]
+  additionalSelectionRequirements: string[]
+  sourceRecordId: string
+  verificationStatus: VerificationStatus
+}
+
+export interface InstitutionProgramme {
+  id: string
+  institutionId: string
+  institutionType: InstitutionType
+  campusId?: string
+  officialTitle: string
+  qualificationType: string
+  fieldOfStudy: string
+  academicYear: number
+  applicationOpenDate?: string
+  applicationDeadline?: string
+  officialProgrammeUrl: string
+  requirements: AdmissionRequirement[]
+  verificationStatus: VerificationStatus
+  lastVerifiedAt?: string
+}
