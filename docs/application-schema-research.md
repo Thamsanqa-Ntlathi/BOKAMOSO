@@ -316,3 +316,36 @@ Why no programme records were added:
 - Third-party course lists are not used as substitutes for a current official campus schedule.
 
 Next evidence needed: a current official prospectus or campus programme schedule identifying each qualification, level, delivery campus and intake year.
+
+
+## 6. Mopani South East TVET College — directory and 2026/2027 catalogue (6 December 2026)
+
+**Institution ID:** `mopani-south-east-tvet-college`  
+**Directory status:** `verified`  
+**Programme evidence:** 51 campus-linked NC(V) and NATED level listings transcribed from the college's official 2026/2027 prospectus. Intake remains `not_confirmed`.
+
+**Primary official source:** [Mopani TVET College 2026/2027 Prospectus](https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf)  
+**Official website:** https://mopanicollege.edu.za/
+
+The prospectus identifies four programme delivery sites:
+- Phalaborwa Campus — NC(V) Business Studies and NATED business programmes.
+- Sir Val Duncan Campus — NC(V), NATED Engineering Studies and occupational engineering programmes.
+- Mošate Hotel School — occupational hospitality programmes.
+- Hoedspruit Satellite Centre — occupational hospitality programmes.
+
+The catalogue currently transcribes:
+- 15 Phalaborwa NC(V) programme-level listings (five programmes, Levels 2–4).
+- 12 Phalaborwa NATED listings (six business programmes, N5–N6).
+- 15 Sir Val Duncan NC(V) listings (five programmes, Levels 2–4).
+- 9 Sir Val Duncan NATED Engineering listings (three programmes, N4–N6).
+
+**Important prospectus qualification:** The college prospectus states that Business Studies N4 is being phased out and is not offered to new students in 2026; the catalogue therefore records only N5–N6 for the six business programmes. The prospectus documents engineering N4–N6 progression separately. These records show what the 2026/2027 prospectus lists, not a confirmed live intake or remaining seat availability.
+
+**Not yet represented in the structured catalogue:** Occupational qualifications at Phalaborwa, Sir Val Duncan, Mošate and Hoedspruit. The current `TvetProgrammeListing` type supports NC(V) and NATED only. The official prospectus and occupational-programmes page list these qualifications, but they require a deliberate schema extension for occupational qualification type and NQF level before adding them; they have not been forced into the NC(V)/NATED categories.
+
+**Admissions note:** The prospectus contains separate programme/family admission guidance. It must be modelled at the exact programme and level before BOKAMOSO uses it for automated eligibility. No generic APS or subject threshold has been inferred from the catalogue.
+
+Official evidence:
+- Prospectus: https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf
+- Official occupational programme page: https://mopanicollege.edu.za/occupational-programmes/
+- Official campus/about page: https://mopanicollege.edu.za/test/about-mopani/
