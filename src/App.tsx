@@ -73,17 +73,23 @@ export default function App() {
         onComplete={finishWizard}
       />
       {showResults && (
-        <>
-          <Results
-            profile={profile}
-            selected={selected}
-            onChat={() => setChatOpen(true)}
-            onEdit={() => scrollTo('wizard')}
-            shortlistedProgrammeIds={programmeIds}
-            onToggleShortlist={toggleProgramme}
-          />
-          <ApplicationShortlist programmeIds={programmeIds} drafts={drafts} onRemove={removeProgramme} onCreateDraft={createDraft} onRemoveDraft={removeDraft} />
-        </>
+        <Results
+          profile={profile}
+          selected={selected}
+          onChat={() => setChatOpen(true)}
+          onEdit={() => scrollTo('wizard')}
+          shortlistedProgrammeIds={programmeIds}
+          onToggleShortlist={toggleProgramme}
+        />
+      )}
+      {(showResults || programmeIds.length > 0 || drafts.length > 0) && (
+        <ApplicationShortlist
+          programmeIds={programmeIds}
+          drafts={drafts}
+          onRemove={removeProgramme}
+          onCreateDraft={createDraft}
+          onRemoveDraft={removeDraft}
+        />
       )}
       <TvetSection />
       <Footer onChat={() => setChatOpen(true)} />
