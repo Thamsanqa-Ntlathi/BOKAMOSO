@@ -60,7 +60,19 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'letaba-tzaneen-campus', name: 'Tzaneen Campus', officialSourceUrl: 'https://www.letcol.co.za/ABOUT_US', verifiedAt: '2026-12-06' },
     ],
   },
-  { id: 'mopani-south-east-tvet-college', name: "Mopani South East TVET College", province: "Limpopo", directoryVerification: 'unverified' },
+  {
+    id: 'mopani-south-east-tvet-college',
+    name: "Mopani South East TVET College",
+    province: "Limpopo",
+    website: 'https://mopanicollege.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'mopani-phalaborwa-campus', name: 'Phalaborwa Campus', officialSourceUrl: 'https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf', verifiedAt: '2026-12-06' },
+      { id: 'mopani-sir-val-duncan-campus', name: 'Sir Val Duncan Campus', officialSourceUrl: 'https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf', verifiedAt: '2026-12-06' },
+      { id: 'mopani-mosate-hotel-school', name: 'Mošate Hotel School', officialSourceUrl: 'https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf', verifiedAt: '2026-12-06' },
+      { id: 'mopani-hoedspruit-satellite-centre', name: 'Hoedspruit Satellite Centre', officialSourceUrl: 'https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf', verifiedAt: '2026-12-06' },
+    ],
+  },
   { id: 'sekhukhune-tvet-college', name: "Sekhukhune TVET College", province: "Limpopo", directoryVerification: 'unverified' },
   { id: 'vhembe-tvet-college', name: "Vhembe TVET College", province: "Limpopo", directoryVerification: 'unverified' },
   {
