@@ -251,7 +251,7 @@ export interface TvetProgrammeListing {
   institutionId: string
   campusId: string
   officialTitle: string
-  qualificationType: 'NCV' | 'NATED'
+  qualificationType: 'NCV' | 'NATED' | 'OCCUPATIONAL'
   level: string
   sourceUrl: string
   sourceTitle: string
