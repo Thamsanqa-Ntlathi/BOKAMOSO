@@ -32,6 +32,12 @@ Added stable internal IDs to all 50 TVET college directory entries. Each record 
 ### 4. Directory validation maintenance
 Updated `scripts/validate-institution-data.mjs` to parse the new TVET record shape and check unique TVET IDs as well as unique names.
 
+### 5. First learner-facing Option A feature
+- Added a local, persistent programme shortlist using programme IDs only.
+- Added shortlist/remove actions to all three university course-match groups (meets minimum, near minimum and more information needed).
+- Added a shortlist view with official university handoff links and clear wording that a shortlist is not an application or admission offer.
+- No identity documents or sensitive learner data are stored by this shortlist feature.
+
 ## Checks performed in this increment
 
 A source-level assertion pass against the branch files confirmed:
@@ -41,7 +47,7 @@ A source-level assertion pass against the branch files confirmed:
 - Unique TVET IDs and names.
 - All nine provinces represented in the TVET directory.
 - The directory validation script now recognises the new TVET record shape.
-- The application workflow module exports the expected validation, approval, freshness and transition functions.
+- The application workflow module exports the expected validation, approval, freshness and transition functions.\n- The shortlist hook is connected to the learner results and all three result-card groups expose the shortlist action.
 
 **Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
 
