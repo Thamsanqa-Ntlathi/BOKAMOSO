@@ -18,7 +18,7 @@ const rows = [...programmeSource.matchAll(/\{\s*id: "([^"]+)",([\s\S]*?)\n  \}/g
   institutionId: body.match(/institutionId: "([^"]+)"/)?.[1] ?? '',
   campusId: body.match(/campusId: "([^"]+)"/)?.[1] ?? '',
   officialTitle: body.match(/officialTitle: "([^"]+)"/)?.[1] ?? '',
-  qualificationType: body.match(/qualificationType: "(NCV|NATED)"/)?.[1] ?? '',
+  qualificationType: body.match(/qualificationType: "(NCV|NATED|OCCUPATIONAL)"/)?.[1] ?? '',
   level: body.match(/level: "([^"]+)"/)?.[1] ?? '',
   sourceUrl: body.match(/sourceUrl: "([^"]+)"/)?.[1] ?? '',
   sourceTitle: body.match(/sourceTitle: "([^"]+)"/)?.[1] ?? '',
