@@ -208,6 +208,83 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'cput':
+    case 'cput2':
+    case 'cput3': {
+      // CPUT publishes three distinct APS methods. Programme data must select
+      // the correct variant; the institution default is Method 1 only.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.find((m) => isEnglish(m.subject))
+      const maths = pool.find((m) => m.subject === 'maths')
+      const science = pool.find((m) => m.subject === 'physical-sciences')
+      const accounting = pool.find((m) => m.subject === 'accounting')
+      const chosen: Mark[] = []
+      const weighted: { subject: string; mark: number; weight: number }[] = []
+      const add = (m: Mark | undefined, weight = 1) => {
+        if (!m || weighted.some((item) => item.subject === m.subject)) return
+        weighted.push({ subject: m.subject, mark: m.mark, weight })
+        chosen.push(m)
+      }
+
+      if (uni.method === 'cput2') {
+        add(english)
+        add(maths, 2)
+        add(science, 2)
+        for (const m of pool) {
+          if (weighted.length >= 4) break
+          add(m)
+        }
+        res.max = 60
+      } else if (uni.method === 'cput3') {
+        add(english)
+        add(maths, 2)
+        add(accounting, 2)
+        for (const m of pool) {
+          if (weighted.length >= 6) break
+          add(m)
+        }
+        res.max = 80
+      } else {
+        add(english)
+        for (const key of requiredSubjects) add(pool.find((m) => m.subject === key))
+        for (const m of pool) {
+          if (weighted.length >= 6) break
+          add(m)
+        }
+        res.max = 60
+      }
+
+      for (const item of weighted) {
+        res.counted.push({ subject: item.subject, mark: item.mark, points: item.mark * item.weight / 10 })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      const requiredPresent = uni.method === 'cput2'
+        ? Boolean(english && maths && science && weighted.length === 4)
+        : uni.method === 'cput3'
+          ? Boolean(english && maths && accounting && weighted.length === 6)
+          : Boolean(english && weighted.length === 6)
+      res.complete = requiredPresent
+      if (!english) res.notes.push('Add English; all three CPUT APS methods include English.')
+      if (uni.method === 'cput2' && !maths) res.notes.push('CPUT Method 2 requires Mathematics.')
+      if (uni.method === 'cput2' && !science) res.notes.push('CPUT Method 2 requires Physical Sciences.')
+      if (uni.method === 'cput3' && !maths) res.notes.push('CPUT Method 3 requires Mathematics.')
+      if (uni.method === 'cput3' && !accounting) res.notes.push('CPUT Method 3 requires Accounting.')
+      if (weighted.length < (uni.method === 'cput2' ? 4 : 6)) {
+        res.notes.push(`Add ${(uni.method === 'cput2' ? 4 : 6) - weighted.length} more eligible subject mark(s) to calculate this CPUT APS method.`)
+      }
+      res.notes.push(
+        uni.method === 'cput2'
+          ? 'CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and the next best subject; Life Orientation is excluded.'
+          : uni.method === 'cput3'
+            ? 'CPUT Method 3 doubles Mathematics and Accounting, then adds English and the three next best subjects; Life Orientation is excluded.'
+            : 'CPUT Method 1 uses the six highest eligible subject percentages, including English and any programme-required subjects, divided by 10; Life Orientation is excluded. Check the qualification prospectus to confirm the correct method.'
+      )
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : 'Outside this CPUT method calculation' })
+      }
+      return res
+    }
+
     case 'rhodes': {
       // Rhodes 2027: six best NSC subjects, with English and programme-required
       // subjects included; Life Orientation is excluded from points.
