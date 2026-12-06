@@ -45,7 +45,7 @@ A university is not considered verified merely because a general APS formula is 
 | University of Venda (UNIVEN) | Pending | Not verified | Not complete |
 | University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
 | Vaal University of Technology (VUT) | Up to six subjects; LO excluded; 3–8 points from 40% | 2027 programme tables verified; general score implementation provisional below 40% | Not complete |
-| Walter Sisulu University (WSU) | Pending | Not verified | Not complete |
+| Walter Sisulu University (WSU) | Two languages plus four other subjects; 8-point scale; LO excluded | 2027 general APS conversion and subject grouping verified; programme audit remains incomplete | Not complete |
 
 ## University of Johannesburg (UJ)
 
@@ -336,5 +336,23 @@ The official programme tables do not provide one consolidated statement of the b
 
 Official source:
 - [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf)
+
+Checked: 6 December 2026.
+
+
+## Walter Sisulu University (WSU) — 2027 APS verification
+
+**Status: General APS formula verified; programme audit remains incomplete.**
+
+The official 2027 Undergraduate Information Brochure states that WSU calculates APS from six subjects excluding Life Orientation. The six are divided into:
+- Two language subjects (Home Language and First Additional Language), including English and one other language.
+- Four other subjects, with programme-required subjects included in this group.
+
+The NSC points table awards 8 for 90–100%, 7 for 80–89%, 6 for 70–79%, 5 for 60–69%, 4 for 50–59%, 3 for 40–49%, 2 for 30–39% and 1 for 0–29%. The theoretical maximum is 48.
+
+BOKAMOSO now uses a dedicated WSU method to include English, another language, and four additional eligible subjects while excluding Life Orientation. Exact programme APS minimums, compulsory subject levels and selection requirements still need to be checked qualification by qualification.
+
+Official source:
+- [WSU 2027 Undergraduate Information Brochure and Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
 
 Checked: 6 December 2026.
