@@ -2,7 +2,7 @@
 
 Last repository inspection: 2026-12-06 (Africa/Johannesburg)  
 Working branch: `aps-accuracy-upgrade`  
-Latest repository head: `8c83132c7078240013f201c43a75d25fab8407a4` (validation pending)  
+Latest repository head: `38f162e2ad10b41c478e365a8b163c5bc443a37d` (validation pending)  
 Pull request: [#1 — APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1) (open, draft; not merged)
 
 ## Priority queue
@@ -10,7 +10,7 @@ Pull request: [#1 — APS accuracy and course matching safeguards](https://githu
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
 | 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | The 26-university register now records current general-method evidence and caveats. MUT remains pending: its current official page confirms best five and the points matrix but does not settle LO treatment, while older official rules differ on subject count. UMP's seven-subject formula with LO halved is verified for the BEd Foundation Phase programme only; do not generalise it to every qualification without matching programme evidence. Next: retain these safeguards and proceed with the TVET programme inventory |
-| 2 | TVET programme coverage | Directory contains 50 college entries; official-source programme inventory covers seven Limpopo colleges and initial programme discovery across all eight Gauteng colleges; Gauteng campus/intake QA is now underway | CJC programme-to-campus catalogue and Westcol's 2025-approved programme-specific admission policy have now been captured in greater detail. Continue current campus/intake reconciliation across all eight Gauteng colleges and resolve Limpopo evidence gaps |
+| 2 | TVET programme coverage | Directory contains 50 college entries; official-source programme inventory covers seven Limpopo colleges and initial programme discovery across all eight Gauteng colleges; Gauteng campus/intake QA is now underway | CJC programme-to-campus catalogue and Westcol's programme-specific admission policy are captured. Further QA added EEC's dated 2020 admission policy (historical; revalidation required), EWC's programme-level campus/duration/level catalogue, SWGC's Council admissions policy and detailed entry rules, plus refreshed TNC/TSC/Sedibeng intake and subject rules. Continue remaining Gauteng campus/intake reconciliation and resolve Limpopo evidence gaps |
 | 3 | University programme requirements | Course data exists; full institution-specific requirements are not yet complete | Work through all 26 universities, recording programme, campus, subjects, selection rules, intake year and sources |
 | 4 | Release quality | PR #1 currently has 21 changed files. Latest fully validated PR head `2258e3211c0b833dcf56cfa40640ec7483011754` passed push run #195 and pull-request run #196; later QA commits pending | Inspect the latest Actions run and require validation on the current head |
 
