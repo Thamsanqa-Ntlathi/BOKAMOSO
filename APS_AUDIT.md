@@ -509,6 +509,14 @@ Checked: 6 December 2026.
 
 ## DUT 2027 APS implementation
 
-DUT is now configured for six NSC subjects excluding Life Orientation, on the standard NSC achievement-level points scale (maximum 42). The 2027 DUT application guidance directs applicants to programme-specific career leaflets for compulsory subjects and points; this general calculator must not be interpreted as a universal programme eligibility decision.
+DUT is now configured for six NSC subjects excluding Life Orientation, on the published 8-point percentage scale (maximum 48). The 2027 DUT application guidance directs applicants to programme-specific career leaflets for compulsory subjects and points; this general calculator must not be interpreted as a universal programme eligibility decision.
 
 Checked: 6 December 2026.
+
+
+### DUT scale correction — 6 December 2026
+
+The 2027 DUT career leaflet for Bachelor of the Built Environment in Construction Studies explicitly shows the 8-point NSC conversion: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4, 40–49% = 3, 30–39% = 2, and 20–29% = 1. The DUT general method now uses the same 8-point scale for six eligible subjects, maximum 48, rather than the previously configured 7-point scale.
+
+Source:
+- [DUT 2027 BBE Construction Studies career leaflet](https://www.dut.ac.za/wp-content/uploads/career_leaflets/EBE%20Building.pdf)
