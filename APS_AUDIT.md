@@ -35,14 +35,14 @@ A university is not considered verified merely because a general APS formula is 
 | Nelson Mandela University (NMU) | Six-subject Applicant Score; percentage sum, LO excluded | 2027 general AS formula verified; conditional quintile bonus not yet captured in learner profile | Not complete |
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
 | Sefako Makgatho Health Sciences University (SMU) | School-specific NSC points; 8-point conversion; LO included in several programme totals | General conversion and programme examples checked; programme audit remains incomplete | Not complete |
-| Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
+| Sol Plaatje University (SPU) | Six best subjects plus Mathematics, Home Language and LO additions | 2027 prospectus scoring table checked; programme audit remains incomplete | Not complete |
 | Tshwane University of Technology (TUT) | Six-subject NSC score; LO and level-1 subjects excluded | 2027 general calculation rule verified; programme audit remains incomplete | Not complete |
 | University of South Africa (UNISA) | Six recognised 20-credit subjects, NSC 1–7 scale; LO excluded | 2027 base APS formula verified; broader selection score and qualification rules remain separate | Not complete |
 | University of the Free State (UFS) | Six academic subjects; 8-point top band; LO adds one point from 60% | 2027 AP formula verified; programme-specific requirements and merit selection remain separate | Not complete |
 | University of Fort Hare (UFH) | Pending | Not verified | Not complete |
 | University of Limpopo (UL) | Six recognised 20-credit subjects on the 1–7 scale; LO excluded | 2027 base APS formula verified; programme-specific subject rules remain separate | Not complete |
 | University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
-| University of Venda (UNIVEN) | Pending | Not verified | Not complete |
+| University of Venda (UNIVEN) | Up to seven subjects; percentage divided by 10; LO excluded | 2027 prospectus general formula verified; programme audit remains incomplete | Not complete |
 | University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
 | Vaal University of Technology (VUT) | Up to six subjects; LO excluded; 3–8 points from 40% | 2027 programme tables verified; general score implementation provisional below 40% | Not complete |
 | Walter Sisulu University (WSU) | Two languages plus four other subjects; 8-point scale; LO excluded | 2027 general APS conversion and subject grouping verified; programme audit remains incomplete | Not complete |
@@ -373,5 +373,35 @@ Official sources:
 - [SMU — Pharmacy Undergraduate Admission Requirements](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/)
 - [SMU — Science and Technology Undergraduate Admission Requirements](https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/)
 - [SMU — 2026/2027 Undergraduate Prospectus](https://www.smu.ac.za/students/apply/undergraduate-students/)
+
+Checked: 6 December 2026.
+
+
+## Sol Plaatje University (SPU) — 2027 APS verification
+
+**Status: General scoring table verified; programme audit remains incomplete.**
+
+The 2027 undergraduate prospectus specifies a six-subject NSC points score and additional contributions for Mathematics, an official-language Home Language and Life Orientation. The base score table awards 8 points for 90–100%, 7 for 80–89%, 6 for 70–79%, 5 for 60–69%, 4 for 50–59%, 3 for 40–49%, 2 for 30–39% and 1 below 30%. Mathematics and an official-language Home Language each receive +2 from 60% and +1 at 50–59%; Life Orientation adds 4 points at 90–100%, 3 at 80–89%, 2 at 60–79% and 1 at 50–59%. The theoretical maximum is 56.
+
+BOKAMOSO now uses the six highest eligible academic subjects, applies the published subject bonuses and counts the separate LO contribution. The prospectus requires English HL at Level 4 or English FAL at Level 5 for all programmes; each programme has additional requirements and selection criteria that still need mapping.
+
+Official prospectus source (2027):
+- [SPU Undergraduate Prospectus 2027](https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf)
+
+Official application information:
+- [SPU — How to Apply](https://www.spu.ac.za/index.php/how-to-apply/)
+
+Checked: 6 December 2026.
+
+## University of Venda (UNIVEN) — 2027 APS verification
+
+**Status: General scoring formula verified; programme audit remains incomplete.**
+
+The official 2027 undergraduate prospectus states that Life Orientation is excluded, subjects below 40% are not included, and where an applicant has more than seven subjects only the seven highest marks are used. Its scoring table converts percentage results to a decimal point score on a 0–10 per-subject scale (for example, 65% = 6.5 points), giving a theoretical maximum of 70. This differs from older faculty documents that describe a six-subject calculation; the current 2027 institution-wide prospectus is used for the general calculator.
+
+BOKAMOSO now calculates up to seven eligible subjects using percentage ÷ 10, excludes Life Orientation and marks below 40%, and keeps programme-specific subject thresholds separate. Meeting the general score does not guarantee admission.
+
+Official source:
+- [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
 
 Checked: 6 December 2026.
