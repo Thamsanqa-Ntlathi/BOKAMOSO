@@ -88,6 +88,7 @@ export default function App() {
           drafts={drafts}
           onRemove={removeProgramme}
           onCreateDraft={createDraft}
+          onUpdateDraft={updateDraft}
           onRemoveDraft={removeDraft}
         />
       )}
