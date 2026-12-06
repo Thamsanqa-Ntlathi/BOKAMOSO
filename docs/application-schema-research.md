@@ -341,7 +341,7 @@ The catalogue currently transcribes:
 
 **Important prospectus qualification:** The college prospectus states that Business Studies N4 is being phased out and is not offered to new students in 2026; the catalogue therefore records only N5–N6 for the six business programmes. The prospectus documents engineering N4–N6 progression separately. These records show what the 2026/2027 prospectus lists, not a confirmed live intake or remaining seat availability.
 
-**Not yet represented in the structured catalogue:** Occupational qualifications at Phalaborwa, Sir Val Duncan, Mošate and Hoedspruit. The current `TvetProgrammeListing` type supports NC(V) and NATED only. The official prospectus and occupational-programmes page list these qualifications, but they require a deliberate schema extension for occupational qualification type and NQF level before adding them; they have not been forced into the NC(V)/NATED categories.
+**Occupational catalogue extension:** Extended `TvetProgrammeListing` to support `OCCUPATIONAL` records with explicit NQF levels, and updated the validator accordingly. Added 20 campus-specific occupational qualification listings: six Phalaborwa, ten Sir Val Duncan, two Mošate Hotel School and two Hoedspruit. Levels are taken from the prospectus qualification tables. All remain officially listed with intake unconfirmed.
 
 **Admissions note:** The prospectus contains separate programme/family admission guidance. It must be modelled at the exact programme and level before BOKAMOSO uses it for automated eligibility. No generic APS or subject threshold has been inferred from the catalogue.
 
@@ -349,3 +349,6 @@ Official evidence:
 - Prospectus: https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf
 - Official occupational programme page: https://mopanicollege.edu.za/occupational-programmes/
 - Official campus/about page: https://mopanicollege.edu.za/test/about-mopani/
+
+
+The college's official occupational-programmes page separately confirms the campus groupings. The structured catalogue now includes these listings without conflating occupational certificates with NC(V) or NATED qualifications: https://mopanicollege.edu.za/occupational-programmes/.
