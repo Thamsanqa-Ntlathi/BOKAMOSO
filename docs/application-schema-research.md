@@ -109,6 +109,38 @@ The existing BOKAMOSO records `uct-physio`, `uct-ot`, `uct-audiology` and `uct-s
 
 The prospectus verifies academic criteria, not the complete dynamic set of online form fields for each applicant category. The application procedure and applicant status affect supporting documents and subsequent steps. Until the current online form's exact fields and conditional document rules can be authoritatively mapped, do not add a UCT record to `VERIFIED_APPLICATION_SCHEMAS`. Do not collect applicant identity numbers, passwords, payment details or private documents in BOKAMOSO's local notes.
 
+
+## 4. Waterberg TVET College — campus and programme directory verification
+
+**Institution ID:** `waterberg-tvet-college`  
+**Directory status:** Official website and four delivery sites verified from current college pages.  
+**Application schema status:** `needs_review`; no exact programme/intake form schema is verified.
+
+Official sources:
+- College study materials and delivery-site programme lists: https://www.waterbergcollege.co.za/study_materials.php
+- Business Studies Centre: https://www.waterbergcollege.co.za/business_studies.php
+- IT and Computer Science Centre: https://www.waterbergcollege.co.za/it_centre.php/business_studies.php
+- Engineering and Skills Training Centre: https://waterbergcollege.co.za/study_materials.php/engineering.php
+- College application instructions: https://waterbergcollege.co.za/applications.php/courses.php
+- College FAQ (programme and entry guidance): https://waterbergcollege.co.za/faq.php/business_studies.php
+
+Delivery sites confirmed on the college's official pages:
+1. Business Studies Centre (Mahwelereng)
+2. IT and Computer Science Centre (Mahwelereng)
+3. Engineering and Skills Training Centre (Lebowakgomo)
+4. Thabazimbi Campus (Regorogile, Thabazimbi)
+
+Programme catalogue evidence:
+- The official study-materials page lists NC(V) and Report 191/NATED offerings across the delivery sites.
+- Listed NC(V) programme families include Hospitality, Information Technology and Computer Science, Primary Agriculture, Tourism, Finance, Economics and Accounting, Office Administration, Primary Health, Safety in Society, Civil Engineering and Building Construction, Electrical Infrastructure Construction, Engineering and Related Design, and Education and Development.
+- The college FAQ describes the application choice process and programme entry routes, but the reviewed FAQ is not clearly dated to a current intake. Its dates and score thresholds are therefore not treated as current verified requirements.
+
+Implementation:
+- Added the official Waterberg website to the TVET directory record.
+- Added the four official delivery-site names with source URLs and verification date.
+- Marked the Waterberg directory record as verified for directory purposes. This does not imply that every programme, intake, campus offering or admission requirement has been verified.
+- No Waterberg programme application schema was added. Programme availability and exact entry requirements must be rechecked for the target intake before being used to drive an application form.
+
 ## Implementation decision
 
 Neither research record is currently eligible for `VERIFIED_APPLICATION_SCHEMAS`. Keep both out of the registry until exact programme/intake requirements and form fields are confirmed from current official material. The learner workspace must continue to show the verification warning and keep submission review locked.
