@@ -148,3 +148,13 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Added exact institution + programme + academic-year lookup, which returns `not_found` rather than silently substituting a similar programme.
 - Both registries intentionally remain empty until exact programme and source evidence has been researched. No nationwide programme coverage is claimed from the institution directory alone.
 - GitHub Actions run `47678251316` completed successfully on commit `a2548bb733f71ced8e33b5af2d07c92b2eae00e2`: institution data validation, ESLint, TypeScript check and Vite production build passed.
+
+### 12. Waterberg TVET programme catalogue
+
+- Added the `TvetProgrammeListing` type and `src/data/tvet-programmes.ts`.
+- Added 64 source-linked Waterberg TVET programme-level listings across the four college centres shown on the official Study Materials page.
+- Each listing includes an internal programme ID, college ID, campus ID, qualification family, NC(V)/NATED level, official source URL and last-checked date.
+- Intake status is explicitly `not_confirmed`; no claim is made that a listed course is currently accepting applications.
+- Programme admission thresholds are not inferred from general college FAQ wording. Exact programme-level requirements still need verification.
+- Added `scripts/validate-tvet-programmes.mjs` and included it in `npm run validate:data`, so the existing CI workflow checks both the institution directory and the new TVET programme catalogue.
+- Official source: https://www.waterbergcollege.co.za/study_materials.php
