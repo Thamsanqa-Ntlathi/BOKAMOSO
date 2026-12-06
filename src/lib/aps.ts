@@ -81,7 +81,9 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
         if (chosen.length >= 6) break
         if (!chosen.includes(m)) chosen.push(m)
       }
-      for (const m of chosen.slice(0, 6)) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      const dutBand = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : pct >= 20 ? 1 : 0
+      for (const m of chosen.slice(0, 6)) res.counted.push({ subject: m.subject, mark: m.mark, points: dutBand(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       res.complete = chosen.length >= 6
       if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible NSC subject mark(s) for DUT's six-subject score.`)
