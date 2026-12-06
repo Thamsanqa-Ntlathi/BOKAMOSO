@@ -64,6 +64,33 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 
 
 
+
+    case 'unizulu': {
+      // UNIZULU's official 2027 undergraduate brochure shows a six-subject
+      // calculation, excludes LO from the example, and uses an 8-point scale.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const unizuluBand = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : pct >= 10 ? 1 : 0
+      for (const m of chosen.slice(0, 6)) res.counted.push({ subject: m.subject, mark: m.mark, points: unizuluBand(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length >= 6
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible academic subject mark(s) for UNIZULU's six-subject score.`)
+      res.notes.push('UNIZULU 2027 excludes Life Orientation from its six-subject points example. Faculty and programme-specific subject requirements and selection rules still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : isAP(m.subject) ? 'Advanced Programme subject excluded' : 'Outside the best six subjects' })
+      }
+      return res
+    }
+
     case 'ufh': {
       // UFH's 2027 online calculator requires English, a second language,
       // Mathematics, Life Orientation and three further subjects.
