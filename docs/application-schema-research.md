@@ -252,3 +252,18 @@ Therefore:
 - The college's published admission-examination requirements PDF concerns assessment/examination progression; it must not be mistaken for the entry requirements to enrol in each programme: https://www.waterbergcollege.co.za/documents/general/admission_requirements.pdf
 
 **Decision:** Store the broad FAQ guidance as research evidence only. Do not yet use it for automated eligibility decisions.
+
+
+## Capricorn TVET College — programme catalogue evidence (6 December 2026)
+
+**Primary source:** [Capricorn TVET College 2025/2026 Prospectus](https://capricorncollege.edu.za/wp-content/uploads/2025/04/2025-2026-Capricorn-TVET-Prospectus.pdf)
+
+The official prospectus identifies four delivery sites and provides programme-by-campus tables. The catalogue implementation transcribes NC(V) programme listings at Levels 2–4 and NATED/Report 191 listings at N4–N6 only where the prospectus names a campus. It excludes entries explicitly marked discontinued, including Marketing at Polokwane and Educare N4–N6 at Seshego.
+
+The prospectus describes NC(V) Level 2 access using a Grade 11 year-end report/Grade 12 certificate or other specified routes, with Grade 9/10 considered only exceptionally. It describes NATED engineering admission separately from business/general programmes. These general notes are not yet encoded as automatic programme eligibility rules because the catalogue data model currently records programme listings, not the full entry-condition logic.
+
+**Freshness limitation:** This is the 2025/2026 prospectus. It is historical evidence of what the college officially listed in that edition, not proof of what is accepting applications in December 2026 or for the 2027 cycle. All Capricorn records therefore retain `intakeStatus: not_confirmed`. Learners must check the current college prospectus or contact the college before making decisions.
+
+**Campus cross-check:** The DHET TVET college directory identifies Capricorn TVET College and lists Polokwane, Senwabarwana and Seshego contact points. The college prospectus also identifies Ramokgopa and maps programmes to that campus; the four campus records therefore cite the college prospectus as their primary campus evidence.
+
+**Not yet verified:** Current 2027 programme availability, current campus-by-campus intake, current application dates, programme-specific capacity and current fees.
