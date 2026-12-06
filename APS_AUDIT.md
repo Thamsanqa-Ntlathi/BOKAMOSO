@@ -28,7 +28,7 @@ A university is not considered verified merely because a general APS formula is 
 | North-West University (NWU) | Standard 7-point score | 2027 applicant guide checked; programme-specific rules still require verification | Not complete |
 | University of the Western Cape (UWC) | UWC-specific weighted score | General weighted table checked against official admissions page; confirm current prospectus | Not complete |
 | Stellenbosch University | NSC aggregate average; faculty selection marks vary | General aggregate formula verified; faculty selection formulas remain separate | Not complete |
-| Cape Peninsula University of Technology (CPUT) | Pending | Not verified | Not complete |
+| Cape Peninsula University of Technology (CPUT) | Three qualification-dependent percentage methods; LO excluded | 2027 methods 1–3 verified; exact method must be assigned per programme | Not complete |
 | Central University of Technology (CUT) | Pending | Not verified | Not complete |
 | Durban University of Technology (DUT) | Pending | Not verified | Not complete |
 | Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
@@ -232,5 +232,23 @@ BOKAMOSO now has a dedicated UFS calculation rather than applying the standard 4
 Official sources:
 - [UFS — 2027 Undergraduate Prospectus, AP calculation](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
 - [UFS — 2027 academic information and merit selection](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
+
+Checked: 6 December 2026.
+
+
+## Cape Peninsula University of Technology (CPUT) — 2027 APS methods
+
+**Status: General methods verified; programme-by-programme method assignment remains incomplete.**
+
+The official 2027 CPUT prospectus describes three different APS calculations. All exclude Life Orientation and require learners to meet the individual subject requirements for their qualification:
+
+1. **Method 1 (maximum 60):** add the percentages for the six highest-scoring eligible subjects, including English and required subjects, then divide by 10.
+2. **Method 2 (maximum 60):** double Mathematics and Physical Sciences, then add English and the next highest subject; divide the total by 10.
+3. **Method 3 (maximum 80):** double Mathematics and Accounting, then add English and the three next highest subjects; divide the total by 10.
+
+BOKAMOSO now supports all three calculation variants. The institution-level default is Method 1 only. A course must explicitly specify `apsMethod: 'cput2'` or `apsMethod: 'cput3'` where the official programme table requires Method 2 or 3. Until that programme mapping is completed, no CPUT course-specific eligibility result should be presented as verified.
+
+Official source:
+- [CPUT 2027 Prospectus — APS calculation methods and programme tables](https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf)
 
 Checked: 6 December 2026.
