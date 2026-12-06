@@ -2,24 +2,24 @@
 
 Last repository inspection: 2026-12-06 (Africa/Johannesburg)  
 Working branch: `aps-accuracy-upgrade`  
-Latest inspected head at this checkpoint: `b6d91785b7d9c907cbe6876c6dc49db74aa86bd7`  
+Latest inspected head at this checkpoint: `bd9892ddf3dd8bd1be57bc9e60c6c3db7f5c4a79`  
 Pull request: [#1 — APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1) (open, draft; not merged)
 
 ## Priority queue
 
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
-| 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | Prioritise the five entries explicitly marked pending in the university summary, then verify implementation against official source evidence |
+| 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | Five institutions remain explicitly pending in the APS summary (DUT, MUT, UFH, UMP and UNIZULU); UP's 2027 general formula was verified on 6 December 2026. Next: resolve the five remaining methods against official 2027 sources |
 | 2 | TVET programme coverage | Directory contains 50 public colleges; programme-level coverage remains to be expanded and verified | Build a college-by-college programme inventory from official college sources |
 | 3 | University programme requirements | Course data exists; full institution-specific requirements are not yet complete | Work through all 26 universities, recording programme, campus, subjects, selection rules, intake year and sources |
-| 4 | Release quality | PR #1 has 17 changed files; latest inspected head `b6d91785` passed the validation workflow (run #158) | Inspect the latest Actions run and require validation on the current head |
+| 4 | Release quality | PR #1 has 20 changed files; commit `5e307a9` passed both push run #163 and PR run #164. The UP audit update is now at `bd9892d` and awaits its own CI run | Inspect the latest Actions run and require validation on the current head |
 
 ## Current verified repository facts
 - Repository: `Thamsanqa-Ntlathi/BOKAMOSO`
 - Default branch: `main`
 - Working branch: `aps-accuracy-upgrade`
 - PR #1 is open and draft; it has not been merged.
-- Latest inspected head `b6d91785b7d9c907cbe6876c6dc49db74aa86bd7` passed GitHub Actions run #158 (data validation, lint, TypeScript/build).
+- Commit `5e307a990e40c4ec454322c337407ec99c041516` passed GitHub Actions push run #163 and PR run #164 (data validation, lint, TypeScript/build). The latest audit-only update is `bd9892ddf3dd8bd1be57bc9e60c6c3db7f5c4a79`; its validation is pending.
 - The repository has a GitHub Actions validation workflow triggered by pushes to the working branch and pull requests targeting `main`. It runs data validation, lint, and build.
 - The current TVET file contains 50 directory entries, but programme-level availability is not yet comprehensively verified. Use `APS_AUDIT.md` as the current institution-by-institution APS evidence register.
 
@@ -29,7 +29,7 @@ Add one row per batch. Never mark a whole institution complete when only one pro
 
 | Date checked | Institution | Programme / method | Intake year | Status | Official source | Reviewer notes |
 |---|---|---|---|---|---|---|
-|  |  |  |  | Pending |  |  |
+| 2026-12-06 | University of Pretoria | General 2027 APS method | 2027 | Verified | UP 2027 faculty admission regulations | Six recognised 20-credit subjects; LO excluded; NSC 1–7 scale; max 42. Programme audit remains incomplete. |
 
 ## Status definitions
 - **Verified** — all required fields supported by a current official source and passed validation.
