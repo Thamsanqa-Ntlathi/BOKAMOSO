@@ -44,6 +44,9 @@ Updated `scripts/validate-institution-data.mjs` to parse the new TVET record sha
 - The application workspace remains visible after a page refresh when a shortlist or draft exists.
 - Drafts are explicitly labelled **Not submitted**; institution-specific fields and document requirements remain unverified until sourced from the institution.
 - No uploaded document contents, portal credentials, or payment details are stored.
+- Added editable, non-sensitive preparation notes and an admissions review checklist to each draft.
+- Every note edit increments the draft version and updated timestamp, preserving the version-based invalidation rule for any future approval.
+- The current workspace deliberately does not present a draft as ready for approval while institution-specific fields and requirements are unverified.
 
 ## Checks performed in this increment
 
