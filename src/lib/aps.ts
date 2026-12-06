@@ -519,6 +519,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
   }
+
+  // Defensive fallback for any future scoring method not yet implemented.
+  res.notes.push('The scoring method for this institution is not available yet. No eligibility conclusion can be made.')
+  return res
 }
 
 /** Best mark the learner has in any of the given subject keys */
