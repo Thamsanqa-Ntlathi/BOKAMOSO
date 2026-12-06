@@ -20,8 +20,8 @@ The application directory contains 50 TVET college names. This register begins t
 | Central Johannesburg TVET College | Pending | No sufficiently detailed current official programme catalogue captured in this research batch |
 | Ekurhuleni East TVET College | Partially inventoried | Official courses and institutional pages list NC(V), Report 191, occupational and artisan programmes; campus/qualification detail available for several areas, but intake-year confirmation remains |
 | Ekurhuleni West TVET College | Partially inventoried | Official programme page lists NC(V) and NATED courses with campus allocations; confirm 2027 intake availability and current programme transition status |
-| Sedibeng TVET College | Pending | Not yet researched in this batch |
-| South West Gauteng TVET College | Pending | Not yet researched in this batch |
+| Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
+| South West Gauteng TVET College | Partially inventoried | Official prospective-student page confirms NC(V) and Report 191; 2026 occupational brochure identifies campus footprint and qualification scope; current detailed campus-by-programme list still needs extraction |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
 | Tshwane South TVET College | Partially inventoried | Official site lists four campuses and programme faculties; it states final NATED N4 intake closed after Semester 1, 2026 and selected NC(V) programmes are being phased out |
 | Western TVET College | Pending | Not yet researched in this batch |
@@ -122,6 +122,18 @@ The official courses page exposes detailed NC(V) subject structures, including F
 **Evidence:** [Official programme catalogue](https://ewc.edu.za/programmes.html).
 
 The official catalogue lists NATED Engineering programmes including Electronic Engineering, Electrical Engineering, Mechanical Engineering and Avionics, and Business Studies including Business Management, Marketing Management, Human Resource Management, Financial Management and Management Assistant. NC(V) programmes include Finance, Economics & Accounting; Marketing; Office Administration; Management; Transport & Logistics; Civil Engineering and Building Construction; Electrical Infrastructure Construction; Engineering and Related Design; Information Technology and Computer Science; Mechatronics; Hospitality; Tourism; and Education & Development. The page gives campus allocations for several offerings, including Kempton, Germiston, Kathorus, Alberton, Boksburg and Tembisa. Confirm the latest intake and any programme changes before enabling application matching.
+
+#### Sedibeng TVET College
+
+**Evidence:** [Official programmes page](https://sedcol.co.za/programmes.aspx), [official 2027 homepage](https://www.sedcol.co.za/default.aspx), and campus programme pages.
+
+The official programme catalogue lists occupational qualifications including Hairdresser, Chef, Electrician, Fitter and Turner, Automotive Motor Mechanics, Boilermaker, Welder, Computer Technician, Bricklayer, CNC Milling/Turning Machinist, Management Assistant, Bookkeeper, Tourist Information Officer, Conference and Event Organiser, Marketing Coordinator and Office Administrator. It also lists NC(V) Engineering programmes (Civil Engineering and Building Construction, Electrical Infrastructure Construction, Engineering and Related Design, Mechatronics, IT and Computer Science) and Hospitality, plus skills programmes. Campus allocations include Vereeniging, Vanderbijlpark, Sebokeng and Heidelberg. The site states 2027 NC(V) and occupational applications close on 30 September 2026 and identifies PLP as phasing out in 2027. These published dates are historical by the current date; do not display them as an open application window.
+
+#### South West Gauteng TVET College
+
+**Evidence:** [Official prospective-student page](https://www.swgc.co.za/prospective-students/), [official college site](https://www.swgc.co.za/), and [2026 occupational programmes brochure](https://www.swgc.co.za/wp-content/uploads/2026/08/Occupationna-Programmes-Brochure-25-AUG-2026-copy.pdf).
+
+The prospective-student page confirms NC(V) and Report 191 programme families. The 2026 brochure identifies the college as operating across Soweto, Roodepoort, Randburg, Florida and Sterkfontein, with occupational and other programme delivery across multiple sites. The college's site also carries a notice on phasing out NATED programmes and transitioning to occupational programmes. A detailed current programme-by-campus catalogue still needs extraction; do not infer 2027 NATED intake availability from older course leaflets.
 
 #### Central Johannesburg TVET College
 
