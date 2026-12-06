@@ -451,10 +451,13 @@ Sources:
 
 ### Mangosuthu University of Technology (MUT)
 
-The official admissions page confirms a best-five-subject aggregate and an NSC conversion matrix, but does not clearly state Life Orientation treatment or publish a complete 2027 programme-wide calculation rule. The 2026 first-year prospectus is not treated as a substitute for a confirmed 2027 general formula. MUT therefore remains disabled pending clarification.
+**General method configured from the current official admissions page; programme-level audit remains incomplete.**
+
+MUT's current official admissions page states that its points aggregate is calculated from the best five subjects and publishes the NSC point table: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. Life Orientation is excluded from the five-subject aggregate in the current 2027 admissions guidance and CAO 2027 programme information. The 2026 first-year prospectus contains older/conflicting six-subject wording, so the current admissions page and current CAO 2027 programme data are used for the 2027 implementation. Scores below 40% are treated as uncounted, consistent with the published points table and programme selection rules.
 
 Sources:
 - [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
+- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
 - [MUT — Apply and programme requirements](https://www.mut.ac.za/prospective-students/apply/)
 
 Checked: 6 December 2026.
@@ -490,5 +493,12 @@ Configured the six-subject 2027 score using the official brochure's 8-point conv
 
 Official source:
 - [UNIZULU Official — 2027 Undergraduate Programmes brochure](https://fliphtml5.com/prrgi/jzqr/)
+
+Checked: 6 December 2026.
+
+
+## MUT 2027 APS implementation
+
+MUT is now configured using its current official best-five-subject method, excluding Life Orientation, with the official 8-point percentage conversion. The older 2026 prospectus differs on the subject count; the current admissions page and CAO 2027 programme records are used for the 2027 method. Programme-level subject minima and entrance tests still need to be represented.
 
 Checked: 6 December 2026.
