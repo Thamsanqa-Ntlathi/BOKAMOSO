@@ -67,7 +67,20 @@ export function evaluateUct2027Mbchb(input: UctMbchbSelectionInput): UctProgramm
       : 'Three additional eligible subject marks are required',
   )
 
-  add('Subminimum APS of 450', scores.aps.complete ? scores.aps.total >= 450 : null, scores.aps.complete ? `APS ${scores.aps.total}/600` : 'Complete six-subject UCT APS unavailable')
+  const countedKeys = new Set(scores.aps.counted.map((subject) => subject.subject))
+  const requiredSubjectsIncluded = Boolean(
+    english && countedKeys.has(english.subject) &&
+    maths && countedKeys.has(maths.subject) &&
+    physical && countedKeys.has(physical.subject),
+  )
+  const apsReady = scores.aps.complete && requiredSubjectsIncluded
+  add(
+    'Subminimum APS of 450',
+    apsReady ? scores.aps.total >= 450 : null,
+    apsReady
+      ? `APS ${scores.aps.total}/600 with English, Mathematics and Physical Sciences included`
+      : 'Recalculate UCT APS with English, Mathematics and Physical Sciences included among the six counted subjects',
+  )
 
   const nbt = input.nbtLevels
   const nbtRequiredLevel: UctNbtLevel = band === 'A' ? 'proficient' : 'intermediate'
