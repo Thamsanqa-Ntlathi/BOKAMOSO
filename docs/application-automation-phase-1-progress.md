@@ -57,6 +57,18 @@ Updated `scripts/validate-institution-data.mjs` to parse the new TVET record sha
 - The application workspace now displays the schema verification state and source link where applicable.
 - Submission review is visibly locked. Even if a schema is added later, the actual learner review and approval workflow must still be implemented before the lock is removed.
 
+
+### 8. UCT 2027 programme-level admissions safeguards
+
+- Reviewed the official 2027 UCT Undergraduate Prospectus for NSC applicants, including Health Sciences and Engineering & the Built Environment programme tables.
+- Marked the existing UCT MBChB, grouped Engineering, Geomatics, Architectural Studies, Construction Studies, Property Studies, Physiotherapy, Occupational Therapy, Audiology and Speech-Language Pathology entries as `needsVerification`.
+- Replaced the old generic UCT MBChB subject thresholds with the prospectus-backed minimums and selection notes.
+- Removed generic subject thresholds from UCT programmes where band-specific selection criteria cannot be represented safely by the existing one-threshold matcher.
+- Added programme-specific FPS/WPS, NBT and (for Architectural Studies) portfolio notes to the course catalogue.
+- Updated result cards: courses marked `needsVerification` no longer display a misleading single "needs APS" value; they state that the programme-specific selection method is not yet modelled.
+- Added detailed source notes to `docs/application-schema-research.md`, including the 2027 intake's historical deadlines. No closed 2027 cycle is presented as open.
+- These are admissions-requirement safeguards, not verified online application-form schemas. The schema registry remains empty and the submission-review lock remains in place.
+
 ## Checks performed in this increment
 
 A source-level assertion pass against the branch files confirmed:
@@ -68,7 +80,7 @@ A source-level assertion pass against the branch files confirmed:
 - The directory validation script now recognises the new TVET record shape.
 - The application workflow module exports the expected validation, approval, freshness and transition functions.\n- The shortlist hook is connected to the learner results and all three result-card groups expose the shortlist action.
 
-**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
+**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
 
 ## Next implementation work
 
