@@ -14,7 +14,7 @@ import { UNIVERSITY_MAP } from '@/data/universities'
 export default function App() {
   const { profile, update, reset } = useProfile()
   const { programmeIds, toggleProgramme, removeProgramme } = useApplicationShortlist()
-  const { drafts, createDraft, removeDraft } = useApplicationDrafts()
+  const { drafts, createDraft, updateDraft, removeDraft } = useApplicationDrafts()
   const [selected, setSelected] = useState<string[]>(['uct', 'wits', 'up', 'uj'])
   const [chatOpen, setChatOpen] = useState(false)
   const [showResults, setShowResults] = useState(false)
