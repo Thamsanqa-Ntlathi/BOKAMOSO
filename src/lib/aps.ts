@@ -180,6 +180,35 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'rhodes': {
+      // Rhodes 2027: six best NSC subjects, with English and programme-required
+      // subjects included; Life Orientation is excluded from points.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.find((m) => isEnglish(m.subject))
+      const chosen: Mark[] = []
+      if (english) chosen.push(english)
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: Math.round((m.mark / 10) * 10) / 10 })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      res.complete = Boolean(english && chosen.length === 6)
+      if (!english) res.notes.push('Add English Home Language or First Additional Language; Rhodes includes English in the six-subject APS.')
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subject mark(s) to calculate the full Rhodes APS.`)
+      res.notes.push('Rhodes excludes Life Orientation from APS points but requires at least 50% in Life Orientation for acceptance. A bachelor pass and programme-specific subject requirements also apply; NBTs are recommended and may inform discretionary decisions.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded from points' : 'Outside the selected six' })
+      }
+      return res
+    }
+
     case 'standard7':
     case 'standard8': {
       const band = uni.method === 'standard8' ? band8 : band7
