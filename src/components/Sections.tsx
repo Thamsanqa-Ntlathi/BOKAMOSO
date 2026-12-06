@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { TVET_COLLEGES } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
+import { TVET_PROGRAMME_LISTINGS } from '@/data/tvet-programmes'
 
 const HOW_STEPS = [
   {
@@ -50,6 +51,7 @@ export function TvetSection() {
   const [query, setQuery] = useState('')
   const [province, setProvince] = useState('All provinces')
   const [courseSearch, setCourseSearch] = useState('')
+  const [expandedCollege, setExpandedCollege] = useState('')
   const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
     const matchesText = college.name.toLowerCase().includes(query.toLowerCase())
     const matchesProvince = province === 'All provinces' || college.province === province
@@ -102,6 +104,50 @@ export function TvetSection() {
               <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                 Check the official prospectus for NC(V), NATED or occupational programmes offered at each campus.
               </p>
+              {college.id === 'waterberg-tvet-college' && (
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    aria-expanded={expandedCollege === college.id}
+                    onClick={() => setExpandedCollege(expandedCollege === college.id ? '' : college.id)}
+                    className="rounded-full px-4 py-2 text-xs font-semibold text-white"
+                    style={{ background: 'var(--ok-teal-deep)' }}
+                  >
+                    {expandedCollege === college.id ? 'Hide programme list' : 'View 64 listed programmes'}
+                  </button>
+                  {expandedCollege === college.id && (
+                    <div className="mt-4 space-y-4 border-t pt-4">
+                      {college.campuses?.map((campus) => {
+                        const listings = TVET_PROGRAMME_LISTINGS.filter((item) => item.campusId === campus.id)
+                        return (
+                          <div key={campus.id}>
+                            <h4 className="text-sm font-semibold">{campus.name}</h4>
+                            <ul className="mt-2 space-y-1">
+                              {listings.map((item) => (
+                                <li key={item.id} className="text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                                  {item.officialTitle} — {item.level} ({item.qualificationType})
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )
+                      })}
+                      <p className="rounded-lg p-3 text-xs leading-relaxed" style={{ background: 'var(--ok-sand)', color: 'var(--ok-ink-soft)' }}>
+                        These programmes are listed on the college website. This does not confirm that an intake is open or that entry requirements have been verified. Confirm availability and requirements with the college.
+                      </p>
+                      <a
+                        href="https://www.waterbergcollege.co.za/study_materials.php"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-semibold underline"
+                        style={{ color: 'var(--ok-teal-deep)' }}
+                      >
+                        View Waterberg's official programme list
+                      </a>
+                    </div>
+                  )}
+                </div>
+              )}
             </article>
           ))}
           {colleges.length === 0 && (
