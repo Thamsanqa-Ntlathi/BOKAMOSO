@@ -180,6 +180,34 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'ufs': {
+      // UFS 2027: six academic subjects; LO contributes one point from 60%.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const lo = marks.find((m) => isLO(m.subject))
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const ufsPoints = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: ufsPoints(m.mark) })
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: lo.mark >= 60 ? 1 : 0 })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length === 6 && Boolean(lo)
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more academic subject mark(s) to calculate the full UFS AP score.`)
+      if (!lo) res.notes.push('Add Life Orientation; UFS awards one additional point for 60% or higher.')
+      res.notes.push('UFS uses six academic subjects, awards no points below 30%, and adds one Life Orientation point from 60%. Programme-specific subject requirements and merit selection still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m) && !isLO(m.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the selected six academic subjects' })
+      }
+      return res
+    }
+
     case 'rhodes': {
       // Rhodes 2027: six best NSC subjects, with English and programme-required
       // subjects included; Life Orientation is excluded from points.
