@@ -89,6 +89,22 @@ The prospectus makes clear that UCT does not use one simple APS threshold across
 - Removed misleading single-band subject thresholds from broad or band-dependent EBE entries where they would imply a universal rule.
 - Updated result cards so a programme marked `needsVerification` no longer displays a misleading single "needs APS" figure; it instead says the programme-specific selection method is not yet modelled.
 
+
+### Additional Health Sciences programmes checked
+
+The same official prospectus also shows that UCT Health Sciences uses programme-specific subject thresholds, sub-minimum APS values, NBT bands and FPS/WPS selection scores:
+
+| Programme | Sub-minimum APS | NSC subject thresholds | Band A | Band B | Band C FPS (redress categories 1/2/3&4) |
+|---|---:|---|---:|---:|---|
+| Physiotherapy | 360 | Maths 60%; Physical or Life Sciences 65%; English 65%; next three best 60% excluding LO | 730 FPS | 797 WPS | 580 / 610 / 680 |
+| Occupational Therapy | 340 | Maths 60% or Maths Literacy 70%; Physical or Life Sciences 65%; English 65%; next three best 60% excluding LO | 730 FPS | 782 WPS | 565 / 580 / 670 |
+| Audiology | 340 | Maths 60% or Maths Literacy 70%; Physical or Life Sciences 65%; English 65%; next three best 60% excluding LO | 720 FPS | 710 WPS | 550 / 565 / 610 |
+| Speech-Language Pathology | 340 | Maths 60% or Maths Literacy 70%; Physical or Life Sciences 65%; English 65%; next three best 60% excluding LO | 715 FPS | 670 WPS | 510 / 515 / 600 |
+
+For these programmes, NBT performance and Mathematical Literacy exceptions/individual consideration also apply as specified in the prospectus. The simple generic APS matcher cannot safely represent these conditions.
+
+The existing BOKAMOSO records `uct-physio`, `uct-ot`, `uct-audiology` and `uct-slp` have therefore also been marked `needsVerification`, with the old generic thresholds removed from eligibility matching. Their result cards now identify that the programme-specific selection method is not modelled rather than presenting a misleading single APS threshold.
+
 ### Why no UCT application schema is marked verified
 
 The prospectus verifies academic criteria, not the complete dynamic set of online form fields for each applicant category. The application procedure and applicant status affect supporting documents and subsequent steps. Until the current online form's exact fields and conditional document rules can be authoritatively mapped, do not add a UCT record to `VERIFIED_APPLICATION_SCHEMAS`. Do not collect applicant identity numbers, passwords, payment details or private documents in BOKAMOSO's local notes.
