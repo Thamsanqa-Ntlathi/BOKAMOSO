@@ -188,3 +188,12 @@ Engineering foundation only. No application portal has been integrated, no learn
 - The college's official social-media 2026 intake notice provides some campus-linked programme examples, but this is historical intake evidence and does not establish current/2027 availability. No Lephalale programme records have therefore been added yet.
 - Third-party catalogues disagree on programme scope and campus allocation; they are not used to populate the authoritative catalogue.
 - Directory verification is complete; programme and intake verification remain outstanding.
+### 16. Letaba TVET College directory verification
+
+- Verified four campuses from the college's official About Us page: Giyani, Maake, Modjadji and Tzaneen.
+- Added the official college website and stable campus IDs to the institution directory.
+- The official site confirms NC(V), Report 191/NATED and occupational programme families, but the public overview does not map every offering to a campus and intake year.
+- The DHET 2026 occupational-programme list names Letaba as a participating college for selected occupational qualifications; it does not specify the delivery campus or prove a current 2027 intake.
+- No campus-specific programme listings have been added pending a current official campus schedule/prospectus.
+- Corrected the TVET validator so verified campus records do not require a programme catalogue to exist. Campus verification and programme verification are distinct; any programme that is entered must still map to a verified campus and matching official source domain.
+- Official sources: https://www.letcol.co.za/ABOUT_US and https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf
