@@ -131,3 +131,20 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Strategic priorities from the audit: programme-level source verification, campus-specific TVET programme depth, transparent eligibility explanations, controlled application preparation and evidence-grounded AI guidance.
 - Updated `.github/workflows/validate.yml` so pushes to `application-automation-foundation` and pull requests targeting `aps-accuracy-upgrade` trigger the quality workflow.
 - GitHub Actions run `47677920325` completed successfully on commit `566c8e2ed4681af7f0cc73e2720902156cf75c1c`: dependency installation, institution-data validation, ESLint, TypeScript check and Vite production build all passed.
+
+### 10. Programme-level verification engine
+
+- Added `src/lib/programme-verification.ts` with four explicit outcomes: `verified`, `needs_review`, `unverified` and `outdated`.
+- A programme can only be labelled verified when the exact institution, programme and academic year match verified HTTPS source records.
+- Each admission requirement must be explicitly marked verified and reference a source record matching the same programme and intake year.
+- The engine checks required programme identity fields, official programme URL, academic year, requirement completeness, source provenance, check dates and stale/future verification dates.
+- Source records for a different programme or year cannot be used as fallback evidence.
+- The evaluator accepts an explicit as-of date so its results can be tested deterministically.
+- The 365-day freshness threshold is a conservative re-check trigger, not a claim that an institution's requirements necessarily change annually.
+
+### 11. Canonical programme registry
+
+- Added `src/data/programmeRegistry.ts` as the central typed registry for programme records and official admission sources.
+- Added exact institution + programme + academic-year lookup, which returns `not_found` rather than silently substituting a similar programme.
+- Both registries intentionally remain empty until exact programme and source evidence has been researched. No nationwide programme coverage is claimed from the institution directory alone.
+- GitHub Actions run `47678251316` completed successfully on commit `a2548bb733f71ced8e33b5af2d07c92b2eae00e2`: institution data validation, ESLint, TypeScript check and Vite production build passed.
