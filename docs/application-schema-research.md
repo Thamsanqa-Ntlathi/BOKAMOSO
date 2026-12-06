@@ -249,6 +249,6 @@ Therefore:
 
 - The official Study Materials page groups the listed courses beneath the four delivery-centre headings: https://waterbergcollege.co.za/study_materials.php
 - The official FAQ confirms that course availability differs by campus and depends on space availability when changing campuses.
-- The college's published admission-examination requirements PDF concerns assessment/examination progression; it must not be mistaken for the entry requirements to enrol in each programme: https://www.waterbergcollege.co.za/documents/admission_requirements.pdf
+- The college's published admission-examination requirements PDF concerns assessment/examination progression; it must not be mistaken for the entry requirements to enrol in each programme: https://www.waterbergcollege.co.za/documents/general/admission_requirements.pdf
 
 **Decision:** Store the broad FAQ guidance as research evidence only. Do not yet use it for automated eligibility decisions.
