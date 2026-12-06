@@ -197,3 +197,15 @@ Engineering foundation only. No application portal has been integrated, no learn
 - No campus-specific programme listings have been added pending a current official campus schedule/prospectus.
 - Corrected the TVET validator so verified campus records do not require a programme catalogue to exist. Campus verification and programme verification are distinct; any programme that is entered must still map to a verified campus and matching official source domain.
 - Official sources: https://www.letcol.co.za/ABOUT_US and https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf
+
+
+### 17. Mopani South East TVET College directory and catalogue
+
+- Verified the official college website and four delivery sites from the college's 2026/2027 prospectus: Phalaborwa Campus, Sir Val Duncan Campus, Mošate Hotel School and Hoedspruit Satellite Centre.
+- Added four source-linked campus records to the TVET directory.
+- Added 51 source-linked NC(V)/NATED programme-level listings from the 2026/2027 prospectus: 15 Phalaborwa NC(V), 12 Phalaborwa NATED, 15 Sir Val Duncan NC(V), and 9 Sir Val Duncan engineering NATED.
+- Business Studies N4 is explicitly phased out for new students in 2026 in the prospectus; only N5–N6 are represented for the six business programmes. Engineering Studies N4–N6 are listed separately.
+- All 51 records retain `intakeStatus: not_confirmed`; a prospectus listing is not proof of an open intake, current capacity or an offer.
+- Occupational programme offerings are documented by the college but not yet added because the current catalogue type supports NC(V) and NATED only. Extend the type and validator before modelling occupational certificates.
+- Official sources: https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf and https://mopanicollege.edu.za/occupational-programmes/
+
