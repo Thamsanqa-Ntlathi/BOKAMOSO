@@ -53,7 +53,7 @@ Updated `scripts/validate-institution-data.mjs` to parse the new TVET record sha
 - Added `src/data/applicationSchemas.ts` as the only registry for programme- and intake-specific application schemas.
 - Each verified schema must identify the exact institution, programme and academic year, plus an official HTTPS source, source title, check date, required fields and required document types.
 - The resolver does not borrow requirements from another programme or institution. Missing records remain explicitly `unverified`; incomplete or non-verified records remain `needs_review`.
-- The registry currently contains **zero verified application schemas**. This is deliberate: no form fields, document lists, fees or deadlines have been invented.
+- The registry currently contains **zero verified application schemas**. This is deliberate: no form fields, document lists, fees or deadlines have been invented.\n- Added `docs/application-schema-research.md` with official-source research for UCT 2027 undergraduate admissions and Waterberg TVET College's online application process. Both remain `needs_review`: UCT's applicant-category/programme requirements are conditional and its 2027 deadline has passed; Waterberg's reviewed page gives conditional document guidance but does not identify an exact programme/intake or publish the form fields.
 - The application workspace now displays the schema verification state and source link where applicable.
 - Submission review is visibly locked. Even if a schema is added later, the actual learner review and approval workflow must still be implemented before the lock is removed.
 
@@ -72,7 +72,7 @@ A source-level assertion pass against the branch files confirmed:
 
 ## Next implementation work
 
-1. Research and verify the first institution-specific application schemas from official sources; record provenance and effective intake year for every field and document requirement.\n2. Build the editable application preparation/review screen from those verified schemas only.
+1. Complete programme-specific source checks for the UCT and Waterberg research leads; record provenance and effective intake year for every field and document requirement.\n2. Build the editable application preparation/review screen from those verified schemas only.
 3. Add explicit learner review and per-draft approval UI; any edit must invalidate prior approval.
 4. Add source-backed campus and programme records for TVET colleges and expand university programme coverage.
 5. Add application event persistence and deadline/status notifications.
