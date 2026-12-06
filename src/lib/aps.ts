@@ -63,6 +63,50 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     }
 
 
+
+    case 'ufh': {
+      // UFH's 2027 online calculator requires English, a second language,
+      // Mathematics, Life Orientation and three further subjects.
+      // The published UFH points scale gives 8 for 90-100%, down to 2 for
+      // 30-39%; below 30 earns zero. LO is capped at four points.
+      const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const secondLanguage = marks
+        .filter((m) => m.subject.endsWith('-hl') || m.subject.endsWith('-fal'))
+        .filter((m) => !ENGLISH.includes(m.subject))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const maths = marks.filter((m) => ['maths', 'maths-lit', 'tech-maths'].includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const lo = marks.find((m) => isLO(m.subject))
+      const academicPool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen: Mark[] = []
+      for (const required of [english, secondLanguage, maths]) {
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const key of requiredSubjects) {
+        const required = academicPool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of academicPool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const ufhBand = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+      for (const m of chosen.slice(0, 6)) res.counted.push({ subject: m.subject, mark: m.mark, points: ufhBand(m.mark) })
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: Math.min(4, ufhBand(lo.mark)) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = Boolean(english && secondLanguage && maths && lo && chosen.length >= 6)
+      if (!english) res.notes.push('Add English Home Language or First Additional Language; UFH’s calculator requires a first language.')
+      if (!secondLanguage) res.notes.push('Add a second language subject; UFH’s calculator requires it.')
+      if (!maths) res.notes.push('Add Mathematics, Mathematical Literacy or Technical Mathematics; UFH’s calculator requires a Mathematics subject.')
+      if (!lo) res.notes.push('Add Life Orientation; UFH’s calculator requires it and caps its contribution at 4 points.')
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible academic subject mark(s) for UFH's six-subject score.`)
+      res.notes.push('UFH 2027 programme requirements set additional subject-level minimums and programme-specific APS thresholds. The general calculator score does not guarantee admission.')
+      for (const m of marks.filter((m) => !chosen.includes(m) && !isLO(m.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject excluded' : 'Outside the six required academic subjects' })
+      }
+      return res
+    }
+
     case 'spu': {
       // SPU 2027: six best eligible subjects, plus additional Mathematics,
       // Home Language and Life Orientation points from the published table.
