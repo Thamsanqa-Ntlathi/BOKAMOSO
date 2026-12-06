@@ -93,4 +93,107 @@ export interface ChatMessage {
   chips?: string[]
 }
 
-export interface TvetCollege { name: string; province: string }
+export interface TvetCollege {
+  name: string
+  province: string
+  /** Stable internal identifier; not an institution-issued identifier. */
+  id?: string
+  /** Official public website, populated only after source verification. */
+  website?: string
+  /** Campus records are added only when confirmed by an official source. */
+  campuses?: TvetCampus[]
+  directoryVerification?: 'unverified' | 'verified' | 'needs_review'
+}
+
+export interface TvetCampus {
+  id: string
+  name: string
+  officialSourceUrl: string
+  verifiedAt: string
+}
+
+export type ApplicationStatus =
+  | 'discovered'
+  | 'eligibility_pending'
+  | 'eligible'
+  | 'not_eligible'
+  | 'insufficient_evidence'
+  | 'drafting'
+  | 'ready_for_review'
+  | 'awaiting_learner_approval'
+  | 'approved_for_submission'
+  | 'submission_in_progress'
+  | 'submitted_unconfirmed'
+  | 'submitted_confirmed'
+  | 'awaiting_documents'
+  | 'under_institutional_review'
+  | 'offer_received'
+  | 'waitlisted'
+  | 'unsuccessful'
+  | 'withdrawn'
+  | 'closed'
+
+export type ApplicationSubmissionChannel =
+  | 'official_api'
+  | 'approved_portal_automation'
+  | 'assisted_manual'
+
+export type ApplicationFieldValue = string | number | boolean | null
+
+export interface ApplicationDocument {
+  id: string
+  documentType: string
+  fileName: string
+  uploadedAt: string
+  /** Storage reference only; never place raw document contents in application records. */
+  storageReference: string
+  required: boolean
+}
+
+export interface ApplicationDraft {
+  id: string
+  learnerId: string
+  institutionId: string
+  programmeId: string
+  campusId?: string
+  academicYear: number
+  version: number
+  fields: Record<string, ApplicationFieldValue>
+  requiredFields: string[]
+  documents: ApplicationDocument[]
+  requiredDocumentTypes: string[]
+  applicationFeeAmount?: number
+  applicationFeeCurrency?: 'ZAR'
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ApplicationApproval {
+  learnerId: string
+  draftVersion: number
+  approvedAt: string
+  /** Approval is per application and becomes invalid when the draft changes. */
+  submissionApproved: true
+}
+
+export interface ApplicationEvent {
+  id: string
+  applicationId: string
+  type: string
+  fromStatus?: ApplicationStatus
+  toStatus: ApplicationStatus
+  occurredAt: string
+  actor: 'learner' | 'system' | 'institution'
+  source: 'institution_integration' | 'official_document' | 'learner_entry' | 'system'
+  evidenceReference?: string
+}
+
+export interface ApplicationRecord {
+  id: string
+  draft: ApplicationDraft
+  status: ApplicationStatus
+  submissionChannel: ApplicationSubmissionChannel
+  approval?: ApplicationApproval
+  institutionalReference?: string
+  events: ApplicationEvent[]
+}
