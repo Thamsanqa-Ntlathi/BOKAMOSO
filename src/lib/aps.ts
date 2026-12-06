@@ -66,6 +66,32 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 
 
 
+
+    case 'dut': {
+      // DUT's 2027 programme leaflets use the NSC points scale; the
+      // institution's study-opportunities guidance uses six subjects,
+      // excluding Life Orientation. Programme requirements remain separate.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      for (const m of chosen.slice(0, 6)) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length >= 6
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible NSC subject mark(s) for DUT's six-subject score.`)
+      res.notes.push('DUT 2027 career leaflets prescribe programme-specific point totals and compulsory subject levels. Meeting a general points score does not guarantee selection.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : isAP(m.subject) ? 'Advanced Programme subject excluded' : 'Outside the best six subjects' })
+      }
+      return res
+    }
+
     case 'mut': {
       // MUT's current official admissions page states best five subjects.
       // LO is excluded; its published points table starts at 40% (3 points).
