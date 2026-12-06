@@ -220,3 +220,16 @@ Engineering foundation only. No application portal has been integrated, no learn
 - All new records remain `intakeStatus: not_confirmed`; official prospectus listing is not proof of current intake or available places.
 - Official sources: https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf and https://mopanicollege.edu.za/occupational-programmes/
 
+
+
+### 19. Sekhukhune TVET College directory and programme catalogue
+
+- Verified four official delivery sites: CS Barlow, CN Phatudi, Apel and Sekhukhune Skills Development Centre.
+- Added four source-linked campus records to the 50-college directory.
+- Added 56 campus-linked NC(V)/NATED programme-level listings from official campus programme pages: 24 NC(V) and 32 NATED listings.
+- NC(V) is represented at Levels 2–4. NATED entries are restricted to N5–N6 where the campus pages explicitly list those levels; N4 has not been assumed.
+- Occupational programme titles are visible on some campus pages, but exact NQF-level evidence is inconsistent; they are intentionally excluded pending verification.
+- Skills Development Centre is verified as a delivery site, but no programme records are assigned without an explicit campus-level programme list.
+- Every catalogue record retains `intakeStatus: not_confirmed`.
+- Official sources: https://www.sekhukhunetvet.edu.za/home/about-us/executive-summary.html and the four campus pages.
+
