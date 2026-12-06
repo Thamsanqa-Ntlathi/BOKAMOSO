@@ -452,3 +452,15 @@ Sources:
 - [MUT — Apply and programme requirements](https://www.mut.ac.za/prospective-students/apply/)
 
 Checked: 6 December 2026.
+
+
+## UNIVEN 2027 programme catalogue — initial verified entries
+
+The catalogue now includes 12 UNIVEN programme records based on the 2027 Undergraduate Prospectus. They cover general BA, Development Studies, LLB, Accounting Sciences, Nursing, Nutrition, Sports and Exercise Science, Biokinetics, Recreation and Leisure Studies, Psychology, Computer Science and Environmental Sciences.
+
+The records preserve the published APS and subject-level thresholds. The Psychology entry is withheld from automated eligibility matching because a selection test is required. Environmental Sciences is also withheld because the prospectus wording gives a set of eligible subjects but does not unambiguously express the required combination in a way the current matcher can safely encode. The broad BSc stream is not represented as a single generic course.
+
+Official source:
+- [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
+
+Checked: 6 December 2026.
