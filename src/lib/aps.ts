@@ -62,6 +62,57 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'tut': {
+      // TUT 2027: best six NSC subjects, excluding LO and level-1 subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.max = 42
+      res.complete = chosen.length === 6
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subjects at 30% or above to calculate the full TUT APS.`)
+      res.notes.push('TUT excludes Life Orientation and subjects at NSC achievement level 1 from its APS. The six-subject score uses the NSC achievement-level points. Programme-specific compulsory subjects, degree/diploma endorsement and selection assessments still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : m.mark < 30 ? 'NSC achievement level 1 excluded' : 'Outside the selected six' })
+      }
+      return res
+    }
+
+    case 'vut': {
+      // VUT 2027: up to six subjects, excluding LO; published APS bands
+      // start at 40% (level 3) and rise to 8 points for 90%+.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const vutPoints = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: vutPoints(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.max = 48
+      res.complete = chosen.length === 6
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more academic subject mark(s) to calculate the full VUT APS.`)
+      res.notes.push('VUT 2027 programme tables use up to six subjects and exclude Life Orientation. The published point bands award 3–8 points from 40% upwards; marks below 40% receive no points in this implementation. Programme-specific APS thresholds and compulsory subjects vary and must be checked separately.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : 'Outside the selected six' })
+      }
+      return res
+    }
+
     case 'nmu': {
       // NMU 2027 Applicant Score: six subject percentages (out of 600).
       // Home language, first additional language and one mathematics option
