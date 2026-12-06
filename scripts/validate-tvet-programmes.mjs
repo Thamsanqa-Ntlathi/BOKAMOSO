@@ -60,13 +60,11 @@ for (const row of rows) {
   if (row.listingStatus !== 'officially_listed') errors.push(`Unexpected listing status on ${row.id}`)
   if (row.intakeStatus !== 'not_confirmed') errors.push(`Intake must remain unconfirmed until separately verified on ${row.id}`)
 }
-for (const [institutionId, campusIds] of collegeCampusMap) {
-  for (const campusId of campusIds) {
-    if (!rows.some(row => row.institutionId === institutionId && row.campusId === campusId)) {
-      errors.push(`No programme records for verified campus ${campusId}`)
-    }
-  }
-}
+// Campus verification and programme-catalogue verification are separate.
+// A college may have verified campus locations before it has reliable,
+// campus-specific programme evidence. Do not require every verified campus
+// to have a programme record; each existing programme must still map to a
+// verified campus above.
 
 if (errors.length) {
   console.error('TVET programme validation failed:')
