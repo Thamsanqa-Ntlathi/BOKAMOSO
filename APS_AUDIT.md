@@ -500,9 +500,19 @@ Official source:
 Checked: 6 December 2026.
 
 
-## MUT 2027 APS implementation
+## MUT 2027 APS implementation — held pending
 
-MUT is now configured using its current official best-five-subject method, excluding Life Orientation, with the official 8-point percentage conversion. The older 2026 prospectus differs on the subject count; the current admissions page and CAO 2027 programme records are used for the 2027 method. Programme-level subject minima and entrance tests still need to be represented.
+MUT's current official admissions page confirms a best-five-subject aggregate and the institution's 8-point percentage matrix, but it does not explicitly state whether Life Orientation is eligible for the five-subject aggregate. CAO 2027 explains its default points calculation excludes Life Orientation, while also warning that institutions may use variants; this default is not sufficient evidence to assign MUT's specific LO treatment. MUT's 2026 General Rules refer to six recognised NSC 20-credit subjects excluding LO, which conflicts with the current admissions page's best-five wording. Until MUT publishes or confirms the exact 2027 combination, BOKAMOSO must keep the numeric MUT calculator disabled and must not infer the subject count or LO treatment from third-party calculators.
+
+Confirmed:
+- Current MUT admissions page: best five subjects and the MUT points matrix.
+- 2026 General Rules: six recognised NSC 20-credit subjects, excluding LO (older guidance; conflicts with current best-five wording).
+- CAO 2027 default points table excludes LO but explicitly allows institutional variants.
+
+Official sources:
+- [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
+- [MUT — 2026 General Rules and Regulations Handbook](https://www.mut.ac.za/wp-content/uploads/2026/01/2026-General-Rules-and-Regulation-Handbook-14-Jan-2026.pdf)
+- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
 
 Checked: 6 December 2026.
 
