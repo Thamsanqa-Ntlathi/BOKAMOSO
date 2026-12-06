@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - aps-accuracy-upgrade
+      - application-automation-foundation
   pull_request:
     branches:
       - main
+      - aps-accuracy-upgrade
 
 permissions:
   contents: read
