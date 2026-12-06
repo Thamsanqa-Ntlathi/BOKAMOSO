@@ -10,7 +10,7 @@ Pull request: [#1 — APS accuracy and course matching safeguards](https://githu
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
 | 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | The 26-university register now records current general-method evidence and caveats. MUT remains pending: its current official page confirms best five and the points matrix but does not settle LO treatment, while older official rules differ on subject count. UMP's seven-subject formula with LO halved is verified for the BEd Foundation Phase programme only; do not generalise it to every qualification without matching programme evidence. Next: retain these safeguards and proceed with the TVET programme inventory |
-| 2 | TVET programme coverage | Directory contains 50 public colleges; programme-level coverage remains to be expanded and verified | Build a college-by-college programme inventory from official college sources |
+| 2 | TVET programme coverage | Directory contains 50 college entries; first official-source programme inventory batch covers six Limpopo colleges, with varying evidence completeness | Continue campus/intake verification and research the next province; resolve Lephalale entry identity |
 | 3 | University programme requirements | Course data exists; full institution-specific requirements are not yet complete | Work through all 26 universities, recording programme, campus, subjects, selection rules, intake year and sources |
 | 4 | Release quality | PR #1 has 20 changed files; UP update `bd9892d` passed runs #167–168. DUT code updates `0a579eb` and `6f1ec5d` passed push runs #169 and #170; the latest audit/register checkpoint `e962fac` passed both push and pull-request validation (runs #176 and #177) | Inspect the latest Actions run and require validation on the current head |
 
@@ -22,6 +22,10 @@ Pull request: [#1 — APS accuracy and course matching safeguards](https://githu
 - Commit `5e307a990e40c4ec454322c337407ec99c041516` passed push run #163 and PR run #164. UP audit update `bd9892ddf3dd8bd1be57bc9e60c6c3db7f5c4a79` passed runs #167–168. DUT implementation commits `0a579ebd2f65a26c65de31b1584654c1f1ff2755` and `6f1ec5d6123b90f685e6099326afb9465e9ffb25` passed push runs #169–170. The subsequent audit/status reconciliation commits need final PR-head validation.
 - The repository has a GitHub Actions validation workflow triggered by pushes to the working branch and pull requests targeting `main`. It runs data validation, lint, and build.
 - The current TVET file contains 50 directory entries, but programme-level availability is not yet comprehensively verified. Use `APS_AUDIT.md` as the current institution-by-institution APS evidence register. UMP's seven-subject / half-LO calculation is confirmed for BEd Foundation Phase only, not as a universal formula. MUT remains calculator-disabled pending explicit confirmation of subject count and LO treatment.
+
+## TVET programme research — first batch
+
+Created [`docs/TVET_PROGRAMME_INVENTORY.md`](TVET_PROGRAMME_INVENTORY.md) with official-source programme discovery for Capricorn, Letaba, Mopani, Sekhukhune, Vhembe and Waterberg TVET Colleges. Mopani has a current 2026/2027 prospectus with campus-level NC(V), NATED and occupational lists. The other college records are partial because of older prospectuses, incomplete dynamic course pages or missing campus/intake detail. Lephalale's directory identity still needs official confirmation. No programme is marked as currently open for a 2027 intake solely from a general catalogue.
 
 ## Research batch register
 
