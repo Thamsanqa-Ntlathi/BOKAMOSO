@@ -251,6 +251,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
         add(english)
         add(maths, 2)
         add(science, 2)
+        for (const key of requiredSubjects) add(pool.find((m) => m.subject === key))
         for (const m of pool) {
           if (weighted.length >= 4) break
           add(m)
@@ -260,6 +261,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
         add(english)
         add(maths, 2)
         add(accounting, 2)
+        for (const key of requiredSubjects) add(pool.find((m) => m.subject === key))
         for (const m of pool) {
           if (weighted.length >= 6) break
           add(m)
