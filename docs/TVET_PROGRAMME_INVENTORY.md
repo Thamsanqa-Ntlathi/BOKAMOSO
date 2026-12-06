@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. This register begins the programme-level verification; directory presence is not programme coverage. The first research batch covered Limpopo; the second batch now covers four Gauteng colleges. Programme-level verification remains distinct from the 50-college directory.
+The application directory contains 50 TVET college names. This register begins the programme-level verification; directory presence is not programme coverage. The programme-level research now covers seven Limpopo colleges and all eight Gauteng colleges, with differing evidence depth. Programme-level verification remains distinct from the 50-college directory.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -17,14 +17,14 @@ The application directory contains 50 TVET college names. This register begins t
 | Sekhukhune TVET College | Partially inventoried | Official current website lists NC(V) and Report 191 programmes; prospectus found in this batch is 2024 and should not be treated as a 2027 intake list |
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
-| Central Johannesburg TVET College | Pending | No sufficiently detailed current official programme catalogue captured in this research batch |
+| Central Johannesburg TVET College | Partially inventoried | Official course page lists NATED programmes and named campuses; official About page confirms NC(V), NATED and SETA skills programmes. Campus-count wording on About page is internally inconsistent; use named campus/programme allocations rather than a hard-coded count |
 | Ekurhuleni East TVET College | Partially inventoried | Official courses and institutional pages list NC(V), Report 191, occupational and artisan programmes; campus/qualification detail available for several areas, but intake-year confirmation remains |
 | Ekurhuleni West TVET College | Partially inventoried | Official programme page lists NC(V) and NATED courses with campus allocations; confirm 2027 intake availability and current programme transition status |
 | Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
 | South West Gauteng TVET College | Partially inventoried | Official prospective-student page confirms NC(V) and Report 191; 2026 occupational brochure identifies campus footprint and qualification scope; current detailed campus-by-programme list still needs extraction |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
 | Tshwane South TVET College | Partially inventoried | Official site lists four campuses and programme faculties; it states final NATED N4 intake closed after Semester 1, 2026 and selected NC(V) programmes are being phased out |
-| Western TVET College | Pending | Not yet researched in this batch |
+| Western TVET College (Westcol) | Partially inventoried | Official programme pages list Engineering, Business, Hospitality, IT and occupational programmes; occupational page gives entry criteria and Randfontein campus for listed trades. Current campus-by-programme and 2027 intake matrix still needs verification |
 
 ## Initial programme evidence
 
@@ -137,7 +137,17 @@ The prospective-student page confirms NC(V) and Report 191 programme families. T
 
 #### Central Johannesburg TVET College
 
-**Status:** Pending. No sufficiently detailed current official programme catalogue was captured in this batch. Do not infer offerings from other Gauteng colleges.
+**Evidence:** [Official courses catalogue](https://cjc.edu.za/courses/), [official college overview](https://cjc.edu.za/about/) and [official registration page](https://cjc.edu.za/registration/).
+
+The official courses catalogue lists NATED offerings including Art & Design (Smit Street), Building & Civil Engineering (Ellis Park), Business Management (Parktown), Mechanical Engineering (Alexandra, Ellis Park and Riverlea), Clothing Production and Cosmetology (Alexandra), and Electrical Engineering heavy- and light-current streams (Alexandra, Ellis Park and Riverlea). The catalogue continues with additional course entries; each should be captured with its own campus mapping rather than assuming college-wide availability. The About page confirms NC(V), NATED and SETA-collaboration skills programmes. It describes eight campuses but its visible list names seven campuses, so campus count is ambiguous in that page and should not be hard-coded without confirmation. The 2026 registration page is historical and confirms that programme-specific campus and level requirements matter; it is not a current 2027 application notice.
+
+#### Western TVET College (Westcol)
+
+**Evidence:** [Official Westcol programme landing page](https://westcol.co.za/), [official occupational programmes page](https://westcol.co.za/program-post/occupational-programmes/), [official all-programmes page](https://westcol.co.za/all-programs/), [official college overview](https://westcol.co.za/college-overview/) and [official 2026 fees page](https://westcol.co.za/tuition-fees/).
+
+The official site identifies Engineering Studies (N3–N6), Business Studies, Hospitality NC(V) and NATED, Information Technology and Occupational Programmes. The occupational page lists Hairdressing (NCV Levels 2–4), Electrician (NQF 4), Welder (NQF 4), Fitter and Turner (NQF 4), and Chef (NQF 5), and states Randfontein Campus for the listed delivery. Entry requirements differ by qualification; for example, the electrician listing requires a Grade 9 pass/equivalent plus minimum marks in English, Mathematics and Physical Science, while other listed programmes use placement assessment/interview requirements. The college's 2026 fee page links separate NCV, occupational and NATED fee schedules, which are useful supporting documents but not proof of current vacancies. Official college pages identify campus/delivery sites; a complete current programme-by-campus and 2027 intake matrix is still outstanding. An official 2024 annual report also records Carletonville campus programme activity, but historic campus records must not be treated as a current offer.
+
+
 
 ## Data capture rules before application integration
 
@@ -159,4 +169,4 @@ Every programme record must preserve:
 1. Obtain a current Lephalale prospectus or official programme/intake notice; its institutional identity is confirmed by DHET, but the listed website domain currently appears parked.
 2. Extract Letaba's campus-tab programme names from its official portal or obtain its latest prospectus.
 3. Reconcile campus-by-programme availability for Capricorn, Sekhukhune, Vhembe and Waterberg against current registration material.
-4. Continue with the next province only after these records have source year, campus and qualification type captured.
+4. Gauteng initial discovery is now complete for all eight colleges. Next: extract every remaining course detail and verify current campus/intake rules, then proceed to the next province only after the Gauteng entries have source year, campus and qualification type captured.
