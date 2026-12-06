@@ -86,7 +86,23 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'sekhukhune-skills-development-centre', name: 'Sekhukhune Skills Development Centre', officialSourceUrl: 'https://www.sekhukhunetvet.edu.za/campuses/skills-development-centre.html', verifiedAt: '2026-12-06' }
     ],
   },
-  { id: 'vhembe-tvet-college', name: "Vhembe TVET College", province: "Limpopo", directoryVerification: 'unverified' },
+  {
+    id: 'vhembe-tvet-college',
+    name: "Vhembe TVET College",
+    province: "Limpopo",
+    website: 'https://www.vhembecollege.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'vhembe-makwarela-campus', name: 'Makwarela Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/makwarela/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-tshisimani-campus', name: 'Tshisimani Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/tshisimani-campus/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-mashamba-campus', name: 'Mashamba Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/mashamba-campus/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-mavhoi-campus', name: 'Mavhoi Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/mavhoi-campus/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-thengwe-campus', name: 'Thengwe Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/thengwe-campus/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-shingwedzi-campus', name: 'Shingwedzi Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/shingwedzi-campus/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-musina-campus', name: 'Musina Campus', officialSourceUrl: 'https://www.vhembecollege.edu.za/musina-campus/', verifiedAt: '2026-12-06' },
+      { id: 'vhembe-makhado-hospitality-centre', name: 'Makhado Hospitality Centre', officialSourceUrl: 'https://www.vhembecollege.edu.za/college-profile/', verifiedAt: '2026-12-06' }
+    ],
+  },
   {
     id: 'waterberg-tvet-college',
     name: "Waterberg TVET College",
