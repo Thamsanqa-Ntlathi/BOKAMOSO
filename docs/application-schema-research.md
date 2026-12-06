@@ -152,3 +152,34 @@ Neither research record is currently eligible for `VERIFIED_APPLICATION_SCHEMAS`
 3. Record each source's title, URL, relevant page/section, effective intake year and date checked.
 4. Confirm exact field names and conditional document rules before creating a schema entry.
 5. Keep any portal credentials, identity numbers, payment information and document contents outside local planning notes and the schema registry.
+
+
+## 5. UCT 2027 faculty score calculation — official NSC method
+
+**Institution ID:** `uct`  
+**Effective academic year:** 2027  
+**Research status:** Faculty score formulas verified from the official UCT 2027 Undergraduate Prospectus, page 17 and the admissions score guidance. The formulas below are implemented as a calculation foundation; programme-specific eligibility remains separate.
+
+Official sources:
+- 2027 Undergraduate Prospectus, points-score examples (page 17): https://www.its.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
+- UCT NSC requirements and score guidance: https://uct.ac.za/students/applications-admission-requirements/national-senior-certificate-requirements
+- UCT disadvantage factor calculator: https://publicaccess.uct.ac.za/psc/public/EMPLOYEE/SA/c/UCT_PUBLIC_MENU.UCT_SS_DISADVANTAG.GBL
+
+Verified formula:
+- Commerce, Engineering & the Built Environment, Humanities and Law: FPS = APS, maximum 600.
+- Faculty of Science: FPS = APS + Mathematics percentage + Physical Sciences percentage, maximum 800. The prospectus allows IT or Life Sciences alternatives only for certain majors where specified; the current helper does not yet model those exceptions.
+- Health Sciences: FPS = APS + NBT Academic Literacy + NBT Quantitative Literacy + NBT Mathematics percentages, maximum 900. All three NBT component results are required for a complete Health Sciences FPS.
+- WPS = FPS + (FPS × disadvantage factor). The published factor range is 0–10% for non-Health programmes and 0–20% for Health Sciences. BOKAMOSO must use a factor officially determined by UCT; it must not estimate one from learner profile information.
+
+Official prospectus examples used as calculation checks:
+- General faculty: APS 463 and a 10% factor gives WPS 509 after rounding.
+- Health Sciences: APS 463 plus NBT results 55, 60 and 50 gives FPS 628; a 20% factor gives WPS 754 after rounding.
+- Science: APS 463 plus Mathematics 84 and Physical Sciences 86 gives FPS 633.
+
+Implementation in `src/lib/uct-scoring.ts`:
+- Adds typed faculty identifiers, optional NBT component scores and optional official disadvantage factor.
+- Returns the base APS, faculty FPS (when inputs are complete), WPS (only when an official factor is supplied), score maximum and explanatory notes.
+- Does not infer the disadvantage factor or determine redress category.
+- Does not determine programme-specific eligibility, NBT proficiency, portfolio outcomes or offers. Existing UCT programme entries stay `needsVerification` and the helper is not yet connected to result cards.
+
+The UCT disadvantage factor is based on information about the applicant's school and family and is determined through UCT's process. BOKAMOSO should not collect or infer this sensitive contextual information merely to produce a preliminary score. A learner may enter the factor only if they already have an official result and choose to use it.
