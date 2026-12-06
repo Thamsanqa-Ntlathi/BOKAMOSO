@@ -38,9 +38,9 @@ A university is not considered verified merely because a general APS formula is 
 | Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
 | Tshwane University of Technology (TUT) | Pending | Not verified | Not complete |
 | University of South Africa (UNISA) | Six recognised 20-credit subjects, NSC 1–7 scale; LO excluded | 2027 base APS formula verified; broader selection score and qualification rules remain separate | Not complete |
-| University of the Free State (UFS) | Pending | Not verified | Not complete |
+| University of the Free State (UFS) | Six academic subjects; 8-point top band; LO adds one point from 60% | 2027 AP formula verified; programme-specific requirements and merit selection remain separate | Not complete |
 | University of Fort Hare (UFH) | Pending | Not verified | Not complete |
-| University of Limpopo (UL) | Pending | Not verified | Not complete |
+| University of Limpopo (UL) | Six recognised 20-credit subjects on the 1–7 scale; LO excluded | 2027 base APS formula verified; programme-specific subject rules remain separate | Not complete |
 | University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
 | University of Venda (UNIVEN) | Pending | Not verified | Not complete |
 | University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
@@ -203,5 +203,34 @@ The calculator now has a dedicated Rhodes method rather than incorrectly using t
 Official sources:
 - [Rhodes University — 2027 Undergraduate Prospectus, admission requirements, page 6](https://www.ru.ac.za/media/rhodesuniversity/content/registrar/documents/information/studentrecruitment/RU_READY_Undergraduate_Prospectus_2026_DIGITAL_A5_Landscape_24pp_18Mar2026.pdf)
 - [Rhodes University — Entry Requirements and APS guidance](https://www.ru.ac.za/admissiongateway/application/entryrequirements/)
+
+Checked: 6 December 2026.
+
+
+## University of Limpopo (UL) — 2027 base APS verification
+
+**Status: 2027 base APS formula verified; programme audit remains incomplete.**
+
+The official 2027 undergraduate prospectus confirms that UL adds the NSC achievement levels for six recognised 20-credit subjects specified by faculty requirements and excludes Life Orientation. The published scale runs from 1 to 7, with a maximum of 42. Meeting the programme APS minimum does not guarantee admission.
+
+BOKAMOSO now uses the existing six-subject standard7 method for UL. Required subjects remain included in course-specific calculations.
+
+Official sources:
+- [UL — 2027 Undergraduate Prospectus](https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf)
+- [UL — Undergraduate admission and APS information](https://www.ul.ac.za/admissions/undergraduate-studies/)
+
+Checked: 6 December 2026.
+
+## University of the Free State (UFS) — 2027 AP score verification
+
+**Status: 2027 general AP calculation verified; programme audit remains incomplete.**
+
+The official 2027 undergraduate prospectus confirms that UFS calculates its AP score from six academic subjects. Its conversion scale awards 8 points for 90–100%, 7 for 80–89%, then 6 to 2 for the lower bands down to 30–39%; marks below 30% receive no points. Life Orientation adds one point when the result is at least 60%. The theoretical maximum is 49.
+
+BOKAMOSO now has a dedicated UFS calculation rather than applying the standard 42-point APS. The calculator also requires the Life Orientation mark to complete the displayed AP score. Programme-specific subject requirements and merit-based selection must still be checked separately.
+
+Official sources:
+- [UFS — 2027 Undergraduate Prospectus, AP calculation](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
+- [UFS — 2027 academic information and merit selection](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
 
 Checked: 6 December 2026.
