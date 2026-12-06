@@ -54,6 +54,45 @@ Why no schema was added:
 - Document applicability is conditional (first-time applicants; “whichever is applicable”), so the app must not present the list as universal for every applicant.
 - Portal account credentials must never be collected in BOKAMOSO.
 
+
+## 3. UCT 2027 programme-level verification — NSC applicants
+
+**Institution ID:** `uct`  
+**Effective academic year:** 2027  
+**Research status:** Academic selection rules verified from the official 2027 Undergraduate Prospectus; the application-form schema remains `needs_review`.
+
+Official sources:
+- 2027 Undergraduate Prospectus (full prospectus): https://www.its.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
+- UCT Engineering & the Built Environment entrance requirements: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
+- UCT Health Sciences eligibility and process: https://health.uct.ac.za/home/undergraduates/prospective-students/admissions/undergraduate-eligibility-and-process
+- UCT application process: https://www.uct.ac.za/students/applications-apply-undergraduate-qualifications/application-procedure
+
+### Confirmed programme selection criteria
+
+The prospectus makes clear that UCT does not use one simple APS threshold across all faculties. FPS and WPS are selection scores; WPS applies the applicant's disadvantage factor to FPS. For Health Sciences, the FPS includes the NBT score. The following are NSC applicant criteria:
+
+| Existing BOKAMOSO programme | 2027 official criteria found | Engineering decision |
+|---|---|---|
+| `uct-mbchb` | Sub-minimum APS 450; Mathematics 70%, Physical Sciences 70%, English 65%, next three best subjects 70% excluding LO. Band A: 810 FPS + Proficient AL/QL/Maths NBT; Band B: 807 WPS + Intermediate or above; Band C (targeted SA redress categories): 644 FPS + Intermediate or above. | Do not calculate eligibility using the generic UCT APS alone. |
+| `uct-bsceng` (currently grouped) | Civil: Band A 500 FPS / Band B 480 WPS / Band C 420 FPS; Mathematics 80%, Physical Sciences 70%. Electrical, Electrical & Computer, Mechatronics: same score bands but Physical Sciences 75%. Other engineering disciplines have their own prospectus entries. | Existing grouping is not a safe single programme. Must split by exact qualification and model FPS/WPS. |
+| `uct-geomatics` | Band A 450 FPS with Mathematics 75% and Physical Sciences 70%; Band B 420 WPS with Mathematics 65% and Physical Sciences 60%; Band C 390 FPS with Mathematics 65% and Physical Sciences 60%. NBTs required. | Band-dependent thresholds cannot be reduced to one simple APS check. |
+| `uct-bas` | Band A 450 FPS, Maths 50%, English 50%, portfolio score 75%; Band B 408 WPS, Maths 50%, English 50%, portfolio score 68%; Band C 348 FPS, Maths 50%, English 50%, portfolio score 50%. NBTs required. | Portfolio and selection bands require dedicated fields and logic. 2027 portfolio deadline was 31 July 2026. |
+| `uct-construction` | Band A 450 FPS, Maths 65%, Physical Sciences 60%; Band B 420 WPS, Maths 65%, Physical Sciences 55%; Band C 390 FPS, Maths 65%, Physical Sciences 55%. NBTs required. | Needs FPS/WPS band-aware matching. |
+| `uct-property` | Band A 450 FPS, Maths 65%; Band B 420 WPS, Maths 65%; Band C 390 FPS, Maths 65%. NBTs required. | Needs FPS/WPS and NBT modelling. |
+
+**Important:** The 2027 prospectus describes minimum criteria and selection bands; meeting a listed minimum does not guarantee an offer. UCT's 2027 undergraduate application deadline was 31 July 2026, so this is historical cycle evidence as at 6 December 2026, not a currently open application window.
+
+### Code safeguards applied
+
+- Marked the existing MBChB, broad Engineering, Geomatics, Architectural Studies, Construction Studies and Property Studies entries as `needsVerification` so they remain in the incomplete/verification-needed state instead of generating a false eligibility claim.
+- Replaced the known incorrect generic MBChB and EBE subject thresholds with source-backed notes and criteria where safely representable.
+- Removed misleading single-band subject thresholds from broad or band-dependent EBE entries where they would imply a universal rule.
+- Updated result cards so a programme marked `needsVerification` no longer displays a misleading single "needs APS" figure; it instead says the programme-specific selection method is not yet modelled.
+
+### Why no UCT application schema is marked verified
+
+The prospectus verifies academic criteria, not the complete dynamic set of online form fields for each applicant category. The application procedure and applicant status affect supporting documents and subsequent steps. Until the current online form's exact fields and conditional document rules can be authoritatively mapped, do not add a UCT record to `VERIFIED_APPLICATION_SCHEMAS`. Do not collect applicant identity numbers, passwords, payment details or private documents in BOKAMOSO's local notes.
+
 ## Implementation decision
 
 Neither research record is currently eligible for `VERIFIED_APPLICATION_SCHEMAS`. Keep both out of the registry until exact programme/intake requirements and form fields are confirmed from current official material. The learner workspace must continue to show the verification warning and keep submission review locked.
