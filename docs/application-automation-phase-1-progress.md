@@ -166,3 +166,17 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Documented the distinction between programme catalogue evidence and admission eligibility evidence.
 - Added a warning that the FAQ's general application dates must not be represented as a confirmed current intake calendar.
 - Official source: https://waterbergcollege.co.za/faq.php/courses.php
+
+
+### 14. Capricorn TVET College programme catalogue
+
+- Verified Capricorn TVET College's four programme delivery campuses from its official 2025/2026 prospectus: Polokwane, Senwabarwana, Ramokgopa and Seshego.
+- Added the official college website and four campus records to the institution directory.
+- Transcribed campus-specific NC(V) programme/level listings from the prospectus across Business Studies, Engineering Studies, and General and Utility Studies.
+- Transcribed N4–N6 Report 191/NATED programme/level listings where the prospectus identifies a campus. Explicitly discontinued offerings (including the prospectus's discontinued Polokwane Marketing and Seshego Educare listings) were excluded.
+- Added source-linked programme records with `intakeStatus: not_confirmed`. The prospectus is the 2025/2026 edition, so it is historical evidence and must not be treated as confirmation of a 2027 intake or current availability.
+- Generalised the TVET programme validator to verify each programme's institution/campus relationship and match its source domain to the campus source, rather than hard-coding Waterberg.
+- Updated the TVET explorer so programme lists render for any college with verified campus-linked catalogue records, not only Waterberg.
+- Official source: https://capricorncollege.edu.za/wp-content/uploads/2025/04/2025-2026-Capricorn-TVET-Prospectus.pdf
+- Additional official directory source: https://www.dhet.gov.za/SitePages/L.aspx
+
