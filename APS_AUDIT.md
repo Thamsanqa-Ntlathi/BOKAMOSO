@@ -405,3 +405,50 @@ Official source:
 - [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
 
 Checked: 6 December 2026.
+
+
+## Remaining university scoring-method verification — 6 December 2026
+
+The following institutions remain disabled in the calculator because the available official evidence does not yet support one complete, institution-wide 2027 formula. These are deliberate safeguards, not missing-data assumptions.
+
+### Durban University of Technology (DUT)
+
+The official 2026 Study Opportunities publication states that NSC levels are calculated from the top six subjects, excluding Life Orientation, using the standard NSC achievement levels. The current DUT 2027 admissions page directs applicants to programme-specific career leaflets and requires checking both compulsory subjects and points. A complete 2027 general APS statement was not located during this review, so the 2026 rule has not been silently carried forward as a verified 2027 method.
+
+Sources:
+- [DUT Study Opportunities 2026](https://www.dut.ac.za/wp-content/uploads/2025/06/Study-Opportunities-2026.pdf)
+- [DUT 2027 Application and Registration Information](https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/)
+
+### University of Fort Hare (UFH)
+
+The official 2027 admissions page confirms that its online APS calculator uses the NSC seven-point scale and states the bachelor-entry minimums: English at Level 4 or above, four subjects at Level 4 or above, one subject at Level 2 or above, and Life Orientation at Level 4 or above. The official 2027 study guide lists programme-specific subject sets and APS thresholds, often including Life Orientation. However, the public 2027 material reviewed does not clearly state the exact number of subjects summed or whether/how Life Orientation contributes to the general numeric APS. The calculator remains disabled until that calculation rule is confirmed.
+
+Sources:
+- [UFH 2027 Admissions and APS Calculator](https://www.ufh.ac.za/admission)
+- [UFH Study Guide 2027](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf)
+
+### University of Mpumalanga (UMP)
+
+Official UMP programme information confirms that at least one current programme-specific formula uses seven prescribed subjects and halves the Life Orientation achievement points. Programme admission requirements and subject combinations differ, and the available public 2027 material reviewed does not establish that this formula is the universal UMP calculation for every qualification. BOKAMOSO therefore does not present it as a single general APS formula.
+
+Sources:
+- [UMP — Bachelor of Education in Foundation Phase Teaching](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Early-Childhood-Education/Bachelor-of-Education-in-Foundation-Phase-Teaching.aspx)
+- [UMP — 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications.aspx)
+
+### University of Zululand (UNIZULU)
+
+The official 2026 Faculty of Education handbook describes a six-subject APS using four prescribed/designated subjects and two recognised subjects, excluding Life Orientation, on an 8-point scale. Other 2026 faculty handbooks publish different qualification-specific requirements and selection rules. A current 2027 institution-wide APS formula was not found, so the 2026 faculty rule is not promoted as a universal 2027 method.
+
+Sources:
+- [UNIZULU Faculty of Education Undergraduate Handbook 2026](https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf)
+- [UNIZULU Faculty of Humanities and Social Sciences Undergraduate Handbook 2026](https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FHSS-Undergrad-Handbook-2026.pdf)
+
+### Mangosuthu University of Technology (MUT)
+
+The official admissions page confirms a best-five-subject aggregate and an NSC conversion matrix, but does not clearly state Life Orientation treatment or publish a complete 2027 programme-wide calculation rule. The 2026 first-year prospectus is not treated as a substitute for a confirmed 2027 general formula. MUT therefore remains disabled pending clarification.
+
+Sources:
+- [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
+- [MUT — Apply and programme requirements](https://www.mut.ac.za/prospective-students/apply/)
+
+Checked: 6 December 2026.
