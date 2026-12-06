@@ -3,13 +3,16 @@ import Hero from '@/components/Hero'
 import Marquee from '@/components/Marquee'
 import Wizard from '@/components/Wizard'
 import Results from '@/components/Results'
+import ApplicationShortlist from '@/components/ApplicationShortlist'
 import ChatDrawer from '@/components/ChatDrawer'
 import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
+import { useApplicationShortlist } from '@/hooks/useApplicationShortlist'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
 export default function App() {
   const { profile, update, reset } = useProfile()
+  const { programmeIds, toggleProgramme, removeProgramme } = useApplicationShortlist()
   const [selected, setSelected] = useState<string[]>(['uct', 'wits', 'up', 'uj'])
   const [chatOpen, setChatOpen] = useState(false)
   const [showResults, setShowResults] = useState(false)
@@ -67,7 +70,19 @@ export default function App() {
         setSelected={setSelected}
         onComplete={finishWizard}
       />
-      {showResults && <Results profile={profile} selected={selected} onChat={() => setChatOpen(true)} onEdit={() => scrollTo('wizard')} />}
+      {showResults && (
+        <>
+          <Results
+            profile={profile}
+            selected={selected}
+            onChat={() => setChatOpen(true)}
+            onEdit={() => scrollTo('wizard')}
+            shortlistedProgrammeIds={programmeIds}
+            onToggleShortlist={toggleProgramme}
+          />
+          <ApplicationShortlist programmeIds={programmeIds} onRemove={removeProgramme} />
+        </>
+      )}
       <TvetSection />
       <Footer onChat={() => setChatOpen(true)} />
 
