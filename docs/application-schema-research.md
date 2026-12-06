@@ -385,3 +385,31 @@ Official sources:
 - https://www.sekhukhunetvet.edu.za/courses/report-191-programmes.html
 - https://www.sekhukhunetvet.edu.za/home/about-us/executive-summary.html
 - https://www.sekhukhunetvet.edu.za/campuses/skills-development-centre.html
+
+
+## 8. Vhembe TVET College — verified campus directory (6 December 2026)
+
+**Institution ID:** `vhembe-tvet-college`  
+**Directory status:** `verified`  
+**Official website:** https://www.vhembecollege.edu.za/
+
+The college's official College Profile identifies seven campuses — Makwarela, Mavhoi, Mashamba, Shingwedzi, Thengwe, Tshisimani and Musina — and notes the additional Makhado Hospitality Centre. The official Contact page provides site details for the seven campuses and the Makhado Satellite site. The college's 2025 official flyer also lists all eight delivery locations.
+
+**Eight delivery-site records added:**
+- Makwarela Campus — https://www.vhembecollege.edu.za/makwarela/
+- Tshisimani Campus — https://www.vhembecollege.edu.za/tshisimani-campus/
+- Mashamba Campus — https://www.vhembecollege.edu.za/mashamba-campus/
+- Mavhoi Campus — https://www.vhembecollege.edu.za/mavhoi-campus/
+- Thengwe Campus — https://www.vhembecollege.edu.za/thengwe-campus/
+- Shingwedzi Campus — https://www.vhembecollege.edu.za/shingwedzi-campus/
+- Musina Campus — https://www.vhembecollege.edu.za/musina-campus/
+- Makhado Hospitality Centre — https://www.vhembecollege.edu.za/college-profile/ (official profile evidence; the current contact page calls this Makhado Satellite)
+
+**Programme verification status:** The official Courses page lists the college-wide NC(V) and NATED programme families. Several campus pages list specific programmes and levels, but they require a separate campus-by-campus transcription and review. No Vhembe programme records have been added in this directory-only step. Older prospectus data is not treated as proof of current intake.
+
+Official evidence:
+- College profile: https://www.vhembecollege.edu.za/college-profile/
+- Contact and campus addresses: https://www.vhembecollege.edu.za/contact/
+- Course families: https://www.vhembecollege.edu.za/academic/courses/
+- Campus directory: https://www.vhembecollege.edu.za/our-campuses/
+- 2025 official flyer: https://www.vhembecollege.edu.za/wp-content/uploads/2025/02/2025-Z-Fold-flyer.pdf
