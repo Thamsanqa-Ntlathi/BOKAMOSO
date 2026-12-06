@@ -113,7 +113,7 @@ export function TvetSection() {
                     className="rounded-full px-4 py-2 text-xs font-semibold text-white"
                     style={{ background: 'var(--ok-teal-deep)' }}
                   >
-                    {expandedCollege === college.id ? 'Hide programme list' : 'View 64 listed programmes'}
+                    {expandedCollege === college.id ? 'Hide programme list' : `View ${TVET_PROGRAMME_LISTINGS.length} listed programmes`}
                   </button>
                   {expandedCollege === college.id && (
                     <div className="mt-4 space-y-4 border-t pt-4">
