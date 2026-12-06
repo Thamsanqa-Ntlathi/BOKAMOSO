@@ -180,3 +180,11 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Official source: https://capricorncollege.edu.za/wp-content/uploads/2025/04/2025-2026-Capricorn-TVET-Prospectus.pdf
 - Additional official directory source: https://www.dhet.gov.za/SitePages/L.aspx
 
+### 15. Lephalale TVET College directory verification
+
+- Verified the college's directory identity and two campus locations (Lephalale and Modimolle) against the DHET college directory: https://www.dhet.gov.za/SitePages/L.aspx.
+- Added the official college website domain and stable internal campus IDs to the TVET directory.
+- Reviewed college-published programme information at https://leptvetcol.edu.za/uploads/Documents/DIFFERENCE%20BETWEEN%20NATED%20%26%20NCV.pdf. It names NC(V) and NATED programme families, but the document does not establish a current intake year or map those offerings to specific campuses.
+- The college's official social-media 2026 intake notice provides some campus-linked programme examples, but this is historical intake evidence and does not establish current/2027 availability. No Lephalale programme records have therefore been added yet.
+- Third-party catalogues disagree on programme scope and campus allocation; they are not used to populate the authoritative catalogue.
+- Directory verification is complete; programme and intake verification remain outstanding.
