@@ -62,6 +62,35 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'smu': {
+      // SMU school admission pages use an NSC points conversion scale.
+      // Programme tables identify compulsory subjects and include LO in
+      // several school-specific totals; keep the seven-subject base estimate
+      // separate from each programme's selection score.
+      const pool = sortedByMark.filter((m) => !isAP(m.subject))
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 7) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const smuPoints = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: smuPoints(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.max = 56
+      res.complete = chosen.length === 7
+      if (chosen.length < 7) res.notes.push(`Add ${7 - chosen.length} more subject mark(s) to calculate the full seven-subject SMU score.`)
+      res.notes.push('SMU school admission pages publish an 8-point NSC conversion scale. Several programme tables explicitly include Life Orientation alongside six other subjects. This is a general seven-subject estimate only: compulsory subjects, minimum subject levels, preselection scores and competitive school-specific selection rules must be checked for each programme.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the selected seven subjects' })
+      }
+      return res
+    }
+
     case 'wsu': {
       // WSU 2027: two language subjects (including English) plus four
       // other subjects; required programme subjects are included in the four.
