@@ -22,7 +22,7 @@ A university is not considered verified merely because a general APS formula is 
 |---|---|---|---|
 | University of Cape Town (UCT) | UCT-specific APS/FPS | 2027 base APS formula verified; faculty FPS/NBT adjustments remain separate | Not complete |
 | University of the Witwatersrand (Wits) | Wits-specific weighted score | General 7-subject method and weighted scale checked against official admissions page | Not complete |
-| University of Pretoria (UP) | Standard 7-point APS is currently configured | Not verified in this branch | Not complete |
+| University of Pretoria (UP) | Six recognised 20-credit subjects; standard 1–7 scale; LO excluded | 2027 general APS method verified against official 2027 faculty admission regulations | Not complete |
 | University of Johannesburg (UJ) | Six-subject NSC APS; LO excluded | 2027 general formula verified; programme-level entries not complete | Not complete |
 | University of KwaZulu-Natal (UKZN) | UKZN-specific 8-point score | 2027 six-subject formula and 90%+ band verified | Not complete |
 | North-West University (NWU) | Standard 7-point score | 2027 applicant guide checked; programme-specific rules still require verification | Not complete |
@@ -540,3 +540,20 @@ The six-subject count is explicitly stated in UNIZULU's official "Applying to St
 
 Source:
 - [UNIZULU — Applying to Study](https://www.unizulu.ac.za/wp-content/uploads/2022/10/ApplyingToStudy.pdf)
+
+
+## University of Pretoria (UP) — 2027 APS method verification
+
+**Status: General APS method verified; programme audit remains incomplete.**
+
+The University of Pretoria's official 2027 admission regulations confirm that the APS for NSC/IEB applicants is calculated from six recognised 20-credit subjects. Life Orientation is a 10-credit subject and is excluded. The published conversion is: 80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; and 0–29% = 1. The maximum general APS is 42.
+
+The 2027 regulations also state that applicants must meet the specific subject and achievement-level requirements for their chosen programme, and that meeting minimum requirements does not guarantee admission. Grade 11 results are used for conditional admission; final admission depends on final school-year results.
+
+BOKAMOSO's configured UP method (six recognised subjects, excluding Life Orientation, on the standard 1–7 scale) is consistent with this published general formula. This verification does not complete the programme audit: each qualification still needs its exact APS threshold, English and Mathematics/Mathematical Literacy rules, compulsory subjects, selection criteria and any programme-specific exceptions checked against the relevant 2027 table.
+
+Official 2027 sources:
+- [UP 2027 Faculty of Veterinary Science brochure — Admission Regulations, page 4](https://drupalwebprod-files.up.ac.za/Public/2026-02/2027%20Vet%20Science%20Brochure.pdf)
+- [UP 2027 Faculty of Theology and Religion brochure — Admission Regulations, page 3](https://drupalwebprod-files.up.ac.za/Public/2026-03/Undergraduate%20Brochure%202027%20-%20Theology%20and%20Religion_Feb%202026.pdf)
+
+Checked: 6 December 2026.
