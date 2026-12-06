@@ -94,10 +94,10 @@ export interface ChatMessage {
 }
 
 export interface TvetCollege {
+  /** Stable internal identifier; not an institution-issued identifier. */
+  id: string
   name: string
   province: string
-  /** Stable internal identifier; not an institution-issued identifier. */
-  id?: string
   /** Official public website, populated only after source verification. */
   website?: string
   /** Campus records are added only when confirmed by an official source. */
