@@ -1,35 +1,60 @@
 import { readFileSync } from 'node:fs'
 
-const source = readFileSync(new URL('../src/data/tvet-programmes.ts', import.meta.url), 'utf8')
-const colleges = readFileSync(new URL('../src/data/tvet.ts', import.meta.url), 'utf8')
+const programmeSource = readFileSync(new URL('../src/data/tvet-programmes.ts', import.meta.url), 'utf8')
+const collegeSource = readFileSync(new URL('../src/data/tvet.ts', import.meta.url), 'utf8')
 const errors = []
-const rows = [...source.matchAll(/\{\s*id: "([^"]+)",([\s\S]*?)\n  \}/g)].map(([, id, body]) => ({
+
+const waterbergBlock = collegeSource.match(/\{\s*id: 'waterberg-tvet-college',[\s\S]*?\n  \},/)
+const campusIds = new Set(
+  [...(waterbergBlock?.[0] ?? '').matchAll(/id: '([^']+)'/g)].map(([, id]) => id).filter(id => id !== 'waterberg-tvet-college'),
+)
+const rows = [...programmeSource.matchAll(/\{\s*id: "([^"]+)",([\s\S]*?)\n  \}/g)].map(([, id, body]) => ({
   id,
   institutionId: body.match(/institutionId: "([^"]+)"/)?.[1] ?? '',
   campusId: body.match(/campusId: "([^"]+)"/)?.[1] ?? '',
-  sourceUrl: body.match(/sourceUrl: "([^"]+)"/)?.[1] ?? '',
+  officialTitle: body.match(/officialTitle: "([^"]+)"/)?.[1] ?? '',
   qualificationType: body.match(/qualificationType: "(NCV|NATED)"/)?.[1] ?? '',
   level: body.match(/level: "([^"]+)"/)?.[1] ?? '',
+  sourceUrl: body.match(/sourceUrl: "([^"]+)"/)?.[1] ?? '',
+  sourceTitle: body.match(/sourceTitle: "([^"]+)"/)?.[1] ?? '',
+  lastCheckedAt: body.match(/lastCheckedAt: "([^"]+)"/)?.[1] ?? '',
+  listingStatus: body.match(/listingStatus: '([^']+)'/)?.[1] ?? '',
   intakeStatus: body.match(/intakeStatus: '([^']+)'/)?.[1] ?? '',
 }))
+
 const unique = values => new Set(values).size === values.length
+const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
+const validLevel = row => row.qualificationType === 'NCV'
+  ? ['L2', 'L3', 'L4'].includes(row.level)
+  : /^N[1-6]$/.test(row.level)
+
+if (!waterbergBlock) errors.push('Waterberg TVET College is missing from the institution directory')
 if (!rows.length) errors.push('No TVET programme listings found')
 if (!unique(rows.map(row => row.id))) errors.push('Duplicate TVET programme IDs found')
+if (!unique(rows.map(row => [row.institutionId, row.campusId, row.qualificationType, row.officialTitle, row.level].join('|')))) {
+  errors.push('Duplicate institution/campus/qualification/title/level combinations found')
+}
 for (const row of rows) {
   if (row.institutionId !== 'waterberg-tvet-college') errors.push(`Unexpected institution on ${row.id}`)
-  if (!/^waterberg-(business-studies-centre|it-computer-science-centre|engineering-skills-centre|thabazimbi-campus)$/.test(row.campusId)) errors.push(`Unknown campus on ${row.id}`)
-  if (!/^https:\/\//.test(row.sourceUrl)) errors.push(`Invalid source URL on ${row.id}`)
-  if (!row.qualificationType || !row.level) errors.push(`Missing qualification type or level on ${row.id}`)
-  if (row.intakeStatus !== 'not_confirmed') errors.push(`Unverified intake status must remain not_confirmed on ${row.id}`)
+  if (!campusIds.has(row.campusId)) errors.push(`Campus is not listed under Waterberg TVET College: ${row.campusId}`)
+  if (!row.officialTitle) errors.push(`Missing official programme title on ${row.id}`)
+  if (!row.sourceUrl.startsWith('https://') || !/waterbergcollege\.co\.za$/.test(new URL(row.sourceUrl).hostname)) {
+    errors.push(`Source must be an HTTPS Waterberg College URL on ${row.id}`)
+  }
+  if (!row.sourceTitle) errors.push(`Missing source title on ${row.id}`)
+  if (!validDate(row.lastCheckedAt)) errors.push(`Invalid last-checked date on ${row.id}`)
+  if (!validLevel(row)) errors.push(`Invalid qualification level on ${row.id}`)
+  if (row.listingStatus !== 'officially_listed') errors.push(`Unexpected listing status on ${row.id}`)
+  if (row.intakeStatus !== 'not_confirmed') errors.push(`Intake must remain unconfirmed until separately verified on ${row.id}`)
 }
-for (const campusId of ['waterberg-business-studies-centre','waterberg-it-computer-science-centre','waterberg-engineering-skills-centre','waterberg-thabazimbi-campus']) {
-  if (!rows.some(row => row.campusId === campusId)) errors.push(`No programme records for ${campusId}`)
+for (const campusId of campusIds) {
+  if (!rows.some(row => row.campusId === campusId)) errors.push(`No programme records for verified centre ${campusId}`)
 }
-if (!colleges.includes("id: 'waterberg-tvet-college'")) errors.push('Waterberg TVET College not found in institution directory')
+
 if (errors.length) {
   console.error('TVET programme validation failed:')
   errors.forEach(error => console.error(`- ${error}`))
   process.exitCode = 1
 } else {
-  console.log(`TVET programme validation passed: ${rows.length} source-linked Waterberg listings across four college centres; intakes remain unconfirmed.`)
+  console.log(`TVET programme validation passed: ${rows.length} source-linked listings across ${campusIds.size} Waterberg centres; intakes remain unconfirmed.`)
 }
