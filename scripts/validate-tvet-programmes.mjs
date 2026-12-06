@@ -5,9 +5,12 @@ const collegeSource = readFileSync(new URL('../src/data/tvet.ts', import.meta.ur
 const errors = []
 
 const collegeCampusMap = new Map()
-for (const match of collegeSource.matchAll(/\{\s*id: '([^']+)',[\s\S]*?campuses:\s*\[([\s\S]*?)\][\s\S]*?\n  \},/g)) {
-  const [, institutionId, campusBlock] = match
-  collegeCampusMap.set(institutionId, new Set([...campusBlock.matchAll(/id: '([^']+)'/g)].map(([, id]) => id)))
+for (const match of collegeSource.matchAll(/\{\n    id: '([^']+)',([\s\S]*?)\n  \},/g)) {
+  const [, institutionId, collegeBlock] = match
+  const campusBlock = collegeBlock.match(/campuses:\s*\[([\s\S]*?)\]/)?.[1]
+  if (campusBlock) {
+    collegeCampusMap.set(institutionId, new Set([...campusBlock.matchAll(/id: '([^']+)'/g)].map(([, id]) => id)))
+  }
 }
 const institutionIds = new Set([...collegeSource.matchAll(/id: '([^']+)'/g)].map(([, id]) => id))
 const rows = [...programmeSource.matchAll(/\{\s*id: "([^"]+)",([\s\S]*?)\n  \}/g)].map(([, id, body]) => ({
