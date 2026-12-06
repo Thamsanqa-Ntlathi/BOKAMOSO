@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. This register begins the programme-level verification; directory presence is not programme coverage. The first research batch focuses on Limpopo institutions.
+The application directory contains 50 TVET college names. This register begins the programme-level verification; directory presence is not programme coverage. The first research batch covered Limpopo; the second batch now covers four Gauteng colleges. Programme-level verification remains distinct from the 50-college directory.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -17,6 +17,14 @@ The application directory contains 50 TVET college names. This register begins t
 | Sekhukhune TVET College | Partially inventoried | Official current website lists NC(V) and Report 191 programmes; prospectus found in this batch is 2024 and should not be treated as a 2027 intake list |
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
+| Central Johannesburg TVET College | Pending | No sufficiently detailed current official programme catalogue captured in this research batch |
+| Ekurhuleni East TVET College | Partially inventoried | Official courses and institutional pages list NC(V), Report 191, occupational and artisan programmes; campus/qualification detail available for several areas, but intake-year confirmation remains |
+| Ekurhuleni West TVET College | Partially inventoried | Official programme page lists NC(V) and NATED courses with campus allocations; confirm 2027 intake availability and current programme transition status |
+| Sedibeng TVET College | Pending | Not yet researched in this batch |
+| South West Gauteng TVET College | Pending | Not yet researched in this batch |
+| Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
+| Tshwane South TVET College | Partially inventoried | Official site lists four campuses and programme faculties; it states final NATED N4 intake closed after Semester 1, 2026 and selected NC(V) programmes are being phased out |
+| Western TVET College | Pending | Not yet researched in this batch |
 
 ## Initial programme evidence
 
@@ -88,6 +96,36 @@ This is a college-level catalogue. Programme-to-campus allocation, levels, curre
 The official page lists NC(V) offerings including Hospitality, Information Technology and Computer Science, Primary Agriculture, Tourism, Finance/Economics/Accounting, Office Administration, Primary Health, Safety in Society, Civil Engineering and Building Construction, Electrical Infrastructure Construction, Engineering and Related Design, and Education and Development. It also lists NATED offerings including Tourism N4–N6, Business Management N4–N6, Management Assistant N4–N6, Civil Engineering N4, and Millwright N1–N3.
 
 The page groups offerings under the college's IT and Computer Centre, Business Studies Centre, Engineering and Skills Training Centre and Thabazimbi Campus. The page's footer is dated 2020, so the list is a discovery source only until checked against a current prospectus or registration notice. Do not label these programmes as confirmed open for the 2027 intake yet.
+
+### Gauteng — initial programme evidence
+
+#### Tshwane North TVET College
+
+**Evidence:** [Official programmes page](https://www.tnc.edu.za/programmes), [official campus pages](https://www.tnc.edu.za/pretoria-campus), and [2026 prospectus](https://tnc.edu.za/documents/TNC%20Prospectus%202026.pdf).
+
+The official programme page lists NC(V) Engineering Studies: Civil Engineering and Building Construction, Electrical Infrastructure Construction, Information Technology and Computer Science, Engineering and Related Design, and Mechatronics. Utility Studies includes Hospitality, Tourism, Safety in Society and Primary Agriculture. The college also publishes a 2027 occupational qualification list: Welder and Solar Photovoltaic (Mamelodi), Early Childhood Development Practitioner, Chef and Hairdresser (Pretoria), Fitter and Turner (Temba), Electrician and Automotive Motor Mechanics (Rosslyn), and Plumbing (Soshanguve North). Campus pages provide additional programme and entry-requirement detail. Treat the 2027 list as published offering information, not proof that applications remain open.
+
+#### Tshwane South TVET College
+
+**Evidence:** [Official college site](https://www.tsc.edu.za/).
+
+The site identifies four campuses: Atteridgeville, Centurion, Odi and Pretoria West, and describes programme faculties in Engineering, Business, Hospitality & Tourism and Information Technology. A critical transition notice states that the final NATED N4 intake closed after Semester 1 of 2026, with no new NATED N4 enrolments from Semester 2 onward; selected NC(V) programmes are also being phased out as the college transitions toward occupational qualifications. Do not present legacy NATED offerings as open to new N4 entrants without checking the affected-programme notice and current intake information.
+
+#### Ekurhuleni East TVET College
+
+**Evidence:** [Official courses page](https://eec.edu.za/courses/), [college overview](https://eec.edu.za/about-us/) and [Artisan & Skills Development Centre](https://eec.edu.za/artisan-skills-development-centre/).
+
+The official courses page exposes detailed NC(V) subject structures, including Finance, Economics & Accounting; Information & Communication Technology; Management (Wholesale & Retail); Marketing; Office Administration; Safety in Society; Hospitality; Tourism; Civil Engineering and Building Construction; Electrical Infrastructure Construction; Engineering & Related Design; and Process Plant Operations. It also lists Report 191 programmes, short courses and occupational programmes. The college overview assigns Business Studies to Springs, Benoni and Brakpan; ICT/Hospitality and some occupational programmes to Springs; Engineering to Daveyton and Kwa-Thema; and foundry/refrigeration activity to Kwa-Thema. Its Artisan & Skills Development Centre lists apprenticeship and skills areas including fitter and turner, boilermaking, refrigeration and air-conditioning, pattern making, moulding, melting and furniture making. This is a catalogue baseline; campus-specific current intake and programme dates still require confirmation.
+
+#### Ekurhuleni West TVET College
+
+**Evidence:** [Official programme catalogue](https://ewc.edu.za/programmes.html).
+
+The official catalogue lists NATED Engineering programmes including Electronic Engineering, Electrical Engineering, Mechanical Engineering and Avionics, and Business Studies including Business Management, Marketing Management, Human Resource Management, Financial Management and Management Assistant. NC(V) programmes include Finance, Economics & Accounting; Marketing; Office Administration; Management; Transport & Logistics; Civil Engineering and Building Construction; Electrical Infrastructure Construction; Engineering and Related Design; Information Technology and Computer Science; Mechatronics; Hospitality; Tourism; and Education & Development. The page gives campus allocations for several offerings, including Kempton, Germiston, Kathorus, Alberton, Boksburg and Tembisa. Confirm the latest intake and any programme changes before enabling application matching.
+
+#### Central Johannesburg TVET College
+
+**Status:** Pending. No sufficiently detailed current official programme catalogue was captured in this batch. Do not infer offerings from other Gauteng colleges.
 
 ## Data capture rules before application integration
 
