@@ -104,7 +104,7 @@ export function TvetSection() {
               <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                 Check the official prospectus for NC(V), NATED or occupational programmes offered at each campus.
               </p>
-              {college.id === 'waterberg-tvet-college' && (
+              {TVET_PROGRAMME_LISTINGS.some((item) => item.institutionId === college.id) && (
                 <div className="mt-4">
                   <button
                     type="button"
@@ -113,12 +113,13 @@ export function TvetSection() {
                     className="rounded-full px-4 py-2 text-xs font-semibold text-white"
                     style={{ background: 'var(--ok-teal-deep)' }}
                   >
-                    {expandedCollege === college.id ? 'Hide programme list' : `View ${TVET_PROGRAMME_LISTINGS.length} listed programmes`}
+                    {expandedCollege === college.id ? 'Hide programme list' : `View ${TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id).length} listed programme levels`}
                   </button>
                   {expandedCollege === college.id && (
                     <div className="mt-4 space-y-4 border-t pt-4">
                       {college.campuses?.map((campus) => {
-                        const listings = TVET_PROGRAMME_LISTINGS.filter((item) => item.campusId === campus.id)
+                        const listings = TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id && item.campusId === campus.id)
+                        if (!listings.length) return null
                         return (
                           <div key={campus.id}>
                             <h4 className="text-sm font-semibold">{campus.name}</h4>
@@ -133,22 +134,21 @@ export function TvetSection() {
                         )
                       })}
                       <p className="rounded-lg p-3 text-xs leading-relaxed" style={{ background: 'var(--ok-sand)', color: 'var(--ok-ink-soft)' }}>
-                        These programmes are listed on the college website. This does not confirm that an intake is open or that entry requirements have been verified. Confirm availability and requirements with the college.
+                        These are programme listings transcribed from the linked official source. They do not confirm a current intake, available space or your eligibility. Check the college before applying.
                       </p>
                       <a
-                        href="https://www.waterbergcollege.co.za/study_materials.php"
+                        href={college.id === 'waterberg-tvet-college' ? 'https://www.waterbergcollege.co.za/study_materials.php' : 'https://capricorncollege.edu.za/wp-content/uploads/2025/04/2025-2026-Capricorn-TVET-Prospectus.pdf'}
                         target="_blank"
                         rel="noreferrer"
                         className="text-xs font-semibold underline"
                         style={{ color: 'var(--ok-teal-deep)' }}
                       >
-                        View Waterberg's official programme list
+                        View {college.name}'s official programme source
                       </a>
                     </div>
                   )}
                 </div>
-              )}
-            </article>
+              )}            </article>
           ))}
           {colleges.length === 0 && (
             <p className="rounded-xl bg-white/70 p-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
