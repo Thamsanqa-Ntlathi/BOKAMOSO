@@ -61,9 +61,21 @@ export function useApplicationDrafts() {
     return draft
   }, [])
 
+  const updateDraft = useCallback((draftId: string, changes: Partial<Pick<ApplicationDraft, 'fields'>>) => {
+    setDrafts((current) => current.map((draft) => {
+      if (draft.id !== draftId) return draft
+      return {
+        ...draft,
+        ...changes,
+        version: draft.version + 1,
+        updatedAt: new Date().toISOString(),
+      }
+    }))
+  }, [])
+
   const removeDraft = useCallback((draftId: string) => {
     setDrafts((current) => current.filter((draft) => draft.id !== draftId))
   }, [])
 
-  return { drafts, createDraft, removeDraft }
+  return { drafts, createDraft, updateDraft, removeDraft }
 }
