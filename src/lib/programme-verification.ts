@@ -87,7 +87,13 @@ export function evaluateProgrammeVerification(
   asOf: Date = new Date(),
 ): ProgrammeVerificationResult {
   const issues: string[] = []
-  const matchingSources = sourceRecords.filter((source) =>
+  const scopedSources = sourceRecords.filter(
+    (source) =>
+      source.institutionId === programme.institutionId &&
+      source.programmeId === programme.id &&
+      source.effectiveAcademicYear === programme.academicYear,
+  )
+  const matchingSources = scopedSources.filter((source) =>
     isMatchingSource(source, programme),
   )
   const sourceById = new Map(matchingSources.map((source) => [source.id, source]))
@@ -116,8 +122,10 @@ export function evaluateProgrammeVerification(
     issues.push('The programme record has not been marked verified by a reviewer.')
   }
 
-  if (matchingSources.length === 0) {
-    issues.push('No verified official source matches this exact institution, programme and academic year.')
+  if (scopedSources.length === 0) {
+    issues.push('No source record matches this exact institution, programme and academic year.')
+  } else if (matchingSources.length === 0) {
+    issues.push('Matching source records exist, but none has complete verified official-source evidence.')
   }
 
   if (
@@ -169,10 +177,10 @@ export function evaluateProgrammeVerification(
   let status: ProgrammeVerificationStatus
   if (isStale) {
     status = 'outdated'
-  } else if (programme.verificationStatus === 'unverified' && matchingSources.length === 0) {
+  } else if (scopedSources.length === 0) {
     status = 'unverified'
   } else if (issues.length > 0) {
-    status = matchingSources.length === 0 ? 'unverified' : 'needs_review'
+    status = 'needs_review'
   } else {
     status = 'verified'
   }
