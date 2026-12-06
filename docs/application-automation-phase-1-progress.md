@@ -48,6 +48,15 @@ Updated `scripts/validate-institution-data.mjs` to parse the new TVET record sha
 - Every note edit increments the draft version and updated timestamp, preserving the version-based invalidation rule for any future approval.
 - The current workspace deliberately does not present a draft as ready for approval while institution-specific fields and requirements are unverified.
 
+### 7. Institution-specific schema registry and submission-review lock
+
+- Added `src/data/applicationSchemas.ts` as the only registry for programme- and intake-specific application schemas.
+- Each verified schema must identify the exact institution, programme and academic year, plus an official HTTPS source, source title, check date, required fields and required document types.
+- The resolver does not borrow requirements from another programme or institution. Missing records remain explicitly `unverified`; incomplete or non-verified records remain `needs_review`.
+- The registry currently contains **zero verified application schemas**. This is deliberate: no form fields, document lists, fees or deadlines have been invented.
+- The application workspace now displays the schema verification state and source link where applicable.
+- Submission review is visibly locked. Even if a schema is added later, the actual learner review and approval workflow must still be implemented before the lock is removed.
+
 ## Checks performed in this increment
 
 A source-level assertion pass against the branch files confirmed:
@@ -59,15 +68,15 @@ A source-level assertion pass against the branch files confirmed:
 - The directory validation script now recognises the new TVET record shape.
 - The application workflow module exports the expected validation, approval, freshness and transition functions.\n- The shortlist hook is connected to the learner results and all three result-card groups expose the shortlist action.
 
-**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
+**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
 
 ## Next implementation work
 
-1. Build the editable application preparation/review screen and connect only institution-verified fields and requirements.
-2. Add explicit learner review and per-draft approval UI; any edit must invalidate prior approval.
-3. Add source-backed campus and programme records for TVET colleges and expand university programme coverage.
-4. Add application event persistence and deadline/status notifications.
-5. Start a portal integration feasibility register; do not automate a portal until its permission and technical constraints are verified.
+1. Research and verify the first institution-specific application schemas from official sources; record provenance and effective intake year for every field and document requirement.\n2. Build the editable application preparation/review screen from those verified schemas only.
+3. Add explicit learner review and per-draft approval UI; any edit must invalidate prior approval.
+4. Add source-backed campus and programme records for TVET colleges and expand university programme coverage.
+5. Add application event persistence and deadline/status notifications.
+6. Start a portal integration feasibility register; do not automate a portal until its permission and technical constraints are verified.
 
 ## Release status
 
