@@ -62,6 +62,63 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+
+    case 'spu': {
+      // SPU 2027: six best eligible subjects, plus additional Mathematics,
+      // Home Language and Life Orientation points from the published table.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      const spuBase = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
+      const lo = marks.find((m) => isLO(m.subject))
+      for (const m of chosen) {
+        const languageBonus = m.subject.endsWith('-hl') ? (m.mark >= 50 ? (m.mark >= 60 ? 2 : 1) : 0) : 0
+        const mathsBonus = m.subject === 'maths' ? (m.mark >= 50 ? (m.mark >= 60 ? 2 : 1) : 0) : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points: spuBase(m.mark) + languageBonus + mathsBonus })
+      }
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: lo.mark >= 90 ? 4 : lo.mark >= 80 ? 3 : lo.mark >= 60 ? 2 : lo.mark >= 50 ? 1 : 0 })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length === 6 && Boolean(lo)
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible academic subject mark(s) for SPU's six-subject score.`)
+      if (!lo) res.notes.push('Add Life Orientation; SPU awards a separate LO contribution.')
+      res.notes.push('SPU adds bonus points for Mathematics and an official-language Home Language, and a separate Life Orientation contribution. The 2027 prospectus table is applied; programme-specific requirements and selection remain separate.')
+      for (const m of marks.filter((m) => !chosen.includes(m) && !isLO(m.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject excluded' : 'Outside the best 6' })
+      }
+      return res
+    }
+
+    case 'univen': {
+      // UNIVEN 2027: best seven subjects; LO excluded; marks below 40% earn no APS.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const chosen: Mark[] = []
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) chosen.push(required)
+      }
+      for (const m of pool) {
+        if (chosen.length >= 7) break
+        if (!chosen.includes(m)) chosen.push(m)
+      }
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: Math.round(m.mark) / 10 })
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      res.complete = chosen.length === 7
+      if (chosen.length < 7) res.notes.push(`Add ${7 - chosen.length} more eligible subjects at 40% or above to calculate the full UNIVEN score.`)
+      res.notes.push('UNIVEN 2027 uses up to seven highest subjects, excludes Life Orientation, and excludes subjects below 40%. The displayed score uses the published percentage ÷ 10 scale; programme-specific minimums still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : m.mark < 40 ? 'Below 40%; excluded from APS' : isAP(m.subject) ? 'Advanced Programme subject excluded' : 'Outside the best 7' })
+      }
+      return res
+    }
+
     case 'smu': {
       // SMU school admission pages use an NSC points conversion scale.
       // Programme tables identify compulsory subjects and include LO in
