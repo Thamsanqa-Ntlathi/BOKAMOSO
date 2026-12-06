@@ -208,6 +208,27 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'cut': {
+      // CUT: best six academic subjects on its 0–8 scale, plus one LO point.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const lo = marks.find((m) => isLO(m.subject))
+      const chosen = pool.slice(0, 6)
+      const cutBand = (pct: number): number =>
+        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: cutBand(m.mark) })
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: 1 })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.max = 49
+      res.complete = chosen.length === 6 && Boolean(lo)
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible academic subject mark(s) to calculate the full CUT score.`)
+      if (!lo) res.notes.push('Add Life Orientation; CUT adds up to one point for this subject.')
+      res.notes.push('CUT uses the six best academic subjects on its 0–8 scale, excludes Life Orientation from those six and adds one Life Orientation point (maximum 49). The official CUT page generally requires at least 50% in English; programme rules and selection requirements still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m) && !isLO(m.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the best six academic subjects' })
+      }
+      return res
+    }
+
     case 'cput':
     case 'cput2':
     case 'cput3': {
