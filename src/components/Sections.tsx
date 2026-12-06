@@ -148,7 +148,8 @@ export function TvetSection() {
                     </div>
                   )}
                 </div>
-              )}            </article>
+              )}
+            </article>
           ))}
           {colleges.length === 0 && (
             <p className="rounded-xl bg-white/70 p-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
