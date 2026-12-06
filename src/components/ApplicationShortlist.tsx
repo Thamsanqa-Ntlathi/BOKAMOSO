@@ -8,10 +8,11 @@ interface Props {
   onRemove: (programmeId: string) => void
   onCreateDraft: (institutionId: string, programmeId: string, academicYear: number) => void
   onRemoveDraft: (draftId: string) => void
+  onUpdateDraft: (draftId: string, changes: { fields: Record<string, string | number | boolean | null> }) => void
 }
 
 export default function ApplicationShortlist({
-  programmeIds, drafts, onRemove, onCreateDraft, onRemoveDraft,
+  programmeIds, drafts, onRemove, onCreateDraft, onRemoveDraft, onUpdateDraft,
 }: Props) {
   const items = programmeIds
     .map((id) => COURSES.find((course) => course.id === id))
@@ -100,6 +101,26 @@ export default function ApplicationShortlist({
                     <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       Institution-specific form fields and document requirements have not yet been verified for this programme.
                     </p>
+                    <label className="mt-4 block text-xs font-semibold" htmlFor={`draft-notes-${draft.id}`}>Preparation notes (non-sensitive only)</label>
+                    <textarea
+                      id={`draft-notes-${draft.id}`}
+                      value={String(draft.fields.preparationNotes ?? '')}
+                      onChange={(event) => onUpdateDraft(draft.id, { fields: { ...draft.fields, preparationNotes: event.target.value } })}
+                      rows={3}
+                      maxLength={1200}
+                      placeholder="Record questions to ask admissions, or steps you still need to complete..."
+                      className="mt-2 w-full rounded-xl border bg-white p-3 text-sm"
+                      style={{ borderColor: 'rgba(0,0,0,0.16)' }}
+                    />
+                    <div className="mt-3 rounded-xl p-3 text-xs" style={{ background: 'rgba(220,170,70,0.12)', color: 'var(--ok-ink)' }}>
+                      <strong>Review checklist</strong>
+                      <ul className="mt-2 list-disc space-y-1 pl-5">
+                        <li>Confirm the exact qualification and campus on the institution's official website.</li>
+                        <li>Verify current entry requirements and closing date.</li>
+                        <li>Check required documents and application fees directly with admissions.</li>
+                        <li>Keep identity documents and portal login details out of these notes.</li>
+                      </ul>
+                    </div>
                     <button onClick={() => onRemoveDraft(draft.id)} className="mt-4 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: 'rgba(0,0,0,0.16)' }}>
                       Delete local draft
                     </button>
