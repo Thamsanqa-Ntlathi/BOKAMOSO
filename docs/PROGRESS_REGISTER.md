@@ -2,7 +2,7 @@
 
 Last repository inspection: 2026-12-06 (Africa/Johannesburg)  
 Working branch: `aps-accuracy-upgrade`  
-Latest validated branch head: `ce51b7890a20a61cced474bcec42c8dcdca828bb`  
+Latest repository head: `32cc851571d89e36a780c0e66d35b142c978ffc5` (validation pending)  
 Pull request: [#1 — APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1) (open, draft; not merged)
 
 ## Priority queue
@@ -10,7 +10,7 @@ Pull request: [#1 — APS accuracy and course matching safeguards](https://githu
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
 | 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | The 26-university register now records current general-method evidence and caveats. MUT remains pending: its current official page confirms best five and the points matrix but does not settle LO treatment, while older official rules differ on subject count. UMP's seven-subject formula with LO halved is verified for the BEd Foundation Phase programme only; do not generalise it to every qualification without matching programme evidence. Next: retain these safeguards and proceed with the TVET programme inventory |
-| 2 | TVET programme coverage | Directory contains 50 college entries; first official-source programme inventory batch covers seven Limpopo colleges, with varying evidence completeness | Continue campus/intake verification; Lephalale's identity is confirmed by DHET, but its listed website domain appears parked and its programme catalogue remains unverified |
+| 2 | TVET programme coverage | Directory contains 50 college entries; official-source programme inventory covers seven Limpopo colleges and has begun the Gauteng batch with four partially inventoried colleges | Continue campus/intake verification for Limpopo and Gauteng; Central Johannesburg, Sedibeng, South West Gauteng and Western TVET Colleges remain pending |
 | 3 | University programme requirements | Course data exists; full institution-specific requirements are not yet complete | Work through all 26 universities, recording programme, campus, subjects, selection rules, intake year and sources |
 | 4 | Release quality | PR #1 currently has 21 changed files. Current PR head `ce51b7890a20a61cced474bcec42c8dcdca828bb` passed push run #183 and pull-request run #184 | Inspect the latest Actions run and require validation on the current head |
 
@@ -25,7 +25,7 @@ Pull request: [#1 — APS accuracy and course matching safeguards](https://githu
 
 ## TVET programme research — first batch
 
-Created [`docs/TVET_PROGRAMME_INVENTORY.md`](TVET_PROGRAMME_INVENTORY.md) with official-source programme discovery for Capricorn, Letaba, Mopani, Sekhukhune, Vhembe and Waterberg TVET Colleges. Mopani has a current 2026/2027 prospectus with campus-level NC(V), NATED and occupational lists. The other college records are partial because of older prospectuses, incomplete dynamic course pages or missing campus/intake detail. Lephalale's institutional identity is confirmed by DHET; its listed website domain currently appears parked, so programme evidence remains pending. No programme is marked as currently open for a 2027 intake solely from a general catalogue.
+Created [`docs/TVET_PROGRAMME_INVENTORY.md`](TVET_PROGRAMME_INVENTORY.md) with official-source programme discovery for seven Limpopo colleges and a first Gauteng batch: Tshwane North, Tshwane South, Ekurhuleni East and Ekurhuleni West. Mopani has a current 2026/2027 prospectus with campus-level NC(V), NATED and occupational lists. The Limpopo records remain partial where current campus/intake detail is missing. Gauteng's first four records are also partial; Tshwane South's NATED N4 phase-out notice is an important restriction that must be reflected in matching. Lephalale's identity is confirmed by DHET but its programme evidence remains pending. No programme is marked as currently open for a 2027 intake solely from a general catalogue.
 
 ## Research batch register
 
