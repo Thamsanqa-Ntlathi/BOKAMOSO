@@ -31,7 +31,11 @@ const unique = values => new Set(values).size === values.length
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
 const validLevel = row => row.qualificationType === 'NCV'
   ? ['L2', 'L3', 'L4'].includes(row.level)
-  : /^N[1-6]$/.test(row.level)
+  : row.qualificationType === 'NATED'
+    ? /^N[1-6]$/.test(row.level)
+    : row.qualificationType === 'OCCUPATIONAL'
+      ? /^NQF[2-8]$/.test(row.level)
+      : false
 const normalHost = url => new URL(url).hostname.replace(/^www\./, '')
 
 if (!rows.length) errors.push('No TVET programme listings found')
