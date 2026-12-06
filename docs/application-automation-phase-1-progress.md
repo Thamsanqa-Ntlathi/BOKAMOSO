@@ -89,7 +89,7 @@ A source-level assertion pass against the branch files confirmed:
 - The directory validation script now recognises the new TVET record shape.
 - The application workflow module exports the expected validation, approval, freshness and transition functions.\n- The shortlist hook is connected to the learner results and all three result-card groups expose the shortlist action.
 
-**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. Confirmed Waterberg's official website and four campus records are present with source URLs. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. The new UCT scoring module has not yet been compiled or unit-tested in the project environment. No successful build or deployment is claimed here.
+**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. Confirmed Waterberg's official website and four campus records are present with source URLs. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. The UCT faculty scoring and MBChB screening modules have not yet been compiled or unit-tested in the project environment. No successful build or deployment is claimed here.
 
 ### 10. UCT 2027 faculty scoring foundation
 
@@ -101,6 +101,16 @@ A source-level assertion pass against the branch files confirmed:
 - The helper explicitly separates score calculation from programme eligibility. It does not decide redress bands, subject minimums, NBT proficiency categories, portfolio scoring or admission outcomes.
 - The implementation is based on the official UCT 2027 prospectus score-calculation examples. Source examples are recorded in the research log.
 - This is a new pure calculation module; it is not yet wired into the learner-facing result cards. The ten UCT programme rows remain `needsVerification` until programme-specific band and subject logic is implemented.
+
+### 11. UCT MBChB programme-specific screening
+
+- Added `src/lib/uct-mbchb-selection.ts` as a dedicated 2027 NSC minimum-screening function for the existing MBChB record.
+- Checks English 65%, Mathematics 70%, Physical Sciences 70%, the next three eligible subjects at 70%, and the APS subminimum of 450.
+- Requires English, Mathematics and Physical Sciences to be included in the six-subject APS before the APS subminimum can be evaluated.
+- Implements the published selection bands: 810 FPS with all three NBT components Proficient for Band A; 807 WPS with all three NBT components Intermediate or above for Band B; and 644 FPS plus Intermediate-or-above NBTs for Band C.
+- Band C requires an explicitly UCT-confirmed targeted redress category. The code does not infer applicant category or sensitive background.
+- Returns a three-state result: published minimums met, published minimums not met, or insufficient information. It explicitly warns that minimums are not an offer or prediction of admission.
+- This is an isolated calculation module, not yet connected to the learner interface. The other nine UCT programmes remain in verification status.
 
 ## Next implementation work
 
