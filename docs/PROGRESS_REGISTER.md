@@ -2,7 +2,7 @@
 
 Last repository inspection: 2026-12-06 (Africa/Johannesburg)  
 Working branch: `aps-accuracy-upgrade`  
-Latest repository head: `1f8995866f95b95653bf0b2ffa9bd4e129ff91e6` (validation pending)  
+Latest repository head: `8c83132c7078240013f201c43a75d25fab8407a4` (validation pending)  
 Pull request: [#1 — APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1) (open, draft; not merged)
 
 ## Priority queue
