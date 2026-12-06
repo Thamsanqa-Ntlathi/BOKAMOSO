@@ -30,7 +30,7 @@ A university is not considered verified merely because a general APS formula is 
 | Stellenbosch University | NSC aggregate average; faculty selection marks vary | General aggregate formula verified; faculty selection formulas remain separate | Not complete |
 | Cape Peninsula University of Technology (CPUT) | Three qualification-dependent percentage methods; LO excluded | 2027 methods 1–3 verified; exact method must be assigned per programme | Not complete |
 | Central University of Technology (CUT) | Best six on 0–8 scale plus one LO point | General NSC score verified; programme requirements and selection remain separate | Not complete |
-| Durban University of Technology (DUT) | Pending | Not verified | Not complete |
+| Durban University of Technology (DUT) | Six best NSC subjects; 1–7 scale; LO excluded | 2027 general method verified against official Study Opportunities prospectus (May 2026) | Not complete |
 | Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
 | Nelson Mandela University (NMU) | Six-subject Applicant Score; percentage sum, LO excluded | 2027 general AS formula verified; conditional quintile bonus not yet captured in learner profile | Not complete |
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
@@ -415,12 +415,12 @@ The following institutions remain disabled in the calculator because the availab
 
 **General points method configured; programme-specific requirements remain to be mapped.**
 
-DUT's current 2027 application and registration information directs applicants to its career leaflets and explicitly instructs them to check both compulsory subjects and points. The 2027 DUT career leaflets publish the NSC points conversion (including the 8-point 90–100% band). The institution's published study-opportunities guidance uses the six best NSC subjects excluding Life Orientation. BOKAMOSO applies the NSC 1–7 achievement levels to six eligible subjects (maximum 42), while programme leaflets determine compulsory subjects and minimum points.
+The official DUT Study Opportunities 2027 prospectus (published May 2026) gives a separate NSC points table: 80–100% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4, 40–49% = 3, 30–39% = 2 and 0–29% = 1. It explicitly calculates NSC levels for the top six subjects, excluding Life Orientation because it is not a 20-credit subject. The separate Senior Certificate table on the same page uses different HG/SG values; those values must not be applied to NSC marks. BOKAMOSO now uses the NSC 1–7 scale (maximum 42). Programme-specific subject levels, ranking and selection remain separate.
 
 Sources:
+- [DUT Study Opportunities 2027, page 1 (published May 2026)](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf)
 - [DUT 2027 Application and Registration Information](https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/)
-- [DUT 2027 Career Leaflets](https://www.dut.ac.za/undergraduate/)
-- [DUT Study Opportunities 2026](https://www.dut.ac.za/wp-content/uploads/2025/06/Study-Opportunities-2026.pdf)
+- [DUT official Career Leaflets directory](https://www.dut.ac.za/student_services/career_leaflets/)
 
 ### University of Fort Hare (UFH)
 
@@ -509,18 +509,16 @@ Checked: 6 December 2026.
 
 ## DUT 2027 APS implementation
 
-DUT is now configured for six NSC subjects excluding Life Orientation, on the published 8-point percentage scale (maximum 48). The 2027 DUT application guidance directs applicants to programme-specific career leaflets for compulsory subjects and points; this general calculator must not be interpreted as a universal programme eligibility decision.
+DUT is configured for the official 2027 NSC method: the top six recognised 20-credit subjects, excluding Life Orientation, on the 1–7 scale (maximum 42). The 2027 prospectus's separate Senior Certificate HG/SG table must not be confused with its NSC table. Programme-specific subject thresholds and selection rules remain separate; this general score is not a programme eligibility decision.
 
 Checked: 6 December 2026.
 
 
-### DUT scale correction — 6 December 2026
+### DUT NSC scale reconciliation — 6 December 2026
 
-The 2027 DUT career leaflet for Bachelor of the Built Environment in Construction Studies explicitly shows the 8-point NSC conversion: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4, 40–49% = 3, 30–39% = 2, and 20–29% = 1. The DUT general method now uses the same 8-point scale for six eligible subjects, maximum 48, rather than the previously configured 7-point scale.
+An earlier implementation incorrectly applied an 8-point table from a programme leaflet to the institution-wide NSC calculation. The controlling general 2027 Study Opportunities prospectus (page 1) explicitly separates the Senior Certificate HG/SG conversion from the NSC conversion. For NSC applicants, the published top band is 80–100% = 7, and the top six 20-credit subjects are counted with Life Orientation excluded. BOKAMOSO has been corrected to the NSC 1–7 scale, maximum 42. The older/specific leaflet table must not override the current 2027 general NSC table without a clearly documented programme-specific exception.
 
-Source:
-- [DUT 2027 BBE Construction Studies career leaflet](https://www.dut.ac.za/wp-content/uploads/career_leaflets/EBE%20Building.pdf)
-
+Source: [DUT Study Opportunities 2027, page 1](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf)
 
 ## UNIZULU 2027 programme catalogue additions
 
@@ -557,3 +555,10 @@ Official 2027 sources:
 - [UP 2027 Faculty of Theology and Religion brochure — Admission Regulations, page 3](https://drupalwebprod-files.up.ac.za/Public/2026-03/Undergraduate%20Brochure%202027%20-%20Theology%20and%20Religion_Feb%202026.pdf)
 
 Checked: 6 December 2026.
+
+
+### DUT general NSC method verified — 6 December 2026
+
+Official 2027 source: the DUT Study Opportunities 2027 prospectus, published May 2026, page 1. The NSC points table is 1–7 (80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1). The same page states that the top six NSC subjects are used and Life Orientation is excluded because it is not a 20-credit subject. The separate Senior Certificate HG/SG table is not the NSC scale. The general method is verified; individual programme requirements and selection criteria remain incomplete.
+
+Source: [DUT Study Opportunities 2027, page 1](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf)
