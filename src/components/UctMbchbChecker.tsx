@@ -16,6 +16,7 @@ function NumberField({ label, value, onChange }: { label: string; value: string;
 
 export default function UctMbchbChecker({ profile }: Props) {
   const [band, setBand] = useState<UctSelectionBand>('A')
+  const [bandConfirmed, setBandConfirmed] = useState(false)
   const [academicLiteracy, setAcademicLiteracy] = useState('')
   const [quantitativeLiteracy, setQuantitativeLiteracy] = useState('')
   const [nbtMathematics, setNbtMathematics] = useState('')
@@ -50,7 +51,7 @@ export default function UctMbchbChecker({ profile }: Props) {
     ...(band === 'C' && redressConfirmed && redressCategory ? { officiallyConfirmedRedressCategory: redressCategory } : {}),
   }), [profile, score, band, alLevel, qlLevel, mathsLevel, redressConfirmed, redressCategory])
 
-  const statusLabel = result.status === 'meets_published_minimums'
+  const statusLabel = !bandConfirmed ? 'Confirm selection band' : result.status === 'meets_published_minimums'
     ? 'All entered published minimums met'
     : result.status === 'does_not_meet_published_minimums'
       ? 'One or more published minimums not met'
@@ -64,7 +65,7 @@ export default function UctMbchbChecker({ profile }: Props) {
       </div>
       <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>Enter NBT component percentages and proficiency levels from the official NBT statement. Select a band only if it has been confirmed by UCT.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <label className="block text-xs font-semibold">Selection band<select className={fieldClass} value={band} onChange={(event) => setBand(event.target.value as UctSelectionBand)}><option value="A">Band A</option><option value="B">Band B</option><option value="C">Band C</option></select></label>
+        <label className="block text-xs font-semibold">Selection band<select className={fieldClass} value={band} onChange={(event) => setBand(event.target.value as UctSelectionBand)}><option value="A">Band A</option><option value="B">Band B</option><option value="C">Band C</option></select><span className="mt-2 flex items-start gap-2 font-normal"><input type="checkbox" checked={bandConfirmed} onChange={(event) => setBandConfirmed(event.target.checked)} /><span>I confirm this selection band was communicated by UCT.</span></span></label>
         <NumberField label="NBT Academic Literacy (%)" value={academicLiteracy} onChange={setAcademicLiteracy} />
         <NumberField label="NBT Quantitative Literacy (%)" value={quantitativeLiteracy} onChange={setQuantitativeLiteracy} />
         <NumberField label="NBT Mathematics (%)" value={nbtMathematics} onChange={setNbtMathematics} />
@@ -87,9 +88,9 @@ export default function UctMbchbChecker({ profile }: Props) {
         <div className="rounded-xl bg-black/[0.035] p-3 text-sm"><span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Calculated FPS</span><p className="font-display text-2xl font-semibold">{score.fps ?? 'Incomplete'} / 900</p></div>
         <div className="rounded-xl bg-black/[0.035] p-3 text-sm"><span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Calculated WPS</span><p className="font-display text-2xl font-semibold">{score.wps ?? 'Not supplied'} / 900</p></div>
       </div>
-      <ul className="mt-4 space-y-2 text-sm">
+      {!bandConfirmed ? <p className="mt-4 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>Confirm the selection band with UCT before interpreting programme thresholds.</p> : <ul className="mt-4 space-y-2 text-sm">
         {result.checks.map((check) => <li key={check.label} className="flex gap-2"><span aria-hidden="true">{check.passed === null ? '○' : check.passed ? '✓' : '×'}</span><span><strong>{check.label}</strong><span className="block text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{check.detail}</span></span></li>)}
-      </ul>
+      </ul>}
       <p className="mt-4 border-t pt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)', borderColor: 'rgba(0,0,0,0.08)' }}>{result.warning}</p>
     </section>
   )
