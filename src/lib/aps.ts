@@ -62,6 +62,42 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'nmu': {
+      // NMU 2027 Applicant Score: six subject percentages (out of 600).
+      // Home language, first additional language and one mathematics option
+      // are compulsory; programme-required subjects are also forced in.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const homeLanguage = pool.find((m) => m.subject.endsWith('-hl'))
+      const additionalLanguage = pool.find((m) => m.subject.endsWith('-fal'))
+      const maths = pool.find((m) => ['maths', 'maths-lit', 'tech-maths'].includes(m.subject))
+      const chosen: Mark[] = []
+      const add = (m: Mark | undefined) => {
+        if (m && !chosen.includes(m) && chosen.length < 6) chosen.push(m)
+      }
+      add(homeLanguage)
+      add(additionalLanguage)
+      add(maths)
+      for (const key of requiredSubjects) add(pool.find((m) => m.subject === key))
+      for (const m of pool) {
+        if (chosen.length >= 6) break
+        add(m)
+      }
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.max = 600
+      res.complete = Boolean(homeLanguage && additionalLanguage && maths && chosen.length === 6)
+      if (!homeLanguage) res.notes.push('Add your Home Language result; NMU requires it in the six-subject Applicant Score.')
+      if (!additionalLanguage) res.notes.push('Add your First Additional Language result; NMU requires it in the six-subject Applicant Score.')
+      if (!maths) res.notes.push('Add Mathematics, Mathematical Literacy or Technical Mathematics; NMU requires one of these.')
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subject mark(s) to calculate the full NMU Applicant Score.`)
+      res.notes.push('NMU uses six subject percentages for a base Applicant Score out of 600. Life Orientation is excluded. Applicants from quintile 1–3 schools with at least 50% in Life Orientation may receive 7 additional points; this conditional bonus is not included because the learner profile does not yet record school quintile.')
+      res.notes.push('For learners with eight or more subjects, programme-required subjects must be included before filling remaining places with the next-highest subjects. Programme-specific subject thresholds and merit selection still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded from the six-subject score' : 'Outside the selected six' })
+      }
+      return res
+    }
+
     case 'uct': {
       // UCT APS: English plus the five best other eligible subjects.
       // Programme-required subjects must be included; faculty FPS/NBT adjustments are separate.
