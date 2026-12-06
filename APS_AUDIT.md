@@ -441,11 +441,13 @@ Sources:
 
 ### University of Zululand (UNIZULU)
 
-The official 2026 Faculty of Education handbook describes a six-subject APS using four prescribed/designated subjects and two recognised subjects, excluding Life Orientation, on an 8-point scale. Other 2026 faculty handbooks publish different qualification-specific requirements and selection rules. A current 2027 institution-wide APS formula was not found, so the 2026 faculty rule is not promoted as a universal 2027 method.
+**General 2027 scoring method configured; programme-level audit remains incomplete.**
+
+The official UNIZULU 2027 Undergraduate Programmes brochure publishes an 8-point percentage conversion and a worked example that totals six academic subjects while assigning Life Orientation zero. The example includes English, a second language, Mathematics and two sciences plus another academic subject, confirming the six-subject score and LO exclusion. The scale is 8 for 90–100%, 7 for 80–89%, 6 for 70–79%, 5 for 60–69%, 4 for 50–59%, 3 for 40–49%, 2 for 30–39%, and 1 for 10–29%. Faculty-specific entry requirements remain separate.
 
 Sources:
+- [UNIZULU Official — 2027 Undergraduate Programmes brochure](https://fliphtml5.com/prrgi/jzqr/)
 - [UNIZULU Faculty of Education Undergraduate Handbook 2026](https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf)
-- [UNIZULU Faculty of Humanities and Social Sciences Undergraduate Handbook 2026](https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FHSS-Undergrad-Handbook-2026.pdf)
 
 ### Mangosuthu University of Technology (MUT)
 
@@ -478,5 +480,15 @@ Official sources:
 - [UFH 2027 Admissions and APS Calculator](https://www.ufh.ac.za/admission)
 - [UFH Study Guide 2027](https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf)
 - [UFH General Prospectus 2026 — APS conversion table](https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf)
+
+Checked: 6 December 2026.
+
+
+## UNIZULU 2027 APS implementation
+
+Configured the six-subject 2027 score using the official brochure's 8-point conversion. Life Orientation is excluded. Programme-specific thresholds and faculty requirements remain separate and still need to be mapped.
+
+Official source:
+- [UNIZULU Official — 2027 Undergraduate Programmes brochure](https://fliphtml5.com/prrgi/jzqr/)
 
 Checked: 6 December 2026.
