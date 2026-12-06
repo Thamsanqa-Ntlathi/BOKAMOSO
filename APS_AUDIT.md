@@ -532,3 +532,11 @@ Official source:
 - [UNIZULU Official — 2027 Undergraduate Programmes brochure](https://fliphtml5.com/prrgi/jzqr/)
 
 Checked: 6 December 2026.
+
+
+### UNIZULU six-subject confirmation
+
+The six-subject count is explicitly stated in UNIZULU's official "Applying to Study" guide: points are calculated on the best six subjects excluding Life Orientation. The 2027 brochure supplies the current 8-point conversion table and a worked example. This supports the six-subject configuration already implemented.
+
+Source:
+- [UNIZULU — Applying to Study](https://www.unizulu.ac.za/wp-content/uploads/2022/10/ApplyingToStudy.pdf)
