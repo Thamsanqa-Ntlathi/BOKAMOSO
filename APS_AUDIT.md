@@ -421,7 +421,11 @@ Sources:
 
 ### University of Fort Hare (UFH)
 
-The official 2027 admissions page confirms that its online APS calculator uses the NSC seven-point scale and states the bachelor-entry minimums: English at Level 4 or above, four subjects at Level 4 or above, one subject at Level 2 or above, and Life Orientation at Level 4 or above. The official 2027 study guide lists programme-specific subject sets and APS thresholds, often including Life Orientation. However, the public 2027 material reviewed does not clearly state the exact number of subjects summed or whether/how Life Orientation contributes to the general numeric APS. The calculator remains disabled until that calculation rule is confirmed.
+**General 2027 calculator configured; verify detailed conversion against live calculator before treating every edge case as final.**
+
+The official 2027 UFH admission page exposes a calculator with seven required inputs: first language, second language, Mathematics, Life Orientation and three further subjects. The 2027 Study Guide explicitly states that Life Orientation is capped at Level 4 when calculating APS. The 2026 official General Prospectus publishes the UFH conversion table: 8 points at 90–100%, then 7, 6, 5, 4 and 3 for successive ten-point bands, 2 at 30–39%, and 0 below 30%. This yields six academic subjects plus a maximum four LO points (maximum 52). The 2027 admission page gives the general bachelor minimum of 26 and requires English Level 4+, four other subjects Level 4+, one subject Level 2+ and LO Level 4+.
+
+BOKAMOSO now reflects the seven required fields and the LO cap. Programme-level subject requirements remain separate. The exact current 2027 online calculator result should be used as a regression test before release.
 
 Sources:
 - [UFH 2027 Admissions and APS Calculator](https://www.ufh.ac.za/admission)
@@ -462,5 +466,17 @@ The records preserve the published APS and subject-level thresholds. The Psychol
 
 Official source:
 - [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
+
+Checked: 6 December 2026.
+
+
+## UFH 2027 APS implementation note
+
+The UFH general calculator has been enabled using the official 2027 admission page's seven required fields and the 2027 Study Guide's explicit Life Orientation cap. The six academic subjects are scored on the published UFH 8-point table; Life Orientation is capped at four points. The maximum general score is therefore 52. This implementation must be regression-tested against the live UFH calculator with representative mark combinations before release.
+
+Official sources:
+- [UFH 2027 Admissions and APS Calculator](https://www.ufh.ac.za/admission)
+- [UFH Study Guide 2027](https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf)
+- [UFH General Prospectus 2026 — APS conversion table](https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf)
 
 Checked: 6 December 2026.
