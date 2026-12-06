@@ -293,3 +293,26 @@ Why no programme records were added:
 - BOKAMOSO requires a defensible campus-specific source and retains `intakeStatus: not_confirmed`; no campus/programme combination is inferred.
 
 Next evidence needed: a current official prospectus or programme schedule that maps each programme and level to a campus and intake year.
+
+## 5. Letaba TVET College — directory and programme evidence
+
+**Institution ID:** `letaba-tvet-college`  
+**Directory status:** `verified`  
+**Programme/intake status:** `needs_review`; no campus-specific programme listings added yet.
+
+Official sources:
+- College About Us page: https://www.letcol.co.za/ABOUT_US
+- College homepage and campus contacts: https://www.letcol.co.za/
+- DHET 2026 occupational qualification list: https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf
+
+Evidence recorded:
+- The college confirms four campuses: Giyani, Maake, Modjadji and Tzaneen; the central office shares premises with Tzaneen Campus.
+- The college describes NC(V), Report 191/NATED and occupational programme activity. It identifies Farming Management at Maake and Mechanical Engineering at Giyani as programmes introduced in 2021; these historical statements are not sufficient to establish current intake availability.
+- DHET's 2026 occupational list includes Letaba among participating colleges for selected qualifications, including Occupational Certificate: Bricklayer. The national list does not identify the Letaba delivery campus or a specific current application window.
+
+Why no programme records were added:
+- The public college overview does not provide a complete current programme-to-campus matrix.
+- Historical campus examples and national occupational-participation lists do not establish 2027 availability.
+- Third-party course lists are not used as substitutes for a current official campus schedule.
+
+Next evidence needed: a current official prospectus or campus programme schedule identifying each qualification, level, delivery campus and intake year.
