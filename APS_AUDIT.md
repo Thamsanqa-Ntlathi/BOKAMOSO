@@ -36,7 +36,7 @@ A university is not considered verified merely because a general APS formula is 
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
 | Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
 | Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
-| Tshwane University of Technology (TUT) | Pending | Not verified | Not complete |
+| Tshwane University of Technology (TUT) | Six-subject NSC score; LO and level-1 subjects excluded | 2027 general calculation rule verified; programme audit remains incomplete | Not complete |
 | University of South Africa (UNISA) | Six recognised 20-credit subjects, NSC 1–7 scale; LO excluded | 2027 base APS formula verified; broader selection score and qualification rules remain separate | Not complete |
 | University of the Free State (UFS) | Six academic subjects; 8-point top band; LO adds one point from 60% | 2027 AP formula verified; programme-specific requirements and merit selection remain separate | Not complete |
 | University of Fort Hare (UFH) | Pending | Not verified | Not complete |
@@ -44,7 +44,7 @@ A university is not considered verified merely because a general APS formula is 
 | University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
 | University of Venda (UNIVEN) | Pending | Not verified | Not complete |
 | University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
-| Vaal University of Technology (VUT) | Pending | Not verified | Not complete |
+| Vaal University of Technology (VUT) | Up to six subjects; LO excluded; 3–8 points from 40% | 2027 programme tables verified; general score implementation provisional below 40% | Not complete |
 | Walter Sisulu University (WSU) | Pending | Not verified | Not complete |
 
 ## University of Johannesburg (UJ)
@@ -305,5 +305,36 @@ Official source:
 
 Supporting official application information:
 - [MUT — Apply and programme-specific subject requirements](https://www.mut.ac.za/prospective-students/apply/)
+
+Checked: 6 December 2026.
+
+
+## Tshwane University of Technology (TUT) — 2027 APS verification
+
+**Status: General calculation rule verified; programme audit remains incomplete.**
+
+TUT's official 2027 General Information for First Year Enrolment states:
+- Life Orientation is excluded from APS.
+- A subject at NSC achievement level 1 is excluded from the APS calculation.
+- The applicant must present at least six subjects, including English, Mathematics/Technical Mathematics or Mathematical Literacy as required by the programme, and other programme-specific subjects.
+- The official NSC achievement-level table maps 80–100% to 7, 70–79% to 6, 60–69% to 5, 50–59% to 4, 40–49% to 3, 30–39% to 2 and 0–29% to 1. Since level 1 is excluded, eligible counted marks start at 30%.
+
+BOKAMOSO now has a dedicated TUT method selecting six eligible subjects, excluding LO and level 1, and forcing entered course-required subjects into the six. Exact course thresholds, minimum subject levels, endorsement and selection assessments still require programme-by-programme mapping.
+
+Official source:
+- [TUT 2027 General Information for First Year Enrolment](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf)
+
+Checked: 6 December 2026.
+
+## Vaal University of Technology (VUT) — 2027 APS verification
+
+**Status: 2027 programme tables reviewed; programme audit remains incomplete.**
+
+VUT's official 2027 Undergraduate Minimum Admission Requirements document repeatedly specifies a maximum of six subjects and explicitly excludes Life Orientation from APS. The published NSC achievement-level points in the tables include 3 points for 40–49%, 4 for 50–59%, 5 for 60–69%, 6 for 70–79%, 7 for 80–89% and 8 for 90–99%. Course thresholds and compulsory subjects vary considerably: for example, the Information Technology diploma requires a different APS minimum depending on Mathematics versus Mathematical Literacy, and some programmes require portfolios or placement testing.
+
+The official programme tables do not provide one consolidated statement of the below-40% points treatment. BOKAMOSO currently awards zero below 40% in its VUT implementation as a conservative interpretation; this lower-band treatment must be confirmed before the VUT score is treated as fully verified. Programme-specific course matching is still pending.
+
+Official source:
+- [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf)
 
 Checked: 6 December 2026.
