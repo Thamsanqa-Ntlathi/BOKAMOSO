@@ -500,19 +500,21 @@ Official source:
 Checked: 6 December 2026.
 
 
-## MUT 2027 APS implementation — held pending
+## MUT 2027 APS implementation — calculator disabled pending confirmation
 
-MUT's current official admissions page confirms a best-five-subject aggregate and the institution's 8-point percentage matrix, but it does not explicitly state whether Life Orientation is eligible for the five-subject aggregate. CAO 2027 explains its default points calculation excludes Life Orientation, while also warning that institutions may use variants; this default is not sufficient evidence to assign MUT's specific LO treatment. MUT's 2026 General Rules refer to six recognised NSC 20-credit subjects excluding LO, which conflicts with the current admissions page's best-five wording. Until MUT publishes or confirms the exact 2027 combination, BOKAMOSO must keep the numeric MUT calculator disabled and must not infer the subject count or LO treatment from third-party calculators.
+MUT's current official general admissions page confirms that the points aggregate uses the best five subjects and publishes an 8-point NSC matrix (40–49% = 3 through 90–100% = 8). However, that general page does not explicitly settle Life Orientation treatment for every programme. Some current programme-specific pages explicitly exclude Life Orientation from their own best-six or other programme score calculations, while the current general page says best five. Older general rules also refer to six recognised 20-credit subjects excluding LO. These statements cannot safely be collapsed into one universal formula.
+
+BOKAMOSO therefore records the confirmed best-five headline and points matrix as research evidence, but keeps the numeric MUT calculator disabled until MUT confirms the general 2027 subject pool and LO treatment. Programme-specific rules must override the general method only where the relevant official programme page says so. Do not infer the missing rule from CAO's default table or third-party calculators.
 
 Confirmed:
-- Current MUT admissions page: best five subjects and the MUT points matrix.
-- 2026 General Rules: six recognised NSC 20-credit subjects, excluding LO (older guidance; conflicts with current best-five wording).
-- CAO 2027 default points table excludes LO but explicitly allows institutional variants.
+- Current MUT admissions page: best-five-subject aggregate and the 8-point NSC matrix.
+- Current programme pages: some individual qualifications explicitly exclude Life Orientation in their own score conditions; these are programme-specific and not proof of one university-wide rule.
+- Older 2026 General Rules: six recognised NSC 20-credit subjects, excluding LO; this differs from the current general page's best-five wording.
 
 Official sources:
 - [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
+- [MUT — Apply and programme requirements](https://www.mut.ac.za/prospective-students/apply/)
 - [MUT — 2026 General Rules and Regulations Handbook](https://www.mut.ac.za/wp-content/uploads/2026/01/2026-General-Rules-and-Regulation-Handbook-14-Jan-2026.pdf)
-- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
 
 Checked: 6 December 2026.
 
@@ -572,3 +574,14 @@ Checked: 6 December 2026.
 Official 2027 source: the DUT Study Opportunities 2027 prospectus, published May 2026, page 1. The NSC points table is 1–7 (80–100% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1). The same page states that the top six NSC subjects are used and Life Orientation is excluded because it is not a 20-credit subject. The separate Senior Certificate HG/SG table is not the NSC scale. The general method is verified; individual programme requirements and selection criteria remain incomplete.
 
 Source: [DUT Study Opportunities 2027, page 1](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf)
+
+
+## UMP general APS rule — programme-specific limitation reaffirmed
+
+The 2026 UMP Almanac describes the NSC's seven-subject structure and says APS is based on the prescribed subjects for the qualification. The rule that the seven prescribed subjects are counted and Life Orientation is halved is explicitly published for BEd Foundation Phase. This does not establish that every UMP qualification uses that same LO weighting or prescribed subject set. Keep the university-wide UMP calculator pending until the general 2027 rule is confirmed; implement programme-specific exceptions only against the official qualification page or prospectus.
+
+Official sources:
+- [UMP 2026 Almanac](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US)
+- [UMP BEd Foundation Phase admission requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching.aspx)
+
+Checked: 6 December 2026.
