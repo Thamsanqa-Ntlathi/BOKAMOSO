@@ -520,3 +520,15 @@ The 2027 DUT career leaflet for Bachelor of the Built Environment in Constructio
 
 Source:
 - [DUT 2027 BBE Construction Studies career leaflet](https://www.dut.ac.za/wp-content/uploads/career_leaflets/EBE%20Building.pdf)
+
+
+## UNIZULU 2027 programme catalogue additions
+
+Added 16 UNIZULU undergraduate programme records from the official 2027 Undergraduate Programmes brochure. Entries include Humanities and Social Sciences programmes, Education programmes and selected Commerce programmes. Programme-specific APS minima and subject requirements are recorded where clearly stated.
+
+Three entries are deliberately marked for manual verification before automated eligibility conclusions: Social Work (different English HL/FAL thresholds), BEd Foundation Phase (different Mathematics/Mathematical Literacy thresholds), and any qualification whose additional faculty rules are not fully expressible by the current subject matcher. These entries remain visible as indicative programme information and should not be treated as a final admission decision.
+
+Official source:
+- [UNIZULU Official — 2027 Undergraduate Programmes brochure](https://fliphtml5.com/prrgi/jzqr/)
+
+Checked: 6 December 2026.
