@@ -32,7 +32,7 @@ A university is not considered verified merely because a general APS formula is 
 | Central University of Technology (CUT) | Best six on 0–8 scale plus one LO point | General NSC score verified; programme requirements and selection remain separate | Not complete |
 | Durban University of Technology (DUT) | Pending | Not verified | Not complete |
 | Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
-| Nelson Mandela University (NMU) | Pending | Not verified | Not complete |
+| Nelson Mandela University (NMU) | Six-subject Applicant Score; percentage sum, LO excluded | 2027 general AS formula verified; conditional quintile bonus not yet captured in learner profile | Not complete |
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
 | Sefako Makgatho Health Sciences University (SMU) | Pending | Not verified | Not complete |
 | Sol Plaatje University (SPU) | Pending | Not verified | Not complete |
@@ -266,5 +266,44 @@ Official sources:
 - [CUT — Admission Points and APS calculation](https://www.cut.ac.za/admission-points-ap)
 - [CUT — Programme requirements and admission criteria](https://www.cut.ac.za/programmes-offered/)
 - [CUT — Selection tests and admission assessment](https://www.cut.ac.za/selectiontests/)
+
+Checked: 6 December 2026.
+
+
+## Nelson Mandela University (NMU) — 2027 Applicant Score verification
+
+**Status: General six-subject Applicant Score formula verified; programme audit remains incomplete.**
+
+The official 2027 undergraduate programme guide confirms that NMU does not use the standard APS scale used by many other universities. Its base Applicant Score (AS) is the sum of the percentages for six subjects (maximum 600):
+- Home Language is compulsory.
+- First Additional Language is compulsory.
+- Mathematics, Mathematical Literacy or Technical Mathematics is compulsory.
+- Any programme-required subjects must also be included, then the next-highest eligible subjects fill the remaining places up to six.
+- Life Orientation is excluded from the six-subject score.
+- Applicants from quintile 1–3 schools who achieve at least 50% in Life Orientation may receive an additional 7 points.
+
+BOKAMOSO now calculates the six-subject base AS and requires the two language subjects and one mathematics option. The conditional 7-point quintile bonus is not added because the learner profile does not yet capture school quintile. The score must therefore be labelled as a **base AS**, not the final adjusted AS, for potentially eligible applicants.
+
+NMU programme requirements vary by qualification and may distinguish Mathematics, Mathematical Literacy and Technical Mathematics. Meeting a minimum AS does not guarantee selection; final selection is merit-based and subject to programme capacity. Some programmes also require portfolios, interviews, auditions or other supporting documents.
+
+Official sources:
+- [NMU 2027 Undergraduate Programmes — General Information and Applicant Score calculation](https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment)
+- [NMU Guidelines: 2027 Applications — merit-based selection and programme-specific documents](https://www.mandela.ac.za/getmedia/a2444ae4-f32e-458e-ad9a-ebfa6c7864e7/01guidelines?disposition=attachment)
+
+Checked: 6 December 2026.
+
+## Mangosuthu University of Technology (MUT) — preliminary 2027 method review
+
+**Status: Partially verified; numeric APS remains disabled.**
+
+MUT's official admissions page says its faculty aggregates are calculated from the applicant's best five subjects and publishes an NSC points matrix: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. It also lists a diploma pass, at least five subjects at Level 4 for diploma study, English at Level 4, and programme-specific subject combinations. Some departments use compulsory entrance tests, and meeting minimum requirements does not guarantee acceptance.
+
+The official page does not clearly state how Life Orientation is treated in the five-subject aggregate, nor does the published page provide a complete 2027 programme-level scoring table. BOKAMOSO therefore keeps MUT's numeric calculator method **pending** rather than assuming that Life Orientation is excluded or included.
+
+Official source:
+- [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
+
+Supporting official application information:
+- [MUT — Apply and programme-specific subject requirements](https://www.mut.ac.za/prospective-students/apply/)
 
 Checked: 6 December 2026.
