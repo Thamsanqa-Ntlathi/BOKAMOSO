@@ -62,6 +62,37 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'wsu': {
+      // WSU 2027: two language subjects (including English) plus four
+      // other subjects; required programme subjects are included in the four.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.find((m) => isEnglish(m.subject))
+      const otherLanguage = pool.find((m) => m.subject.endsWith('-hl') || m.subject.endsWith('-fal'))
+      const chosen: Mark[] = []
+      const add = (m: Mark | undefined) => {
+        if (m && !chosen.includes(m) && chosen.length < 6) chosen.push(m)
+      }
+      add(english)
+      add(otherLanguage)
+      for (const key of requiredSubjects) {
+        const required = pool.find((m) => m.subject === key)
+        if (required && !chosen.includes(required)) add(required)
+      }
+      for (const m of pool) add(m)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.max = 48
+      res.complete = Boolean(english && otherLanguage && chosen.length === 6)
+      if (!english) res.notes.push('Add English; WSU includes English in its two-language category.')
+      if (!otherLanguage) res.notes.push('Add another language subject; WSU requires two language subjects in its six-subject APS.')
+      if (chosen.length < 6) res.notes.push(`Add ${6 - chosen.length} more eligible subject mark(s) to calculate the full WSU APS.`)
+      res.notes.push('WSU 2027 calculates the six-subject APS from two language subjects (including English) and the four highest other subjects. Life Orientation is excluded. Programme-required subjects must be included among the four other subjects. Programme-specific thresholds still apply.')
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : 'Outside the WSU six-subject selection' })
+      }
+      return res
+    }
+
     case 'tut': {
       // TUT 2027: best six NSC subjects, excluding LO and level-1 subjects.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
