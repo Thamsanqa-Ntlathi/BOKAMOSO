@@ -54,6 +54,7 @@ export function createSubmissionApproval(
   draft: ApplicationDraft,
   approvedAt: string,
 ): ApplicationApproval {
+  if (!approvedAt.trim()) throw new Error('An approval timestamp is required.')
   const validation = validateApplicationDraft(draft)
   if (!validation.valid) {
     throw new Error(`Application draft is not ready for approval: ${validation.errors.join('; ')}`)
@@ -129,8 +130,13 @@ export function transitionApplication(
     throw new Error('A current learner approval is required before submission can proceed.')
   }
 
-  if (nextStatus === 'submitted_confirmed' && !event.evidenceReference?.trim()) {
-    throw new Error('Submission cannot be marked confirmed without institutional evidence.')
+  if (nextStatus === 'submitted_confirmed') {
+    if (!event.evidenceReference?.trim()) {
+      throw new Error('Submission cannot be marked confirmed without institutional evidence.')
+    }
+    if (event.source !== 'institution_integration' && event.source !== 'official_document') {
+      throw new Error('Submission confirmation must come from an institutional integration or official document.')
+    }
   }
 
   if (event.applicationId !== application.id || event.toStatus !== nextStatus) {
@@ -140,10 +146,6 @@ export function transitionApplication(
   return {
     ...application,
     status: nextStatus,
-    institutionalReference:
-      nextStatus === 'submitted_confirmed'
-        ? application.institutionalReference
-        : application.institutionalReference,
     events: [...application.events, { ...event, fromStatus: currentStatus }],
   }
 }
