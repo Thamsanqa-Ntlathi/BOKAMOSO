@@ -413,11 +413,14 @@ The following institutions remain disabled in the calculator because the availab
 
 ### Durban University of Technology (DUT)
 
-The official 2026 Study Opportunities publication states that NSC levels are calculated from the top six subjects, excluding Life Orientation, using the standard NSC achievement levels. The current DUT 2027 admissions page directs applicants to programme-specific career leaflets and requires checking both compulsory subjects and points. A complete 2027 general APS statement was not located during this review, so the 2026 rule has not been silently carried forward as a verified 2027 method.
+**General points method configured; programme-specific requirements remain to be mapped.**
+
+DUT's current 2027 application and registration information directs applicants to its career leaflets and explicitly instructs them to check both compulsory subjects and points. The 2027 DUT career leaflets publish the NSC points conversion (including the 8-point 90–100% band). The institution's published study-opportunities guidance uses the six best NSC subjects excluding Life Orientation. BOKAMOSO applies the NSC 1–7 achievement levels to six eligible subjects (maximum 42), while programme leaflets determine compulsory subjects and minimum points.
 
 Sources:
-- [DUT Study Opportunities 2026](https://www.dut.ac.za/wp-content/uploads/2025/06/Study-Opportunities-2026.pdf)
 - [DUT 2027 Application and Registration Information](https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/)
+- [DUT 2027 Career Leaflets](https://www.dut.ac.za/undergraduate/)
+- [DUT Study Opportunities 2026](https://www.dut.ac.za/wp-content/uploads/2025/06/Study-Opportunities-2026.pdf)
 
 ### University of Fort Hare (UFH)
 
@@ -500,5 +503,12 @@ Checked: 6 December 2026.
 ## MUT 2027 APS implementation
 
 MUT is now configured using its current official best-five-subject method, excluding Life Orientation, with the official 8-point percentage conversion. The older 2026 prospectus differs on the subject count; the current admissions page and CAO 2027 programme records are used for the 2027 method. Programme-level subject minima and entrance tests still need to be represented.
+
+Checked: 6 December 2026.
+
+
+## DUT 2027 APS implementation
+
+DUT is now configured for six NSC subjects excluding Life Orientation, on the standard NSC achievement-level points scale (maximum 42). The 2027 DUT application guidance directs applicants to programme-specific career leaflets for compulsory subjects and points; this general calculator must not be interpreted as a universal programme eligibility decision.
 
 Checked: 6 December 2026.
