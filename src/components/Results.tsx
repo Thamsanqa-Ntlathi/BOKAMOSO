@@ -294,7 +294,7 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} isShortlisted={shortlistedProgrammeIds.includes(m.course.id)} onToggleShortlist={onToggleShortlist} />
                     ))}
                   </div>
                 </>
@@ -310,7 +310,7 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {incomplete.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} isShortlisted={shortlistedProgrammeIds.includes(m.course.id)} onToggleShortlist={onToggleShortlist} />
                     ))}
                   </div>
                 </>
