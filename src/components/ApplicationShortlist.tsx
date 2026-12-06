@@ -1,6 +1,7 @@
 import { COURSES } from '@/data/courses'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import type { ApplicationDraft } from '@/types'
+import { getApplicationSchemaReadiness } from '@/data/applicationSchemas'
 
 interface Props {
   programmeIds: string[]
@@ -91,6 +92,11 @@ export default function ApplicationShortlist({
               {drafts.map((draft) => {
                 const course = COURSES.find((item) => item.id === draft.programmeId)
                 const university = UNIVERSITY_MAP[draft.institutionId]
+                const schemaReadiness = getApplicationSchemaReadiness(
+                  draft.institutionId,
+                  draft.programmeId,
+                  draft.academicYear,
+                )
                 return (
                   <article key={draft.id} className="rounded-2xl border bg-white p-5" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
                     <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ok-indigo)' }}>Local draft · Not submitted</p>
@@ -98,9 +104,37 @@ export default function ApplicationShortlist({
                     <p className="mt-1 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                       {university?.name ?? draft.institutionId} · Intake year {draft.academicYear}
                     </p>
-                    <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                      Institution-specific form fields and document requirements have not yet been verified for this programme.
-                    </p>
+                    <div className="mt-3 rounded-xl border p-3 text-xs" style={{ borderColor: 'rgba(0,0,0,0.12)', background: 'rgba(220,170,70,0.10)', color: 'var(--ok-ink)' }}>
+                      <strong>
+                        {schemaReadiness.status === 'verified'
+                          ? 'Official application schema verified'
+                          : schemaReadiness.status === 'needs_review'
+                            ? 'Institution requirements need review'
+                            : 'Institution requirements not yet verified'}
+                      </strong>
+                      <p className="mt-1">{schemaReadiness.status === 'verified'
+                        ? `Source checked: ${schemaReadiness.schema.sourceTitle} · ${schemaReadiness.schema.checkedAt}`
+                        : schemaReadiness.reason}</p>
+                      {schemaReadiness.status === 'verified' && (
+                        <a href={schemaReadiness.schema.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block font-semibold underline underline-offset-4">
+                          Open verified institutional source
+                        </a>
+                      )}
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        disabled
+                        title="Submission review will be enabled only after the verified application form and learner-approval workflow are implemented."
+                        className="cursor-not-allowed rounded-full border px-3 py-1.5 text-xs font-semibold opacity-60"
+                        style={{ borderColor: 'rgba(0,0,0,0.18)' }}
+                      >
+                        Submission review locked
+                      </button>
+                      <span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                        No application is sent and no admission decision is implied.
+                      </span>
+                    </div>
                     <label className="mt-4 block text-xs font-semibold" htmlFor={`draft-notes-${draft.id}`}>Preparation notes (non-sensitive only)</label>
                     <textarea
                       id={`draft-notes-${draft.id}`}
