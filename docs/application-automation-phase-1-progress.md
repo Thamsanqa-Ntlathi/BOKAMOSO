@@ -209,3 +209,14 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Occupational programme offerings are documented by the college but not yet added because the current catalogue type supports NC(V) and NATED only. Extend the type and validator before modelling occupational certificates.
 - Official sources: https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf and https://mopanicollege.edu.za/occupational-programmes/
 
+
+
+### 18. Mopani occupational qualification schema and catalogue extension
+
+- Extended the shared TVET listing type to support `OCCUPATIONAL` qualification records, with NQF levels represented explicitly as `NQF4` / `NQF5`.
+- Updated `scripts/validate-tvet-programmes.mjs` to validate occupational NQF level syntax separately from NC(V) L2–L4 and NATED N1–N6.
+- Added 20 campus-specific occupational listings from the official 2026/2027 prospectus: six Phalaborwa, ten Sir Val Duncan, two Mošate Hotel School and two Hoedspruit Satellite Centre.
+- The TVET explorer can display the new type using its existing qualification-type label.
+- All new records remain `intakeStatus: not_confirmed`; official prospectus listing is not proof of current intake or available places.
+- Official sources: https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf and https://mopanicollege.edu.za/occupational-programmes/
+
