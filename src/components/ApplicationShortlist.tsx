@@ -1,60 +1,114 @@
 import { COURSES } from '@/data/courses'
 import { UNIVERSITY_MAP } from '@/data/universities'
+import type { ApplicationDraft } from '@/types'
 
 interface Props {
   programmeIds: string[]
+  drafts: ApplicationDraft[]
   onRemove: (programmeId: string) => void
+  onCreateDraft: (institutionId: string, programmeId: string, academicYear: number) => void
+  onRemoveDraft: (draftId: string) => void
 }
 
-export default function ApplicationShortlist({ programmeIds, onRemove }: Props) {
+export default function ApplicationShortlist({
+  programmeIds, drafts, onRemove, onCreateDraft, onRemoveDraft,
+}: Props) {
   const items = programmeIds
     .map((id) => COURSES.find((course) => course.id === id))
     .filter((course) => Boolean(course))
 
-  if (items.length === 0) return null
+  if (items.length === 0 && drafts.length === 0) return null
 
   return (
     <section id="application-shortlist" className="section-tint-contact border-y">
       <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         <p className="label-caps">Application planning</p>
         <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight md:text-5xl">
-          Your programme shortlist
+          Your application workspace
         </h2>
         <p className="mt-4 max-w-3xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-          Save programmes you want to investigate. This is a planning list, not an application or an admission offer.
+          Shortlist programmes, then create a local preparation draft. Drafts are not submitted applications or admission offers.
           Confirm the current campus, intake, entry requirements, documents, fees and closing date with the institution.
         </p>
-        <div className="mt-7 grid gap-3 lg:grid-cols-2">
-          {items.map((course) => {
-            if (!course) return null
-            const university = UNIVERSITY_MAP[course.uni]
-            return (
-              <article key={course.id} className="rounded-2xl border bg-white/80 p-5" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-display text-lg font-semibold">{course.name}</h3>
-                    <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                      {university?.name ?? course.uni} · {course.faculty}
+
+        {items.length > 0 && (
+          <>
+            <h3 className="mt-8 font-display text-xl font-semibold">Saved programmes</h3>
+            <div className="mt-4 grid gap-3 lg:grid-cols-2">
+              {items.map((course) => {
+                if (!course) return null
+                const university = UNIVERSITY_MAP[course.uni]
+                const hasDraft = drafts.some((draft) => draft.programmeId === course.id)
+                return (
+                  <article key={course.id} className="rounded-2xl border bg-white/80 p-5" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <h4 className="font-display text-lg font-semibold">{course.name}</h4>
+                        <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                          {university?.name ?? course.uni} · {course.faculty}
+                        </p>
+                      </div>
+                      <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: 'rgba(220,170,70,0.18)', color: 'var(--ok-ink)' }}>
+                        Planning only
+                      </span>
+                    </div>
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      {university?.website ? (
+                        <a href={university.website} target="_blank" rel="noreferrer" className="text-sm font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                          Official institution website
+                        </a>
+                      ) : <span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Official source link needs verification</span>}
+                      <button
+                        type="button"
+                        disabled={hasDraft}
+                        onClick={() => onCreateDraft(course.uni, course.id, new Date().getFullYear() + 1)}
+                        className="cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        style={{ background: 'var(--ok-ink)' }}
+                      >
+                        {hasDraft ? 'Draft created' : 'Create preparation draft'}
+                      </button>
+                      <button onClick={() => onRemove(course.id)} className="cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: 'rgba(0,0,0,0.16)' }}>
+                        Remove
+                      </button>
+                    </div>
+                    {course.needsVerification && (
+                      <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                        Programme-specific admission information still needs official verification.
+                      </p>
+                    )}
+                  </article>
+                )
+              })}
+            </div>
+          </>
+        )}
+
+        {drafts.length > 0 && (
+          <div className="mt-10">
+            <h3 className="font-display text-xl font-semibold">Preparation drafts</h3>
+            <div className="mt-4 grid gap-3 lg:grid-cols-2">
+              {drafts.map((draft) => {
+                const course = COURSES.find((item) => item.id === draft.programmeId)
+                const university = UNIVERSITY_MAP[draft.institutionId]
+                return (
+                  <article key={draft.id} className="rounded-2xl border bg-white p-5" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
+                    <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ok-indigo)' }}>Local draft · Not submitted</p>
+                    <h4 className="mt-2 font-display text-lg font-semibold">{course?.name ?? draft.programmeId}</h4>
+                    <p className="mt-1 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                      {university?.name ?? draft.institutionId} · Intake year {draft.academicYear}
                     </p>
-                  </div>
-                  <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: 'rgba(220,170,70,0.18)', color: 'var(--ok-ink)' }}>
-                    Planning only
-                  </span>
-                </div>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  {university?.website ? (
-                    <a href={university.website} target="_blank" rel="noreferrer" className="text-sm font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
-                      Check official institution information
-                    </a>
-                  ) : <span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Official source link needs verification</span>}
-                  <button onClick={() => onRemove(course.id)} className="cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: 'rgba(0,0,0,0.16)' }}>
-                    Remove
-                  </button>
-                </div>
-              </article>
-            )
-          })}
-        </div>
+                    <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                      Institution-specific form fields and document requirements have not yet been verified for this programme.
+                    </p>
+                    <button onClick={() => onRemoveDraft(draft.id)} className="mt-4 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: 'rgba(0,0,0,0.16)' }}>
+                      Delete local draft
+                    </button>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )
