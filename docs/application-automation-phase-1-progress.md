@@ -89,7 +89,18 @@ A source-level assertion pass against the branch files confirmed:
 - The directory validation script now recognises the new TVET record shape.
 - The application workflow module exports the expected validation, approval, freshness and transition functions.\n- The shortlist hook is connected to the learner results and all three result-card groups expose the shortlist action.
 
-**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. Confirmed Waterberg's official website and four campus records are present with source URLs. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. No successful build or deployment is claimed here.
+**Additional source inspection:** Confirmed the new schema registry starts empty, only resolves exact programme + intake matches, checks the official HTTPS source record and required fields/document types, and the workspace keeps submission review locked. Confirmed the identified UCT 2027 programmes are marked `needsVerification` and the result card hides their generic APS thresholds. Confirmed Waterberg's official website and four campus records are present with source URLs. This is source inspection, not a TypeScript or browser test.\n\n**Limit:** These source-level assertions are not a substitute for running `npm run validate:data`, `npm run lint` and `npm run build` in the project environment. The new UCT scoring module has not yet been compiled or unit-tested in the project environment. No successful build or deployment is claimed here.
+
+### 10. UCT 2027 faculty scoring foundation
+
+- Added `src/lib/uct-scoring.ts` with a separate faculty-score calculation API; the existing university APS calculation remains the base layer.
+- Commerce, Engineering & the Built Environment, Humanities and Law use APS as FPS (out of 600).
+- Science FPS adds Mathematics and Physical Sciences a second time to APS (out of 800). The helper currently requires both exact NSC subjects; approved major-specific alternatives are not yet modelled.
+- Health Sciences FPS adds the three NBT component percentages (Academic Literacy, Quantitative Literacy and Mathematics) to APS (out of 900). All three components are required before FPS is shown.
+- WPS is calculated only when an official disadvantage factor is supplied. The helper validates the 0–10% range for non-Health faculties and 0–20% for Health Sciences; it does not estimate or infer a learner's factor.
+- The helper explicitly separates score calculation from programme eligibility. It does not decide redress bands, subject minimums, NBT proficiency categories, portfolio scoring or admission outcomes.
+- The implementation is based on the official UCT 2027 prospectus score-calculation examples. Source examples are recorded in the research log.
+- This is a new pure calculation module; it is not yet wired into the learner-facing result cards. The ten UCT programme rows remain `needsVerification` until programme-specific band and subject logic is implemented.
 
 ## Next implementation work
 
