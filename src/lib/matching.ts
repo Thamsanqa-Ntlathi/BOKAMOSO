@@ -17,7 +17,7 @@ export function evaluateCourse(
   const requiredSubjects = course.requirements
     .map((req) => bestIn(profile, req.anyOf)?.subject)
     .filter((subject): subject is string => Boolean(subject))
-  const result = aps ?? computeAps(uni, profile, requiredSubjects)
+  const result = aps ?? computeAps(course.apsMethod ? { ...uni, method: course.apsMethod } : uni, profile, requiredSubjects)
   const gaps: string[] = []
 
   // APS gap
