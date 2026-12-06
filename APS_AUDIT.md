@@ -39,11 +39,11 @@ A university is not considered verified merely because a general APS formula is 
 | Tshwane University of Technology (TUT) | Six-subject NSC score; LO and level-1 subjects excluded | 2027 general calculation rule verified; programme audit remains incomplete | Not complete |
 | University of South Africa (UNISA) | Six recognised 20-credit subjects, NSC 1–7 scale; LO excluded | 2027 base APS formula verified; broader selection score and qualification rules remain separate | Not complete |
 | University of the Free State (UFS) | Six academic subjects; 8-point top band; LO adds one point from 60% | 2027 AP formula verified; programme-specific requirements and merit selection remain separate | Not complete |
-| University of Fort Hare (UFH) | Pending | Not verified | Not complete |
+| University of Fort Hare (UFH) | Six academic subjects on 0–8 scale plus LO capped at 4 | 2027 general method verified against UFH admissions calculator and Study Guide | Not complete |
 | University of Limpopo (UL) | Six recognised 20-credit subjects on the 1–7 scale; LO excluded | 2027 base APS formula verified; programme-specific subject rules remain separate | Not complete |
 | University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
 | University of Venda (UNIVEN) | Up to seven subjects; percentage divided by 10; LO excluded | 2027 prospectus general formula verified; programme audit remains incomplete | Not complete |
-| University of Zululand (UNIZULU) | Pending | Not verified | Not complete |
+| University of Zululand (UNIZULU) | Best six subjects on 0–8 scale; LO excluded | 2027 general method verified against official undergraduate brochure and applying guide | Not complete |
 | Vaal University of Technology (VUT) | Up to six subjects; LO excluded; 3–8 points from 40% | 2027 programme tables verified; general score implementation provisional below 40% | Not complete |
 | Walter Sisulu University (WSU) | Two languages plus four other subjects; 8-point scale; LO excluded | 2027 general APS conversion and subject grouping verified; programme audit remains incomplete | Not complete |
 
