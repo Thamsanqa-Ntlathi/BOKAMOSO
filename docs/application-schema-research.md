@@ -352,3 +352,36 @@ Official evidence:
 
 
 The college's official occupational-programmes page separately confirms the campus groupings. The structured catalogue now includes these listings without conflating occupational certificates with NC(V) or NATED qualifications: https://mopanicollege.edu.za/occupational-programmes/.
+
+
+## 7. Sekhukhune TVET College — verified campus directory and programme catalogue (6 December 2026)
+
+**Institution ID:** `sekhukhune-tvet-college`  
+**Directory status:** `verified`  
+**Campus evidence:** Four official delivery sites confirmed on the college's Executive Summary and campus/contact pages.
+
+**Official website:** https://www.sekhukhunetvet.edu.za/  
+**Campus directory evidence:**
+- CS Barlow Campus — https://www.sekhukhunetvet.edu.za/campuses/cs-barlow-campus.html
+- CN Phatudi Campus — https://www.sekhukhunetvet.edu.za/campuses/cn-phatudi-campus.html
+- Apel Campus — https://www.sekhukhunetvet.edu.za/campuses/apel-campus.html
+- Sekhukhune Skills Development Centre — https://www.sekhukhunetvet.edu.za/campuses/skills-development-centre.html
+- Executive Summary confirming four delivery sites — https://www.sekhukhunetvet.edu.za/home/about-us/executive-summary.html
+
+**Structured catalogue:** 56 campus-linked programme-level listings from the college's current campus programme pages:
+- CS Barlow: 15 NC(V) listings (five programme titles × Levels 2–4), 6 Engineering NATED listings (three titles × N5–N6), and 8 Business NATED listings (four titles × N5–N6).
+- CN Phatudi: 9 NC(V) listings (three titles × Levels 2–4), 4 Engineering NATED listings (two titles × N5–N6), and 4 Business NATED listings (two titles × N5–N6).
+- Apel: 10 NATED listings (five programme titles × N5–N6).
+- Skills Development Centre: directory record only; no campus-specific course/level catalogue record added.
+
+**Important scope limits:** The college campus pages currently identify NATED offerings at N5–N6; no N4 records were inferred from generic Report 191 progression rules. NC(V) programmes are shown at Levels 2–4. Occupational offerings appear on campus pages, but the pages do not consistently provide the exact NQF level; these have not been added to the structured catalogue until qualification-level evidence is explicit. The college's 2024 prospectus is historical and was not used to infer current campus-specific intake.
+
+All 56 entries retain `intakeStatus: not_confirmed`. Officially listed does not mean accepting applications now, having seats available, or meeting a learner's individual admission requirements.
+
+Official sources:
+- https://www.sekhukhunetvet.edu.za/campuses/cs-barlow-campus.html
+- https://www.sekhukhunetvet.edu.za/campuses/cn-phatudi-campus.html
+- https://www.sekhukhunetvet.edu.za/campuses/apel-campus.html
+- https://www.sekhukhunetvet.edu.za/courses/report-191-programmes.html
+- https://www.sekhukhunetvet.edu.za/home/about-us/executive-summary.html
+- https://www.sekhukhunetvet.edu.za/campuses/skills-development-centre.html
