@@ -252,3 +252,12 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Every record is campus-linked, source-linked, checked on 2026-12-07 and retains `intakeStatus: not_confirmed`. The college pages do not identify a specific 2027 intake, available seats or current admissions eligibility.
 - Official sources: https://www.vhembecollege.edu.za/makwarela/, https://www.vhembecollege.edu.za/tshisimani-campus/, https://www.vhembecollege.edu.za/mavhoi-campus/, https://www.vhembecollege.edu.za/thengwe-campus/, https://www.vhembecollege.edu.za/mashamba-campus/, https://www.vhembecollege.edu.za/musina-campus/.
 - Combined structured TVET catalogue now totals 515 listings across five colleges (Waterberg, Capricorn, Mopani South East, Sekhukhune and Vhembe). This is a programme-listing count, not a count of confirmed current intakes.
+
+### 22. Ehlanzeni TVET College directory and NC(V) catalogue
+
+- Verified the official Ehlanzeni TVET College website and seven campuses: KaNyamazane, Mapulaneng, Mashishing, Mlumati, Mthimba, Mbombela and Barberton.
+- Added 63 campus-linked NC(V) programme-level listings from the college's current campus pages. Each listed NC(V) programme is represented at L2–L4, consistent with the college's programme page describing NC(V) as NQF Levels 2–4.
+- Added no NATED records: campus pages list some Report 191 titles without consistent programme-specific level ranges, so no N-levels were inferred.
+- The college homepage and application page advertise 2027 applications as open for NC(V) and occupational programmes. Individual programme/campus availability and seats are not established by that general notice; all catalogue entries therefore retain `intakeStatus: not_confirmed`.
+- Official sources: https://www.ehlanzenicollege.co.za/, https://www.ehlanzenicollege.co.za/courses, https://www.ehlanzenicollege.co.za/campuses, and the seven campus programme pages.
+- Combined TVET catalogue now totals 578 programme-level listings across six colleges.
