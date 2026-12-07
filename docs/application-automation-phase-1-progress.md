@@ -280,3 +280,13 @@ Engineering foundation only. No application portal has been integrated, no learn
 - The college's prospectus link is available from its official navigation, but exact current programme-to-campus and level mapping still needs verification before catalogue records are created.
 - TVET directory progress: 10 colleges with verified directory records, covering 51 delivery sites. Programme catalogue remains 656 listings across seven colleges.
 - Official directory: https://www.motheotvet.edu.za/campuses.html; campus sources: https://www.motheotvet.edu.za/campus_bloemfontein.html, https://www.motheotvet.edu.za/campus_hillside.html, https://www.motheotvet.edu.za/campus_thaba_nchu.html, https://www.motheotvet.edu.za/campus_botshabelo.html, https://www.motheotvet.edu.za/campus_koffiefontein.html, https://www.motheotvet.edu.za/campus_zastron.html, https://www.motheotvet.edu.za/campus_plot32.html, https://www.motheotvet.edu.za/campus_artisan.html.
+
+### 25. Goldfields TVET College directory and programme catalogue
+
+- Verified four official delivery sites: Welkom Campus, Tosa Campus, Skills and Innovation Centre, and Meloding Satellite Campus. Central Office is not counted as a campus.
+- Added 36 campus-linked programme-level records: 15 NC(V) records at Welkom (five programmes, L2–L4), 15 NC(V) records at Tosa (five distinct programmes, L2–L4), and six Tosa NATED records (Mechanical Engineering and Electrical Engineering, N4–N6).
+- The Tosa page repeats Engineering and Related Design in its NC(V) list; it is represented once per level to avoid duplicate programme records.
+- Skills and Innovation Centre is documented as occupational/skills-focused, but no specific qualification catalogue rows were inferred from general descriptions. Meloding page describes Report 191 programmes but does not specify exact levels, so no NATED rows were added for that site.
+- All 36 listings retain `intakeStatus: not_confirmed`. The campus pages list programmes but do not prove that every level has a live intake or available places in the current cycle.
+- TVET directory progress: 11 colleges verified, 55 delivery sites. Catalogue progress: 692 programme-level listings across eight colleges.
+- Official sources: https://goldfieldstvet.edu.za/campuses/, https://goldfieldstvet.edu.za/campuses/welkom/, https://goldfieldstvet.edu.za/campuses/tosa/, https://goldfieldstvet.edu.za/campuses/skills-and-innovation-centre/, https://goldfieldstvet.edu.za/campuses/meloding-satellite-campus/, https://goldfieldstvet.edu.za/academic-services/.
