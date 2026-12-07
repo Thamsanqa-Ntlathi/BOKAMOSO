@@ -478,3 +478,19 @@ Official sources:
 - https://www.motheotvet.edu.za/campus_zastron.html
 - https://www.motheotvet.edu.za/campus_plot32.html
 - https://www.motheotvet.edu.za/campus_artisan.html
+
+## Goldfields TVET College — 7 December 2026
+
+The official campus directory and academic services pages identify Welkom Campus (Business Studies), Tosa Campus (Engineering Studies), and the Skills and Innovation Centre (occupational programmes and learnerships). The official sitemap also links a Meloding Satellite Campus page, which identifies it as an engineering studies satellite site. Four delivery sites are therefore represented; Central Office is excluded.
+
+The Welkom page explicitly lists five NC(V) programmes at L2–L4: Marketing; Finance, Economics and Accounting; Office Administration; Tourism; Hospitality. The Tosa page lists NC(V) programmes at L2–L4: Information Technology and Computer Science; Electrical Infrastructure Construction; Engineering and Related Design; Civil Engineering and Building Construction; Drawing Office Practice. It repeats Engineering and Related Design in the page list, so that duplicate is represented once. The same Tosa page lists Mechanical Engineering and Electrical Engineering at N4–N6; these six NATED level records are campus-linked to Tosa.
+
+No catalogue rows were added for Skills and Innovation Centre because its page describes occupational and skills provision without a stable programme-by-qualification catalogue. Meloding's page names Boilermaking and Electrical Engineering as Report 191 offerings but does not specify exact N-level ranges, so no levels were inferred. All new rows retain `intakeStatus: not_confirmed`; a programme listing is not evidence of current intake or seats.
+
+Official sources:
+- https://goldfieldstvet.edu.za/campuses/
+- https://goldfieldstvet.edu.za/campuses/welkom/
+- https://goldfieldstvet.edu.za/campuses/tosa/
+- https://goldfieldstvet.edu.za/campuses/skills-and-innovation-centre/
+- https://goldfieldstvet.edu.za/campuses/meloding-satellite-campus/
+- https://goldfieldstvet.edu.za/academic-services/
