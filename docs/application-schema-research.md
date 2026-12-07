@@ -427,3 +427,19 @@ Official sources:
 - https://www.vhembecollege.edu.za/thengwe-campus/
 - https://www.vhembecollege.edu.za/mashamba-campus/
 - https://www.vhembecollege.edu.za/musina-campus/
+
+## Ehlanzeni TVET College — 7 December 2026
+
+The official college site confirms seven campuses and currently publishes campus-specific programme lists. The branch now records 63 NC(V) programme-level entries across KaNyamazane, Mapulaneng, Mashishing, Mlumati, Mthimba, Mbombela and Barberton. NC(V) is described by the college as NQF Levels 2–4, so each named campus programme is represented at L2, L3 and L4. No Report 191 level rows were generated from campus pages that omit the exact N-level range. The college advertises 2027 applications as open for NC(V) and occupational programmes, but this general notice does not prove that every listed programme/campus has a live intake or available places; the records remain `intakeStatus: not_confirmed`.
+
+Official sources:
+- https://www.ehlanzenicollege.co.za/
+- https://www.ehlanzenicollege.co.za/courses
+- https://www.ehlanzenicollege.co.za/campuses
+- https://www.ehlanzenicollege.co.za/campuses/kanyamazane
+- https://www.ehlanzenicollege.co.za/campuses/mapulaneng
+- https://www.ehlanzenicollege.co.za/campuses/mashishing
+- https://www.ehlanzenicollege.co.za/campuses/mlumati
+- https://www.ehlanzenicollege.co.za/campuses/mthimba
+- https://www.ehlanzenicollege.co.za/campuses/mbombela
+- https://www.ehlanzenicollege.co.za/campuses/barberton/
