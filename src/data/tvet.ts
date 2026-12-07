@@ -12,7 +12,19 @@ export const TVET_COLLEGES: TvetCollege[] = [
   { id: 'lovedale-tvet-college', name: "Lovedale TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   { id: 'port-elizabeth-tvet-college', name: "Port Elizabeth TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   { id: 'flavius-mareka-tvet-college', name: "Flavius Mareka TVET College", province: "Free State", directoryVerification: 'unverified' },
-  { id: 'goldfields-tvet-college', name: "Goldfields TVET College", province: "Free State", directoryVerification: 'unverified' },
+  {
+    id: 'goldfields-tvet-college',
+    name: "Goldfields TVET College",
+    province: "Free State",
+    website: 'https://goldfieldstvet.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'goldfields-welkom-campus', name: 'Welkom Campus', officialSourceUrl: 'https://goldfieldstvet.edu.za/campuses/welkom/', verifiedAt: '2026-12-07' },
+      { id: 'goldfields-tosa-campus', name: 'Tosa Campus', officialSourceUrl: 'https://goldfieldstvet.edu.za/campuses/tosa/', verifiedAt: '2026-12-07' },
+      { id: 'goldfields-skills-and-innovation-centre', name: 'Skills and Innovation Centre', officialSourceUrl: 'https://goldfieldstvet.edu.za/campuses/skills-and-innovation-centre/', verifiedAt: '2026-12-07' },
+      { id: 'goldfields-meloding-satellite-campus', name: 'Meloding Satellite Campus', officialSourceUrl: 'https://goldfieldstvet.edu.za/campuses/meloding-satellite-campus/', verifiedAt: '2026-12-07' },
+    ],
+  },
   { id: 'maluti-tvet-college', name: "Maluti TVET College", province: "Free State", directoryVerification: 'unverified' },
   {
     id: 'motheo-tvet-college',
