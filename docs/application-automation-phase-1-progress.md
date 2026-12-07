@@ -261,3 +261,13 @@ Engineering foundation only. No application portal has been integrated, no learn
 - The college homepage and application page advertise 2027 applications as open for NC(V) and occupational programmes. Individual programme/campus availability and seats are not established by that general notice; all catalogue entries therefore retain `intakeStatus: not_confirmed`.
 - Official sources: https://www.ehlanzenicollege.co.za/, https://www.ehlanzenicollege.co.za/courses, https://www.ehlanzenicollege.co.za/campuses, and the seven campus programme pages.
 - Combined TVET catalogue now totals 578 programme-level listings across six colleges.
+
+### 23. Nkangala TVET College directory and NC(V) catalogue
+
+- Verified six official delivery sites: Middelburg Campus, Witbank Campus, Mpondozankomo Campus, CN Mahlangu Campus, Waterval Boven Campus and Top of the World Training Centre.
+- Added 78 campus-linked NC(V) programme-level listings across five campuses, transcribed from the college's official campus pages. Each programme is represented at L2–L4 only where the page explicitly identifies NC(V) Level 2–4.
+- Did not add Report 191/NATED records. The college's current website displays an N4 phase-out notice and current public reporting says there will be no new NATED intake; legacy programme lists should not be presented as current opportunities.
+- Did not convert occupational trades into programme records where campus pages did not consistently specify a qualification level or a clear intake. The official occupational page describes trade durations and campuses, but a duration is not an NQF level.
+- All 78 listings retain `intakeStatus: not_confirmed`. The college website advertises 2027 applications, but this does not prove every campus/programme has available seats or a learner-specific offer.
+- Official sources: https://www.ntc.edu.za/, https://www.ntc.edu.za/campuses/middelburg.html, https://www.ntc.edu.za/campuses/witbank.html, https://www.ntc.edu.za/campuses/mpondozankomo.html, https://www.ntc.edu.za/campuses/cn-mahlangu.html, https://www.ntc.edu.za/campuses/waterval-boven.html, https://www.ntc.edu.za/occupational-programmes.html, https://www.ntc.edu.za/contact.html.
+- Combined TVET catalogue now totals 656 programme-level listings across seven colleges; nine colleges have verified directories covering 43 campus/delivery-site records.
