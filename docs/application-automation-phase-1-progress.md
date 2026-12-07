@@ -271,3 +271,12 @@ Engineering foundation only. No application portal has been integrated, no learn
 - All 78 listings retain `intakeStatus: not_confirmed`. The college website advertises 2027 applications, but this does not prove every campus/programme has available seats or a learner-specific offer.
 - Official sources: https://www.ntc.edu.za/, https://www.ntc.edu.za/campuses/middelburg.html, https://www.ntc.edu.za/campuses/witbank.html, https://www.ntc.edu.za/campuses/mpondozankomo.html, https://www.ntc.edu.za/campuses/cn-mahlangu.html, https://www.ntc.edu.za/campuses/waterval-boven.html, https://www.ntc.edu.za/occupational-programmes.html, https://www.ntc.edu.za/contact.html.
 - Combined TVET catalogue now totals 656 programme-level listings across seven colleges; nine colleges have verified directories covering 43 campus/delivery-site records.
+
+### 24. Motheo TVET College directory verification
+
+- Verified eight delivery sites from the college's official campus directory: Bloemfontein, Hillside View, Thaba 'Nchu, Botshabelo, Koffiefontein, Zastron, Plot 32 and the National Artisan Development Academy.
+- Added official website and campus-specific source links for each site. Central Office is not counted as a campus.
+- Did not add programme-level catalogue rows in this pass. The official campus pages are directory/contact pages rather than campus programme catalogues. Older third-party and historical lists were not used to infer current campus offerings.
+- The college's prospectus link is available from its official navigation, but exact current programme-to-campus and level mapping still needs verification before catalogue records are created.
+- TVET directory progress: 10 colleges with verified directory records, covering 51 delivery sites. Programme catalogue remains 656 listings across seven colleges.
+- Official directory: https://www.motheotvet.edu.za/campuses.html; campus sources: https://www.motheotvet.edu.za/campus_bloemfontein.html, https://www.motheotvet.edu.za/campus_hillside.html, https://www.motheotvet.edu.za/campus_thaba_nchu.html, https://www.motheotvet.edu.za/campus_botshabelo.html, https://www.motheotvet.edu.za/campus_koffiefontein.html, https://www.motheotvet.edu.za/campus_zastron.html, https://www.motheotvet.edu.za/campus_plot32.html, https://www.motheotvet.edu.za/campus_artisan.html.
