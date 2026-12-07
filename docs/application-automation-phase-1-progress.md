@@ -243,3 +243,12 @@ Engineering foundation only. No application portal has been integrated, no learn
 - Makhado is referred to as both Hospitality Centre and Satellite in different official pages; the record uses the College Profile's Makhado Hospitality Centre label and links to the profile.
 - No current intake is inferred from older prospectus pages.
 
+### 21. Vhembe TVET College campus-linked programme catalogue
+
+- Added 201 programme-level listings from six official campus programme pages: Makwarela, Tshisimani, Mavhoi, Thengwe, Mashamba and Musina.
+- Captured NC(V) levels L2–L4 where the campus page explicitly gives that range; captured NATED Business Studies N4–N6 and Engineering Studies N1–N6 only where the page states those ranges.
+- Did not assign programmes to Shingwedzi because its official page still describes a planned January 2017 opening, and did not assign programmes to Makhado Hospitality Centre because no current campus-specific programme list was found.
+- Did not infer programme titles for Mavhoi's unnamed NATED Business heading or Thengwe's unnamed NATED Engineering heading. These omissions are deliberate.
+- Every record is campus-linked, source-linked, checked on 2026-12-07 and retains `intakeStatus: not_confirmed`. The college pages do not identify a specific 2027 intake, available seats or current admissions eligibility.
+- Official sources: https://www.vhembecollege.edu.za/makwarela/, https://www.vhembecollege.edu.za/tshisimani-campus/, https://www.vhembecollege.edu.za/mavhoi-campus/, https://www.vhembecollege.edu.za/thengwe-campus/, https://www.vhembecollege.edu.za/mashamba-campus/, https://www.vhembecollege.edu.za/musina-campus/.
+- Combined structured TVET catalogue now totals 515 listings across five colleges (Waterberg, Capricorn, Mopani South East, Sekhukhune and Vhembe). This is a programme-listing count, not a count of confirmed current intakes.
