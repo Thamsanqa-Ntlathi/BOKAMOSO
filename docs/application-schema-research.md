@@ -413,3 +413,17 @@ Official evidence:
 - Course families: https://www.vhembecollege.edu.za/academic/courses/
 - Campus directory: https://www.vhembecollege.edu.za/our-campuses/
 - 2025 official flyer: https://www.vhembecollege.edu.za/wp-content/uploads/2025/02/2025-Z-Fold-flyer.pdf
+
+## Vhembe TVET College programme catalogue — 7 December 2026
+
+Six official campus pages currently state campus-level programme offerings. The development branch now records 201 programme-level listings across Makwarela, Tshisimani, Mavhoi, Thengwe, Mashamba and Musina. NC(V) programmes are represented at L2–L4 where the campus pages specify that range. NATED Business Studies is represented at N4–N6 and Engineering Studies at N1–N6 only where the page explicitly gives those ranges.
+
+No Shingwedzi programmes were added because its page still describes a planned January 2017 opening. No programme was assigned to Makhado Hospitality Centre because a campus-specific programme list was not located. Unnamed programme headings at Mavhoi and Thengwe were not expanded into guessed course titles. All records retain `intakeStatus: not_confirmed`; the source pages do not establish a 2027 intake, capacity or learner-specific eligibility.
+
+Official sources:
+- https://www.vhembecollege.edu.za/makwarela/
+- https://www.vhembecollege.edu.za/tshisimani-campus/
+- https://www.vhembecollege.edu.za/mavhoi-campus/
+- https://www.vhembecollege.edu.za/thengwe-campus/
+- https://www.vhembecollege.edu.za/mashamba-campus/
+- https://www.vhembecollege.edu.za/musina-campus/
