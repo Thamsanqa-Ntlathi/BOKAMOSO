@@ -461,3 +461,20 @@ Official sources:
 - https://www.ntc.edu.za/contact.html
 - https://www.ntc.edu.za/finance-economics-accounting.html
 - https://www.ntc.edu.za/ncv-engineering-studies.html
+
+## Motheo TVET College — 7 December 2026
+
+The official campus directory lists eight delivery sites: Bloemfontein, Hillside View, Thaba 'Nchu, Botshabelo, Koffiefontein, Zastron, Plot 32 and the National Artisan Development Academy. Central Office is listed separately and is not counted as a campus. Each delivery site has an official campus page and has been added to the institutional directory.
+
+No programme catalogue rows were added during this pass. The official campus pages confirm site identity and contact details, but do not itemise campus-specific programmes. Historical or third-party programme lists are not adequate evidence of current programme-to-campus availability. The college's prospectus link needs a separate review to establish whether it provides reliable current programme and level mapping.
+
+Official sources:
+- https://www.motheotvet.edu.za/campuses.html
+- https://www.motheotvet.edu.za/campus_bloemfontein.html
+- https://www.motheotvet.edu.za/campus_hillside.html
+- https://www.motheotvet.edu.za/campus_thaba_nchu.html
+- https://www.motheotvet.edu.za/campus_botshabelo.html
+- https://www.motheotvet.edu.za/campus_koffiefontein.html
+- https://www.motheotvet.edu.za/campus_zastron.html
+- https://www.motheotvet.edu.za/campus_plot32.html
+- https://www.motheotvet.edu.za/campus_artisan.html
