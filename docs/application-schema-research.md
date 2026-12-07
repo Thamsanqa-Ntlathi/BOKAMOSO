@@ -443,3 +443,21 @@ Official sources:
 - https://www.ehlanzenicollege.co.za/campuses/mthimba
 - https://www.ehlanzenicollege.co.za/campuses/mbombela
 - https://www.ehlanzenicollege.co.za/campuses/barberton/
+
+## Nkangala TVET College — 7 December 2026
+
+The official college directory confirms five campuses and a separate Top of the World Training Centre. Six delivery-site records have been added. Five campus pages explicitly list NC(V) Level 2–4 programmes; 78 programme-level rows now cover Middelburg, Witbank, Mpondozankomo, CN Mahlangu and Waterval Boven. Each listing links to its official campus page.
+
+No NATED rows were added because the current official site displays an N4 phase-out notice, and the college's 2027 transition announcement states that new NATED intake is ending. No occupational qualification rows were inferred from trade-duration statements where the campus pages did not consistently give the NQF level. A general 2027 application notice does not establish programme-level seats or intake; all catalogue records remain `intakeStatus: not_confirmed`.
+
+Official sources:
+- https://www.ntc.edu.za/
+- https://www.ntc.edu.za/campuses/middelburg.html
+- https://www.ntc.edu.za/campuses/witbank.html
+- https://www.ntc.edu.za/campuses/mpondozankomo.html
+- https://www.ntc.edu.za/campuses/cn-mahlangu.html
+- https://www.ntc.edu.za/campuses/waterval-boven.html
+- https://www.ntc.edu.za/occupational-programmes.html
+- https://www.ntc.edu.za/contact.html
+- https://www.ntc.edu.za/finance-economics-accounting.html
+- https://www.ntc.edu.za/ncv-engineering-studies.html
