@@ -290,3 +290,14 @@ Engineering foundation only. No application portal has been integrated, no learn
 - All 36 listings retain `intakeStatus: not_confirmed`. The campus pages list programmes but do not prove that every level has a live intake or available places in the current cycle.
 - TVET directory progress: 11 colleges verified, 55 delivery sites. Catalogue progress: 692 programme-level listings across eight colleges.
 - Official sources: https://goldfieldstvet.edu.za/campuses/, https://goldfieldstvet.edu.za/campuses/welkom/, https://goldfieldstvet.edu.za/campuses/tosa/, https://goldfieldstvet.edu.za/campuses/skills-and-innovation-centre/, https://goldfieldstvet.edu.za/campuses/meloding-satellite-campus/, https://goldfieldstvet.edu.za/academic-services/.
+
+
+### 26. Ekurhuleni East TVET College directory verification
+
+- Verified six official delivery sites: Brakpan, Benoni, Daveyton, Kwa-Thema, Springs and the Artisan & Skills Development Centre.
+- Added the official college website and a campus-specific official source URL for each delivery site.
+- Official college information distinguishes business provision at Brakpan and Benoni, engineering provision at Daveyton and Kwa-Thema, and the wider business/ICT/hospitality mix at Springs. The Artisan & Skills Development Centre is separately identified for artisan, skills and occupational training.
+- Did not add programme catalogue rows in this directory-only pass. Although the college publishes a course list and campus pages, programme-to-campus and level details need to be mapped carefully before creating campus-linked catalogue records; broad college-wide descriptions are not treated as proof of availability at every site.
+- All programme intake status remains unconfirmed unless separately supported by current official intake evidence.
+- TVET directory progress: 12 colleges verified, covering 61 delivery sites. Programme catalogue remains 692 programme-level listings across eight colleges.
+- Official sources: https://eec.edu.za/about-us/, https://eec.edu.za/courses/, https://eec.edu.za/brakpan-campus/, https://eec.edu.za/benoni-campus/, https://eec.edu.za/daveyton-campus/, https://eec.edu.za/kwa-thema-campus/, https://eec.edu.za/springs-campus/, https://eec.edu.za/artisan-skills-development-centre/.
