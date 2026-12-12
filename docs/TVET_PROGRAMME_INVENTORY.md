@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 29 colleges (21 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,063 source-linked listings across 29 institutions: 1,170 NC(V), 702 NATED and 191 occupational records. The latest additions include Orbit (100) and Taletso (36), following the Ingwe batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 29 colleges (21 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,123 source-linked listings across 30 institutions: 1,170 NC(V), 702 NATED and 191 occupational records. The latest additions include Orbit (100) and Taletso (36), following the Ingwe batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
 ### Colleges still awaiting programme-level records (21)
 
@@ -683,3 +683,16 @@ The College page also lists QCTO Occupational Certificates as New 2027, but it d
 All rows retain `intakeStatus: not_confirmed`. "Active" and "New 2027" are catalogue status labels, not a guarantee of an open application or a learner's acceptance.
 
 The national catalogue now contains 2,063 source-linked listings across 29 of 50 TVET college directory entries. This remains partial national programme coverage.
+
+
+## Vuselela TVET College programme batch — 12 December 2026
+
+Added 60 campus-specific programme records from the College's official programme catalogue:
+- NCV: 27 records across six programme titles and nine campus/programme combinations, represented at L2, L3 and L4.
+- Occupational: 33 records across 24 programme titles and their listed campus combinations, with NQF Levels 4 or 5 as stated by the College.
+
+The five recorded campuses are Jouberton, Klerksdorp, Matlosana, Potchefstroom and Taung. Campus-to-programme mapping follows the College's official All Programmes and individual campus pages.
+
+The official application page states that applications are currently not open. Every row therefore retains `intakeStatus: not_confirmed` and a visible reminder that a programme catalogue listing is not an open application or a guaranteed intake. The College's 35-programme headline includes learnerships/other offerings that are not represented by the current typed schema; those offerings have not been misclassified as NCV or Occupational programmes.
+
+The national catalogue now contains 2,123 source-linked listings across 30 of the 50 TVET colleges in BOKAMOSO's directory. This remains partial programme coverage.
