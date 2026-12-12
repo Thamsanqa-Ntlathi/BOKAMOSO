@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { computeAps } from './aps'
 
 /**
  * Evaluate one course using its university's APS rules and the programme's
