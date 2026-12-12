@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Current code/data checkpoint: Elangeni additions committed; pending its CI run.  
+Latest validated code/data head: `2c33259b97ac892d4b411ed65e9d44c02a260572`. GitHub Actions run [49007781477](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/49007781477) passed the current 2,309-row / 35-college catalogue and all automated checks.  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
