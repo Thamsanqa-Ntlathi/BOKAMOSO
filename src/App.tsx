@@ -8,9 +8,12 @@ import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
+const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties']
+
 export default function App() {
   const { profile, update, reset } = useProfile()
-  const [selected, setSelected] = useState<string[]>(['uct', 'wits', 'up', 'uj'])
+  const [selected, setSelected] = useState<string[]>(DEFAULT_SELECTED)
+  const [wizardInstance, setWizardInstance] = useState(0)
   const [chatOpen, setChatOpen] = useState(false)
   const [showResults, setShowResults] = useState(false)
 
@@ -42,7 +45,10 @@ export default function App() {
           <button
             onClick={() => {
               reset()
+              setSelected(DEFAULT_SELECTED)
               setShowResults(false)
+              setChatOpen(false)
+              setWizardInstance((current) => current + 1)
               window.setTimeout(() => scrollTo('wizard'), 60)
             }}
             className="cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-white"
@@ -61,6 +67,7 @@ export default function App() {
       <Marquee />
       <HowItWorks />
       <Wizard
+        key={wizardInstance}
         profile={profile}
         update={update}
         selected={selected}
@@ -72,6 +79,7 @@ export default function App() {
       <Footer onChat={() => setChatOpen(true)} />
 
       <ChatDrawer
+        key={wizardInstance}
         open={chatOpen}
         onClose={() => setChatOpen(false)}
         profile={profile}
