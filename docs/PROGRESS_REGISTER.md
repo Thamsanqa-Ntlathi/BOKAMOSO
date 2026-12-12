@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Audited head before this progress-register refresh: `dc907702e4b2639513654e4cd4514d9d6278e574`  
+Audited head before this progress-register refresh: `a7ffa047d33c4ace2ca73965043564e776990467`  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
@@ -16,8 +16,8 @@ PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlat
 | General university APS methods | 24 configured; 2 pending | MUT and UMP general scores intentionally withheld |
 | University course catalogue | 102 records across 11 universities | Indicative discovery catalogue, not a completed verified national registry |
 | University course records held for verification | 29 | Must remain incomplete until exact programme evidence is sufficient |
-| TVET programme catalogue | 1,805 listings across 23 colleges | 27 colleges have no programme-level rows in the catalogue |
-| TVET NC(V) listings | 984 | Published programme rows; intake unconfirmed |
+| TVET programme catalogue | 1,830 listings across 24 colleges | 26 colleges have no programme-level rows in the catalogue |
+| TVET NC(V) listings | 1,009 | Published programme rows; intake unconfirmed |
 | TVET NATED listings | 644 | Published programme rows; some are historical/phase-out records with caveats |
 | TVET occupational listings | 177 | Published programme rows; only source-backed campus/level rows added |
 | Exact programme/intake application schemas | 0 verified | Registry intentionally empty pending exact official field/document rules |
@@ -28,12 +28,13 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 ## Recent completed work
 
 ### TVET catalogue and performance
-- Expanded official-source programme coverage to 23 colleges and 1,805 rows.
+- Expanded official-source programme coverage to 24 colleges and 1,830 rows.
 - Added 45 King Hintsa programme records and 62 Ikhala programme records with campus-specific source notes and discrepancy warnings.
 - Added Maluti TVET College's eight academic campuses from its current college site and the DHET institution register.
+- Verified Flavius Mareka's three active campuses and added 25 source-linked NC(V) rows across Generic Management, Office Administration, Civil & Engineering Construction, Education and Development, Transport and Logistics, Engineering & Related Design, Electrical Infrastructure & Construction, and IT Programming and Robotics. The course-to-campus discrepancies for Education and Development, dated Transport level records, and Civil programme naming are explicitly documented; Mphohadi is included as a college campus but no NC(V) rows are assigned to it pending clearer campus evidence.
 - Added four Maluti occupational listings with explicit NQF level and campus mappings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong).
 - Did not infer Maluti NC(V) campus assignments from broad programme-family pages or historical mappings; exact current campus/course mapping remains outstanding. All four occupational rows remain intake-unconfirmed.
-- Replaced the single 778.13 kB TVET catalogue chunk with 23 college-specific lazy chunks generated at build time. The largest individual college chunk is 88.27 kB; Maluti's chunk is 2.61 kB.
+- Replaced the single 778.13 kB TVET catalogue chunk with 24 college-specific lazy chunks generated at build time. The largest individual college chunk was 88.27 kB at the preceding green build; the Flavius chunk will be measured after the next successful build.
 - Added safety checks to the generator so it fails rather than emit partial college files if it cannot parse all source rows or detects duplicate IDs.
 - Added consistency checks so README and inventory totals cannot silently drift from the actual catalogue.
 
@@ -56,7 +57,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
 | 1 | APS verification | 24 general methods configured; MUT and UMP pending; programme-level checks incomplete | Finish programme-specific verification, then add calculation boundary/edge-case tests before enabling either pending calculator |
-| 2 | TVET programme coverage | 1,805 listings across 23 colleges | Research remaining 27 colleges from official campus/course pages and current prospectuses; reconcile NC(V), NATED phase-out and occupational levels |
+| 2 | TVET programme coverage | 1,830 listings across 24 colleges | Research remaining 26 colleges from official campus/course pages and current prospectuses; reconcile NC(V), NATED phase-out and occupational levels |
 | 3 | University programme requirements | 102 indicative records across 11 universities; 29 held incomplete | Expand exact source-backed programmes across the remaining universities, resolve current verification flags and populate canonical programme registry only where evidence meets the verification contract |
 | 4 | Application preparation/automation | Workflow models exist; 0 verified schemas and 0 portal integrations | Verify exact programme/intake forms and documents; do not build portal submission without an institution-permitted route and explicit learner approval |
 | 5 | Release quality | CI validation, lint and build pass; per-college loading implemented | Browser interaction and accessibility smoke tests, inspect dependency advisories, then request human review of PRs |
