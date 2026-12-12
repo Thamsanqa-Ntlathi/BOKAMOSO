@@ -6,17 +6,17 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 36 colleges (14 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,372 source-linked listings across 36 institutions: 1,437 NC(V), 702 NATED and 233 occupational records. The latest addition is Coastal KZN TVET College (63 NC(V) campus/level rows across 21 evidenced programme-campus combinations), following Elangeni TVET College (72 rows) and South Cape TVET College (24 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 37 colleges (13 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,408 source-linked listings across 37 institutions: 1,473 NC(V), 702 NATED and 233 occupational records. The latest addition is Esayidi TVET College (36 NC(V) campus/level rows across 12 evidenced programme-campus combinations), following Coastal KZN TVET College (63 rows), Elangeni TVET College (72 rows) and South Cape TVET College (24 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
-### Colleges still awaiting programme-level records (14)
+### Colleges still awaiting programme-level records (13)
 
-The following 14 college directory entries currently have no programme rows in the typed catalogue:
+The following 13 college directory entries currently have no programme rows in the typed catalogue:
 
 **Eastern Cape:** King Sabata Dalindyebo TVET College; Lovedale TVET College; Port Elizabeth TVET College.  
 **Free State:** Motheo TVET College.  
 **Northern Cape:** Northern Cape Rural TVET College; Northern Cape Urban TVET College.  
 **Western Cape:** Boland TVET College.  
-**KwaZulu-Natal:** Esayidi TVET College; Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
+**KwaZulu-Natal:** Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
 
 These are programme-catalogue gaps, not proof that the colleges do not offer programmes. Continue with official college prospectuses, current programme pages and campus-level evidence; do not create guessed programme rows.
 
@@ -42,6 +42,7 @@ These are programme-catalogue gaps, not proof that the colleges do not offer pro
 | Ekurhuleni East TVET College | Expanded campus-linked catalogue | 96 listings across five delivery campuses: 42 NC(V) level/campus rows and 54 Report 191 rows. Added Benoni Safety in Society (Levels 2–4) from its official campus page. The college's main course catalogue and About page state 11 NC(V) programme families, while the current course page visibly enumerates 12 headings; this discrepancy requires institutional confirmation. 2027 intake availability remains unconfirmed. |
 | Ekurhuleni West TVET College | Campus-linked catalogue expanded | Official programmes page lists NC(V) and NATED courses with campus allocations; 185 records across six campuses. Confirm 2027 intake availability and current programme transition status. |
 | Ehlanzeni TVET College | Campus-linked catalogue expanded | Current official campus pages identify programme mixes at seven campuses; the new Report 191 rows distinguish published N-level ranges from listings where the source does not state a level. 2027 intake availability remains unconfirmed |
+| Esayidi TVET College | Six main campus records verified; 36 NC(V) campus/level listings across 12 programme-campus combinations | Added official campus-page listings for Office Administration and Electrical Infrastructure Construction (Enyenyezi); Hospitality, Tourism, Primary Agriculture and Finance, Economics and Accounting (Gamalakhe); Office Administration and Education and Development (Clydesdale); Primary Agriculture (uMzimkhulu); Office Administration (Port Shepstone); and Office Administration plus Civil Engineering (Kokstad). Every combination is represented at Levels 2–4. The current campus directory distinguishes six main campuses from five Community Development Centres, Sizanani Skills Centre and the Technology Centre; only the six main campuses are currently mapped in the campus schema. Port Shepstone's Civil Engineering heading has inconsistent Freight Logistics detail and was held out. Occupational programme names were also held out where the page did not specify an NQF level. All 36 programme rows remain intake-unconfirmed. |
 | Sedibeng TVET College | Campus-linked catalogue expanded | Official 2027 prospectus transcribed into 107 campus-linked NC(V), NATED/Report 191 and occupational listings across Vereeniging, Vanderbijlpark, Sebokeng and Heidelberg. NC(V) phase-out restrictions and NATED phase-out are retained as caveats; the published 2027 application deadline (30 September 2026) has passed. Every listing remains intake-unconfirmed. |
 | South West Gauteng TVET College | Campus-linked catalogue expanded | 2026 official prospectus transcribed into 143 campus-linked NC(V), NATED and occupational listings across seven campus/site IDs. The prospectus is a 2026 source; intake availability and 2027 continuation must be checked separately. |
 | Elangeni TVET College | 72 NC(V) campus/level records across eight current campus units | The current NC(V) programme category page identifies ten programmes, specific delivery campuses and the broad Grade 9 entry baseline; Engineering & Related Design has a stated Mathematics threshold. Added only programme/campus combinations on that current page, each at L2–L4. The College's September 2026 advert list includes 2027 NC(V) and occupational application adverts, but those notices do not prove that every catalogue item has places in the current intake. Campus directory pages are linked separately; all programme records remain intake-unconfirmed. |
@@ -580,7 +581,7 @@ Official sources: [Occupational Programmes overview](https://www.ntc.edu.za/occu
 
 ## Current catalogue snapshot — 12 December 2026 (CI-validated)
 
-The current source catalogue contains **1,329 parsed, source-linked programme listings across 14 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
+The current source catalogue contains **1,329 parsed, source-linked programme listings across 13 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
 
 | College | Listings |
 |---|---:|
@@ -600,13 +601,13 @@ The current source catalogue contains **1,329 parsed, source-linked programme li
 | Central Johannesburg | 3 |
 | **Total** | **1,329** |
 
-This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 36 colleges in the directory do not yet have programme-level records in this catalogue.
+This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 37 colleges in the directory do not yet have programme-level records in this catalogue.
 
 
 
 ## Central Johannesburg TVET College — initial verified programme record (12 December 2026)
 
-- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 14 colleges with programme-level records.
+- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 13 colleges with programme-level records.
 - Added three NC(V) Information Technology & Computer Science level records (L2, L3, L4), explicitly located at Troyeville Campus on the official course page.
 - The course page states entry progression as Grade 9 or Level 1 for L2, Level 2 qualification for L3 and Level 3 qualification for L4; these are descriptive source notes and are not used as automatic eligibility guarantees.
 - The official course page says three years full-time and January enrolment, but the records retain `intakeStatus: not_confirmed` because a current intake must be separately confirmed.
@@ -768,5 +769,35 @@ Each combination is represented at NC(V) Levels 2–4. The College's NC(V) pages
 - Student registration and progression criteria: https://coastalkzn.co.za/student_reg.html
 - Campus/programme matrix flyer (2023, historical cross-check only): https://www.coastalkzn.co.za/images/pdfs/NCV_%20Nated%20Programmes%20Flyer.pdf
 - Programme details are linked individually on each catalogue record.
+
+Checked: 12 December 2026.
+
+## Esayidi TVET College — six main campuses and NC(V) programme review (12 December 2026)
+
+**Campus scope:** The College's current homepage distinguishes six main campuses (Port Shepstone, Gamalakhe, Enyenyezi, Kokstad, uMzimkhulu and Clydesdale) from five Community Development Centres, Sizanani Skills Centre and the Esayidi Technology Centre. The current directory adds the six main campuses only. CDCs and other training centres are not silently treated as full campuses in the current schema.
+
+**Catalogue additions:** 36 NC(V) programme/campus/level rows, across 12 official programme-campus combinations:
+- Enyenyezi — Office Administration; Electrical Infrastructure Construction.
+- Gamalakhe — Hospitality; Tourism; Primary Agriculture; Finance, Economics and Accounting.
+- Clydesdale — Office Administration; Education and Development.
+- uMzimkhulu — Primary Agriculture.
+- Port Shepstone — Office Administration.
+- Kokstad — Office Administration; Civil Engineering.
+
+Each campus page exposes an NC(V) Level 2, Level 3 and Level 4 structure. All 36 programme rows remain intake-unconfirmed; the listings do not prove an active 2027 intake or seat availability.
+
+**Evidence exclusions and cautions:**
+- The Port Shepstone page labels a programme heading “Civil Engineering” but the visible vocational table contains “Freight Logistics” entries. That campus/programme combination was withheld rather than inferred from the heading.
+- The College pages also reference occupational programmes for 2026, including an Electrician qualification, but the inspected campus pages did not state the NQF level needed by the current catalogue schema. These were held out pending a source that identifies the exact NQF level and delivery campus.
+- Programme pages include general Grade 9/16+ wording, but BOKAMOSO has not converted it into a universal admission rule. Exact programme and intake eligibility must be verified separately.
+
+**Official sources:**
+- College directory and campus scope: https://esayiditvet.co.za/
+- Enyenyezi: https://esayiditvet.co.za/enyenyezi-campus/
+- Gamalakhe: https://esayiditvet.co.za/gamalakhe-campus/
+- Clydesdale: https://esayiditvet.co.za/clydesdale-campus/
+- uMzimkhulu: https://esayiditvet.co.za/umzimkhulu-campus/
+- Port Shepstone: https://esayiditvet.co.za/port-shepstone-campus/
+- Kokstad: https://esayiditvet.co.za/kokstad-campus/
 
 Checked: 12 December 2026.
