@@ -15,6 +15,7 @@ const PROGRAMME_COLLEGE_IDS = new Set([
   'king-hintsa-tvet-college',
   'ikhala-tvet-college',
   'maluti-tvet-college',
+  'flavius-mareka-tvet-college',
 ])
 
 const HOW_STEPS = [
