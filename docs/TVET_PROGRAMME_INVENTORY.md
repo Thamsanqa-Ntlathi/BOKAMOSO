@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,869 source-linked listings across 26 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,927 source-linked listings across 27 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -625,3 +625,14 @@ Added six programme/campus listings based on the College's own public 2026 onlin
 Important freshness limitation: this is a historical 2026 offer announcement, not a 2027 prospectus. Every row therefore keeps `intakeStatus: not_confirmed` and carries a warning that the 2027 offering and intake must be confirmed directly with the College. The College LinkedIn channel is used as the campus/programme source; Lephalale's website was not currently exposing an accessible course page during verification.
 
 The typed catalogue now contains 1,869 listings across 26 colleges. It still does not mean that all 50 public colleges have been mapped at programme level.
+
+
+## Ingwe TVET College programme batch — 12 December 2026
+
+Added 54 NCV programme/campus/level listings across nine named programmes and five campuses, plus 4 Occupational NQF Level 4 listings at Mount Frere. NCV rows represent the standard Levels 2, 3 and 4 and are source-mapped to the College's current official NCV programme page. Occupational records are sourced from the College's 2026 prospectus and are aligned with its current occupational page.
+
+**Evidence conflict and conservative mapping:** the College's current NCV webpage and its 2026 prospectus differ on several campus allocations. BOKAMOSO records only campus/programme combinations shown by both sources. Transport and Logistics is not added because the two sources assign it to different campuses. The prospectus introduction says the College offers eight NCV programmes, yet its individual programme pages and the current NCV webpage list more programme names. BOKAMOSO does not claim this batch exhausts every current offering. The source discrepancies are retained as a follow-up verification item rather than guessed away.
+
+All rows keep `intakeStatus: not_confirmed`. A programme being shown in a prospectus or catalogue is not proof that a 2027 application cycle is open or that a campus will recruit for that programme.
+
+The national typed catalogue now contains 1,927 listings across 27 colleges. This remains a partial directory: 27 of the 50 college directory records have programme rows, not 50 of 50.
