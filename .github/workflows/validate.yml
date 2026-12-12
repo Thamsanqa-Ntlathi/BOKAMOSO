@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Validate institution data
         run: npm run validate:data
+      - name: Test APS engine
+        run: npm run test:aps
       - name: Lint
         run: npm run lint
       - name: Type-check and build
