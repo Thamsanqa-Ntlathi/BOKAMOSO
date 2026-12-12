@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and four in Gauteng. The live TypeScript catalogue contains 1,326 source-linked listings across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and four in Gauteng. The live TypeScript catalogue contains 1,326 source-linked listings across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 13-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -24,8 +24,11 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
 | South West Gauteng TVET College | Campus-linked catalogue expanded | 2026 official prospectus transcribed into 143 campus-linked NC(V), NATED and occupational listings across seven campus/site IDs. The prospectus is a 2026 source; intake availability and 2027 continuation must be checked separately. |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
-| Tshwane South TVET College | Initial campus-linked catalogue added | Nine listings across Process Instrumentation NC(V) L2–L4, Mechanical Engineering N4–N6, Mechanical Fitter, Retail Buyer and Welder; four official campuses mapped. NATED N4 and selected NC(V) phase-out notices apply; 2027 intake remains unconfirmed. |
+| Tshwane South TVET College | Campus-linked catalogue expanded | 16 listings across Process Instrumentation NC(V) L2–L4, Mechanical Engineering N4–N6, Mechanical Fitter, Retail Buyer and Welder; four official campuses mapped. NATED N4 and selected NC(V) phase-out notices apply; 2027 intake remains unconfirmed. |
 | Western TVET College (Westcol) | Partially inventoried | Official programme pages list Engineering, Business, Hospitality, IT and occupational programmes; occupational page gives entry criteria and Randfontein campus for listed trades. Current campus-by-programme and 2027 intake matrix still needs verification |
+| Gert Sibande TVET College | Campus-linked catalogue reconciled | 112 records across six campuses and Skills Academy; campus pages support the campus/programme matrix. Historical prospectus wording is retained only where live campus evidence is incomplete; intake remains unconfirmed. |
+| Goldfields TVET College | Initial campus-linked catalogue | 36 records: 30 NC(V) across Welkom and Tosa, plus six Tosa NATED rows. Skills and Innovation Centre and Meloding are not assigned programme rows without sufficient campus-specific evidence. Intake remains unconfirmed. |
+| Nkangala TVET College | Campus-linked catalogue expanded | 114 records, including 36 occupational listings added across CN Mahlangu, Middelburg and Witbank. Campus pages support named offerings and levels; no intake is confirmed. |
 
 ## Initial programme evidence
 
@@ -348,3 +351,29 @@ The source pages identify the college's occupational offerings as QCTO programme
 Official sources: [Occupational Programmes overview](https://www.ntc.edu.za/occupational-programmes.html), [CN Mahlangu Campus](https://www.ntc.edu.za/campuses/cn-mahlangu.html), [Middelburg Campus](https://www.ntc.edu.za/campuses/middelburg.html), and [Witbank Campus](https://www.ntc.edu.za/campuses/witbank.html).
 
 **Important:** These records establish that the college lists the programmes at the named campuses. They do not establish a currently open 2027 intake, available seats, funding approval for an individual learner, or admission eligibility. All 36 entries remain `intakeStatus: "not_confirmed"`.
+
+
+
+## Current catalogue snapshot — 12 December 2026 (CI-validated)
+
+The current source catalogue contains **1,326 parsed, source-linked programme listings across 13 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The validator reported that all 1,326 rows were parsed and that intake status remains unconfirmed.
+
+| College | Listings |
+|---|---:|
+| Waterberg | 64 |
+| Capricorn | 123 |
+| Mopani South East | 71 |
+| Sekhukhune | 56 |
+| Vhembe | 201 |
+| Ehlanzeni | 112 |
+| Nkangala | 114 |
+| Gert Sibande | 112 |
+| Goldfields | 36 |
+| Ekurhuleni East | 93 |
+| Ekurhuleni West | 185 |
+| South West Gauteng | 143 |
+| Tshwane South | 16 |
+| **Total** | **1,326** |
+
+This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 37 colleges in the directory do not yet have programme-level records in this catalogue.
+
