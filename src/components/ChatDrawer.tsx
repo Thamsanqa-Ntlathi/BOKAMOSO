@@ -17,13 +17,6 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (open) {
-      // Re-open resets the conversation so it always reflects the latest marks
-      setMessages([OPENING_MESSAGE])
-    }
-  }, [open])
-
-  useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
   }, [messages, typing, open])
 

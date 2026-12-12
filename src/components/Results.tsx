@@ -50,8 +50,9 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
-  close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Meets listed minimum', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  close: { label: 'Near listed minimum', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  incomplete: { label: 'More information needed', bg: 'rgba(91,111,160,0.14)', fg: 'var(--ok-indigo)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -166,21 +167,21 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: 'rgba(71,160,160,0.12)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              National Senior Certificate pass level
+              Indicative six-subject points
             </p>
             <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
-              {pass.type}
+              {pass.aps} / 42 points
             </p>
           </div>
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            Standard-scale APS {pass.aps}/42 from your best 6 subjects.
+            A simple six-subject estimate only — this is not an official NSC pass determination.
             {totalQualifying > 0
-              ? ` You meet the published minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' No published minimums met yet — scroll down for your closest routes, or ask the guide.'}
+              ? ` Your marks currently meet the listed minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+              : ' No listed minimums met yet — scroll down for other routes, or ask the guide.'}
           </p>
         </div>
 
@@ -197,7 +198,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending' ? 'Not verified' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Add marks'}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -206,6 +207,13 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {!aps.complete && uni.method !== 'pending' && aps.notes.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-xs" style={{ color: 'var(--ok-coral)' }}>
+                      {aps.notes.filter((note) => note.startsWith('Add ')).map((note) => (
+                        <li key={note}>• {note}</li>
+                      ))}
+                    </ul>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
@@ -227,6 +235,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const incomplete = matches.filter((m) => m.status === 'incomplete')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -253,7 +262,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </div>
               ) : qualifying.length > 0 && (
                 <>
-                  <p className="label-caps mt-6">You meet the published minimum for</p>
+                  <p className="label-caps mt-6">Your marks currently meet the listed minimum for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
@@ -265,10 +274,26 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {close.length > 0 && (
                 <>
                   <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    Within reach — one small push
+                    Near the listed minimum
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {incomplete.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-indigo)' }}>
+                    More information needed
+                  </p>
+                  <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                    These entries either need missing subject marks or still require programme-specific verification. BOKAMOSO will not show an eligibility result until the information is sufficient.
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {incomplete.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>

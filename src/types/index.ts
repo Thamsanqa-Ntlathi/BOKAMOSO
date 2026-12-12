@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'rhodes' | 'ufs' | 'cput' | 'cput2' | 'cput3' | 'cut' | 'nmu' | 'tut' | 'vut' | 'wsu' | 'smu' | 'spu' | 'univen' | 'ufh' | 'unizulu' | 'mut' | 'dut' | 'pending'
 
 export interface University {
   id: string
@@ -52,6 +52,10 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** CPUT qualification-specific APS variant: method 1, 2 or 3. */
+  apsMethod?: 'cput' | 'cput2' | 'cput3'
+  /** Keep this match incomplete until programme-specific rules are verified. */
+  needsVerification?: boolean
 }
 
 export interface CountedSubject {
@@ -64,12 +68,14 @@ export interface ApsResult {
   uni: University
   total: number
   max: number
+  /** Whether enough marks are present to calculate this institution's full score. */
+  complete: boolean
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'incomplete' | 'miss'
 
 export interface CourseMatch {
   course: Course
