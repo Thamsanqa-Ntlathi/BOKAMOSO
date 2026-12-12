@@ -4,6 +4,7 @@ import Marquee from '@/components/Marquee'
 import Wizard from '@/components/Wizard'
 import Results from '@/components/Results'
 import ApplicationShortlist from '@/components/ApplicationShortlist'
+import ProjectProgress from '@/components/ProjectProgress'
 import ChatDrawer from '@/components/ChatDrawer'
 import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
@@ -93,6 +94,7 @@ export default function App() {
         />
       )}
       <TvetSection />
+      <ProjectProgress />
       <Footer onChat={() => setChatOpen(true)} />
 
       {chatOpen && (
