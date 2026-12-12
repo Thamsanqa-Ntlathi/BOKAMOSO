@@ -154,3 +154,11 @@ The read-only npm audit report now distinguishes direct and transitive package f
 CI's npm audit fix --dry-run --json preview proposed 40 package changes, one addition and two removals; no dependency or lockfile changes were applied. The preview is a remediation plan only. A controlled upgrade, fresh npm audit and full regression/build validation remain open. No forced major upgrades were attempted.
 
 The latest fully validated application code head is the draft PR branch. PR #2 remains open, unmerged and undeployed. The catalogue baseline is unchanged: 26 universities and 50 TVET colleges in the directory; 102 university programme records across 11 universities (29 held for verification); 1,830 TVET programme listings across 24 colleges, with intake dates not confirmed. Application schema verification and browser/accessibility testing remain outstanding.
+
+
+
+## Letaba TVET programme expansion — 12 December 2026
+
+Added 33 source-linked programme listings for Letaba TVET College, covering eight named programmes across Giyani, Tzaneen, Maake and Modjadji campuses. Entries represent NCV L2–L4 and NATED N4–N6 records as shown on Letaba's college-managed programme pages. Because those detailed pages are on the development subdomain, each row carries a warning to confirm details against the current prospectus and with the college; no application intake is claimed.
+
+Updated the catalogue validator to accept a college-managed subdomain beneath the canonical campus source host. National catalogue snapshot after this addition: 1,863 listings across 25 colleges. The other 25 colleges in the 50-college directory still need source-mapped programme data; no new APS or admission assumptions were introduced.
