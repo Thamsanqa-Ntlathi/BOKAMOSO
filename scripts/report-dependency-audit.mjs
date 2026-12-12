@@ -76,7 +76,11 @@ try {
   }
 } catch {
   console.warn('Read-only remediation preview did not return parseable JSON.')
-  if (dryRun.stderr) console.warn(dryRun.stderr.trim().split('\n').slice(-3).join('\n'))
+  const stdoutPreview = dryRun.stdout?.trim().slice(0, 2000)
+  const stderrPreview = dryRun.stderr?.trim().split('\n').slice(-5).join('\n')
+  if (stdoutPreview) console.warn(`Dry-run stdout preview: ${stdoutPreview}`)
+  if (stderrPreview) console.warn(`Dry-run stderr preview: ${stderrPreview}`)
+  if (dryRun.error) console.warn(`Dry-run process warning: ${dryRun.error.message}`)
 }
 
 if (result.error) {
