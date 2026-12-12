@@ -60,20 +60,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
             </h2>
           </div>
           <div className="flex gap-2" role="tablist" aria-label="Progress">
-            {STEPS.map((label, i) => (
-              <button
-                key={label}
-                role="tab"
-                aria-selected={i === step}
-                aria-label={label}
-                onClick={() => setStep(i)}
-                className="h-2.5 cursor-pointer rounded-full transition-all"
-                style={{
-                  width: i === step ? 32 : 12,
-                  background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
-                }}
-              />
-            ))}
+            {STEPS.map((label, i) => {
+              const canOpenStep = i <= step || i === 1 || (i === 2 && marksCount >= 2 && hasEnglish)
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === step}
+                  aria-label={label}
+                  aria-disabled={!canOpenStep}
+                  disabled={!canOpenStep}
+                  onClick={() => canOpenStep && setStep(i)}
+                  className="h-2.5 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{
+                    width: i === step ? 32 : 12,
+                    background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
+                  }}
+                />
+              )
+            })}
           </div>
         </div>
 
