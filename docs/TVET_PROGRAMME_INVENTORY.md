@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 27 colleges (23 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,027 source-linked listings across 28 institutions: 1,086 NC(V), 660 NATED and 181 occupational records. The latest additions include the Ingwe programme batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 27 colleges (23 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,063 source-linked listings across 29 institutions: 1,086 NC(V), 660 NATED and 181 occupational records. The latest additions include the Ingwe programme batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -650,3 +650,19 @@ Campus codes: B = Brits, M = Mankwe, R = Rustenburg. The prospectus identifies t
 Conservative exclusions: Report 191 Mechanical and Electrical engineering programmes are explicitly being phased out, with no new enrolments from 2027; they were not added as new-entry options. Project Manager (Occupational) and Beauty/Nail Technology were not added because the detailed occupational level table did not give a clear NQF level for those entries. This avoids guessing the qualification level or implying eligibility.
 
 The catalogue now contains 2,027 source-linked programme listings across 28 of the 50 TVET colleges in the directory. This remains partial national programme coverage.
+
+
+## Taletso TVET College programme batch — 12 December 2026
+
+Added 36 NCV programme/campus/level records from Taletso's official Programmes and Campuses page:
+- Mahikeng: Electrical Infrastructure and Construction, Civil and Building Construction, Engineering and Related Design (Welding), Tourism, Hospitality, ITC Software Development and Computer Science, and ITC Programming and Robotics.
+- Lichtenburg: Transport and Logistics and Primary Agriculture.
+- Lehurutshe: Electrical Infrastructure and Construction, Tourism, and Transport and Logistics.
+
+Each campus/programme entry is represented at NCV Levels 2, 3 and 4. The source page uses explicit badges: Active, New 2027, Active / New 2027 (Mahikeng), and Phasing Out. Only Active and New 2027 NCV entries were added. Management, Office Administration and the NATED courses marked Phasing Out were excluded from new-entry options. The Lehurutshe ICT entry is not replicated because its note explicitly limits the New 2027 campus to Mahikeng.
+
+The College page also lists QCTO Occupational Certificates as New 2027, but it does not expose NQF levels on the campus page. Those occupational programmes are held out of the typed catalogue until the College's programme detail or QCTO qualification reference confirms the level; BOKAMOSO must not guess it.
+
+All rows retain `intakeStatus: not_confirmed`. "Active" and "New 2027" are catalogue status labels, not a guarantee of an open application or a learner's acceptance.
+
+The national catalogue now contains 2,063 source-linked listings across 29 of 50 TVET college directory entries. This remains partial national programme coverage.
