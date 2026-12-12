@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 16 colleges. The live TypeScript catalogue contains 751 source-linked listings across those 16 institutions after the Northlink batch added on 12 December 2026. Directory presence is not programme coverage, and the 16-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 16 colleges. The live TypeScript catalogue contains 1377 source-linked listings across those 16 institutions after the Northlink batch added on 12 December 2026. Directory presence is not programme coverage, and the 16-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 | Northlink TVET College | Partially inventoried | Official 2026 Academic Programme Offerings brochure confirms seven campuses and nine NC(V) programmes at campus level; each NC(V) programme spans Levels 2–4. All intake dates remain unconfirmed |
