@@ -158,6 +158,7 @@ function MatchCard({ match, isShortlisted, onToggleShortlist }: { match: CourseM
 export default function Results({ profile, selected, onChat, onEdit, shortlistedProgrammeIds, onToggleShortlist }: Props) {
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const pass = matricPassType(profile)
+  const marksNeedCorrection = pass.type === 'Check subject marks'
   const matchesByUni = useMemo(
     () => new Map(unis.map((u) => [u.id, matchesForUniversity(u, profile)])),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -202,17 +203,19 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              Indicative six-subject points
+              {marksNeedCorrection ? 'Subject mark validation' : 'Indicative six-subject points'}
             </p>
             <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
-              {pass.aps} / 42 points
+              {marksNeedCorrection ? 'Check entered marks' : `${pass.aps} / 42 points`}
             </p>
           </div>
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            A simple six-subject estimate only — this is not an official NSC pass determination.
-            {totalQualifying > 0
-              ? ` Your marks currently meet the listed minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' No listed minimums met yet — scroll down for other routes, or ask the guide.'}
+            {marksNeedCorrection
+              ? 'At least one entered mark is invalid or a subject appears more than once. Correct the duplicate or out-of-range entries; BOKAMOSO is withholding APS and eligibility results until the marks are valid.'
+              : <>A simple six-subject estimate only — this is not an official NSC pass determination.
+                {totalQualifying > 0
+                  ? ` Your marks currently meet the listed minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+                  : ' No listed minimums met yet — scroll down for other routes, or ask the guide.'}</>}
           </p>
         </div>
 
@@ -229,7 +232,7 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Add marks'}
+                  {uni.method === 'pending' ? 'Not verified' : marksNeedCorrection ? 'Check marks' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Add marks'}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -240,7 +243,7 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
                   </p>
                   {!aps.complete && uni.method !== 'pending' && aps.notes.length > 0 && (
                     <ul className="mt-2 space-y-1 text-xs" style={{ color: 'var(--ok-coral)' }}>
-                      {aps.notes.filter((note) => note.startsWith('Add ')).map((note) => (
+                      {(marksNeedCorrection ? aps.notes : aps.notes.filter((note) => note.startsWith('Add '))).map((note) => (
                         <li key={note}>• {note}</li>
                       ))}
                     </ul>
@@ -274,7 +277,7 @@ export default function Results({ profile, selected, onChat, onEdit, shortlisted
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your APS: {uni.method === 'pending' ? 'not verified' : marksNeedCorrection ? 'check subject marks' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : 'incomplete'}
                   </span>
                 </h3>
                 <a
