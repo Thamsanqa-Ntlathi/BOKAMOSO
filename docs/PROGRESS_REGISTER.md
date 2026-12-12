@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Latest code/data head: `f1aacb61964e9ac6af2badec9142123bbfbee9b6`. The 2,547-row / 39-college Mnambithi catalogue and its bracketed campus identifiers are in the branch; the validator regex has been corrected, and the final CI failure was a documentation count mismatch (occupational total 255, not 233). The corrected coverage documentation is committed next and its CI run will be the release check.  
+Latest validated code/data head: `2e33f633b110af974e0a5a21cce8273ff5cdcbd2`. GitHub Actions run [49009828003](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/49009828003) passed the 2,547-row / 40-college catalogue, all three regression suites, lint, TypeScript and production build. The build generated 40 college-specific TVET chunks.  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
