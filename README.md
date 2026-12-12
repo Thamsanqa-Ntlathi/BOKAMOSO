@@ -16,11 +16,11 @@ The current development branch contains:
 | University course catalogue | 102 programme records across 11 universities |
 | Course records needing further verification | 29 |
 | TVET programme catalogue | 2,063 source-linked listings across 29 colleges |
-| TVET listing types | 1,134 NC(V), 702 NATED and 191 occupational listings |
+| TVET listing types | 1,170 NC(V), 702 NATED and 191 occupational listings |
 | Exact programme/intake application schemas | 0 verified |
 | Portal submission integrations | 0 |
 
-The 2,027 TVET records are source-linked catalogue listings across 28 colleges (1,134 NC(V), 702 NATED and 191 occupational records). Every record remains marked with `intakeStatus: 'not_confirmed'`; they do not establish a current open intake, available seats or learner eligibility. Directory coverage of all 50 colleges does not mean programme coverage of all 50; 22 colleges still have no programme-level records in this catalogue.
+The 2,063 TVET records are source-linked catalogue listings across 29 colleges (1,170 NC(V), 702 NATED and 191 occupational records). Every record remains marked with `intakeStatus: 'not_confirmed'`; they do not establish a current open intake, available seats or learner eligibility. Directory coverage of all 50 colleges does not mean programme coverage of all 50; 21 colleges still have no programme-level records in this catalogue.
 
 ## Main features in the development branch
 
