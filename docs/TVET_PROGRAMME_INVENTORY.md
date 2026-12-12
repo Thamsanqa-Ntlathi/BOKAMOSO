@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,290 rows across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and four in Gauteng. The live TypeScript catalogue contains 1,326 source-linked listings across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -303,7 +303,7 @@ Official sources: [EWC programme catalogue](https://www.ewc.edu.za/programmes.ht
 
 ## Ekurhuleni West TVET College — catalogue syntax repair and national snapshot (12 December 2026)
 
-The Ekurhuleni West data batch is now present in the catalogue. A final syntax audit found and removed an extra standalone comma between the last Gert Sibande entry and the first Ekurhuleni West entry. The corrected data file contains **1,131 programme-listing records across 11 of 50 public TVET colleges**. This is a direct count of the current TypeScript data array by institution ID, not an estimate. The college breakdown is Waterberg 64, Capricorn 123, Mopani South East 71, Vhembe 201, Ehlanzeni 112, Nkangala 78, Goldfields 36, Ekurhuleni East 93, Sekhukhune 56, Gert Sibande 112 and Ekurhuleni West 185.
+The Ekurhuleni West data batch is now present in the catalogue. A final syntax audit found and removed an extra standalone comma between the last Gert Sibande entry and the first Ekurhuleni West entry. Historical snapshot before the South West Gauteng and Tshwane South additions: the data file contained **1,131 programme-listing records across 11 of 50 public TVET colleges**. This is retained as a dated historical baseline, not the current catalogue total. The college breakdown is Waterberg 64, Capricorn 123, Mopani South East 71, Vhembe 201, Ehlanzeni 112, Nkangala 78, Goldfields 36, Ekurhuleni East 93, Sekhukhune 56, Gert Sibande 112 and Ekurhuleni West 185.
 
 All 185 Ekurhuleni West rows remain catalogue listings only; intake availability is not confirmed. The 39 remaining colleges do not yet have programme-level catalogue coverage in this dataset. Data validation must be updated to count records dynamically rather than rely on an older fixed snapshot.
 
@@ -330,3 +330,21 @@ Important qualification and intake caveats:
 - Programme pages publish entry requirements separately. Mechanical Fitter states Grade 9 with Mathematics and Physical Science; Retail Buyer states an NQF Level 4 qualification with business-operations experience; Process Instrumentation states Grade 9; Welder states NQF Level 1 or equivalent with Mathematics and Natural Science at NQF Level 1; Mechanical Engineering states Grade 12 with Mathematics and Physical Sciences or NC(V) Level 4. These are programme-specific rules and must not be converted into a college-wide APS calculation.
 
 **Status:** Four campus identities verified and nine official programme listings added. Intake availability remains unconfirmed; the catalogue is a discovery and evidence layer, not an application guarantee.
+
+
+## Nkangala TVET College — occupational programme expansion (12 December 2026)
+
+Added **36 campus-linked occupational programme listings** from Nkangala's official campus programme pages. The entries are separated by campus rather than treating every qualification as available across all sites.
+
+| Campus | Occupational listings added | Levels shown by the college |
+|---|---:|---|
+| CN Mahlangu | 11 | NQF 4 and NQF 5 |
+| Middelburg | 11 | NQF 4 and NQF 5 |
+| Witbank | 14 | NQF 4 and NQF 5 |
+| **Total** | **36** | |
+
+The source pages identify the college's occupational offerings as QCTO programmes delivered under a Skill Development Provider (SDP) arrangement. Programme names and NQF levels are recorded as published on each campus page; differences in titles or levels between campuses are retained rather than harmonised by assumption.
+
+Official sources: [Occupational Programmes overview](https://www.ntc.edu.za/occupational-programmes.html), [CN Mahlangu Campus](https://www.ntc.edu.za/campuses/cn-mahlangu.html), [Middelburg Campus](https://www.ntc.edu.za/campuses/middelburg.html), and [Witbank Campus](https://www.ntc.edu.za/campuses/witbank.html).
+
+**Important:** These records establish that the college lists the programmes at the named campuses. They do not establish a currently open 2027 intake, available seats, funding approval for an individual learner, or admission eligibility. All 36 entries remain `intakeStatus: "not_confirmed"`.
