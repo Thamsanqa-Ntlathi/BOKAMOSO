@@ -147,21 +147,21 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'Money should never be the reason you don’t apply. In South Africa:\n' +
-        '• NSFAS funds tuition, accommodation and a living allowance for eligible students at public universities and TVET colleges — apply at nsfas.org.za as soon as applications open.\n' +
-        '• Universities award their own merit bursaries, often automatically from your marks.\n' +
-        '• Check the Sector Education and Training Authorities (SETAs) for learnerships in your field.',
+        'Funding rules and application windows can change. Check NSFAS and the institution’s official funding pages for the current cycle:\\n' +
+        '• NSFAS eligibility, allowances and required documents depend on the current rules and your circumstances.\\n' +
+        '• Universities, SETAs, employers and private organisations may offer bursaries or learnerships with separate criteria.\\n' +
+        '• Never pay an unofficial person who promises to secure funding or admission.',
     }
 
   if (has(input, ['apply', 'application', 'deadline', 'when do', 'open', 'closing']))
     return {
       role: 'assistant',
       text:
-        'Timing matters more than most families realise:\n' +
-        '• Universities make provisional offers on your final Grade 11 results — apply during Grade 11, not after matric.\n' +
-        '• Most universities open applications around April–June and close between June and September; medicine and health sciences close earlier.\n' +
-        '• You can apply to several universities through their own portals — application fees are roughly R100–R300 each (waived for NSFAS applicants at some).\n' +
-        '• Write the NBTs early if your universities ask for them.',
+        'Application timing is institution-, programme- and intake-specific. Use the current official admissions page as the source of truth:\\n' +
+        '• Some programmes close earlier than the general institutional deadline.\\n' +
+        '• Fees, required documents and application steps differ; confirm them before paying or submitting.\\n' +
+        '• Some institutions consider Grade 11 results for provisional decisions, but this is not a universal rule.\\n' +
+        '• Write the NBTs only when your chosen institution or programme requires them, and check the current booking guidance.',
     }
 
   if (has(input, ['nbt']))
