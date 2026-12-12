@@ -667,3 +667,25 @@ Four regression tests were added using Node's built-in test runner and wired int
 **Validation:** GitHub Actions run [#546](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48981376359) passed on commit `4307bf3fd03467b202fee479ed01dfc5e26854ef`. The run passed all three data validators (26 universities, 50 TVET colleges, 102 university course records with 29 intentionally held for verification, and 1,830 TVET programme listings across 24 colleges), all four APS tests, ESLint, TypeScript and the production build.
 
 This change strengthens input integrity; it does not change any university's published scoring formula, verify new programme requirements, or enable the pending MUT/UMP calculators.
+
+
+## Dependency security triage — 12 December 2026
+
+A read-only CI audit was added so dependency risk is visible on every validation run. The report groups npm audit's vulnerability count by affected package entry; the 17 findings are **not** a count of unique CVE/GHSA advisories.
+
+**Recorded package-level result:** 17 vulnerable package findings — 1 critical, 12 high, 3 moderate and 1 low.
+
+The highest-risk dependency entries include:
+- `cross-spawn@7.0.6` (transitive, development tooling via ESLint), critical; npm reports three Windows command/argument-injection advisory entries.
+- `vite@7.3.0` (direct development dependency), high.
+- `postcss@8.5.6` (direct development dependency), high.
+- `zod@4.3.5` (direct runtime dependency), high.
+- `lodash@4.17.21` (transitive runtime dependency brought in by Recharts), high.
+
+Other affected transitive dependencies in the lockfile include brace-expansion, flatted, js-yaml, minimatch, nanoid, picomatch, rollup, source-map-js, @humanfs/node, ajv, postcss-selector-parser and @babel/core. The CI report includes advisory titles, GitHub advisory references, affected ranges and direct/transitive classification.
+
+A non-mutating `npm audit fix --dry-run --json` preview on CI proposed 40 package changes, one addition and two removals. Examples include cross-spawn 7.0.6 → 7.1.2, Vite 7.3.0 → 7.3.8, PostCSS 8.5.6 → 8.5.35 and Zod 4.3.5 → 4.6.7. The preview reported no dependency or lockfile changes were applied. These are proposed compatible-range changes, not yet an applied or post-upgrade verified fix. No `--force` upgrade was used.
+
+The audit helper is `scripts/report-dependency-audit.mjs`, invoked by `npm run audit:deps` in CI. npm documents `npm audit fix --dry-run --json` as the way to preview install changes without applying them. The package upgrades remain a separate security-review task; apply them only in a controlled change followed by a fresh audit, full validation and production build.
+
+**Release note:** npm audit reports vulnerabilities in the dependency tree; the presence of a package advisory does not by itself demonstrate that a vulnerable code path is reachable in the deployed browser app. Runtime and build-tool findings are kept distinguishable in the report.
