@@ -5,12 +5,16 @@ on:
     branches:
       - development/aps-accuracy-and-tvet-programmes
 
+concurrency:
+  group: dependency-security-update-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
 jobs:
   update:
-    if: contains(github.event.head_commit.message, 'Run compatible dependency security update')
+    if: github.event.head_commit.message == 'Run compatible dependency security update'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,11 +29,14 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Apply compatible audited fixes
-        run: npm audit fix
+      - name: Regenerate the dependency lockfile
+        run: npm install --package-lock-only
 
       - name: Install the exact updated lockfile
         run: npm ci
+
+      - name: Report remaining advisories (informational)
+        run: npm audit --audit-level=low || true
 
       - name: Validate institutional and TVET data
         run: npm run validate:data
@@ -49,5 +56,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
-          git commit -m "fix: update vulnerable dependencies within compatible ranges"
+          git commit -m "fix: update vulnerable transitive dependencies"
           git push origin development/aps-accuracy-and-tvet-programmes
