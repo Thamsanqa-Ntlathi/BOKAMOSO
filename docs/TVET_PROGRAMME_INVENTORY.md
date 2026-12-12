@@ -6,17 +6,17 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 37 colleges (13 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,408 source-linked listings across 37 institutions: 1,473 NC(V), 702 NATED and 233 occupational records. The latest addition is Esayidi TVET College (36 NC(V) campus/level rows across 12 evidenced programme-campus combinations), following Coastal KZN TVET College (63 rows), Elangeni TVET College (72 rows) and South Cape TVET College (24 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 38 colleges (12 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,450 source-linked listings across 38 institutions: 1,515 NC(V), 702 NATED and 233 occupational records. The latest addition is Majuba TVET College (42 historically source-linked NC(V) campus/level rows across 14 programme-campus combinations), following Esayidi TVET College (36 rows), Coastal KZN TVET College (63 rows) and Elangeni TVET College (72 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
-### Colleges still awaiting programme-level records (13)
+### Colleges still awaiting programme-level records (12)
 
-The following 13 college directory entries currently have no programme rows in the typed catalogue:
+The following 12 college directory entries currently have no programme rows in the typed catalogue:
 
 **Eastern Cape:** King Sabata Dalindyebo TVET College; Lovedale TVET College; Port Elizabeth TVET College.  
 **Free State:** Motheo TVET College.  
 **Northern Cape:** Northern Cape Rural TVET College; Northern Cape Urban TVET College.  
 **Western Cape:** Boland TVET College.  
-**KwaZulu-Natal:** Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
+**KwaZulu-Natal:** Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
 
 These are programme-catalogue gaps, not proof that the colleges do not offer programmes. Continue with official college prospectuses, current programme pages and campus-level evidence; do not create guessed programme rows.
 
@@ -30,6 +30,7 @@ These are programme-catalogue gaps, not proof that the colleges do not offer pro
 | Lephalale TVET College | Six historical 2026 programme/campus listings; current offering unconfirmed | The College's own 2026 online-application announcement names NC(V) Office Administration L2 at Lephalale and Modimolle, Hospitality L2, Engineering & Related Design (Fitting & Fabrication) L2, Electrical Infrastructure Construction L2, and a combined N4 Electrical/Mechanical Engineering listing at Lephalale. This is historical evidence, not a 2027 intake confirmation; all six rows remain `not_confirmed`. The official website was not exposing an accessible programme page in this check. |
 | Letaba TVET College | 33 programme rows from college-managed development-preview pages; requires confirmation | The production course tabs do not expose their programme text in the accessible page content. The 33 NC(V)/NATED rows were transcribed from a college-managed `dev.letcol.co.za` catalogue and carry an explicit confirmation warning. Do not present these development-preview listings as a current approved prospectus or 2027 intake without confirmation from Letaba. |
 | Motheo TVET College | Campus directory verified; programme catalogue held pending campus-level evidence | Current official pages confirm a public college, named programme families, eight entries on the Campus directory and a nine-campus claim on the Profile page (which includes CfE & RI); the inconsistency is flagged for review. The 2026 DHET occupational list identifies Motheo as a participating provider for multiple occupational qualifications, including Rigger, Plumber, Automotive Motor Mechanic, Fitter and Turner, Hairdressing, Early Childhood Development, Chef, Computer Technician, IoT Developer, AI Software Developer, Cloud Administration, Cybersecurity Analyst, Marketing Coordinator, Fitness Instructor, Clearing and Forwarding Agent and Freight Handler. The DHET list does not supply Motheo-specific campus mappings for these; the official public site does not provide a current full qualification-to-campus matrix. No catalogue rows are added until an exact campus and level can be evidenced. |
+| Majuba TVET College | Historical official prospectus catalogue; campus directory flagged for review | Added 42 NC(V) programme/campus/level listings across 14 combinations at Levels 2–4: Engineering and Related Design (Majuba Technology Centre, Newcastle Technology Centre); Electrical Infrastructure Construction (Majuba Technology Centre, Newcastle Technology Centre); Civil and Building Construction (Majuba Technology Centre, Dundee Technology Centre); Primary Agriculture (Majuba Technology Centre); Office Administration (Centre for People Development, IT and Business Campus, Dundee Technology Centre); Hospitality (Centre for People Development, IT and Business Campus); and Tourism (Centre for People Development, Dundee Technology Centre). The official online prospectus used for the transcription is dated 2023, so these are historical published offerings, not a confirmation of the 2026/2027 intake. The prospectus says the college has eight campuses but its campus section names five physical locations plus an Open Learning Unit housed at CPD; the directory stores the five distinct physical sites and remains `needs_review` until the campus-count discrepancy is reconciled. All 42 listings remain intake-unconfirmed. |
 | Maluti TVET College | Campus directory verified; occupational catalogue expanded | Eight academic campuses verified against the college website and DHET institution register. Added four campus-mapped occupational listings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong). The broader NC(V) course list does not provide a sufficiently clear full campus-by-programme matrix in the accessible current material, so no NC(V) rows were inferred. All intakes remain unconfirmed. |
 | Flavius Mareka TVET College | Campus directory verified; NC(V) catalogue expanded | Three official campuses verified: Sasolburg, Kroonstad and Mphohadi. Added 25 NC(V) programme/level/campus rows across seven programme families plus IT Programming and Robotics Level 2. Two source discrepancies are retained: Education and Development's campus list differs between the current programme webpage and the 2026 fee summary; Transport and Logistics Levels 2–4 are in the 2026 schedule although the 2025–26 prospectus describes the earlier Level 2 intake. Civil & Engineering Construction is the title used in the 2026 registration schedule; the prospectus uses Civil Engineering & Building Construction. All intakes remain unconfirmed. |
 | Mopani South East TVET College | Strong initial inventory | Official 2026/2027 prospectus gives campus-level NC(V), NATED and occupational programme lists |
@@ -581,7 +582,7 @@ Official sources: [Occupational Programmes overview](https://www.ntc.edu.za/occu
 
 ## Current catalogue snapshot — 12 December 2026 (CI-validated)
 
-The current source catalogue contains **1,329 parsed, source-linked programme listings across 13 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
+The current source catalogue contains **1,329 parsed, source-linked programme listings across 12 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
 
 | College | Listings |
 |---|---:|
@@ -601,13 +602,13 @@ The current source catalogue contains **1,329 parsed, source-linked programme li
 | Central Johannesburg | 3 |
 | **Total** | **1,329** |
 
-This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 37 colleges in the directory do not yet have programme-level records in this catalogue.
+This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 38 colleges in the directory do not yet have programme-level records in this catalogue.
 
 
 
 ## Central Johannesburg TVET College — initial verified programme record (12 December 2026)
 
-- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 13 colleges with programme-level records.
+- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 12 colleges with programme-level records.
 - Added three NC(V) Information Technology & Computer Science level records (L2, L3, L4), explicitly located at Troyeville Campus on the official course page.
 - The course page states entry progression as Grade 9 or Level 1 for L2, Level 2 qualification for L3 and Level 3 qualification for L4; these are descriptive source notes and are not used as automatic eligibility guarantees.
 - The official course page says three years full-time and January enrolment, but the records retain `intakeStatus: not_confirmed` because a current intake must be separately confirmed.
@@ -801,3 +802,22 @@ Each campus page exposes an NC(V) Level 2, Level 3 and Level 4 structure. All 36
 - Kokstad: https://esayiditvet.co.za/kokstad-campus/
 
 Checked: 12 December 2026.
+
+## Majuba TVET College — historical NC(V) programme/campus transcription (12 December 2026)
+
+**Source and age:** The publicly accessible prospectus on Majuba's official website is dated 2023. It lists NC(V) programme structures and campus allocations, but it is not evidence of the current 2026/2027 intake. The catalogue therefore records historical source-backed offerings and keeps every row at `intakeStatus: not_confirmed`.
+
+**Campus records:** The introduction states that Majuba has eight campuses, while the campus section names Majuba Technology Centre (MTC), Newcastle Technology Centre (NEW), IT and Business Campus (ITB), Dundee Technology Centre (DTC), and Centre for People Development (CPD), plus the Open Learning Unit (OLU). The Open Learning Unit is described as a distance-education unit situated at CPD, rather than an independent physical campus. Five physical campus records have been added. `directoryVerification` remains `needs_review`; the other claimed campuses and the official current campus register must be reconciled before this directory status is upgraded.
+
+**Programme/campus rows added:** 42 rows across 14 NC(V) programme/campus combinations, each represented at Levels 2–4:
+- Engineering and Related Design — MTC and NEW.
+- Electrical Infrastructure Construction — MTC and NEW.
+- Civil and Building Construction — MTC and DTC.
+- Primary Agriculture — MTC.
+- Office Administration — CPD, ITB and DTC.
+- Hospitality — CPD and ITB.
+- Tourism — CPD and DTC.
+
+The prospectus states that the College may only offer programmes justified by student numbers and may change programme delivery venues. BOKAMOSO therefore does not treat these historic combinations as current campus promises or a guarantee of an intake.
+
+**Official source:** https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf (NC(V) programme pages 26–33; campus descriptions pages 54–61; checked 12 December 2026).
