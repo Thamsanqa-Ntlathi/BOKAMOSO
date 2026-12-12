@@ -103,12 +103,6 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
 
   switch (uni.method) {
-    case 'pending': {
-      res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you.')
-      return res
-    }
-
-
 
 
 
