@@ -118,7 +118,21 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'swgc-land-is-wealth-farm', name: 'Land is Wealth Farm', officialSourceUrl: 'https://www.swgc.co.za/wp-content/uploads/2026/02/SWGC-Prospectus-2026.pdf', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'tshwane-north-tvet-college', name: "Tshwane North TVET College", province: "Gauteng", directoryVerification: 'unverified' },
+  {
+    id: 'tshwane-north-tvet-college',
+    name: "Tshwane North TVET College",
+    province: "Gauteng",
+    website: 'https://www.tnc.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'tshwane-north-pretoria-campus', name: 'Pretoria Campus', officialSourceUrl: 'https://www.tnc.edu.za/pretoria-campus', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-north-mamelodi-campus', name: 'Mamelodi Campus', officialSourceUrl: 'https://www.tnc.edu.za/mamelodi-campus', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-north-rosslyn-campus', name: 'Rosslyn Campus', officialSourceUrl: 'https://www.tnc.edu.za/rosslyn-campus', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-north-soshanguve-south-campus', name: 'Soshanguve South Campus', officialSourceUrl: 'https://www.tnc.edu.za/soshanguve-south', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-north-soshanguve-north-campus', name: 'Soshanguve North Campus', officialSourceUrl: 'https://www.tnc.edu.za/soshanguve-north', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-north-temba-campus', name: 'Temba Campus', officialSourceUrl: 'https://www.tnc.edu.za/temba-campus', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'tshwane-south-tvet-college',
     name: "Tshwane South TVET College",
