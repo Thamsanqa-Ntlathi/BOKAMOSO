@@ -162,3 +162,11 @@ The latest fully validated application code head is the draft PR branch. PR #2 r
 Added 33 source-linked programme listings for Letaba TVET College, covering eight named programmes across Giyani, Tzaneen, Maake and Modjadji campuses. Entries represent NCV L2–L4 and NATED N4–N6 records as shown on Letaba's college-managed programme pages. Because those detailed pages are on the development subdomain, each row carries a warning to confirm details against the current prospectus and with the college; no application intake is claimed.
 
 Updated the catalogue validator to accept a college-managed subdomain beneath the canonical campus source host. National catalogue snapshot after this addition: 1,863 listings across 25 colleges. The other 25 colleges in the 50-college directory still need source-mapped programme data; no new APS or admission assumptions were introduced.
+
+
+
+## Lephalale TVET programme coverage — 12 December 2026
+
+Added six Lephalale programme/campus listings from the College's own 2026 online-application announcement. The exact level shown for NCV is L2; the NATED listing is recorded only at N4 because no further levels were evidenced in that announcement. The combined N4 title is kept as published rather than split into two speculative rows. The source is historical for the 2026 cycle, so no 2027 intake is claimed and the rows explicitly require current confirmation.
+
+The TVET directory now has programme-level records for 26 of 50 colleges, with 1,869 source-linked programme/level/campus entries. The 24 other colleges remain data-research gaps, including unverified directory-only entries; national coverage is not complete.
