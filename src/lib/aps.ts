@@ -97,7 +97,9 @@ export function computeAps(
         if (m.mark < 40) res.notes.push(`${subjectLabel(m.subject)} is below 40% and scores 0 at UCT.`)
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six UCT subjects are entered. Add all six eligible subject marks for a complete estimate.`)
       if (!english) res.notes.push('UCT requires English in the six-subject calculation — add your English mark.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
       res.notes.push('UCT programme-specific selection can use additional subject weighting and NBT results. This APS is not a faculty selection score.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({
@@ -118,7 +120,9 @@ export function computeAps(
         res.counted.push({ subject: m.subject, mark: m.mark, points: witsScale(m.mark, kind) })
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of the seven Wits subjects are entered. Add your remaining subjects, including Life Orientation, for a complete estimate.`)
       if (!bestIn(marks, ENGLISH)) res.notes.push('Wits requires English Home Language or First Additional Language.')
+      if (requiredSubjectGroups.some((group) => !bestIn(marks, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
       res.notes.push('Wits counts the best seven subjects including Life Orientation; faculty-specific subjects must be included. Further Studies subjects may also count.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the best seven counted subjects' })
@@ -176,6 +180,7 @@ export function computeAps(
       const sum = chosen.reduce((total, item) => total + item.mark, 0)
       res.total = chosen.length ? Math.round((sum / chosen.length) * 10) / 10 : 0
       if (!language) res.notes.push('Stellenbosch uses the best English or Afrikaans Home/First Additional Language mark in its general NSC average.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six Stellenbosch subjects are entered. Add the remaining eligible subject marks for a complete general average.`)
       res.notes.push('This is a general six-subject average. Some faculties use a different selection mark or additional weighting, so check the programme-specific selection formula.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({
@@ -198,6 +203,8 @@ export function computeAps(
       const chosen = chooseSubjects(pool, 6, [...ukznCore, ...required])
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six APS subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
       if (uni.method === 'standard8' && marks.length > 7) {
         if (!bestIn(pool, ENGLISH)) res.notes.push('When more than seven subjects are taken, UKZN requires English in the six-subject calculation.')
         if (!bestIn(pool, MATHS_ANY)) res.notes.push('When more than seven subjects are taken, UKZN requires Mathematics or Mathematical Literacy in the six-subject calculation.')
