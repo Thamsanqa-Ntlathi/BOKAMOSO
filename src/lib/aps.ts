@@ -137,10 +137,17 @@ export function computeAps(
       for (const core of [english, additionalLanguage, maths, lo]) {
         if (core && !chosen.some((m) => m.subject === core.subject)) chosen.push(core)
       }
-      for (const mark of sortedByMark) {
-        if (chosen.length >= 7) break
-        if (!chosen.some((m) => m.subject === mark.subject)) chosen.push(mark)
-      }
+      // UWC requires exactly three additional subjects after the four fixed
+      // components. If a fixed component is missing, do not replace it with a
+      // fourth or fifth "other" subject and accidentally inflate the score.
+      const otherSubjects = sortedByMark.filter(
+        (mark) =>
+          !chosen.some((core) => core.subject === mark.subject) &&
+          !isEnglish(mark.subject) &&
+          !isMaths(mark.subject) &&
+          !isLO(mark.subject),
+      )
+      chosen.push(...otherSubjects.slice(0, 3))
       for (const m of chosen) {
         const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
         res.counted.push({ subject: m.subject, mark: m.mark, points: uwcScale(m.mark, kind) })
