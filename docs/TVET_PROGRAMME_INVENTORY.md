@@ -79,9 +79,16 @@ The prospectus also identifies a PLP at Sir Val Duncan Campus. Treat this as a p
 
 ### Sekhukhune TVET College
 
-**Evidence:** [Official NC(V) programme page](https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/ncv-programmes-courses.html), [official Report 191 programme page](https://www.sekhukhunetvet.edu.za/courses/report-191-programmes.html), and [official prospectus page](https://www.sekhukhunetvet.edu.za/home/about-us/prospectus.html).
+**Evidence:** [CS Barlow Campus programme page](https://www.sekhukhunetvet.edu.za/campuses/cs-barlow-campus.html), [CN Phatudi Campus programme page](https://www.sekhukhunetvet.edu.za/campuses/cn-phatudi-campus.html), [Apel Campus programme page](https://www.sekhukhunetvet.edu.za/campuses/apel-campus.html), [official Report 191 programme page](https://www.sekhukhunetvet.edu.za/courses/report-191-programmes.html), [official NC(V) programme page](https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html), and [college executive summary](https://www.sekhukhunetvet.edu.za/home/about-us/executive-summary.html).
 
-The current NC(V) page lists Civil Engineering, Electrical Infrastructure, Engineering and Related Design, Finance, IT and Computer Science, Management, Marketing, and Office Administration, each at Levels 2–4. The Report 191 page lists Business Studies and Engineering Studies across N4–N6, with campus differences. The 2024 prospectus found during this check includes Engineering Studies (Electrical, Civil, Mechanical), Business Studies (Management, Marketing, Office Administration, Finance/Economics/Accounting), and Report 191 programmes. Because that prospectus is dated 2024, the current website pages take precedence for the initial catalogue; campus-level intake confirmation remains outstanding.
+**Structured catalogue added:** 56 source-linked records across three delivery sites:
+- **CS Barlow Campus — NC(V):** Electrical Infrastructure Construction; Engineering and Related Design; Civil Engineering and Building Construction; IT and Computer Science (Programming and Robotics); Primary Agriculture (Levels 2–4).
+- **CN Phatudi Campus — NC(V):** Electrical Infrastructure Construction; Engineering and Related Design; Renewable Energy (Levels 2–4).
+- **CS Barlow Campus — Report 191:** Financial Management; Assistant Management; Public Management; Business Management; Civil Engineering; Electrical Engineering; Mechanical Engineering (N5–N6).
+- **CN Phatudi Campus — Report 191:** Financial Management; Marketing Management; Electrical Engineering; Mechanical Engineering (N5–N6).
+- **Apel Campus — Report 191:** Financial Management; Business Management; Public Management; Electrical Engineering; Mechanical Engineering (N5–N6).
+
+The catalogue records only the levels and campus allocations explicitly listed on the current campus and programme pages. It does not infer N4 campus availability from the general NATED listing, and occupational programmes mentioned on campus pages are not yet represented because the accessible pages do not consistently provide a complete level/campus/intake matrix. **All 56 records keep intake status unconfirmed**; they are not proof of a current vacancy or 2027 intake.
 
 ### Vhembe TVET College
 
