@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Data snapshot inspected before this progress-register refresh: `d330e668284767ec5b5029fb6f547fd0a3e2b1df`.  
+Data snapshot inspected before this progress-register refresh: `9692b0ae056f238dd5db84d5a47696fb2a9c4ee3`.  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
@@ -16,10 +16,10 @@ PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlat
 | General university APS methods | 24 configured; 2 pending | MUT and UMP general scores intentionally withheld |
 | University course catalogue | 102 records across 11 universities | Indicative discovery catalogue, not a completed verified national registry |
 | University course records held for verification | 29 | Must remain incomplete until exact programme evidence is sufficient |
-| TVET programme catalogue | 2,127 listings across 31 colleges | 19 colleges have no programme-level rows in the catalogue |
-| TVET NC(V) listings | 1,197 | Published programme rows; intake unconfirmed |
+| TVET programme catalogue | 2,237 listings across 34 colleges | 16 colleges have no programme-level rows in the catalogue |
+| TVET NC(V) listings | 1,302 | Published programme rows; intake unconfirmed |
 | TVET NATED listings | 702 | Published programme rows; some are historical/phase-out records with caveats |
-| TVET occupational listings | 228 | Published programme rows; only source-backed campus/level rows added |
+| TVET occupational listings | 233 | Published programme rows; only source-backed campus/level rows added |
 | Exact programme/intake application schemas | 0 verified | Registry intentionally empty pending exact official field/document rules |
 | Portal submission integrations | 0 | Not implemented |
 
@@ -59,8 +59,18 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Course validation checks unique IDs, institution references, course fields, explicit reasons for verification holds, source metadata and documentation totals.
 - TVET validation checks programme row parsing, unique IDs, campus/institution references, qualification details, provenance and intake status.
 - Upgraded validation and deployment workflows to Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`.
-- Latest successful national-data/lint/type-check/build run before this documentation refresh: [GitHub Actions run #48984796889](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48984796889). It passed the expanded TVET parser and data checks, including README and inventory qualification-type reconciliation, together with institution/course validation, APS and matching regression tests, lint, TypeScript and production build.
+- Latest successful application-workflow audit test run: [GitHub Actions run 49007011166](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/49007011166), passing all 10 application-workflow tests, the 7 APS tests, 3 course-matching tests, data validation, lint, TypeScript and production build on 9e6607de92c09d2e022e5b9213f3ae9434912a74. The subsequent South Cape catalogue commits are awaiting their own CI result.
 
+### South Cape TVET College — campus and NC(V) catalogue expansion — 12 December 2026
+- Verified six campus records from the College's current campus/contact pages and updated South Cape's directory status from unverified to verified.
+- Added 24 NC(V) programme/campus/level records covering eight combinations: Office Administration at Beaufort West, Bitou and George; Engineering & Related Design, Electrical Infrastructure Construction and Tourism at Mossel Bay; Hospitality and Safety in Society at Oudtshoorn. Each combination is represented at NC(V) Levels 2–4.
+- Programme-to-campus mapping comes from the College's individual programme pages, not the older 2020 campus pamphlet alone. The official 2027 apply page describes the general application process, but it does not confirm that each programme/campus combination will run in the next intake; all 24 rows remain intakeStatus: not_confirmed.
+- National catalogue checkpoint: 2,237 listings across 34 of 50 colleges — 1,302 NC(V), 702 NATED and 233 occupational. Sixteen college directory entries still have no programme-level rows.
+
+### Application workflow audit integrity — 12 December 2026
+- Added a dedicated Node regression suite for application draft validation, learner-version approvals, submission guards, evidence-gated confirmation and allowed status transitions.
+- Strengthened runtime audit-event validation: events must have an ID, type and parseable timestamp; actor/source combinations must agree; submission approval must be a learner-entry action.
+- The test command is part of GitHub Actions. The exact successful run on commit 9e6607de92c09d2e022e5b9213f3ae9434912a74 passed all 10 application workflow tests, all 7 APS tests, all 3 course-matching tests, the data validators, ESLint, TypeScript and the production build. Later catalogue commits are undergoing their own validation.
 ## Priority queue
 
 | Priority | Workstream | Current state | Next verifiable action |
