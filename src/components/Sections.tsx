@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { TVET_COLLEGES } from '@/data/tvet'
+import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_SOURCE_URL, programmesForCollege } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
 
 const HOW_STEPS = [
@@ -50,11 +50,18 @@ export function TvetSection() {
   const [query, setQuery] = useState('')
   const [province, setProvince] = useState('All provinces')
   const [courseSearch, setCourseSearch] = useState('')
+  const [expandedCollege, setExpandedCollege] = useState<string | null>(null)
+
   const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
-    const matchesText = college.name.toLowerCase().includes(query.toLowerCase())
+    const programmes = programmesForCollege(college.name)
+    const search = query.trim().toLowerCase()
+    const matchesText =
+      college.name.toLowerCase().includes(search) ||
+      programmes.some((programme) => programme.name.toLowerCase().includes(search) || programme.field.toLowerCase().includes(search))
     const matchesProvince = province === 'All provinces' || college.province === province
     return matchesText && matchesProvince
   }), [query, province])
+
   const provinces = [...new Set(TVET_COLLEGES.map((college) => college.province))].sort()
 
   return (
@@ -67,17 +74,17 @@ export function TvetSection() {
           Explore TVET college routes
         </h2>
         <p className="mt-4 max-w-3xl" style={{ color: 'var(--ok-ink-soft)' }}>
-          TVET colleges offer practical and career-focused study routes. Explore the public college directory,
-          then check the college prospectus for the exact campus, programme, entry requirements and application dates.
-          A TVET programme does not use the same university APS formula.
+          TVET colleges offer practical and career-focused study routes. Search by college, province or
+          occupational qualification to discover public-college options. TVET programmes do not use the
+          same university APS formula.
         </p>
 
         <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_240px]">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by college name…"
-            aria-label="Search TVET colleges"
+            placeholder="Search a college, programme or field…"
+            aria-label="Search TVET colleges and programmes"
             className="rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
           />
           <select
@@ -91,22 +98,72 @@ export function TvetSection() {
           </select>
         </div>
 
-        <p className="mt-4 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
-          Showing {colleges.length} of {TVET_COLLEGES.length} public TVET colleges
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
+          <p>Showing {colleges.length} of {TVET_COLLEGES.length} public TVET colleges</p>
+          <p>{TVET_PROGRAMMES.length} programme/provider records from DHET's 2026 list</p>
+        </div>
+        <p className="mt-2 max-w-4xl text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+          The programme catalogue is based on DHET's 2026 published list. A listed college is a participating
+          provider in that list; it does not confirm a specific campus, available seats, application dates or
+          the next intake. Confirm all details directly with the college before applying.
         </p>
+
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {colleges.map((college) => (
-            <article key={college.name} className="rounded-2xl bg-white/80 p-4 shadow-sm">
-              <h3 className="font-display text-lg font-semibold">{college.name}</h3>
-              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{college.province}</p>
-              <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-                Check the official prospectus for NC(V), NATED or occupational programmes offered at each campus.
-              </p>
-            </article>
-          ))}
+          {colleges.map((college) => {
+            const programmes = programmesForCollege(college.name)
+            const expanded = expandedCollege === college.name
+            const panelId = `tvet-programmes-${college.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+            return (
+              <article key={college.name} className="rounded-2xl bg-white/80 p-4 shadow-sm">
+                <h3 className="font-display text-lg font-semibold">{college.name}</h3>
+                <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{college.province}</p>
+                <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
+                  {programmes.length} DHET-listed occupational programme{programmes.length === 1 ? '' : 's'} in the 2026 register
+                </p>
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={panelId}
+                  onClick={() => setExpandedCollege(expanded ? null : college.name)}
+                  className="mt-3 rounded-full border px-3 py-2 text-xs font-semibold"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)', color: 'var(--ok-ink)' }}
+                >
+                  {expanded ? 'Hide listed programmes' : 'View listed programmes'}
+                </button>
+                {expanded && (
+                  <div id={panelId} className="mt-3 border-t pt-3" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
+                    {programmes.length > 0 ? (
+                      <ul className="space-y-3">
+                        {programmes.map((programme) => (
+                          <li key={programme.id} className="text-xs leading-relaxed">
+                            <p className="font-semibold">{programme.name}</p>
+                            <p style={{ color: 'var(--ok-ink-soft)' }}>
+                              SAQA ID {programme.saqaId}
+                              {programme.nqfLevel ? ` · NQF Level ${programme.nqfLevel}` : ''}
+                            </p>
+                            <p style={{ color: 'var(--ok-ink-soft)' }}>
+                              NSFAS allowance in DHET list: {programme.nsfasAllowances}
+                            </p>
+                            {programme.sourceSection === 'Dual System Pilot Project' && (
+                              <p className="mt-1 font-semibold" style={{ color: 'var(--ok-indigo)' }}>Dual System Pilot Project listing</p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                        No occupational programme from this particular 2026 DHET list is mapped to this college.
+                        This does not mean the college offers no occupational, NC(V) or NATED programmes.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </article>
+            )
+          })}
           {colleges.length === 0 && (
             <p className="rounded-xl bg-white/70 p-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              No colleges match that search. Try another name or choose all provinces.
+              No colleges match that search. Try another programme or choose all provinces.
             </p>
           )}
         </div>
@@ -116,6 +173,7 @@ export function TvetSection() {
             <h3 className="font-display text-lg font-semibold">NC(V)</h3>
             <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
               National Certificate (Vocational), generally offered across Levels 2–4 with practical and theory components.
+              Check each college's current prospectus for programme and campus availability.
             </p>
           </div>
           <div className="rounded-2xl bg-white/75 p-5">
@@ -127,16 +185,18 @@ export function TvetSection() {
           <div className="rounded-2xl bg-white/75 p-5">
             <h3 className="font-display text-lg font-semibold">Occupational & artisan routes</h3>
             <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              Skills programmes can combine classroom learning with workplace experience. Requirements and placement differ by qualification.
+              Occupational qualifications can combine classroom learning with practical or workplace learning.
+              Provider, workplace and entry conditions differ by qualification.
             </p>
           </div>
         </div>
+
         <div className="mt-14">
           <p className="label-caps">Course explorer</p>
           <h3 className="font-display mt-2 text-2xl font-semibold md:text-3xl">Explore more fields of study</h3>
           <p className="mt-2 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
             Browse study areas and related careers before choosing a qualification. These are exploration ideas,
-            not confirmed course offerings or admission guarantees at a specific institution.
+            not confirmed course offerings or admission requirements at a specific institution.
           </p>
           <input
             value={courseSearch}
@@ -159,8 +219,8 @@ export function TvetSection() {
         </div>
 
         <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-          Verify the current public-college list and programme details through the
-          <a href="https://www.dhet.gov.za/" target="_blank" rel="noreferrer" className="ml-1 font-semibold underline">Department of Higher Education and Training</a>.
+          Source: <a href={TVET_SOURCE_URL} target="_blank" rel="noreferrer" className="font-semibold underline">DHET's 2026 list of occupational qualifications at public TVET colleges</a>.
+          {' '}Confirm current programme details with the <a href="https://www.dhet.gov.za/" target="_blank" rel="noreferrer" className="font-semibold underline">Department of Higher Education and Training</a> and the college.
         </p>
       </div>
     </section>
