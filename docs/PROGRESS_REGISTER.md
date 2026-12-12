@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Audited head before this progress-register refresh: `144d1c9b0a8fa22d089a78854dc3f66903feb2cc`  
+Audited head before this progress-register refresh: `9fb9a2ae1d52ccd5875303811d83eee6142e73aa`  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
