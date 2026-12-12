@@ -630,3 +630,19 @@ Official sources:
 - [UMP — 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications)
 
 Checked: 12 December 2026. No general UMP APS method enabled by this finding.
+
+
+## Implementation audit finding — MUT general APS guard (12 December 2026)
+
+A code review found that `src/lib/aps.ts` contained a dormant `mut` calculation that assumed Life Orientation was excluded and selected the best five subjects. That assumption was stronger than the current official evidence: MUT's general admissions page confirms a best-five headline and an 8-point matrix, but does not settle the universal subject pool or Life Orientation treatment across all programmes. The university directory correctly keeps MUT's general method pending, so the dormant calculation could not be reached through the current directory record; nevertheless, leaving an unsupported implementation in place created a future regression risk if the method were enabled accidentally.
+
+**Correction committed:** the `mut` branch now returns an incomplete/pending result with an explanation and does not calculate points. Programme-specific requirements remain independently auditable and must not be conflated into a general formula.
+
+Evidence:
+- MUT official general admissions page: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- MUT official Office Technology programme page: https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
+- MUT official Management Sciences programme listings: https://www.mut.ac.za/prospective-students/study-at-mut/study-management-sciences/
+
+The Office Management & Technology page explicitly excludes Life Orientation for that named programme. This is a programme-specific rule, not proof of a universal MUT formula.
+
+Checked: 12 December 2026.
