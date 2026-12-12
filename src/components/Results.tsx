@@ -138,11 +138,6 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
 
   if (unis.length === 0) return null
 
-  const totalQualifying = unis.reduce(
-    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify').length,
-    0,
-  )
-
   return (
     <section id="results" className="scroll-mt-6">
       <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
