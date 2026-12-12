@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,283 rows across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,290 rows across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
