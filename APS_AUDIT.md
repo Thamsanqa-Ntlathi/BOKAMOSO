@@ -689,3 +689,25 @@ A non-mutating `npm audit fix --dry-run --json` preview on CI proposed 40 packag
 The audit helper is `scripts/report-dependency-audit.mjs`, invoked by `npm run audit:deps` in CI. npm documents `npm audit fix --dry-run --json` as the way to preview install changes without applying them. The package upgrades remain a separate security-review task; apply them only in a controlled change followed by a fresh audit, full validation and production build.
 
 **Release note:** npm audit reports vulnerabilities in the dependency tree; the presence of a package advisory does not by itself demonstrate that a vulnerable code path is reachable in the deployed browser app. Runtime and build-tool findings are kept distinguishable in the report.
+
+
+## Dependency security triage — 12 December 2026
+
+A read-only CI audit was added so dependency risk is visible on every validation run. The npm audit count is grouped by affected package entry; the 17 findings are not a count of unique CVE/GHSA advisories.
+
+Recorded package-level result: 17 vulnerable package findings — 1 critical, 12 high, 3 moderate and 1 low.
+
+Highest-priority entries include:
+- cross-spawn@7.0.6 (transitive development dependency via ESLint), critical; npm reports three Windows command/argument-injection advisory entries.
+- vite@7.3.0 (direct development dependency), high.
+- postcss@8.5.6 (direct development dependency), high.
+- zod@4.3.5 (direct runtime dependency), high.
+- lodash@4.17.21 (transitive runtime dependency via Recharts), high.
+
+Other affected transitive dependencies in the lockfile include brace-expansion, flatted, js-yaml, minimatch, nanoid, picomatch, rollup, source-map-js, @humanfs/node, ajv, postcss-selector-parser and @babel/core. The CI report prints advisory titles, GitHub advisory references, affected ranges and direct/transitive classification.
+
+A non-mutating npm audit fix --dry-run --json preview on CI proposed 40 package changes, one addition and two removals. Examples include cross-spawn 7.0.6 to 7.1.2, Vite 7.3.0 to 7.3.8, PostCSS 8.5.6 to 8.5.35 and Zod 4.3.5 to 4.6.7. The preview reported that no dependency or lockfile changes were applied. These are proposed compatible-range changes, not an applied or post-upgrade verified fix. No force upgrade was used.
+
+The report helper is scripts/report-dependency-audit.mjs, invoked by npm run audit:deps in CI. npm documentation describes audit fix --dry-run --json as a way to preview install changes without applying them. Package upgrades remain a separate security-review task; apply them only in a controlled change followed by a fresh audit, full validation and production build.
+
+Release note: npm audit identifies vulnerable dependency entries; a package advisory by itself does not demonstrate that the vulnerable code path is reachable in BOKAMOSO's deployed browser application. Runtime and build-tool findings remain distinguishable in the CI report.
