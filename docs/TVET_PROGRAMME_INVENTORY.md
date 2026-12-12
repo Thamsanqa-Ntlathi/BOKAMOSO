@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 39 colleges (11 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,511 source-linked listings across 39 institutions: 1,554 NC(V), 702 NATED and 233 occupational records. The latest addition is Mnambithi TVET College (61 rows: 39 NC(V) and 22 occupational listings), following Majuba TVET College (42 historical NC(V) rows), Esayidi TVET College (36 rows) and Coastal KZN TVET College (63 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 39 colleges (11 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,511 source-linked listings across 39 institutions: 1,554 NC(V), 702 NATED and 255 occupational records. The latest addition is Mnambithi TVET College (61 rows: 39 NC(V) and 22 occupational listings), following Majuba TVET College (42 historical NC(V) rows), Esayidi TVET College (36 rows) and Coastal KZN TVET College (63 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
 ### Colleges still awaiting programme-level records (11)
 
@@ -741,7 +741,7 @@ The College's official site confirms five campuses: Fish Hoek, Khayelitsha, Mitc
 
 All 38 rows remain `intakeStatus: not_confirmed`; a programme listing is not proof of an open intake, available seats or learner eligibility. The College also warns that proposed courses may be cancelled if minimum enrolment is not met.
 
-The national catalogue now contains 2,213 source-linked records across 33 of the 50 colleges: 1,278 NC(V), 702 NATED and 233 occupational. 17 colleges still have no programme-level rows.
+The national catalogue now contains 2,213 source-linked records across 33 of the 50 colleges: 1,278 NC(V), 702 NATED and 255 occupational. 17 colleges still have no programme-level rows.
 
 
 ## Coastal KZN TVET College — official campus and NC(V) catalogue review (12 December 2026)
