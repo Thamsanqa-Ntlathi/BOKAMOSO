@@ -35,6 +35,12 @@ const ujSportMaths = {
   label: 'Mathematics at 40% or Mathematical Literacy at 50%',
   minimumBySubject: { maths: 40, 'maths-lit': 50 },
 }
+const ujNursingMaths = {
+  anyOf: ['maths', 'maths-lit'],
+  min: 50,
+  label: 'Mathematics or Mathematical Literacy',
+  minimumBySubject: { maths: 50, 'maths-lit': 50 },
+}
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -351,7 +357,7 @@ export const COURSES: Course[] = [
     name: 'Bachelor of Health Sciences (Nursing)',
     faculty: 'Health Sciences',
     minAps: 30,
-    requirements: [eng(60), ujSportMaths, lifeSci(50)],
+    requirements: [eng(60), ujNursingMaths, lifeSci(50)],
     careers: ['Professional nurse', 'Critical-care nurse', 'Nurse manager', 'Midwife'],
     note: 'Mathematics and Mathematical Literacy have different minimums; this course check applies the correct mark for each option.',
   },
