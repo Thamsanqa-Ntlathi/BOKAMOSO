@@ -41,6 +41,19 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     if (!lo || typeof lo.mark !== 'number' || lo.mark < 50) {
       gaps.push('Rhodes requires at least 50% in Life Orientation for all faculties; enter an LO mark of 50% or higher.')
     }
+    const otherLanguageKeys = LANGUAGES.filter((key) => !ENGLISH.includes(key))
+    const secondLanguage = profile.subjects.find(
+      (item) => otherLanguageKeys.includes(item.subject) && typeof item.mark === 'number' && item.mark >= 50,
+    )
+    if (!secondLanguage) gaps.push('Rhodes requires a National Senior Certificate bachelor\'s pass, including a second language at 50% or higher.')
+    const mathematics = profile.subjects.find(
+      (item) => MATHS_ANY.includes(item.subject) && typeof item.mark === 'number' && item.mark >= 50,
+    )
+    if (!mathematics) gaps.push('Rhodes requires Mathematics or Mathematical Literacy at 50% or higher for a bachelor\'s pass.')
+    const enteredSubjects = profile.subjects.filter(
+      (item) => typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100,
+    )
+    if (enteredSubjects.length < 7) gaps.push('Rhodes requires a full seven-subject NSC profile for bachelor\'s admission; enter all seven school subjects.')
   }
   if (uni.method === 'wits') {
     if (!hasEnteredMark(profile, ENGLISH)) gaps.push('Wits requires English Home Language or First Additional Language.')
