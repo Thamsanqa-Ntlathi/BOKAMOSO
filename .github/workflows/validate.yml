@@ -35,6 +35,8 @@ jobs:
         run: npm run test:aps
       - name: Test course matching integrity
         run: npm run test:matching-integrity
+      - name: Test application workflow safeguards
+        run: npm run test:application-workflow
       - name: Lint
         run: npm run lint
       - name: Type-check and build
