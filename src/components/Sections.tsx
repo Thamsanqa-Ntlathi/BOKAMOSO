@@ -57,6 +57,7 @@ export function TvetSection() {
     const search = query.trim().toLowerCase()
     const matchesText =
       college.name.toLowerCase().includes(search) ||
+      (college.aliases ?? []).some((alias) => alias.toLowerCase().includes(search)) ||
       programmes.some((programme) => programme.name.toLowerCase().includes(search) || programme.field.toLowerCase().includes(search))
     const matchesProvince = province === 'All provinces' || college.province === province
     return matchesText && matchesProvince
