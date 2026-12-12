@@ -8,7 +8,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 
 ### University planning
 - A directory of South Africa's 26 public universities.
-- APS calculators for the eight institutions whose calculation methods are currently configured in the app: UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch.
+- APS calculators for the nine institutions whose calculation methods are currently configured in the app: UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch.
 - Institution-specific subject counting, including course-required subjects where the published APS method requires them.
 - Course matching that shows missing requirements and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
 - Eighteen additional universities remain visible in the directory with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
@@ -80,6 +80,7 @@ npm run preview
 - University of Pretoria: [2027 undergraduate prospectus](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf?VersionId=vw30gCBk2BMAXzOhFSBflmkFOHOMFOoa)
 - University of Johannesburg: [2027 undergraduate prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
 - NWU: [2027 undergraduate prospectus](https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/2027%20Prospectus/2027%20Undergraduate%20Prospectus.pdf)
+- UFS: [2027 undergraduate prospectus](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
 - Wits: [Undergraduate entry requirements](https://www.wits.ac.za/undergraduate/entry-requirements/)
 - UWC: [APS calculator](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate/aps-calculator)
 - UKZN: [Prospectus and admission information](https://www.ukzn.ac.za/undergraduate/)
