@@ -310,7 +310,7 @@ All 185 Ekurhuleni West rows remain catalogue listings only; intake availability
 
 ## Tshwane South TVET College — official programme pages added (12 December 2026)
 
-The directory now records the four campuses identified on the college's official website: Atteridgeville, Centurion, Odi and Pretoria West. Nine campus-linked programme listings have been added from individual official programme pages:
+The directory now records the four campuses identified on the college's official website: Atteridgeville, Centurion, Odi and Pretoria West. Sixteen campus-linked programme listings have been added from individual official programme pages:
 
 | Programme | Qualification / level | Campus mapping |
 |---|---|---|
