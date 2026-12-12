@@ -12627,7 +12627,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-12",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
   {
     id: "northlink-beauty-therapist-parow-campus",
     institutionId: "northlink-tvet-college",
