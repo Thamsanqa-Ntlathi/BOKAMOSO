@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { matricPassType, computeAps } from '@/lib/aps'
+import { computeAps } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 
@@ -50,7 +50,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Listed minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
@@ -125,7 +125,6 @@ function MatchCard({ match }: { match: CourseMatch }) {
 
 export default function Results({ profile, selected, onChat, onEdit }: Props) {
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
-  const pass = matricPassType(profile)
   const matchesByUni = useMemo(
     () => new Map(unis.map((u) => [u.id, matchesForUniversity(u, profile)])),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -163,24 +162,15 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           </button>
         </div>
 
-        {/* Matric pass banner */}
-        <div
-          className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
-        >
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              National Senior Certificate pass level
-            </p>
-            <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
-              {pass.type}
-            </p>
-          </div>
-          <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            Standard-scale APS {pass.aps}/42 from your best 6 subjects.
-            {totalQualifying > 0
-              ? ` You meet the published minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' No published minimums met yet — scroll down for your closest routes, or ask the guide.'}
+        {/* Clear distinction between guidance and an official admission decision */}
+        <div className="mt-8 rounded-2xl border p-5" style={{ borderColor: 'rgba(0,0,0,0.09)', background: 'rgba(255,255,255,0.72)' }}>
+          <p className="font-semibold">A planning estimate — not an admission decision</p>
+          <p className="mt-2 max-w-4xl text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+            Each score uses the selected institution's configured APS method. Course matches also check the
+            subject requirements currently listed in Bokamoso. Meeting these minimums does not guarantee
+            an offer, and this score is not an NSC certificate endorsement. Final selection may include
+            additional rules, selection tests, NBTs, portfolios or capacity limits. Always confirm the
+            current prospectus and official programme page before applying.
           </p>
         </div>
 
