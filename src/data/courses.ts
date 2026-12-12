@@ -1171,3 +1171,120 @@ COURSES.push(
   },
 )
 
+// ─── Rhodes (2027 undergraduate prospectus; six-subject APS /60) ────────────
+const rhodesEnglish = {
+  anyOf: ['english-hl', 'english-fal'],
+  min: 60,
+  label: 'English Home Language 60% or First Additional Language 65%',
+  minimumBySubject: { 'english-hl': 60, 'english-fal': 65 },
+}
+const rhodesLawEnglish = {
+  anyOf: ['english-hl', 'english-fal'],
+  min: 60,
+  label: 'English Home Language 60% or First Additional Language 70%',
+  minimumBySubject: { 'english-hl': 60, 'english-fal': 70 },
+}
+const rhodesLawMaths = {
+  anyOf: ['maths', 'maths-lit'],
+  min: 50,
+  label: 'Mathematics 50% or Mathematical Literacy 60%',
+  minimumBySubject: { maths: 50, 'maths-lit': 60 },
+}
+const rhodesEducationMaths = {
+  anyOf: ['maths', 'maths-lit'],
+  min: 40,
+  label: 'Mathematics 40% or Mathematical Literacy 50%',
+  minimumBySubject: { maths: 40, 'maths-lit': 50 },
+}
+COURSES.push(
+  {
+    id: 'rhodes-bcom',
+    uni: 'rhodes',
+    name: 'Bachelor of Commerce (BCom)',
+    faculty: 'Commerce',
+    minAps: 40,
+    requirements: [eng(50), pureMaths(50)],
+    careers: ['Accountant', 'Economist', 'Business analyst', 'Financial manager'],
+    note: '2027 provisional-offer threshold: APS 40+, English 50% and Mathematics 50%. Scores of 34–39 may be considered at the Dean’s discretion; an offer is not guaranteed.',
+  },
+  {
+    id: 'rhodes-business-science',
+    uni: 'rhodes',
+    name: 'Bachelor of Business Science',
+    faculty: 'Commerce',
+    minAps: 45,
+    requirements: [eng(50), pureMaths(70)],
+    careers: ['Business analyst', 'Quantitative manager', 'Economist', 'Information systems specialist'],
+    note: '2027 provisional-offer threshold: APS 45+, English 50% and Mathematics 70%. Dean’s-discretion consideration is listed for APS 38–44.',
+  },
+  {
+    id: 'rhodes-humanities',
+    uni: 'rhodes',
+    name: 'BA / Bachelor of Social Science (BSS)',
+    faculty: 'Humanities',
+    minAps: 45,
+    requirements: [rhodesEnglish],
+    careers: ['Journalist', 'Psychologist (with further study)', 'Policy analyst', 'Sociologist', 'Language practitioner'],
+    note: '2027 provisional-offer threshold: APS 45+, English Home Language 60% or First Additional Language 65%. Some programmes require a portfolio or other additional selection.',
+  },
+  {
+    id: 'rhodes-bed-foundation',
+    uni: 'rhodes',
+    name: 'Bachelor of Education (Foundation Phase)',
+    faculty: 'Education',
+    minAps: 44,
+    requirements: [eng(50), rhodesEducationMaths],
+    careers: ['Foundation Phase teacher', 'Literacy specialist', 'Learning support educator'],
+    note: '2027 provisional-offer threshold: APS 44+, English 50%, Mathematics 40% or Mathematical Literacy 50%. The published Dean’s-discretion range is APS 39–43.',
+  },
+  {
+    id: 'rhodes-llb',
+    uni: 'rhodes',
+    name: 'Bachelor of Laws (LLB)',
+    faculty: 'Law',
+    minAps: 45,
+    requirements: [rhodesLawEnglish, rhodesLawMaths],
+    careers: ['Attorney', 'Advocate', 'Legal adviser', 'State prosecutor'],
+    note: '2027 provisional-offer threshold: APS 45+, English Home Language 60% or First Additional Language 70%, and Mathematics 50% or Mathematical Literacy 60%. Dean’s discretion is listed for APS 40–44.',
+  },
+  {
+    id: 'rhodes-bpharm',
+    uni: 'rhodes',
+    name: 'Bachelor of Pharmacy (BPharm)',
+    faculty: 'Pharmacy',
+    minAps: 45,
+    requirements: [pureMaths(70), lifeSci(70), { anyOf: ['physical-sciences'], min: 70, label: 'Physical Sciences' }],
+    careers: ['Pharmacist', 'Clinical pharmacist', 'Pharmaceutical researcher', 'Medicines information specialist'],
+    note: '2027 provisional-offer threshold: APS 45+ and Mathematics, Life Sciences and Physical Sciences each at 70% or above. Dean’s-discretion consideration is listed for APS 40–44 with 60% in these subjects.',
+  },
+  {
+    id: 'rhodes-bsc',
+    uni: 'rhodes',
+    name: 'Bachelor of Science (BSc)',
+    faculty: 'Science',
+    minAps: 45,
+    requirements: [
+      rhodesEnglish,
+      {
+        anyOf: ['life-sciences', 'maths'],
+        min: 50,
+        label: 'Life Sciences 60% or Mathematics 50%',
+        minimumBySubject: { 'life-sciences': 60, maths: 50 },
+      },
+      { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' },
+    ],
+    careers: ['Biologist', 'Computational scientist', 'Environmental scientist', 'Research scientist'],
+    note: '2027 provisional-offer threshold: APS 45+, English Home Language 60% or First Additional Language 65%, Physical Sciences 60%, and either Life Sciences 60% or Mathematics 50%.',
+  },
+  {
+    id: 'rhodes-information-systems',
+    uni: 'rhodes',
+    name: 'Bachelor of Information Systems (BScInfoSys)',
+    faculty: 'Science',
+    minAps: 45,
+    requirements: [eng(60), pureMaths(50), { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
+    careers: ['Information systems analyst', 'Computer scientist', 'Software developer', 'Technology consultant'],
+    note: '2027 provisional-offer threshold: APS 45+, English 60%, Mathematics 50% and Physical Sciences 60%.',
+  },
+)
+
