@@ -716,7 +716,7 @@ Release note: npm audit identifies vulnerable dependency entries; a package advi
 
 A targeted code review found that the WSU calculator located English and then searched for the first Home Language or First Additional Language without excluding English. When English was the highest-scoring language subject, the same subject could fill both language slots. With six other marks present, the calculator could therefore label a profile complete even though the required second language had not been entered.
 
-The WSU selection now explicitly chooses the second language from non-English language subjects. This preserves the verified six-subject structure: English, one distinct other language, and four additional eligible subjects, with Life Orientation excluded. No points bands or programme admission thresholds were changed.
+The WSU selection now explicitly chooses a non-English language from the complementary Home Language / First Additional Language category. For example, an English First Additional Language result must be paired with a non-English Home Language result, rather than another First Additional Language mark. This preserves the verified six-subject structure: English, one complementary second language, and four additional eligible subjects, with Life Orientation excluded. No points bands or programme admission thresholds were changed.
 
-Two runtime regression tests were added: one confirms that English alone cannot satisfy both language slots; the other confirms that a distinct second language produces a complete six-subject score. CI validation for this latest correction is pending.
+Three runtime regression tests were added: English alone cannot satisfy both language slots; the complementary language category completes the six-subject score; and two First Additional Language results cannot be treated as a Home Language plus First Additional Language pair. CI validation for this latest correction is pending.
 
