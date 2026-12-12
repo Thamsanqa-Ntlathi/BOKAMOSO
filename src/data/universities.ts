@@ -164,7 +164,7 @@ export const UNIVERSITIES: University[] = [
     method: 'pending',
     methodNote: 'Checked 12 December 2026: MUT’s current official admissions page confirms a best-five-subject aggregate and an 8-point NSC points matrix. It does not clearly state the general subject pool or Life Orientation treatment for every programme. CAO 2027 material shows LO exclusion in some programme-specific rules, while older official material uses six recognised subjects. These cannot safely be collapsed into one university-wide formula; the numeric calculator remains disabled pending clarification.',
     scaleLabel: 'not verified',
-    max: 40,
+    max: 0,
     website: 'https://www.mut.ac.za',
     vibe: 'Official university prospectus and programme requirements should be checked before applying',
   },
