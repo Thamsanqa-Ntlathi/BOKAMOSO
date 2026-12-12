@@ -34,7 +34,22 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'emcol-woeke-street-campus', name: 'Woeke Street Campus', officialSourceUrl: 'https://emcol.co.za/index.php/occupational-studies/', verifiedAt: '2026-12-12' },
     ],
   },
-  { id: 'ikhala-tvet-college', name: "Ikhala TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
+  {
+    id: 'ikhala-tvet-college',
+    name: "Ikhala TVET College",
+    province: "Eastern Cape",
+    website: 'https://ikhala.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'ikhala-aliwal-north-business-campus', name: 'Aliwal North Business Campus', officialSourceUrl: 'https://ikhala.edu.za/aliwal-north-business-campus/', verifiedAt: '2026-12-12' },
+      { id: 'ikhala-aliwal-north-engineering-campus', name: 'Aliwal North Engineering Campus', officialSourceUrl: 'https://ikhala.edu.za/aliwal-north-engineering-campus/', verifiedAt: '2026-12-12' },
+      { id: 'ikhala-ezibeleni-engineering-campus', name: 'Ezibeleni Engineering Campus', officialSourceUrl: 'https://ikhala.edu.za/ezibeleni-engineering-campus-2/', verifiedAt: '2026-12-12' },
+      { id: 'ikhala-queenstown-business-campus', name: 'Queenstown Business Campus', officialSourceUrl: 'https://ikhala.edu.za/queenstown-business-campus/', verifiedAt: '2026-12-12' },
+      { id: 'ikhala-queen-nonesi-campus', name: 'Queen Nonesi Campus', officialSourceUrl: 'https://ikhala.edu.za/queen-nonesi-campus/', verifiedAt: '2026-12-12' },
+      { id: 'ikhala-sterkspruit-business-campus', name: 'Sterkspruit Business Campus', officialSourceUrl: 'https://ikhala.edu.za/sterkspruit-business-campus/', verifiedAt: '2026-12-12' },
+      { id: 'ikhala-sterkspruit-engineering-campus', name: 'Sterkspruit Engineering Campus', officialSourceUrl: 'https://ikhala.edu.za/sterkspruit-engineering-campus/', verifiedAt: '2026-12-12' },
+    ],
+  },
   { id: 'ingwe-tvet-college', name: "Ingwe TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   {
     id: 'king-hintsa-tvet-college',
