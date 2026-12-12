@@ -6,17 +6,17 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 38 colleges (12 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,450 source-linked listings across 38 institutions: 1,515 NC(V), 702 NATED and 233 occupational records. The latest addition is Majuba TVET College (42 historically source-linked NC(V) campus/level rows across 14 programme-campus combinations), following Esayidi TVET College (36 rows), Coastal KZN TVET College (63 rows) and Elangeni TVET College (72 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 39 colleges (11 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,511 source-linked listings across 39 institutions: 1,554 NC(V), 702 NATED and 233 occupational records. The latest addition is Mnambithi TVET College (61 rows: 39 NC(V) and 22 occupational listings), following Majuba TVET College (42 historical NC(V) rows), Esayidi TVET College (36 rows) and Coastal KZN TVET College (63 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
-### Colleges still awaiting programme-level records (12)
+### Colleges still awaiting programme-level records (11)
 
-The following 12 college directory entries currently have no programme rows in the typed catalogue:
+The following 11 college directory entries currently have no programme rows in the typed catalogue:
 
 **Eastern Cape:** King Sabata Dalindyebo TVET College; Lovedale TVET College; Port Elizabeth TVET College.  
 **Free State:** Motheo TVET College.  
 **Northern Cape:** Northern Cape Rural TVET College; Northern Cape Urban TVET College.  
 **Western Cape:** Boland TVET College.  
-**KwaZulu-Natal:** Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
+**KwaZulu-Natal:** Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
 
 These are programme-catalogue gaps, not proof that the colleges do not offer programmes. Continue with official college prospectuses, current programme pages and campus-level evidence; do not create guessed programme rows.
 
@@ -31,6 +31,7 @@ These are programme-catalogue gaps, not proof that the colleges do not offer pro
 | Letaba TVET College | 33 programme rows from college-managed development-preview pages; requires confirmation | The production course tabs do not expose their programme text in the accessible page content. The 33 NC(V)/NATED rows were transcribed from a college-managed `dev.letcol.co.za` catalogue and carry an explicit confirmation warning. Do not present these development-preview listings as a current approved prospectus or 2027 intake without confirmation from Letaba. |
 | Motheo TVET College | Campus directory verified; programme catalogue held pending campus-level evidence | Current official pages confirm a public college, named programme families, eight entries on the Campus directory and a nine-campus claim on the Profile page (which includes CfE & RI); the inconsistency is flagged for review. The 2026 DHET occupational list identifies Motheo as a participating provider for multiple occupational qualifications, including Rigger, Plumber, Automotive Motor Mechanic, Fitter and Turner, Hairdressing, Early Childhood Development, Chef, Computer Technician, IoT Developer, AI Software Developer, Cloud Administration, Cybersecurity Analyst, Marketing Coordinator, Fitness Instructor, Clearing and Forwarding Agent and Freight Handler. The DHET list does not supply Motheo-specific campus mappings for these; the official public site does not provide a current full qualification-to-campus matrix. No catalogue rows are added until an exact campus and level can be evidenced. |
 | Majuba TVET College | Historical official prospectus catalogue; campus directory flagged for review | Added 42 NC(V) programme/campus/level listings across 14 combinations at Levels 2–4: Engineering and Related Design (Majuba Technology Centre, Newcastle Technology Centre); Electrical Infrastructure Construction (Majuba Technology Centre, Newcastle Technology Centre); Civil and Building Construction (Majuba Technology Centre, Dundee Technology Centre); Primary Agriculture (Majuba Technology Centre); Office Administration (Centre for People Development, IT and Business Campus, Dundee Technology Centre); Hospitality (Centre for People Development, IT and Business Campus); and Tourism (Centre for People Development, Dundee Technology Centre). The official online prospectus used for the transcription is dated 2023, so these are historical published offerings, not a confirmation of the 2026/2027 intake. The prospectus says the college has eight campuses but its campus section names five physical locations plus an Open Learning Unit housed at CPD; the directory stores the five distinct physical sites and remains `needs_review` until the campus-count discrepancy is reconciled. All 42 listings remain intake-unconfirmed. |
+| Mnambithi TVET College | Current official programme/campus matrix; 39 NC(V) and 22 occupational rows | Added 39 NC(V) campus/level records across 13 programme-campus combinations: Education and Development (Ladysmith); Electrical Infrastructure and Construction (Ezakheni [A]); Finance, Economics and Accounting (Estcourt, Ezakheni [A], Ezakheni [E], Ezakheni [B] Skills Centre and Ladysmith); Hospitality (Ladysmith); Information Technology and Computer Science (Ladysmith); Office Administration (Estcourt, Ezakheni [A] and Ladysmith); and Safety in Society (Estcourt). Added 22 occupational qualification/campus listings with explicit NQF levels from the current official matrix. Five campuses have official detail pages; Ezakheni [B] is explicitly described as a Skills Centre and is mapped to the separate Skills Centre column in the programme matrix. The College's 2027 admissions notices do not establish that each listed programme has an open intake or available seats; all records remain intake-unconfirmed. The Entry Criteria page warns that programme-specific competency assessments may apply, so the catalogue does not infer eligibility. |
 | Maluti TVET College | Campus directory verified; occupational catalogue expanded | Eight academic campuses verified against the college website and DHET institution register. Added four campus-mapped occupational listings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong). The broader NC(V) course list does not provide a sufficiently clear full campus-by-programme matrix in the accessible current material, so no NC(V) rows were inferred. All intakes remain unconfirmed. |
 | Flavius Mareka TVET College | Campus directory verified; NC(V) catalogue expanded | Three official campuses verified: Sasolburg, Kroonstad and Mphohadi. Added 25 NC(V) programme/level/campus rows across seven programme families plus IT Programming and Robotics Level 2. Two source discrepancies are retained: Education and Development's campus list differs between the current programme webpage and the 2026 fee summary; Transport and Logistics Levels 2–4 are in the 2026 schedule although the 2025–26 prospectus describes the earlier Level 2 intake. Civil & Engineering Construction is the title used in the 2026 registration schedule; the prospectus uses Civil Engineering & Building Construction. All intakes remain unconfirmed. |
 | Mopani South East TVET College | Strong initial inventory | Official 2026/2027 prospectus gives campus-level NC(V), NATED and occupational programme lists |
@@ -582,7 +583,7 @@ Official sources: [Occupational Programmes overview](https://www.ntc.edu.za/occu
 
 ## Current catalogue snapshot — 12 December 2026 (CI-validated)
 
-The current source catalogue contains **1,329 parsed, source-linked programme listings across 12 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
+The current source catalogue contains **1,329 parsed, source-linked programme listings across 11 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
 
 | College | Listings |
 |---|---:|
@@ -602,13 +603,13 @@ The current source catalogue contains **1,329 parsed, source-linked programme li
 | Central Johannesburg | 3 |
 | **Total** | **1,329** |
 
-This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 38 colleges in the directory do not yet have programme-level records in this catalogue.
+This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 39 colleges in the directory do not yet have programme-level records in this catalogue.
 
 
 
 ## Central Johannesburg TVET College — initial verified programme record (12 December 2026)
 
-- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 12 colleges with programme-level records.
+- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 11 colleges with programme-level records.
 - Added three NC(V) Information Technology & Computer Science level records (L2, L3, L4), explicitly located at Troyeville Campus on the official course page.
 - The course page states entry progression as Grade 9 or Level 1 for L2, Level 2 qualification for L3 and Level 3 qualification for L4; these are descriptive source notes and are not used as automatic eligibility guarantees.
 - The official course page says three years full-time and January enrolment, but the records retain `intakeStatus: not_confirmed` because a current intake must be separately confirmed.
@@ -821,3 +822,24 @@ Checked: 12 December 2026.
 The prospectus states that the College may only offer programmes justified by student numbers and may change programme delivery venues. BOKAMOSO therefore does not treat these historic combinations as current campus promises or a guarantee of an intake.
 
 **Official source:** https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf (NC(V) programme pages 26–33; campus descriptions pages 54–61; checked 12 December 2026).
+
+## Mnambithi TVET College — current programme/campus matrix (12 December 2026)
+
+**Campus directory:** The College's current site identifies five campuses: Estcourt, Ezakheni [A], Ezakheni [B], Ezakheni [E] and Ladysmith. Ezakheni [B] is explicitly described on its campus page as a Skills Centre. The programme matrix uses the label “Ezakheni Skills Centre”; these references are mapped to the same Ezakheni [B] campus ID rather than creating a duplicate site.
+
+**NC(V) catalogue:** Added 39 rows covering 13 programme/campus combinations, each represented at Levels 2–4. The programme/campus matrix identifies seven NC(V) programmes and the specific campuses at which each is listed.
+
+**Occupational catalogue:** Added 22 qualification/campus rows from the same current official matrix. The source publishes the qualification titles, NQF levels and campus allocations. These records are modelled separately from NC(V), not collapsed into generic short-course entries.
+
+**Eligibility and intake caution:** The College's site carries 2027 admissions notices, but the programme matrix does not prove that a specific programme/campus has places available for the 2027 intake. The separate Entry Criteria page says additional competency assessments may be required for specific programmes (examples include colour competency for Electrical, eye/hand coordination for Mechanical, and no fear of heights for Civil/Electrical). BOKAMOSO records these as verification prompts, not automatic eligibility rules. All new programme records remain `intakeStatus: not_confirmed`.
+
+**Official sources:**
+- Programmes offered per campus: https://mnambithicollege.co.za/index.php/programmes
+- Entry criteria: https://mnambithicollege.co.za/index.php/programmes/entry-criteria
+- Estcourt Campus: https://mnambithicollege.co.za/index.php/about-us/campuses/estcourt-campus
+- Ezakheni [A] Campus: https://mnambithicollege.co.za/index.php/about-us/campuses/ezakheni-a-campus
+- Ezakheni [B] Campus / Skills Centre: https://mnambithicollege.co.za/index.php/about-us/campuses/ezakheni-b-campus
+- Ezakheni [E] Campus: https://mnambithicollege.co.za/index.php/about-us/campuses/ezakheni-e-campus
+- Ladysmith Campus: https://mnambithicollege.co.za/index.php/about-us/campuses/ladysmith-campus
+
+Checked: 12 December 2026.
