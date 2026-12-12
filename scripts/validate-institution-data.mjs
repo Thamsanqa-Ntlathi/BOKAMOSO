@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 
 const universitiesSource = readFileSync(new URL('../src/data/universities.ts', import.meta.url), 'utf8')
 const tvetSource = readFileSync(new URL('../src/data/tvet.ts', import.meta.url), 'utf8')
+const coursesSource = readFileSync(new URL('../src/data/courses.ts', import.meta.url), 'utf8')
 const apsSource = readFileSync(new URL('../src/lib/aps.ts', import.meta.url), 'utf8')
 
 const errors = []
@@ -39,6 +40,17 @@ checkCount('Public universities', universities, 26)
 checkCount('Public TVET colleges', colleges, 50)
 checkUnique('University IDs', universities.map(row => row.id))
 checkUnique('University names', universities.map(row => row.name))
+
+checkCount('Universities with an APS method configured or explicitly pending', universities.filter(row => row.method).length, 26)
+
+const courseRecords = [...coursesSource.matchAll(/\{\s*id:\s*'([^']+)'[\s\S]*?\buni:\s*'([^']+)'/g)]
+  .map(([, id, universityId]) => ({ id, universityId }))
+checkUnique('University programme IDs', courseRecords.map(row => row.id))
+for (const course of courseRecords) {
+  if (!universities.some(university => university.id === course.universityId)) {
+    errors.push(`Programme "${course.id}" references unknown university "${course.universityId}"`)
+  }
+}
 checkUnique('TVET college IDs', colleges.map(row => row.id))
 checkUnique('TVET college names', colleges.map(row => row.name))
 
