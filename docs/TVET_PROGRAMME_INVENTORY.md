@@ -268,3 +268,28 @@ Important reconciliation rules:
 Official evidence: [Gert Sibande homepage and college overview](https://gscollege.edu.za/), [campus directory and contacts](https://gscollege.edu.za/contact/), [Balfour](https://gscollege.edu.za/balfour-campus/), [Ermelo](https://gscollege.edu.za/ermelo-campus/), [Evander](https://gscollege.edu.za/evander-campus/), [Perdekop](https://gscollege.edu.za/perdekop-campus/), [Sibanesetfu](https://gscollege.edu.za/sibanesetfu-campus/), [Standerton](https://gscollege.edu.za/standerton-campus/), [Examination Centre programme details](https://gscollege.edu.za/examination-centre/), and [2025 prospectus](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf).
 
 **Current programme catalogue snapshot:** 946 records across 10 of 50 TVET colleges. This count is not a measure of current intake availability or complete admission-requirement coverage.
+
+
+## Ekurhuleni West TVET College — six-campus programme catalogue (12 December 2026)
+
+Added **185 campus-linked programme records** across the six campuses identified by the college:
+
+| Campus | Campus-linked listings |
+|---|---:|
+| Alberton | 15 |
+| Boksburg | 18 |
+| Germiston | 43 |
+| Kathorus | 31 |
+| Kempton | 57 |
+| Tembisa | 21 |
+| **Total** | **185** |
+
+The catalogue records the campus/programme mapping published on the college's official programme page. NC(V) programmes are represented at Levels 2–4. Report 191 engineering and business listings use only the level ranges stated by the college. The college's detailed programme pages warn that campus offerings may change according to student numbers and operational decisions; therefore these listings are not guarantees of delivery in a particular intake.
+
+The six-campus directory is supported by the college's About Us and Contact pages. Campus identifiers are Alberton, Boksburg, Germiston, Kathorus, Kempton and Tembisa.
+
+All rows use `listingStatus: 'officially_listed'` and `intakeStatus: 'not_confirmed'`. Programme listing does not confirm 2027 applications, seats, fees, or deadlines.
+
+Official sources: [EWC programme catalogue](https://www.ewc.edu.za/programmes.html), [About EWC](https://www.ewc.edu.za/about.html), [campus contact directory](https://www.ewc.edu.za/contact.html), [Finance, Economics and Accounting programme detail](https://ewc.edu.za/programmes/business-studies/finance-economics-accounting.html), and [Information Technology and Computer Science programme detail](https://www.ewc.edu.za/programmes/engineering-studies/Information-Technology-and-Computer%20Science-l4.html).
+
+**Coverage note:** the catalogue now includes Ekurhuleni West as a further college with programme-level data. This does not imply that the other TVET colleges have complete programme catalogues.
