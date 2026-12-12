@@ -35,6 +35,13 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (uni.method === 'uct' && !hasEnteredMark(profile, ENGLISH)) {
     gaps.push('UCT requires English in the six-subject calculation; enter an English mark.')
   }
+  if (uni.method === 'rhodes') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('Rhodes requires English in the six-subject APS calculation.')
+    const lo = profile.subjects.find((item) => item.subject === 'life-orientation' && typeof item.mark === 'number')
+    if (!lo || typeof lo.mark !== 'number' || lo.mark < 50) {
+      gaps.push('Rhodes requires at least 50% in Life Orientation for all faculties; enter an LO mark of 50% or higher.')
+    }
+  }
   if (uni.method === 'wits') {
     if (!hasEnteredMark(profile, ENGLISH)) gaps.push('Wits requires English Home Language or First Additional Language.')
     if (!hasEnteredMark(profile, ['life-orientation'])) gaps.push('Wits counts Life Orientation among its seven subjects; enter your LO mark.')
