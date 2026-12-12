@@ -13,13 +13,13 @@ const provinces = [
 // Parse each university object independently so fields cannot accidentally
 // be matched across adjacent objects or comments.
 const universities = [...universitiesSource.matchAll(/\{\s*id:\s*'([^']+)'([\s\S]*?)\n\s*\}/g)].map(([, id, body]) => {
-  const read = field => body.match(new RegExp(`^\\\\s*${field}:\\\\s*'([^']+)'", 'm'))?.[1] ?? ''
+  const read = field => body.match(new RegExp("^\\s*" + field + ":\\s*'([^']+)'", "m"))?.[1] ?? ''
   const name = read('name')
   const website = read('website')
   const method = read('method')
   const methodNote = read('methodNote')
   const scaleLabel = read('scaleLabel')
-  const max = Number(body.match(/^\\s*max:\\s*(\\d+)/m)?.[1] ?? Number.NaN)
+  const max = Number(body.match(/^\s*max:\s*(\d+)/m)?.[1] ?? Number.NaN)
   return { id, name, website, method, methodNote, scaleLabel, max }
 })
 const colleges = [...tvetSource.matchAll(/\{\s*id:\s*'([^']+)',\s*name:\s*"([^"]+)",\s*province:\s*"([^"]+)"/g)]
@@ -53,7 +53,7 @@ const allowedApsMethods = new Set([
   'cput', 'cput2', 'cput3', 'cut', 'nmu', 'tut', 'vut', 'wsu', 'smu',
   'spu', 'univen', 'ufh', 'unizulu', 'mut', 'dut', 'pending',
 ])
-const implementedApsCases = new Set([...apsSource.matchAll(/case\\s+'([^']+)'/g)].map(([, method]) => method))
+const implementedApsCases = new Set([...apsSource.matchAll(/case\s+'([^']+)'/g)].map(([, method]) => method))
 const intentionallyPendingAps = new Set(['mut', 'ump'])
 for (const { id, method, methodNote, scaleLabel, max } of universities) {
   if (!allowedApsMethods.has(method)) errors.push(`University "${id}" has unknown APS method "${method}"`)
