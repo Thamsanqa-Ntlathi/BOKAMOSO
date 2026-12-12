@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Audited head before this progress-register refresh: `9fb9a2ae1d52ccd5875303811d83eee6142e73aa`  
+Audited head before this progress-register refresh: `20293b128d73b8c25415eaeb2ed0bf064b5ed6d2`  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
@@ -34,6 +34,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Verified Flavius Mareka's three active campuses and added 25 source-linked NC(V) rows across Generic Management, Office Administration, Civil & Engineering Construction, Education and Development, Transport and Logistics, Engineering & Related Design, Electrical Infrastructure & Construction, and IT Programming and Robotics. The course-to-campus discrepancies for Education and Development, dated Transport level records, and Civil programme naming are explicitly documented; Mphohadi is included as a college campus but no NC(V) rows are assigned to it pending clearer campus evidence.
 - Added four Maluti occupational listings with explicit NQF level and campus mappings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong).
 - Did not infer Maluti NC(V) campus assignments from broad programme-family pages or historical mappings; exact current campus/course mapping remains outstanding. All four occupational rows remain intake-unconfirmed.
+- Motheo programme research was deliberately held at a campus/evidence review: official Motheo pages identify eight entries on the Campuses page but a nine-campus count on the Profile/homepage (including a Centre for Entrepreneurship and Rapid Incubator). The directory is marked `needs_review`. DHET's 2026 occupational list confirms Motheo as a participating provider for numerous qualifications, but it does not supply Motheo-specific campus mappings; no programme rows were inferred.
 - Replaced the single 778.13 kB TVET catalogue chunk with 24 college-specific lazy chunks generated at build time. The largest individual college chunk was 88.27 kB at the preceding green build; the Flavius chunk will be measured after the next successful build.
 - Added safety checks to the generator so it fails rather than emit partial college files if it cannot parse all source rows or detects duplicate IDs.
 - Added consistency checks so README and inventory totals cannot silently drift from the actual catalogue.
