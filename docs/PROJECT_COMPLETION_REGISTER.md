@@ -170,3 +170,10 @@ Updated the catalogue validator to accept a college-managed subdomain beneath th
 Added six Lephalale programme/campus listings from the College's own 2026 online-application announcement. The exact level shown for NCV is L2; the NATED listing is recorded only at N4 because no further levels were evidenced in that announcement. The combined N4 title is kept as published rather than split into two speculative rows. The source is historical for the 2026 cycle, so no 2027 intake is claimed and the rows explicitly require current confirmation.
 
 The TVET directory now has programme-level records for 26 of 50 colleges, with 1,869 source-linked programme/level/campus entries. The 24 other colleges remain data-research gaps, including unverified directory-only entries; national coverage is not complete.
+
+
+## Ingwe TVET College programme mapping — 12 December 2026
+
+Verified Ingwe's official website and five campus entries. Added 54 NCV listings (nine programme titles, campus-specific, Levels 2–4) and 4 occupational programme listings at NQF Level 4. The campus allocations in the College's current NCV web page are not fully consistent with its 2026 prospectus, so only campus/programme combinations shown in both sources were added. Transport and Logistics was held back because its campus allocation conflicts. No current intake is claimed; all rows remain `not_confirmed`.
+
+The 2026 prospectus itself says eight NCV programmes in its overview, while its detailed pages and the current NCV web page name more programmes. This source-count inconsistency remains documented for confirmation with the College. Current national TVET catalogue snapshot: 1,927 source-linked listings across 27 colleges, with 23 of the 50 college directories still without programme-level listings.
