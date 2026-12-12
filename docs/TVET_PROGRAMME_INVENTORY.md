@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 23 colleges. The live TypeScript catalogue contains 1,805 source-linked listings across 23 institutions after the Maluti occupational programme addition on 12 December 2026. Directory presence is not programme coverage, and the 23-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,830 source-linked listings across 24 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -16,6 +16,7 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Lephalale TVET College | Institution verified; programme catalogue pending | DHET's official TVET links directory lists Lephalale TVET College separately, with principal/contact details and Lephalale/Modimolle campus details. The listed college website domain currently displays a parked-domain page, so no programme catalogue or active institutional site was verified in this check |
 | Letaba TVET College | Partially inventoried | Official course page confirms NC(V) and NATED offerings and four campuses; programme names are not exposed in the page's accessible text/tabs |
 | Maluti TVET College | Campus directory verified; occupational catalogue expanded | Eight academic campuses verified against the college website and DHET institution register. Added four campus-mapped occupational listings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong). The broader NC(V) course list does not provide a sufficiently clear full campus-by-programme matrix in the accessible current material, so no NC(V) rows were inferred. All intakes remain unconfirmed. |
+| Flavius Mareka TVET College | Campus directory verified; NC(V) catalogue expanded | Three official campuses verified: Sasolburg, Kroonstad and Mphohadi. Added 25 NC(V) programme/level/campus rows across seven programme families plus IT Programming and Robotics Level 2. Two source discrepancies are retained: Education and Development's campus list differs between the current programme webpage and the 2026 fee summary; Transport and Logistics Levels 2–4 are in the 2026 schedule although the 2025–26 prospectus describes the earlier Level 2 intake. Civil & Engineering Construction is the title used in the 2026 registration schedule; the prospectus uses Civil Engineering & Building Construction. All intakes remain unconfirmed. |
 | Mopani South East TVET College | Strong initial inventory | Official 2026/2027 prospectus gives campus-level NC(V), NATED and occupational programme lists |
 | Sekhukhune TVET College | Partially inventoried | Official current website lists NC(V) and Report 191 programmes; prospectus found in this batch is 2024 and should not be treated as a 2027 intake list |
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
@@ -35,6 +36,50 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Nkangala TVET College | Campus-linked catalogue expanded | 114 records, including 36 occupational listings added across CN Mahlangu, Middelburg and Witbank. Campus pages support named offerings and levels; no intake is confirmed. |
 | Ikhala TVET College | Campus-linked catalogue expanded | 62 listings across seven official campus units: 42 NC(V) programme/level rows and 20 occupational qualification rows with NQF levels. NC(V) programme pages and campus pages are used together; ambiguous campus assignments are visibly flagged. Report 191/NATED is labelled phased out by the college and is not represented as a live intake. All intakes remain unconfirmed. |
 | King Hintsa TVET College | Campus-linked catalogue expanded | 45 listings across five campuses: 39 NC(V) programme/level rows and six NATED rows at Msobomvu. Current campus pages and the 2026 prospectus differ for Dutywa, Willowvale and Msobomvu; each affected listing carries a visible verification caveat. All intakes remain unconfirmed. |
+
+## Flavius Mareka TVET College — 2026 NC(V) campus-linked catalogue addition (12 December 2026)
+
+**Institution and campus evidence:** The current college About page says Flavius Mareka operates three campuses. The official directory describes Sasolburg Campus (with separate Business Studies and Engineering Studies sites), Kroonstad Campus and Mphohadi Campus. The three top-level campus records are represented separately in the directory; the Sasolburg academic site is retained as one campus record with its two study sites described in the displayed name. The official DHET TVET links directory also identifies Flavius Mareka as a Free State public TVET college.
+
+**Catalogue added:** 25 NC(V) programme/level/campus rows across eight programme families:
+- Generic Management — Sasolburg, Levels 2–4 (3 rows).
+- Office Administration — Sasolburg and Kroonstad, Levels 2–4 (6 rows).
+- Civil & Engineering Construction — Kroonstad, Levels 2–4 (3 rows).
+- Education and Development — Sasolburg, Levels 2–4 (3 rows).
+- Transport and Logistics — Kroonstad, Levels 2–4 (3 rows).
+- Engineering & Related Design — Sasolburg, Levels 2–4 (3 rows).
+- Electrical Infrastructure & Construction — Sasolburg, Levels 2–4 (3 rows).
+- Information Technology and Computer Science (Programming and Robotics) — Sasolburg, Level 2 only (1 row).
+
+**Evidence and discrepancy handling:**
+- The current Education and Development page names Sasolburg Business Studies Campus and Kroonstad. The official 2026 course-fee summary instead names Sasolburg and Mphohadi. Only the common Sasolburg campus is included; the Kroonstad/Mphohadi difference is documented as requiring institutional confirmation.
+- The 2026 NC(V) registration/fee schedule lists Transport and Logistics at Kroonstad for Levels 2–4. The 2025–26 prospectus describes the earlier Level 2 intake, so the 2026 schedule is used for the level rows but not interpreted as proof of new 2027 intake.
+- The 2026 registration schedule uses “Civil & Engineering Construction”; the 2025–26 prospectus uses “Civil Engineering & Building Construction”. The exact 2026 schedule title is retained in the catalogue.
+- The 2026 course-fee summary shows the IT Programming and Robotics course at Level 2 only. The programme page describes a one-year level structure, but the 2026 summary does not provide Level 3/4 registration rows; those levels were not inferred.
+- The current Office Administration programme webpage has an inconsistent heading/title area; the 2026 NC(V) fee and registration documents confirm the Office Administration qualification and its Sasolburg/Kroonstad campus allocation. The catalogue relies on the official 2026 schedule for that mapping.
+- The Sasolburg site includes both Business Studies and Engineering Studies. The college directory treats this as one top-level campus and preserves that distinction in the campus display name.
+
+**Intake limitation:** These rows are transcribed from 2026 course/registration material. The homepage currently promotes 2027 applications, but this does not prove each listed programme is running in 2027, has a place available, or will admit a particular learner. Every row retains `intakeStatus: 'not_confirmed'`.
+
+**Official sources:**
+- College homepage and current 2027 application notice: https://flaviusmareka.net/
+- About and three-campus description: https://flaviusmareka.net/about-us/
+- Contact and named campus sites: https://flaviusmareka.net/contact-us/
+- Sasolburg Campus: https://flaviusmareka.net/departments/sasolburg-campus/
+- Kroonstad Campus: https://flaviusmareka.net/departments/kroonstad-campus/
+- Mphohadi Campus: https://flaviusmareka.net/departments/mphohadi-campus/
+- Generic Management: https://flaviusmareka.net/generic-management/
+- Office Administration: https://flaviusmareka.net/ncv-office-administration/
+- Education and Development: https://flaviusmareka.net/education-and-development/
+- Engineering & Related Design: https://flaviusmareka.net/engineering-related-design/
+- Electrical Infrastructure Construction: https://flaviusmareka.net/electrical-infrastructure-construction/
+- Information Technology Programming and Robotics: https://flaviusmareka.net/information-technology-programming-and-robotics/
+- 2026 NC(V) Registration Courses and Fees: https://flaviusmareka.net/wp-content/uploads/2025/09/NCV-Registration-course-and-fees-2026.pdf
+- 2026 NC(V) Course Fees and Subjects: https://flaviusmareka.net/wp-content/uploads/2025/09/2026-NCV-COURSE-FEE-LIST-SUMMARY.pdf
+- 2025–26 Prospectus: https://flaviusmareka.net/wp-content/uploads/2025/09/2025-26-Prospectus.pdf
+- DHET TVET links: https://www.dhet.gov.za/SitePages/TVETlinks.aspx?hl=en-ZA
+
+Checked: 12 December 2026.
 
 ## Maluti TVET College — campus and occupational listing addition (12 December 2026)
 
