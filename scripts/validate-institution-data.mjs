@@ -51,7 +51,7 @@ for (const { id, name, website, method, max } of universities) {
   if (!name.trim()) errors.push(`University "${id}" has an empty name`)
   if (!/^https?:\/\//.test(website)) errors.push(`University "${name || id}" has an invalid website`)
   if (!method.trim()) errors.push(`University "${name || id}" has no APS method or pending status`)
-  if (!Number.isFinite(max) || (method === 'pending' ? max !== 0 : max <= 0)) errors.push(`University "${name || id}" has an invalid APS maximum`)
+  if (!Number.isFinite(max) || max < 0 || (method !== 'pending' && max === 0)) errors.push(`University "${name || id}" has an invalid APS maximum`)
 }
 
 for (const { name, province } of colleges) {
