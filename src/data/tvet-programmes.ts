@@ -11766,7 +11766,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     "lastCheckedAt": "2026-12-12",
     "listingStatus": "officially_listed",
     "intakeStatus": "not_confirmed"
-  }
+  },
 
   // South West Gauteng TVET College — 2026 official prospectus catalogue.
   // Campus allocations are transcribed from the prospectus matrices; intake remains unconfirmed.
