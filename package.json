@@ -8,10 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "validate:data": "node scripts/validate-institution-data.mjs && node scripts/validate-tvet-programmes.mjs",
+    "validate:data": "node scripts/validate-institution-data.mjs && node scripts/validate-course-catalogue.mjs && node scripts/validate-tvet-programmes.mjs",
     "validate:tvet": "node scripts/validate-tvet-programmes.mjs",
     "predev": "node scripts/generate-tvet-chunks.mjs",
-    "prebuild": "node scripts/generate-tvet-chunks.mjs"
+    "prebuild": "node scripts/generate-tvet-chunks.mjs",
+    "validate:courses": "node scripts/validate-course-catalogue.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
