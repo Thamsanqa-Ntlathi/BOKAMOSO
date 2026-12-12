@@ -33,7 +33,7 @@ const courses = starts.map((match) => {
     name: readString('name'),
     faculty: readString('faculty'),
     minAps: readNumber('minAps'),
-    needsVerification: /^    needsVerification:\s*true\s*$/m.test(body),
+    needsVerification: /^    needsVerification:\s*true\s*,?\s*$/m.test(body),
     note: readString('note'),
     officialSourceUrl: readString('officialSourceUrl'),
     sourceTitle: readString('sourceTitle'),
