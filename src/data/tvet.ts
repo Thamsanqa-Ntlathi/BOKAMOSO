@@ -534,7 +534,23 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'west-coast-vredendal-campus', name: 'Vredendal Campus', officialSourceUrl: 'https://www.westcoastcollege.co.za/contact-us/contact-info/', verifiedAt: '2026-12-12' },
     ],
   },
-  { id: 'coastal-kzn-tvet-college', name: "Coastal KZN TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
+  {
+    id: 'coastal-kzn-tvet-college',
+    name: "Coastal KZN TVET College",
+    province: "KwaZulu-Natal",
+    website: 'https://www.coastalkzn.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'coastal-kzn-appelsbosch-campus', name: 'Appelsbosch Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_appelsbosch.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-as-salaam-campus', name: 'As-Salaam Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_as_salaam.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-durban-campus', name: 'Durban Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_durban.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-ubuhle-bogu-campus', name: 'Ubuhle Bogu Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_ubuhle_bogu.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-umbumbulu-campus', name: 'Umbumbulu Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_umbumbulu.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-umlazi-bb-campus', name: 'Umlazi-BB Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_umlazi_bb.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-umlazi-v-campus', name: 'Umlazi-V Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_umlazi_v.html', verifiedAt: '2026-12-12' },
+      { id: 'coastal-kzn-swinton-campus', name: 'Swinton Campus', officialSourceUrl: 'https://www.coastalkzn.co.za/campus_swinton.html', verifiedAt: '2026-12-12' }
+    ],
+  },
   {
     id: 'elangeni-tvet-college',
     name: "Elangeni TVET College",
