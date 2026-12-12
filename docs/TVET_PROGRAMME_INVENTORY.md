@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 20 colleges. The live TypeScript catalogue contains 1,694 source-linked listings across 20 institutions after the Benoni NC(V) addition on 12 December 2026. Directory presence is not programme coverage, and the 20-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 21 colleges. The live TypeScript catalogue contains 1,739 source-linked listings across 21 institutions after the King Hintsa expansion on 12 December 2026. Directory presence is not programme coverage, and the 21-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -32,6 +32,29 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Gert Sibande TVET College | Campus-linked catalogue reconciled | 112 records across six campuses and Skills Academy; campus pages support the campus/programme matrix. Historical prospectus wording is retained only where live campus evidence is incomplete; intake remains unconfirmed. |
 | Goldfields TVET College | Initial campus-linked catalogue | 36 records: 30 NC(V) across Welkom and Tosa, plus six Tosa NATED rows. Skills and Innovation Centre and Meloding are not assigned programme rows without sufficient campus-specific evidence. Intake remains unconfirmed. |
 | Nkangala TVET College | Campus-linked catalogue expanded | 114 records, including 36 occupational listings added across CN Mahlangu, Middelburg and Witbank. Campus pages support named offerings and levels; no intake is confirmed. |
+| King Hintsa TVET College | Campus-linked catalogue expanded | 45 listings across five campuses: 39 NC(V) programme/level rows and six NATED rows at Msobomvu. Current campus pages and the 2026 prospectus differ for Dutywa, Willowvale and Msobomvu; each affected listing carries a visible verification caveat. All intakes remain unconfirmed. |
+
+## King Hintsa TVET College — campus-linked catalogue addition (12 December 2026)
+
+**Institution and campus evidence:** The official college site identifies five teaching campuses: Teko, Dutywa, Willowvale, Centane and Msobomvu. The administration centre is not treated as a teaching campus. Each campus is represented with its own official college webpage in the directory.
+
+**Catalogue added:** 45 source-linked records: 39 NC(V) rows (13 programme/campus combinations × Levels 2, 3 and 4) plus six Report 191 / NATED rows (Electrical Engineering and Civil Engineering at N4–N6, Msobomvu). The 2026 prospectus defines NC(V) as three consecutive qualifications at NQF Levels 2, 3 and 4; those levels are represented separately in the catalogue.
+
+**Evidence reconciliation and learner-facing warnings:**
+- The current Dutywa campus page lists Information Technology and Computer Science, Management and Marketing Management. The 2026 prospectus campus matrix lists only Information Technology and Computer Science; the two page-only programme families are retained with an explicit confirmation warning.
+- The current Willowvale campus page lists Finance, Economics and Accounting and Office Administration. The prospectus matrix includes Office Administrator but does not list Finance, Economics and Accounting; the latter is retained with an explicit confirmation warning.
+- The 2026 prospectus lists Electrical (Renewable Energy) and Civil Engineering as NC(V) offerings at Msobomvu. The current Msobomvu campus page instead shows Report 191 Electrical Engineering and Civil Engineering N4–N6. The two NC(V) prospectus entries remain flagged for institutional confirmation; the six NATED level rows are sourced from the current campus page.
+- No learner-facing entry is treated as proof of a 2027 intake. Every row retains `intakeStatus: 'not_confirmed'`.
+
+**Official evidence used:**
+- College campus directory: https://www.khc.edu.za/
+- Teko Campus: https://www.khc.edu.za/campuses/teko-campus/
+- Dutywa Campus: https://www.khc.edu.za/campuses/dutywa-campus/
+- Willowvale Campus: https://www.khc.edu.za/campuses/willowvale-campus/
+- Centane Campus: https://www.khc.edu.za/campuses/centane-campus/
+- Msobomvu Campus: https://www.khc.edu.za/campuses/msobomvu-campus/
+- 2026 Prospectus: https://www.khc.edu.za/wp-content/uploads/2026/09/COLLEGE-PROSPECTUS-2026.pdf
+- NC(V) course descriptions: https://www.khc.edu.za/programmes/national-certificate/
 
 ## Eastcape Midlands TVET College — 2026 source-linked catalogue addition (12 December 2026)
 
