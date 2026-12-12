@@ -34,7 +34,7 @@ const multilineRows = [...programmeSource.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^
       lastCheckedAt: read('lastCheckedAt'),
       listingStatus: read('listingStatus', true),
       intakeStatus: read('intakeStatus', true),
-      availabilityNote: read('availabilityNote'),
+      availabilityNote: body.includes('availabilityNote') ? read('availabilityNote') : undefined,
     }
   })
 
