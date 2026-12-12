@@ -3,7 +3,19 @@ import type { TvetCollege } from '@/types'
 // Public TVET college directory, based on DHET/NSFAS public-college listings.
 // Programme availability varies by campus and intake; confirm with each college.
 export const TVET_COLLEGES: TvetCollege[] = [
-  { id: 'buffalo-city-tvet-college', name: "Buffalo City TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
+  {
+    id: 'buffalo-city-tvet-college',
+    name: "Buffalo City TVET College",
+    province: "Eastern Cape",
+    website: 'https://bccollege.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'buffalo-city-east-london-campus', name: 'East London Campus', officialSourceUrl: 'https://bccollege.co.za/wp-content/uploads/2026/12/Buffalo-City-TVET-College-Prospectus-2026.pdf', verifiedAt: '2026-12-12' },
+      { id: 'buffalo-city-st-marks-campus', name: 'St Marks Campus', officialSourceUrl: 'https://bccollege.co.za/wp-content/uploads/2026/12/Buffalo-City-TVET-College-Prospectus-2026.pdf', verifiedAt: '2026-12-12' },
+      { id: 'buffalo-city-king-street-site', name: 'King Street Site', officialSourceUrl: 'https://bccollege.co.za/wp-content/uploads/2026/12/Buffalo-City-TVET-College-Prospectus-2026.pdf', verifiedAt: '2026-12-12' },
+      { id: 'buffalo-city-john-knox-bokwe-campus', name: 'John Knox Bokwe Campus', officialSourceUrl: 'https://bccollege.co.za/wp-content/uploads/2026/12/Buffalo-City-TVET-College-Prospectus-2026.pdf', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'eastcape-midlands-tvet-college',
     name: "Eastcape Midlands TVET College",
