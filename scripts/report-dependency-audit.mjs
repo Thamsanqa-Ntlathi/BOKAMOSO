@@ -21,7 +21,7 @@ const total = ['info', 'low', 'moderate', 'high', 'critical']
   .reduce((sum, severity) => sum + (counts[severity] ?? 0), 0)
 
 console.log(
-  `Dependency audit summary: ${total} advisories — ${counts.critical ?? 0} critical, ${counts.high ?? 0} high, ${counts.moderate ?? 0} moderate, ${counts.low ?? 0} low, ${counts.info ?? 0} informational.`,
+  `Dependency audit summary: ${total} vulnerable package findings — ${counts.critical ?? 0} critical, ${counts.high ?? 0} high, ${counts.moderate ?? 0} moderate, ${counts.low ?? 0} low, ${counts.info ?? 0} informational.`,
 )
 
 const vulnerabilities = Object.entries(report.vulnerabilities ?? {})
