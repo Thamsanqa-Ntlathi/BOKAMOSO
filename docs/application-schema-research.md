@@ -1,6 +1,6 @@
 # Application Schema Research Log
 
-**Checked:** 6 December 2026  
+**Checked:** 12 December 2026  
 **Purpose:** Record official-source evidence before any institution-specific application schema is added to the production registry.  
 **Rule:** This log is research evidence, not a live application form. A source is not enough to mark a schema verified unless it supports the exact institution, programme, intake year, required fields and required documents.
 
@@ -494,3 +494,36 @@ Official sources:
 - https://goldfieldstvet.edu.za/campuses/skills-and-innovation-centre/
 - https://goldfieldstvet.edu.za/campuses/meloding-satellite-campus/
 - https://goldfieldstvet.edu.za/academic-services/
+
+## Vuselela TVET College — application process and document evidence
+
+**Institution ID:** `vuselela-tvet-college`  
+**Intake:** Not currently open; the College's application page states that no programmes are open for applications.  
+**Research status:** `needs_review` — official general process and document-preparation guidance recorded; no programme/intake-specific schema is verified.
+
+Official sources:
+- All programmes and campus-level offerings: https://vuselelacollege.co.za/programmes
+- College profile and five-campus directory: https://vuselelacollege.co.za/about-us
+- Jouberton Campus: https://vuselelacollege.co.za/jouberton-campus
+- Klerksdorp Campus: https://vuselelacollege.co.za/klerksdorp-campus
+- Matlosana Campus: https://vuselelacollege.co.za/matlosana-campus
+- Potchefstroom Campus: https://vuselelacollege.co.za/potchefstroom-campus
+- Taung Campus: https://vuselelacollege.co.za/taung-campus
+- Official application process and documents: https://vuselelacollege.co.za/how-to-apply
+
+Evidence recorded from the College's current public pages:
+- The programme finder lists 35 programmes across five campus filters: Jouberton, Klerksdorp, Matlosana, Potchefstroom and Taung. The directory and programme data use those five campus identities; the Corporate Centre is not counted as a sixth campus.
+- The programme finder groups offerings into occupational artisan-trade, occupational non-trade, NC(V), learnerships and PLP. Programme entries provide campus and qualification-level details; these source-backed details support the 60 programme/campus rows in the TVET catalogue.
+- The official application page currently labels applications closed and says no programmes are open for applications.
+- The stated process is to select a programme, open its detail page to review entry requirements, campuses and fees, then use the programme page's Apply Now action when applications open.
+- For South African applicants, the page lists a certified South African ID copy, certified latest results, and proof of residence.
+- For foreign applicants, it lists a valid certified passport copy, certified SAQA-approved qualifications, a valid certified study permit, proof of medical cover, and proof of residence.
+- Certified copies must be stamped/signed by a police station or commissioner of oaths and be no older than three months. Documents must be readable PDF scans.
+- The notification form for being told when applications open asks for first name, last name, phone number, optional email and consent. This is an alert/notification request, not the application form.
+
+Why no schema was added:
+- The application window is closed, so the active programme-level form fields and conditional upload rules cannot currently be inspected.
+- The public page directs applicants to programme details for the exact requirements. A common document-preparation list does not prove that every programme/intake uses the same required fields or document conditions.
+- The notification form must not be mistaken for an application form.
+- Keep `VERIFIED_APPLICATION_SCHEMAS` empty for Vuselela until an open programme's actual official application flow is reviewed for an exact academic year, required fields and conditional documents. Do not collect identity numbers, portal passwords, payment details or copies of private documents in BOKAMOSO's local planning notes.
+
