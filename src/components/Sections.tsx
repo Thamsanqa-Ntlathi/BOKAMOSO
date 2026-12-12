@@ -168,6 +168,9 @@ export function TvetSection() {
               <article key={college.name} className="rounded-2xl bg-white/80 p-4 shadow-sm">
                 <h3 className="font-display text-lg font-semibold">{college.name}</h3>
                 <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{college.province}</p>
+                {college.aliases?.length ? (
+                  <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Also listed as: {college.aliases.join(', ')}</p>
+                ) : null}
                 <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
                   {programmes.length} DHET-listed occupational programme{programmes.length === 1 ? '' : 's'} in the 2026 register
                 </p>
