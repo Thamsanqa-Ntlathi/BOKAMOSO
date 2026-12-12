@@ -4,12 +4,15 @@ import { UNIVERSITY_MAP } from '@/data/universities'
 import { matricPassType, computeAps } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
+import UctMbchbChecker from '@/components/UctMbchbChecker'
 
 interface Props {
   profile: LearnerProfile
   selected: string[]
   onChat: () => void
   onEdit: () => void
+  shortlistedProgrammeIds: string[]
+  onToggleShortlist: (programmeId: string) => void
 }
 
 /** Animated count-up for the APS number */
@@ -56,7 +59,7 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
-function MatchCard({ match }: { match: CourseMatch }) {
+function MatchCard({ match, isShortlisted, onToggleShortlist }: { match: CourseMatch; isShortlisted: boolean; onToggleShortlist: (programmeId: string) => void }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
@@ -78,7 +81,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · {match.course.needsVerification
+              ? 'programme-specific selection method not yet modelled'
+              : `needs APS ${match.course.minAps} ${uni.scaleLabel}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -92,6 +97,20 @@ function MatchCard({ match }: { match: CourseMatch }) {
           ›
         </span>
       </button>
+      <div className="px-5 pb-4">
+        <button
+          onClick={() => onToggleShortlist(match.course.id)}
+          aria-pressed={isShortlisted}
+          className="cursor-pointer rounded-full border px-3 py-2 text-xs font-semibold transition-colors"
+          style={{
+            borderColor: isShortlisted ? 'var(--ok-teal-deep)' : 'rgba(0,0,0,0.16)',
+            background: isShortlisted ? 'rgba(71,160,160,0.12)' : 'transparent',
+            color: 'var(--ok-ink)',
+          }}
+        >
+          {isShortlisted ? 'Remove from application shortlist' : 'Add to application shortlist'}
+        </button>
+      </div>
       {open && (
         <div className="animate-rise border-t px-5 pt-4 pb-5" style={{ borderColor: 'rgba(0,0,0,0.07)' }}>
           {match.gaps.length > 0 && (
@@ -105,6 +124,18 @@ function MatchCard({ match }: { match: CourseMatch }) {
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {match.course.officialSourceUrl && (
+            <a
+              href={match.course.officialSourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-xs font-semibold underline"
+              style={{ color: 'var(--ok-teal-deep)' }}
+            >
+              {match.course.sourceTitle || 'Official programme source'}
+              {match.course.lastCheckedAt ? ` · checked ${match.course.lastCheckedAt}` : ''}
+            </a>
           )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -124,9 +155,10 @@ function MatchCard({ match }: { match: CourseMatch }) {
   )
 }
 
-export default function Results({ profile, selected, onChat, onEdit }: Props) {
+export default function Results({ profile, selected, onChat, onEdit, shortlistedProgrammeIds, onToggleShortlist }: Props) {
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const pass = matricPassType(profile)
+  const marksNeedCorrection = pass.type === 'Check subject marks'
   const matchesByUni = useMemo(
     () => new Map(unis.map((u) => [u.id, matchesForUniversity(u, profile)])),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,17 +203,19 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              Indicative six-subject points
+              {marksNeedCorrection ? 'Subject mark validation' : 'Indicative six-subject points'}
             </p>
             <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
-              {pass.aps} / 42 points
+              {marksNeedCorrection ? 'Check entered marks' : `${pass.aps} / 42 points`}
             </p>
           </div>
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            A simple six-subject estimate only — this is not an official NSC pass determination.
-            {totalQualifying > 0
-              ? ` Your marks currently meet the listed minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' No listed minimums met yet — scroll down for other routes, or ask the guide.'}
+            {marksNeedCorrection
+              ? 'At least one entered mark is invalid or a subject appears more than once. Correct the duplicate or out-of-range entries; BOKAMOSO is withholding APS and eligibility results until the marks are valid.'
+              : <>A simple six-subject estimate only — this is not an official NSC pass determination.
+                {totalQualifying > 0
+                  ? ` Your marks currently meet the listed minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+                  : ' No listed minimums met yet — scroll down for other routes, or ask the guide.'}</>}
           </p>
         </div>
 
@@ -198,7 +232,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Add marks'}
+                  {uni.method === 'pending' ? 'Not verified' : marksNeedCorrection ? 'Check marks' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Add marks'}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -209,7 +243,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   {!aps.complete && uni.method !== 'pending' && aps.notes.length > 0 && (
                     <ul className="mt-2 space-y-1 text-xs" style={{ color: 'var(--ok-coral)' }}>
-                      {aps.notes.filter((note) => note.startsWith('Add ')).map((note) => (
+                      {(marksNeedCorrection ? aps.notes : aps.notes.filter((note) => note.startsWith('Add '))).map((note) => (
                         <li key={note}>• {note}</li>
                       ))}
                     </ul>
@@ -238,11 +272,12 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const incomplete = matches.filter((m) => m.status === 'incomplete')
           return (
             <div key={uni.id} className="mt-12">
+              {uni.id === 'uct' && <UctMbchbChecker profile={profile} />}
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your APS: {uni.method === 'pending' ? 'not verified' : marksNeedCorrection ? 'check subject marks' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : 'incomplete'}
                   </span>
                 </h3>
                 <a
@@ -265,7 +300,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="label-caps mt-6">Your marks currently meet the listed minimum for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} isShortlisted={shortlistedProgrammeIds.includes(m.course.id)} onToggleShortlist={onToggleShortlist} />
                     ))}
                   </div>
                 </>
@@ -278,7 +313,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} isShortlisted={shortlistedProgrammeIds.includes(m.course.id)} onToggleShortlist={onToggleShortlist} />
                     ))}
                   </div>
                 </>
@@ -294,7 +329,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {incomplete.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} isShortlisted={shortlistedProgrammeIds.includes(m.course.id)} onToggleShortlist={onToggleShortlist} />
                     ))}
                   </div>
                 </>

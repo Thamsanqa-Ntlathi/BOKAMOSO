@@ -3,8 +3,43 @@ import { ENGLISH, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
+/**
+ * Validate entered marks before scoring. A duplicated subject could otherwise
+ * be counted more than once, while an out-of-range value could be silently
+ * discarded and leave a misleadingly complete score.
+ */
+const profileMarkIssues = (profile: LearnerProfile): string[] => {
+  const subjects = Array.isArray(profile.subjects) ? profile.subjects : []
+  const entered = subjects.filter((subject) => subject && subject.mark !== '')
+  const issues: string[] = []
+  const invalidSubjects = entered
+    .filter((subject) => typeof subject.mark !== 'number' || !Number.isFinite(subject.mark) || subject.mark < 0 || subject.mark > 100)
+    .map((subject) => subjectLabel(subject.subject))
+
+  if (invalidSubjects.length > 0) {
+    issues.push(
+      `Check the mark entered for ${invalidSubjects.join(', ')}. Marks must be valid percentages from 0 to 100; no APS score is shown until this is corrected.`,
+    )
+  }
+
+  const seen = new Set<string>()
+  const duplicates = new Set<string>()
+  for (const subject of entered) {
+    if (typeof subject.mark !== 'number' || !Number.isFinite(subject.mark) || subject.mark < 0 || subject.mark > 100) continue
+    if (seen.has(subject.subject)) duplicates.add(subject.subject)
+    seen.add(subject.subject)
+  }
+  if (duplicates.size > 0) {
+    issues.push(
+      `More than one mark is entered for ${[...duplicates].map(subjectLabel).join(', ')}. Keep one result per subject before calculating APS.`,
+    )
+  }
+
+  return issues
+}
+
 const validMarks = (profile: LearnerProfile): Mark[] =>
-  profile.subjects
+  (Array.isArray(profile.subjects) ? profile.subjects : [])
     .filter(
       (s): s is SubjectMark & { mark: number } =>
         typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
@@ -47,8 +82,19 @@ function baseResult(uni: University): ApsResult {
  * following that university's published method.
  */
 export function computeAps(uni: University, profile: LearnerProfile, requiredSubjects: string[] = []): ApsResult {
-  const marks = validMarks(profile)
   const res = baseResult(uni)
+  if (uni.method === 'pending') {
+    res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you.')
+    return res
+  }
+
+  const markIssues = profileMarkIssues(profile)
+  if (markIssues.length > 0) {
+    res.notes.push(...markIssues)
+    return res
+  }
+
+  const marks = validMarks(profile)
   if (marks.length === 0) {
     res.notes.push('Add your subject marks to see a score.')
     return res
@@ -57,12 +103,6 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
 
   switch (uni.method) {
-    case 'pending': {
-      res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you.')
-      return res
-    }
-
-
 
 
 
@@ -96,28 +136,11 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     }
 
     case 'mut': {
-      // MUT's current official admissions page states best five subjects.
-      // LO is excluded; its published points table starts at 40% (3 points).
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
-      const chosen: Mark[] = []
-      for (const key of requiredSubjects) {
-        const required = pool.find((m) => m.subject === key)
-        if (required && !chosen.includes(required)) chosen.push(required)
-      }
-      for (const m of pool) {
-        if (chosen.length >= 5) break
-        if (!chosen.includes(m)) chosen.push(m)
-      }
-      const mutBand = (pct: number): number =>
-        pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
-      for (const m of chosen.slice(0, 5)) res.counted.push({ subject: m.subject, mark: m.mark, points: mutBand(m.mark) })
-      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      res.complete = chosen.length >= 5
-      if (chosen.length < 5) res.notes.push(`Add ${5 - chosen.length} more eligible subjects at 40% or above for MUT's five-subject score.`)
-      res.notes.push('MUT’s official admissions page uses the best five subjects and excludes Life Orientation. Faculty-specific subject thresholds, entrance tests and selection ranking still apply.')
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation excluded' : isAP(m.subject) ? 'Advanced Programme subject excluded' : m.mark < 40 ? 'Below the minimum scored band (40%)' : 'Outside the best five subjects' })
-      }
+      // MUT's public admissions page confirms a best-five headline and an
+      // 8-point matrix, but does not settle the universal subject pool or
+      // Life Orientation treatment. Programme pages differ, so do not infer
+      // a university-wide formula from one qualification or older rules.
+      res.notes.push('MUT’s general APS method is pending verification. Its admissions page publishes a best-five headline and an 8-point matrix, but the universal subject pool and Life Orientation treatment are not sufficiently clear. No score or eligibility result is displayed; check the exact programme requirements.')
       return res
     }
 
@@ -280,7 +303,9 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       // other subjects; required programme subjects are included in the four.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const english = pool.find((m) => isEnglish(m.subject))
-      const otherLanguage = pool.find((m) => m.subject.endsWith('-hl') || m.subject.endsWith('-fal'))
+      const otherLanguage = english
+        ? pool.find((m) => !isEnglish(m.subject) && (english.subject.endsWith('-hl') ? m.subject.endsWith('-fal') : m.subject.endsWith('-hl')))
+        : undefined
       const chosen: Mark[] = []
       const add = (m: Mark | undefined) => {
         if (m && !chosen.includes(m) && chosen.length < 6) chosen.push(m)
@@ -710,13 +735,18 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 }
 
 /** Best mark the learner has in any of the given subject keys */
-export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefined =>
-  validMarks(profile)
+export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefined => {
+  if (profileMarkIssues(profile).length > 0) return undefined
+  return validMarks(profile)
     .filter((m) => keys.includes(m.subject))
     .sort((a, b) => b.mark - a.mark)[0]
+}
 
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean } {
+  if (profileMarkIssues(profile).length > 0) {
+    return { type: 'Check subject marks', aps: 0, qualifies: false }
+  }
   const marks = validMarks(profile)
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = bestIn(profile, ENGLISH)

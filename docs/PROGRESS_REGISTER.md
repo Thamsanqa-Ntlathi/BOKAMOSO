@@ -1,55 +1,83 @@
 # BOKAMOSO Progress Register
 
-Last repository inspection: 2026-12-06 (Africa/Johannesburg)  
-Working branch: `aps-accuracy-upgrade`  
-Latest repository head: pending next commit (MUT scoring safeguard and APS audit correction)  
-Pull request: [#1 — APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1) (open, draft; not merged)
+Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
+Working branch: `application-automation-foundation`  
+Data snapshot inspected before this progress-register refresh: `d330e668284767ec5b5029fb6f547fd0a3e2b1df`.  
+Production branch: `main`  
+PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
+PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
+
+## Verified repository coverage
+
+| Area | Current checked state | Limitation |
+|---|---:|---|
+| Public universities | 26 | Directory complete; programme-level admission requirements incomplete |
+| Public TVET colleges | 50 | Directory complete; programme-level coverage partial |
+| General university APS methods | 24 configured; 2 pending | MUT and UMP general scores intentionally withheld |
+| University course catalogue | 102 records across 11 universities | Indicative discovery catalogue, not a completed verified national registry |
+| University course records held for verification | 29 | Must remain incomplete until exact programme evidence is sufficient |
+| TVET programme catalogue | 2,127 listings across 31 colleges | 19 colleges have no programme-level rows in the catalogue |
+| TVET NC(V) listings | 1,197 | Published programme rows; intake unconfirmed |
+| TVET NATED listings | 702 | Published programme rows; some are historical/phase-out records with caveats |
+| TVET occupational listings | 228 | Published programme rows; only source-backed campus/level rows added |
+| Exact programme/intake application schemas | 0 verified | Registry intentionally empty pending exact official field/document rules |
+| Portal submission integrations | 0 | Not implemented |
+
+All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a vacancy list, open-intake confirmation, learner-eligibility result or admission offer.
+
+## Recent completed work
+
+### TVET catalogue and performance
+- Expanded official-source programme coverage to 31 colleges and 2,127 rows; 19 directory colleges remain without programme-level rows.
+- Added 45 King Hintsa programme records and 62 Ikhala programme records with campus-specific source notes and discrepancy warnings.
+- Added Maluti TVET College's eight academic campuses from its current college site and the DHET institution register.
+- Verified Flavius Mareka's three active campuses and added 25 source-linked NC(V) rows across Generic Management, Office Administration, Civil & Engineering Construction, Education and Development, Transport and Logistics, Engineering & Related Design, Electrical Infrastructure & Construction, and IT Programming and Robotics. The course-to-campus discrepancies for Education and Development, dated Transport level records, and Civil programme naming are explicitly documented; Mphohadi is included as a college campus but no NC(V) rows are assigned to it pending clearer campus evidence.
+- Added four Maluti occupational listings with explicit NQF level and campus mappings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong).
+- Did not infer Maluti NC(V) campus assignments from broad programme-family pages or historical mappings; exact current campus/course mapping remains outstanding. All four occupational rows remain intake-unconfirmed.
+- Added 100 Orbit TVET College programme/campus/level rows from its official 2026/2027 prospectus: 48 NC(V), 42 NATED and 10 occupational. NATED engineering entries with no new enrolments from 2027 and occupational options without a clear NQF level were excluded.
+- Added 36 Taletso NC(V) programme/campus/level rows from its official programme page, using only Active and New 2027 badges. Phasing-out NATED entries and QCTO occupational options without a stated NQF level were excluded.
+- Added 60 Vuselela TVET College campus/programme listings: 27 NC(V) rows at Levels 2–4 and 33 occupational records at NQF Levels 4/5, mapped to five official campuses. The College's live site says applications are closed; all catalogue intake flags remain unconfirmed, and learnerships are excluded rather than misclassified.
+- Verified Westcol's five official campuses and added four source-linked occupational listings: Electrician NQF 4 at Carletonville and Krugersdorp West, Welder NQF 4 at Randfontein, and Chef NQF 5 at Randfontein. Ambiguous Hairdressing classification and the Fitter and Turner “NFQ” typo were held out; broader campus-by-programme coverage remains outstanding.
+- Motheo programme research was deliberately held at a campus/evidence review: official Motheo pages identify eight entries on the Campuses page but a nine-campus count on the Profile/homepage (including a Centre for Entrepreneurship and Rapid Incubator). The directory is marked `needs_review`. DHET's 2026 occupational list confirms Motheo as a participating provider for numerous qualifications, but it does not supply Motheo-specific campus mappings; no programme rows were inferred.
+- Replaced the single 778.13 kB TVET catalogue chunk with 31 college-specific lazy chunks generated at build time. Each college's catalogue remains separate from a confirmed current intake.
+- Added safety checks to the generator so it fails rather than emit partial college files if it cannot parse all source rows or detects duplicate IDs.
+- Added consistency checks so README and inventory totals cannot silently drift from the actual catalogue.
+
+### University programme and APS safeguards
+- Added two official-source-backed MUT Management Sciences discovery records: National Diploma: Office Management & Technology and National Diploma: Public Administration.
+- Both MUT records remain `needsVerification: true`; no MUT APS or eligibility result is calculated while the university-wide subject pool and Life Orientation treatment remain unresolved.
+- Updated MUT and UMP notes and the APS audit. UMP's seven-subject structure is supported by the 2026 Almanac, while the Life Orientation halving rule is confined to BEd Foundation Phase and must not be generalised.
+- Added per-course source URL, title and last-checked metadata and displayed those sources on programme cards.
+- The university course catalogue remains indicative. The canonical source-verified institution/programme/intake registry is still empty.
+
+### Application workflow research and safeguards
+- Recorded Vuselela's official application process and document-preparation requirements in `docs/application-schema-research.md`: South African and foreign applicant document groups, certification/PDF rules, and the programme-page-to-Apply-Now flow.
+- The Vuselela application page currently reports applications closed. Its notification form is not treated as an application form, and no programme/intake schema was added because the active application fields and conditional upload rules cannot yet be reviewed. The verified schema registry remains at zero.
+
+### Quality assurance and workflow maintenance
+- Standard data validation now runs three suites: institution directory (including APS method/switch-case/max/pending guards), university course catalogue and TVET programme catalogue.
+- Course validation checks unique IDs, institution references, course fields, explicit reasons for verification holds, source metadata and documentation totals.
+- TVET validation checks programme row parsing, unique IDs, campus/institution references, qualification details, provenance and intake status.
+- Upgraded validation and deployment workflows to Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`.
+- Latest successful national-data/lint/type-check/build run before this documentation refresh: [GitHub Actions run #48984796889](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48984796889). It passed the expanded TVET parser and data checks, including README and inventory qualification-type reconciliation, together with institution/course validation, APS and matching regression tests, lint, TypeScript and production build.
 
 ## Priority queue
 
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
-| 1 | University APS methods | In progress; the current audit tracks 26 universities with a mix of verified general methods and pending methods; programme-level audit remains incomplete | The 26-university register now records current general-method evidence and caveats. MUT's general page confirms best five and the points matrix, but does not settle LO treatment across programmes; numeric calculator is disabled pending confirmation. UMP's seven-subject formula with LO halved is verified for BEd Foundation Phase only; university-wide method remains pending. These safeguards are now reflected in the calculator directory and audit. Next: continue university programme-level requirement verification |
-| 2 | TVET programme coverage | Directory contains 50 college entries; official-source programme inventory covers seven Limpopo colleges and initial programme discovery across all eight Gauteng colleges; Gauteng campus/intake QA is now underway | CJC programme-to-campus catalogue and Westcol's programme-specific admission policy are captured. Further QA added EEC's dated 2020 admission policy (historical; revalidation required), EWC's programme-level campus/duration/level catalogue, SWGC's Council admissions policy and detailed entry rules, plus refreshed TNC/TSC/Sedibeng intake and subject rules. Continue remaining Gauteng campus/intake reconciliation and resolve Limpopo evidence gaps |
-| 3 | University programme requirements | Course data exists; full institution-specific requirements are not yet complete | Work through all 26 universities, recording programme, campus, subjects, selection rules, intake year and sources |
-| 4 | Release quality | PR #1 currently has 21 changed files. Latest fully validated PR head `2258e3211c0b833dcf56cfa40640ec7483011754` passed push run #195 and pull-request run #196; later QA commits pending | Check the Letaba documentation commit's push and pull-request Actions runs; require both to pass on the current head |
+| 1 | APS verification | 24 general methods configured; MUT and UMP pending; programme-level checks incomplete | Finish programme-specific verification, then add calculation boundary/edge-case tests before enabling either pending calculator |
+| 2 | TVET programme coverage | 2,127 listings across 31 colleges; 19 directory entries still have no programme rows | Prioritise the 19 remaining gaps using current college pages and prospectuses; preserve campus-level source evidence and NATED/NC(V) transition caveats |
+| 3 | University programme requirements | 102 indicative records across 11 universities; 29 held incomplete | Expand exact source-backed programmes across the remaining universities, resolve current verification flags and populate canonical programme registry only where evidence meets the verification contract |
+| 4 | Application preparation/automation | Workflow models exist; 0 verified schemas and 0 portal integrations | Verify exact programme/intake forms and documents; do not build portal submission without an institution-permitted route and explicit learner approval |
+| 5 | Release quality | CI validation, lint and build pass; per-college loading implemented | Browser interaction and accessibility smoke tests, inspect dependency advisories, then request human review of PRs |
 
-## Current verified repository facts
-- Repository: `Thamsanqa-Ntlathi/BOKAMOSO`
-- Default branch: `main`
-- Working branch: `aps-accuracy-upgrade`
-- PR #1 is open and draft; it has not been merged.
-- Commit `5e307a990e40c4ec454322c337407ec99c041516` passed push run #163 and PR run #164. UP audit update `bd9892ddf3dd8bd1be57bc9e60c6c3db7f5c4a79` passed runs #167–168. DUT implementation commits `0a579ebd2f65a26c65de31b1584654c1f1ff2755` and `6f1ec5d6123b90f685e6099326afb9465e9ffb25` passed push runs #169–170. The latest inspected head `1739cb044eb2ea72b157b7ad729044d429ffe47d` passed push run #213 and pull-request run #214. A follow-up MUT scoring safeguard is being committed and requires its own CI checks.
-- The repository has a GitHub Actions validation workflow triggered by pushes to the working branch and pull requests targeting `main`. It runs data validation, lint, and build.
-- The current TVET file contains 50 directory entries, but programme-level availability is not yet comprehensively verified. Use `APS_AUDIT.md` as the current institution-by-institution APS evidence register. UMP's seven-subject / half-LO calculation is confirmed for BEd Foundation Phase only, not as a universal formula. MUT remains calculator-disabled pending explicit confirmation of its general subject pool and LO treatment.
-
-## TVET programme research — first batch
-
-Created [`docs/TVET_PROGRAMME_INVENTORY.md`](TVET_PROGRAMME_INVENTORY.md) with official-source programme discovery for seven Limpopo colleges and the full Gauteng batch: Tshwane North, Tshwane South, Ekurhuleni East, Ekurhuleni West, Sedibeng, South West Gauteng, Central Johannesburg and Western (Westcol). Mopani has a current 2026/2027 prospectus with campus-level NC(V), NATED and occupational lists. The Limpopo records remain partial where current campus/intake detail is missing. All eight Gauteng records have initial evidence but remain partial pending campus/intake verification. Tshwane South and South West Gauteng have NATED phase-out/transition notices that must be reflected in matching. Lephalale's DHET identity/campus details are confirmed; its official 2026 social post supplies a historical programme lead, but current intake verification remains pending. Letaba's official site confirms four campuses and programme-family counts (8 NC(V), 10 NATED). Its production course-detail page exposes a Business Management NATED entry rule (Grade 12 in relevant field with APS 24, or relevant NC(V) L4, or N4 Introductory Certificate); this is course-specific, not college-wide. A richer catalogue exists on a dev subdomain, but is flagged as preview-only pending college confirmation. DHET's 2026 occupational list includes Letaba for Bricklayer, with no campus mapping. No programme is marked as currently open for a 2027 intake solely from a general catalogue.
-
-## Research batch register
-
-Add one row per batch. Never mark a whole institution complete when only one programme has been checked.
-
-| Date checked | Institution | Programme / method | Intake year | Status | Official source | Reviewer notes |
-|---|---|---|---|---|---|---|
-| 2026-12-06 | University of Pretoria | General 2027 APS method | 2027 | Verified | UP 2027 faculty admission regulations | Six recognised 20-credit subjects; LO excluded; NSC 1–7 scale; max 42. Programme audit remains incomplete. |
-| 2026-12-06 | Lephalale TVET College | 2026 programme discovery | 2026 | Partially verified | DHET institutional register; college's official 2026 LinkedIn intake notice | Two campuses verified by DHET. Official college post lists NC(V) Office Administration, Hospitality, Engineering and Related Design (Fitting and Fabrication), Electrical Infrastructure Construction, and Report 191 N4 Electrical/Mechanical Engineering. Historical 2026 evidence only; no current 2027 availability inferred. |
-| 2026-12-06 | Letaba TVET College | Programme-family, Business Management entry rule and occupational participation | 2026 | Partially verified | Official Letaba NC(V)/NATED pages, Business Management course detail and DHET 2026 occupational qualifications list | Four campuses and advertised counts of eight NC(V)/ten NATED courses confirmed. Production site exposes one NATED Business Management rule: Grade 12 in relevant field with APS 24, relevant NC(V) L4 or N4 Introductory Certificate. Development-subdomain catalogue is preview-only pending confirmation. DHET 2026 list includes Letaba for Bricklayer; campus/intake not specified. |
-
-## Status definitions
-- **Verified** — all required fields supported by a current official source and passed validation.
-- **Partially verified** — some fields supported; at least one required field remains unconfirmed.
-- **Pending** — not yet researched or no adequate official source found.
-- **Conflicting** — official sources disagree; do not publish as confirmed.
-- **Blocked** — requires a decision, permission, or missing input.
+## Current limitations and release gate
+- The in-app Guide remains rule-based, not a connected live-research LLM.
+- Application drafts and shortlists are local browser data; there is no secure server-side account/document storage.
+- No institution-specific application schema is verified, and no portal submission integration exists.
+- Browser-level testing of lazy chunk loading, retry states, mobile behaviour and application shortlist flows remains outstanding.
+- Dependency advisories need package-by-package review; do not run a blanket `npm audit fix`.
+- Do not merge either draft PR, deploy to `main`, or describe BOKAMOSO as production-complete without user approval and evidence that all release gates passed.
 
 ## Reporting rule
-Only changes since the previous checkpoint count as **new**. Include commit SHA and current CI result in each report.
-
-
-## APS verification update — 6 December 2026
-
-- **MUT:** current general admissions page confirms best five subjects and the 8-point matrix, but does not explicitly establish Life Orientation treatment for all programmes. Some programme-specific pages contain their own LO exclusions and older general rules differ on subject count. Numeric calculator disabled pending direct institutional confirmation; no universal rule inferred.
-- **UMP:** the seven-prescribed-subject calculation with Life Orientation halved is confirmed for BEd Foundation Phase only. General university-wide formula remains pending.
-- Latest validation checkpoint before this safeguard: commit `1739cb044eb2ea72b157b7ad729044d429ffe47d`, push run #213 passed and PR run #214 passed. Follow-up changes must pass both checks before release.
+Only changes since the previous checkpoint count as new. Report exact commit SHAs and CI run links, distinguish catalogue listings from confirmed intake, and never state that a build or test passed for a commit unless the exact commit has a successful run.

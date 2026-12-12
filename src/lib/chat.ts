@@ -45,8 +45,9 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   }
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
-    const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    const flag = m.status === 'qualify' ? '✓' : m.status === 'close' ? '~' : 'i'
+    const status = m.status === 'qualify' ? 'published minimums currently met' : m.status === 'close' ? 'close to the published minimum' : 'requirements or source verification incomplete'
+    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel}; ${status})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
@@ -84,21 +85,33 @@ function improveTips(ctx: ChatContext, input: string): string {
 
 function alternatives(input: string, ctx: ChatContext): string {
   const field = FIELD_WORDS.find((f) => input.includes(f)) ?? ''
-  const alts = findAlternatives(field || 'engineering', ctx.profile, ctx.selectedUnis, 4)
+  const familyAliases: Record<string, string> = {
+    engineering: 'engineer',
+    nursing: 'nurse',
+    accounting: 'account',
+    chartered: 'ca',
+    'computer': 'computer',
+    'software': 'software',
+    'information technology': 'computer',
+    'doctor': 'doctor',
+    medicine: 'medicine',
+  }
+  const family = familyAliases[field] ?? field
+  const alts = field ? findAlternatives(family, ctx.profile, ctx.selectedUnis, 4) : []
 
   const encouragement =
-    'Missing one course’s minimum does not close your future — it reroutes it. Here are routes that keep the same door open or open a neighbouring one:\n'
+    'Missing one course’s minimum does not close your future — it may mean comparing a different route. The options below are planning leads, not admission offers:\n'
 
   if (alts.length > 0) {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
-      const flag = m.status === 'qualify' ? '✓ you already qualify' : '~ within reach'
+      const flag = m.status === 'qualify' ? '✓ published minimums currently met' : m.status === 'close' ? '~ close to the published minimum' : 'i requirements/source verification incomplete'
       return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (
       encouragement +
       lines.join('\n') +
-      '\n\nYou can also upgrade: rewrite subjects through a registered provider to raise your APS for the next intake, or start a diploma/extended degree and transfer into the degree later. Ask me about TVET routes too.'
+      '\n\nYou can also investigate subject upgrades, extended programmes or diplomas. Transfer routes are institution- and programme-specific, so confirm articulation rules before relying on them. Ask me about TVET routes too.'
     )
   }
   return (
@@ -125,31 +138,31 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
       role: 'assistant',
       text:
         'TVET colleges are a practical post-school route, not a lesser option. South Africa has 50 public TVET colleges. Common routes include NC(V), NATED/Report 191 and occupational programmes. Entry requirements differ by programme and level. To choose well, compare the field you want, the campus you can attend, the exact subject and mark requirements, application dates and NSFAS eligibility. A TVET programme does not use university APS. Tell me your province and the field you like, and I can help you narrow down what to investigate.\n\nThe main routes are:\n' +
-        '• NC(V) levels 2–4 (equivalent to NQF 2–4) — entry from Grade 9 or 12\n' +
-        '• N4–N6 diplomas in engineering studies, IT, business and hospitality\n' +
-        '• Apprenticeships and artisan trades (electricians, welders, fitters, plumbers) with real earning power\n' +
-        'Many diplomas ladder into university degrees later. TVET prospectus matching is still being built — for now, look up your nearest public TVET college (e.g. Tshwane South, False Bay, eThekwini, Majuba or Lovedale) and check their NC(V) offerings.',
+        '• NC(V) is offered at Levels 2–4; the entry level depends on the college and programme.\n' +
+        '• NATED/Report 191 and occupational qualifications have their own entry rules, levels and phase-out or intake conditions.\n' +
+        '• Artisan pathways may involve occupational training, workplace experience and trade testing.\n' +
+        'BOKAMOSO has a growing source-linked TVET catalogue, but not every college or intake is covered yet. Check the exact campus and current prospectus before applying.',
     }
 
   if (has(input, ['nsfas', 'bursary', 'bursaries', 'fund', 'money', 'loan', 'fees', 'afford']))
     return {
       role: 'assistant',
       text:
-        'Money should never be the reason you don’t apply. In South Africa:\n' +
-        '• NSFAS funds tuition, accommodation and a living allowance for eligible students at public universities and TVET colleges — apply at nsfas.org.za as soon as applications open.\n' +
-        '• Universities award their own merit bursaries, often automatically from your marks.\n' +
-        '• Check the Sector Education and Training Authorities (SETAs) for learnerships in your field.',
+        'Funding rules and application windows can change. Check NSFAS and the institution’s official funding pages for the current cycle:\n' +
+        '• NSFAS eligibility, allowances and required documents depend on the current rules and your circumstances.\n' +
+        '• Universities, SETAs, employers and private organisations may offer bursaries or learnerships with separate criteria.\n' +
+        '• Never pay an unofficial person who promises to secure funding or admission.',
     }
 
   if (has(input, ['apply', 'application', 'deadline', 'when do', 'open', 'closing']))
     return {
       role: 'assistant',
       text:
-        'Timing matters more than most families realise:\n' +
-        '• Universities make provisional offers on your final Grade 11 results — apply during Grade 11, not after matric.\n' +
-        '• Most universities open applications around April–June and close between June and September; medicine and health sciences close earlier.\n' +
-        '• You can apply to several universities through their own portals — application fees are roughly R100–R300 each (waived for NSFAS applicants at some).\n' +
-        '• Write the NBTs early if your universities ask for them.',
+        'Application timing is institution-, programme- and intake-specific. Use the current official admissions page as the source of truth:\n' +
+        '• Some programmes close earlier than the general institutional deadline.\n' +
+        '• Fees, required documents and application steps differ; confirm them before paying or submitting.\n' +
+        '• Some institutions consider Grade 11 results for provisional decisions, but this is not a universal rule.\n' +
+        '• Write the NBTs only when your chosen institution or programme requires them, and check the current booking guidance.',
     }
 
   if (has(input, ['nbt']))
@@ -173,7 +186,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     const strongText = strong.length ? strong.map((m) => `${m.subject.replaceAll('-', ' ')} (${m.mark}%)`).join(', ') : 'no marks entered yet'
     return {
       role: 'assistant',
-      text: `You do not need to choose your whole future in one moment. Let's narrow it down using evidence.\\n\\nYour interests: ${interests}.\\nYour strongest entered subjects: ${strongText}.\\n\\nA useful starting point is to compare three things: what you enjoy, what subjects you are strongest in, and what kind of work you can imagine doing. Explore 2–3 fields before choosing a qualification.\\n\\nI can help compare options, but I will explain the trade-offs rather than decide your future for you. Ask me about a field (for example engineering, health, business, teaching or ICT), or tell me what you enjoy doing.`,
+      text: `You do not need to choose your whole future in one moment. Let's narrow it down using evidence.\n\nYour interests: ${interests}.\nYour strongest entered subjects: ${strongText}.\n\nA useful starting point is to compare three things: what you enjoy, what subjects you are strongest in, and what kind of work you can imagine doing. Explore 2–3 fields before choosing a qualification.\n\nI can help compare options, but I will explain the trade-offs rather than decide your future for you. Ask me about a field (for example engineering, health, business, teaching or ICT), or tell me what you enjoy doing.`,
       chips: ['What do my marks suggest?', 'Explore engineering careers', 'Explore ICT careers', 'What can I study?'],
     }
   }
@@ -181,19 +194,19 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
   if (has(input, ['electrical engineering', 'mechanical engineering', 'civil engineering'])) {
     const matches = findAlternatives('engineer', ctx.profile, ctx.selectedUnis, 6)
     const lines = matches.length
-      ? matches.map((m) => `• ${m.course.name} — ${UNIVERSITY_MAP[m.course.uni].short}: ${m.status === 'qualify' ? 'published minimums currently met' : 'close to the published minimum'}`)
+      ? matches.map((m) => `• ${m.course.name} — ${UNIVERSITY_MAP[m.course.uni].short}: ${m.status === 'qualify' ? 'published minimums currently met' : m.status === 'close' ? 'close to the published minimum' : 'requirements/source verification incomplete'}`)
       : ['• Compare university engineering degrees with engineering diplomas and TVET engineering studies. The entry requirements and qualification outcomes are different, so check the exact route before deciding.']
     return {
       role: 'assistant',
-      text: `Engineering has several branches, and one missed requirement does not mean every engineering route is closed.\\n\\nBased on the institutions currently selected: \\n${lines.join('\\n')}\\n\\nNext steps: check whether the programme requires pure Mathematics and Physical Sciences; compare degree, diploma and TVET routes; and identify the exact mark gap. If you share the specific institution and course, I can help interpret its requirements.`,
+      text: `Engineering has several branches, and one missed requirement does not mean every engineering route is closed.\n\nBased on the institutions currently selected: \n${lines.join('\n')}\n\nNext steps: check whether the programme requires pure Mathematics and Physical Sciences; compare degree, diploma and TVET routes; and identify the exact mark gap. If you share the specific institution and course, I can help interpret its requirements.`,
       chips: ['What do I qualify for?', 'Tell me about TVET engineering', 'How can I improve my marks?'],
     }
   }
 
   if (has(input, ['what do my marks suggest', 'strongest subjects', 'my strengths'])) {
     const marks = ctx.profile.subjects.filter((s) => typeof s.mark === 'number').sort((a, b) => Number(b.mark) - Number(a.mark))
-    const summary = marks.length ? marks.slice(0, 4).map((m) => `${m.subject.replaceAll('-', ' ')}: ${m.mark}%`).join('\\n') : 'You have not entered marks yet.'
-    return { role: 'assistant', text: `Your strongest entered subjects are:\\n${summary}\\n\\nStrong marks can help identify fields to explore, but they do not determine what you are capable of. Course prerequisites still matter.`, chips: ['What can I study?', 'Help me choose a career'] }
+    const summary = marks.length ? marks.slice(0, 4).map((m) => `${m.subject.replaceAll('-', ' ')}: ${m.mark}%`).join('\n') : 'You have not entered marks yet.'
+    return { role: 'assistant', text: `Your strongest entered subjects are:\n${summary}\n\nStrong marks can help identify fields to explore, but they do not determine what you are capable of. Course prerequisites still matter.`, chips: ['What can I study?', 'Help me choose a career'] }
   }
 
   if (has(input, ['qualify', 'options', 'what can i study', 'what can i do', 'matches', 'stand', 'eligible', 'courses for me']))

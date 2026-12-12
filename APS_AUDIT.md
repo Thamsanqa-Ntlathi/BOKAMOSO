@@ -31,7 +31,7 @@ A university is not considered verified merely because a general APS formula is 
 | Cape Peninsula University of Technology (CPUT) | Three qualification-dependent percentage methods; LO excluded | 2027 methods 1–3 verified; exact method must be assigned per programme | Not complete |
 | Central University of Technology (CUT) | Best six on 0–8 scale plus one LO point | General NSC score verified; programme requirements and selection remain separate | Not complete |
 | Durban University of Technology (DUT) | Six best NSC subjects; 1–7 scale; LO excluded | 2027 general method verified against official Study Opportunities prospectus (May 2026) | Not complete |
-| Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
+| Mangosuthu University of Technology (MUT) | Pending — best-five headline and 8-point bands verified; universal subject pool/LO treatment unresolved | Partial evidence; do not enable general numeric score | Not complete |
 | Nelson Mandela University (NMU) | Six-subject Applicant Score; percentage sum, LO excluded | 2027 general AS formula verified; conditional quintile bonus not yet captured in learner profile | Not complete |
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
 | Sefako Makgatho Health Sciences University (SMU) | School-specific NSC points; 8-point conversion; LO included in several programme totals | General conversion and programme examples checked; programme audit remains incomplete | Not complete |
@@ -41,7 +41,7 @@ A university is not considered verified merely because a general APS formula is 
 | University of the Free State (UFS) | Six academic subjects; 8-point top band; LO adds one point from 60% | 2027 AP formula verified; programme-specific requirements and merit selection remain separate | Not complete |
 | University of Fort Hare (UFH) | Six academic subjects on 0–8 scale plus LO capped at 4 | 2027 general method verified against UFH admissions calculator and Study Guide | Not complete |
 | University of Limpopo (UL) | Six recognised 20-credit subjects on the 1–7 scale; LO excluded | 2027 base APS formula verified; programme-specific subject rules remain separate | Not complete |
-| University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
+| University of Mpumalanga (UMP) | Pending — seven prescribed NSC subjects confirmed; LO weighting not established university-wide | BEd Foundation Phase alone halves LO points; do not generalise | Not complete |
 | University of Venda (UNIVEN) | Up to seven subjects; percentage divided by 10; LO excluded | 2027 prospectus general formula verified; programme audit remains incomplete | Not complete |
 | University of Zululand (UNIZULU) | Best six subjects on 0–8 scale; LO excluded | 2027 general method verified against official undergraduate brochure and applying guide | Not complete |
 | Vaal University of Technology (VUT) | Up to six subjects; LO excluded; 3–8 points from 40% | 2027 programme tables verified; general score implementation provisional below 40% | Not complete |
@@ -454,17 +454,34 @@ Sources:
 
 ### Mangosuthu University of Technology (MUT)
 
-**General method configured from the current official admissions page; programme-level audit remains incomplete.**
+**Status: general numeric calculator remains pending; best-five headline and points matrix are verified.**
 
-MUT's current official admissions page states that its points aggregate is calculated from the best five subjects and publishes the NSC point table: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. Life Orientation is excluded from the five-subject aggregate in the current 2027 admissions guidance and CAO 2027 programme information. The 2026 first-year prospectus contains older/conflicting six-subject wording, so the current admissions page and current CAO 2027 programme data are used for the 2027 implementation. Scores below 40% are treated as uncounted, consistent with the published points table and programme selection rules.
+The current official MUT admissions page states that faculty point aggregates use the best five subjects and publishes the NSC matrix: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. It also requires a diploma pass, at least five Level 4 subjects for diploma study, English at Level 4 and programme-specific subject combinations. The page does not clearly define the universal five-subject pool or state the Life Orientation treatment for every qualification.
+
+The CAO 2027 entry for Diploma in Office Management & Technology explicitly excludes Life Orientation from that programme's additional subject requirements and selection notes. That is evidence for the named programme, not proof that every MUT faculty applies an identical rule. MUT's 2026 first-year prospectus also contains programme-specific six-subject wording, including explicit LO exclusions on selected qualifications. These sources do not justify turning one programme's rule into a universal score. BOKAMOSO therefore keeps MUT's institution-wide numeric calculator disabled until the university clarifies the general subject pool and LO treatment. Programme-specific overrides can be applied only to an exact qualification and intake.
 
 Sources:
 - [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
-- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
 - [MUT — Apply and programme requirements](https://www.mut.ac.za/prospective-students/apply/)
+- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
+- [MUT First-Year Prospectus 2026](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf)
 
-Checked: 6 December 2026.
+Checked: 12 December 2026.
 
+
+## MUT Management Sciences programme discovery entries — 12 December 2026
+
+Two exact programme records have been added to the indicative course catalogue from the current official Management Sciences page. Both are deliberately marked `needsVerification: true`, and the MUT calculator remains pending:
+- **National Diploma: Office Management & Technology** — the faculty page lists English Home Language Level 3 or First Additional Language Level 4, any other five accredited subjects, and a 25-point minimum. A pass in typing or Computer Studies is an added advantage.
+- **National Diploma: Public Administration** — the faculty page lists English Home Language Level 3 or First Additional Language Level 4, any other five accredited subjects, and a 25-point minimum.
+
+The source page supplies programme-specific entry information and CAO codes (MN-M-OT3 and MN-M-PA3), but it does not publish a complete programme-year selection rule, nor does it settle the university-wide general subject pool and Life Orientation weighting. The application data therefore shows these as programme discovery leads only. The match engine must continue to return **More information needed**; it must not calculate MUT points or issue an eligibility result.
+
+Official source:
+- [MUT — Study Management Sciences](https://www.mut.ac.za/prospective-students/study-at-mut/study-management-sciences/) — current programme table and career descriptions.
+- [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) — best-five-subject headline, 8-point bands and general selection caveats.
+
+Checked: 12 December 2026.
 
 ## UNIVEN 2027 programme catalogue — initial verified entries
 
@@ -576,16 +593,132 @@ Official 2027 source: the DUT Study Opportunities 2027 prospectus, published May
 Source: [DUT Study Opportunities 2027, page 1](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf)
 
 
-## UMP general APS rule — programme-specific limitation reaffirmed
+## UMP general APS rule — seven-subject structure verified; scoring weight remains programme-dependent
 
-The 2026 UMP Almanac describes the NSC's seven-subject structure and says APS is based on the prescribed subjects for the qualification. The rule that the seven prescribed subjects are counted and Life Orientation is halved is explicitly published for BEd Foundation Phase. This does not establish that every UMP qualification uses that same LO weighting or prescribed subject set. Keep the university-wide UMP calculator pending until the general 2027 rule is confirmed; implement programme-specific exceptions only against the official qualification page or prospectus.
+The official 2026 UMP Almanac (General Rule G.2.2, printed page 97) states that the seven NSC subjects are prescribed by programme. The four compulsory subjects include Life Orientation, Mathematics or Mathematical Literacy, and two languages (one must be English); the remaining three subjects are electives, subject to each qualification's requirements. The Almanac says admission uses the subjects taken and their achievement levels to calculate APS, but its general rule does not specify one universal Life Orientation points weight.
+
+The official BEd Foundation Phase admissions page makes a programme-specific rule explicit: use the prescribed seven subjects, divide the Life Orientation achievement rating by two, and where more than three electives were taken, count the four compulsory subjects plus the best three electives. This is valid evidence for BEd Foundation Phase only. It must not be generalised to all UMP programmes.
+
+BOKAMOSO therefore keeps the university-wide UMP calculator disabled. Programme-level logic can be added only when the exact qualification's current official page or prospectus establishes its full points scale, subject set and any LO weighting.
+
+The official UMP 2027 online-application page states that undergraduate applications opened on 1 June 2026 and closed on 30 November 2026. That undergraduate deadline had passed by this audit date; do not imply that the 2027 undergraduate application window is still open.
 
 Official sources:
 - [UMP 2026 Almanac](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US)
-- [UMP BEd Foundation Phase admission requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching.aspx)
+- [UMP BEd Foundation Phase admission requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching)
+- [UMP 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications)
 
-Checked: 6 December 2026.
+Checked: 12 December 2026.
 
+
+## UMP programme-specific scoring clarification — BEd Foundation Phase (12 December 2026)
+
+A fresh check of UMP's current official programme page confirms a qualification-specific rule that should not be generalised to the university's other degrees and diplomas:
+
+- The BEd Foundation Phase page says to use the prescribed seven NSC subjects.
+- Life Orientation's achievement rating is divided by two in this programme's APS calculation.
+- Where a learner has more than the minimum three electives, the four compulsory subjects and the three best electives are used.
+- The page publishes a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
+- Its subject table lists minimum levels for the language of teaching and learning, another recognised language, Life Orientation, and Mathematics or Mathematical Literacy. The visible table should be checked directly when encoding each individual subject condition; do not infer that meeting the APS alone is sufficient.
+- UMP states that minimum statutory entry requirements do not guarantee admission.
+
+**Implementation decision:** keep UMP's university-wide calculator disabled. This page supports a BEd Foundation Phase-specific scoring exception only. It does not establish a universal UMP Life Orientation weighting or subject-selection rule for other qualifications. The programme page is live and current at the time checked, but it does not explicitly identify itself as a 2027 prospectus; treat the programme rule as official published evidence requiring an academic-year confirmation before attaching it to a 2027 eligibility decision.
+
+Official sources:
+- [UMP — Bachelor of Education in Foundation Phase Teaching](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching)
+- [UMP — 2026 Almanac and General Rules](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US) (general NSC structure; 2026 document, not a substitute for 2027 programme rules)
+- [UMP — 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications)
+
+Checked: 12 December 2026. No general UMP APS method enabled by this finding.
+
+
+## Implementation audit finding — MUT general APS guard (12 December 2026)
+
+A code review found that `src/lib/aps.ts` contained a dormant `mut` calculation that assumed Life Orientation was excluded and selected the best five subjects. That assumption was stronger than the current official evidence: MUT's general admissions page confirms a best-five headline and an 8-point matrix, but does not settle the universal subject pool or Life Orientation treatment across all programmes. The university directory correctly keeps MUT's general method pending, so the dormant calculation could not be reached through the current directory record; nevertheless, leaving an unsupported implementation in place created a future regression risk if the method were enabled accidentally.
+
+**Correction committed:** the `mut` branch now returns an incomplete/pending result with an explanation and does not calculate points. Programme-specific requirements remain independently auditable and must not be conflated into a general formula.
+
+The university directory now sets MUT's APS `max` to **0** while its method is pending. This avoids leaving a misleading numeric maximum in the result model when the score is withheld. UMP remains pending with the same zero-maximum safeguard. The institution-data CI validator now checks that each configured method exists in the computeAps switch, that method names belong to the declared method set, and that pending methods have a zero maximum, pending/disabled explanatory copy and an explicit unresolved status. MUT and UMP are explicitly guarded as pending until the university-wide rules are resolved.
+
+
+Evidence:
+- MUT official general admissions page: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- MUT official Office Technology programme page: https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
+- MUT official Management Sciences programme listings: https://www.mut.ac.za/prospective-students/study-at-mut/study-management-sciences/
+
+The Office Management & Technology page explicitly excludes Life Orientation for that named programme. This is a programme-specific rule, not proof of a universal MUT formula.
+
+Checked: 12 December 2026.
+
+
+## APS input-integrity safeguards and regression tests — 12 December 2026
+
+A runtime review found that malformed marks could be silently discarded while the remaining marks still produced a complete-looking APS, and duplicate subject rows could be counted more than once by six- or seven-subject methods.
+
+**Correction committed:**
+- `computeAps` now withholds the score when an entered mark is not a finite percentage from 0 to 100.
+- Repeated entered marks for the same canonical subject now withhold the score instead of allowing that subject to contribute twice.
+- `bestIn` and `matricPassType` also fail closed when the profile contains invalid or duplicate entered marks, preventing those helper calculations from using a compromised profile.
+- A recorded 0% remains a valid mark; an empty field remains unentered.
+- Institutions whose general APS method is pending are rejected before mark calculations and continue to return no numeric score.
+
+Four regression tests were added using Node's built-in test runner and wired into `.github/workflows/validate.yml` as `npm run test:aps`. The tests cover valid zero marks, duplicate subjects, out-of-range marks and pending institution methods.
+
+**Validation:** GitHub Actions run [#546](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48981376359) passed on commit `4307bf3fd03467b202fee479ed01dfc5e26854ef`. The run passed all three data validators (26 universities, 50 TVET colleges, 102 university course records with 29 intentionally held for verification, and 1,830 TVET programme listings across 24 colleges), all four APS tests, ESLint, TypeScript and the production build.
+
+This change strengthens input integrity; it does not change any university's published scoring formula, verify new programme requirements, or enable the pending MUT/UMP calculators.
+
+
+## Dependency security triage — 12 December 2026
+
+A read-only CI audit was added so dependency risk is visible on every validation run. The report groups npm audit's vulnerability count by affected package entry; the 17 findings are **not** a count of unique CVE/GHSA advisories.
+
+**Recorded package-level result:** 17 vulnerable package findings — 1 critical, 12 high, 3 moderate and 1 low.
+
+The highest-risk dependency entries include:
+- `cross-spawn@7.0.6` (transitive, development tooling via ESLint), critical; npm reports three Windows command/argument-injection advisory entries.
+- `vite@7.3.0` (direct development dependency), high.
+- `postcss@8.5.6` (direct development dependency), high.
+- `zod@4.3.5` (direct runtime dependency), high.
+- `lodash@4.17.21` (transitive runtime dependency brought in by Recharts), high.
+
+Other affected transitive dependencies in the lockfile include brace-expansion, flatted, js-yaml, minimatch, nanoid, picomatch, rollup, source-map-js, @humanfs/node, ajv, postcss-selector-parser and @babel/core. The CI report includes advisory titles, GitHub advisory references, affected ranges and direct/transitive classification.
+
+A non-mutating `npm audit fix --dry-run --json` preview on CI proposed 40 package changes, one addition and two removals. Examples include cross-spawn 7.0.6 → 7.1.2, Vite 7.3.0 → 7.3.8, PostCSS 8.5.6 → 8.5.35 and Zod 4.3.5 → 4.6.7. The preview reported no dependency or lockfile changes were applied. These are proposed compatible-range changes, not yet an applied or post-upgrade verified fix. No `--force` upgrade was used.
+
+The audit helper is `scripts/report-dependency-audit.mjs`, invoked by `npm run audit:deps` in CI. npm documents `npm audit fix --dry-run --json` as the way to preview install changes without applying them. The package upgrades remain a separate security-review task; apply them only in a controlled change followed by a fresh audit, full validation and production build.
+
+**Release note:** npm audit reports vulnerabilities in the dependency tree; the presence of a package advisory does not by itself demonstrate that a vulnerable code path is reachable in the deployed browser app. Runtime and build-tool findings are kept distinguishable in the report.
+
+
+## Dependency security triage — 12 December 2026
+
+A read-only CI audit was added so dependency risk is visible on every validation run. The npm audit count is grouped by affected package entry; the 17 findings are not a count of unique CVE/GHSA advisories.
+
+Recorded package-level result: 17 vulnerable package findings — 1 critical, 12 high, 3 moderate and 1 low.
+
+Highest-priority entries include:
+- cross-spawn@7.0.6 (transitive development dependency via ESLint), critical; npm reports three Windows command/argument-injection advisory entries.
+- vite@7.3.0 (direct development dependency), high.
+- postcss@8.5.6 (direct development dependency), high.
+- zod@4.3.5 (direct runtime dependency), high.
+- lodash@4.17.21 (transitive runtime dependency via Recharts), high.
+
+Other affected transitive dependencies in the lockfile include brace-expansion, flatted, js-yaml, minimatch, nanoid, picomatch, rollup, source-map-js, @humanfs/node, ajv, postcss-selector-parser and @babel/core. The CI report prints advisory titles, GitHub advisory references, affected ranges and direct/transitive classification.
+
+A non-mutating npm audit fix --dry-run --json preview on CI proposed 40 package changes, one addition and two removals. Examples include cross-spawn 7.0.6 to 7.1.2, Vite 7.3.0 to 7.3.8, PostCSS 8.5.6 to 8.5.35 and Zod 4.3.5 to 4.6.7. The preview reported that no dependency or lockfile changes were applied. These are proposed compatible-range changes, not an applied or post-upgrade verified fix. No force upgrade was used.
+
+The report helper is scripts/report-dependency-audit.mjs, invoked by npm run audit:deps in CI. npm documentation describes audit fix --dry-run --json as a way to preview install changes without applying them. Package upgrades remain a separate security-review task; apply them only in a controlled change followed by a fresh audit, full validation and production build.
+
+Release note: npm audit identifies vulnerable dependency entries; a package advisory by itself does not demonstrate that the vulnerable code path is reachable in BOKAMOSO's deployed browser application. Runtime and build-tool findings remain distinguishable in the CI report.
+
+## WSU two-language APS correction — 12 December 2026
+
+A targeted code review found that the WSU calculator located English and then searched for the first Home Language or First Additional Language without excluding English. When English was the highest-scoring language subject, the same subject could fill both language slots. With six other marks present, the calculator could therefore label a profile complete even though the required second language had not been entered.
+
+The WSU selection now explicitly chooses a non-English language from the complementary Home Language / First Additional Language category. For example, an English First Additional Language result must be paired with a non-English Home Language result, rather than another First Additional Language mark. This preserves the verified six-subject structure: English, one complementary second language, and four additional eligible subjects, with Life Orientation excluded. No points bands or programme admission thresholds were changed.
+
+Three runtime regression tests were added: English alone cannot satisfy both language slots; the complementary language category completes the six-subject score; and two First Additional Language results cannot be treated as a Home Language plus First Additional Language pair. GitHub Actions run #608 passed the WSU tests, APS tests, course-matching tests, institution and TVET validators, ESLint, TypeScript and production build.
 
 ## APS verification follow-up — 12 December 2026
 
