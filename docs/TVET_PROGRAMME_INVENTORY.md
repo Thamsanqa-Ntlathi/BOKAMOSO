@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,863 source-linked listings across 25 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,869 source-linked listings across 26 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -615,3 +615,13 @@ Added 33 source-linked programme-level listings for Letaba TVET College across f
 Evidence source caveat: the detailed campus/programme pages are hosted on the college-managed `dev.letcol.co.za` subdomain. The main public college site has NCV and NATED course listings, but detailed programme content is not exposed consistently in its public HTML. These records therefore carry an explicit note to verify the current prospectus and intake directly with Letaba. They must not be interpreted as confirming a 2027 intake. The validator now allows a programme source host that is a subdomain of the college campus source host, while still rejecting unrelated domains.
 
 The typed national catalogue now contains 1,863 source-linked listings across 25 colleges. This is a one-college expansion, not completion of the 50-college programme catalogue.
+
+
+
+## Lephalale TVET College programme batch — 12 December 2026
+
+Added six programme/campus listings based on the College's own public 2026 online-application announcement: NCV Office Administration L2 at Lephalale and Modimolle campuses; NCV Hospitality L2, Engineering & Related Design (Fitting & Fabrication) L2, and Electrical Infrastructure Construction L2 at Lephalale campus; and the N4 Electrical and Mechanical Engineering listing at Lephalale campus. The source names the combined engineering field at N4, so it is kept as one catalogue title rather than inferred into two separate records.
+
+Important freshness limitation: this is a historical 2026 offer announcement, not a 2027 prospectus. Every row therefore keeps `intakeStatus: not_confirmed` and carries a warning that the 2027 offering and intake must be confirmed directly with the College. The College LinkedIn channel is used as the campus/programme source; Lephalale's website was not currently exposing an accessible course page during verification.
+
+The typed catalogue now contains 1,869 listings across 26 colleges. It still does not mean that all 50 public colleges have been mapped at programme level.
