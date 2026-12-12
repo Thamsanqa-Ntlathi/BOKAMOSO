@@ -20,7 +20,7 @@ The current development branch contains:
 | Exact programme/intake application schemas | 0 verified |
 | Portal submission integrations | 0 |
 
-The 1,496 TVET records are source-linked catalogue listings across 17 colleges. Every record remains marked with `intakeStatus: 'not_confirmed'`; they do not establish a current open intake, available seats or learner eligibility. Directory coverage of all 50 colleges does not mean programme coverage of all 50; 34 colleges still have no programme-level records in this catalogue.
+The 1,496 TVET records are source-linked catalogue listings across 17 colleges. Every record remains marked with `intakeStatus: 'not_confirmed'`; they do not establish a current open intake, available seats or learner eligibility. Directory coverage of all 50 colleges does not mean programme coverage of all 50; 33 colleges still have no programme-level records in this catalogue.
 
 ## Main features in the development branch
 
