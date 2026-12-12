@@ -68,27 +68,27 @@ const catalogueCollegeCount = catalogueCollegeIds.size
 // Keep the human-readable "colleges still awaiting programme rows" section
 // synchronized with the actual 50-college directory and parsed catalogue.
 const directoryEntries = []
-const directoryLines = collegeSource.split(/\\r?\\n/)
+const directoryLines = collegeSource.split(/\r?\n/)
 for (let index = 0; index < directoryLines.length; index += 1) {
   const line = directoryLines[index]
-  if (!/^  \\{$/.test(line) && !/^  \\{ id:/.test(line)) continue
-  const block = directoryLines.slice(index, index + 8).join('\\n')
-  const idMatch = block.match(/^  \\{\\s*id: '([^']+)'|^  \\{ id: '([^']+)'/m)
-  const nameMatch = block.match(/^\\s{4}name: "([^"]+)"|^  \\{ id: '[^']+', name: "([^"]+)"/m)
+  if (!/^  \{$/.test(line) && !/^  \{ id:/.test(line)) continue
+  const block = directoryLines.slice(index, index + 8).join('\n')
+  const idMatch = block.match(/^  \{\s*id: '([^']+)'|^  \{ id: '([^']+)'/m)
+  const nameMatch = block.match(/^\s{4}name: "([^"]+)"|^  \{ id: '[^']+', name: "([^"]+)"/m)
   const id = idMatch?.[1] ?? idMatch?.[2]
   const name = nameMatch?.[1] ?? nameMatch?.[2]
   if (id && name) directoryEntries.push({ id, name })
 }
 const missingDirectoryEntries = directoryEntries.filter(entry => !catalogueCollegeIds.has(entry.id))
 const gapSection = inventorySource.match(
-  /### Colleges still awaiting programme-level records \\((\\d+)\\)\\s+([\\s\\S]*?)\\n\\nThese are programme-catalogue gaps/,
+  /### Colleges still awaiting programme-level records \((\d+)\)\s+([\s\S]*?)\n\nThese are programme-catalogue gaps/,
 )
 if (!gapSection) {
   errors.push('TVET inventory is missing the machine-checkable list of colleges without programme rows')
 } else {
   const declaredGapCount = Number(gapSection[1])
-  const listedGapNames = [...gapSection[2].matchAll(/^\\*\\*[^*]+:\\*\\*\\s*(.+)$/gm)]
-    .flatMap(([, names]) => names.split(';').map(name => name.trim().replace(/\\.$/, '')).filter(Boolean))
+  const listedGapNames = [...gapSection[2].matchAll(/^\*\*[^*]+:\*\*\s*(.+)$/gm)]
+    .flatMap(([, names]) => names.split(';').map(name => name.trim().replace(/\.$/, '')).filter(Boolean))
   const expectedGapNames = missingDirectoryEntries.map(entry => entry.name).sort()
   const actualGapNames = listedGapNames.slice().sort()
   if (declaredGapCount !== missingDirectoryEntries.length || listedGapNames.length !== declaredGapNames) {
