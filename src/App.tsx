@@ -8,7 +8,7 @@ import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
-const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties']
+const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties', 'ufs']
 
 export default function App() {
   const { profile, update, reset } = useProfile()
