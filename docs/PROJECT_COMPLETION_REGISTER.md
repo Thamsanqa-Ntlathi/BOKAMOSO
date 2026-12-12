@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `1ea9c9fd0fdcaf156e48a88c3d9dc9d3adf8dde5`  
+Audited commit at this register update: `e35276514dd176de4f890855557f4b5f041443c8`  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -54,12 +54,13 @@ The 102-record university course catalogue is separate from the canonical source
 ## Completed engineering foundations
 
 - Institution-directory CI validates 26 universities, 50 uniquely identified TVET colleges, university website fields and representation of all nine provinces.
+- University-course validation parses all 102 records and checks unique IDs, valid institution references, course/faculty/APS fields, requirements/career fields, rationale for every verification hold, HTTPS source provenance and check dates where source metadata is present; CI reconciles the course counts in README and this register.
 - TVET validation parses all 1,801 programme rows and checks unique IDs/combinations, institution/campus membership, HTTPS source metadata, qualification type/level, last-checked date and unconfirmed intake status.
 - TVET CI also reconciles the README and detailed inventory counts against the actual parsed catalogue, preventing stale headline coverage claims.
 - The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 22 lazy chunks for the 1,801-row catalogue.
-- Latest fully successful national-data/lint/type-check/build workflow at the time of this register: [GitHub Actions run #488](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48968010123). It validated 26 universities, 50 TVET colleges and 1,801 records across 22 colleges using Node 24 and the Node 24-compatible checkout/setup-node actions.
+- Latest fully successful national-data/lint/type-check/build workflow at the time of this register: [GitHub Actions run #499](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48968555122). It validated 26 universities, 50 TVET colleges, 102 university course records across 11 universities (29 explicitly held incomplete), and 1,801 TVET records across 22 colleges using Node 24 and the Node 24-compatible checkout/setup-node actions.
 - Production build #483 reported a 407.31 kB main JS bundle (111.50 kB gzip); the largest individual TVET chunk was Vhembe at 88.27 kB (2.81 kB gzip). The previous single TVET data chunk was 778.13 kB.
-- APS calculators withhold scoring for unresolved general methods. MUT's best-five subject aggregate and 8-point matrix are confirmed on its current official page, but universal subject-pool/LO treatment is not clear enough for a general calculator. UMP's 2026 Almanac confirms the prescribed seven-subject structure; LO is halved on the official BEd Foundation Phase page only. Both general calculators remain pending.
+- APS calculators withhold scoring for unresolved general methods. MUT's best-five subject aggregate and 8-point matrix are confirmed on its current official page, but universal subject-pool/LO treatment is not clear enough for a general calculator. Two MUT Management Sciences programme discovery records (Office Management & Technology and Public Administration) are now included with official programme source links; both remain held incomplete and do not calculate MUT APS. UMP's 2026 Almanac confirms the prescribed seven-subject structure; LO is halved on the official BEd Foundation Phase page only. Both general calculators remain pending.
 - Application workflow types cover drafts, learner approval/status transitions and evidence-gated confirmation. Application drafts and shortlists remain local browser data.
 - The canonical programme registry is empty and the verified application-schema registry contains zero entries. There are no portal submission integrations.
 - UCT-specific 2027 scoring and MBChB screening components are present; these are historical screening aids for a cycle whose published application window has passed, not live admissions services.
