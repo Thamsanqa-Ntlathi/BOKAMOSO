@@ -1199,7 +1199,7 @@ const rhodesEducationMaths = {
 COURSES.push(
   {
     id: 'rhodes-bcom',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Commerce (BCom)',
     faculty: 'Commerce',
     minAps: 40,
@@ -1209,7 +1209,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-business-science',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Business Science',
     faculty: 'Commerce',
     minAps: 45,
@@ -1219,7 +1219,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-humanities',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'BA / Bachelor of Social Science (BSS)',
     faculty: 'Humanities',
     minAps: 45,
@@ -1229,7 +1229,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-bed-foundation',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Education (Foundation Phase)',
     faculty: 'Education',
     minAps: 44,
@@ -1239,7 +1239,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-llb',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Laws (LLB)',
     faculty: 'Law',
     minAps: 45,
@@ -1249,7 +1249,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-bpharm',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Pharmacy (BPharm)',
     faculty: 'Pharmacy',
     minAps: 45,
@@ -1259,7 +1259,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-bsc',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Science (BSc)',
     faculty: 'Science',
     minAps: 45,
@@ -1278,7 +1278,7 @@ COURSES.push(
   },
   {
     id: 'rhodes-information-systems',
-    uni: 'rhodes',
+    uni: 'ru',
     name: 'Bachelor of Information Systems (BScInfoSys)',
     faculty: 'Science',
     minAps: 45,
