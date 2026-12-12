@@ -31,7 +31,7 @@ A university is not considered verified merely because a general APS formula is 
 | Cape Peninsula University of Technology (CPUT) | Three qualification-dependent percentage methods; LO excluded | 2027 methods 1–3 verified; exact method must be assigned per programme | Not complete |
 | Central University of Technology (CUT) | Best six on 0–8 scale plus one LO point | General NSC score verified; programme requirements and selection remain separate | Not complete |
 | Durban University of Technology (DUT) | Six best NSC subjects; 1–7 scale; LO excluded | 2027 general method verified against official Study Opportunities prospectus (May 2026) | Not complete |
-| Mangosuthu University of Technology (MUT) | Pending | Not verified | Not complete |
+| Mangosuthu University of Technology (MUT) | Pending — best-five headline and 8-point bands verified; universal subject pool/LO treatment unresolved | Partial evidence; do not enable general numeric score | Not complete |
 | Nelson Mandela University (NMU) | Six-subject Applicant Score; percentage sum, LO excluded | 2027 general AS formula verified; conditional quintile bonus not yet captured in learner profile | Not complete |
 | Rhodes University | Six best NSC subjects; each percentage divided by 10; LO excluded | 2027 base APS formula verified; programme-specific rules and selection remain separate | Not complete |
 | Sefako Makgatho Health Sciences University (SMU) | School-specific NSC points; 8-point conversion; LO included in several programme totals | General conversion and programme examples checked; programme audit remains incomplete | Not complete |
@@ -41,7 +41,7 @@ A university is not considered verified merely because a general APS formula is 
 | University of the Free State (UFS) | Six academic subjects; 8-point top band; LO adds one point from 60% | 2027 AP formula verified; programme-specific requirements and merit selection remain separate | Not complete |
 | University of Fort Hare (UFH) | Six academic subjects on 0–8 scale plus LO capped at 4 | 2027 general method verified against UFH admissions calculator and Study Guide | Not complete |
 | University of Limpopo (UL) | Six recognised 20-credit subjects on the 1–7 scale; LO excluded | 2027 base APS formula verified; programme-specific subject rules remain separate | Not complete |
-| University of Mpumalanga (UMP) | Pending | Not verified | Not complete |
+| University of Mpumalanga (UMP) | Pending — seven prescribed NSC subjects confirmed; LO weighting not established university-wide | BEd Foundation Phase alone halves LO points; do not generalise | Not complete |
 | University of Venda (UNIVEN) | Up to seven subjects; percentage divided by 10; LO excluded | 2027 prospectus general formula verified; programme audit remains incomplete | Not complete |
 | University of Zululand (UNIZULU) | Best six subjects on 0–8 scale; LO excluded | 2027 general method verified against official undergraduate brochure and applying guide | Not complete |
 | Vaal University of Technology (VUT) | Up to six subjects; LO excluded; 3–8 points from 40% | 2027 programme tables verified; general score implementation provisional below 40% | Not complete |
@@ -454,16 +454,19 @@ Sources:
 
 ### Mangosuthu University of Technology (MUT)
 
-**General method configured from the current official admissions page; programme-level audit remains incomplete.**
+**Status: general numeric calculator remains pending; best-five headline and points matrix are verified.**
 
-MUT's current official admissions page states that its points aggregate is calculated from the best five subjects and publishes the NSC point table: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. Life Orientation is excluded from the five-subject aggregate in the current 2027 admissions guidance and CAO 2027 programme information. The 2026 first-year prospectus contains older/conflicting six-subject wording, so the current admissions page and current CAO 2027 programme data are used for the 2027 implementation. Scores below 40% are treated as uncounted, consistent with the published points table and programme selection rules.
+The current official MUT admissions page states that faculty point aggregates use the best five subjects and publishes the NSC matrix: 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. It also requires a diploma pass, at least five Level 4 subjects for diploma study, English at Level 4 and programme-specific subject combinations. The page does not clearly define the universal five-subject pool or state the Life Orientation treatment for every qualification.
+
+The CAO 2027 entry for Diploma in Office Management & Technology explicitly excludes Life Orientation from that programme's additional subject requirements and selection notes. That is evidence for the named programme, not proof that every MUT faculty applies an identical rule. MUT's 2026 first-year prospectus also contains programme-specific six-subject wording, including explicit LO exclusions on selected qualifications. These sources do not justify turning one programme's rule into a universal score. BOKAMOSO therefore keeps MUT's institution-wide numeric calculator disabled until the university clarifies the general subject pool and LO treatment. Programme-specific overrides can be applied only to an exact qualification and intake.
 
 Sources:
 - [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/)
-- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
 - [MUT — Apply and programme requirements](https://www.mut.ac.za/prospective-students/apply/)
+- [CAO Handbook 2027](https://cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf)
+- [MUT First-Year Prospectus 2026](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf)
 
-Checked: 6 December 2026.
+Checked: 12 December 2026.
 
 
 ## UNIVEN 2027 programme catalogue — initial verified entries
@@ -576,12 +579,19 @@ Official 2027 source: the DUT Study Opportunities 2027 prospectus, published May
 Source: [DUT Study Opportunities 2027, page 1](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf)
 
 
-## UMP general APS rule — programme-specific limitation reaffirmed
+## UMP general APS rule — seven-subject structure verified; scoring weight remains programme-dependent
 
-The 2026 UMP Almanac describes the NSC's seven-subject structure and says APS is based on the prescribed subjects for the qualification. The rule that the seven prescribed subjects are counted and Life Orientation is halved is explicitly published for BEd Foundation Phase. This does not establish that every UMP qualification uses that same LO weighting or prescribed subject set. Keep the university-wide UMP calculator pending until the general 2027 rule is confirmed; implement programme-specific exceptions only against the official qualification page or prospectus.
+The official 2026 UMP Almanac (General Rule G.2.2, printed page 97) states that the seven NSC subjects are prescribed by programme. The four compulsory subjects include Life Orientation, Mathematics or Mathematical Literacy, and two languages (one must be English); the remaining three subjects are electives, subject to each qualification's requirements. The Almanac says admission uses the subjects taken and their achievement levels to calculate APS, but its general rule does not specify one universal Life Orientation points weight.
+
+The official BEd Foundation Phase admissions page makes a programme-specific rule explicit: use the prescribed seven subjects, divide the Life Orientation achievement rating by two, and where more than three electives were taken, count the four compulsory subjects plus the best three electives. This is valid evidence for BEd Foundation Phase only. It must not be generalised to all UMP programmes.
+
+BOKAMOSO therefore keeps the university-wide UMP calculator disabled. Programme-level logic can be added only when the exact qualification's current official page or prospectus establishes its full points scale, subject set and any LO weighting.
+
+The official UMP 2027 online-application page states that undergraduate applications opened on 1 June 2026 and closed on 30 November 2026. That undergraduate deadline had passed by this audit date; do not imply that the 2027 undergraduate application window is still open.
 
 Official sources:
 - [UMP 2026 Almanac](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US)
-- [UMP BEd Foundation Phase admission requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching.aspx)
+- [UMP BEd Foundation Phase admission requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching)
+- [UMP 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications)
 
-Checked: 6 December 2026.
+Checked: 12 December 2026.
