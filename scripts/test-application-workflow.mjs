@@ -42,9 +42,12 @@ const application = (overrides = {}) => ({
 })
 
 const event = (toStatus, overrides = {}) => ({
+  id: 'event-001',
   applicationId: 'application-001',
+  type: `status_changed_to_${toStatus}`,
   toStatus,
-  source: 'learner',
+  actor: 'learner',
+  source: 'learner_entry',
   occurredAt: '2026-12-12T12:00:00.000Z',
   ...overrides,
 })
@@ -118,7 +121,8 @@ test('confirmed submission requires official evidence and an allowed source', ()
       nextStatus: 'submitted_confirmed',
       event: event('submitted_confirmed', {
         evidenceReference: 'receipt-123',
-        source: 'learner',
+        actor: 'learner',
+        source: 'learner_entry',
       }),
     }),
     /institutional integration or official document/,
@@ -127,6 +131,7 @@ test('confirmed submission requires official evidence and an allowed source', ()
     nextStatus: 'submitted_confirmed',
     event: event('submitted_confirmed', {
       evidenceReference: 'https://university.example/receipt/123',
+      actor: 'institution',
       source: 'official_document',
     }),
   })
@@ -149,5 +154,35 @@ test('invalid transitions and mismatched event metadata are rejected', () => {
       event: event('ready_for_review'),
     }),
     /does not match/,
+  )
+})
+
+test('audit events require an ID, type, valid timestamp and matching actor/source', () => {
+  const invalidEventCases = [
+    { id: ' ', type: 'status_changed', occurredAt: '2026-12-12T12:00:00.000Z', actor: 'learner', source: 'learner_entry' },
+    { id: 'event-2', type: ' ', occurredAt: '2026-12-12T12:00:00.000Z', actor: 'learner', source: 'learner_entry' },
+    { id: 'event-3', type: 'status_changed', occurredAt: 'not-a-date', actor: 'learner', source: 'learner_entry' },
+    { id: 'event-4', type: 'status_changed', occurredAt: '2026-12-12T12:00:00.000Z', actor: 'institution', source: 'learner_entry' },
+  ]
+  for (const invalid of invalidEventCases) {
+    assert.throws(
+      () => transitionApplication(application(), {
+        nextStatus: 'drafting',
+        event: event('drafting', invalid),
+      }),
+      /required|timestamp|actor does not match/,
+    )
+  }
+})
+
+test('only a learner-entry event can record submission approval', () => {
+  const approvedDraft = draft()
+  const approval = createSubmissionApproval(approvedDraft, '2026-12-12T12:00:00.000Z')
+  assert.throws(
+    () => transitionApplication(application({ draft: approvedDraft, approval }), {
+      nextStatus: 'approved_for_submission',
+      event: event('approved_for_submission', { actor: 'system', source: 'system' }),
+    }),
+    /learner action/,
   )
 })
