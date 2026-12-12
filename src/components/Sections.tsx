@@ -64,6 +64,21 @@ export function TvetSection() {
   }), [query, province])
 
   const provinces = [...new Set(TVET_COLLEGES.map((college) => college.province))].sort()
+  const matchedProgrammes = useMemo(() => {
+    const search = query.trim().toLowerCase()
+    if (!search) return []
+    return TVET_PROGRAMMES.filter((programme) =>
+      `${programme.name} ${programme.field} ${programme.saqaId} ${programme.programmeCode}`
+        .toLowerCase()
+        .includes(search),
+    )
+  }, [query])
+
+  const occupationalCount = TVET_PROGRAMMES.filter(
+    (programme) => programme.sourceSection === 'DHET occupational qualifications',
+  ).length
+  const pilotCount = TVET_PROGRAMMES.length - occupationalCount
+
 
   return (
     <section className="section-tint-contact border-y">
@@ -101,13 +116,48 @@ export function TvetSection() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
           <p>Showing {colleges.length} of {TVET_COLLEGES.length} public TVET colleges</p>
-          <p>{TVET_PROGRAMMES.length} programme/provider records from DHET's 2026 list</p>
+          <p>{occupationalCount} occupational qualifications + {pilotCount} Dual System Pilot entries in DHET's 2026 list</p>
         </div>
         <p className="mt-2 max-w-4xl text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
           The programme catalogue is based on DHET's 2026 published list. A listed college is a participating
           provider in that list; it does not confirm a specific campus, available seats, application dates or
           the next intake. Confirm all details directly with the college before applying.
         </p>
+
+        {query.trim() && matchedProgrammes.length > 0 && (
+          <div className="mt-5 rounded-2xl border bg-white/70 p-4" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-display text-lg font-semibold">Matching DHET qualifications</h3>
+              <p className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{matchedProgrammes.length} record{matchedProgrammes.length === 1 ? '' : 's'}</p>
+            </div>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {matchedProgrammes.map((programme) => (
+                <article key={programme.id} className="rounded-xl bg-white/80 p-4">
+                  <h4 className="text-sm font-semibold">{programme.name}</h4>
+                  <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                    SAQA ID {programme.saqaId} · Programme number {programme.programmeCode}
+                    {programme.nqfLevel ? ` · NQF Level ${programme.nqfLevel}` : ''}
+                  </p>
+                  <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                    Field: {programme.field} · NSFAS allowance in source: {programme.nsfasAllowances}
+                  </p>
+                  {programme.colleges.length > 0 ? (
+                    <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                      Providers named in DHET's register: {programme.colleges.join(' · ')}
+                    </p>
+                  ) : (
+                    <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                      The provider column is blank in the DHET 2026 register. Contact DHET or colleges directly to identify delivery sites.
+                    </p>
+                  )}
+                  {programme.sourceSection === 'Dual System Pilot Project' && (
+                    <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>Dual System Pilot Project</p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {colleges.map((college) => {
@@ -162,7 +212,7 @@ export function TvetSection() {
               </article>
             )
           })}
-          {colleges.length === 0 && (
+          {colleges.length === 0 && matchedProgrammes.length === 0 && (
             <p className="rounded-xl bg-white/70 p-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
               No colleges match that search. Try another programme or choose all provinces.
             </p>
