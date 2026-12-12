@@ -24,15 +24,25 @@ export function evaluateCourse(
   let missedSubjects = 0
   let nearSubjectGaps = 0
   for (const req of course.requirements) {
-    const best = bestIn(profile, req.anyOf)
+    const candidates = profile.subjects
+      .filter((subject) => req.anyOf.includes(subject.subject) && typeof subject.mark === 'number')
+      .sort((a, b) => {
+        const aMark = Number(a.mark)
+        const bMark = Number(b.mark)
+        const aMinimum = req.minimumBySubject?.[a.subject] ?? req.min
+        const bMinimum = req.minimumBySubject?.[b.subject] ?? req.min
+        return (bMark - bMinimum) - (aMark - aMinimum)
+      })
+    const best = candidates[0]
+    const requiredMark = best ? (req.minimumBySubject?.[best.subject] ?? req.min) : req.min
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
-    if (!best) {
+    if (!best || typeof best.mark !== 'number') {
       missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
-    } else if (best.mark < req.min) {
+      gaps.push(`${label}: subject not entered (needs ${req.min}% or the listed alternative)`)
+    } else if (best.mark < requiredMark) {
       missedSubjects += 1
-      if (req.min - best.mark <= 10) nearSubjectGaps += 1
-      gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
+      if (requiredMark - best.mark <= 10) nearSubjectGaps += 1
+      gaps.push(`${label}: ${best.mark}% vs ${requiredMark}% needed`)
     }
   }
 
