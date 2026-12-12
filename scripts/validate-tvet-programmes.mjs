@@ -80,8 +80,8 @@ const typeCounts = {
   NATED: rows.filter(row => row.qualificationType === 'NATED').length,
   OCCUPATIONAL: rows.filter(row => row.qualificationType === 'OCCUPATIONAL').length,
 }
-const readmeTypeCoverage = readmeSource.match(/\|\\s*TVET listing types\\s*\|\\s*([\\d,]+) NC\\(V\\),\\s*([\\d,]+) NATED and\\s*([\\d,]+) occupational listings\\s*\|/)
-const inventoryTypeCoverage = inventorySource.match(/contains [\\d,]+ source-linked listings across \\d+ institutions:\\s*([\\d,]+) NC\\(V\\),\\s*([\\d,]+) NATED and\\s*([\\d,]+) occupational records/)
+const readmeTypeCoverage = readmeSource.match(/\|\s*TVET listing types\s*\|\s*([\d,]+) NC\(V\),\s*([\d,]+) NATED and\s*([\d,]+) occupational listings\s*\|/)
+const inventoryTypeCoverage = inventorySource.match(/contains [\d,]+ source-linked listings across \d+ institutions:\s*([\d,]+) NC\(V\),\s*([\d,]+) NATED and\s*([\d,]+) occupational records/)
 const documentedTypeCounts = match => match
   ? match.slice(1).map(numeric)
   : undefined
