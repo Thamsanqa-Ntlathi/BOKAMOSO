@@ -99,7 +99,7 @@ function alternatives(input: string, ctx: ChatContext): string {
   const alts = field ? findAlternatives(family, ctx.profile, ctx.selectedUnis, 4) : []
 
   const encouragement =
-    'Missing one course’s minimum does not close your future — it may mean comparing a different route. The options below are planning leads, not admission offers:\\n'
+    'Missing one course’s minimum does not close your future — it may mean comparing a different route. The options below are planning leads, not admission offers:\n'
 
   if (alts.length > 0) {
     const lines = alts.map((m) => {
@@ -147,9 +147,9 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'Funding rules and application windows can change. Check NSFAS and the institution’s official funding pages for the current cycle:\\n' +
-        '• NSFAS eligibility, allowances and required documents depend on the current rules and your circumstances.\\n' +
-        '• Universities, SETAs, employers and private organisations may offer bursaries or learnerships with separate criteria.\\n' +
+        'Funding rules and application windows can change. Check NSFAS and the institution’s official funding pages for the current cycle:\n' +
+        '• NSFAS eligibility, allowances and required documents depend on the current rules and your circumstances.\n' +
+        '• Universities, SETAs, employers and private organisations may offer bursaries or learnerships with separate criteria.\n' +
         '• Never pay an unofficial person who promises to secure funding or admission.',
     }
 
@@ -157,10 +157,10 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'Application timing is institution-, programme- and intake-specific. Use the current official admissions page as the source of truth:\\n' +
-        '• Some programmes close earlier than the general institutional deadline.\\n' +
-        '• Fees, required documents and application steps differ; confirm them before paying or submitting.\\n' +
-        '• Some institutions consider Grade 11 results for provisional decisions, but this is not a universal rule.\\n' +
+        'Application timing is institution-, programme- and intake-specific. Use the current official admissions page as the source of truth:\n' +
+        '• Some programmes close earlier than the general institutional deadline.\n' +
+        '• Fees, required documents and application steps differ; confirm them before paying or submitting.\n' +
+        '• Some institutions consider Grade 11 results for provisional decisions, but this is not a universal rule.\n' +
         '• Write the NBTs only when your chosen institution or programme requires them, and check the current booking guidance.',
     }
 
@@ -185,7 +185,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     const strongText = strong.length ? strong.map((m) => `${m.subject.replaceAll('-', ' ')} (${m.mark}%)`).join(', ') : 'no marks entered yet'
     return {
       role: 'assistant',
-      text: `You do not need to choose your whole future in one moment. Let's narrow it down using evidence.\\n\\nYour interests: ${interests}.\\nYour strongest entered subjects: ${strongText}.\\n\\nA useful starting point is to compare three things: what you enjoy, what subjects you are strongest in, and what kind of work you can imagine doing. Explore 2–3 fields before choosing a qualification.\\n\\nI can help compare options, but I will explain the trade-offs rather than decide your future for you. Ask me about a field (for example engineering, health, business, teaching or ICT), or tell me what you enjoy doing.`,
+      text: `You do not need to choose your whole future in one moment. Let's narrow it down using evidence.\n\nYour interests: ${interests}.\nYour strongest entered subjects: ${strongText}.\n\nA useful starting point is to compare three things: what you enjoy, what subjects you are strongest in, and what kind of work you can imagine doing. Explore 2–3 fields before choosing a qualification.\n\nI can help compare options, but I will explain the trade-offs rather than decide your future for you. Ask me about a field (for example engineering, health, business, teaching or ICT), or tell me what you enjoy doing.`,
       chips: ['What do my marks suggest?', 'Explore engineering careers', 'Explore ICT careers', 'What can I study?'],
     }
   }
@@ -197,15 +197,15 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
       : ['• Compare university engineering degrees with engineering diplomas and TVET engineering studies. The entry requirements and qualification outcomes are different, so check the exact route before deciding.']
     return {
       role: 'assistant',
-      text: `Engineering has several branches, and one missed requirement does not mean every engineering route is closed.\\n\\nBased on the institutions currently selected: \\n${lines.join('\\n')}\\n\\nNext steps: check whether the programme requires pure Mathematics and Physical Sciences; compare degree, diploma and TVET routes; and identify the exact mark gap. If you share the specific institution and course, I can help interpret its requirements.`,
+      text: `Engineering has several branches, and one missed requirement does not mean every engineering route is closed.\n\nBased on the institutions currently selected: \n${lines.join('\n')}\n\nNext steps: check whether the programme requires pure Mathematics and Physical Sciences; compare degree, diploma and TVET routes; and identify the exact mark gap. If you share the specific institution and course, I can help interpret its requirements.`,
       chips: ['What do I qualify for?', 'Tell me about TVET engineering', 'How can I improve my marks?'],
     }
   }
 
   if (has(input, ['what do my marks suggest', 'strongest subjects', 'my strengths'])) {
     const marks = ctx.profile.subjects.filter((s) => typeof s.mark === 'number').sort((a, b) => Number(b.mark) - Number(a.mark))
-    const summary = marks.length ? marks.slice(0, 4).map((m) => `${m.subject.replaceAll('-', ' ')}: ${m.mark}%`).join('\\n') : 'You have not entered marks yet.'
-    return { role: 'assistant', text: `Your strongest entered subjects are:\\n${summary}\\n\\nStrong marks can help identify fields to explore, but they do not determine what you are capable of. Course prerequisites still matter.`, chips: ['What can I study?', 'Help me choose a career'] }
+    const summary = marks.length ? marks.slice(0, 4).map((m) => `${m.subject.replaceAll('-', ' ')}: ${m.mark}%`).join('\n') : 'You have not entered marks yet.'
+    return { role: 'assistant', text: `Your strongest entered subjects are:\n${summary}\n\nStrong marks can help identify fields to explore, but they do not determine what you are capable of. Course prerequisites still matter.`, chips: ['What can I study?', 'Help me choose a career'] }
   }
 
   if (has(input, ['qualify', 'options', 'what can i study', 'what can i do', 'matches', 'stand', 'eligible', 'courses for me']))
