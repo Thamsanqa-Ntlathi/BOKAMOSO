@@ -2,50 +2,67 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Application branch baseline commit: `1f086fd5a188aa13b933315bd379beb02d261d87`  
-APS review branch commit: `6fd9bb5570abb768ed21640a85a54c96b8425575`
+Audited commit at this register update: `1ea9c9fd0fdcaf156e48a88c3d9dc9d3adf8dde5`  
+PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
 
-Counts were calculated from the current TypeScript data files on the audited development branch.
+Counts were recalculated from the TypeScript data files on the audited development branch.
 
 | Workstream | Verified baseline | Status |
 |---|---:|---|
-| Public university directory | 26 / 26 | Directory complete; requirements not fully verified |
-| Public TVET directory | 50 / 50 | Directory complete; programme coverage incomplete |
-| General APS methods | 24 configured; 2 pending | Partial; MUT and UMP intentionally withheld |
-| University course records | 100 across 10 universities | Partial |
+| Public university directory | 26 / 26 | Directory complete; programme-level requirements incomplete |
+| Public TVET directory | 50 / 50 | Directory complete; programme catalogue remains partial |
+| General APS methods | 24 configured; 2 pending | Partial; MUT and UMP general calculators remain deliberately disabled |
+| University course records | 100 across 10 universities | Indicative catalogue; not a completed national programme registry |
 | Course records flagged for verification | 27 | Open verification work |
-| TVET programme listings | 700 across 9 colleges | Partial |
-| TVET NC(V) listings | 411 | Catalogue records; intake unconfirmed |
-| TVET NATED listings | 269 | Catalogue records; intake unconfirmed |
-| TVET occupational listings | 20 | Catalogue records; intake unconfirmed |
-| Verified application schemas | 0 | No authoritative programme/intake schemas populated |
+| TVET programme listings | 1,801 across 22 colleges | Source-linked catalogue; 28 colleges still have no programme-level rows |
+| TVET NC(V) listings | 984 | Published programme records; intake unconfirmed |
+| TVET NATED listings | 644 | Published programme records; lifecycle/phase-out caveats apply where recorded |
+| TVET occupational listings | 173 | Published programme records with source-backed level/campus detail |
+| Verified application schemas | 0 | No authoritative programme/intake application schemas populated |
 | Portal submission integrations | 0 | Not implemented |
 
 TVET catalogue distribution:
-- Waterberg: 64
-- Capricorn: 123
-- Mopani South East: 71
-- Sekhukhune: 56
 - Vhembe: 201
-- Ehlanzeni: 63
-- Nkangala: 78
+- Ekurhuleni West: 185
+- South West Gauteng: 143
+- Capricorn: 123
+- Nkangala: 114
+- Ehlanzeni: 112
+- Gert Sibande: 112
+- Sedibeng: 107
+- Ekurhuleni East: 96
+- Eastcape Midlands: 87
+- Mopani South East: 71
+- Tshwane North: 65
+- Waterberg: 64
+- Ikhala: 62
+- Sekhukhune: 56
+- King Hintsa: 45
+- Buffalo City: 43
+- Northlink: 39
 - Goldfields: 36
-- Ekurhuleni East: 8
+- College of Cape Town: 21
+- Tshwane South: 16
+- Central Johannesburg: 3
 
-Every TVET listing has `intakeStatus: 'not_confirmed'`. These counts must not be presented as current vacancies or confirmed 2027 offerings.
+Every TVET listing has `intakeStatus: 'not_confirmed'`. These counts are not current vacancies, an open intake, or proof of learner eligibility. The NATED total includes records with explicit lifecycle caveats; it must not be treated as a promise that new N4 enrolment is available.
+
+The 100-record university course catalogue is separate from the canonical source-verified programme registry, which is currently empty. The 27 `needsVerification` flags are deliberately retained. No university-wide course eligibility claim should be made from the course count alone.
 
 ## Completed engineering foundations
 
-- Institution directory validation enforces 26 universities, 50 TVET colleges, unique identifiers and province coverage.
-- TVET catalogue validation checks unique records, institution/campus membership, source URLs, qualification types/levels, source metadata and unconfirmed intake status.
-- APS logic includes institution-specific methods and withholds general scoring for unresolved institutions.
-- Application workflow types cover drafts, versioned learner approval, status transitions and evidence-gated confirmation.
-- Application preparation drafts and programme shortlists are local browser data.
-- UCT-specific 2027 scoring and MBChB screening components are present; the 2027 cycle has passed and these are not live admissions services.
-- MUT and UMP APS follow-up findings were committed as `6fd9bb5570abb768ed21640a85a54c96b8425575`.
-- GitHub Actions run `48953746079` completed successfully for the APS branch after that documentation commit.
+- Institution-directory CI validates 26 universities, 50 uniquely identified TVET colleges, university website fields and representation of all nine provinces.
+- TVET validation parses all 1,801 programme rows and checks unique IDs/combinations, institution/campus membership, HTTPS source metadata, qualification type/level, last-checked date and unconfirmed intake status.
+- TVET CI also reconciles the README and detailed inventory counts against the actual parsed catalogue, preventing stale headline coverage claims.
+- The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 22 lazy chunks for the 1,801-row catalogue.
+- Latest fully successful national-data/lint/type-check/build workflow at the time of this register: [GitHub Actions run #483](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48967354451). It validated 26 universities, 50 TVET colleges and 1,801 records across 22 colleges.
+- Production build #483 reported a 407.31 kB main JS bundle (111.50 kB gzip); the largest individual TVET chunk was Vhembe at 88.27 kB (2.81 kB gzip). The previous single TVET data chunk was 778.13 kB.
+- APS calculators withhold scoring for unresolved general methods. MUT's best-five subject aggregate and 8-point matrix are confirmed on its current official page, but universal subject-pool/LO treatment is not clear enough for a general calculator. UMP's 2026 Almanac confirms the prescribed seven-subject structure; LO is halved on the official BEd Foundation Phase page only. Both general calculators remain pending.
+- Application workflow types cover drafts, learner approval/status transitions and evidence-gated confirmation. Application drafts and shortlists remain local browser data.
+- The canonical programme registry is empty and the verified application-schema registry contains zero entries. There are no portal submission integrations.
+- UCT-specific 2027 scoring and MBChB screening components are present; these are historical screening aids for a cycle whose published application window has passed, not live admissions services.
 
 ## Remaining work — ordered by the project owner's priorities
 
@@ -53,16 +70,16 @@ Every TVET listing has `intakeStatus: 'not_confirmed'`. These counts must not be
 - Reconcile all university-wide scoring methods against current official prospectuses and admissions pages.
 - Complete remaining programme-level checks and resolve or explicitly retain all `needsVerification` cases.
 - Add automated boundary and edge-case tests for every APS method, including missing marks, required subjects, Life Orientation, eligible subject selection and incomplete profiles.
-- Do not activate MUT or UMP general calculators until the conflicting or programme-dependent rules are resolved.
+- Keep MUT and UMP general calculators disabled until their official university-wide subject pool and Life Orientation treatment are unambiguous. UMP's BEd Foundation Phase LO-halving rule is a programme-specific exception, not a general UMP formula.
 
 ### 2. Extend TVET programmes
-- Expand source-linked catalogue coverage from 9 to all 50 public colleges.
+- Expand source-linked programme catalogues from 22 to the remaining 28 public colleges.
 - Verify exact programme title, qualification type, level and campus against official college material.
 - Record source date and intake status separately; historical prospectuses do not prove a current intake.
 - Add programme-level eligibility only when official entry rules are available.
 
 ### 3. Complete university programme requirements
-- Expand beyond the current 100 records across 10 universities.
+- Expand beyond the current 100 indicative course records across 10 universities, and populate the canonical source-verified programme registry with exact institution/programme/intake records.
 - Resolve the 27 existing records flagged for verification.
 - Represent exact qualification names, subject alternatives, APS rules, selection tests, campus and intake year.
 - Keep unsupported or grouped programme records out of definitive eligibility matching.
