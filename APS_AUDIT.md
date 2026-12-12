@@ -711,3 +711,12 @@ A non-mutating npm audit fix --dry-run --json preview on CI proposed 40 package 
 The report helper is scripts/report-dependency-audit.mjs, invoked by npm run audit:deps in CI. npm documentation describes audit fix --dry-run --json as a way to preview install changes without applying them. Package upgrades remain a separate security-review task; apply them only in a controlled change followed by a fresh audit, full validation and production build.
 
 Release note: npm audit identifies vulnerable dependency entries; a package advisory by itself does not demonstrate that the vulnerable code path is reachable in BOKAMOSO's deployed browser application. Runtime and build-tool findings remain distinguishable in the CI report.
+
+## WSU two-language APS correction — 12 December 2026
+
+A targeted code review found that the WSU calculator located English and then searched for the first Home Language or First Additional Language without excluding English. When English was the highest-scoring language subject, the same subject could fill both language slots. With six other marks present, the calculator could therefore label a profile complete even though the required second language had not been entered.
+
+The WSU selection now explicitly chooses the second language from non-English language subjects. This preserves the verified six-subject structure: English, one distinct other language, and four additional eligible subjects, with Life Orientation excluded. No points bands or programme admission thresholds were changed.
+
+Two runtime regression tests were added: one confirms that English alone cannot satisfy both language slots; the other confirms that a distinct second language produces a complete six-subject score. CI validation for this latest correction is pending.
+
