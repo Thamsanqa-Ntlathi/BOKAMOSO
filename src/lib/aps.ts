@@ -17,6 +17,10 @@ export const band7 = (pct: number): number =>
 /** UKZN's enhanced scale: 90%+ receives 8 points; all lower bands follow the 7-point scale. */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
+/** UFS's 2027 AP scale: 0–29% earns zero; 90–100% earns eight points. */
+export const bandUfs = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
   if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
   if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
@@ -189,6 +193,32 @@ export function computeAps(
           mark: m.mark,
           reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects',
         })
+      }
+      return res
+    }
+
+    case 'ufs': {
+      // UFS awards points to the best six academic subjects and adds a
+      // separate one-point LO contribution from 60%. LO never occupies one
+      // of the six academic subject slots.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandUfs(m.mark) })
+        if (m.mark < 30) res.notes.push(`${subjectLabel(m.subject)} is below 30% and earns 0 UFS AP points.`)
+      }
+      const lo = bestIn(marks, ['life-orientation'])
+      if (lo) {
+        res.counted.push({ subject: lo.subject, mark: lo.mark, points: lo.mark >= 60 ? 1 : 0 })
+        if (lo.mark < 60) res.notes.push('UFS awards the Life Orientation bonus point only from 60%.')
+      } else {
+        res.notes.push('Enter Life Orientation to calculate the possible additional UFS AP point (awarded from 60%).')
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six UFS academic subjects are entered. Add all six for a complete AP calculation.`)
+      res.notes.push('UFS 2027 AP = best six academic subjects (0–29% earns zero) plus 1 point for Life Orientation at 60% or higher.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !isLO(mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted in the six academic subjects in this estimate' : 'Outside the six best academic subjects' })
       }
       return res
     }
