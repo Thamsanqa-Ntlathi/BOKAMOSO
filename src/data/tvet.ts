@@ -68,7 +68,18 @@ export const TVET_COLLEGES: TvetCollege[] = [
   { id: 'king-sabata-dalindyebo-tvet-college', name: "King Sabata Dalindyebo TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   { id: 'lovedale-tvet-college', name: "Lovedale TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   { id: 'port-elizabeth-tvet-college', name: "Port Elizabeth TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
-  { id: 'flavius-mareka-tvet-college', name: "Flavius Mareka TVET College", province: "Free State", directoryVerification: 'unverified' },
+  {
+    id: 'flavius-mareka-tvet-college',
+    name: "Flavius Mareka TVET College",
+    province: "Free State",
+    website: 'https://flaviusmareka.net/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'flavius-sasolburg-campus', name: 'Sasolburg Campus (Business and Engineering sites)', officialSourceUrl: 'https://flaviusmareka.net/departments/sasolburg-campus/', verifiedAt: '2026-12-12' },
+      { id: 'flavius-kroonstad-campus', name: 'Kroonstad Campus', officialSourceUrl: 'https://flaviusmareka.net/departments/kroonstad-campus/', verifiedAt: '2026-12-12' },
+      { id: 'flavius-mphohadi-campus', name: 'Mphohadi Campus', officialSourceUrl: 'https://flaviusmareka.net/departments/mphohadi-campus/', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'goldfields-tvet-college',
     name: "Goldfields TVET College",
