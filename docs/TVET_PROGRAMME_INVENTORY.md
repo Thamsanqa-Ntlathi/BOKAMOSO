@@ -6,17 +6,17 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 35 colleges (15 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,309 source-linked listings across 35 institutions: 1,374 NC(V), 702 NATED and 233 occupational records. The latest addition is South Cape TVET College (24 NC(V) campus/level rows across eight evidenced programme-campus combinations), following False Bay College (38 rows), West Coast College (48 NC(V)) and Westcol (four occupational rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 36 colleges (14 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,372 source-linked listings across 36 institutions: 1,437 NC(V), 702 NATED and 233 occupational records. The latest addition is Coastal KZN TVET College (63 NC(V) campus/level rows across 21 evidenced programme-campus combinations), following Elangeni TVET College (72 rows) and South Cape TVET College (24 rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
-### Colleges still awaiting programme-level records (15)
+### Colleges still awaiting programme-level records (14)
 
-The following 15 college directory entries currently have no programme rows in the typed catalogue:
+The following 14 college directory entries currently have no programme rows in the typed catalogue:
 
 **Eastern Cape:** King Sabata Dalindyebo TVET College; Lovedale TVET College; Port Elizabeth TVET College.  
 **Free State:** Motheo TVET College.  
 **Northern Cape:** Northern Cape Rural TVET College; Northern Cape Urban TVET College.  
 **Western Cape:** Boland TVET College.  
-**KwaZulu-Natal:** Coastal KZN TVET College; Esayidi TVET College; Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
+**KwaZulu-Natal:** Esayidi TVET College; Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
 
 These are programme-catalogue gaps, not proof that the colleges do not offer programmes. Continue with official college prospectuses, current programme pages and campus-level evidence; do not create guessed programme rows.
 
@@ -37,6 +37,7 @@ These are programme-catalogue gaps, not proof that the colleges do not offer pro
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
 | Central Johannesburg TVET College | Partially inventoried | Official course page lists NATED programmes and named campuses; official About page confirms NC(V), NATED and SETA skills programmes. Campus-count wording on About page is internally inconsistent; use named campus/programme allocations rather than a hard-coded count |
+| Coastal KZN TVET College | Eight campus directory records verified; initial NC(V) catalogue expansion | Added 63 NC(V) records across 11 programmes and 21 programme/campus combinations: Finance, Economics and Accounting (Umlazi-BB); Marketing (Umbumbulu); Management (Durban); Office Administration (As-Salaam, Umlazi-BB, Appelsbosch, Ubuhle Bogu); Information Technology and Computer Science (Durban); Civil Engineering and Building Construction (Appelsbosch, Umlazi-V); Electrical Infrastructure Construction (As-Salaam, Appelsbosch, Swinton); Engineering and Related Design (Swinton); Hospitality (Appelsbosch, Swinton, Umbumbulu); Primary Agriculture (Umlazi-V, Appelsbosch); and Tourism (Swinton, Umbumbulu). Programme/campus assignments are taken from the College's individual NC(V) detail pages, and campus identities from its campus/contact pages. The College's public registration page adds programme-specific gates that differ from the generic course-page Grade 9 wording: it names Grade 12 with Mathematics for IT and Finance, Economics and Accounting, and Mathematics (not Mathematical Literacy) for engineering entry; Electrical Construction may also require a colour-competency test. The full selection rules need clarification before automated eligibility matching. The NC(V) detail pages do not confirm current programme seats or a 2027 intake; all 63 records remain intake-unconfirmed. |
 | Eastcape Midlands TVET College | Campus-linked catalogue expanded | 87 listings across eight named campuses: 36 NC(V) level/campus rows from the 2026 official engineering and business brochures, plus 51 NATED/Report 191 level/campus rows. The official 2026 business brochure states N4 new enrolment ends Semester 2, 2026 and final returning N5 enrolment ends Semester 1, 2027; NATED rows are visibly flagged as legacy teach-out information. All intakes remain unconfirmed. |
 | Ekurhuleni East TVET College | Expanded campus-linked catalogue | 96 listings across five delivery campuses: 42 NC(V) level/campus rows and 54 Report 191 rows. Added Benoni Safety in Society (Levels 2–4) from its official campus page. The college's main course catalogue and About page state 11 NC(V) programme families, while the current course page visibly enumerates 12 headings; this discrepancy requires institutional confirmation. 2027 intake availability remains unconfirmed. |
 | Ekurhuleni West TVET College | Campus-linked catalogue expanded | Official programmes page lists NC(V) and NATED courses with campus allocations; 185 records across six campuses. Confirm 2027 intake availability and current programme transition status. |
@@ -738,3 +739,34 @@ The College's official site confirms five campuses: Fish Hoek, Khayelitsha, Mitc
 All 38 rows remain `intakeStatus: not_confirmed`; a programme listing is not proof of an open intake, available seats or learner eligibility. The College also warns that proposed courses may be cancelled if minimum enrolment is not met.
 
 The national catalogue now contains 2,213 source-linked records across 33 of the 50 colleges: 1,278 NC(V), 702 NATED and 233 occupational. 17 colleges still have no programme-level rows.
+
+
+## Coastal KZN TVET College — official campus and NC(V) catalogue review (12 December 2026)
+
+**Campus directory:** The College's current campus navigation and contact page identify eight delivery campuses: Appelsbosch, As-Salaam, Durban, Ubuhle Bogu, Umbumbulu, Umlazi-BB, Umlazi-V and Swinton. Each is represented as a separate campus ID using its official campus-detail page.
+
+**Programme catalogue:** Added 63 NC(V) campus/programme/level records from 11 individual course pages, with only the explicit campus allocations on those pages represented. The 21 campus/programme combinations are:
+- Finance, Economics and Accounting — Umlazi-BB.
+- Marketing — Umbumbulu.
+- Management — Durban.
+- Office Administration — As-Salaam, Umlazi-BB, Appelsbosch and Ubuhle Bogu.
+- Information Technology and Computer Science — Durban.
+- Civil Engineering and Building Construction — Appelsbosch and Umlazi-V.
+- Electrical Infrastructure Construction — As-Salaam, Appelsbosch and Swinton.
+- Engineering and Related Design — Swinton.
+- Hospitality — Appelsbosch, Swinton and Umbumbulu.
+- Primary Agriculture — Umlazi-V and Appelsbosch.
+- Tourism — Swinton and Umbumbulu.
+
+Each combination is represented at NC(V) Levels 2–4. The College's NC(V) pages present the curriculum and progression stages, but do not verify an active 2027 place for every campus/programme combination. Each row therefore remains `intakeStatus: not_confirmed`.
+
+**Important eligibility conflict:** Individual programme pages often show a broad Grade 9-or-equivalent baseline. The separate Student Registration page adds different new-enrolment conditions: Business/General programme groups have Grade 10–11 progression wording; IT and Finance, Economics and Accounting have a Grade 12 with Mathematics condition; Engineering requires Grade 10–11 Mathematics (not Mathematical Literacy); and Electrical Construction applicants may face a colour-competency test. Those requirements must be confirmed by programme and intake before BOKAMOSO uses them for automated matching. The catalogue records only offerings and campus mappings, not learner eligibility.
+
+**Official sources:**
+- College campus/contact directory: https://www.coastalkzn.co.za/contact_us.html
+- NC(V) course directory: https://www.coastalkzn.co.za/programmes_ncv.html
+- Student registration and progression criteria: https://coastalkzn.co.za/student_reg.html
+- Campus/programme matrix flyer (2023, historical cross-check only): https://www.coastalkzn.co.za/images/pdfs/NCV_%20Nated%20Programmes%20Flyer.pdf
+- Programme details are linked individually on each catalogue record.
+
+Checked: 12 December 2026.
