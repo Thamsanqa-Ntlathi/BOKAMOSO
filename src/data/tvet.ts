@@ -26,7 +26,7 @@ export const TVET_COLLEGES: TvetCollege[] = [
   { name: "Capricorn TVET College", province: "Limpopo" },
   { name: "Lephalale TVET College", province: "Limpopo" },
   { name: "Letaba TVET College", province: "Limpopo" },
-  { name: "Mopani South East TVET College", province: "Limpopo" },
+  { name: "Mopani South East TVET College", province: "Limpopo", aliases: ["Mopani TVET College"] },
   { name: "Sekhukhune TVET College", province: "Limpopo" },
   { name: "Vhembe TVET College", province: "Limpopo" },
   { name: "Waterberg TVET College", province: "Limpopo" },
@@ -78,7 +78,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   trade('bricklayer', 'Bricklayer', '93627', '60420001', [
     'Vuselela TVET College', 'Northern Cape Urban TVET College', 'South Cape TVET College',
     'Northlink TVET College', 'Gert Sibande TVET College', 'Motheo TVET College',
-    'Tshwane South TVET College', 'Maluti TVET College', 'College of Cape Town',
+    'Tshwane South TVET College', 'Mopani South East TVET College', 'Maluti TVET College', 'College of Cape Town',
     'Eastcape Midlands TVET College', 'Ingwe TVET College', 'Majuba TVET College',
     'Elangeni TVET College', 'Letaba TVET College', 'Vhembe TVET College',
     'Boland TVET College', 'Nkangala TVET College', 'Coastal KZN TVET College',
@@ -93,7 +93,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   trade('millwright', 'Millwright', '97585', '60420003', [
     'Elangeni TVET College', 'Ekurhuleni West TVET College', 'Ekurhuleni East TVET College',
     'Port Elizabeth TVET College', 'Eastcape Midlands TVET College', 'Goldfields TVET College',
-    'Capricorn TVET College', 'Umgungundlovu TVET College', 'Vhembe TVET College',
+    'Capricorn TVET College', 'Umgungundlovu TVET College', 'Vhembe TVET College', 'Mopani South East TVET College',
     'Vuselela TVET College', 'College of Cape Town', 'Tshwane North TVET College',
     'Sedibeng TVET College', 'Western TVET College', 'Mthashana TVET College',
     'Umfolozi TVET College', 'Ingwe TVET College', 'Boland TVET College',
@@ -105,7 +105,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   trade('boilermaker', 'Boilermaker', '93626', '60420004', [
     'Majuba TVET College', 'Umfolozi TVET College', 'Northlink TVET College',
     'Ekurhuleni East TVET College', 'Tshwane South TVET College', 'West Coast TVET College',
-    'Lephalale TVET College', 'Goldfields TVET College',
+    'Lephalale TVET College', 'Mopani South East TVET College', 'Goldfields TVET College',
   ]),
   trade('rigger', 'Rigger', '102856', '60420005', [
     'Motheo TVET College', 'Vuselela TVET College', 'Ekurhuleni West TVET College',
@@ -119,7 +119,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   trade('plumber', 'Plumber', '91782', '60420007', [
     'Flavius Mareka TVET College', 'College of Cape Town', 'Goldfields TVET College',
     'Motheo TVET College', 'Tshwane South TVET College', 'Majuba TVET College',
-    'Umgungundlovu TVET College', 'Gert Sibande TVET College',
+    'Umgungundlovu TVET College', 'Gert Sibande TVET College', 'Mopani South East TVET College',
     'Northern Cape Urban TVET College', 'Central Johannesburg TVET College',
     'Tshwane North TVET College', 'Northlink TVET College', 'Vhembe TVET College',
     'Nkangala TVET College', 'Coastal KZN TVET College', 'Esayidi TVET College',
@@ -135,7 +135,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
     'Boland TVET College', 'Eastcape Midlands TVET College', 'Northlink TVET College',
     'Lephalale TVET College', 'South West Gauteng TVET College', 'Elangeni TVET College',
     'Goldfields TVET College', 'Flavius Mareka TVET College', 'Motheo TVET College',
-    'Tshwane South TVET College', 'Vhembe TVET College', 'Gert Sibande TVET College',
+    'Tshwane South TVET College', 'Vhembe TVET College', 'Gert Sibande TVET College', 'Mopani South East TVET College',
     'Vuselela TVET College', 'College of Cape Town', 'Central Johannesburg TVET College',
     'Tshwane North TVET College', 'Sedibeng TVET College', 'Western TVET College',
     'Ingwe TVET College', 'Majuba TVET College', 'Sekhukhune TVET College',
@@ -158,10 +158,6 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   ]),
   trade('carpenter', 'Carpenter', '96236', '60420012', [
     'Sekhukhune TVET College', 'Tshwane North TVET College',
-    'Northern Cape Urban TVET College', 'Northlink TVET College', 'Motheo TVET College',
-    'Tshwane South TVET College', 'Gert Sibande TVET College', 'Vuselela TVET College',
-    'College of Cape Town', 'Ekurhuleni West TVET College', 'Vhembe TVET College',
-    'Nkangala TVET College', 'Coastal KZN TVET College',
   ]),
   trade('fitter-and-turner', 'Fitter and Turner', '94020', '60420013', [
     'Northern Cape Urban TVET College', 'Northlink TVET College', 'Motheo TVET College',
@@ -174,7 +170,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
     'Northern Cape Urban TVET College', 'Flavius Mareka TVET College', 'Northlink TVET College',
     'College of Cape Town', 'Goldfields TVET College', 'Motheo TVET College',
     'Port Elizabeth TVET College', 'Coastal KZN TVET College', 'Thekwini TVET College',
-    'Gert Sibande TVET College', 'Vhembe TVET College', 'Tshwane North TVET College',
+    'Gert Sibande TVET College', 'Vhembe TVET College', 'Mopani South East TVET College', 'Tshwane North TVET College',
     'Ekurhuleni West TVET College', 'Central Johannesburg TVET College',
     'Western TVET College', 'Sedibeng TVET College', 'Orbit TVET College',
     'Umgungundlovu TVET College', 'Elangeni TVET College', 'Sekhukhune TVET College',
@@ -191,7 +187,7 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   ]),
   supported('chef', 'Occupational Certificate: Chef', '101697', '343401100', 'Hospitality & food', 'Yes', [
     'Motheo TVET College', 'Tshwane North TVET College', 'Majuba TVET College',
-    'Umgungundlovu TVET College', 'Vhembe TVET College', 'Waterberg TVET College',
+    'Umgungundlovu TVET College', 'Vhembe TVET College', 'Waterberg TVET College', 'Mopani South East TVET College',
     'Tshwane South TVET College', 'Ekurhuleni West TVET College', 'Western TVET College',
     'Ikhala TVET College', 'Elangeni TVET College', 'Boland TVET College',
     'South West Gauteng TVET College', 'Goldfields TVET College',
@@ -278,6 +274,17 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   supported('supply-chain-practitioner', 'Occupational Certificate: Supply Chain Practitioner', '110942', '333905000', 'Transport & logistics', 'Yes', [
     'Tshwane South TVET College', 'Thekwini TVET College',
   ], 5),
+  {
+    id: 'conference-events-organiser',
+    name: 'Occupational Certificate: Conference and Events Organiser',
+    saqaId: '102944',
+    programmeCode: '333201000',
+    field: 'Hospitality & events',
+    nsfasAllowances: 'Yes',
+    colleges: [],
+    sourceSection: 'DHET occupational qualifications',
+    sourceYear: 2026,
+  },
   supported('retail-buyer', 'Occupational Certificate: Retail Buyer', '103145', '332301000', 'Business & administration', 'Yes', [
     'Tshwane South TVET College', 'Eastcape Midlands TVET College',
   ], 5),
