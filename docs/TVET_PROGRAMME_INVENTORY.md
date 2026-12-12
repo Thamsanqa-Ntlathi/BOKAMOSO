@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 12 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,274 rows across those 12 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 10-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 12 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,274 rows across those 12 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -149,9 +149,15 @@ The official programme and campus pages provide four named campuses—Vereenigin
 
 #### South West Gauteng TVET College
 
-**Evidence:** [Official prospective-student page](https://www.swgc.co.za/prospective-students/), [official college site](https://www.swgc.co.za/), [2026 occupational programmes brochure](https://www.swgc.co.za/wp-content/uploads/2026/08/Occupationna-Programmes-Brochure-25-AUG-2026-copy.pdf) and [Council-issued Student Admissions Policy (2023 revision)](https://www.swgc.co.za/wp-content/uploads/2026/01/Student-Admission-Policy_2025-08-28.pdf).
+**Evidence:** [Official 2026 prospectus](https://www.swgc.co.za/wp-content/uploads/2026/02/SWGC-Prospectus-2026.pdf), [2026/2030 occupational programmes brochure](https://www.swgc.co.za/wp-content/uploads/2026/08/Occupationna-Programmes-Brochure-25-AUG-2026-copy.pdf), [official prospective-student page](https://www.swgc.co.za/prospective-students/), [official business NC(V) campus matrix](https://www.swgc.co.za/business-studies-2/) and [Council-issued Student Admissions Policy](https://www.swgc.co.za/wp-content/uploads/2026/01/Student-Admission-Policy_2025-08-28.pdf).
 
-The prospective-student page confirms NC(V) and Report 191 programme families. The 2026 brochure identifies the college footprint across Soweto, Roodepoort, Randburg, Florida and Sterkfontein. The Council-issued admissions policy (revision history dated 13 October 2023) states that applicants with Grade 12 must not be admitted to NC(V) Level 2; NC(V) applicants generally need NQF Level 1 (e.g. Grade 9/AET Level 4/GETC/PLP), while Grade 12 or NC(V) Level 4 may qualify for N4 Business/Utility/Engineering subject to faculty requirements. It also says the college may set programme-specific additional requirements and APS, and refers to DHET's TVET additional-admission guideline for calculating APS. Occupational and SETA legacy qualification requirements are programme-specific. Report 191 entry varies by discipline and level; examples include Grade 12 with Mathematics and Physical Science for N4 Engineering (subject to conditions), and progression to N5/N6 requires the previous N-level. This is a college-wide policy, not a substitute for current programme-specific selection notices. The site carries NATED phase-out/transition notices; a detailed 2027 programme-by-campus list and affected-programme schedule remain outstanding.
+The 2026 prospectus has now been transcribed into **143 campus-linked programme listings** in `src/data/tvet-programmes.ts`: 60 NC(V) rows, 52 NATED rows and 31 occupational qualification rows. The campus/site identifiers are Dobsonville, Molapo, Roodepoort, Roodepoort West, Technisa, George Tabor and Land is Wealth Farm. NC(V) and NATED rows retain the prospectus campus matrix; occupational rows retain the campus and NQF level printed in the prospectus.
+
+The Council-issued admissions policy (revision history dated 13 October 2023) states that applicants with Grade 12 must not be admitted to NC(V) Level 2; NC(V) applicants generally need NQF Level 1 (e.g. Grade 9/AET Level 4/GETC/PLP), while Grade 12 or NC(V) Level 4 may qualify for N4 Business/Utility/Engineering subject to faculty requirements. The policy also says the college may set programme-specific additional requirements and APS, and refers to DHET's TVET additional-admission guideline for calculating APS. These are policy-level route notes, not a universal eligibility guarantee.
+
+The August 2026 occupational brochure contains a further expanded programme list and new campus/site references. It is being retained as a separate source for a subsequent reconciliation rather than silently merged into the 2026 prospectus records. The official site carries NATED phase-out/transition notices, so Report 191/NATED listings must be presented with their source year and transition caveat. **Intake availability remains unconfirmed**; a 2026 prospectus listing does not prove a 2027 programme intake is open.
+
+**Status:** College directory and seven programme-campus/site references verified; 143 official-prospectus listings added; 2027 intake availability and the expanded August occupational brochure reconciliation remain outstanding.
 
 #### Central Johannesburg TVET College
 
