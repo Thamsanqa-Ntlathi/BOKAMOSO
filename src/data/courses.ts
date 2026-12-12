@@ -29,12 +29,6 @@ const ujTeachingLanguage = {
     ...FIRST_ADDITIONAL_LANGUAGES.map((key) => [key, 70]),
   ]),
 }
-const ujSportMaths = {
-  anyOf: ['maths', 'maths-lit'],
-  min: 40,
-  label: 'Mathematics at 40% or Mathematical Literacy at 50%',
-  minimumBySubject: { maths: 40, 'maths-lit': 50 },
-}
 const ujNursingMaths = {
   anyOf: ['maths', 'maths-lit'],
   min: 50,
