@@ -40,7 +40,6 @@ TVET catalogue distribution:
 - Ikhala: 62
 - Maluti: 4
 - Flavius Mareka: 25
-- Flavius Mareka: 25
 - Sekhukhune: 56
 - King Hintsa: 45
 - Buffalo City: 43
@@ -81,14 +80,14 @@ The 102-record university course catalogue is separate from the canonical source
 - Keep MUT and UMP general calculators disabled until their official university-wide subject pool and Life Orientation treatment are unambiguous. UMP's BEd Foundation Phase LO-halving rule is a programme-specific exception, not a general UMP formula.
 
 ### 2. Extend TVET programmes
-- Expand source-linked programme catalogues from 22 to the remaining 28 public colleges.
+- Expand source-linked programme catalogues from 24 to the remaining 26 public colleges, based on the audited 1,830-listing / 24-college snapshot above.
 - Verify exact programme title, qualification type, level and campus against official college material.
 - Record source date and intake status separately; historical prospectuses do not prove a current intake.
 - Add programme-level eligibility only when official entry rules are available.
 
 ### 3. Complete university programme requirements
-- Expand beyond the current 100 indicative course records across 10 universities, and populate the canonical source-verified programme registry with exact institution/programme/intake records.
-- Resolve the 27 existing records flagged for verification.
+- Expand beyond the current 102 indicative course records across 11 universities, and populate the canonical source-verified programme registry with exact institution/programme/intake records.
+- Resolve the 29 existing records flagged for verification.
 - Represent exact qualification names, subject alternatives, APS rules, selection tests, campus and intake year.
 - Keep unsupported or grouped programme records out of definitive eligibility matching.
 
