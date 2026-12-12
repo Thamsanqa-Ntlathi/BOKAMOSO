@@ -84,10 +84,22 @@ function improveTips(ctx: ChatContext, input: string): string {
 
 function alternatives(input: string, ctx: ChatContext): string {
   const field = FIELD_WORDS.find((f) => input.includes(f)) ?? ''
-  const alts = findAlternatives(field || 'engineering', ctx.profile, ctx.selectedUnis, 4)
+  const familyAliases: Record<string, string> = {
+    engineering: 'engineer',
+    nursing: 'nurse',
+    accounting: 'account',
+    chartered: 'ca',
+    'computer': 'computer',
+    'software': 'software',
+    'information technology': 'computer',
+    'doctor': 'doctor',
+    medicine: 'medicine',
+  }
+  const family = familyAliases[field] ?? field
+  const alts = field ? findAlternatives(family, ctx.profile, ctx.selectedUnis, 4) : []
 
   const encouragement =
-    'Missing one course’s minimum does not close your future — it reroutes it. Here are routes that keep the same door open or open a neighbouring one:\n'
+    'Missing one course’s minimum does not close your future — it may mean comparing a different route. The options below are planning leads, not admission offers:\\n'
 
   if (alts.length > 0) {
     const lines = alts.map((m) => {
@@ -98,7 +110,7 @@ function alternatives(input: string, ctx: ChatContext): string {
     return (
       encouragement +
       lines.join('\n') +
-      '\n\nYou can also upgrade: rewrite subjects through a registered provider to raise your APS for the next intake, or start a diploma/extended degree and transfer into the degree later. Ask me about TVET routes too.'
+      '\n\nYou can also investigate subject upgrades, extended programmes or diplomas. Transfer routes are institution- and programme-specific, so confirm articulation rules before relying on them. Ask me about TVET routes too.'
     )
   }
   return (
@@ -125,10 +137,10 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
       role: 'assistant',
       text:
         'TVET colleges are a practical post-school route, not a lesser option. South Africa has 50 public TVET colleges. Common routes include NC(V), NATED/Report 191 and occupational programmes. Entry requirements differ by programme and level. To choose well, compare the field you want, the campus you can attend, the exact subject and mark requirements, application dates and NSFAS eligibility. A TVET programme does not use university APS. Tell me your province and the field you like, and I can help you narrow down what to investigate.\n\nThe main routes are:\n' +
-        '• NC(V) levels 2–4 (equivalent to NQF 2–4) — entry from Grade 9 or 12\n' +
-        '• N4–N6 diplomas in engineering studies, IT, business and hospitality\n' +
-        '• Apprenticeships and artisan trades (electricians, welders, fitters, plumbers) with real earning power\n' +
-        'Many diplomas ladder into university degrees later. TVET prospectus matching is still being built — for now, look up your nearest public TVET college (e.g. Tshwane South, False Bay, eThekwini, Majuba or Lovedale) and check their NC(V) offerings.',
+        '• NC(V) is offered at Levels 2–4; the entry level depends on the college and programme.\n' +
+        '• NATED/Report 191 and occupational qualifications have their own entry rules, levels and phase-out or intake conditions.\n' +
+        '• Artisan pathways may involve occupational training, workplace experience and trade testing.\n' +
+        'BOKAMOSO has a growing source-linked TVET catalogue, but not every college or intake is covered yet. Check the exact campus and current prospectus before applying.',
     }
 
   if (has(input, ['nsfas', 'bursary', 'bursaries', 'fund', 'money', 'loan', 'fees', 'afford']))
