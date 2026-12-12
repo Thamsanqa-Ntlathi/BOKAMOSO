@@ -13,8 +13,8 @@ The current development branch contains:
 | Public university directory | 26 institutions |
 | Public TVET directory | 50 colleges |
 | Configured university APS methods | 24 of 26; MUT and UMP remain pending for general calculations |
-| University course catalogue | 100 programme records across 10 universities |
-| Course records needing further verification | 27 |
+| University course catalogue | 102 programme records across 11 universities |
+| Course records needing further verification | 29 |
 | TVET programme catalogue | 1,801 source-linked listings across 22 colleges |
 | TVET listing types | NC(V), NATED and occupational; current type totals are not separately asserted here |
 | Exact programme/intake application schemas | 0 verified |
