@@ -194,3 +194,12 @@ The latest college additions after the earlier 1,869 / 26-college snapshot were 
 
 Earlier 1,830 / 24-college and 1,869 / 26-college figures in dated milestone notes are historical checkpoints and are superseded by this current snapshot.
 
+
+
+## Orbit TVET College programme expansion — 12 December 2026
+
+Verified Orbit's official college directory and three learning delivery sites (Brits, Mankwe, Rustenburg). Added 100 source-linked records from the College's 2026/2027 prospectus: 48 NCV, 42 NATED and 10 Occupational listings. Every programme record is campus-specific and includes the documented level. All intakes remain unconfirmed because the prospectus states that campus location and offerings can change according to demand.
+
+To avoid presenting stale options as open to new applicants, Report 191 Mechanical and Electrical engineering programmes were excluded because the prospectus says no new enrolments from 2027. Occupational Project Manager and Beauty/Nail Technology were held back because the detailed level table did not establish a clear NQF level. No unsupported level or eligibility was inferred.
+
+The national TVET catalogue now has 2,027 source-linked listings across 28 of 50 public-college directory entries. The remaining 22 colleges are still programme-data coverage gaps. The prospectus catalogue is not an intake or admission guarantee.
