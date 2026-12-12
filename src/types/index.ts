@@ -88,3 +88,19 @@ export interface ChatMessage {
 }
 
 export interface TvetCollege { name: string; province: string }
+
+
+export interface TvetProgramme {
+  id: string
+  /** Qualification title as published by DHET. */
+  name: string
+  saqaId: string
+  programmeCode: string
+  nqfLevel?: number
+  field: string
+  nsfasAllowances: 'Yes' | 'No' | 'Not stated'
+  /** Canonical names matching the public-college directory in tvet.ts. */
+  colleges: string[]
+  sourceSection: 'DHET occupational qualifications' | 'Dual System Pilot Project'
+  sourceYear: 2026
+}
