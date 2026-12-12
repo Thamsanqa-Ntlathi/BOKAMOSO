@@ -49,12 +49,16 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Added per-course source URL, title and last-checked metadata and displayed those sources on programme cards.
 - The university course catalogue remains indicative. The canonical source-verified institution/programme/intake registry is still empty.
 
+### Application workflow research and safeguards
+- Recorded Vuselela's official application process and document-preparation requirements in `docs/application-schema-research.md`: South African and foreign applicant document groups, certification/PDF rules, and the programme-page-to-Apply-Now flow.
+- The Vuselela application page currently reports applications closed. Its notification form is not treated as an application form, and no programme/intake schema was added because the active application fields and conditional upload rules cannot yet be reviewed. The verified schema registry remains at zero.
+
 ### Quality assurance and workflow maintenance
 - Standard data validation now runs three suites: institution directory (including APS method/switch-case/max/pending guards), university course catalogue and TVET programme catalogue.
 - Course validation checks unique IDs, institution references, course fields, explicit reasons for verification holds, source metadata and documentation totals.
 - TVET validation checks programme row parsing, unique IDs, campus/institution references, qualification details, provenance and intake status.
 - Upgraded validation and deployment workflows to Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`.
-- Latest successful national-data/lint/type-check/build run before this documentation refresh: [GitHub Actions run #48984415381](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48984415381). It validated the then-current university/TVET dataset, APS and course-matching regression tests, lint, TypeScript and production build.
+- Latest successful national-data/lint/type-check/build run before this documentation refresh: [GitHub Actions run #48984796889](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48984796889). It passed the expanded TVET parser and data checks, including README and inventory qualification-type reconciliation, together with institution/course validation, APS and matching regression tests, lint, TypeScript and production build.
 
 ## Priority queue
 
