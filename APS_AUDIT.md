@@ -649,3 +649,21 @@ Evidence:
 The Office Management & Technology page explicitly excludes Life Orientation for that named programme. This is a programme-specific rule, not proof of a universal MUT formula.
 
 Checked: 12 December 2026.
+
+
+## APS input-integrity safeguards and regression tests — 12 December 2026
+
+A runtime review found that malformed marks could be silently discarded while the remaining marks still produced a complete-looking APS, and duplicate subject rows could be counted more than once by six- or seven-subject methods.
+
+**Correction committed:**
+- `computeAps` now withholds the score when an entered mark is not a finite percentage from 0 to 100.
+- Repeated entered marks for the same canonical subject now withhold the score instead of allowing that subject to contribute twice.
+- `bestIn` and `matricPassType` also fail closed when the profile contains invalid or duplicate entered marks, preventing those helper calculations from using a compromised profile.
+- A recorded 0% remains a valid mark; an empty field remains unentered.
+- Institutions whose general APS method is pending are rejected before mark calculations and continue to return no numeric score.
+
+Four regression tests were added using Node's built-in test runner and wired into `.github/workflows/validate.yml` as `npm run test:aps`. The tests cover valid zero marks, duplicate subjects, out-of-range marks and pending institution methods.
+
+**Validation:** GitHub Actions run [#546](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48981376359) passed on commit `4307bf3fd03467b202fee479ed01dfc5e26854ef`. The run passed all three data validators (26 universities, 50 TVET colleges, 102 university course records with 29 intentionally held for verification, and 1,830 TVET programme listings across 24 colleges), all four APS tests, ESLint, TypeScript and the production build.
+
+This change strengthens input integrity; it does not change any university's published scoring formula, verify new programme requirements, or enable the pending MUT/UMP calculators.
