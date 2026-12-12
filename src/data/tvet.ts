@@ -89,7 +89,19 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'ekurhuleni-west-tembisa-campus', name: 'Tembisa Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'sedibeng-tvet-college', name: "Sedibeng TVET College", province: "Gauteng", directoryVerification: 'unverified' },
+  {
+    id: 'sedibeng-tvet-college',
+    name: "Sedibeng TVET College",
+    province: "Gauteng",
+    website: 'https://www.sedcol.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'sedibeng-vereeniging-campus', name: 'Vereeniging Campus', officialSourceUrl: 'https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf', verifiedAt: '2026-12-12' },
+      { id: 'sedibeng-vanderbijlpark-campus', name: 'Vanderbijlpark Campus', officialSourceUrl: 'https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf', verifiedAt: '2026-12-12' },
+      { id: 'sedibeng-sebokeng-campus', name: 'Sebokeng Campus', officialSourceUrl: 'https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf', verifiedAt: '2026-12-12' },
+      { id: 'sedibeng-heidelberg-campus', name: 'Heidelberg Campus', officialSourceUrl: 'https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'south-west-gauteng-tvet-college',
     name: "South West Gauteng TVET College",
