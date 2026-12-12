@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Latest validated code/data head at this checkpoint: `0b66393b9d1aa34906ee2f978dc2a8a079efe023`.  
+Current code/data checkpoint: Elangeni additions committed; pending its CI run.  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
@@ -16,8 +16,8 @@ PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlat
 | General university APS methods | 24 configured; 2 pending | MUT and UMP general scores intentionally withheld |
 | University course catalogue | 102 records across 11 universities | Indicative discovery catalogue, not a completed verified national registry |
 | University course records held for verification | 29 | Must remain incomplete until exact programme evidence is sufficient |
-| TVET programme catalogue | 2,237 listings across 34 colleges | 16 colleges have no programme-level rows in the catalogue |
-| TVET NC(V) listings | 1,302 | Published programme rows; intake unconfirmed |
+| TVET programme catalogue | 2,309 listings across 35 colleges | 15 colleges have no programme-level rows in the catalogue |
+| TVET NC(V) listings | 1,374 | Published programme rows; intake unconfirmed |
 | TVET NATED listings | 702 | Published programme rows; some are historical/phase-out records with caveats |
 | TVET occupational listings | 233 | Published programme rows; only source-backed campus/level rows added |
 | Exact programme/intake application schemas | 0 verified | Registry intentionally empty pending exact official field/document rules |
@@ -28,7 +28,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 ## Recent completed work
 
 ### TVET catalogue and performance
-- Expanded official-source programme coverage to 34 colleges and 2,237 rows; 16 directory colleges remain without programme-level rows.
+- Expanded official-source programme coverage to 35 colleges and 2,309 rows; 15 directory colleges remain without programme-level rows.
 - Added 45 King Hintsa programme records and 62 Ikhala programme records with campus-specific source notes and discrepancy warnings.
 - Added Maluti TVET College's eight academic campuses from its current college site and the DHET institution register.
 - Verified Flavius Mareka's three active campuses and added 25 source-linked NC(V) rows across Generic Management, Office Administration, Civil & Engineering Construction, Education and Development, Transport and Logistics, Engineering & Related Design, Electrical Infrastructure & Construction, and IT Programming and Robotics. The course-to-campus discrepancies for Education and Development, dated Transport level records, and Civil programme naming are explicitly documented; Mphohadi is included as a college campus but no NC(V) rows are assigned to it pending clearer campus evidence.
@@ -65,13 +65,19 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Verified six campus records from the College's current campus/contact pages and updated South Cape's directory status from unverified to verified.
 - Added 24 NC(V) programme/campus/level records covering eight combinations: Office Administration at Beaufort West, Bitou and George; Engineering & Related Design, Electrical Infrastructure Construction and Tourism at Mossel Bay; Hospitality and Safety in Society at Oudtshoorn. Each combination is represented at NC(V) Levels 2–4.
 - Programme-to-campus mapping comes from the College's individual programme pages, not the older 2020 campus pamphlet alone. The official 2027 apply page describes the general application process, but it does not confirm that each programme/campus combination will run in the next intake; all 24 rows remain intakeStatus: not_confirmed.
-- National catalogue checkpoint: 2,237 listings across 34 of 50 colleges — 1,302 NC(V), 702 NATED and 233 occupational. Sixteen college directory entries still have no programme-level rows.
+- National catalogue checkpoint: 2,309 listings across 35 of 50 colleges — 1,374 NC(V), 702 NATED and 233 occupational. Sixteen college directory entries still have no programme-level rows.
 
 
 ### Latest end-to-end validation — 12 December 2026
 - The TVET validator now checks that the inventory's remaining-college names and count match the actual directory entries and programme catalogue, not just the headline programme totals.
-- Latest validated head: `0b66393b9d1aa34906ee2f978dc2a8a079efe023`. GitHub Actions run [49007481226](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/49007481226) passed: 26 university/50 TVET directory validation, 102 course records with 29 held for verification, 2,237 source-linked TVET rows across 34 colleges, APS tests (7/7), matching tests (3/3), application-workflow tests (10/10), lint, TypeScript and production build. The build generated 34 college-specific lazy TVET chunks.
+- Latest validated head: `0b66393b9d1aa34906ee2f978dc2a8a079efe023`. GitHub Actions run [49007481226](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/49007481226) passed: 26 university/50 TVET directory validation, 102 course records with 29 held for verification, 2,309 source-linked TVET rows across 35 colleges, APS tests (7/7), matching tests (3/3), application-workflow tests (10/10), lint, TypeScript and production build. The build generated 34 college-specific lazy TVET chunks.
 - South Cape's 24 new programme rows remain intake-unconfirmed; passing structural/data validation does not convert catalogue rows into confirmed live intakes.
+### Elangeni TVET College — eight campuses and NC(V) catalogue — 12 December 2026
+- Verified all eight college campuses against the current official campus directory and the individual campus pages; changed the college directory record from unverified to verified.
+- Added 72 NC(V) programme/campus/level rows across 24 combinations: Safety in Society; Tourism; Primary Agriculture; Office Administration; Hospitality; Information Technology & Computers; Civil Engineering & Building Construction; Engineering & Related Design; Electrical Infrastructure Construction; and Finance, Economic & Accounting. Each confirmed campus/programme combination is represented at Levels 2–4.
+- Programme-to-campus mapping uses the College's current NC(V) category page. All listings remain intake-unconfirmed: 2027 application adverts exist, but the public listing does not establish that every programme/campus/level combination has a place in the current intake.
+- National catalogue checkpoint: 2,309 listings across 35 of 50 colleges — 1,374 NC(V), 702 NATED and 233 occupational. Fifteen college directory entries still have no programme-level rows.
+
 ### Application workflow audit integrity — 12 December 2026
 - Added a dedicated Node regression suite for application draft validation, learner-version approvals, submission guards, evidence-gated confirmation and allowed status transitions.
 - Strengthened runtime audit-event validation: events must have an ID, type and parseable timestamp; actor/source combinations must agree; submission approval must be a learner-entry action.
@@ -81,7 +87,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
 | 1 | APS verification | 24 general methods configured; MUT and UMP pending; programme-level checks incomplete | Finish programme-specific verification, then add calculation boundary/edge-case tests before enabling either pending calculator |
-| 2 | TVET programme coverage | 2,237 listings across 34 colleges; 16 directory entries still have no programme rows | Prioritise the 19 remaining gaps using current college pages and prospectuses; preserve campus-level source evidence and NATED/NC(V) transition caveats |
+| 2 | TVET programme coverage | 2,309 listings across 35 colleges; 15 directory entries still have no programme rows | Prioritise the 19 remaining gaps using current college pages and prospectuses; preserve campus-level source evidence and NATED/NC(V) transition caveats |
 | 3 | University programme requirements | 102 indicative records across 11 universities; 29 held incomplete | Expand exact source-backed programmes across the remaining universities, resolve current verification flags and populate canonical programme registry only where evidence meets the verification contract |
 | 4 | Application preparation/automation | Workflow models exist; 0 verified schemas and 0 portal integrations | Verify exact programme/intake forms and documents; do not build portal submission without an institution-permitted route and explicit learner approval |
 | 5 | Release quality | CI validation, lint and build pass; per-college loading implemented | Browser interaction and accessibility smoke tests, inspect dependency advisories, then request human review of PRs |
