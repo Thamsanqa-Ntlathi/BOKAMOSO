@@ -125,6 +125,18 @@ function MatchCard({ match, isShortlisted, onToggleShortlist }: { match: CourseM
               {match.course.note}
             </p>
           )}
+          {match.course.officialSourceUrl && (
+            <a
+              href={match.course.officialSourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-xs font-semibold underline"
+              style={{ color: 'var(--ok-teal-deep)' }}
+            >
+              {match.course.sourceTitle || 'Official programme source'}
+              {match.course.lastCheckedAt ? ` · checked ${match.course.lastCheckedAt}` : ''}
+            </a>
+          )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {match.course.careers.map((c) => (
