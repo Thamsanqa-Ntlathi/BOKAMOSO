@@ -505,7 +505,21 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'northlink-wingfield-campus', name: 'Wingfield Campus', officialSourceUrl: 'https://www.northlink.co.za/wp-content/uploads/2026/04/PDF-Jan-2026-PROGRAMME-OFFERINGS.pdf', verifiedAt: '2026-12-12' },
     ],
   },
-  { id: 'south-cape-tvet-college', name: "South Cape TVET College", province: "Western Cape", directoryVerification: 'unverified' },
+  {
+    id: 'south-cape-tvet-college',
+    name: "South Cape TVET College",
+    province: "Western Cape",
+    website: 'https://sccollege.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'south-cape-beaufort-west-campus', name: 'Beaufort West Campus', officialSourceUrl: 'https://sccollege.co.za/beaufort-west-campus/', verifiedAt: '2026-12-12' },
+      { id: 'south-cape-bitou-campus', name: 'Bitou Campus', officialSourceUrl: 'https://sccollege.co.za/bitou-campus/', verifiedAt: '2026-12-12' },
+      { id: 'south-cape-george-campus', name: 'George Campus', officialSourceUrl: 'https://sccollege.co.za/george-campus/', verifiedAt: '2026-12-12' },
+      { id: 'south-cape-hessequa-campus', name: 'Hessequa Campus', officialSourceUrl: 'https://sccollege.co.za/hessequa-campus/', verifiedAt: '2026-12-12' },
+      { id: 'south-cape-mossel-bay-campus', name: 'Mossel Bay Campus', officialSourceUrl: 'https://sccollege.co.za/mossel-bay-campus/', verifiedAt: '2026-12-12' },
+      { id: 'south-cape-oudtshoorn-campus', name: 'Oudtshoorn Campus', officialSourceUrl: 'https://sccollege.co.za/oudtshoorn-campus/', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'west-coast-tvet-college',
     name: "West Coast TVET College",
