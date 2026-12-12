@@ -89,7 +89,7 @@ export interface ChatMessage {
   chips?: string[]
 }
 
-export interface TvetCollege { name: string; province: string }
+export interface TvetCollege { name: string; province: string; aliases?: string[] }
 
 
 export interface TvetProgramme {
