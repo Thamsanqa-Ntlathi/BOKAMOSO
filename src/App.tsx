@@ -8,7 +8,7 @@ import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
-const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties', 'ufs']
+const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties', 'ufs', 'rhodes']
 
 export default function App() {
   const { profile, update, reset } = useProfile()
@@ -19,7 +19,7 @@ export default function App() {
   const [showResults, setShowResults] = useState(false)
 
   const openChat = () => {
-    setChatSession((current) => current + 1)
+    if (!chatOpen) setChatSession((current) => current + 1)
     setChatOpen(true)
   }
 
