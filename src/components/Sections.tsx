@@ -120,6 +120,7 @@ export function TvetSection() {
                       {college.campuses?.map((campus) => {
                         const listings = TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id && item.campusId === campus.id)
                         if (!listings.length) return null
+                        const sources = [...new Map(listings.map((item) => [item.sourceUrl, { url: item.sourceUrl, title: item.sourceTitle }])).values()]
                         return (
                           <div key={campus.id}>
                             <h4 className="text-sm font-semibold">{campus.name}</h4>
@@ -130,21 +131,26 @@ export function TvetSection() {
                                 </li>
                               ))}
                             </ul>
+                            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                              {sources.map((source) => (
+                                <a
+                                  key={source.url}
+                                  href={source.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-xs font-semibold underline"
+                                  style={{ color: 'var(--ok-teal-deep)' }}
+                                >
+                                  {source.title}
+                                </a>
+                              ))}
+                            </div>
                           </div>
                         )
                       })}
                       <p className="rounded-lg p-3 text-xs leading-relaxed" style={{ background: 'var(--ok-sand)', color: 'var(--ok-ink-soft)' }}>
-                        These are programme listings transcribed from the linked official source. They do not confirm a current intake, available space or your eligibility. Check the college before applying.
+                        These are programme listings transcribed from the linked official sources. They do not confirm a current intake, available space or your eligibility. Check the college before applying.
                       </p>
-                      <a
-                        href={college.id === 'waterberg-tvet-college' ? 'https://www.waterbergcollege.co.za/study_materials.php' : 'https://capricorncollege.edu.za/wp-content/uploads/2025/04/2025-2026-Capricorn-TVET-Prospectus.pdf'}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs font-semibold underline"
-                        style={{ color: 'var(--ok-teal-deep)' }}
-                      >
-                        View {college.name}'s official programme source
-                      </a>
                     </div>
                   )}
                 </div>
