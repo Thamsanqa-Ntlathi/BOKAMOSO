@@ -389,3 +389,14 @@ This is a catalogue parsing and structural-validation result, not a national com
 - Older general course pages are not treated as current programme proof. No additional CJC course records have been inferred from older 2022 catalogue pages.
 
 Official sources: https://cjc.edu.za/our-campuses/ ; https://cjc.edu.za/top-courses-3/ ; https://cjc.edu.za/about/ ; https://cjc.edu.za/.
+
+
+## College of Cape Town — verified campus and NC(V) catalogue addition (12 December 2026)
+
+- Verified the eight named campuses from the official campus directory: Athlone, City, Crawford, Gardens, Guguletu, Thornton, Pinelands and Wynberg. Central Office is not counted as a delivery campus.
+- Added 21 NC(V) programme-level rows from the official current qualification matrix, seven programmes across Levels 2–4. Campus assignments follow the matrix: Travel & Tourism, Hospitality Services and Transport and Logistics at City; Electrical Infrastructure Construction and Programming and Robotics at Pinelands; Information Technology & Computer Science and Primary Health at Crawford.
+- The IT department and Primary Health qualification pages independently confirm Crawford delivery. Other programme/campus pairs are taken from the college's qualification matrix, not generalized across campuses.
+- The College states NC(V) is a three-year full-time pathway at NQF Levels 2–4. These records remain programme listings only; intake, seat availability and individual learner eligibility are not confirmed.
+- The College's website also notes Report 191 / NATED phase-out and transition to occupational qualifications. No legacy NATED listings were added from older material.
+
+Official sources: https://www.cct.edu.za/qualifications/vocational-studies ; https://www.cct.edu.za/faculties/information-technology ; https://cct.edu.za/qualifications/vocational-studies/115-ncv-primary-health-l2-4 ; https://www.cct.edu.za/about-us ; https://cct.edu.za/campuses/king ; https://cct.edu.za/campuses-m/city-campus ; https://cct.edu.za/campuses-m/crawford-campus ; https://cct.edu.za/campuses-m/gardens-campus ; https://cct.edu.za/campuses-m/guguletu-campus ; https://cct.edu.za/campuses-m/thornton-campus ; https://cct.edu.za/campuses-m/pinelands-campus ; https://cct.edu.za/campuses-m/wynberg-campus.
