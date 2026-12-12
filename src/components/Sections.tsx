@@ -9,7 +9,7 @@ const PROGRAMME_COLLEGE_IDS = new Set([
   'goldfields-tvet-college', 'ekurhuleni-east-tvet-college', 'sekhukhune-tvet-college',
   'gert-sibande-tvet-college', 'ekurhuleni-west-tvet-college',
   'south-west-gauteng-tvet-college', 'tshwane-south-tvet-college',
-  'central-johannesburg-tvet-college', 'college-of-cape-town',
+  'central-johannesburg-tvet-college', 'college-of-cape-town', 'northlink-tvet-college',
 ])
 
 const HOW_STEPS = [
