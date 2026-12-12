@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 32 colleges (18 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,175 source-linked listings across 32 institutions: 1,245 NC(V), 702 NATED and 228 occupational records. The latest additions are West Coast College (48 NC(V) programme/campus/level rows) and Westcol (four occupational campus/programme rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 33 colleges (17 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,213 source-linked listings across 33 institutions: 1,278 NC(V), 702 NATED and 233 occupational records. The latest addition is False Bay College (38 programme/campus/level rows), following West Coast College (48 NC(V)) and Westcol (four occupational rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
 ### Colleges still awaiting programme-level records (19)
 
@@ -721,3 +721,18 @@ The College's general NC(V) entry baseline is Grade 9 or equivalent. The program
 The official contact page confirms five campuses: Atlantis, Citrusdal, Malmesbury, Vredenburg and Vredendal. The central office is in Malmesbury but is not recorded as an additional campus separate from the Malmesbury teaching site.
 
 After this batch the national typed catalogue contains 2,175 source-linked listings across 32 of 50 college directory entries; 18 colleges remain without programme-level rows.
+
+
+## False Bay TVET College programme batch — 12 December 2026
+
+Added 38 campus-specific programme/level records from the College's September 2026 Course Matrix Update and individual campus pages:
+- **NC(V) — 33 records:** Electrical Infrastructure Construction (Westlake, Khayelitsha); Engineering and Related Design: Fitting and Turning (Westlake); Engineering and Related Design: Motor Mechanics (Khayelitsha); Transport and Logistics (Mitchells Plain L2–L4 and Khayelitsha L3–L4); Tourism (Muizenberg); Information Technology and Computer Science (Fish Hoek); Programming and Robotics (Fish Hoek); Safety in Society (Westlake); Office Administration (Khayelitsha L3–L4); Finance, Economics and Accounting (Khayelitsha L3–L4).
+- **Occupational — 5 records:** Automotive Motor Mechanic (NQF4, Khayelitsha); Retail Buyer (NQF5, Khayelitsha); Business Banking Officer (NQF5, Khayelitsha); Credit or Loan Officer (NQF4, Khayelitsha); Computer Technician (NQF5, Fish Hoek).
+
+The College's official site confirms five campuses: Fish Hoek, Khayelitsha, Mitchells Plain, Muizenberg and Westlake. NC(V) rows are recorded only where the course matrix and campus detail support the campus mapping. Transport and Logistics at Khayelitsha is listed at L3–L4, matching the campus page; it is not incorrectly expanded to L2 there. The current admissions notice identifies Mitchells Plain as the campus for new NC(V) Transport and Logistics applicants; the Khayelitsha row is therefore explicitly marked as not confirmed for new-student availability.
+
+**2027 application exclusions:** The current How to Apply page explicitly lists programmes closed for 2027 because they have reached capacity: Cook, Chef, Conference and Events Organiser, Tourist Information Officer, Marketing Coordinator, Supply Chain Practitioner, Early Childhood Development and NC(V) Hospitality. Those closed-for-2027 entries were not included in BOKAMOSO's active programme suggestion dataset. This avoids showing learners a course as an available option when the College says applications are closed. Applications are required through the College's online portal and new applicants must complete the career-interest questionnaire.
+
+All 38 rows remain `intakeStatus: not_confirmed`; a programme listing is not proof of an open intake, available seats or learner eligibility. The College also warns that proposed courses may be cancelled if minimum enrolment is not met.
+
+The national catalogue now contains 2,213 source-linked records across 33 of the 50 colleges: 1,278 NC(V), 702 NATED and 233 occupational. 17 colleges still have no programme-level rows.
