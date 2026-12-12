@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `9fb9a2ae1d52ccd5875303811d83eee6142e73aa`  
+Audited commit at this register update: `20293b128d73b8c25415eaeb2ed0bf064b5ed6d2`  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -12,7 +12,7 @@ Counts were recalculated from the TypeScript data files on the audited developme
 | Workstream | Verified baseline | Status |
 |---|---:|---|
 | Public university directory | 26 / 26 | Directory complete; programme-level requirements incomplete |
-| Public TVET directory | 50 / 50 | Directory complete; programme catalogue remains partial |
+| Public TVET directory | 50 / 50 | Names/provinces covered; some campus structures still need reconciliation |
 | General APS methods | 24 configured; 2 pending | Partial; MUT and UMP general calculators remain deliberately disabled |
 | University course records | 102 across 11 universities | Indicative catalogue; not a completed national programme registry |
 | Course records flagged for verification | 29 | Open verification work; includes two MUT programme discovery leads held incomplete |
@@ -63,6 +63,7 @@ The 102-record university course catalogue is separate from the canonical source
 - The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 24 lazy chunks for the 1,830-row catalogue.
 
 - Flavius Mareka adds 25 NC(V) programme/level/campus rows. The college has three active campuses; the Sasolburg campus contains separate Business and Engineering sites. Programme allocation discrepancies are documented rather than inferred. All intake states remain unconfirmed.
+- Motheo TVET College's campus directory and official Profile page disagree on the campus count (the dedicated directory lists eight study locations; the Profile page counts nine and includes CfE & RI). Its directory record is now marked `needs_review`; the official 2026 DHET occupational-provider list supplies programme leads but not Motheo campus assignments, so no Motheo programme rows were guessed.
 - Production build run #526 reports a 411.24 kB main JS bundle (112.35 kB gzip), a 15.22 kB Flavius chunk (1.43 kB gzip), and an 88.27 kB largest college chunk (Vhembe, 2.81 kB gzip).
 - Latest fully successful national-data/lint/type-check/build workflow at the time of this register refresh: pending the post-Flavius CI run. The preceding green run #507 validated 26 universities, 50 TVET colleges, 102 university course records across 11 universities (29 explicitly held incomplete), and 1,805 TVET listings across 23 colleges.
 - Production build #483 reported a 407.31 kB main JS bundle (111.50 kB gzip); the largest individual TVET chunk was Vhembe at 88.27 kB (2.81 kB gzip). The previous single TVET data chunk was 778.13 kB.
