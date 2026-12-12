@@ -8,7 +8,10 @@ const institutionIds = new Set([...collegeSource.matchAll(/id: '([^']+)'/g)].map
 const collegeCampusMap = new Map()
 for (const match of collegeSource.matchAll(/\{\n    id: '([^']+)',([\s\S]*?)\n  \},/g)) {
   const [, institutionId, collegeBlock] = match
-  const campusBlock = collegeBlock.match(/campuses:\s*\[([\s\S]*?)\]/)?.[1]
+  // Campus names may legitimately contain square brackets (for example,
+  // "Ezakheni [A] Campus"). Keep quoted strings intact while finding the
+  // closing array bracket, otherwise the parser truncates the campus list.
+  const campusBlock = collegeBlock.match(/campuses:\s*\[((?:'[^']*'|"[^"]*"|[^\]])*)\]/)?.[1]
   if (campusBlock) {
     collegeCampusMap.set(institutionId, new Set([...campusBlock.matchAll(/id: '([^']+)'/g)].map(([, id]) => id)))
   }
