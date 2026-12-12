@@ -38,6 +38,8 @@ export interface SubjectRequirement {
   /** Minimum percentage required */
   min: number
   label: string
+  /** Optional different thresholds for alternative subjects in the same requirement. */
+  minimumBySubject?: Record<string, number>
 }
 
 export interface Course {
