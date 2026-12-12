@@ -81,8 +81,9 @@ npm run preview
 - University of Johannesburg: [2027 undergraduate prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
 - NWU: [2027 undergraduate prospectus](https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/2027%20Prospectus/2027%20Undergraduate%20Prospectus.pdf)
 - UFS: [2027 undergraduate prospectus](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
+- Rhodes: [2027 undergraduate prospectus copy](https://cdn.matric2campus.com/universities/prospectuses/ru/2027.pdf) and [official entry requirements](https://www.ru.ac.za/admissiongateway/application/entryrequirements/)
 - Wits: [Undergraduate entry requirements](https://www.wits.ac.za/undergraduate/entry-requirements/)
 - UWC: [APS calculator](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate/aps-calculator)
 - UKZN: [Prospectus and admission information](https://www.ukzn.ac.za/undergraduate/)
 
-The source date matters. A 2026 provider register or a 2027 prospectus should not be treated as confirmation of later intakes.
+The Rhodes public admissions page still displays some older faculty wording; the course thresholds above use the 2027 undergraduate prospectus copy and should be checked against the current university admissions office. The source date matters: a 2026 provider register or a 2027 prospectus should not be treated as confirmation of later intakes.
