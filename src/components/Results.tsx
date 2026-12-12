@@ -191,6 +191,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {aps.notes.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ok-coral)' }}>
+                      {aps.notes.map((note) => <li key={note}>• {note}</li>)}
+                    </ul>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
