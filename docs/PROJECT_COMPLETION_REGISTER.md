@@ -126,3 +126,14 @@ The completion-register occupational count was reconciled from 173 to 177 so tha
 Code review found a dormant MUT calculator branch that assumed Life Orientation exclusion and calculated a best-five total. That was not supported as a university-wide rule by the current official admissions evidence. The branch has been changed to return a pending/incomplete result and explain why no general score is shown. This aligns executable behaviour with the institution directory and APS audit. MUT's Office Management & Technology page has a programme-specific LO exclusion; it must not be generalized to all MUT programmes.
 
 Validation is pending the GitHub Actions run for the latest branch commit. This is a code-level correctness improvement; it does not add programme records or enable MUT scoring.
+
+
+## APS input-integrity milestone — 12 December 2026
+
+The APS engine now rejects entered marks outside the 0–100 range and duplicate entries for the same canonical subject rather than silently ignoring bad data or double-counting a subject. The `bestIn` and `matricPassType` helper functions also fail closed on invalid profiles. A genuine 0% remains valid.
+
+Four runtime regression tests are part of CI through `npm run test:aps`. GitHub Actions run [#546](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48981376359) passed the APS tests, institution/course/TVET data validation, lint, TypeScript checking and production build on commit `4307bf3fd03467b202fee479ed01dfc5e26854ef`.
+
+The current catalogue snapshot remains 26 universities, 50 TVET colleges, 102 indicative university programme records (29 held for verification), and 1,830 TVET programme listings across 24 colleges. This correction does not expand programme coverage. The PR remains draft, unmerged and undeployed.
+
+**Security follow-up:** the same CI installation reported 17 dependency advisories (1 low, 3 moderate, 12 high and 1 critical). No automatic dependency upgrade was applied. Review the exact advisory paths and compatibility impact before changing the lockfile.
