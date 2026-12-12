@@ -197,6 +197,27 @@ export function computeAps(
       return res
     }
 
+    case 'rhodes': {
+      // Rhodes adds six subject percentages divided by ten. LO is not
+      // counted, but its 50% admission minimum is checked by the matcher.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, [ENGLISH, ...requiredSubjectGroups])
+      for (const m of chosen) {
+        const points = m.mark >= 40 ? m.mark / 10 : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+        if (m.mark < 40) res.notes.push(`${subjectLabel(m.subject)} is below 40% and scores 0 Rhodes APS points.`)
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six Rhodes subjects are entered. Add all six for a complete APS estimate.`)
+      if (!bestIn(marks, ENGLISH)) res.notes.push('Rhodes requires English in the six-subject APS calculation.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more course-required subjects have not been entered; the course-specific Rhodes APS may be incomplete.')
+      res.notes.push('Life Orientation is excluded from Rhodes APS but all faculties require at least 50% in LO.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from Rhodes APS' : isAP(m.subject) ? 'Advanced Programme subject is not counted in this estimate' : 'Outside the six counted subjects' })
+      }
+      return res
+    }
+
     case 'ufs': {
       // UFS awards points to the best six academic subjects and adds a
       // separate one-point LO contribution from 60%. LO never occupies one
