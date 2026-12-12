@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 17 colleges. The live TypeScript catalogue contains 1496 source-linked listings across those 17 institutions after the Northlink batch added on 12 December 2026. Directory presence is not programme coverage, and the 16-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 17 colleges. The live TypeScript catalogue contains 1,496 source-linked listings across 17 institutions after the Northlink and Sedibeng additions on 12 December 2026. Directory presence is not programme coverage, and the 17-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -22,7 +22,7 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Ekurhuleni East TVET College | Expanded campus-linked catalogue | Current official pages support detailed NC(V) and Report 191 listings at Benoni, Springs, Daveyton, Kwa-Thema and Brakpan; campus allocation and published levels are retained separately. 2027 intake availability remains unconfirmed |
 | Ekurhuleni West TVET College | Campus-linked catalogue expanded | Official programmes page lists NC(V) and NATED courses with campus allocations; 185 records across six campuses. Confirm 2027 intake availability and current programme transition status. |
 | Ehlanzeni TVET College | Campus-linked catalogue expanded | Current official campus pages identify programme mixes at seven campuses; the new Report 191 rows distinguish published N-level ranges from listings where the source does not state a level. 2027 intake availability remains unconfirmed |
-| Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
+| Sedibeng TVET College | Campus-linked catalogue expanded | Official 2027 prospectus transcribed into 107 campus-linked NC(V), NATED/Report 191 and occupational listings across Vereeniging, Vanderbijlpark, Sebokeng and Heidelberg. NC(V) phase-out restrictions and NATED phase-out are retained as caveats; the published 2027 application deadline (30 September 2026) has passed. Every listing remains intake-unconfirmed. |
 | South West Gauteng TVET College | Campus-linked catalogue expanded | 2026 official prospectus transcribed into 143 campus-linked NC(V), NATED and occupational listings across seven campus/site IDs. The prospectus is a 2026 source; intake availability and 2027 continuation must be checked separately. |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
 | Tshwane South TVET College | Campus-linked catalogue expanded | 16 listings across Process Instrumentation NC(V) L2–L4, Mechanical Engineering N4–N6, Mechanical Fitter, Retail Buyer and Welder; four official campuses mapped. NATED N4 and selected NC(V) phase-out notices apply; 2027 intake remains unconfirmed. |
