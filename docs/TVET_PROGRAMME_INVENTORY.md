@@ -190,18 +190,24 @@ Every programme record must preserve:
 4. Then resume Limpopo gaps (Lephalale, Letaba, Capricorn, Sekhukhune, Vhembe and Waterberg) and proceed province-by-province only after campus, qualification and intake evidence is recorded.
 
 
-## Gert Sibande TVET College — campus catalogue added (12 December 2026)
+## Gert Sibande TVET College — campus catalogue reconciled (12 December 2026)
 
-The programme data now contains 162 campus-linked catalogue rows transcribed from the college's official 2025 prospectus: 81 NC(V) rows (12 programme families across listed campuses, Levels 2–4) and 81 Report 191 rows (11 programme families across listed campuses, N4–N6). The Skills Academy is retained as a distinct campus/service location for Clothing Production.
+The initial 162 programme-family/level rows were audited against the college's live campus pages and reduced to **112 more defensible campus-linked records**:
 
-Official source: [Gert Sibande TVET College 2025 Prospectus](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf). The college's official site confirms the six main campuses and that NC(V) and NATED offerings vary by campus. This is catalogue evidence only: all new records retain `intakeStatus: 'not_confirmed'`; the 2025 prospectus does not establish 2027 intake availability. Some NATED course/subject combinations vary by N-level, so the programme-family rows should not be read as a guarantee that every subject is offered at every level/campus in the next intake.
+- **57 NC(V) rows** across six campuses, represented at Levels 2–4.
+- **54 Report 191 rows** for offerings whose current campus pages explicitly label N5–N6.
+- **1 Skills Academy record** for Clothing Production, retained with the prospectus wording "Intro N4–N6 (24 months)" rather than inventing a separate course entry for every N-level.
 
-**Coverage change:** programme catalogue now spans 10 of 50 TVET colleges; total catalogue rows increase from 700 to 862, subject to CI validation.
+The current campus pages are now the principal source for the campus/programme matrix: [Balfour](https://gscollege.edu.za/balfour-campus/), [Ermelo](https://gscollege.edu.za/ermelo-campus/), [Evander](https://gscollege.edu.za/evander-campus/), [Perdekop](https://gscollege.edu.za/perdekop-campus/), [Sibanesetfu](https://gscollege.edu.za/sibanesetfu-campus/) and [Standerton](https://gscollege.edu.za/standerton-campus/). The [2025 prospectus, page 16](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf#page=16) remains the source for the Skills Academy Clothing Production wording and is not treated as a current 2027 intake notice.
+
+The directory now includes all six official campuses and the Skills Academy so that the programme source links and listings are visible in the TVET explorer. This is catalogue evidence only: every listing retains `intakeStatus: 'not_confirmed'`; campus pages do not establish that 2027 applications are open or that a seat is available.
+
+**Quality correction:** removed 50 over-broad rows created from an older college-wide programme matrix; the remaining entries are linked to specific current campus pages and levels explicitly supported by those pages. **Current catalogue total after this reconciliation: 946 records across 10 of 50 TVET colleges.**
 
 
 ## Ehlanzeni TVET College — current campus listings expanded (12 December 2026)
 
-The catalogue now contains **112 Ehlanzeni records**, including **49 newly added Report 191 programme records** mapped to the college's official campus pages. The additions cover Mbombela, Barberton, Mthimba, Mlumati, Mapulaneng and Mashishing campuses.
+The catalogue contains **112 Ehlanzeni records**, including **49 Report 191 programme records** mapped to the college's official campus pages. The additions cover Mbombela, Barberton, Mthimba, Mlumati, Mapulaneng and Mashishing campuses.
 
 - **36 records** use N-levels stated on the college pages (including N1–N6 and N4–N6 ranges, expanded into individual level rows).
 - **13 records** preserve a Report 191 programme name where the campus page does not state the level. These rows say `Level not specified by source`; no N-level has been inferred.
@@ -210,7 +216,7 @@ The catalogue now contains **112 Ehlanzeni records**, including **49 newly added
 
 Official sources: [Ehlanzeni courses and programme families](https://www.ehlanzenicollege.co.za/courses), [campus directory](https://www.ehlanzenicollege.co.za/campuses), and campus programme pages for [Mbombela](https://www.ehlanzenicollege.co.za/campuses/mbombela), [Barberton](https://www.ehlanzenicollege.co.za/campuses/barberton), [Mthimba](https://www.ehlanzenicollege.co.za/campuses/mthimba), [Mlumati](https://www.ehlanzenicollege.co.za/campuses/mlumati), [Mapulaneng](https://www.ehlanzenicollege.co.za/campuses/mapulaneng) and [Mashishing](https://www.ehlanzenicollege.co.za/campuses/mashishing).
 
-**Coverage change:** 49 additional catalogue rows; the total increases from 862 to **911 records across 10 of 50 TVET colleges**. This is programme-catalogue coverage, not verified intake availability or complete entry-requirement coverage.
+**Historical coverage change:** this batch added 49 catalogue rows, taking the earlier snapshot from 862 to 911. Subsequent Gert Sibande reconciliation reduced over-broad records; the current verified catalogue total is **946 records across 10 of 50 TVET colleges**. This is programme-catalogue coverage, not verified intake availability or complete entry-requirement coverage.
 
 
 ## Ekurhuleni East TVET College — five-campus catalogue expansion (12 December 2026)
@@ -232,4 +238,4 @@ Official sources: [college-wide courses](https://eec.edu.za/courses/), [Benoni](
 
 All new records retain `intakeStatus: 'not_confirmed'`. These are officially listed programme records, not confirmation that the programme is open for 2027 admission, has a current seat available, or is offered in every semester.
 
-**Coverage change:** 85 additional rows; TVET programme catalogue increases from 911 to **996 records across 10 of 50 colleges**.
+**Historical coverage change:** this batch added 85 rows, taking the earlier snapshot from 911 to 996. Subsequent Gert Sibande reconciliation reduced over-broad records; the current total is **946 records across 10 of 50 colleges**.
