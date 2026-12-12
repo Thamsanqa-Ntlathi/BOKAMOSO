@@ -253,3 +253,12 @@ Westcol contributes **four occupational programme/campus records** based on its 
 
 The programme listing growth does not establish a live intake, available places or learner eligibility.
 
+
+
+## West Coast TVET College programme expansion — 12 December 2026
+
+Verified the College's five campuses (Atlantis, Citrusdal, Malmesbury, Vredenburg and Vredendal) against its official contact page. Added 48 source-linked NC(V) records across 11 programme names and 16 campus/programme combinations at Levels 2–4.
+
+The NC(V) source matrix contains one unnamed row with a Citrusdal marker; no programme title was inferred. The Electrical Infrastructure Construction detail page additionally lists Atlantis, but the programme matrix omits it; the records use only Citrusdal and Vredenburg where both sources agree. Hospitality is listed from its individual page, which identifies Malmesbury. Report 191 N4–N6 and broad apprenticeship/learnership/skills headings were held out of this batch because lifecycle or qualification identity/current entry was not adequately established for a current new-student catalogue.
+
+The current national catalogue snapshot is 2,175 programme/campus/level rows across 32 colleges: 1,245 NC(V), 702 NATED and 228 occupational records. The 50-college directory still has 18 colleges with no programme-level rows. All catalogue rows remain marked `intakeStatus: not_confirmed`.
