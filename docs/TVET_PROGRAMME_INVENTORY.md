@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 31 colleges (19 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,127 source-linked listings across 31 institutions: 1,197 NC(V), 702 NATED and 228 occupational records. The latest addition is Westcol (four occupational campus/programme rows), following Vuselela's 60-row batch. All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 32 colleges (18 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,175 source-linked listings across 32 institutions: 1,245 NC(V), 702 NATED and 228 occupational records. The latest additions are West Coast College (48 NC(V) programme/campus/level rows) and Westcol (four occupational campus/programme rows). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
 ### Colleges still awaiting programme-level records (19)
 
@@ -15,7 +15,7 @@ The following college directory entries currently have no programme rows in the 
 **Eastern Cape:** King Sabata Dalindyebo TVET College; Lovedale TVET College; Port Elizabeth TVET College.  
 **Free State:** Motheo TVET College.  
 **Northern Cape:** Northern Cape Rural TVET College; Northern Cape Urban TVET College.  
-**Western Cape:** Boland TVET College; False Bay TVET College; South Cape TVET College; West Coast TVET College.  
+**Western Cape:** Boland TVET College; False Bay TVET College; South Cape TVET College.  
 **KwaZulu-Natal:** Coastal KZN TVET College; Elangeni TVET College; Esayidi TVET College; Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
 
 These are programme-catalogue gaps, not proof that the colleges do not offer programmes. Continue with official college prospectuses, current programme pages and campus-level evidence; do not create guessed programme rows.
@@ -697,3 +697,27 @@ The official application page states that applications are currently not open. E
 The national catalogue now contains 2,123 source-linked listings across 30 of the 50 TVET colleges in BOKAMOSO's directory. This remains partial programme coverage.
 
 Evidence: [Vuselela All Programmes](https://vuselelacollege.co.za/programmes), [Vuselela five-campus institutional profile](https://vuselelacollege.co.za/about-us), and [official application status and document guidance](https://vuselelacollege.co.za/how-to-apply). The application page currently states that no programmes are open for applications. The official campus links are recorded against each campus in `src/data/tvet.ts`.
+
+
+## West Coast TVET College NC(V) programme batch — 12 December 2026
+
+Added 48 programme/campus/level listings from the College's official NC(V) programme pages and programme matrix. The records cover 11 named programmes across 16 campus/programme combinations, with each combination represented at Levels 2, 3 and 4:
+- Education and Development — Vredendal.
+- Electrical Infrastructure Construction — Citrusdal and Vredenburg.
+- Management — Atlantis.
+- Office Administration — Citrusdal, Malmesbury and Vredenburg.
+- Primary Health — Vredendal.
+- Tourism — Vredenburg.
+- Engineering & Related Design — Atlantis, Vredenburg and Vredendal.
+- Transport and Logistics — Atlantis.
+- Finance, Economics and Accounting — Malmesbury.
+- Programming and Robotics — Atlantis.
+- Hospitality — Malmesbury.
+
+**Conservative source handling:** The NC(V) matrix (last marked updated 30 September 2024) leaves one programme row unnamed; no course title was inferred from its Citrusdal campus marker. The Hospitality detail page, updated 25 November 2025, independently identifies Malmesbury. Electrical Infrastructure Construction's detail page also names Atlantis, but the programme matrix does not; only Citrusdal and Vredenburg, where the two sources agree, have been included. Report 191 N4–N6 is still shown on the College site, but this batch does not promote the older semester catalogue into new-entry suggestions without a separately verified lifecycle/current-intake source. Generic Apprenticeship, Learnership, Skills Programme and Centre of Specialisation labels are not qualifications and have not been inserted as programme rows.
+
+The College's general NC(V) entry baseline is Grade 9 or equivalent. The programme pages warn that proposed courses may be cancelled if minimum enrolment numbers are not met. BOKAMOSO therefore leaves all rows at `intakeStatus: not_confirmed`; listings are not a guarantee of a current or 2027 intake.
+
+The official contact page confirms five campuses: Atlantis, Citrusdal, Malmesbury, Vredenburg and Vredendal. The central office is in Malmesbury but is not recorded as an additional campus separate from the Malmesbury teaching site.
+
+After this batch the national typed catalogue contains 2,175 source-linked listings across 32 of 50 college directory entries; 18 colleges remain without programme-level rows.
