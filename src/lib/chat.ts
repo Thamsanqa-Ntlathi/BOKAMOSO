@@ -75,11 +75,12 @@ function improveTips(ctx: ChatContext, input: string): string {
   }
   return (
     'General APS strategy:\\n' +
-    '• Standard-scale universities (UP, UJ and NWU in its 2027 prospectus): 49→50%, 59→60%, 69→70% and 79→80% each add a point.\\n' +
-    '• UKZN uses the 8-point scale: 89→90% adds an eighth point.\\n' +
-    '• Wits: its best-seven score includes LO; 60% in English or pure Maths jumps from 4 to 7 points. Maths Literacy does not get the pure-Maths bonus.\\n' +
-    '• UCT: each counted percentage point matters, but a subject below 40% scores zero. English and programme-required subjects must be included in the six.\\n' +
-    '• Stellenbosch: its general average has no point bands and excludes LO, but individual faculties can use a different selection mark.'
+    '• Standard-scale universities (UP, UJ and NWU for its 2027 prospectus): 49→50%, 59→60%, 69→70% and 79→80% each add a point.\\n' +
+    '• UKZN uses an 8-point scale: 89→90% adds an eighth point.\\n' +
+    '• Wits counts the best seven including LO. English and pure Maths get bonus points from 60%; Maths Literacy does not get the pure-Maths bonus.\\n' +
+    '• UWC uses seven fixed components. English and pure Maths get the higher points column; Maths Literacy is scored as an other subject.\\n' +
+    '• UCT adds percentages for the six counted subjects, but any subject below 40% scores zero. English and course-required subjects must be included.\\n' +
+    '• Stellenbosch shows a general average, but some faculties use a separate selection mark.' +
   )
 }
 
