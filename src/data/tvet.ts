@@ -475,7 +475,20 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'cct-wynberg-campus', name: 'Wynberg Campus', officialSourceUrl: 'https://cct.edu.za/campuses-m/wynberg-campus', verifiedAt: '2026-12-12' },
     ],
   },
-  { id: 'false-bay-tvet-college', name: "False Bay TVET College", province: "Western Cape", directoryVerification: 'unverified' },
+  {
+    id: 'false-bay-tvet-college',
+    name: "False Bay TVET College",
+    province: "Western Cape",
+    website: 'https://falsebaycollege.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'false-bay-fish-hoek-campus', name: 'Fish Hoek Campus', officialSourceUrl: 'https://falsebaycollege.co.za/campuses/fish-hoek-campus/', verifiedAt: '2026-12-12' },
+      { id: 'false-bay-khayelitsha-campus', name: 'Khayelitsha Campus', officialSourceUrl: 'https://falsebaycollege.co.za/campuses/khayelitsha-campus/', verifiedAt: '2026-12-12' },
+      { id: 'false-bay-mitchells-plain-campus', name: 'Mitchells Plain Campus', officialSourceUrl: 'https://falsebaycollege.co.za/campuses/mitchells-plain-campus/', verifiedAt: '2026-12-12' },
+      { id: 'false-bay-muizenberg-campus', name: 'Muizenberg Campus', officialSourceUrl: 'https://falsebaycollege.co.za/campuses/muizenberg-campus/', verifiedAt: '2026-12-12' },
+      { id: 'false-bay-westlake-campus', name: 'Westlake Campus', officialSourceUrl: 'https://falsebaycollege.co.za/campuses/westlake-campus/', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'northlink-tvet-college',
     name: "Northlink TVET College",
