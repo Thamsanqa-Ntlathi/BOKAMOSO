@@ -187,3 +187,12 @@ Every programme record must preserve:
 2. Extract Westcol's 2025-approved admission policy by programme and verify whether a revised policy is published after its scheduled 31 December 2026 review.
 3. Audit the other six Gauteng colleges against current official campus and intake notices, especially transition notices and programme-specific entry requirements.
 4. Then resume Limpopo gaps (Lephalale, Letaba, Capricorn, Sekhukhune, Vhembe and Waterberg) and proceed province-by-province only after campus, qualification and intake evidence is recorded.
+
+
+## Gert Sibande TVET College — campus catalogue added (12 December 2026)
+
+The programme data now contains 162 campus-linked catalogue rows transcribed from the college's official 2025 prospectus: 81 NC(V) rows (12 programme families across listed campuses, Levels 2–4) and 81 Report 191 rows (11 programme families across listed campuses, N4–N6). The Skills Academy is retained as a distinct campus/service location for Clothing Production.
+
+Official source: [Gert Sibande TVET College 2025 Prospectus](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf). The college's official site confirms the six main campuses and that NC(V) and NATED offerings vary by campus. This is catalogue evidence only: all new records retain `intakeStatus: 'not_confirmed'`; the 2025 prospectus does not establish 2027 intake availability. Some NATED course/subject combinations vary by N-level, so the programme-family rows should not be read as a guarantee that every subject is offered at every level/campus in the next intake.
+
+**Coverage change:** programme catalogue now spans 10 of 50 TVET colleges; total catalogue rows increase from 700 to 862, subject to CI validation.
