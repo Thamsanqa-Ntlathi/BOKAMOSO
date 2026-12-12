@@ -38,25 +38,25 @@ const multilineRows = [...programmeSource.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^
   })
 
 const compactRows = []
-for (const match of programmeSource.matchAll(/^[ \\t]*(\\{"id":.*\\})[,]?[ \\t]*$/gm)) {
+for (const match of programmeSource.matchAll(/^[ \t]*(\{"id":.*\})[,]?[ \t]*$/gm)) {
   try {
     compactRows.push(JSON.parse(match[1]))
   } catch (error) {
-    errors.push(`Unable to parse compact programme row: ${String(error)}`)
+    errors.push(\`Unable to parse compact programme row: \${String(error)}\`)
   }
 }
 
 const multilineJsonRows = []
-for (const match of programmeSource.matchAll(/^[ \\t]*\\{\\r?\\n(?=[ \\t]*"id"\\s*:)[\\s\\S]*?^[ \\t]*\\},?[ \\t]*$/gm)) {
+for (const match of programmeSource.matchAll(/^[ \t]*\{\r?\n(?=[ \t]*"id"\s*:)[\s\S]*?^[ \t]*\},?[ \t]*$/gm)) {
   try {
     multilineJsonRows.push(JSON.parse(match[0].trim().replace(/,$/, '')))
   } catch (error) {
-    errors.push(`Unable to parse multiline JSON programme row: ${String(error)}`)
+    errors.push(\`Unable to parse multiline JSON programme row: \${String(error)}\`)
   }
 }
 
 const rows = [...multilineRows, ...compactRows, ...multilineJsonRows]
-const declaredRowCount = [...programmeSource.matchAll(/^[ \\t]*id:\\s*"[^"]+"|^[ \\t]*\\{"id":"[^"]+"|^[ \\t]*\\{\\r?\\n[ \\t]*"id":\\s*"[^"]+"/gm)].length
+const declaredRowCount = [...programmeSource.matchAll(/^[ \t]*id:\s*"[^"]+"|^[ \t]*\{"id":"[^"]+"|^[ \t]*\{\r?\n[ \t]*"id":\s*"[^"]+"/gm)].length
 
 const unique = values => new Set(values).size === values.length
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
