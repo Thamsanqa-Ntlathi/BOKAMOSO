@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 10 colleges: five in Limpopo, three in Mpumalanga, one in Free State and one in Gauteng. Directory presence is not programme coverage, and the 10-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 12 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,274 rows across those 12 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 10-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -19,10 +19,10 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
 | Central Johannesburg TVET College | Partially inventoried | Official course page lists NATED programmes and named campuses; official About page confirms NC(V), NATED and SETA skills programmes. Campus-count wording on About page is internally inconsistent; use named campus/programme allocations rather than a hard-coded count |
 | Ekurhuleni East TVET College | Expanded campus-linked catalogue | Current official pages support detailed NC(V) and Report 191 listings at Benoni, Springs, Daveyton, Kwa-Thema and Brakpan; campus allocation and published levels are retained separately. 2027 intake availability remains unconfirmed |
-| Ekurhuleni West TVET College | Partially inventoried | Official programme page lists NC(V) and NATED courses with campus allocations; confirm 2027 intake availability and current programme transition status |
+| Ekurhuleni West TVET College | Campus-linked catalogue expanded | Official programmes page lists NC(V) and NATED courses with campus allocations; 185 records across six campuses. Confirm 2027 intake availability and current programme transition status. |
 | Ehlanzeni TVET College | Campus-linked catalogue expanded | Current official campus pages identify programme mixes at seven campuses; the new Report 191 rows distinguish published N-level ranges from listings where the source does not state a level. 2027 intake availability remains unconfirmed |
 | Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
-| South West Gauteng TVET College | Partially inventoried | Official prospective-student page confirms NC(V) and Report 191; 2026 occupational brochure identifies campus footprint and qualification scope; current detailed campus-by-programme list still needs extraction |
+| South West Gauteng TVET College | Campus-linked catalogue expanded | 2026 official prospectus transcribed into 143 campus-linked NC(V), NATED and occupational listings across seven campus/site IDs. The prospectus is a 2026 source; intake availability and 2027 continuation must be checked separately. |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
 | Tshwane South TVET College | Partially inventoried | Official site lists four campuses and programme faculties; it states final NATED N4 intake closed after Semester 1, 2026 and selected NC(V) programmes are being phased out |
 | Western TVET College (Westcol) | Partially inventoried | Official programme pages list Engineering, Business, Hospitality, IT and occupational programmes; occupational page gives entry criteria and Randfontein campus for listed trades. Current campus-by-programme and 2027 intake matrix still needs verification |
