@@ -13,6 +13,7 @@ const PROGRAMME_COLLEGE_IDS = new Set([
   'eastcape-midlands-tvet-college',
   'buffalo-city-tvet-college',
   'king-hintsa-tvet-college',
+  'ikhala-tvet-college',
 ])
 
 const HOW_STEPS = [
