@@ -597,7 +597,20 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'majuba-centre-people-development-campus', name: 'Centre for People Development', officialSourceUrl: 'https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'mnambithi-tvet-college', name: "Mnambithi TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
+  {
+    id: 'mnambithi-tvet-college',
+    name: "Mnambithi TVET College",
+    province: "KwaZulu-Natal",
+    website: 'https://mnambithicollege.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'mnambithi-estcourt-campus', name: 'Estcourt Campus', officialSourceUrl: 'https://mnambithicollege.co.za/index.php/about-us/campuses/estcourt-campus', verifiedAt: '2026-12-12' },
+      { id: 'mnambithi-ezakheni-a-campus', name: 'Ezakheni [A] Campus', officialSourceUrl: 'https://mnambithicollege.co.za/index.php/about-us/campuses/ezakheni-a-campus', verifiedAt: '2026-12-12' },
+      { id: 'mnambithi-ezakheni-b-campus', name: 'Ezakheni [B] Campus (Skills Centre)', officialSourceUrl: 'https://mnambithicollege.co.za/index.php/about-us/campuses/ezakheni-b-campus', verifiedAt: '2026-12-12' },
+      { id: 'mnambithi-ezakheni-e-campus', name: 'Ezakheni [E] Campus', officialSourceUrl: 'https://mnambithicollege.co.za/index.php/about-us/campuses/ezakheni-e-campus', verifiedAt: '2026-12-12' },
+      { id: 'mnambithi-ladysmith-campus', name: 'Ladysmith Campus', officialSourceUrl: 'https://mnambithicollege.co.za/index.php/about-us/campuses/ladysmith-campus', verifiedAt: '2026-12-12' }
+    ],
+  },
   { id: 'mthashana-tvet-college', name: "Mthashana TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'thekwini-tvet-college', name: "Thekwini TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'umgungundlovu-tvet-college', name: "Umgungundlovu TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
