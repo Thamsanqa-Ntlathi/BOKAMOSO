@@ -143,6 +143,29 @@ export function transitionApplication(
     throw new Error('The application event does not match this application transition.')
   }
 
+  // Every transition must leave a usable audit record. TypeScript protects
+  // normal callers, but persisted/API data can still be malformed at runtime.
+  if (!event.id.trim() || !event.type.trim()) {
+    throw new Error('An application event ID and event type are required.')
+  }
+  if (!event.occurredAt.trim() || !Number.isFinite(Date.parse(event.occurredAt))) {
+    throw new Error('A valid application event timestamp is required.')
+  }
+
+  const actorMatchesSource =
+    (event.source === 'learner_entry' && event.actor === 'learner') ||
+    (event.source === 'system' && event.actor === 'system') ||
+    ((event.source === 'institution_integration' || event.source === 'official_document') &&
+      (event.actor === 'institution' || event.actor === 'system'))
+  if (!actorMatchesSource) {
+    throw new Error('The application event actor does not match its evidence source.')
+  }
+
+  if (nextStatus === 'approved_for_submission' &&
+      (event.actor !== 'learner' || event.source !== 'learner_entry')) {
+    throw new Error('Submission approval must be explicitly recorded as a learner action.')
+  }
+
   return {
     ...application,
     status: nextStatus,
