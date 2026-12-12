@@ -243,7 +243,20 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'tshwane-south-pretoria-west-campus', name: 'Pretoria West Campus', officialSourceUrl: 'https://tsc.edu.za/programmes/process-instrumentation-l2-l4', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'western-tvet-college', name: "Western TVET College", province: "Gauteng", directoryVerification: 'unverified' },
+  {
+    id: 'western-tvet-college',
+    name: "Western TVET College",
+    province: "Gauteng",
+    website: 'https://westcol.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'westcol-carletonville-campus', name: 'Carletonville Campus', officialSourceUrl: 'https://westcol.co.za/carletonville-campus/', verifiedAt: '2026-12-12' },
+      { id: 'westcol-krugersdorp-campus', name: 'Krugersdorp Campus', officialSourceUrl: 'https://westcol.co.za/krugersdorp-campus/', verifiedAt: '2026-12-12' },
+      { id: 'westcol-krugersdorp-west-campus', name: 'Krugersdorp West Campus', officialSourceUrl: 'https://westcol.co.za/krugersdorp-campus-west/', verifiedAt: '2026-12-12' },
+      { id: 'westcol-randfontein-campus', name: 'Randfontein Campus', officialSourceUrl: 'https://westcol.co.za/randfontein-campus/', verifiedAt: '2026-12-12' },
+      { id: 'westcol-westonaria-satellite-campus', name: 'Westonaria Satellite Campus', officialSourceUrl: 'https://westcol.co.za/westonaria-campus/', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'capricorn-tvet-college',
     name: "Capricorn TVET College",
