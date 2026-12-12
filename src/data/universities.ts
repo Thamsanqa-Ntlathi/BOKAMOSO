@@ -26,7 +26,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'wits',
     methodNote:
-      'All seven subjects count, including Life Orientation (on a small 0–4 scale). English and Mathematics earn bonus points from 60% upwards — the jump from 59% to 60% in English or Maths is the single most valuable mark at Wits. Max 56.',
+      'Wits counts your best seven subjects including Life Orientation; faculty-specific subjects must be included. English and pure Mathematics receive bonus points from 60% upwards, while Maths Literacy does not receive the Mathematics bonus. Max 56.',
     scaleLabel: 'out of 56',
     max: 56,
     website: 'https://www.wits.ac.za',
@@ -40,7 +40,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'standard7',
     methodNote:
-      'The classic APS: your six best subjects excluding Life Orientation, scored on the standard 7-point scale (80%+ = 7). English and Mathematics (or Maths Literacy) must be included. Max 42.',
+      'Your six best recognised 20-credit subjects excluding Life Orientation are scored on the standard 7-point scale (80%+ = 7). English and Mathematics are programme prerequisites where stated, but are not forced into every general APS calculation. Max 42.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.up.ac.za',
@@ -68,7 +68,7 @@ export const UNIVERSITIES: University[] = [
     province: 'KwaZulu-Natal',
     method: 'standard8',
     methodNote:
-      'Six best subjects excluding Life Orientation, on an extended 8-point scale: 90%+ earns 8 points (A+). English and Maths or Maths Literacy must be included. Max 48.',
+      'Six subjects excluding Life Orientation are scored on the extended 8-point scale (90%+ = 8). Where more than seven subjects were taken, English and Mathematics or Maths Literacy must be included in the six. Programme-specific subject rules also apply. Max 48.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.ukzn.ac.za',
@@ -96,7 +96,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'uwc',
     methodNote:
-      'All seven subjects count. English and Mathematics are weighted heavily (up to 15 points each), Life Orientation earns up to 3, and other subjects up to 8. Max 65.',
+      'UWC uses seven specified components: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and your three best other subjects. English and pure Mathematics use the dedicated high-value column; Maths Literacy is scored as an other subject. Max 65.',
     scaleLabel: 'out of 65',
     max: 65,
     website: 'https://www.uwc.ac.za',
@@ -110,7 +110,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'maties',
     methodNote:
-      'No points table — Stellenbosch averages your best language (English or Afrikaans) plus your five best other 20-credit subjects, excluding Life Orientation. The result is a percentage: APS 70 means a 70% average. Max 100.',
+      'This is a general six-subject NSC average: the best language of instruction plus five other 20-credit subjects, excluding Life Orientation. Some faculties use a different selection score, so this general average is not a substitute for the programme's selection formula. Max 100.',
     scaleLabel: 'out of 100 (average %)',
     max: 100,
     website: 'https://www.sun.ac.za',
