@@ -22,9 +22,15 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (uni.method === 'pending') return []
   const expected = uni.method === 'wits' || uni.method === 'uwc' ? 7 : 6
   const gaps: string[] = []
+  const completedCount = uni.method === 'ufs'
+    ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
+    : aps.counted.length
 
-  if (aps.counted.length < expected) {
-    gaps.push(`APS incomplete: ${aps.counted.length} of ${expected} required subject components are entered.`)
+  if (completedCount < expected) {
+    gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
+  }
+  if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
+    gaps.push('UFS adds 1 AP point for Life Orientation at 60% or higher; enter your LO mark to complete the estimate.')
   }
   if (uni.method === 'uct' && !hasEnteredMark(profile, ENGLISH)) {
     gaps.push('UCT requires English in the six-subject calculation; enter an English mark.')
@@ -65,7 +71,8 @@ export function evaluateCourse(
   const apsIncomplete = gaps.length > 0
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
   if (apsShort > 0) {
-    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+    const scoreLabel = uni.method === 'ufs' ? 'AP' : 'APS'
+    gaps.push(`${uni.short} ${scoreLabel} ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
   let missedSubjects = 0
