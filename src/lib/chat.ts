@@ -1,6 +1,6 @@
 import type { ChatMessage, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { TVET_COLLEGES, TVET_PROGRAMMES, programmesForCollege } from '@/data/tvet'
+import { TVET_COLLEGES, TVET_PROGRAMMES } from '@/data/tvet'
 import { allMatches, findAlternatives } from './matching'
 
 interface ChatContext {
