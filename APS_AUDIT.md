@@ -638,6 +638,9 @@ A code review found that `src/lib/aps.ts` contained a dormant `mut` calculation 
 
 **Correction committed:** the `mut` branch now returns an incomplete/pending result with an explanation and does not calculate points. Programme-specific requirements remain independently auditable and must not be conflated into a general formula.
 
+The university directory now sets MUT's APS `max` to **0** while its method is pending. This avoids leaving a misleading numeric maximum in the result model when the score is withheld. UMP remains pending with the same zero-maximum safeguard. The institution-data CI validator now checks that each configured method exists in the computeAps switch, that method names belong to the declared method set, and that pending methods have a zero maximum, pending/disabled explanatory copy and an explicit unresolved status. MUT and UMP are explicitly guarded as pending until the university-wide rules are resolved.
+
+
 Evidence:
 - MUT official general admissions page: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
 - MUT official Office Technology programme page: https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
