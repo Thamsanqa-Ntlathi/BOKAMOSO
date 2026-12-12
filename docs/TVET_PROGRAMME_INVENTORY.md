@@ -239,3 +239,32 @@ Official sources: [college-wide courses](https://eec.edu.za/courses/), [Benoni](
 All new records retain `intakeStatus: 'not_confirmed'`. These are officially listed programme records, not confirmation that the programme is open for 2027 admission, has a current seat available, or is offered in every semester.
 
 **Historical coverage change:** this batch added 85 rows, taking the earlier snapshot from 911 to 996. Subsequent Gert Sibande reconciliation reduced over-broad records; the current total is **946 records across 10 of 50 colleges**.
+
+
+## Gert Sibande TVET College — source reconciliation (12 December 2026)
+
+The current catalogue contains **112 programme records** for Gert Sibande across seven campus/centre identifiers:
+
+| Campus / centre | NC(V) records | Report 191 / NATED records |
+|---|---:|---:|
+| Balfour | 9 | 8 |
+| Ermelo | 18 | 12 |
+| Evander | 3 | 10 |
+| Perdekop | 6 | 2 |
+| Sibanesetfu | 9 | 12 |
+| Standerton | 12 | 10 |
+| Skills Academy | 0 | 1 |
+| **Total** | **57** | **55** |
+
+The college's current website identifies six campuses and a Skills Academy. Campus pages are used for campus-to-programme mapping; the older 2025 prospectus is retained only as supporting curriculum context where campus pages do not expose a full subject matrix. The current public site indicates that its 2026 prospectus is still forthcoming, so the 2025 prospectus must not be presented as the current intake prospectus.
+
+Important reconciliation rules:
+- The 112 rows above are the current programme catalogue count; earlier draft counts for this college were superseded during reconciliation and should not be reused.
+- NC(V) levels are represented as L2–L4 only where the college source describes the qualification as a three-level programme or explicitly identifies the level range.
+- Report 191 rows are represented at the published N-levels; where a campus page only names a programme range, do not infer that every subject is taught at every campus.
+- Campus-specific availability must not be generalized to the whole college.
+- Every record retains `intakeStatus: 'not_confirmed'`. Official listing is not evidence of an open 2027 intake, an available seat, or a confirmed application deadline.
+
+Official evidence: [Gert Sibande homepage and college overview](https://gscollege.edu.za/), [campus directory and contacts](https://gscollege.edu.za/contact/), [Balfour](https://gscollege.edu.za/balfour-campus/), [Ermelo](https://gscollege.edu.za/ermelo-campus/), [Evander](https://gscollege.edu.za/evander-campus/), [Perdekop](https://gscollege.edu.za/perdekop-campus/), [Sibanesetfu](https://gscollege.edu.za/sibanesetfu-campus/), [Standerton](https://gscollege.edu.za/standerton-campus/), [Examination Centre programme details](https://gscollege.edu.za/examination-centre/), and [2025 prospectus](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf).
+
+**Current programme catalogue snapshot:** 946 records across 10 of 50 TVET colleges. This count is not a measure of current intake availability or complete admission-requirement coverage.
