@@ -43,7 +43,22 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'motheo-national-artisan-development-academy', name: 'National Artisan Development Academy', officialSourceUrl: 'https://www.motheotvet.edu.za/campus_artisan.html', verifiedAt: '2026-12-07' },
     ],
   },
-  { id: 'central-johannesburg-tvet-college', name: "Central Johannesburg TVET College", province: "Gauteng", directoryVerification: 'unverified' },
+  {
+    id: 'central-johannesburg-tvet-college',
+    name: "Central Johannesburg TVET College",
+    province: "Gauteng",
+    website: 'https://cjc.edu.za/',
+    directoryVerification: 'needs_review',
+    campuses: [
+      { id: 'cjc-alexandra-campus', name: 'Alexandra Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+      { id: 'cjc-ellis-park-campus', name: 'Ellis Park Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+      { id: 'cjc-langlaagte-campus', name: 'Langlaagte Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+      { id: 'cjc-parktown-campus', name: 'Parktown Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+      { id: 'cjc-riverlea-campus', name: 'Riverlea Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+      { id: 'cjc-smit-street-campus', name: 'Smit Street Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+      { id: 'cjc-troyeville-campus', name: 'Troyeville Campus', officialSourceUrl: 'https://cjc.edu.za/our-campuses/', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'ekurhuleni-east-tvet-college',
     name: "Ekurhuleni East TVET College",
