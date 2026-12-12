@@ -1,87 +1,85 @@
-# React + TypeScript + Vite
+# Bokamoso
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Bokamoso** is a South African post-school planning tool. It helps learners explore university and TVET routes, understand how university Admission Point Scores (APS) are calculated, compare selected course prerequisites, and discover career fields.
 
-Currently, two official plugins are available:
+The guiding principle is simple: show learners useful possibilities without presenting an estimate as an admission offer.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What is in the app
 
-## React Compiler
+### University planning
+- A directory of South Africa's 26 public universities.
+- APS calculators for the eight institutions whose calculation methods are currently configured in the app: UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch.
+- Institution-specific subject counting, including course-required subjects where the published APS method requires them.
+- Course matching that shows missing requirements and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
+- Eighteen additional universities remain visible in the directory with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### TVET planning
+- A province-filterable directory of 50 public TVET colleges.
+- A searchable set of occupational qualification/provider entries drawn from DHET's 2026 published list.
+- College cards that show the mapped occupational qualifications, SAQA identifiers and information recorded in the source list.
+- Separate explanations of NC(V), NATED / Report 191, and occupational or artisan routes.
 
-## Expanding the ESLint configuration
+The occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. It is not a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Career exploration
+- Broad study fields and related career ideas.
+- These are discovery prompts, not confirmed programme offerings or admission requirements at a named institution.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Data and admissions safeguards
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- APS is not one national formula. Each institution's rules must be read separately.
+- Meeting a published minimum does not guarantee admission. Selection may also depend on capacity, faculty-specific rules, NBTs, portfolios, interviews or other criteria.
+- Stellenbosch and several other universities may use faculty-specific selection marks that differ from a general APS or average.
+- The result screen provides planning guidance; it is not an NSC certificate endorsement or an official admissions decision.
+- Confirm current requirements, application dates, fees, funding rules and campus availability on the institution's official website.
+- Learner marks are stored locally in the browser using local storage. Do not use a shared or public device to store personal results.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Technology
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui and Radix UI components
+- GitHub Pages deployment through GitHub Actions
+
+## Run locally
+
+Requirements: Node.js 20 or later and npm.
+
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create a production build:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
 
+Preview the production build:
 
-## Directory and data coverage
+```bash
+npm run preview
+```
 
-- The institution picker includes all 26 South African public universities.
-- APS calculations remain active for the eight institutions that were configured in the original prototype.
-- The other 18 universities are listed with direct official-site links, but their APS methods are marked as pending until their current prospectus rules are verified. The app intentionally does not invent APS scores.
-- The TVET directory includes 50 public colleges with province filters.
-- The course explorer contains broad fields of study and related career examples. These are discovery prompts, not confirmed programme offerings or entry requirements at a particular institution.
-- University programme matching currently uses the course data already present in `src/data/courses.ts`. Verify all entry requirements with the institution's latest prospectus before making application decisions.
+## Project structure
 
-## Build
+- `src/components/` — learner flow, results, guide, and page sections
+- `src/data/universities.ts` — public university directory and APS-method status
+- `src/data/courses.ts` — university programme and subject-requirement records
+- `src/data/tvet.ts` — public TVET college directory and occupational programme/provider data
+- `src/lib/aps.ts` — APS calculation logic
+- `src/lib/matching.ts` — course prerequisite and near-match logic
+- `src/lib/chat.ts` — in-app learner guide
 
-Run `npm install`, then `npm run dev` for local development or `npm run build` for a production build.
+## Source references
+
+- Department of Higher Education and Training (DHET): [2026 occupational programmes at public TVET colleges](https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf)
+- NWU: [2027 undergraduate prospectus](https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/2027%20Prospectus/2027%20Undergraduate%20Prospectus.pdf)
+- Wits: [Undergraduate entry requirements](https://www.wits.ac.za/undergraduate/entry-requirements/)
+- UWC: [APS calculator](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate/aps-calculator)
+- UKZN: [Prospectus and admission information](https://www.ukzn.ac.za/undergraduate/)
+
+The source date matters. A 2026 provider register or a 2027 prospectus should not be treated as confirmation of later intakes.
