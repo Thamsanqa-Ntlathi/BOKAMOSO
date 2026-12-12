@@ -177,3 +177,10 @@ The TVET directory now has programme-level records for 26 of 50 colleges, with 1
 Verified Ingwe's official website and five campus entries. Added 54 NCV listings (nine programme titles, campus-specific, Levels 2–4) and 4 occupational programme listings at NQF Level 4. The campus allocations in the College's current NCV web page are not fully consistent with its 2026 prospectus, so only campus/programme combinations shown in both sources were added. Transport and Logistics was held back because its campus allocation conflicts. No current intake is claimed; all rows remain `not_confirmed`.
 
 The 2026 prospectus itself says eight NCV programmes in its overview, while its detailed pages and the current NCV web page name more programmes. This source-count inconsistency remains documented for confirmation with the College. Current national TVET catalogue snapshot: 1,927 source-linked listings across 27 colleges, with 23 of the 50 college directories still without programme-level listings.
+
+## WSU APS language-selection regression correction — 12 December 2026
+
+Code review identified a WSU-specific selection defect: the same English subject could be chosen as both the English component and the required second language. The calculator now requires the second language to be a different, non-English HL/FAL subject. This corrects an incomplete-profile false positive without changing the verified WSU points scale or six-subject formula.
+
+Two APS regression tests now cover the missing-second-language case and the valid two-language case. The test suite therefore contains six APS-engine tests plus three course-matching integrity tests (nine regression tests total). The new correction has been committed to the development branch; full GitHub Actions validation is pending.
+
