@@ -113,7 +113,7 @@ const courseRows = courseObjects.map((object) => ({
 assert(courseRows.length > 0, 'No university course records were discovered.')
 assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
 for (const row of courseRows) {
-  assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university: ${JSON.stringify(row)}`)
+  assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university (ID: ${row.id ?? 'missing'}, university: ${row.uni ?? 'missing'}).`)
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
   assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
   for (const requirement of arrayElements(row.requirements)) {
