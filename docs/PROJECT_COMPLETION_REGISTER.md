@@ -137,3 +137,20 @@ Four runtime regression tests are part of CI through `npm run test:aps`. GitHub 
 The current catalogue snapshot remains 26 universities, 50 TVET colleges, 102 indicative university programme records (29 held for verification), and 1,830 TVET programme listings across 24 colleges. This correction does not expand programme coverage. The PR remains draft, unmerged and undeployed.
 
 **Security follow-up:** the same CI installation reported 17 dependency advisories (1 low, 3 moderate, 12 high and 1 critical). No automatic dependency upgrade was applied. Review the exact advisory paths and compatibility impact before changing the lockfile.
+
+
+## Course matching integrity and visible mark validation — 12 December 2026
+
+Following the APS-engine fail-closed correction, the learner results screen was updated so malformed marks do not appear as a genuine zero APS. When an entered mark is outside 0–100 or a canonical subject appears more than once, BOKAMOSO now displays a correction message in the summary and university APS cards, and exposes the validation notes in the APS details. Incomplete scores are not rendered as completed numeric totals.
+
+Three additional runtime regression tests verify that duplicate subject entries leave course matching incomplete, an out-of-range mark leaves course matching incomplete, and a valid complete profile still follows the normal matching path and can qualify where the test minimum is met.
+
+The test command is npm run test:matching-integrity, wired into .github/workflows/validate.yml. GitHub Actions run #558 (https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48982128203) passed on code head 6110ac7a0060894374d60b5919f797e5b7cf2e98: institution, university-catalogue and TVET validators; all four APS tests; all three course-matching tests; ESLint; TypeScript; and the production build.
+
+## Dependency security triage — 12 December 2026
+
+The read-only npm audit report now distinguishes direct and transitive package findings and prints advisory names, references, vulnerable ranges and remediation availability. The audit found 17 vulnerable package findings (1 critical, 12 high, 3 moderate, 1 low). The critical finding is transitive cross-spawn in development tooling. Direct high findings include Vite and PostCSS in development tooling and Zod in the runtime dependency set. Lodash is a high transitive runtime finding via Recharts.
+
+CI's npm audit fix --dry-run --json preview proposed 40 package changes, one addition and two removals; no dependency or lockfile changes were applied. The preview is a remediation plan only. A controlled upgrade, fresh npm audit and full regression/build validation remain open. No forced major upgrades were attempted.
+
+The latest fully validated application code head is the draft PR branch. PR #2 remains open, unmerged and undeployed. The catalogue baseline is unchanged: 26 universities and 50 TVET colleges in the directory; 102 university programme records across 11 universities (29 held for verification); 1,830 TVET programme listings across 24 colleges, with intake dates not confirmed. Application schema verification and browser/accessibility testing remain outstanding.
