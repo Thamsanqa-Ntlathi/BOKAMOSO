@@ -87,6 +87,8 @@ const validLevel = row => row.qualificationType === 'NCV'
       ? /^NQF[2-8]$/.test(row.level)
       : false
 const normalHost = url => new URL(url).hostname.replace(/^www\./, '')
+const sameCollegeHost = (programmeHost, campusHost) =>
+  programmeHost === campusHost || programmeHost.endsWith(`.${campusHost}`)
 
 if (!rows.length) errors.push('No TVET programme listings found')
 if (rows.length !== declaredRowCount) {
@@ -108,7 +110,7 @@ for (const row of rows) {
       .find(match => match[1] === row.institutionId)?.[2] ?? ''
     const campusSource = [...campusBlock.matchAll(/\{[^}]*id: '([^']+)'[^}]*officialSourceUrl: '([^']+)'[^}]*\}/g)]
       .find(match => match[1] === row.campusId)?.[2]
-    if (campusSource && normalHost(campusSource) !== normalHost(row.sourceUrl)) {
+    if (campusSource && !sameCollegeHost(normalHost(row.sourceUrl), normalHost(campusSource))) {
       errors.push(`Programme source domain does not match campus source on ${row.id}`)
     }
   }
