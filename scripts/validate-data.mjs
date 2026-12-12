@@ -69,14 +69,16 @@ const universitySource = readSource('src/data/universities.ts')
 const courseSource = readSource('src/data/courses.ts')
 const tvetSource = readSource('src/data/tvet.ts')
 
-const universityRows = [...readFileSync(path.join(root, 'src/data/universities.ts'), 'utf8').matchAll(
-  /^\\s*id: '([^']+)',\\s*\\n\\s*name: '([^']+)',[\\s\\S]*?^\\s*method: '([^']+)',[\\s\\S]*?^\\s*max: (\\d+),/gm,
+const universityText = readFileSync(path.join(root, 'src/data/universities.ts'), 'utf8')
+const universityRows = [...universityText.matchAll(
+  /^[ \t]*id: '([^']+)',\r?\n[ \t]*name: '([^']+)',[\s\S]*?^[ \t]*method: '([^']+)',[\s\S]*?^[ \t]*max: (\d+),/gm,
 )].map((match) => ({
   id: match[1],
   name: match[2],
   method: match[3],
   max: Number(match[4]),
 }))
+
 const universityIds = new Set(universityRows.map((row) => row.id).filter(Boolean))
 assert(universityRows.length === 26, `Expected 26 public universities; found ${universityRows.length}.`)
 assert(duplicates(universityRows.map((row) => row.id).filter(Boolean)).length === 0, 'University IDs must be unique.')
