@@ -1,14 +1,15 @@
 # BOKAMOSO — TVET Programme Inventory
 
 **Scope:** Public TVET college programme discovery across South Africa  
-**Checked:** 12 December 2026  
+**Checked:** 12 December 2026
 **Evidence rule:** College websites and prospectuses are preferred. A programme is not marked as currently open for applications merely because it appears in a prospectus or course catalogue. Campus, qualification type, level, intake year and source must be retained separately.
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and four in Gauteng. The live TypeScript catalogue contains 1,326 source-linked listings across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 13-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 16 colleges. The live TypeScript catalogue contains 751 source-linked listings across those 16 institutions after the Northlink batch added on 12 December 2026. Directory presence is not programme coverage, and the 16-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
+| Northlink TVET College | Partially inventoried | Official 2026 Academic Programme Offerings brochure confirms seven campuses and nine NC(V) programmes at campus level; each NC(V) programme spans Levels 2–4. All intake dates remain unconfirmed |
 |---|---|---|
 | Capricorn TVET College | Partially inventoried | Official 2025–2026 prospectus; programme families and course lists available, but current 2027 intake/campus availability still needs confirmation |
 | Lephalale TVET College | Institution verified; programme catalogue pending | DHET's official TVET links directory lists Lephalale TVET College separately, with principal/contact details and Lephalale/Modimolle campus details. The listed college website domain currently displays a parked-domain page, so no programme catalogue or active institutional site was verified in this check |
