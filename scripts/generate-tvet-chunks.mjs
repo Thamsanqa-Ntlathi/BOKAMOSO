@@ -9,9 +9,11 @@ const source = readFileSync(sourcePath, 'utf8')
 
 const multilineRows = [...source.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^"]+)",([\s\S]*?)^[ \t]*\},?[ \t]*$/gm)]
   .map(([, id, body]) => {
-    const read = (field, singleQuoted = false) => {
-      const quotePattern = singleQuoted ? `['"]` : '"'
-      return body.match(new RegExp(`(?:\\b${field}\\b|"${field}")\\s*:\\s*${quotePattern}([^${singleQuoted ? "'\\"" : '"'}]*)${quotePattern}`))?.[1] ?? ''
+    const read = (field) => {
+      const property = `(?:\\b${field}\\b|"${field}")\\s*:\\s*`
+      return body.match(new RegExp(property + '"([^"]*)"'))?.[1]
+        ?? body.match(new RegExp(property + "'([^']*)'"))?.[1]
+        ?? ''
     }
     return {
       id,
@@ -23,8 +25,8 @@ const multilineRows = [...source.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^"]+)",([\
       sourceUrl: read('sourceUrl'),
       sourceTitle: read('sourceTitle'),
       lastCheckedAt: read('lastCheckedAt'),
-      listingStatus: read('listingStatus', true),
-      intakeStatus: read('intakeStatus', true),
+      listingStatus: read('listingStatus'),
+      intakeStatus: read('intakeStatus'),
       ...(body.includes('availabilityNote') ? { availabilityNote: read('availabilityNote') } : {}),
     }
   })
