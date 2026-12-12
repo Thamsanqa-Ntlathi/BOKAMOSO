@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 22 colleges. The live TypeScript catalogue contains 1,801 source-linked listings across 22 institutions after the Ikhala expansion on 12 December 2026. Directory presence is not programme coverage, and the 22-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 23 colleges. The live TypeScript catalogue contains 1,805 source-linked listings across 23 institutions after the Maluti occupational programme addition on 12 December 2026. Directory presence is not programme coverage, and the 23-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -15,6 +15,7 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Capricorn TVET College | Partially inventoried | Official 2025–2026 prospectus; programme families and course lists available, but current 2027 intake/campus availability still needs confirmation |
 | Lephalale TVET College | Institution verified; programme catalogue pending | DHET's official TVET links directory lists Lephalale TVET College separately, with principal/contact details and Lephalale/Modimolle campus details. The listed college website domain currently displays a parked-domain page, so no programme catalogue or active institutional site was verified in this check |
 | Letaba TVET College | Partially inventoried | Official course page confirms NC(V) and NATED offerings and four campuses; programme names are not exposed in the page's accessible text/tabs |
+| Maluti TVET College | Campus directory verified; occupational catalogue expanded | Eight academic campuses verified against the college website and DHET institution register. Added four campus-mapped occupational listings: Early Childhood Development (NQF 4, Main), Computer Technician (NQF 5, Kwetlisong), Bricklayer (NQF 4, Sefikeng) and Electrician (NQF 4, Kwetlisong). The broader NC(V) course list does not provide a sufficiently clear full campus-by-programme matrix in the accessible current material, so no NC(V) rows were inferred. All intakes remain unconfirmed. |
 | Mopani South East TVET College | Strong initial inventory | Official 2026/2027 prospectus gives campus-level NC(V), NATED and occupational programme lists |
 | Sekhukhune TVET College | Partially inventoried | Official current website lists NC(V) and Report 191 programmes; prospectus found in this batch is 2024 and should not be treated as a 2027 intake list |
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
@@ -34,6 +35,31 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Nkangala TVET College | Campus-linked catalogue expanded | 114 records, including 36 occupational listings added across CN Mahlangu, Middelburg and Witbank. Campus pages support named offerings and levels; no intake is confirmed. |
 | Ikhala TVET College | Campus-linked catalogue expanded | 62 listings across seven official campus units: 42 NC(V) programme/level rows and 20 occupational qualification rows with NQF levels. NC(V) programme pages and campus pages are used together; ambiguous campus assignments are visibly flagged. Report 191/NATED is labelled phased out by the college and is not represented as a live intake. All intakes remain unconfirmed. |
 | King Hintsa TVET College | Campus-linked catalogue expanded | 45 listings across five campuses: 39 NC(V) programme/level rows and six NATED rows at Msobomvu. Current campus pages and the 2026 prospectus differ for Dutywa, Willowvale and Msobomvu; each affected listing carries a visible verification caveat. All intakes remain unconfirmed. |
+
+## Maluti TVET College — campus and occupational listing addition (12 December 2026)
+
+**Institution and campus evidence:** The DHET institution register identifies Maluti TVET College and lists its institutional leadership/contact records. The current college website lists eight academic campuses: Main, Bethlehem, Harrismith, Bonamelo, Itemoheleng, Kwetlisong, Lere la Tshepe and Sefikeng. The website also includes a CFERI centre/other location in its campus directory content; this is not counted as one of the eight academic campuses.
+
+**Catalogue added:** Four occupational programme rows with explicit campus and NQF level shown on the current official college campuses page:
+- Early Childhood Development — NQF Level 4, Main Campus.
+- Computer Technician — NQF Level 5, Kwetlisong Campus.
+- Bricklayer — NQF Level 4, Sefikeng Campus.
+- Electrician — NQF Level 4, Kwetlisong Campus.
+
+The campuses page provides displayed durations of 12 months for Bricklayer and Electrician and 18 months for Computer Technician; these are visible on the college source page but do not constitute confirmation of a current intake.
+
+**NC(V) exclusion / evidence boundary:** The college's courses page lists several NC(V) programme families and shows the broad NQF Levels 2–4 structure. The available current course listing does not provide a complete exact programme-to-campus matrix for all NC(V) titles. Historical strategic-plan campus/course mappings were not used as current campus allocation proof. Accordingly, this batch adds only the four occupational entries that have clear current campus and NQF-level detail. No NC(V) or NATED rows were inferred.
+
+**Important intake limitation:** The college site displays a 2027 application announcement, but the source page does not confirm 2027 vacancies for each of these four occupational qualifications. Every catalogue row therefore retains `intakeStatus: 'not_confirmed'`. The website's featured occupational block dates the qualifications as newly accredited for 2025; that wording is retained as a learner-facing caveat rather than interpreted as current availability.
+
+**Official sources:**
+- College website and institutional details: https://www.malutitvet.co.za/
+- Current campus and featured occupational programme listing: https://www.malutitvet.co.za/campuses/
+- Current programme catalogue: https://www.malutitvet.co.za/courses
+- DHET institution register: https://www.dhet.gov.za/SitePages/Inst_TVET1.aspx
+- DHET official TVET links directory: https://www.dhet.gov.za/SitePages/TVETlinks.aspx?hl=en-ZA
+
+Checked: 12 December 2026.
 
 ## Ikhala TVET College — campus-linked catalogue addition (12 December 2026)
 
