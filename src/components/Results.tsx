@@ -182,7 +182,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
