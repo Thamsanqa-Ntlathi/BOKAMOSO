@@ -50,6 +50,10 @@ export interface Course {
   requirements: SubjectRequirement[]
   careers: string[]
   note?: string
+  /** Exact official institutional source supporting this programme entry. */
+  officialSourceUrl?: string
+  sourceTitle?: string
+  lastCheckedAt?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
   /** CPUT qualification-specific APS variant: method 1, 2 or 3. */
