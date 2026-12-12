@@ -59,7 +59,21 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'ekurhuleni-east-artisan-skills-development-centre', name: 'Artisan & Skills Development Centre', officialSourceUrl: 'https://eec.edu.za/artisan-skills-development-centre/', verifiedAt: '2026-12-08' },
     ],
   },
-  { id: 'ekurhuleni-west-tvet-college', name: "Ekurhuleni West TVET College", province: "Gauteng", directoryVerification: 'unverified' },
+  {
+    id: 'ekurhuleni-west-tvet-college',
+    name: "Ekurhuleni West TVET College",
+    province: "Gauteng",
+    website: 'https://www.ewc.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'ekurhuleni-west-alberton-campus', name: 'Alberton Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' },
+      { id: 'ekurhuleni-west-boksburg-campus', name: 'Boksburg Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' },
+      { id: 'ekurhuleni-west-germiston-campus', name: 'Germiston Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' },
+      { id: 'ekurhuleni-west-kathorus-campus', name: 'Kathorus Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' },
+      { id: 'ekurhuleni-west-kempton-campus', name: 'Kempton Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' },
+      { id: 'ekurhuleni-west-tembisa-campus', name: 'Tembisa Campus', officialSourceUrl: 'https://www.ewc.edu.za/contact.html', verifiedAt: '2026-12-12' }
+    ],
+  },
   { id: 'sedibeng-tvet-college', name: "Sedibeng TVET College", province: "Gauteng", directoryVerification: 'unverified' },
   { id: 'south-west-gauteng-tvet-college', name: "South West Gauteng TVET College", province: "Gauteng", directoryVerification: 'unverified' },
   { id: 'tshwane-north-tvet-college', name: "Tshwane North TVET College", province: "Gauteng", directoryVerification: 'unverified' },
