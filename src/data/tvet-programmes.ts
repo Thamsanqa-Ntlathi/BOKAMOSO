@@ -12783,7 +12783,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-12",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
   {"id":"sedibeng-civil-engineering-and-building-construction-l2-sebokeng","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-sebokeng-campus","officialTitle":"Civil Engineering and Building Construction","qualificationType":"NCV","level":"L2","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"sedibeng-civil-engineering-and-building-construction-l3-sebokeng","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-sebokeng-campus","officialTitle":"Civil Engineering and Building Construction","qualificationType":"NCV","level":"L3","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"sedibeng-civil-engineering-and-building-construction-l4-sebokeng","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-sebokeng-campus","officialTitle":"Civil Engineering and Building Construction","qualificationType":"NCV","level":"L4","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
