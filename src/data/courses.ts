@@ -20,6 +20,21 @@ const nwuMathsOrTechnicalMaths = {
   label: 'Mathematics or Technical Mathematics',
   minimumBySubject: { maths: 50, 'tech-maths': 60 },
 }
+const ujTeachingLanguage = {
+  anyOf: [...HOME_LANGUAGES, ...FIRST_ADDITIONAL_LANGUAGES],
+  min: 60,
+  label: 'Home Language at 60% or First Additional Language at 70%',
+  minimumBySubject: Object.fromEntries([
+    ...HOME_LANGUAGES.map((key) => [key, 60]),
+    ...FIRST_ADDITIONAL_LANGUAGES.map((key) => [key, 70]),
+  ]),
+}
+const ujSportMaths = {
+  anyOf: ['maths', 'maths-lit'],
+  min: 40,
+  label: 'Mathematics at 40% or Mathematical Literacy at 50%',
+  minimumBySubject: { maths: 40, 'maths-lit': 50 },
+}
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -319,41 +334,49 @@ export const COURSES: Course[] = [
     note: 'The 2027 baseline is English 50% and APS 28. Applicants choosing Physical Sciences or Life Sciences electives need the required Mathematics and science achievement levels.',
   },
 
-  // ─── UJ (scale /42) ───────────────────────────────────────────────────────
+  // ─── UJ (2027 prospectus; APS calculated from six best subjects) ────────────
   {
     id: 'uj-beng',
     uni: 'uj',
-    name: 'BEng — all engineering programmes',
+    name: 'BEng (four-year engineering programmes)',
     faculty: 'Engineering & the Built Environment',
-    minAps: 35,
-    requirements: [eng(50), pureMaths(60), science(50)],
+    minAps: 32,
+    requirements: [eng(60), pureMaths(60), { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
     careers: ['Civil engineer', 'Electrical engineer', 'Industrial engineer', 'Mechanical engineer'],
+    note: 'This entry is for the four-year BEng programmes. BEngTech programmes use different admission thresholds and are not represented by this listing.',
   },
   {
     id: 'uj-nursing',
     uni: 'uj',
-    name: 'BHSc (Nursing)',
+    name: 'Bachelor of Health Sciences (Nursing)',
     faculty: 'Health Sciences',
     minAps: 30,
-    requirements: [eng(50), maths(40), science(40), lifeSci(40)],
+    requirements: [eng(60), ujSportMaths, lifeSci(50)],
     careers: ['Professional nurse', 'Critical-care nurse', 'Nurse manager', 'Midwife'],
+    note: 'Mathematics and Mathematical Literacy have different minimums; this course check applies the correct mark for each option.',
   },
   {
     id: 'uj-radiography',
     uni: 'uj',
-    name: 'BHSc (Diagnostic Radiography)',
+    name: 'Bachelor of Health Sciences (Diagnostic Radiography)',
     faculty: 'Health Sciences',
     minAps: 31,
-    requirements: [eng(50), maths(40), science(40), lifeSci(50)],
+    requirements: [
+      eng(60),
+      pureMaths(50),
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+      lifeSci(60),
+    ],
     careers: ['Radiographer', 'MRI/CT specialist', 'Clinical imaging researcher'],
+    note: 'Technical Mathematics and Technical Sciences are not accepted as alternatives for this programme in the 2027 entry table.',
   },
   {
     id: 'uj-bcom-acc-ca',
     uni: 'uj',
-    name: 'BCom (Accounting) — CA stream',
+    name: 'BCom (Accounting) — Chartered Accountancy stream',
     faculty: 'College of Business & Economics',
     minAps: 33,
-    requirements: [eng(50), maths(60)],
+    requirements: [eng(50), pureMaths(60)],
     careers: ['Chartered accountant', 'Auditor', 'CFO track', 'Forensic accountant'],
   },
   {
@@ -362,7 +385,7 @@ export const COURSES: Course[] = [
     name: 'BCom (Accounting)',
     faculty: 'College of Business & Economics',
     minAps: 28,
-    requirements: [eng(50), maths(50)],
+    requirements: [eng(50), pureMaths(50)],
     careers: ['Accountant', 'Tax practitioner', 'Bookkeeper (CIBA track)', 'Financial administrator'],
   },
   {
@@ -371,7 +394,7 @@ export const COURSES: Course[] = [
     name: 'BCom (Finance)',
     faculty: 'College of Business & Economics',
     minAps: 28,
-    requirements: [eng(50), maths(50)],
+    requirements: [eng(50), pureMaths(50)],
     careers: ['Financial analyst', 'Investment advisor', 'Banker', 'Risk manager'],
   },
   {
@@ -379,23 +402,44 @@ export const COURSES: Course[] = [
     uni: 'uj',
     name: 'BEd (Senior Phase & FET)',
     faculty: 'Education',
-    minAps: 26,
-    requirements: [eng(40), maths(40)],
+    minAps: 28,
+    requirements: [ujTeachingLanguage],
     careers: ['High school teacher', 'Subject specialist', 'Education technologist'],
+    note: 'The language threshold is 60% for Home Language or 70% for First Additional Language. FET teaching specialisations can require additional subject-specific marks.',
   },
   {
-    id: 'uj-dip-sport',
+    id: 'uj-dip-sport-maths',
     uni: 'uj',
-    name: 'Diploma in Sport Management',
+    name: 'Diploma in Sport Management (Mathematics route)',
     faculty: 'Health Sciences',
     minAps: 22,
-    requirements: [eng(30), maths(30)],
+    requirements: [eng(40), pureMaths(40)],
     careers: ['Sports club manager', 'Event coordinator', 'Fitness business owner', 'Sports marketer'],
     pathway: true,
-    note: 'A diploma route — can ladder into a degree later. 22 with Mathematics or 23 with Maths Literacy.',
+    note: 'Diploma route with Mathematics; check the current programme page for articulation and progression rules.',
+  },
+  {
+    id: 'uj-dip-sport-lit',
+    uni: 'uj',
+    name: 'Diploma in Sport Management (Mathematical Literacy route)',
+    faculty: 'Health Sciences',
+    minAps: 23,
+    requirements: [eng(40), { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy' }],
+    careers: ['Sports club manager', 'Event coordinator', 'Fitness business owner', 'Sports marketer'],
+    pathway: true,
+    note: 'Separate entry threshold for applicants using Mathematical Literacy.',
+  },
+  {
+    id: 'uj-bcom-sport',
+    uni: 'uj',
+    name: 'BCom (Sport Management)',
+    faculty: 'College of Business & Economics',
+    minAps: 23,
+    requirements: [eng(50), pureMaths(50)],
+    careers: ['Sports business manager', 'Sports marketer', 'Commercial partnerships officer'],
   },
 ]
-
+ 
 // ─── UKZN (scale /48) ─────────────────────────────────────────────────────
 COURSES.push(
   {
