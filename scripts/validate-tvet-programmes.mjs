@@ -34,6 +34,7 @@ const multilineRows = [...programmeSource.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^
       lastCheckedAt: read('lastCheckedAt'),
       listingStatus: read('listingStatus', true),
       intakeStatus: read('intakeStatus', true),
+      availabilityNote: read('availabilityNote'),
     }
   })
 
@@ -100,6 +101,7 @@ for (const row of rows) {
   if (!validLevel(row)) errors.push(`Invalid qualification level on ${row.id}: ${row.level}`)
   if (row.listingStatus !== 'officially_listed') errors.push(`Unexpected listing status on ${row.id}`)
   if (row.intakeStatus !== 'not_confirmed') errors.push(`Intake must remain unconfirmed until separately verified on ${row.id}`)
+  if (row.availabilityNote !== undefined && (typeof row.availabilityNote !== 'string' || !row.availabilityNote.trim())) errors.push(`Invalid availability note on ${row.id}`)
 }
 
 // Campus verification and programme-catalogue verification are separate.
