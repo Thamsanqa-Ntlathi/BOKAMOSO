@@ -15,7 +15,7 @@ The current development branch contains:
 | Configured university APS methods | 24 of 26; MUT and UMP remain pending for general calculations |
 | University course catalogue | 102 programme records across 11 universities |
 | Course records needing further verification | 29 |
-| TVET programme catalogue | 1,869 source-linked listings across 26 colleges |
+| TVET programme catalogue | 1,927 source-linked listings across 27 colleges |
 | TVET listing types | NC(V), NATED and occupational; current type totals are not separately asserted here |
 | Exact programme/intake application schemas | 0 verified |
 | Portal submission integrations | 0 |
