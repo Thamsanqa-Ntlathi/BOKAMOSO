@@ -13,7 +13,8 @@
     "predev": "node scripts/generate-tvet-chunks.mjs",
     "prebuild": "node scripts/generate-tvet-chunks.mjs",
     "validate:courses": "node scripts/validate-course-catalogue.mjs",
-    "test:aps": "node --test scripts/test-aps-engine.mjs"
+    "test:aps": "node --test scripts/test-aps-engine.mjs",
+    "audit:deps": "node scripts/report-dependency-audit.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
