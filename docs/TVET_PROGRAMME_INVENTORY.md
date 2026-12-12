@@ -6,11 +6,12 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 19 colleges. The live TypeScript catalogue contains 1,648 source-linked listings across 19 institutions after the Eastcape Midlands expansion on 12 December 2026. Directory presence is not programme coverage, and the 19-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 20 colleges. The live TypeScript catalogue contains 1,691 source-linked listings across 20 institutions after the Buffalo City expansion on 12 December 2026. Directory presence is not programme coverage, and the 20-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
 | Northlink TVET College | Partially inventoried | Official 2026 Academic Programme Offerings brochure confirms seven campuses, nine NC(V) programmes (27 level-specific rows) and nine QCTO occupational programmes (nine level-specific rows), with campus and NQF details. Separately, the current Northlink NC(V) webpage and Belhar campus page list Civil Engineering and Building Construction at Belhar (Levels 2–4), adding three current-web catalogue rows. The brochure and current website do not present identical lists. Treat the 2026 brochure rows as historical published offerings, not proof of 2027 intake. All intake dates remain unconfirmed |
+| Buffalo City TVET College | Campus-linked catalogue expanded | 43 listings across East London and John Knox Bokwe campuses: 30 NC(V) programme/level rows and 13 occupational qualifications with published NQF levels. The 2026-named prospectus contains internal 2027 material; campus data and one Bookkeeper campus assignment conflict, so that record carries a visible verification warning. NATED is explicitly described as phasing out and was not added. All intakes remain unconfirmed. |
 | Capricorn TVET College | Partially inventoried | Official 2025–2026 prospectus; programme families and course lists available, but current 2027 intake/campus availability still needs confirmation |
 | Lephalale TVET College | Institution verified; programme catalogue pending | DHET's official TVET links directory lists Lephalale TVET College separately, with principal/contact details and Lephalale/Modimolle campus details. The listed college website domain currently displays a parked-domain page, so no programme catalogue or active institutional site was verified in this check |
 | Letaba TVET College | Partially inventoried | Official course page confirms NC(V) and NATED offerings and four campuses; programme names are not exposed in the page's accessible text/tabs |
@@ -51,6 +52,22 @@ Official sources:
 - Occupational campus matrix: https://emcol.co.za/index.php/occupational-studies/
 - 2026 Engineering brochure: https://emcol.co.za/wp-content/uploads/2026/05/Booklet-Brochure-Engineering-2026-A3-Website-.pdf
 - 2026 Business brochure: https://emcol.co.za/wp-content/uploads/2026/05/Booklet-Brochure-Business-2026-A4-Website.pdf
+
+## Buffalo City TVET College — campus-linked catalogue addition (12 December 2026)
+
+**Campus directory:** The official prospectus identifies four delivery sites: East London Campus, St Marks Campus, King Street Site and John Knox Bokwe Campus. The Administration Centre is not counted as a delivery campus. The college's official NC(V) page confirms East London as the School of Business site and John Knox Bokwe as the School of Engineering site.
+
+**NC(V) records — 30 rows:** Added six East London programmes (Education and Development; Finance, Economics and Accounting; Information Technology and Computer Practice; Mechatronics; Office Administration; Tourism) and four John Knox Bokwe programmes (Civil Engineering and Building Construction; Electrical Infrastructure Construction; Engineering and Related Design; Safety in Society). Each programme is represented at Levels 2–4 based on the college's official NC(V) description of the three-level pathway.
+
+**Occupational records — 13 rows:** Added the 13 qualifications in the prospectus occupational funding table, retaining the published NQF levels and campus allocations: East London (Early Childhood Development Practitioner, Public Service Administrator, Conference and Events Organiser, Cook, Office Administrator, Retail Buyer); St Marks (Management Assistant, Human Resource Management Administrator); John Knox Bokwe (Automotive Motor Mechanic, Carpenter, Bricklayer, Electrician); and Bookkeeper with an explicit campus discrepancy warning. The Bookkeeper qualification narrative names St Marks, while the summary table assigns EL; the record is provisionally mapped to St Marks but displays a warning to confirm the delivery campus directly with the college.
+
+**Lifecycle and freshness:** The official programmes page states that NATED N4–N6 is being phased out and replaced by occupational qualifications; no NATED records were added. The college homepage's 2027 occupational notices showed published application deadlines in November 2026, which have passed by the 12 December 2026 check. The prospectus PDF filename/title says 2026 while several internal footers say Prospectus 2027; it is therefore treated as published programme evidence, not proof of current application availability. All 43 records retain `intakeStatus: 'not_confirmed'`. No open intake, available seats or individual eligibility is inferred.
+
+Official sources:
+- Prospectus: https://bccollege.co.za/wp-content/uploads/2026/12/Buffalo-City-TVET-College-Prospectus-2026.pdf
+- Current programmes page: https://bccollege.co.za/programmes/
+- NC(V) page and campus mapping: https://bccollege.co.za/national-certificate-vocational-ncv/
+- College homepage / current intake notices: https://bccollege.co.za/
 
 ## Initial programme evidence
 
