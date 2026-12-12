@@ -52,6 +52,12 @@ npm ci
 npm run dev
 ```
 
+Validate university, course and TVET registry consistency:
+
+\`\`\`bash
+npm run validate:data
+\`\`\`
+
 Create a production build:
 
 ```bash
