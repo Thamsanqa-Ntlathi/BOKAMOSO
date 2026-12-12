@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · needs {uni.method === 'ufs' ? 'AP' : 'APS'} {match.course.minAps} {uni.scaleLabel}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -223,7 +223,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
