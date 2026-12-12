@@ -50,7 +50,20 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'ikhala-sterkspruit-engineering-campus', name: 'Sterkspruit Engineering Campus', officialSourceUrl: 'https://ikhala.edu.za/sterkspruit-engineering-campus/', verifiedAt: '2026-12-12' },
     ],
   },
-  { id: 'ingwe-tvet-college', name: "Ingwe TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
+  {
+    id: 'ingwe-tvet-college',
+    name: "Ingwe TVET College",
+    province: "Eastern Cape",
+    website: 'https://ingwecollege.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'ingwe-maluti-campus', name: 'Maluti Campus', officialSourceUrl: 'https://ingwecollege.edu.za/about-us/campuses', verifiedAt: '2026-12-12' },
+      { id: 'ingwe-mount-frere-campus', name: 'Mount Frere Campus', officialSourceUrl: 'https://ingwecollege.edu.za/about-us/campuses', verifiedAt: '2026-12-12' },
+      { id: 'ingwe-mt-fletcher-campus', name: 'Mt Fletcher Campus', officialSourceUrl: 'https://ingwecollege.edu.za/about-us/campuses', verifiedAt: '2026-12-12' },
+      { id: 'ingwe-ngqungqushe-campus', name: 'Ngqungqushe Campus', officialSourceUrl: 'https://ingwecollege.edu.za/about-us/campuses', verifiedAt: '2026-12-12' },
+      { id: 'ingwe-siteto-campus', name: 'Siteto Campus', officialSourceUrl: 'https://ingwecollege.edu.za/about-us/campuses', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'king-hintsa-tvet-college',
     name: "King Hintsa TVET College",
