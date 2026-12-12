@@ -6,16 +6,15 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 29 colleges (21 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,123 source-linked listings across 30 institutions: 1,170 NC(V), 702 NATED and 191 occupational records. The latest additions include Orbit (100) and Taletso (36), following the Ingwe batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 30 colleges (20 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,123 source-linked listings across 30 institutions: 1,197 NC(V), 702 NATED and 224 occupational records. The latest addition is Vuselela (60 campus-specific rows), following Orbit (100) and Taletso (36). All listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
-### Colleges still awaiting programme-level records (21)
+### Colleges still awaiting programme-level records (20)
 
 The following college directory entries currently have no programme rows in the typed catalogue:
 
 **Eastern Cape:** King Sabata Dalindyebo TVET College; Lovedale TVET College; Port Elizabeth TVET College.  
 **Free State:** Motheo TVET College.  
 **Gauteng:** Western TVET College (Westcol).  
-**North West:** Vuselela TVET College.  
 **Northern Cape:** Northern Cape Rural TVET College; Northern Cape Urban TVET College.  
 **Western Cape:** Boland TVET College; False Bay TVET College; South Cape TVET College; West Coast TVET College.  
 **KwaZulu-Natal:** Coastal KZN TVET College; Elangeni TVET College; Esayidi TVET College; Majuba TVET College; Mnambithi TVET College; Mthashana TVET College; Thekwini TVET College; Umgungundlovu TVET College; Umfolozi TVET College.
@@ -46,6 +45,7 @@ These are programme-catalogue gaps, not proof that the colleges do not offer pro
 | Sedibeng TVET College | Campus-linked catalogue expanded | Official 2027 prospectus transcribed into 107 campus-linked NC(V), NATED/Report 191 and occupational listings across Vereeniging, Vanderbijlpark, Sebokeng and Heidelberg. NC(V) phase-out restrictions and NATED phase-out are retained as caveats; the published 2027 application deadline (30 September 2026) has passed. Every listing remains intake-unconfirmed. |
 | South West Gauteng TVET College | Campus-linked catalogue expanded | 2026 official prospectus transcribed into 143 campus-linked NC(V), NATED and occupational listings across seven campus/site IDs. The prospectus is a 2026 source; intake availability and 2027 continuation must be checked separately. |
 | Taletso TVET College | 36 NC(V) programme/campus/level listings from current official programme pages | Active and New 2027 badges were used; phasing-out Management, Office Administration and NATED entries were excluded. QCTO occupational listings were held back where the campus page did not establish an NQF level. Active/New 2027 labels are not an open-intake confirmation. |
+| Vuselela TVET College | 60 source-linked programme/campus/level records | 27 NC(V) rows across six programme titles and nine campus/programme combinations at L2–L4; 33 occupational rows across 24 titles and published campus combinations at NQF 4/5. Five official campuses are mapped. The College's site says applications are currently closed; all records remain intake-unconfirmed. Five learnership/other offerings are not misclassified into the current schema. |
 | Tshwane North TVET College | Campus-linked catalogue expanded | 65 listings across six official campuses: 51 NC(V) level/campus rows from live campus programme pages and 14 occupational qualifications with stated NQF levels. All intakes remain unconfirmed; programme pages and prospectus differ in coverage, so only campus-published entries with a usable level were added. |
 | Tshwane South TVET College | Campus-linked catalogue expanded | 16 listings across Process Instrumentation NC(V) L2–L4, Mechanical Engineering N4–N6, Mechanical Fitter, Retail Buyer and Welder; four official campuses mapped. NATED N4 and selected NC(V) phase-out notices apply; 2027 intake remains unconfirmed. |
 | Western TVET College (Westcol) | Partially inventoried | Official programme pages list Engineering, Business, Hospitality, IT and occupational programmes; occupational page gives entry criteria and Randfontein campus for listed trades. Current campus-by-programme and 2027 intake matrix still needs verification |
@@ -696,3 +696,5 @@ The five recorded campuses are Jouberton, Klerksdorp, Matlosana, Potchefstroom a
 The official application page states that applications are currently not open. Every row therefore retains `intakeStatus: not_confirmed` and a visible reminder that a programme catalogue listing is not an open application or a guaranteed intake. The College's 35-programme headline includes learnerships/other offerings that are not represented by the current typed schema; those offerings have not been misclassified as NCV or Occupational programmes.
 
 The national catalogue now contains 2,123 source-linked listings across 30 of the 50 TVET colleges in BOKAMOSO's directory. This remains partial programme coverage.
+
+Evidence: [Vuselela All Programmes](https://vuselelacollege.co.za/programmes), [Vuselela five-campus institutional profile](https://vuselelacollege.co.za/about-us), and [official application status and document guidance](https://vuselelacollege.co.za/how-to-apply). The application page currently states that no programmes are open for applications. The official campus links are recorded against each campus in `src/data/tvet.ts`.
