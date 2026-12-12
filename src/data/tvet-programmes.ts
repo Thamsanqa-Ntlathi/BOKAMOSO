@@ -9002,7 +9002,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-07",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
   {
     id: "ekurhuleni-east-brakpan-marketing-management-n4",
     institutionId: "ekurhuleni-east-tvet-college",
