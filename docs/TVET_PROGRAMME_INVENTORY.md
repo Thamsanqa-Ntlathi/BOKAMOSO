@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 21 colleges. The live TypeScript catalogue contains 1,739 source-linked listings across 21 institutions after the King Hintsa expansion on 12 December 2026. Directory presence is not programme coverage, and the 21-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 22 colleges. The live TypeScript catalogue contains 1,801 source-linked listings across 22 institutions after the Ikhala expansion on 12 December 2026. Directory presence is not programme coverage, and the 22-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -32,7 +32,34 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Gert Sibande TVET College | Campus-linked catalogue reconciled | 112 records across six campuses and Skills Academy; campus pages support the campus/programme matrix. Historical prospectus wording is retained only where live campus evidence is incomplete; intake remains unconfirmed. |
 | Goldfields TVET College | Initial campus-linked catalogue | 36 records: 30 NC(V) across Welkom and Tosa, plus six Tosa NATED rows. Skills and Innovation Centre and Meloding are not assigned programme rows without sufficient campus-specific evidence. Intake remains unconfirmed. |
 | Nkangala TVET College | Campus-linked catalogue expanded | 114 records, including 36 occupational listings added across CN Mahlangu, Middelburg and Witbank. Campus pages support named offerings and levels; no intake is confirmed. |
+| Ikhala TVET College | Campus-linked catalogue expanded | 62 listings across seven official campus units: 42 NC(V) programme/level rows and 20 occupational qualification rows with NQF levels. NC(V) programme pages and campus pages are used together; ambiguous campus assignments are visibly flagged. Report 191/NATED is labelled phased out by the college and is not represented as a live intake. All intakes remain unconfirmed. |
 | King Hintsa TVET College | Campus-linked catalogue expanded | 45 listings across five campuses: 39 NC(V) programme/level rows and six NATED rows at Msobomvu. Current campus pages and the 2026 prospectus differ for Dutywa, Willowvale and Msobomvu; each affected listing carries a visible verification caveat. All intakes remain unconfirmed. |
+
+## Ikhala TVET College — campus-linked catalogue addition (12 December 2026)
+
+**Institution and campus evidence:** The official college site identifies five campus locations and publishes seven academic campus units: Aliwal North Business, Aliwal North Engineering, Ezibeleni Engineering, Queenstown Business, Queen Nonesi, Sterkspruit Business and Sterkspruit Engineering. The central office and two Skills Centres are not treated as academic campus units.
+
+**Catalogue added:** 62 source-linked rows: 42 NC(V) programme/campus/level entries and 20 occupational qualification entries with campus and NQF levels stated by official college campus pages. NC(V) levels 2–4 are stored as separate rows where supported by the course or campus page. Occupational records are included only when both a campus and the awarded NQF level are explicit on an official campus page.
+
+**Evidence reconciliation and exclusions:**
+- The current central NC(V) course page maps Civil Engineering and Building Construction (Masonry and Plumbing) to Sterkspruit, but the Sterkspruit Engineering campus page does not repeat those two offerings. Those listings carry an on-screen confirmation warning.
+- The Aliwal North Engineering campus page lists Engineering and Related Design, while the central NC(V) course catalogue maps that programme to Ezibeleni only. The three Aliwal North level rows carry a campus-allocation warning.
+- The college's current Report 191 / National Diploma page is expressly titled **Phased Out**. Legacy Report 191 offerings shown elsewhere on the site were therefore not added as currently available NATED listings.
+- Other occupational courses whose award NQF level or campus-specific mapping could not be confirmed from the campus pages were excluded rather than assigned guessed levels.
+- Every added row remains `intakeStatus: 'not_confirmed'`; no open 2027 intake is implied.
+
+**Official evidence used:**
+- College homepage and campus directory: https://ikhala.edu.za/
+- NC(V) courses: https://ikhala.edu.za/course-category/national-certificate-courses/
+- Occupational certificate qualifications: https://ikhala.edu.za/course-category/occupational-certificate-qualifications/
+- Report 191 phase-out notice: https://ikhala.edu.za/course-category/national-diploma-report-191-courses/
+- Aliwal North Business: https://ikhala.edu.za/aliwal-north-business-campus/
+- Aliwal North Engineering: https://ikhala.edu.za/aliwal-north-engineering-campus/
+- Ezibeleni Engineering: https://ikhala.edu.za/ezibeleni-engineering-campus-2/
+- Queenstown Business: https://ikhala.edu.za/queenstown-business-campus/
+- Queen Nonesi: https://ikhala.edu.za/queen-nonesi-campus/
+- Sterkspruit Business: https://ikhala.edu.za/sterkspruit-business-campus/
+- Sterkspruit Engineering: https://ikhala.edu.za/sterkspruit-engineering-campus/
 
 ## King Hintsa TVET College — campus-linked catalogue addition (12 December 2026)
 
