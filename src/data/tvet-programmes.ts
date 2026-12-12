@@ -4556,7 +4556,8 @@ const TVET_PROGRAMME_BATCH_01: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-07",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
+
 ]
 
 const TVET_PROGRAMME_BATCH_02: TvetProgrammeListing[] = [
@@ -9109,7 +9110,11 @@ const TVET_PROGRAMME_BATCH_02: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-12",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
+
+
+  // Additional Report 191 programme listings from Ehlanzeni's current campus pages.
+
 ]
 
 const TVET_PROGRAMME_BATCH_03: TvetProgrammeListing[] = [
@@ -9150,6 +9155,8 @@ const TVET_PROGRAMME_BATCH_03: TvetProgrammeListing[] = [
   {"id":"ehlanzeni-mapulaneng-mechanical-engineering-level-not-specified-by-source","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mapulaneng-campus","officialTitle":"Mechanical Engineering","qualificationType":"NATED","level":"Level not specified by source","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mapulaneng","sourceTitle":"Ehlanzeni TVET College — Mapulaneng Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ehlanzeni-mapulaneng-electrical-engineering-level-not-specified-by-source","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mapulaneng-campus","officialTitle":"Electrical Engineering","qualificationType":"NATED","level":"Level not specified by source","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mapulaneng","sourceTitle":"Ehlanzeni TVET College — Mapulaneng Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ehlanzeni-mashishing-mechanical-engineering-level-not-specified-by-source","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Mechanical Engineering","qualificationType":"NATED","level":"Level not specified by source","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
+
+  // Explicit Mashishing Report 191 level ranges shown by the current campus page.
   {"id":"ehlanzeni-mashishing-management-assistant-n4","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Management Assistant","qualificationType":"NATED","level":"N4","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ehlanzeni-mashishing-management-assistant-n5","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Management Assistant","qualificationType":"NATED","level":"N5","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ehlanzeni-mashishing-management-assistant-n6","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Management Assistant","qualificationType":"NATED","level":"N6","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
@@ -9162,6 +9169,8 @@ const TVET_PROGRAMME_BATCH_03: TvetProgrammeListing[] = [
   {"id":"ehlanzeni-mashishing-electrical-engineering-n4","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Electrical Engineering","qualificationType":"NATED","level":"N4","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ehlanzeni-mashishing-electrical-engineering-n5","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Electrical Engineering","qualificationType":"NATED","level":"N5","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ehlanzeni-mashishing-electrical-engineering-n6","institutionId":"ehlanzeni-tvet-college","campusId":"ehlanzeni-mashishing-campus","officialTitle":"Electrical Engineering","qualificationType":"NATED","level":"N6","sourceUrl":"https://www.ehlanzenicollege.co.za/campuses/mashishing","sourceTitle":"Ehlanzeni TVET College — Mashishing Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
+
+  // Ekurhuleni East TVET College — official current campus programme pages.
   {"id":"ekurhuleni-east-benoni-office-administration-l2","institutionId":"ekurhuleni-east-tvet-college","campusId":"ekurhuleni-east-benoni-campus","officialTitle":"Office Administration","qualificationType":"NCV","level":"L2","sourceUrl":"https://eec.edu.za/benoni-campus/","sourceTitle":"Ekurhuleni East TVET College — Benoni Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ekurhuleni-east-benoni-office-administration-l3","institutionId":"ekurhuleni-east-tvet-college","campusId":"ekurhuleni-east-benoni-campus","officialTitle":"Office Administration","qualificationType":"NCV","level":"L3","sourceUrl":"https://eec.edu.za/benoni-campus/","sourceTitle":"Ekurhuleni East TVET College — Benoni Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ekurhuleni-east-benoni-office-administration-l4","institutionId":"ekurhuleni-east-tvet-college","campusId":"ekurhuleni-east-benoni-campus","officialTitle":"Office Administration","qualificationType":"NCV","level":"L4","sourceUrl":"https://eec.edu.za/benoni-campus/","sourceTitle":"Ekurhuleni East TVET College — Benoni Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
@@ -9247,6 +9256,8 @@ const TVET_PROGRAMME_BATCH_03: TvetProgrammeListing[] = [
   {"id":"ekurhuleni-east-kwathema-electrical-engineering-heavy-current-n5","institutionId":"ekurhuleni-east-tvet-college","campusId":"ekurhuleni-east-kwa-thema-campus","officialTitle":"Electrical Engineering (Heavy Current)","qualificationType":"NATED","level":"N5","sourceUrl":"https://eec.edu.za/kwa-thema-campus/","sourceTitle":"Ekurhuleni East TVET College — Kwathema Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ekurhuleni-east-kwathema-electrical-engineering-heavy-current-n6","institutionId":"ekurhuleni-east-tvet-college","campusId":"ekurhuleni-east-kwa-thema-campus","officialTitle":"Electrical Engineering (Heavy Current)","qualificationType":"NATED","level":"N6","sourceUrl":"https://eec.edu.za/kwa-thema-campus/","sourceTitle":"Ekurhuleni East TVET College — Kwathema Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"ekurhuleni-east-brakpan-financial-management-n5","institutionId":"ekurhuleni-east-tvet-college","campusId":"ekurhuleni-east-brakpan-campus","officialTitle":"Financial Management","qualificationType":"NATED","level":"N5","sourceUrl":"https://eec.edu.za/brakpan-campus/","sourceTitle":"Ekurhuleni East TVET College — Brakpan Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
+
+  // Gert Sibande programme rows reconciled to current campus pages; NATED levels reflect published N5–N6 courses.
   {"id":"gert-sibande-balfour-office-administration-l2","institutionId":"gert-sibande-tvet-college","campusId":"gert-sibande-balfour-campus","officialTitle":"Office Administration","qualificationType":"NCV","level":"L2","sourceUrl":"https://gscollege.edu.za/balfour-campus/","sourceTitle":"Gert Sibande TVET College — Balfour Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"gert-sibande-balfour-office-administration-l3","institutionId":"gert-sibande-tvet-college","campusId":"gert-sibande-balfour-campus","officialTitle":"Office Administration","qualificationType":"NCV","level":"L3","sourceUrl":"https://gscollege.edu.za/balfour-campus/","sourceTitle":"Gert Sibande TVET College — Balfour Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"gert-sibande-balfour-office-administration-l4","institutionId":"gert-sibande-tvet-college","campusId":"gert-sibande-balfour-campus","officialTitle":"Office Administration","qualificationType":"NCV","level":"L4","sourceUrl":"https://gscollege.edu.za/balfour-campus/","sourceTitle":"Gert Sibande TVET College — Balfour Campus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
@@ -10710,7 +10721,8 @@ const TVET_PROGRAMME_BATCH_03: TvetProgrammeListing[] = [
     "lastCheckedAt": "2026-12-12",
     "listingStatus": "officially_listed",
     "intakeStatus": "not_confirmed"
-  }
+  },
+
 ]
 
 const TVET_PROGRAMME_BATCH_04: TvetProgrammeListing[] = [
@@ -11767,6 +11779,9 @@ const TVET_PROGRAMME_BATCH_04: TvetProgrammeListing[] = [
     "listingStatus": "officially_listed",
     "intakeStatus": "not_confirmed"
   },
+
+  // South West Gauteng TVET College — 2026 official prospectus catalogue.
+  // Campus allocations are transcribed from the prospectus matrices; intake remains unconfirmed.
   {"id":"swgc-dobsonville-campus-finance-economics-and-accounting-l2","institutionId":"south-west-gauteng-tvet-college","campusId":"swgc-dobsonville-campus","officialTitle":"Finance, Economics and Accounting","qualificationType":"NCV","level":"L2","sourceUrl":"https://www.swgc.co.za/wp-content/uploads/2026/02/SWGC-Prospectus-2026.pdf","sourceTitle":"South West Gauteng TVET College — 2026 Prospectus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"swgc-dobsonville-campus-finance-economics-and-accounting-l3","institutionId":"south-west-gauteng-tvet-college","campusId":"swgc-dobsonville-campus","officialTitle":"Finance, Economics and Accounting","qualificationType":"NCV","level":"L3","sourceUrl":"https://www.swgc.co.za/wp-content/uploads/2026/02/SWGC-Prospectus-2026.pdf","sourceTitle":"South West Gauteng TVET College — 2026 Prospectus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"swgc-dobsonville-campus-finance-economics-and-accounting-l4","institutionId":"south-west-gauteng-tvet-college","campusId":"swgc-dobsonville-campus","officialTitle":"Finance, Economics and Accounting","qualificationType":"NCV","level":"L4","sourceUrl":"https://www.swgc.co.za/wp-content/uploads/2026/02/SWGC-Prospectus-2026.pdf","sourceTitle":"South West Gauteng TVET College — 2026 Prospectus","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
@@ -12791,7 +12806,8 @@ const TVET_PROGRAMME_BATCH_04: TvetProgrammeListing[] = [
   {"id":"sedibeng-electrical-infrastructure-construction-l3-sebokeng","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-sebokeng-campus","officialTitle":"Electrical Infrastructure Construction","qualificationType":"NCV","level":"L3","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"sedibeng-electrical-infrastructure-construction-l3-heidelberg","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-heidelberg-campus","officialTitle":"Electrical Infrastructure Construction","qualificationType":"NCV","level":"L3","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"sedibeng-electrical-infrastructure-construction-l4-vereeniging","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-vereeniging-campus","officialTitle":"Electrical Infrastructure Construction","qualificationType":"NCV","level":"L4","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
-  {"id":"sedibeng-electrical-infrastructure-construction-l4-sebokeng","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-sebokeng-campus","officialTitle":"Electrical Infrastructure Construction","qualificationType":"NCV","level":"L4","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"}
+  {"id":"sedibeng-electrical-infrastructure-construction-l4-sebokeng","institutionId":"sedibeng-tvet-college","campusId":"sedibeng-sebokeng-campus","officialTitle":"Electrical Infrastructure Construction","qualificationType":"NCV","level":"L4","sourceUrl":"https://www.mysedcol.co.za/_CollegeCirculars/Sedcol_Prospectus_2027.pdf","sourceTitle":"Sedibeng TVET College — 2027 Prospectus, NC(V) site-of-delivery matrix","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
+
 ]
 
 const TVET_PROGRAMME_BATCH_05: TvetProgrammeListing[] = [
@@ -13134,6 +13150,7 @@ const TVET_PROGRAMME_BATCH_05: TvetProgrammeListing[] = [
   {"id":"king-hintsa-msobomvu-civil-engineering-n4","institutionId":"king-hintsa-tvet-college","campusId":"king-hintsa-msobomvu-campus","officialTitle":"Civil Engineering","qualificationType":"NATED","level":"N4","sourceUrl":"https://www.khc.edu.za/campuses/msobomvu-campus/","sourceTitle":"King Hintsa TVET College — Msobomvu Campus Report 191 (NATED) programme page","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"king-hintsa-msobomvu-civil-engineering-n5","institutionId":"king-hintsa-tvet-college","campusId":"king-hintsa-msobomvu-campus","officialTitle":"Civil Engineering","qualificationType":"NATED","level":"N5","sourceUrl":"https://www.khc.edu.za/campuses/msobomvu-campus/","sourceTitle":"King Hintsa TVET College — Msobomvu Campus Report 191 (NATED) programme page","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"},
   {"id":"king-hintsa-msobomvu-civil-engineering-n6","institutionId":"king-hintsa-tvet-college","campusId":"king-hintsa-msobomvu-campus","officialTitle":"Civil Engineering","qualificationType":"NATED","level":"N6","sourceUrl":"https://www.khc.edu.za/campuses/msobomvu-campus/","sourceTitle":"King Hintsa TVET College — Msobomvu Campus Report 191 (NATED) programme page","lastCheckedAt":"2026-12-12","listingStatus":"officially_listed","intakeStatus":"not_confirmed"}
+
 ]
 
 export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
