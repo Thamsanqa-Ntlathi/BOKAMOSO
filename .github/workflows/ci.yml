@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate institutional and TVET data
+        run: npm run validate:data
+
       - name: Run ESLint
         run: npm run lint
 
