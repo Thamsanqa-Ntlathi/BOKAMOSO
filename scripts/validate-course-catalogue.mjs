@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
 
-const root = new URL('../', import.meta.url)
 const courseSource = readFileSync(new URL('../src/data/courses.ts', import.meta.url), 'utf8')
 const universitySource = readFileSync(new URL('../src/data/universities.ts', import.meta.url), 'utf8')
 const readmeSource = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
@@ -14,7 +13,7 @@ const universityIds = new Set(
 // Each course starts with an id at four spaces and ends at the next two-space
 // object close. Nested requirement objects are kept inside that outer block.
 const starts = [...courseSource.matchAll(/^[ \t]{2}\{\r?\n[ \t]{4}id:\s*'([^']+)'/gm)]
-const courses = starts.map((match, index) => {
+const courses = starts.map((match) => {
   const start = match.index
   const close = courseSource.slice(start).match(/^  \},?[ \t]*$/m)
   if (!close || close.index === undefined) {
