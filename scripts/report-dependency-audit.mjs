@@ -1,9 +1,11 @@
 import { spawnSync } from 'node:child_process'
 
-const result = spawnSync('npm', ['audit', '--json'], {
+const runNpm = (args) => spawnSync('npm', args, {
   encoding: 'utf8',
   maxBuffer: 10 * 1024 * 1024,
 })
+
+const result = runNpm(['audit', '--json'])
 
 let report
 try {
@@ -30,7 +32,7 @@ const vulnerabilities = Object.entries(report.vulnerabilities ?? {})
 
 for (const [name, item] of vulnerabilities) {
   const fix = item.fixAvailable === true
-    ? 'fix available'
+    ? 'fix available within declared ranges'
     : item.fixAvailable === false
       ? 'no automatic fix'
       : item.fixAvailable
@@ -39,6 +41,42 @@ for (const [name, item] of vulnerabilities) {
   console.log(
     `- ${item.severity.toUpperCase()} ${name} [${item.isDirect ? 'direct' : 'transitive'}] range: ${item.range ?? 'not stated'}; ${fix}`,
   )
+
+  const advisoryDetails = (item.via ?? [])
+    .filter((entry) => typeof entry === 'object' && entry !== null)
+    .slice(0, 3)
+  for (const advisory of advisoryDetails) {
+    console.log(
+      `  Advisory: ${advisory.title ?? 'Untitled'}; ${advisory.url ?? 'URL not supplied'}`,
+    )
+  }
+
+  if (Array.isArray(item.effects) && item.effects.length > 0) {
+    console.log(`  Affects dependency paths: ${item.effects.join(', ')}`)
+  }
+}
+
+// npm documents --dry-run --json as a preview of the compatible audit fixes.
+// This reports the proposed install-tree changes without writing to package files.
+const dryRun = runNpm(['audit', 'fix', '--dry-run', '--json'])
+try {
+  const preview = JSON.parse(dryRun.stdout || '{}')
+  const added = preview.added ?? 0
+  const removed = preview.removed ?? 0
+  const changed = preview.changed ?? 0
+  const audited = preview.audited ?? preview.audit?.metadata?.dependencies?.total ?? 'unknown'
+  console.log(
+    `Read-only remediation preview: would add ${added}, remove ${removed}, change ${changed} package(s); audited ${audited}. No dependency or lockfile changes were applied.`,
+  )
+  const remaining = preview.audit?.metadata?.vulnerabilities
+  if (remaining) {
+    console.log(
+      `Preview residual advisories: ${remaining.critical ?? 0} critical, ${remaining.high ?? 0} high, ${remaining.moderate ?? 0} moderate, ${remaining.low ?? 0} low.`,
+    )
+  }
+} catch {
+  console.warn('Read-only remediation preview did not return parseable JSON.')
+  if (dryRun.stderr) console.warn(dryRun.stderr.trim().split('\n').slice(-3).join('\n'))
 }
 
 if (result.error) {
