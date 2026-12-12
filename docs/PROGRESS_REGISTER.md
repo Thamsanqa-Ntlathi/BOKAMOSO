@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Audited head before this progress-register refresh: `a7ffa047d33c4ace2ca73965043564e776990467`  
+Audited head before this progress-register refresh: `144d1c9b0a8fa22d089a78854dc3f66903feb2cc`  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
@@ -46,7 +46,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - The university course catalogue remains indicative. The canonical source-verified institution/programme/intake registry is still empty.
 
 ### Quality assurance and workflow maintenance
-- Standard data validation now runs three suites: institution directory, university course catalogue and TVET programme catalogue.
+- Standard data validation now runs three suites: institution directory (including APS method/switch-case/max/pending guards), university course catalogue and TVET programme catalogue.
 - Course validation checks unique IDs, institution references, course fields, explicit reasons for verification holds, source metadata and documentation totals.
 - TVET validation checks programme row parsing, unique IDs, campus/institution references, qualification details, provenance and intake status.
 - Upgraded validation and deployment workflows to Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`.
