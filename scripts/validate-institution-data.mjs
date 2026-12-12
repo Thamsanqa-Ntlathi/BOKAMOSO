@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 
 const universitiesSource = readFileSync(new URL('../src/data/universities.ts', import.meta.url), 'utf8')
 const tvetSource = readFileSync(new URL('../src/data/tvet.ts', import.meta.url), 'utf8')
+const coursesSource = readFileSync(new URL('../src/data/courses.ts', import.meta.url), 'utf8')
 
 const errors = []
 const provinces = [
@@ -14,7 +15,9 @@ const provinces = [
 const universities = [...universitiesSource.matchAll(/\{\s*id:\s*'([^']+)'([\s\S]*?)\n\s*\}/g)].map(([, id, body]) => {
   const name = body.match(/^\s*name:\s*'([^']+)'/m)?.[1] ?? ''
   const website = body.match(/^\s*website:\s*'([^']+)'/m)?.[1] ?? ''
-  return { id, name, website }
+  const method = body.match(/^\s*method:\s*'([^']+)'/m)?.[1] ?? ''
+  const max = Number(body.match(/^\s*max:\s*(\d+)/m)?.[1] ?? 0)
+  return { id, name, website, method, max }
 })
 const colleges = [...tvetSource.matchAll(/\{\s*name:\s*"([^"]+)",\s*province:\s*"([^"]+)"\s*\}/g)]
   .map(([, name, province]) => ({ name, province }))
@@ -33,12 +36,22 @@ checkCount('Public universities', universities, 26)
 checkCount('Public TVET colleges', colleges, 50)
 checkUnique('University IDs', universities.map(row => row.id))
 checkUnique('University names', universities.map(row => row.name))
+checkCount('Universities with an APS method configured or explicitly pending', universities.filter(row => row.method).length, 26)
+checkUnique('University APS methods', universities.map(row => row.method))
+
+const courseRecords = [...coursesSource.matchAll(/\{\s*id:\s*'([^']+)'[\s\S]*?\buni:\s*'([^']+)'/g)].map(([, id, universityId]) => ({ id, universityId }))
+checkUnique('University programme IDs', courseRecords.map(row => row.id))
+for (const course of courseRecords) {
+  if (!universities.some(university => university.id === course.universityId)) errors.push('Programme "' + course.id + '" references unknown university "' + course.universityId + '"')
+}
 checkUnique('TVET college names', colleges.map(row => row.name))
 
-for (const { id, name, website } of universities) {
+for (const { id, name, website, method, max } of universities) {
   if (!id.trim()) errors.push('University with an empty ID found')
   if (!name.trim()) errors.push(`University "${id}" has an empty name`)
   if (!/^https?:\/\//.test(website)) errors.push(`University "${name || id}" has an invalid website`)
+  if (!method.trim()) errors.push(`University "${name || id}" has no APS method or pending status`)
+  if (!Number.isFinite(max) || max <= 0) errors.push(`University "${name || id}" has an invalid APS maximum`)
 }
 
 for (const { name, province } of colleges) {
@@ -56,5 +69,6 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`)
   process.exitCode = 1
 } else {
-  console.log('Institution data validation passed: 26 unique universities, 50 unique TVET colleges, valid university websites, and all 9 provinces represented.')
+  const pendingAps = universities.filter(row => row.method === 'pending').length
+  console.log(`Institution data validation passed: 26 universities, 50 TVET colleges, ${courseRecords.length} university programme records, valid programme references, ${pendingAps} explicitly pending APS method(s), and all 9 provinces represented.`)
 }
