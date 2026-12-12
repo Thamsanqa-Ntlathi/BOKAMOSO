@@ -4,7 +4,24 @@ import type { TvetCollege } from '@/types'
 // Programme availability varies by campus and intake; confirm with each college.
 export const TVET_COLLEGES: TvetCollege[] = [
   { id: 'buffalo-city-tvet-college', name: "Buffalo City TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
-  { id: 'eastcape-midlands-tvet-college', name: "Eastcape Midlands TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
+  {
+    id: 'eastcape-midlands-tvet-college',
+    name: "Eastcape Midlands TVET College",
+    province: "Eastern Cape",
+    website: 'https://emcol.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'emcol-brickfields-road-campus', name: 'Brickfields Road Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-charles-goodyear-campus', name: 'Charles Goodyear Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-graaff-reinet-campus', name: 'Graaff-Reinet Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-grahamstown-campus', name: 'Grahamstown Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-heath-park-campus', name: 'Heath Park Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-high-street-campus', name: 'High Street Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-park-avenue-campus', name: 'Park Avenue Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-thanduxolo-campus', name: 'Thanduxolo Campus', officialSourceUrl: 'https://emcol.co.za/index.php/management/', verifiedAt: '2026-12-12' },
+      { id: 'emcol-woeke-street-campus', name: 'Woeke Street Campus', officialSourceUrl: 'https://emcol.co.za/index.php/occupational-studies/', verifiedAt: '2026-12-12' },
+    ],
+  },
   { id: 'ikhala-tvet-college', name: "Ikhala TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   { id: 'ingwe-tvet-college', name: "Ingwe TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
   { id: 'king-hintsa-tvet-college', name: "King Hintsa TVET College", province: "Eastern Cape", directoryVerification: 'unverified' },
