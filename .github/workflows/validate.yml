@@ -33,6 +33,8 @@ jobs:
         run: npm run validate:data
       - name: Test APS engine
         run: npm run test:aps
+      - name: Test course matching integrity
+        run: npm run test:matching-integrity
       - name: Lint
         run: npm run lint
       - name: Type-check and build
