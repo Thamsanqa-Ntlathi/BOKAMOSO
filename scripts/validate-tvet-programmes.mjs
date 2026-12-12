@@ -91,7 +91,7 @@ if (!gapSection) {
     .flatMap(([, names]) => names.split(';').map(name => name.trim().replace(/\.$/, '')).filter(Boolean))
   const expectedGapNames = missingDirectoryEntries.map(entry => entry.name).sort()
   const actualGapNames = listedGapNames.slice().sort()
-  if (declaredGapCount !== missingDirectoryEntries.length || listedGapNames.length !== declaredGapNames) {
+  if (declaredGapCount !== missingDirectoryEntries.length || listedGapNames.length !== declaredGapCount) {
     errors.push(`TVET inventory gap count is stale: expected ${missingDirectoryEntries.length} named colleges, heading declares ${declaredGapCount} and list contains ${listedGapNames.length}`)
   }
   if (JSON.stringify(actualGapNames) !== JSON.stringify(expectedGapNames)) {
