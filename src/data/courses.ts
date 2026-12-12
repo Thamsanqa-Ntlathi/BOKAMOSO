@@ -1,11 +1,25 @@
 import type { Course } from '@/types'
-import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './subjects'
+import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY, SUBJECTS } from './subjects'
 
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
 const pureMaths = (min: number) => ({ anyOf: MATHS_PURE, min, label: 'Mathematics' })
 const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
+
+const HOME_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-hl')).map((subject) => subject.key)
+const FIRST_ADDITIONAL_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-fal')).map((subject) => subject.key)
+const nwuLanguage = (min: number) => ({
+  anyOf: ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal'],
+  min,
+  label: 'English or Afrikaans (language of instruction)',
+})
+const nwuMathsOrTechnicalMaths = {
+  anyOf: ['maths', 'tech-maths'],
+  min: 50,
+  label: 'Mathematics or Technical Mathematics',
+  minimumBySubject: { maths: 50, 'tech-maths': 60 },
+}
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -425,16 +439,17 @@ COURSES.push(
   },
 )
 
-// ─── NWU (scale /48) ──────────────────────────────────────────────────────
+// ─── NWU (2027 prospectus: standard APS /42) ───────────────────────────────
 COURSES.push(
   {
     id: 'nwu-beng',
     uni: 'nwu',
-    name: 'BEng — all engineering programmes',
+    name: 'BEng — Engineering programmes',
     faculty: 'Engineering',
     minAps: 34,
-    requirements: [eng(50), pureMaths(60), science(60)],
+    requirements: [nwuLanguage(60), pureMaths(70), { anyOf: ['physical-sciences'], min: 70, label: 'Physical Sciences' }],
     careers: ['Chemical engineer', 'Electrical engineer', 'Mechanical engineer', 'Mining engineer'],
+    note: 'The 2027 guide sets 70% for Mathematics and Physical Sciences and 60% for English or Afrikaans. Check the chosen BEng stream for any additional selection rules.',
   },
   {
     id: 'nwu-llb',
@@ -442,44 +457,75 @@ COURSES.push(
     name: 'LLB (Law)',
     faculty: 'Law',
     minAps: 30,
-    requirements: [eng(50)],
+    requirements: [
+      { anyOf: HOME_LANGUAGES, min: 60, label: 'Home Language' },
+      { anyOf: FIRST_ADDITIONAL_LANGUAGES, min: 60, label: 'First Additional Language' },
+    ],
     careers: ['Attorney', 'Advocate', 'State prosecutor', 'Legal consultant'],
+    note: 'The 2027 entry guide requires both Home Language and First Additional Language at 60% or above.',
   },
   {
     id: 'nwu-bcom-acc',
     uni: 'nwu',
-    name: 'BCom (Accounting & Chartered Accountancy streams)',
+    name: 'BCom (Accounting)',
     faculty: 'Economic & Management Sciences',
-    minAps: 30,
-    requirements: [eng(50), maths(50)],
-    careers: ['Chartered accountant (CA) track', 'Auditor', 'Tax specialist', 'Financial controller'],
+    minAps: 24,
+    requirements: [nwuLanguage(50), pureMaths(40)],
+    careers: ['Accountant', 'Auditor', 'Tax specialist', 'Financial controller'],
+    note: '2027 baseline: Mathematics 40% and English or Afrikaans 50%. The Chartered Accountancy stream has a higher and conditional Mathematics threshold; it is not represented by this general Accounting listing.',
   },
   {
     id: 'nwu-bcom',
     uni: 'nwu',
-    name: 'BCom (General & named streams)',
+    name: 'BCom (Management Sciences)',
     faculty: 'Economic & Management Sciences',
-    minAps: 28,
-    requirements: [eng(50), maths(50)],
+    minAps: 24,
+    requirements: [nwuLanguage(50), pureMaths(40)],
     careers: ['Business analyst', 'Marketing manager', 'HR officer', 'Entrepreneur'],
+    note: 'This is a broad starting point only. Individual BCom streams have differing subject and selection rules in the 2027 prospectus.',
   },
   {
-    id: 'nwu-bsc',
+    id: 'nwu-bsc-bio',
     uni: 'nwu',
-    name: 'BSc (Natural & Mathematical Sciences)',
+    name: 'BSc (Biological Sciences)',
     faculty: 'Natural & Agricultural Sciences',
-    minAps: 28,
-    requirements: [eng(50), maths(50), { anyOf: ['physical-sciences', 'life-sciences'], min: 50, label: 'Physical or Life Sciences' }],
-    careers: ['Data scientist', 'Biochemist', 'Statistician', 'Environmental consultant'],
+    minAps: 26,
+    requirements: [nwuLanguage(50), nwuMathsOrTechnicalMaths, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    careers: ['Biologist', 'Biochemist', 'Environmental scientist', 'Research scientist'],
+    note: 'The 2027 prospectus accepts Mathematics at 50% or Technical Mathematics at 60% for the listed Biological Sciences pathway; Physical Sciences must be at least 50%. Confirm the chosen subject combination.',
+  },
+  {
+    id: 'nwu-bsc-it',
+    uni: 'nwu',
+    name: 'BSc (Information Technology)',
+    faculty: 'Natural & Agricultural Sciences',
+    minAps: 26,
+    requirements: [nwuLanguage(50), nwuMathsOrTechnicalMaths],
+    careers: ['Software developer', 'Systems analyst', 'IT consultant', 'Cybersecurity specialist'],
+    note: 'The 2027 guide accepts Mathematics at 50% or Technical Mathematics at 60% for this programme. This listing does not replace the stream-specific prospectus.',
+  },
+  {
+    id: 'nwu-bsc-maths',
+    uni: 'nwu',
+    name: 'BSc (Mathematical Sciences)',
+    faculty: 'Natural & Agricultural Sciences',
+    minAps: 26,
+    requirements: [nwuLanguage(50), pureMaths(60), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    careers: ['Statistician', 'Data scientist', 'Mathematician', 'Quantitative analyst'],
+    note: 'The 2027 guide requires Mathematics at 60% and Physical Sciences at 50% for this programme.',
   },
   {
     id: 'nwu-bed',
     uni: 'nwu',
     name: 'BEd (Senior Phase & FET)',
     faculty: 'Education',
-    minAps: 24,
-    requirements: [eng(40), maths(40)],
+    minAps: 26,
+    requirements: [
+      { anyOf: HOME_LANGUAGES, min: 50, label: 'Home Language' },
+      { anyOf: FIRST_ADDITIONAL_LANGUAGES, min: 50, label: 'First Additional Language' },
+    ],
     careers: ['High school teacher', 'Subject head', 'Education researcher'],
+    note: 'This is a broad 2027 baseline. FET teaching specialisations can require an additional school subject at a specified level.',
   },
   {
     id: 'nwu-ba',
@@ -487,11 +533,12 @@ COURSES.push(
     name: 'BA (Humanities & Social Sciences)',
     faculty: 'Humanities',
     minAps: 26,
-    requirements: [eng(50)],
+    requirements: [nwuLanguage(50)],
     careers: ['Communications specialist', 'Psychologist (via honours)', 'Sociologist', 'Language practitioner'],
+    note: 'The 2027 guide varies by BA programme and campus. Check the chosen subject combination before applying.',
   },
 )
-
+ 
 // ─── UWC (scale /65) ──────────────────────────────────────────────────────
 COURSES.push(
   {
