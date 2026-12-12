@@ -51,6 +51,7 @@ export function TvetSection() {
   const [query, setQuery] = useState('')
   const [province, setProvince] = useState('All provinces')
   const [courseSearch, setCourseSearch] = useState('')
+  const [programmeSearch, setProgrammeSearch] = useState('')
   const [expandedCollege, setExpandedCollege] = useState('')
   const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
     const matchesText = college.name.toLowerCase().includes(query.toLowerCase())
@@ -117,8 +118,19 @@ export function TvetSection() {
                   </button>
                   {expandedCollege === college.id && (
                     <div className="mt-4 space-y-4 border-t pt-4">
+                      <input
+                        type="search"
+                        value={programmeSearch}
+                        onChange={(e) => setProgrammeSearch(e.target.value)}
+                        placeholder={`Search ${college.name}'s listed programmes…`}
+                        aria-label={`Search listed programmes at ${college.name}`}
+                        className="w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
+                      />
+                      <p className="text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
+                        Showing {TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length} of {TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id).length} listed programme levels
+                      </p>
                       {college.campuses?.map((campus) => {
-                        const listings = TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id && item.campusId === campus.id)
+                        const listings = TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id && item.campusId === campus.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase()))
                         if (!listings.length) return null
                         const sources = [...new Map(listings.map((item) => [item.sourceUrl, { url: item.sourceUrl, title: item.sourceTitle }])).values()]
                         return (
@@ -148,6 +160,11 @@ export function TvetSection() {
                           </div>
                         )
                       })}
+                      {TVET_PROGRAMME_LISTINGS.filter((item) => item.institutionId === college.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length === 0 && (
+                        <p className="rounded-xl bg-white/70 p-4 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                          No listed programmes match that search. Try a different programme name, qualification type or level.
+                        </p>
+                      )}
                       <p className="rounded-lg p-3 text-xs leading-relaxed" style={{ background: 'var(--ok-sand)', color: 'var(--ok-ink-soft)' }}>
                         These are programme listings transcribed from the linked official sources. They do not confirm a current intake, available space or your eligibility. Check the college before applying.
                       </p>
