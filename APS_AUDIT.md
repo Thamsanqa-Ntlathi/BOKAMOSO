@@ -609,3 +609,24 @@ Official sources:
 - [UMP 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications)
 
 Checked: 12 December 2026.
+
+
+## UMP programme-specific scoring clarification — BEd Foundation Phase (12 December 2026)
+
+A fresh check of UMP's current official programme page confirms a qualification-specific rule that should not be generalised to the university's other degrees and diplomas:
+
+- The BEd Foundation Phase page says to use the prescribed seven NSC subjects.
+- Life Orientation's achievement rating is divided by two in this programme's APS calculation.
+- Where a learner has more than the minimum three electives, the four compulsory subjects and the three best electives are used.
+- The page publishes a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
+- Its subject table lists minimum levels for the language of teaching and learning, another recognised language, Life Orientation, and Mathematics or Mathematical Literacy. The visible table should be checked directly when encoding each individual subject condition; do not infer that meeting the APS alone is sufficient.
+- UMP states that minimum statutory entry requirements do not guarantee admission.
+
+**Implementation decision:** keep UMP's university-wide calculator disabled. This page supports a BEd Foundation Phase-specific scoring exception only. It does not establish a universal UMP Life Orientation weighting or subject-selection rule for other qualifications. The programme page is live and current at the time checked, but it does not explicitly identify itself as a 2027 prospectus; treat the programme rule as official published evidence requiring an academic-year confirmation before attaching it to a 2027 eligibility decision.
+
+Official sources:
+- [UMP — Bachelor of Education in Foundation Phase Teaching](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching)
+- [UMP — 2026 Almanac and General Rules](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US) (general NSC structure; 2026 document, not a substitute for 2027 programme rules)
+- [UMP — 2027 Online Applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications)
+
+Checked: 12 December 2026. No general UMP APS method enabled by this finding.
