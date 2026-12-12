@@ -156,6 +156,8 @@ export function computeAps(
       if (!english) res.notes.push('UWC requires English Home Language or First Additional Language.')
       if (!additionalLanguage) res.notes.push('UWC counts an additional language as a core subject in its South African APS calculator.')
       if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy to complete the UWC APS components.')
+      if (!lo) res.notes.push('Add Life Orientation to complete the UWC APS components.')
+      if (otherSubjects.length < 3) res.notes.push('Add the marks for your three other best subjects to complete the UWC APS components.')
       res.notes.push('UWC counts English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and the best three other subjects. Maths Literacy earns points in the “other subjects” column.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside UWC\'s seven specified APS subjects' })
