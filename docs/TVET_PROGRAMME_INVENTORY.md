@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 12 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,274 rows across those 12 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 13 colleges: five in Limpopo, three in Mpumalanga, one in Free State and three in Gauteng. The live TypeScript catalogue contains 1,283 rows across those 13 institutions as counted on 12 December 2026. Directory presence is not programme coverage, and the 12-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -24,7 +24,7 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
 | South West Gauteng TVET College | Campus-linked catalogue expanded | 2026 official prospectus transcribed into 143 campus-linked NC(V), NATED and occupational listings across seven campus/site IDs. The prospectus is a 2026 source; intake availability and 2027 continuation must be checked separately. |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
-| Tshwane South TVET College | Partially inventoried | Official site lists four campuses and programme faculties; it states final NATED N4 intake closed after Semester 1, 2026 and selected NC(V) programmes are being phased out |
+| Tshwane South TVET College | Initial campus-linked catalogue added | Nine listings across Process Instrumentation NC(V) L2–L4, Mechanical Engineering N4–N6, Mechanical Fitter, Retail Buyer and Welder; four official campuses mapped. NATED N4 and selected NC(V) phase-out notices apply; 2027 intake remains unconfirmed. |
 | Western TVET College (Westcol) | Partially inventoried | Official programme pages list Engineering, Business, Hospitality, IT and occupational programmes; occupational page gives entry criteria and Randfontein campus for listed trades. Current campus-by-programme and 2027 intake matrix still needs verification |
 
 ## Initial programme evidence
@@ -306,3 +306,27 @@ Official sources: [EWC programme catalogue](https://www.ewc.edu.za/programmes.ht
 The Ekurhuleni West data batch is now present in the catalogue. A final syntax audit found and removed an extra standalone comma between the last Gert Sibande entry and the first Ekurhuleni West entry. The corrected data file contains **1,131 programme-listing records across 11 of 50 public TVET colleges**. This is a direct count of the current TypeScript data array by institution ID, not an estimate. The college breakdown is Waterberg 64, Capricorn 123, Mopani South East 71, Vhembe 201, Ehlanzeni 112, Nkangala 78, Goldfields 36, Ekurhuleni East 93, Sekhukhune 56, Gert Sibande 112 and Ekurhuleni West 185.
 
 All 185 Ekurhuleni West rows remain catalogue listings only; intake availability is not confirmed. The 39 remaining colleges do not yet have programme-level catalogue coverage in this dataset. Data validation must be updated to count records dynamically rather than rely on an older fixed snapshot.
+
+
+## Tshwane South TVET College — official programme pages added (12 December 2026)
+
+The directory now records the four campuses identified on the college's official website: Atteridgeville, Centurion, Odi and Pretoria West. Nine campus-linked programme listings have been added from individual official programme pages:
+
+| Programme | Qualification / level | Campus mapping |
+|---|---|---|
+| Process Instrumentation | NC(V) L2, L3 and L4 | Pretoria West |
+| Mechanical Engineering | NATED N4, N5 and N6 | Centurion, Odi and Pretoria West |
+| Mechanical Fitter | Occupational, NQF 4 | Odi and Pretoria West |
+| Retail Buyer | Occupational, NQF 5 | Atteridgeville |
+| Welder | Occupational, NQF 4 | Centurion |
+
+Official sources: [college homepage and campus directory](https://tsc.edu.za/), [Process Instrumentation](https://tsc.edu.za/programmes/process-instrumentation-l2-l4), [Mechanical Engineering](https://tsc.edu.za/programmes/mechanical-engineering), [Mechanical Fitter](https://tsc.edu.za/programmes/mechanical-fitter), [Retail Buyer](https://tsc.edu.za/programmes/retail-buyer), and [Welder L4](https://tsc.edu.za/programmes/welder-l4).
+
+Important qualification and intake caveats:
+- The college states that the final NATED N4 intake closed after Semester 1, 2026, with no new N4 enrolments from Semester 2, 2026. Mechanical Engineering N4 remains in the source-linked catalogue because the programme page still presents an N4–N6 course structure; the N4 record must not be interpreted as an available new intake. Existing progression to N5/N6 is a separate matter.
+- The college also states that selected NC(V) programmes are being phased out. Process Instrumentation is not identified in the phase-out list on the homepage notice, but future intake must still be confirmed.
+- The Welder page describes planned 2027 cohorts; this catalogue record does not establish that applications are currently open or that a seat is available.
+- Mechanical Fitter and Retail Buyer pages describe 2026 intakes. Those dates are historical, not proof of 2027 delivery.
+- Programme pages publish entry requirements separately. Mechanical Fitter states Grade 9 with Mathematics and Physical Science; Retail Buyer states an NQF Level 4 qualification with business-operations experience; Process Instrumentation states Grade 9; Welder states NQF Level 1 or equivalent with Mathematics and Natural Science at NQF Level 1; Mechanical Engineering states Grade 12 with Mathematics and Physical Sciences or NC(V) Level 4. These are programme-specific rules and must not be converted into a college-wide APS calculation.
+
+**Status:** Four campus identities verified and nine official programme listings added. Intake availability remains unconfirmed; the catalogue is a discovery and evidence layer, not an application guarantee.
