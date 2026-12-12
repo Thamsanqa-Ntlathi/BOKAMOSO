@@ -52,7 +52,7 @@ npm ci
 npm run dev
 ```
 
-Validate university, course and TVET registry consistency and review dependency advisories in the pull-request checks:
+Validate university, course and TVET registry consistency, review dependency advisories in the pull-request checks, and keep the TypeScript ESLint toolchain on a patched release:
 
 \`\`\`bash
 npm run validate:data
