@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `eaed5794d1c0176e6a6a35a1747cda7b414fddb9`  
+Audited commit at this register update: `5fed38129fe33daf5364927ea7992f5f2152cca8`  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -114,3 +114,10 @@ Do not label the project “finished” while verified programme coverage is inc
 The official UMP programme page was rechecked and its qualification-specific scoring rule was documented in `APS_AUDIT.md`: seven prescribed NSC subjects, Life Orientation points halved, and the four compulsory subjects plus best three electives where more electives are taken. The published minimum is APS 26 with Mathematics or 27 with Mathematical Literacy. This evidence is specific to BEd Foundation Phase and does not resolve UMP's university-wide APS method. The programme page does not explicitly identify itself as a 2027 prospectus, so a 2027 intake-specific eligibility claim remains gated pending confirmation.
 
 The completion-register occupational count was reconciled from 173 to 177 so that the published category totals sum to the 1,805-record catalogue (984 NC(V) + 644 NATED + 177 occupational). No intake is implied by catalogue inclusion.
+
+
+## APS engine safety correction — MUT (12 December 2026)
+
+Code review found a dormant MUT calculator branch that assumed Life Orientation exclusion and calculated a best-five total. That was not supported as a university-wide rule by the current official admissions evidence. The branch has been changed to return a pending/incomplete result and explain why no general score is shown. This aligns executable behaviour with the institution directory and APS audit. MUT's Office Management & Technology page has a programme-specific LO exclusion; it must not be generalized to all MUT programmes.
+
+Validation is pending the GitHub Actions run for the latest branch commit. This is a code-level correctness improvement; it does not add programme records or enable MUT scoring.
