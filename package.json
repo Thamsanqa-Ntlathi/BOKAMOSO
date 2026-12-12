@@ -15,7 +15,8 @@
     "validate:courses": "node scripts/validate-course-catalogue.mjs",
     "test:aps": "node --test scripts/test-aps-engine.mjs",
     "audit:deps": "node scripts/report-dependency-audit.mjs",
-    "test:matching-integrity": "node --test scripts/test-matching-integrity.mjs"
+    "test:matching-integrity": "node --test scripts/test-matching-integrity.mjs",
+    "test:application-workflow": "node --test scripts/test-application-workflow.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
