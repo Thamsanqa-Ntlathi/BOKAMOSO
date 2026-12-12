@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 18 colleges. The live TypeScript catalogue contains 1,561 source-linked listings across 18 institutions after the Tshwane North expansion on 12 December 2026. Directory presence is not programme coverage, and the 18-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 19 colleges. The live TypeScript catalogue contains 1,648 source-linked listings across 19 institutions after the Eastcape Midlands expansion on 12 December 2026. Directory presence is not programme coverage, and the 19-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -19,6 +19,7 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
 | Central Johannesburg TVET College | Partially inventoried | Official course page lists NATED programmes and named campuses; official About page confirms NC(V), NATED and SETA skills programmes. Campus-count wording on About page is internally inconsistent; use named campus/programme allocations rather than a hard-coded count |
+| Eastcape Midlands TVET College | Campus-linked catalogue expanded | 87 listings across eight named campuses: 36 NC(V) level/campus rows from the 2026 official engineering and business brochures, plus 51 NATED/Report 191 level/campus rows. The official 2026 business brochure states N4 new enrolment ends Semester 2, 2026 and final returning N5 enrolment ends Semester 1, 2027; NATED rows are visibly flagged as legacy teach-out information. All intakes remain unconfirmed. |
 | Ekurhuleni East TVET College | Expanded campus-linked catalogue | Current official pages support detailed NC(V) and Report 191 listings at Benoni, Springs, Daveyton, Kwa-Thema and Brakpan; campus allocation and published levels are retained separately. 2027 intake availability remains unconfirmed |
 | Ekurhuleni West TVET College | Campus-linked catalogue expanded | Official programmes page lists NC(V) and NATED courses with campus allocations; 185 records across six campuses. Confirm 2027 intake availability and current programme transition status. |
 | Ehlanzeni TVET College | Campus-linked catalogue expanded | Current official campus pages identify programme mixes at seven campuses; the new Report 191 rows distinguish published N-level ranges from listings where the source does not state a level. 2027 intake availability remains unconfirmed |
@@ -30,6 +31,26 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Gert Sibande TVET College | Campus-linked catalogue reconciled | 112 records across six campuses and Skills Academy; campus pages support the campus/programme matrix. Historical prospectus wording is retained only where live campus evidence is incomplete; intake remains unconfirmed. |
 | Goldfields TVET College | Initial campus-linked catalogue | 36 records: 30 NC(V) across Welkom and Tosa, plus six Tosa NATED rows. Skills and Innovation Centre and Meloding are not assigned programme rows without sufficient campus-specific evidence. Intake remains unconfirmed. |
 | Nkangala TVET College | Campus-linked catalogue expanded | 114 records, including 36 occupational listings added across CN Mahlangu, Middelburg and Witbank. Campus pages support named offerings and levels; no intake is confirmed. |
+
+## Eastcape Midlands TVET College — 2026 source-linked catalogue addition (12 December 2026)
+
+**Institution and campus evidence:** The official college management directory names Brickfields Road, Charles Goodyear, Graaff-Reinet, Grahamstown, Heath Park, High Street, Park Avenue and Thanduxolo campuses. The official Occupational Studies page additionally identifies Woeke Street as a programme delivery campus. The DHET Eastern Cape directory independently lists Eastcape Midlands TVET College as a public college. These nine named sites are represented separately; the central office is not counted as a delivery campus.
+
+**NC(V) records — 36 rows:** The 2026 official engineering brochure maps Information Technology and Computer Science, Electrical Infrastructure Construction and Programming and Robotics to Park Avenue, and Engineering and Related Design to Charles Goodyear. The 2026 official business brochure maps Marketing to High Street; Office Administration and Safety in Society to Graaff-Reinet; Tourism and Finance, Economics and Accounting to High Street and Grahamstown; and Hospitality to Grahamstown. Each programme/campus combination is represented at Levels 2, 3 and 4. The catalogue follows the published campus matrices rather than assuming all programmes are available at all campuses.
+
+**NATED / Report 191 records — 51 rows:** The 2026 engineering brochure maps Mechanical Engineering to Charles Goodyear; Electrical / Electronic Engineering to Park Avenue and Woeke Street; and Civil Engineering to Charles Goodyear and Woeke Street. The 2026 business brochure maps Management Assistant to Heath Park, Graaff-Reinet and Grahamstown; Marketing Management to Heath Park; Financial Management to Grahamstown and Heath Park; Business Management to Grahamstown, Thanduxolo and Heath Park; Human Resource Management to Graaff-Reinet and Thanduxolo; and Legal Secretary to Thanduxolo. Each published programme/campus combination is represented at N4, N5 and N6.
+
+**Critical lifecycle caveat:** The official 2026 business brochure states that the final date for new NATED N4 enrolment is Semester 2, 2026 and the final date for returning N5 enrolment is Semester 1, 2027. BOKAMOSO now displays this caveat beside every EMC NATED row. These are legacy/teach-out catalogue records, not invitations for new enrolment. N6 continuation and individual campus arrangements must be confirmed directly with EMC. The brochure also contains a notice that some NC(V) programmes will be phased out with no new Level 2 enrolments in 2027; the extracted notice does not unambiguously identify every affected programme, so no programme-specific phase-out claim is inferred here.
+
+**Limitations:** The source brochures are 2026 publications. They establish published programme/campus matrices but do not prove 2027 intake, available seats, current fees or individual learner eligibility. All 87 rows retain `intakeStatus: 'not_confirmed'`. Occupational offerings were not added in this batch because programme-level NQF levels were not consistently verified for every campus listing; they should be added only after qualification-specific evidence is captured.
+
+Official sources:
+- College: https://emcol.co.za/
+- DHET Eastern Cape public-college directory: https://www.dhet.gov.za/SitePages/EC.aspx
+- Campus/management directory: https://emcol.co.za/index.php/management/
+- Occupational campus matrix: https://emcol.co.za/index.php/occupational-studies/
+- 2026 Engineering brochure: https://emcol.co.za/wp-content/uploads/2026/05/Booklet-Brochure-Engineering-2026-A3-Website-.pdf
+- 2026 Business brochure: https://emcol.co.za/wp-content/uploads/2026/05/Booklet-Brochure-Business-2026-A4-Website.pdf
 
 ## Initial programme evidence
 
