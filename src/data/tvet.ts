@@ -583,7 +583,20 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'esayidi-clydesdale-campus', name: 'Clydesdale Campus', officialSourceUrl: 'https://esayiditvet.co.za/clydesdale-campus/', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'majuba-tvet-college', name: "Majuba TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
+  {
+    id: 'majuba-tvet-college',
+    name: "Majuba TVET College",
+    province: "KwaZulu-Natal",
+    website: 'https://www.majuba.edu.za/',
+    directoryVerification: 'needs_review',
+    campuses: [
+      { id: 'majuba-mtc-campus', name: 'Majuba Technology Centre', officialSourceUrl: 'https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf', verifiedAt: '2026-12-12' },
+      { id: 'majuba-newcastle-technology-campus', name: 'Newcastle Technology Centre', officialSourceUrl: 'https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf', verifiedAt: '2026-12-12' },
+      { id: 'majuba-it-business-campus', name: 'IT and Business Campus', officialSourceUrl: 'https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf', verifiedAt: '2026-12-12' },
+      { id: 'majuba-dundee-technology-campus', name: 'Dundee Technology Centre', officialSourceUrl: 'https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf', verifiedAt: '2026-12-12' },
+      { id: 'majuba-centre-people-development-campus', name: 'Centre for People Development', officialSourceUrl: 'https://www.majuba.edu.za/wp-content/uploads/2023/06/Prospectus-Pre-pressed-Version.pdf', verifiedAt: '2026-12-12' }
+    ],
+  },
   { id: 'mnambithi-tvet-college', name: "Mnambithi TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'mthashana-tvet-college', name: "Mthashana TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'thekwini-tvet-college', name: "Thekwini TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
