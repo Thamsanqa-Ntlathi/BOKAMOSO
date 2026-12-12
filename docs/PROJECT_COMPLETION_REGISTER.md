@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `72a0b465655da48290698e5ace4c285457c87aed`  
+Audited commit at this register update: `eaed5794d1c0176e6a6a35a1747cda7b414fddb9`  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -19,7 +19,7 @@ Counts were recalculated from the TypeScript data files on the audited developme
 | TVET programme listings | 1,805 across 23 colleges | Source-linked catalogue; 27 colleges still have no programme-level rows |
 | TVET NC(V) listings | 984 | Published programme records; intake unconfirmed |
 | TVET NATED listings | 644 | Published programme records; lifecycle/phase-out caveats apply where recorded |
-| TVET occupational listings | 173 | Published programme records with source-backed level/campus detail |
+| TVET occupational listings | 177 | Published programme records with source-backed level/campus detail |
 | Verified application schemas | 0 | No authoritative programme/intake application schemas populated |
 | Portal submission integrations | 0 | Not implemented |
 
@@ -107,3 +107,10 @@ The requested scope—verified programme requirements across 26 universities and
 ## Release gate
 
 Do not label the project “finished” while verified programme coverage is incomplete, the exact application schema registry is empty, portal integrations are absent, or the release branch has not been tested and deployed.
+
+
+## Verification update — UMP BEd Foundation Phase (12 December 2026)
+
+The official UMP programme page was rechecked and its qualification-specific scoring rule was documented in `APS_AUDIT.md`: seven prescribed NSC subjects, Life Orientation points halved, and the four compulsory subjects plus best three electives where more electives are taken. The published minimum is APS 26 with Mathematics or 27 with Mathematical Literacy. This evidence is specific to BEd Foundation Phase and does not resolve UMP's university-wide APS method. The programme page does not explicitly identify itself as a 2027 prospectus, so a 2027 intake-specific eligibility claim remains gated pending confirmation.
+
+The completion-register occupational count was reconciled from 173 to 177 so that the published category totals sum to the 1,805-record catalogue (984 NC(V) + 644 NATED + 177 occupational). No intake is implied by catalogue inclusion.
