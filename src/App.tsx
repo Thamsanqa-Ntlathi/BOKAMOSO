@@ -15,7 +15,13 @@ export default function App() {
   const [selected, setSelected] = useState<string[]>(DEFAULT_SELECTED)
   const [wizardInstance, setWizardInstance] = useState(0)
   const [chatOpen, setChatOpen] = useState(false)
+  const [chatSession, setChatSession] = useState(0)
   const [showResults, setShowResults] = useState(false)
+
+  const openChat = () => {
+    setChatSession((current) => current + 1)
+    setChatOpen(true)
+  }
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
@@ -36,7 +42,7 @@ export default function App() {
         </span>
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setChatOpen(true)}
+            onClick={openChat}
             className="cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/60"
             style={{ borderColor: 'rgba(0,0,0,0.15)', color: 'var(--ok-ink)' }}
           >
@@ -61,7 +67,7 @@ export default function App() {
 
       <Hero
         onStart={() => scrollTo('wizard')}
-        onChat={() => setChatOpen(true)}
+        onChat={openChat}
         hasResults={showResults}
       />
       <Marquee />
@@ -74,12 +80,12 @@ export default function App() {
         setSelected={setSelected}
         onComplete={finishWizard}
       />
-      {showResults && <Results profile={profile} selected={selected} onChat={() => setChatOpen(true)} onEdit={() => scrollTo('wizard')} />}
+      {showResults && <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => scrollTo('wizard')} />}
       <TvetSection />
-      <Footer onChat={() => setChatOpen(true)} />
+      <Footer onChat={openChat} />
 
       <ChatDrawer
-        key={wizardInstance}
+        key={`${wizardInstance}-${chatSession}`}
         open={chatOpen}
         onClose={() => setChatOpen(false)}
         profile={profile}
