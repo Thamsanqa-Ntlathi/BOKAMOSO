@@ -1,12 +1,28 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import type { TvetProgrammeListing } from '@/types'
 import { TVET_COLLEGES } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
+
+const PROGRAMME_COLLEGE_IDS = new Set([
+  'waterberg-tvet-college', 'capricorn-tvet-college', 'mopani-south-east-tvet-college',
+  'vhembe-tvet-college', 'ehlanzeni-tvet-college', 'nkangala-tvet-college',
+  'goldfields-tvet-college', 'ekurhuleni-east-tvet-college', 'sekhukhune-tvet-college',
+  'gert-sibande-tvet-college', 'ekurhuleni-west-tvet-college',
+  'south-west-gauteng-tvet-college', 'tshwane-south-tvet-college',
+  'central-johannesburg-tvet-college', 'college-of-cape-town', 'northlink-tvet-college', 'sedibeng-tvet-college',
+  'eastcape-midlands-tvet-college',
+  'buffalo-city-tvet-college',
+  'king-hintsa-tvet-college',
+  'ikhala-tvet-college',
+  'maluti-tvet-college',
+  'flavius-mareka-tvet-college',
+])
 
 const HOW_STEPS = [
   {
     n: '01',
     title: 'Enter your marks once',
-    body: 'Your subjects and percentages — from your final Grade 11 or matric report. Grade 11 results are what universities use for provisional offers.',
+    body: 'Your subjects and percentages from your latest school report or matric results. Some institutions consider Grade 11 results for provisional assessment, but this differs by institution and programme.',
     tint: 'var(--ok-green)',
   },
   {
@@ -18,7 +34,7 @@ const HOW_STEPS = [
   {
     n: '03',
     title: 'See courses & careers',
-    body: 'Every course you meet, every course within reach, what’s missing for the rest — and the careers each qualification leads to. Then let the guide help you plan.',
+    body: 'Explore the courses currently in the catalogue, compare published subject and APS requirements where verified, and see which details still need checking. Then use the Guide to plan your next steps.',
     tint: 'var(--ok-indigo)',
   },
 ]
@@ -50,6 +66,52 @@ export function TvetSection() {
   const [query, setQuery] = useState('')
   const [province, setProvince] = useState('All provinces')
   const [courseSearch, setCourseSearch] = useState('')
+  const [programmeSearch, setProgrammeSearch] = useState('')
+  const [expandedCollege, setExpandedCollege] = useState('')
+  const [programmeListings, setProgrammeListings] = useState<TvetProgrammeListing[] | null>(null)
+  const [loadedProgrammeCollege, setLoadedProgrammeCollege] = useState('')
+  const [programmeLoading, setProgrammeLoading] = useState(false)
+  const [programmeLoadError, setProgrammeLoadError] = useState(false)
+  const programmeRequest = useRef(0)
+  const programmeChunkLoaders = import.meta.glob<{ default: TvetProgrammeListing[] }>('../data/generated/tvet/*.json')
+
+  const toggleCollege = (collegeId: string) => {
+    if (expandedCollege === collegeId) {
+      programmeRequest.current += 1
+      setExpandedCollege('')
+      setProgrammeLoading(false)
+      return
+    }
+
+    setExpandedCollege(collegeId)
+    setProgrammeListings(null)
+    setLoadedProgrammeCollege('')
+    setProgrammeLoading(true)
+    setProgrammeLoadError(false)
+    const requestId = ++programmeRequest.current
+    const chunkPath = `../data/generated/tvet/${collegeId}.json`
+    const loadProgrammeChunk = programmeChunkLoaders[chunkPath]
+
+    if (!loadProgrammeChunk) {
+      setProgrammeLoading(false)
+      setProgrammeLoadError(true)
+      return
+    }
+
+    void loadProgrammeChunk()
+      .then((module) => {
+        if (programmeRequest.current === requestId) {
+          setProgrammeListings(module.default)
+          setLoadedProgrammeCollege(collegeId)
+        }
+      })
+      .catch(() => {
+        if (programmeRequest.current === requestId) setProgrammeLoadError(true)
+      })
+      .finally(() => {
+        if (programmeRequest.current === requestId) setProgrammeLoading(false)
+      })
+  }
   const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
     const matchesText = college.name.toLowerCase().includes(query.toLowerCase())
     const matchesProvince = province === 'All provinces' || college.province === province
@@ -102,6 +164,79 @@ export function TvetSection() {
               <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                 Check the official prospectus for NC(V), NATED or occupational programmes offered at each campus.
               </p>
+              {PROGRAMME_COLLEGE_IDS.has(college.id) && (
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    aria-expanded={expandedCollege === college.id}
+                    onClick={() => toggleCollege(college.id)}
+                    className="rounded-full px-4 py-2 text-xs font-semibold text-white"
+                    style={{ background: 'var(--ok-teal-deep)' }}
+                  >
+                    {expandedCollege === college.id ? 'Hide programme list' : loadedProgrammeCollege === college.id && programmeListings ? `View ${programmeListings.length} listed programme levels` : 'View listed programmes'}
+                  </button>
+                  {expandedCollege === college.id && (
+                    <div className="mt-4 space-y-4 border-t pt-4">
+                      {programmeLoading && <p className="text-xs" role="status">Loading the verified programme catalogue…</p>}
+                      {programmeLoadError && <p className="text-xs" role="alert">The programme catalogue could not be loaded. Please try opening this college again.</p>}
+                      {loadedProgrammeCollege === college.id && programmeListings && (<>
+                      <input
+                        type="search"
+                        value={programmeSearch}
+                        onChange={(e) => setProgrammeSearch(e.target.value)}
+                        placeholder={`Search ${college.name}'s listed programmes…`}
+                        aria-label={`Search listed programmes at ${college.name}`}
+                        className="w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
+                      />
+                      <p className="text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
+                        Showing {programmeListings.filter((item) => `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length} of {programmeListings.length} listed programme levels
+                      </p>
+                      {college.campuses?.map((campus) => {
+                        const listings = programmeListings.filter((item) => item.campusId === campus.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase()))
+                        if (!listings.length) return null
+                        const sources = [...new Map(listings.map((item) => [item.sourceUrl, { url: item.sourceUrl, title: item.sourceTitle }])).values()]
+                        return (
+                          <div key={campus.id}>
+                            <h4 className="text-sm font-semibold">{campus.name}</h4>
+                            <ul className="mt-2 space-y-1">
+                              {listings.map((item) => (
+                                <li key={item.id} className="text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                                  {item.officialTitle} — {item.level} ({item.qualificationType}){item.availabilityNote && (
+                                    <span className="block text-[11px]" style={{ color: 'var(--ok-amber)' }}>{item.availabilityNote}</span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                              {sources.map((source) => (
+                                <a
+                                  key={source.url}
+                                  href={source.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-xs font-semibold underline"
+                                  style={{ color: 'var(--ok-teal-deep)' }}
+                                >
+                                  {source.title}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        )
+                      })}
+                      {programmeListings.filter((item) => `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length === 0 && (
+                        <p className="rounded-xl bg-white/70 p-4 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                          No listed programmes match that search. Try a different programme name, qualification type or level.
+                        </p>
+                      )}
+                      </>)}
+                      <p className="rounded-lg p-3 text-xs leading-relaxed" style={{ background: 'var(--ok-sand)', color: 'var(--ok-ink-soft)' }}>
+                        These are programme listings transcribed from the linked official sources. They do not confirm a current intake, available space or your eligibility. Check the college before applying.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
             </article>
           ))}
           {colleges.length === 0 && (
