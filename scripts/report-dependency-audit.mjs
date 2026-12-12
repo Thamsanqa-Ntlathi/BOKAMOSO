@@ -57,26 +57,64 @@ for (const [name, item] of vulnerabilities) {
 }
 
 // npm documents --dry-run --json as a preview of the compatible audit fixes.
-// This reports the proposed install-tree changes without writing to package files.
+// npm prints a human-readable change list before its JSON payload, so extract
+// the first complete JSON object rather than parsing the entire stdout string.
 const dryRun = runNpm(['audit', 'fix', '--dry-run', '--json'])
+const extractJsonObject = (output) => {
+  const start = output.indexOf('{')
+  if (start < 0) return undefined
+
+  let depth = 0
+  let inString = false
+  let escaped = false
+  for (let index = start; index < output.length; index += 1) {
+    const character = output[index]
+    if (inString) {
+      if (escaped) escaped = false
+      else if (character === '\\\\') escaped = true
+      else if (character === '"') inString = false
+      continue
+    }
+    if (character === '"') inString = true
+    else if (character === '{') depth += 1
+    else if (character === '}') {
+      depth -= 1
+      if (depth === 0) return output.slice(start, index + 1)
+    }
+  }
+  return undefined
+}
+
 try {
-  const preview = JSON.parse(dryRun.stdout || '{}')
-  const added = preview.added ?? 0
-  const removed = preview.removed ?? 0
-  const changed = preview.changed ?? 0
-  const audited = preview.audited ?? preview.audit?.metadata?.dependencies?.total ?? 'unknown'
+  const json = extractJsonObject(dryRun.stdout ?? '')
+  if (!json) throw new Error('No JSON object found in npm dry-run output.')
+  const preview = JSON.parse(json)
+  const additions = preview.add ?? []
+  const changes = preview.change ?? []
+  const removals = preview.remove ?? []
+  const added = preview.added ?? additions.length
+  const changed = preview.changed ?? changes.length
+  const removed = preview.removed ?? removals.length
+  const audited = preview.audited ?? 'unknown'
   console.log(
     `Read-only remediation preview: would add ${added}, remove ${removed}, change ${changed} package(s); audited ${audited}. No dependency or lockfile changes were applied.`,
   )
-  const remaining = preview.audit?.metadata?.vulnerabilities
-  if (remaining) {
-    console.log(
-      `Preview residual advisories: ${remaining.critical ?? 0} critical, ${remaining.high ?? 0} high, ${remaining.moderate ?? 0} moderate, ${remaining.low ?? 0} low.`,
-    )
+
+  for (const item of changes) {
+    const name = item.from?.name ?? item.to?.name ?? 'unknown'
+    const before = item.from?.version ?? 'unknown'
+    const after = item.to?.version ?? 'unknown'
+    console.log(`  Change preview: ${name} ${before} => ${after}`)
   }
-} catch {
-  console.warn('Read-only remediation preview did not return parseable JSON.')
-  const stdoutPreview = dryRun.stdout?.trim().slice(0, 2000)
+  for (const item of additions) {
+    console.log(`  Add preview: ${item.name ?? 'unknown'}@${item.version ?? 'unknown'}`)
+  }
+  for (const item of removals) {
+    console.log(`  Remove preview: ${item.name ?? 'unknown'}@${item.version ?? 'unknown'}`)
+  }
+} catch (error) {
+  console.warn(`Read-only remediation preview could not be parsed: ${error.message}`)
+  const stdoutPreview = dryRun.stdout?.trim().slice(0, 1000)
   const stderrPreview = dryRun.stderr?.trim().split('\n').slice(-5).join('\n')
   if (stdoutPreview) console.warn(`Dry-run stdout preview: ${stdoutPreview}`)
   if (stderrPreview) console.warn(`Dry-run stderr preview: ${stderrPreview}`)
