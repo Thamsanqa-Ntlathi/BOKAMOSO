@@ -59,6 +59,22 @@ for (const match of programmeSource.matchAll(/^[ \t]*\{\r?\n(?=[ \t]*"id"\s*:)[\
 const rows = [...multilineRows, ...compactRows, ...multilineJsonRows]
 const declaredRowCount = [...programmeSource.matchAll(/\bid:\s*["'][^"']+["']|"id"\s*:\s*"[^"]+"/g)].length
 
+// Keep public coverage claims in sync with the catalogue that this validator parses.
+const readmeSource = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+const inventorySource = readFileSync(new URL('../docs/TVET_PROGRAMME_INVENTORY.md', import.meta.url), 'utf8')
+const catalogueCollegeCount = new Set(rows.map(row => row.institutionId)).size
+const readmeCoverage = readmeSource.match(/\|\s*TVET programme catalogue\s*\|\s*([\d,]+) source-linked listings across (\d+) colleges\s*\|/)
+const inventoryCoverage = inventorySource.match(/contains ([\d,]+) source-linked listings across (\d+) institutions/)
+const numeric = value => Number(value.replace(/,/g, ''))
+if (!readmeCoverage) errors.push('README is missing the machine-checkable TVET catalogue coverage row')
+else if (numeric(readmeCoverage[1]) !== rows.length || Number(readmeCoverage[2]) !== catalogueCollegeCount) {
+  errors.push(`README TVET coverage is stale: expected ${rows.length} listings across ${catalogueCollegeCount} colleges`)
+}
+if (!inventoryCoverage) errors.push('TVET inventory is missing the machine-checkable coverage summary')
+else if (numeric(inventoryCoverage[1]) !== rows.length || Number(inventoryCoverage[2]) !== catalogueCollegeCount) {
+  errors.push(`TVET inventory coverage is stale: expected ${rows.length} listings across ${catalogueCollegeCount} colleges`)
+}
+
 const unique = values => new Set(values).size === values.length
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
 const validLevel = row => row.qualificationType === 'NCV'
