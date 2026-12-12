@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `144d1c9b0a8fa22d089a78854dc3f66903feb2cc`  
+Audited commit at this register update: `9fb9a2ae1d52ccd5875303811d83eee6142e73aa`  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -63,7 +63,7 @@ The 102-record university course catalogue is separate from the canonical source
 - The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 24 lazy chunks for the 1,830-row catalogue.
 
 - Flavius Mareka adds 25 NC(V) programme/level/campus rows. The college has three active campuses; the Sasolburg campus contains separate Business and Engineering sites. Programme allocation discrepancies are documented rather than inferred. All intake states remain unconfirmed.
-- Production build run #521 reports a 411.24 kB main JS bundle (112.35 kB gzip), a 15.22 kB Flavius chunk (1.43 kB gzip), and an 88.27 kB largest college chunk (Vhembe, 2.81 kB gzip).
+- Production build run #526 reports a 411.24 kB main JS bundle (112.35 kB gzip), a 15.22 kB Flavius chunk (1.43 kB gzip), and an 88.27 kB largest college chunk (Vhembe, 2.81 kB gzip).
 - Latest fully successful national-data/lint/type-check/build workflow at the time of this register refresh: pending the post-Flavius CI run. The preceding green run #507 validated 26 universities, 50 TVET colleges, 102 university course records across 11 universities (29 explicitly held incomplete), and 1,805 TVET listings across 23 colleges.
 - Production build #483 reported a 407.31 kB main JS bundle (111.50 kB gzip); the largest individual TVET chunk was Vhembe at 88.27 kB (2.81 kB gzip). The previous single TVET data chunk was 778.13 kB.
 - APS calculators withhold scoring for unresolved general methods. The institution-data validator now checks the allowed APS method set, confirms every configured method has a matching computeAps switch case, and enforces that intentionally pending MUT/UMP methods have `max: 0` and clear disabled/pending explanations. MUT's best-five subject aggregate and 8-point matrix are confirmed on its current official page, but universal subject-pool/LO treatment is not clear enough for a general calculator. Two MUT Management Sciences programme discovery records (Office Management & Technology and Public Administration) are now included with official programme source links; both remain held incomplete and do not calculate MUT APS. UMP's 2026 Almanac confirms the prescribed seven-subject structure; LO is halved on the official BEd Foundation Phase page only. Both general calculators remain pending.
