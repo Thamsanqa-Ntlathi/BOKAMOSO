@@ -1,4 +1,4 @@
-import type { TvetCollege } from '@/types'
+import type { TvetCollege, TvetProgramme } from '@/types'
 
 // Public TVET college directory, based on DHET/NSFAS public-college listings.
 // Programme availability varies by campus and intake; confirm with each college.
@@ -54,3 +54,260 @@ export const TVET_COLLEGES: TvetCollege[] = [
   { name: "Umgungundlovu TVET College", province: "KwaZulu-Natal" },
   { name: "Umfolozi TVET College", province: "KwaZulu-Natal" }
 ]
+
+/**
+ * DHET's published 2026 list of occupational qualifications and participating
+ * public TVET colleges. This is a dated provider list, not a promise that a
+ * programme is open at every campus or in the next intake.
+ */
+export const TVET_SOURCE_URL =
+  'https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf'
+
+const trade = (id: string, name: string, saqaId: string, programmeCode: string, colleges: string[]) => ({
+  id, name: `Occupational Certificate: ${name}`, saqaId, programmeCode,
+  field: 'Engineering & trades', nsfasAllowances: 'No' as const, colleges,
+  sourceSection: 'DHET occupational qualifications' as const, sourceYear: 2026 as const,
+})
+
+const supported = (id: string, name: string, saqaId: string, programmeCode: string, field: string, nsfasAllowances: 'Yes' | 'No', colleges: string[], nqfLevel?: number) => ({
+  id, name, saqaId, programmeCode, field, nsfasAllowances, colleges, nqfLevel,
+  sourceSection: 'DHET occupational qualifications' as const, sourceYear: 2026 as const,
+})
+
+export const TVET_PROGRAMMES: TvetProgramme[] = [
+  trade('bricklayer', 'Bricklayer', '93627', '60420001', [
+    'Vuselela TVET College', 'Northern Cape Urban TVET College', 'South Cape TVET College',
+    'Northlink TVET College', 'Gert Sibande TVET College', 'Motheo TVET College',
+    'Tshwane South TVET College', 'Maluti TVET College', 'College of Cape Town',
+    'Eastcape Midlands TVET College', 'Ingwe TVET College', 'Majuba TVET College',
+    'Elangeni TVET College', 'Letaba TVET College', 'Vhembe TVET College',
+    'Boland TVET College', 'Nkangala TVET College', 'Coastal KZN TVET College',
+    'Esayidi TVET College',
+  ]),
+  trade('electrician', 'Electrician', '91761', '60420002', [
+    'Flavius Mareka TVET College', 'False Bay TVET College', 'Sekhukhune TVET College',
+    'Motheo TVET College', 'Orbit TVET College', 'Tshwane South TVET College',
+    'Northlink TVET College', 'Gert Sibande TVET College', 'South West Gauteng TVET College',
+    'Northern Cape Rural TVET College',
+  ]),
+  trade('millwright', 'Millwright', '97585', '60420003', [
+    'Elangeni TVET College', 'Ekurhuleni West TVET College', 'Ekurhuleni East TVET College',
+    'Port Elizabeth TVET College', 'Eastcape Midlands TVET College', 'Goldfields TVET College',
+    'Capricorn TVET College', 'Umgungundlovu TVET College', 'Vhembe TVET College',
+    'Vuselela TVET College', 'College of Cape Town', 'Tshwane North TVET College',
+    'Sedibeng TVET College', 'Western TVET College', 'Mthashana TVET College',
+    'Umfolozi TVET College', 'Ingwe TVET College', 'Boland TVET College',
+    'Nkangala TVET College', 'Coastal KZN TVET College', 'Esayidi TVET College',
+    'South Cape TVET College', 'Ehlanzeni TVET College', 'Maluti TVET College',
+    'Tshwane South TVET College', 'Gert Sibande TVET College', 'Majuba TVET College',
+    'Northlink TVET College', 'False Bay TVET College',
+  ]),
+  trade('boilermaker', 'Boilermaker', '93626', '60420004', [
+    'Majuba TVET College', 'Umfolozi TVET College', 'Northlink TVET College',
+    'Ekurhuleni East TVET College', 'Tshwane South TVET College', 'West Coast TVET College',
+    'Lephalale TVET College', 'Goldfields TVET College',
+  ]),
+  trade('rigger', 'Rigger', '102856', '60420005', [
+    'Motheo TVET College', 'Vuselela TVET College', 'Ekurhuleni West TVET College',
+    'Sedibeng TVET College', 'False Bay TVET College', 'Nkangala TVET College',
+    'Flavius Mareka TVET College', 'Coastal KZN TVET College', 'South Cape TVET College',
+    'Umfolozi TVET College',
+  ]),
+  trade('pipe-fitter', 'Pipe Fitter', '99255', '60420006', [
+    'West Coast TVET College', 'Mopani South East TVET College',
+  ]),
+  trade('plumber', 'Plumber', '91782', '60420007', [
+    'Flavius Mareka TVET College', 'College of Cape Town', 'Goldfields TVET College',
+    'Motheo TVET College', 'Tshwane South TVET College', 'Majuba TVET College',
+    'Umgungundlovu TVET College', 'Gert Sibande TVET College',
+    'Northern Cape Urban TVET College', 'Central Johannesburg TVET College',
+    'Tshwane North TVET College', 'Northlink TVET College', 'Vhembe TVET College',
+    'Nkangala TVET College', 'Coastal KZN TVET College', 'Esayidi TVET College',
+    'Port Elizabeth TVET College',
+  ]),
+  trade('diesel-mechanic', 'Diesel Mechanic', '97592', '60420008', [
+    'Orbit TVET College', 'Tshwane South TVET College', 'Mopani South East TVET College',
+    'College of Cape Town', 'Sekhukhune TVET College', 'Northlink TVET College',
+    'Majuba TVET College', 'Umgungundlovu TVET College', 'Waterberg TVET College',
+    'Boland TVET College', 'Coastal KZN TVET College', 'Esayidi TVET College',
+  ]),
+  trade('welder', 'Welder', '94100', '60420009', [
+    'Boland TVET College', 'Eastcape Midlands TVET College', 'Northlink TVET College',
+    'Lephalale TVET College', 'South West Gauteng TVET College', 'Elangeni TVET College',
+    'Goldfields TVET College', 'Flavius Mareka TVET College', 'Motheo TVET College',
+    'Tshwane South TVET College', 'Vhembe TVET College', 'Gert Sibande TVET College',
+    'Vuselela TVET College', 'College of Cape Town', 'Central Johannesburg TVET College',
+    'Tshwane North TVET College', 'Sedibeng TVET College', 'Western TVET College',
+    'Ingwe TVET College', 'Majuba TVET College', 'Sekhukhune TVET College',
+    'False Bay TVET College', 'Nkangala TVET College', 'Coastal KZN TVET College',
+    'Ehlanzeni TVET College', 'Waterberg TVET College',
+  ]),
+  trade('mechanical-fitter', 'Mechanical Fitter', '94021', '60420010', [
+    'Tshwane South TVET College', 'Majuba TVET College', 'Gert Sibande TVET College',
+    'False Bay TVET College', 'Northlink TVET College', 'Eastcape Midlands TVET College',
+    'Vuselela TVET College', 'College of Cape Town', 'Umfolozi TVET College',
+    'Sekhukhune TVET College', 'Nkangala TVET College', 'Coastal KZN TVET College',
+  ]),
+  trade('automotive-motor-mechanic', 'Automotive Motor Mechanic', '97990', '60420011', [
+    'College of Cape Town', 'Motheo TVET College', 'Port Elizabeth TVET College',
+    'Eastcape Midlands TVET College', 'Northlink TVET College', 'Buffalo City TVET College',
+    'Ekurhuleni West TVET College', 'Sedibeng TVET College', 'Elangeni TVET College',
+    'Letaba TVET College', 'Boland TVET College', 'False Bay TVET College',
+    'Nkangala TVET College', 'Esayidi TVET College', 'South Cape TVET College',
+    'Tshwane North TVET College',
+  ]),
+  trade('carpenter', 'Carpenter', '96236', '60420012', [
+    'Sekhukhune TVET College', 'Tshwane North TVET College',
+    'Northern Cape Urban TVET College', 'Northlink TVET College', 'Motheo TVET College',
+    'Tshwane South TVET College', 'Gert Sibande TVET College', 'Vuselela TVET College',
+    'College of Cape Town', 'Ekurhuleni West TVET College', 'Vhembe TVET College',
+    'Nkangala TVET College', 'Coastal KZN TVET College',
+  ]),
+  trade('fitter-and-turner', 'Fitter and Turner', '94020', '60420013', [
+    'Northern Cape Urban TVET College', 'Northlink TVET College', 'Motheo TVET College',
+    'Tshwane South TVET College', 'Gert Sibande TVET College', 'Vuselela TVET College',
+    'College of Cape Town', 'Ekurhuleni West TVET College', 'Vhembe TVET College',
+    'Nkangala TVET College', 'Coastal KZN TVET College', 'Majuba TVET College',
+    'Elangeni TVET College', 'False Bay TVET College',
+  ]),
+  supported('hairdressing', 'Occupational Certificate: Hairdressing', '102497', '60420014', 'Beauty & personal services', 'Yes', [
+    'Northern Cape Urban TVET College', 'Flavius Mareka TVET College', 'Northlink TVET College',
+    'College of Cape Town', 'Goldfields TVET College', 'Motheo TVET College',
+    'Port Elizabeth TVET College', 'Coastal KZN TVET College', 'Thekwini TVET College',
+    'Gert Sibande TVET College', 'Vhembe TVET College', 'Tshwane North TVET College',
+    'Ekurhuleni West TVET College', 'Central Johannesburg TVET College',
+    'Western TVET College', 'Sedibeng TVET College', 'Orbit TVET College',
+    'Umgungundlovu TVET College', 'Elangeni TVET College', 'Sekhukhune TVET College',
+    'Esayidi TVET College',
+  ]),
+  supported('early-childhood', 'Occupational Certificate: Early Childhood', '97542', '23420100', 'Education & care', 'Yes', [
+    'Buffalo City TVET College', 'Eastcape Midlands TVET College', 'Motheo TVET College',
+    'Tshwane North TVET College', 'Vhembe TVET College', 'Gert Sibande TVET College',
+    'Waterberg TVET College', 'Maluti TVET College', 'Ekurhuleni West TVET College',
+    'Umgungundlovu TVET College', 'Elangeni TVET College', 'Capricorn TVET College',
+    'Sekhukhune TVET College', 'Boland TVET College', 'South West Gauteng TVET College',
+    'Goldfields TVET College', 'Coastal KZN TVET College', 'South Cape TVET College',
+    'False Bay TVET College', 'Northlink TVET College', 'College of Cape Town',
+  ]),
+  supported('chef', 'Occupational Certificate: Chef', '101697', '343401100', 'Hospitality & food', 'Yes', [
+    'Motheo TVET College', 'Tshwane North TVET College', 'Majuba TVET College',
+    'Umgungundlovu TVET College', 'Vhembe TVET College', 'Waterberg TVET College',
+    'Tshwane South TVET College', 'Ekurhuleni West TVET College', 'Western TVET College',
+    'Ikhala TVET College', 'Elangeni TVET College', 'Boland TVET College',
+    'South West Gauteng TVET College', 'Goldfields TVET College',
+    'Coastal KZN TVET College', 'Esayidi TVET College', 'False Bay TVET College',
+    'College of Cape Town', 'Sedibeng TVET College',
+  ]),
+  supported('computer-technician', 'Occupational Certificate: Computer Technician', '101408', '351201001', 'Digital technology', 'Yes', [
+    'College of Cape Town', 'False Bay TVET College', 'Motheo TVET College',
+    'Tshwane South TVET College', 'Ekurhuleni West TVET College',
+    'Eastcape Midlands TVET College', 'Ikhala TVET College', 'Majuba TVET College',
+    'Elangeni TVET College', 'Coastal KZN TVET College', 'South Cape TVET College',
+    'Maluti TVET College',
+  ]),
+  supported('solar-pv-technician', 'Occupational Certificate: Solar Photovoltaic Service Technician', '99447', '313109000', 'Renewable energy', 'Yes', [
+    'Goldfields TVET College', 'Umgungundlovu TVET College', 'Maluti TVET College',
+    'Vuselela TVET College', 'Tshwane North TVET College', 'Eastcape Midlands TVET College',
+    'False Bay TVET College', 'Northlink TVET College', 'Esayidi TVET College',
+  ]),
+  supported('beauty-therapist', 'National Occupational Certificate: Beauty Therapist', '121607', '514201001', 'Beauty & personal services', 'Yes', [
+    'Motheo TVET College', 'Sekhukhune TVET College', 'Northlink TVET College',
+  ], 4),
+  supported('cook', 'Occupational Certificate: Cook', '102296', '512101000', 'Hospitality & food', 'Yes', [
+    'Tshwane South TVET College', 'Ikhala TVET College', 'Esayidi TVET College',
+    'South Cape TVET College',
+  ], 4),
+  supported('bookkeeper', 'Occupational Certificate: Bookkeeper (Year 1)', '98959', '331301000', 'Business & administration', 'Yes', [
+    'Tshwane South TVET College', 'Eastcape Midlands TVET College',
+    'Elangeni TVET College', 'False Bay TVET College', 'Goldfields TVET College',
+  ], 5),
+  supported('office-administrator', 'Occupational Certificate: Office Administrator', '102161', '334102002', 'Business & administration', 'Yes', [
+    'Maluti TVET College', 'Coastal KZN TVET College',
+  ], 5),
+  supported('aircraft-maintenance-mechanic', 'Occupational Certificate: Aircraft Maintenance Mechanic', '103219', '653201000', 'Engineering & trades', 'No', [
+    'Elangeni TVET College',
+  ], 5),
+  supported('cnc-milling-machinist', 'Occupational Certificate: CNC Milling Machinist (Toolmaker)', '102996', '652201100', 'Engineering & trades', 'Yes', [
+    'Elangeni TVET College',
+  ], 4),
+  supported('cnc-turning-machinist', 'Occupational Certificate: CNC Turning Machinist (Toolmaker)', '103099', '652201100', 'Engineering & trades', 'Yes', [
+    'Elangeni TVET College',
+  ], 4),
+  supported('vehicle-painter', 'Occupational Certificate: Vehicle Painter (Automobile and Marine Paint)', '94182', '643202001', 'Automotive & manufacturing', 'No', [
+    'False Bay TVET College',
+  ], 4),
+  supported('panel-beater', 'Occupational Certificate: Panel Beater', '96364', '684904000', 'Automotive & manufacturing', 'No', [
+    'False Bay TVET College',
+  ], 4),
+  supported('management-assistant', 'Occupational Certificate: Management Assistant', '101876', '334302001', 'Business & administration', 'Yes', [
+    'Mthashana TVET College', 'Eastcape Midlands TVET College', 'Majuba TVET College',
+    'False Bay TVET College', 'Coastal KZN TVET College',
+  ], 5),
+  supported('iot-developer', 'Occupational Certificate: Internet of Things Developer', '119262', '251201003', 'Digital technology', 'Yes', [
+    'Motheo TVET College', 'Eastcape Midlands TVET College',
+  ], 4),
+  supported('ai-software-developer', 'Occupational Certificate: Artificial Intelligence Software Developer', '118792', '251201002', 'Digital technology', 'Yes', [
+    'Motheo TVET College', 'Umfolozi TVET College',
+  ], 5),
+  supported('cloud-administration', 'Occupational Certificate: Cloud Administration', '118699', '252301001', 'Digital technology', 'Yes', [
+    'Motheo TVET College',
+  ], 4),
+  supported('cybersecurity-analyst', 'Occupational Certificate: Cybersecurity Analyst', '118986', '252901001', 'Digital technology', 'Yes', [
+    'Motheo TVET College', 'Tshwane South TVET College',
+  ], 5),
+  supported('marketing-coordinator', 'Occupational Certificate: Marketing Coordinator', '118706', '333908001', 'Business & administration', 'Yes', [
+    'Motheo TVET College', 'Eastcape Midlands TVET College', 'Coastal KZN TVET College',
+  ], 5),
+  supported('fitness-instructor', 'National Occupational Certificate: Fitness Instructor', '118689', '342301000', 'Sport & recreation', 'Yes', [
+    'Motheo TVET College',
+  ], 4),
+  supported('clearing-forwarding-agent', 'Occupational Certificate: Clearing and Forwarding Agent', '96368', '333101000', 'Transport & logistics', 'Yes', [
+    'Motheo TVET College',
+  ], 5),
+  supported('freight-handler', 'Occupational Certificate: Freight Handler', '96396', '833301000', 'Transport & logistics', 'Yes', [
+    'Motheo TVET College',
+  ], 3),
+  supported('transport-clerk', 'Occupational Certificate: Transport Clerk', '94025', '432301000', 'Transport & logistics', 'Yes', [
+    'Maluti TVET College',
+  ], 4),
+  supported('tourism-information-officer', 'Occupational Certificate: Tourism Information Officer', '101865', '422101000', 'Tourism & hospitality', 'Yes', [
+    'Umfolozi TVET College', 'Eastcape Midlands TVET College',
+    'False Bay TVET College', 'Goldfields TVET College',
+    'Coastal KZN TVET College', 'Esayidi TVET College',
+  ], 5),
+  supported('supply-chain-practitioner', 'Occupational Certificate: Supply Chain Practitioner', '110942', '333905000', 'Transport & logistics', 'Yes', [
+    'Tshwane South TVET College', 'Thekwini TVET College',
+  ], 5),
+  supported('retail-buyer', 'Occupational Certificate: Retail Buyer', '103145', '332301000', 'Business & administration', 'Yes', [
+    'Tshwane South TVET College', 'Eastcape Midlands TVET College',
+  ], 5),
+  {
+    id: 'dsp-electrician',
+    name: 'Occupational Certificate: Electrician (Dual System Pilot)',
+    saqaId: '91761',
+    programmeCode: '60420002',
+    field: 'Engineering & trades',
+    nsfasAllowances: 'Not stated',
+    colleges: ['Port Elizabeth TVET College', 'Eastcape Midlands TVET College', 'Ekurhuleni East TVET College', 'Ekurhuleni West TVET College'],
+    sourceSection: 'Dual System Pilot Project',
+    sourceYear: 2026,
+  },
+  {
+    id: 'dsp-plumber',
+    name: 'Occupational Certificate: Plumber (Dual System Pilot)',
+    saqaId: '91782',
+    programmeCode: '60420007',
+    field: 'Engineering & trades',
+    nsfasAllowances: 'Not stated',
+    colleges: ['Umfolozi TVET College', 'Port Elizabeth TVET College', 'Ekurhuleni East TVET College'],
+    sourceSection: 'Dual System Pilot Project',
+    sourceYear: 2026,
+  },
+]
+
+export function programmesForCollege(collegeName: string): TvetProgramme[] {
+  return TVET_PROGRAMMES
+    .filter((programme) => programme.colleges.includes(collegeName))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
