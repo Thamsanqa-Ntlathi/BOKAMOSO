@@ -188,7 +188,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Makhanda',
     province: 'Eastern Cape',
     method: 'rhodes',
-    methodNote: 'Rhodes calculates an APS from six subjects: each percentage is divided by 10, with marks below 40% scoring zero. Life Orientation is excluded from the score but all faculties require at least 50% in LO. English and programme-required subjects must be included. Maximum 60 points.',
+    methodNote: 'Rhodes calculates an APS from six subjects by dividing each percentage by 10 and adding the points. Life Orientation is excluded from the score, but all applicants need at least 50% in LO and a National Senior Certificate bachelor's pass. English and programme-required subjects must be included. Maximum 60 points.',
     scaleLabel: 'out of 60',
     max: 60,
     website: 'https://www.ru.ac.za',
