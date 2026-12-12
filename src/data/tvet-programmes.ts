@@ -8378,7 +8378,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-08",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
   {
     id: "sekhukhune-electrical-infrastructure-construction-l2-cs-barlow-campus",
     institutionId: "sekhukhune-tvet-college",
