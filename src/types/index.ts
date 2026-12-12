@@ -258,4 +258,6 @@ export interface TvetProgrammeListing {
   lastCheckedAt: string
   listingStatus: 'officially_listed'
   intakeStatus: 'not_confirmed'
+  /** Important programme lifecycle or teach-out caveat shown beside the listing. */
+  availabilityNote?: string
 }
