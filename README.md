@@ -33,6 +33,14 @@ The 1,496 TVET records are source-linked catalogue listings across 17 colleges. 
 - Application workflow domain models with version-bound learner approval and evidence-gated status changes.
 - UCT 2027 FPS/WPS and MBChB minimum-screening components. These are limited to the published 2027 criteria and must not be treated as a current application or admission prediction.
 
+## Learner Guide: current capability and AI boundary
+
+The in-app learner Guide is currently a deterministic, rule-based assistant in `src/lib/chat.ts`, not a connected large-language-model service. It can respond to recognised topics and use the learner's locally entered marks for selected comparisons, but it does not perform live web research, verify a new prospectus during a chat, or understand every free-form question. A successful build does not change that capability boundary.
+
+Recent safeguards make the Guide distinguish published minimums met, close matches and incomplete programme/source checks. Those categories are planning signals only; they are not admission decisions. Some advice branches still contain fixed APS/NBT explanations and must be audited against current official rules before being treated as authoritative.
+
+A real AI upgrade must run through a server-side endpoint, never a browser-exposed provider key. The endpoint should retrieve only relevant verified programme records, include source URLs and verification dates in its context, require the model to state when evidence is missing, and return structured claims with citations. It should not infer an open intake, admission chance, deadline, fee or funding outcome from an old catalogue row. Provider credentials, rate limits, logging, retention, consent and abuse controls must be designed before enabling it for learners. See `docs/LEARNER_GUIDE_AI_UPGRADE.md` for the implementation boundary.
+
 ## Application automation: current limits
 
 The application workspace currently saves preparation drafts locally in the browser. It is not a secure learner account or cloud-synchronised application service.
