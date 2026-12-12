@@ -171,7 +171,9 @@ export function TvetSection() {
                             <ul className="mt-2 space-y-1">
                               {listings.map((item) => (
                                 <li key={item.id} className="text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-                                  {item.officialTitle} — {item.level} ({item.qualificationType})
+                                  {item.officialTitle} — {item.level} ({item.qualificationType}){item.availabilityNote && (
+                                    <span className="block text-[11px]" style={{ color: 'var(--ok-amber)' }}>{item.availabilityNote}</span>
+                                  )}
                                 </li>
                               ))}
                             </ul>
