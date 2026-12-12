@@ -611,7 +611,24 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'mnambithi-ladysmith-campus', name: 'Ladysmith Campus', officialSourceUrl: 'https://mnambithicollege.co.za/index.php/about-us/campuses/ladysmith-campus', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'mthashana-tvet-college', name: "Mthashana TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
+  {
+    id: 'mthashana-tvet-college',
+    name: "Mthashana TVET College",
+    province: "KwaZulu-Natal",
+    website: 'https://www.mthashanacollege.co.za/',
+    directoryVerification: 'needs_review',
+    campuses: [
+      { id: 'mthashana-maputa-campus', name: 'Maputa Campus', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/maputa-campus/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-nquthu-campus', name: 'Nquthu Campus', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/nquthu-campus/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-vryheid-business-campus', name: 'Vryheid Business Campus', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/vryheid-business-campus/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-emandleni-matleng-campus', name: 'Emandleni-Matleng Training Centre', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/emandleni-matleng-youth-training-centre/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-nongoma-campus', name: 'Nongoma Campus', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/nongoma-campus/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-babanango-skills-campus', name: 'Babanango Skills Centre', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/babanango-skills-centre/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-kwa-gqikazi-campus', name: 'Kwa-Gqikazi Campus', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/kwa-gqikazi-campus/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-vryheid-engineering-campus', name: 'Vryheid Engineering Campus', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/vryheid-engineering-campus/', verifiedAt: '2026-12-12' },
+      { id: 'mthashana-mashiyinduku-skills-campus', name: 'Mashiyinduku Skills Centre', officialSourceUrl: 'https://www.mthashanacollege.co.za/campuses/mashiyinduku-skills-centre/', verifiedAt: '2026-12-12' }
+    ],
+  },
   { id: 'thekwini-tvet-college', name: "Thekwini TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'umgungundlovu-tvet-college', name: "Umgungundlovu TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'umfolozi-tvet-college', name: "Umfolozi TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' }
