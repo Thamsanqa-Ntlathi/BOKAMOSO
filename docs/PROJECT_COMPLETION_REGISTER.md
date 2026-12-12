@@ -262,3 +262,12 @@ Verified the College's five campuses (Atlantis, Citrusdal, Malmesbury, Vredenbur
 The NC(V) source matrix contains one unnamed row with a Citrusdal marker; no programme title was inferred. The Electrical Infrastructure Construction detail page additionally lists Atlantis, but the programme matrix omits it; the records use only Citrusdal and Vredenburg where both sources agree. Hospitality is listed from its individual page, which identifies Malmesbury. Report 191 N4–N6 and broad apprenticeship/learnership/skills headings were held out of this batch because lifecycle or qualification identity/current entry was not adequately established for a current new-student catalogue.
 
 The current national catalogue snapshot is 2,175 programme/campus/level rows across 32 colleges: 1,245 NC(V), 702 NATED and 228 occupational records. The 50-college directory still has 18 colleges with no programme-level rows. All catalogue rows remain marked `intakeStatus: not_confirmed`.
+
+
+## False Bay TVET College programme expansion — 12 December 2026
+
+Verified the College's five campuses (Fish Hoek, Khayelitsha, Mitchells Plain, Muizenberg and Westlake) against the official College pages. Added 38 campus- and qualification-level catalogue rows: 33 NC(V) and five Occupational Certificate listings. The NC(V) data preserves the lower L3–L4 level range for the Khayelitsha Transport and Logistics, Office Administration, and Finance/Economics/Accounting records.
+
+The College's current How to Apply page explicitly states that Cook, Chef, Conference and Events Organiser, Tourist Information Officer, Marketing Coordinator, Supply Chain Practitioner, Early Childhood Development and NC(V) Hospitality have reached capacity and are closed for 2027 applications. Those programmes were excluded from the active programme dataset rather than being presented as currently available choices. Mitchells Plain is the campus the College identifies for new NC(V) Transport and Logistics applicants; the Khayelitsha catalogue row carries a specific note that new-student availability there is not confirmed.
+
+All 38 added rows remain `intakeStatus: not_confirmed`. The national TVET catalogue after this addition contains 2,213 source-linked records across 33 of the 50 colleges: 1,278 NC(V), 702 NATED and 233 occupational. The remaining 17 colleges still have no programme-level records.
