@@ -180,7 +180,7 @@ The 2026 prospectus itself says eight NCV programmes in its overview, while its 
 
 ## WSU APS language-selection regression correction — 12 December 2026
 
-Code review identified a WSU-specific selection defect: the same English subject could be chosen as both the English component and the required second language. The calculator now requires the second language to be a different, non-English HL/FAL subject. This corrects an incomplete-profile false positive without changing the verified WSU points scale or six-subject formula.
+Code review identified a WSU-specific selection defect: the same English subject could be chosen as both the English component and the required second language. The calculator now requires the second language to be a non-English subject in the complementary Home Language / First Additional Language category. This corrects an incomplete-profile false positive without changing the verified WSU points scale or six-subject formula.
 
-Two APS regression tests now cover the missing-second-language case and the valid two-language case. The test suite therefore contains six APS-engine tests plus three course-matching integrity tests (nine regression tests total). The new correction has been committed to the development branch; full GitHub Actions validation is pending.
+Three APS regression tests now cover the missing-second-language case, the valid complementary language-category case, and the invalid same-category language pair. The test suite therefore contains seven APS-engine tests plus three course-matching integrity tests (ten regression tests total). The new correction has been committed to the development branch; full GitHub Actions validation is pending.
 
