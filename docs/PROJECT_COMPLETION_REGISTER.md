@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `20293b128d73b8c25415eaeb2ed0bf064b5ed6d2`  
+Data snapshot used for this reconciliation: development branch head `0aa11b7b0edc65a7a8e1afedba4350115def3b1f` (the subsequent documentation commits reconcile the register to this snapshot).  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -16,10 +16,10 @@ Counts were recalculated from the TypeScript data files on the audited developme
 | General APS methods | 24 configured; 2 pending | Partial; MUT and UMP general calculators remain deliberately disabled |
 | University course records | 102 across 11 universities | Indicative catalogue; not a completed national programme registry |
 | Course records flagged for verification | 29 | Open verification work; includes two MUT programme discovery leads held incomplete |
-| TVET programme listings | 1,830 across 24 colleges | Source-linked catalogue; 26 colleges still have no programme-level rows |
-| TVET NC(V) listings | 1,009 | Published programme records; intake unconfirmed |
-| TVET NATED listings | 644 | Published programme records; lifecycle/phase-out caveats apply where recorded |
-| TVET occupational listings | 177 | Published programme records with source-backed level/campus detail |
+| TVET programme listings | 1,927 across 27 colleges | Source-linked catalogue; 23 colleges still have no programme-level rows |
+| TVET NC(V) listings | 1,086 | Published programme records; intake unconfirmed |
+| TVET NATED listings | 660 | Published programme records; lifecycle/phase-out caveats apply where recorded |
+| TVET occupational listings | 181 | Published programme records with source-backed level/campus detail |
 | Verified application schemas | 0 | No authoritative programme/intake application schemas populated |
 | Portal submission integrations | 0 | Not implemented |
 
@@ -38,17 +38,19 @@ TVET catalogue distribution:
 - Tshwane North: 65
 - Waterberg: 64
 - Ikhala: 62
-- Maluti: 4
-- Flavius Mareka: 25
+- Ingwe: 58
 - Sekhukhune: 56
 - King Hintsa: 45
 - Buffalo City: 43
 - Northlink: 39
 - Goldfields: 36
+- Letaba: 33
+- Flavius Mareka: 25
 - College of Cape Town: 21
 - Tshwane South: 16
+- Lephalale: 6
+- Maluti: 4
 - Central Johannesburg: 3
-
 Every TVET listing has `intakeStatus: 'not_confirmed'`. These counts are not current vacancies, an open intake, or proof of learner eligibility. The NATED total includes records with explicit lifecycle caveats; it must not be treated as a promise that new N4 enrolment is available.
 
 The 102-record university course catalogue is separate from the canonical source-verified programme registry, which is currently empty. The 29 `needsVerification` flags are deliberately retained. Two new MUT Management Sciences programme discovery records expose the current official Office Management & Technology and Public Administration requirements, but matching remains incomplete because the general MUT APS subject pool and Life Orientation treatment are unresolved. No university-wide course eligibility claim should be made from the course count alone.
@@ -57,9 +59,9 @@ The 102-record university course catalogue is separate from the canonical source
 
 - Institution-directory CI validates 26 universities, 50 uniquely identified TVET colleges, university website fields and representation of all nine provinces.
 - University-course validation parses all 102 records and checks unique IDs, valid institution references, course/faculty/APS fields, requirements/career fields, rationale for every verification hold, HTTPS source provenance and check dates where source metadata is present; CI reconciles the course counts in README and this register.
-- TVET validation parses all 1,830 programme rows and checks unique IDs/combinations, institution/campus membership, HTTPS source metadata, qualification type/level, last-checked date and unconfirmed intake status.
+- TVET validation parses all 1,927 programme rows and checks unique IDs/combinations, institution/campus membership, HTTPS source metadata, qualification type/level, last-checked date and unconfirmed intake status.
 - TVET CI also reconciles the README and detailed inventory counts against the actual parsed catalogue, preventing stale headline coverage claims.
-- The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 24 lazy chunks for the 1,830-row catalogue.
+- The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 27 lazy chunks for the 1,927-row catalogue.
 
 - Flavius Mareka adds 25 NC(V) programme/level/campus rows. The college has three active campuses; the Sasolburg campus contains separate Business and Engineering sites. Programme allocation discrepancies are documented rather than inferred. All intake states remain unconfirmed.
 - Motheo TVET College's campus directory and official Profile page disagree on the campus count (the dedicated directory lists eight study locations; the Profile page counts nine and includes CfE & RI). Its directory record is now marked `needs_review`; the official 2026 DHET occupational-provider list supplies programme leads but not Motheo campus assignments, so no Motheo programme rows were guessed.
@@ -183,4 +185,12 @@ The 2026 prospectus itself says eight NCV programmes in its overview, while its 
 Code review identified a WSU-specific selection defect: the same English subject could be chosen as both the English component and the required second language. The calculator now requires the second language to be a non-English subject in the complementary Home Language / First Additional Language category. This corrects an incomplete-profile false positive without changing the verified WSU points scale or six-subject formula.
 
 Three APS regression tests now cover the missing-second-language case, the valid complementary language-category case, and the invalid same-category language pair. The test suite therefore contains seven APS-engine tests plus three course-matching integrity tests (ten regression tests total). The new correction has been committed to the development branch; full GitHub Actions validation is pending.
+
+## TVET catalogue count reconciliation — 12 December 2026
+
+The programme source was re-counted using the same row parsing strategy as `scripts/generate-tvet-chunks.mjs` and `scripts/validate-tvet-programmes.mjs`. The parser found **1,927 of 1,927 declared programme rows**, grouped across **27 colleges**. Qualification-type totals reconcile exactly: **1,086 NC(V) + 660 NATED + 181 occupational = 1,927**. The records cover 47 distinct campus IDs and each row retains its own source and intake-status fields.
+
+The latest college additions after the earlier 1,869 / 26-college snapshot were Letaba (33), Lephalale (6) and Ingwe (58). The resulting coverage is **27 of the 50 directory colleges**, leaving **23 colleges without programme-level rows**. These totals describe catalogue records, not open intakes, available seats or learner eligibility. Lephalale entries are based on historical 2026 notice evidence; Letaba's 33 rows include college-managed development-preview sources requiring confirmation; Ingwe's campus discrepancies remain documented.
+
+Earlier 1,830 / 24-college and 1,869 / 26-college figures in dated milestone notes are historical checkpoints and are superseded by this current snapshot.
 
