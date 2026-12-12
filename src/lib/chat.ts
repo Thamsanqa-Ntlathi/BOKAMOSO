@@ -224,7 +224,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score, but each university defines its own calculation. Bokamoso currently models: UCT's six-subject percentage score (maximum 600); Wits' best seven including LO, with English and Mathematics weighting (maximum 56); UWC's seven specified components, including English, an additional language, Maths or Maths Literacy, LO and the best three other subjects (maximum 65); UP, UJ and NWU's six-subject, 7-point scale (maximum 42); UKZN's six-subject scale with 8 points for 90%+ (maximum 48); and a general Stellenbosch six-subject average. Some faculties use different selection scores or additional tests, so always check the current prospectus.',
+        `APS means Admission Point Score, but each university defines its own calculation. Bokamoso currently models: UCT's six-subject percentage score (maximum 600); Wits' best seven including LO, with English and Mathematics weighting (maximum 56); UWC's seven specified components, including English, an additional language, Maths or Maths Literacy, LO and the best three other subjects (maximum 65); UP, UJ and NWU's six-subject, 7-point scale (maximum 42); UKZN's six-subject scale with 8 points for 90%+ (maximum 48); and a general Stellenbosch six-subject average. Some faculties use different selection scores or additional tests, so always check the current prospectus.`,
     }
 
   return {
