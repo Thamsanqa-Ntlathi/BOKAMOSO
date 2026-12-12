@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 27 colleges (23 colleges still have no programme-level rows). The live TypeScript catalogue contains 1,927 source-linked listings across 27 institutions: 1,086 NC(V), 660 NATED and 181 occupational records. The latest additions include the Ingwe programme batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 27 colleges (23 colleges still have no programme-level rows). The live TypeScript catalogue contains 2,027 source-linked listings across 28 institutions: 1,086 NC(V), 660 NATED and 181 occupational records. The latest additions include the Ingwe programme batch; all listings remain separate from current-intake confirmation. Directory presence is not programme coverage, and this remains a partial national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -636,3 +636,17 @@ Added 54 NCV programme/campus/level listings across nine named programmes and fi
 All rows keep `intakeStatus: not_confirmed`. A programme being shown in a prospectus or catalogue is not proof that a 2027 application cycle is open or that a campus will recruit for that programme.
 
 The national typed catalogue now contains 1,927 listings across 27 colleges. This remains a partial directory: 27 of the 50 college directory records have programme rows, not 50 of 50.
+
+
+## Orbit TVET College programme batch — 12 December 2026
+
+Added 100 programme/campus/level records from Orbit's official 2026/2027 prospectus:
+- NCV: 48 records across 10 named programme offerings and 16 campus/programme combinations, each represented at L2, L3 and L4.
+- NATED: 42 records across nine programme names and 14 campus/programme combinations, each represented at N4, N5 and N6.
+- Occupational: 10 records across Brits, Mankwe and Rustenburg, with the NQF levels as printed in the prospectus.
+
+Campus codes: B = Brits, M = Mankwe, R = Rustenburg. The prospectus identifies three learning delivery sites; the central office in Rustenburg was not added as a separate campus. It states that campus venues may change and courses may be cancelled depending on student numbers. Every row therefore retains intakeStatus: not_confirmed and displays a campus/intake verification note.
+
+Conservative exclusions: Report 191 Mechanical and Electrical engineering programmes are explicitly being phased out, with no new enrolments from 2027; they were not added as new-entry options. Project Manager (Occupational) and Beauty/Nail Technology were not added because the detailed occupational level table did not give a clear NQF level for those entries. This avoids guessing the qualification level or implying eligibility.
+
+The catalogue now contains 2,027 source-linked programme listings across 28 of the 50 TVET colleges in the directory. This remains partial national programme coverage.
