@@ -73,15 +73,15 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
     }
   }
-  return (
-    'General APS strategy:\\n' +
-    '• Standard-scale universities (UP, UJ and NWU for its 2027 prospectus): 49→50%, 59→60%, 69→70% and 79→80% each add a point.\\n' +
-    '• UKZN uses an 8-point scale: 89→90% adds an eighth point.\\n' +
-    '• Wits counts the best seven including LO. English and pure Maths get bonus points from 60%; Maths Literacy does not get the pure-Maths bonus.\\n' +
-    '• UWC uses seven fixed components. English and pure Maths get the higher points column; Maths Literacy is scored as an other subject.\\n' +
-    '• UCT adds percentages for the six counted subjects, but any subject below 40% scores zero. English and course-required subjects must be included.\\n' +
-    '• Stellenbosch shows a general average, but some faculties use a separate selection mark.' +
-  )
+  return [
+    'General APS strategy:',
+    '• Standard-scale universities (UP, UJ and NWU for its 2027 prospectus): 49→50%, 59→60%, 69→70% and 79→80% each add a point.',
+    '• UKZN uses an 8-point scale: 89→90% adds an eighth point.',
+    '• Wits counts the best seven including LO. English and pure Maths get bonus points from 60%; Maths Literacy does not get the pure-Maths bonus.',
+    '• UWC uses seven fixed components. English and pure Maths get the higher points column; Maths Literacy is scored as an other subject.',
+    '• UCT adds percentages for the six counted subjects, but any subject below 40% scores zero. English and course-required subjects must be included.',
+    '• Stellenbosch shows a general average, but some faculties use a separate selection mark.',
+  ].join('\\n')
 }
 
 function alternatives(input: string, ctx: ChatContext): string {
