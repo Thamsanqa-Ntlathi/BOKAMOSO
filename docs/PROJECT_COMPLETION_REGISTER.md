@@ -225,3 +225,12 @@ Since the 2,027 / 28-college Orbit checkpoint, the Taletso batch adds **36 NC(V)
 
 Orbit's 100 rows are retained from its 2026/2027 prospectus (48 NC(V), 42 NATED and 10 occupational). Taletso's 36 rows use its official programme page's Active and New 2027 badges; its phase-out entries and occupational options without explicit NQF levels were excluded. Neither batch asserts a current open application intake.
 
+
+
+## Vuselela TVET College programme expansion — 12 December 2026
+
+Verified the five Vuselela campuses and added 60 source-linked campus/course records from the current College programme catalogue: 27 NCV level/campus records and 33 Occupational Certificate programme/campus records. Occupational NQF levels and all campus allocations were recorded as published. NCV records are represented at Levels 2–4.
+
+The official programme finder states that applications are currently not open, so every row remains `intakeStatus: not_confirmed` with a learner-facing warning. Five learnership/other offerings are not added because the current typed programme schema has no separate learnership classification; they must not be labelled as NCV or Occupational.
+
+National TVET catalogue snapshot after this batch: 2,123 source-linked listings across 30 of 50 public TVET colleges.
