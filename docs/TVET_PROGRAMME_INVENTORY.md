@@ -202,7 +202,7 @@ The current campus pages are now the principal source for the campus/programme m
 
 The directory now includes all six official campuses and the Skills Academy so that the programme source links and listings are visible in the TVET explorer. This is catalogue evidence only: every listing retains `intakeStatus: 'not_confirmed'`; campus pages do not establish that 2027 applications are open or that a seat is available.
 
-**Quality correction:** removed 50 over-broad rows created from an older college-wide programme matrix; the remaining entries are linked to specific current campus pages and levels explicitly supported by those pages. **Current catalogue total after this reconciliation: 946 records across 10 of 50 TVET colleges.**
+**Quality correction:** removed 50 over-broad rows created from an older college-wide programme matrix; the remaining entries are linked to specific current campus pages and levels explicitly supported by those pages. **Current catalogue total after this reconciliation: 1,131 records across 11 of 50 TVET colleges.**
 
 
 ## Ehlanzeni TVET College — current campus listings expanded (12 December 2026)
@@ -216,7 +216,7 @@ The catalogue contains **112 Ehlanzeni records**, including **49 Report 191 prog
 
 Official sources: [Ehlanzeni courses and programme families](https://www.ehlanzenicollege.co.za/courses), [campus directory](https://www.ehlanzenicollege.co.za/campuses), and campus programme pages for [Mbombela](https://www.ehlanzenicollege.co.za/campuses/mbombela), [Barberton](https://www.ehlanzenicollege.co.za/campuses/barberton), [Mthimba](https://www.ehlanzenicollege.co.za/campuses/mthimba), [Mlumati](https://www.ehlanzenicollege.co.za/campuses/mlumati), [Mapulaneng](https://www.ehlanzenicollege.co.za/campuses/mapulaneng) and [Mashishing](https://www.ehlanzenicollege.co.za/campuses/mashishing).
 
-**Historical coverage change:** this batch added 49 catalogue rows, taking the earlier snapshot from 862 to 911. Subsequent Gert Sibande reconciliation reduced over-broad records; the current verified catalogue total is **946 records across 10 of 50 TVET colleges**. This is programme-catalogue coverage, not verified intake availability or complete entry-requirement coverage.
+**Historical coverage change:** this batch added 49 catalogue rows, taking the earlier snapshot from 862 to 911. Subsequent Gert Sibande reconciliation reduced over-broad records; the current verified catalogue total is **1,131 records across 11 of 50 TVET colleges**. This is programme-catalogue coverage, not verified intake availability or complete entry-requirement coverage.
 
 
 ## Ekurhuleni East TVET College — five-campus catalogue expansion (12 December 2026)
@@ -267,7 +267,7 @@ Important reconciliation rules:
 
 Official evidence: [Gert Sibande homepage and college overview](https://gscollege.edu.za/), [campus directory and contacts](https://gscollege.edu.za/contact/), [Balfour](https://gscollege.edu.za/balfour-campus/), [Ermelo](https://gscollege.edu.za/ermelo-campus/), [Evander](https://gscollege.edu.za/evander-campus/), [Perdekop](https://gscollege.edu.za/perdekop-campus/), [Sibanesetfu](https://gscollege.edu.za/sibanesetfu-campus/), [Standerton](https://gscollege.edu.za/standerton-campus/), [Examination Centre programme details](https://gscollege.edu.za/examination-centre/), and [2025 prospectus](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf).
 
-**Current programme catalogue snapshot:** 946 records across 10 of 50 TVET colleges. This count is not a measure of current intake availability or complete admission-requirement coverage.
+**Current programme catalogue snapshot:** 1,131 records across 11 of 50 TVET colleges. This count is not a measure of current intake availability or complete admission-requirement coverage.
 
 
 ## Ekurhuleni West TVET College — six-campus programme catalogue (12 December 2026)
@@ -293,3 +293,10 @@ All rows use `listingStatus: 'officially_listed'` and `intakeStatus: 'not_confir
 Official sources: [EWC programme catalogue](https://www.ewc.edu.za/programmes.html), [About EWC](https://www.ewc.edu.za/about.html), [campus contact directory](https://www.ewc.edu.za/contact.html), [Finance, Economics and Accounting programme detail](https://ewc.edu.za/programmes/business-studies/finance-economics-accounting.html), and [Information Technology and Computer Science programme detail](https://www.ewc.edu.za/programmes/engineering-studies/Information-Technology-and-Computer%20Science-l4.html).
 
 **Coverage note:** the catalogue now includes Ekurhuleni West as a further college with programme-level data. This does not imply that the other TVET colleges have complete programme catalogues.
+
+
+## Ekurhuleni West TVET College — catalogue syntax repair and national snapshot (12 December 2026)
+
+The Ekurhuleni West data batch is now present in the catalogue. A final syntax audit found and removed an extra standalone comma between the last Gert Sibande entry and the first Ekurhuleni West entry. The corrected data file contains **1,131 programme-listing records across 11 of 50 public TVET colleges**. This is a direct count of the current TypeScript data array by institution ID, not an estimate. The college breakdown is Waterberg 64, Capricorn 123, Mopani South East 71, Vhembe 201, Ehlanzeni 112, Nkangala 78, Goldfields 36, Ekurhuleni East 93, Sekhukhune 56, Gert Sibande 112 and Ekurhuleni West 185.
+
+All 185 Ekurhuleni West rows remain catalogue listings only; intake availability is not confirmed. The 39 remaining colleges do not yet have programme-level catalogue coverage in this dataset. Data validation must be updated to count records dynamically rather than rely on an older fixed snapshot.
