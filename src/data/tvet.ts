@@ -92,7 +92,19 @@ export const TVET_COLLEGES: TvetCollege[] = [
     ],
   },
   { id: 'tshwane-north-tvet-college', name: "Tshwane North TVET College", province: "Gauteng", directoryVerification: 'unverified' },
-  { id: 'tshwane-south-tvet-college', name: "Tshwane South TVET College", province: "Gauteng", directoryVerification: 'unverified' },
+  {
+    id: 'tshwane-south-tvet-college',
+    name: "Tshwane South TVET College",
+    province: "Gauteng",
+    website: 'https://tsc.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'tshwane-south-atteridgeville-campus', name: 'Atteridgeville Campus', officialSourceUrl: 'https://tsc.edu.za/programmes/retail-buyer', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-south-centurion-campus', name: 'Centurion Campus', officialSourceUrl: 'https://tsc.edu.za/programmes/welder-l4', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-south-odi-campus', name: 'Odi Campus', officialSourceUrl: 'https://tsc.edu.za/programmes/mechanical-fitter', verifiedAt: '2026-12-12' },
+      { id: 'tshwane-south-pretoria-west-campus', name: 'Pretoria West Campus', officialSourceUrl: 'https://tsc.edu.za/programmes/process-instrumentation-l2-l4', verifiedAt: '2026-12-12' }
+    ],
+  },
   { id: 'western-tvet-college', name: "Western TVET College", province: "Gauteng", directoryVerification: 'unverified' },
   {
     id: 'capricorn-tvet-college',
