@@ -16,7 +16,7 @@ Counts were recalculated from the TypeScript data files on the audited developme
 | General APS methods | 24 configured; 2 pending | Partial; MUT and UMP general calculators remain deliberately disabled |
 | University course records | 102 across 11 universities | Indicative catalogue; not a completed national programme registry |
 | Course records flagged for verification | 29 | Open verification work; includes two MUT programme discovery leads held incomplete |
-| TVET programme listings | 1,801 across 22 colleges | Source-linked catalogue; 28 colleges still have no programme-level rows |
+| TVET programme listings | 1,805 across 23 colleges | Source-linked catalogue; 27 colleges still have no programme-level rows |
 | TVET NC(V) listings | 984 | Published programme records; intake unconfirmed |
 | TVET NATED listings | 644 | Published programme records; lifecycle/phase-out caveats apply where recorded |
 | TVET occupational listings | 173 | Published programme records with source-backed level/campus detail |
@@ -38,6 +38,7 @@ TVET catalogue distribution:
 - Tshwane North: 65
 - Waterberg: 64
 - Ikhala: 62
+- Maluti: 4
 - Sekhukhune: 56
 - King Hintsa: 45
 - Buffalo City: 43
