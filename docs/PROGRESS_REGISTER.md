@@ -16,10 +16,10 @@ PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlat
 | General university APS methods | 24 configured; 2 pending | MUT and UMP general scores intentionally withheld |
 | University course catalogue | 102 records across 11 universities | Indicative discovery catalogue, not a completed verified national registry |
 | University course records held for verification | 29 | Must remain incomplete until exact programme evidence is sufficient |
-| TVET programme catalogue | 2,123 listings across 30 colleges | 20 colleges have no programme-level rows in the catalogue |
+| TVET programme catalogue | 2,127 listings across 31 colleges | 19 colleges have no programme-level rows in the catalogue |
 | TVET NC(V) listings | 1,197 | Published programme rows; intake unconfirmed |
 | TVET NATED listings | 702 | Published programme rows; some are historical/phase-out records with caveats |
-| TVET occupational listings | 224 | Published programme rows; only source-backed campus/level rows added |
+| TVET occupational listings | 228 | Published programme rows; only source-backed campus/level rows added |
 | Exact programme/intake application schemas | 0 verified | Registry intentionally empty pending exact official field/document rules |
 | Portal submission integrations | 0 | Not implemented |
 
@@ -28,7 +28,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 ## Recent completed work
 
 ### TVET catalogue and performance
-- Expanded official-source programme coverage to 30 colleges and 2,123 rows; 20 directory colleges remain without programme-level rows.
+- Expanded official-source programme coverage to 31 colleges and 2,127 rows; 19 directory colleges remain without programme-level rows.
 - Added 45 King Hintsa programme records and 62 Ikhala programme records with campus-specific source notes and discrepancy warnings.
 - Added Maluti TVET College's eight academic campuses from its current college site and the DHET institution register.
 - Verified Flavius Mareka's three active campuses and added 25 source-linked NC(V) rows across Generic Management, Office Administration, Civil & Engineering Construction, Education and Development, Transport and Logistics, Engineering & Related Design, Electrical Infrastructure & Construction, and IT Programming and Robotics. The course-to-campus discrepancies for Education and Development, dated Transport level records, and Civil programme naming are explicitly documented; Mphohadi is included as a college campus but no NC(V) rows are assigned to it pending clearer campus evidence.
@@ -37,8 +37,9 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Added 100 Orbit TVET College programme/campus/level rows from its official 2026/2027 prospectus: 48 NC(V), 42 NATED and 10 occupational. NATED engineering entries with no new enrolments from 2027 and occupational options without a clear NQF level were excluded.
 - Added 36 Taletso NC(V) programme/campus/level rows from its official programme page, using only Active and New 2027 badges. Phasing-out NATED entries and QCTO occupational options without a stated NQF level were excluded.
 - Added 60 Vuselela TVET College campus/programme listings: 27 NC(V) rows at Levels 2–4 and 33 occupational records at NQF Levels 4/5, mapped to five official campuses. The College's live site says applications are closed; all catalogue intake flags remain unconfirmed, and learnerships are excluded rather than misclassified.
+- Verified Westcol's five official campuses and added four source-linked occupational listings: Electrician NQF 4 at Carletonville and Krugersdorp West, Welder NQF 4 at Randfontein, and Chef NQF 5 at Randfontein. Ambiguous Hairdressing classification and the Fitter and Turner “NFQ” typo were held out; broader campus-by-programme coverage remains outstanding.
 - Motheo programme research was deliberately held at a campus/evidence review: official Motheo pages identify eight entries on the Campuses page but a nine-campus count on the Profile/homepage (including a Centre for Entrepreneurship and Rapid Incubator). The directory is marked `needs_review`. DHET's 2026 occupational list confirms Motheo as a participating provider for numerous qualifications, but it does not supply Motheo-specific campus mappings; no programme rows were inferred.
-- Replaced the single 778.13 kB TVET catalogue chunk with 30 college-specific lazy chunks generated at build time. Each college's catalogue remains separate from a confirmed current intake.
+- Replaced the single 778.13 kB TVET catalogue chunk with 31 college-specific lazy chunks generated at build time. Each college's catalogue remains separate from a confirmed current intake.
 - Added safety checks to the generator so it fails rather than emit partial college files if it cannot parse all source rows or detects duplicate IDs.
 - Added consistency checks so README and inventory totals cannot silently drift from the actual catalogue.
 
@@ -65,7 +66,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 | Priority | Workstream | Current state | Next verifiable action |
 |---:|---|---|---|
 | 1 | APS verification | 24 general methods configured; MUT and UMP pending; programme-level checks incomplete | Finish programme-specific verification, then add calculation boundary/edge-case tests before enabling either pending calculator |
-| 2 | TVET programme coverage | 2,123 listings across 30 colleges; 20 directory entries still have no programme rows | Prioritise the 20 remaining gaps using current college pages and prospectuses; preserve campus-level source evidence and NATED/NC(V) transition caveats |
+| 2 | TVET programme coverage | 2,127 listings across 31 colleges; 19 directory entries still have no programme rows | Prioritise the 19 remaining gaps using current college pages and prospectuses; preserve campus-level source evidence and NATED/NC(V) transition caveats |
 | 3 | University programme requirements | 102 indicative records across 11 universities; 29 held incomplete | Expand exact source-backed programmes across the remaining universities, resolve current verification flags and populate canonical programme registry only where evidence meets the verification contract |
 | 4 | Application preparation/automation | Workflow models exist; 0 verified schemas and 0 portal integrations | Verify exact programme/intake forms and documents; do not build portal submission without an institution-permitted route and explicit learner approval |
 | 5 | Release quality | CI validation, lint and build pass; per-college loading implemented | Browser interaction and accessibility smoke tests, inspect dependency advisories, then request human review of PRs |
