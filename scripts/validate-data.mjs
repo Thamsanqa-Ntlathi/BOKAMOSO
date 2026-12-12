@@ -1,0 +1,182 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import ts from 'typescript'
+
+const root = process.cwd()
+const errors = []
+
+function readSource(relativePath) {
+  const sourceText = readFileSync(path.join(root, relativePath), 'utf8')
+  return ts.createSourceFile(relativePath, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+}
+
+function getPropertyName(property, sourceFile) {
+  if (!property.name) return ''
+  return ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)
+    ? property.name.text
+    : property.name.getText(sourceFile)
+}
+
+function getProperty(object, name, sourceFile) {
+  if (!ts.isObjectLiteralExpression(object)) return undefined
+  return object.properties.find(
+    (property) => ts.isPropertyAssignment(property) && getPropertyName(property, sourceFile) === name,
+  )?.initializer
+}
+
+function stringValue(node) {
+  if (!node) return undefined
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+  return undefined
+}
+
+function numberValue(node) {
+  if (node && ts.isNumericLiteral(node)) return Number(node.text)
+  return undefined
+}
+
+function arrayElements(node) {
+  return node && ts.isArrayLiteralExpression(node) ? [...node.elements] : []
+}
+
+function findVariableInitializer(sourceFile, variableName) {
+  let initializer
+  function visit(node) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === variableName) {
+      initializer = node.initializer
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sourceFile)
+  return initializer
+}
+
+function assert(condition, message) {
+  if (!condition) errors.push(message)
+}
+
+function duplicates(values) {
+  const seen = new Set()
+  const repeated = new Set()
+  for (const value of values) {
+    if (seen.has(value)) repeated.add(value)
+    seen.add(value)
+  }
+  return [...repeated]
+}
+
+const universitySource = readSource('src/data/universities.ts')
+const courseSource = readSource('src/data/courses.ts')
+const tvetSource = readSource('src/data/tvet.ts')
+
+const universityObjects = arrayElements(findVariableInitializer(universitySource, 'UNIVERSITIES'))
+  .filter(ts.isObjectLiteralExpression)
+const universityRows = universityObjects.map((object) => ({
+  id: stringValue(getProperty(object, 'id', universitySource)),
+  name: stringValue(getProperty(object, 'name', universitySource)),
+  method: stringValue(getProperty(object, 'method', universitySource)),
+  max: numberValue(getProperty(object, 'max', universitySource)),
+}))
+const universityIds = new Set(universityRows.map((row) => row.id).filter(Boolean))
+assert(universityRows.length === 26, `Expected 26 public universities; found ${universityRows.length}.`)
+assert(duplicates(universityRows.map((row) => row.id).filter(Boolean)).length === 0, 'University IDs must be unique.')
+assert(duplicates(universityRows.map((row) => row.name).filter(Boolean)).length === 0, 'University names must be unique.')
+for (const row of universityRows) {
+  assert(Boolean(row.id && row.name && row.method), `University entry is missing an ID, name or APS method: ${JSON.stringify(row)}`)
+  if (row.method === 'pending') assert(row.max === 0, `${row.name} is pending but has a non-zero score maximum.`)
+  else assert(typeof row.max === 'number' && row.max > 0, `${row.name} has a configured method but no valid score maximum.`)
+}
+
+const courseObjects = arrayElements(findVariableInitializer(courseSource, 'COURSES'))
+  .filter(ts.isObjectLiteralExpression)
+function collectCoursePushes(node) {
+  if (
+    ts.isCallExpression(node) &&
+    ts.isPropertyAccessExpression(node.expression) &&
+    node.expression.name.text === 'push' &&
+    node.expression.expression.getText(courseSource) === 'COURSES'
+  ) {
+    for (const argument of node.arguments) {
+      if (ts.isObjectLiteralExpression(argument)) courseObjects.push(argument)
+    }
+  }
+  ts.forEachChild(node, collectCoursePushes)
+}
+collectCoursePushes(courseSource)
+
+const courseRows = courseObjects.map((object) => ({
+  id: stringValue(getProperty(object, 'id', courseSource)),
+  uni: stringValue(getProperty(object, 'uni', courseSource)),
+  minAps: numberValue(getProperty(object, 'minAps', courseSource)),
+  requirements: getProperty(object, 'requirements', courseSource),
+}))
+assert(courseRows.length > 0, 'No university course records were discovered.')
+assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
+for (const row of courseRows) {
+  assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university: ${JSON.stringify(row)}`)
+  assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
+  assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
+  for (const requirement of arrayElements(row.requirements)) {
+    if (!ts.isObjectLiteralExpression(requirement)) continue
+    const minimum = numberValue(getProperty(requirement, 'min', courseSource))
+    if (minimum !== undefined) assert(minimum >= 0 && minimum <= 100, `Course ${row.id} has a subject minimum outside 0–100%.`)
+    const alternatives = getProperty(requirement, 'minimumBySubject', courseSource)
+    if (alternatives && ts.isObjectLiteralExpression(alternatives)) {
+      for (const property of alternatives.properties) {
+        if (!ts.isPropertyAssignment(property)) continue
+        const threshold = numberValue(property.initializer)
+        assert(threshold !== undefined && threshold >= 0 && threshold <= 100, `Course ${row.id} has an invalid alternative-subject threshold.`)
+      }
+    }
+  }
+}
+
+const collegeObjects = arrayElements(findVariableInitializer(tvetSource, 'TVET_COLLEGES'))
+  .filter(ts.isObjectLiteralExpression)
+const collegeNames = new Set()
+for (const college of collegeObjects) {
+  const name = stringValue(getProperty(college, 'name', tvetSource))
+  if (name) collegeNames.add(name)
+  for (const alias of arrayElements(getProperty(college, 'aliases', tvetSource))) {
+    const value = stringValue(alias)
+    if (value) collegeNames.add(value)
+  }
+}
+assert(collegeObjects.length === 50, `Expected 50 public TVET colleges; found ${collegeObjects.length}.`)
+
+const programmeElements = arrayElements(findVariableInitializer(tvetSource, 'TVET_PROGRAMMES'))
+const programmeRows = []
+for (const element of programmeElements) {
+  if (ts.isObjectLiteralExpression(element)) {
+    programmeRows.push({
+      id: stringValue(getProperty(element, 'id', tvetSource)),
+      colleges: arrayElements(getProperty(element, 'colleges', tvetSource)).map(stringValue).filter(Boolean),
+    })
+    continue
+  }
+  if (!ts.isCallExpression(element) || !ts.isIdentifier(element.expression)) continue
+  const helperName = element.expression.text
+  if (helperName !== 'trade' && helperName !== 'supported') continue
+  const collegesIndex = helperName === 'trade' ? 4 : 6
+  programmeRows.push({
+    id: stringValue(element.arguments[0]),
+    colleges: arrayElements(element.arguments[collegesIndex]).map(stringValue).filter(Boolean),
+  })
+}
+assert(programmeRows.length >= 40, `Expected at least 40 DHET TVET programme/provider entries; found ${programmeRows.length}.`)
+assert(duplicates(programmeRows.map((row) => row.id).filter(Boolean)).length === 0, 'TVET programme IDs must be unique.')
+for (const row of programmeRows) {
+  assert(Boolean(row.id), 'A TVET programme is missing its ID.')
+  for (const collegeName of row.colleges) {
+    assert(collegeNames.has(collegeName), `TVET programme ${row.id} references unknown college "${collegeName}".`)
+  }
+}
+
+if (errors.length > 0) {
+  console.error('Bokamoso data validation failed:')
+  for (const error of errors) console.error(` - ${error}`)
+  process.exitCode = 1
+} else {
+  const configuredCount = universityRows.filter((row) => row.method !== 'pending').length
+  console.log(`Bokamoso data checks passed: ${universityRows.length} universities (${configuredCount} configured APS/AP methods), ${courseRows.length} programme records, ${collegeObjects.length} public TVET colleges and ${programmeRows.length} DHET TVET qualification/provider records.`)
+}
