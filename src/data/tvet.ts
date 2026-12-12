@@ -568,7 +568,21 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'elangeni-qadi-campus', name: 'Qadi Campus', officialSourceUrl: 'https://www.elangeni.edu.za/campus/qadi/', verifiedAt: '2026-12-12' }
     ],
   },
-  { id: 'esayidi-tvet-college', name: "Esayidi TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
+  {
+    id: 'esayidi-tvet-college',
+    name: "Esayidi TVET College",
+    province: "KwaZulu-Natal",
+    website: 'https://esayiditvet.co.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'esayidi-port-shepstone-campus', name: 'Port Shepstone Campus', officialSourceUrl: 'https://esayiditvet.co.za/port-shepstone-campus/', verifiedAt: '2026-12-12' },
+      { id: 'esayidi-gamalakhe-campus', name: 'Gamalakhe Campus', officialSourceUrl: 'https://esayiditvet.co.za/gamalakhe-campus/', verifiedAt: '2026-12-12' },
+      { id: 'esayidi-enyenyezi-campus', name: 'Enyenyezi Campus', officialSourceUrl: 'https://esayiditvet.co.za/enyenyezi-campus/', verifiedAt: '2026-12-12' },
+      { id: 'esayidi-kokstad-campus', name: 'Kokstad Campus', officialSourceUrl: 'https://esayiditvet.co.za/kokstad-campus/', verifiedAt: '2026-12-12' },
+      { id: 'esayidi-umzimkhulu-campus', name: 'uMzimkhulu Campus', officialSourceUrl: 'https://esayiditvet.co.za/umzimkhulu-campus/', verifiedAt: '2026-12-12' },
+      { id: 'esayidi-clydesdale-campus', name: 'Clydesdale Campus', officialSourceUrl: 'https://esayiditvet.co.za/clydesdale-campus/', verifiedAt: '2026-12-12' }
+    ],
+  },
   { id: 'majuba-tvet-college', name: "Majuba TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'mnambithi-tvet-college', name: "Mnambithi TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
   { id: 'mthashana-tvet-college', name: "Mthashana TVET College", province: "KwaZulu-Natal", directoryVerification: 'unverified' },
