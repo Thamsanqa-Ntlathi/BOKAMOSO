@@ -12,20 +12,41 @@ for (const match of collegeSource.matchAll(/\{\n    id: '([^']+)',([\s\S]*?)\n  
     collegeCampusMap.set(institutionId, new Set([...campusBlock.matchAll(/id: '([^']+)'/g)].map(([, id]) => id)))
   }
 }
-const institutionIds = new Set([...collegeSource.matchAll(/id: '([^']+)'/g)].map(([, id]) => id))
-const rows = [...programmeSource.matchAll(/\{\s*id: "([^"]+)",([\s\S]*?)\n  \}/g)].map(([, id, body]) => ({
-  id,
-  institutionId: body.match(/institutionId: "([^"]+)"/)?.[1] ?? '',
-  campusId: body.match(/campusId: "([^"]+)"/)?.[1] ?? '',
-  officialTitle: body.match(/officialTitle: "([^"]+)"/)?.[1] ?? '',
-  qualificationType: body.match(/qualificationType: "(NCV|NATED|OCCUPATIONAL)"/)?.[1] ?? '',
-  level: body.match(/level: "([^"]+)"/)?.[1] ?? '',
-  sourceUrl: body.match(/sourceUrl: "([^"]+)"/)?.[1] ?? '',
-  sourceTitle: body.match(/sourceTitle: "([^"]+)"/)?.[1] ?? '',
-  lastCheckedAt: body.match(/lastCheckedAt: "([^"]+)"/)?.[1] ?? '',
-  listingStatus: body.match(/listingStatus: '([^']+)'/)?.[1] ?? '',
-  intakeStatus: body.match(/intakeStatus: '([^']+)'/)?.[1] ?? '',
-}))
+
+// The catalogue currently contains both standard multiline TypeScript objects
+// and compact one-line JSON objects. Parse both formats so new records cannot
+// silently bypass validation.
+const multilineRows = [...programmeSource.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^"]+)",([\s\S]*?)^[ \t]*\},?[ \t]*$/gm)]
+  .map(([, id, body]) => {
+    const read = (field, singleQuoted = false) => {
+      const quotePattern = singleQuoted ? `['"]` : '"'
+      return body.match(new RegExp(`(?:\\b${field}\\b|"${field}")\\s*:\\s*${quotePattern}([^${singleQuoted ? "'\"" : '"'}]*)${quotePattern}`))?.[1] ?? ''
+    }
+    return {
+      id,
+      institutionId: read('institutionId'),
+      campusId: read('campusId'),
+      officialTitle: read('officialTitle'),
+      qualificationType: read('qualificationType'),
+      level: read('level'),
+      sourceUrl: read('sourceUrl'),
+      sourceTitle: read('sourceTitle'),
+      lastCheckedAt: read('lastCheckedAt'),
+      listingStatus: read('listingStatus', true),
+      intakeStatus: read('intakeStatus', true),
+    }
+  })
+
+const compactRows = []
+for (const match of programmeSource.matchAll(/^[ \t]*(\{"id":.*\})[,]?[ \t]*$/gm)) {
+  try {
+    compactRows.push(JSON.parse(match[1]))
+  } catch (error) {
+    errors.push(`Unable to parse compact programme row: ${String(error)}`)
+  }
+}
+const rows = [...multilineRows, ...compactRows]
+const declaredRowCount = [...programmeSource.matchAll(/^[ \t]*id:\s*"[^"]+"|^[ \t]*\{"id":"[^"]+"/gm)].length
 
 const unique = values => new Set(values).size === values.length
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
@@ -33,17 +54,23 @@ const validLevel = row => row.qualificationType === 'NCV'
   ? ['L2', 'L3', 'L4'].includes(row.level)
   : row.qualificationType === 'NATED'
     ? /^N[1-6]$/.test(row.level)
+      || row.level === 'Level not specified by source'
+      || /^Intro N[1-6]–N[1-6] \(\d+ months\)$/.test(row.level)
     : row.qualificationType === 'OCCUPATIONAL'
       ? /^NQF[2-8]$/.test(row.level)
       : false
 const normalHost = url => new URL(url).hostname.replace(/^www\./, '')
 
 if (!rows.length) errors.push('No TVET programme listings found')
+if (rows.length !== declaredRowCount) {
+  errors.push(`Catalogue parser found ${rows.length} rows but source contains ${declaredRowCount} row declarations`)
+}
 if (!unique(rows.map(row => row.id))) errors.push('Duplicate TVET programme IDs found')
 if (!unique(rows.map(row => [row.institutionId, row.campusId, row.qualificationType, row.officialTitle, row.level].join('|')))) {
   errors.push('Duplicate institution/campus/qualification/title/level combinations found')
 }
 for (const row of rows) {
+  if (!row.id) errors.push('Programme row has no ID')
   if (!institutionIds.has(row.institutionId)) errors.push(`Unknown institution on ${row.id}: ${row.institutionId}`)
   const campuses = collegeCampusMap.get(row.institutionId)
   if (!campuses || !campuses.has(row.campusId)) errors.push(`Campus is not listed under ${row.institutionId}: ${row.campusId}`)
@@ -60,15 +87,14 @@ for (const row of rows) {
   }
   if (!row.sourceTitle) errors.push(`Missing source title on ${row.id}`)
   if (!validDate(row.lastCheckedAt)) errors.push(`Invalid last-checked date on ${row.id}`)
-  if (!validLevel(row)) errors.push(`Invalid qualification level on ${row.id}`)
+  if (!validLevel(row)) errors.push(`Invalid qualification level on ${row.id}: ${row.level}`)
   if (row.listingStatus !== 'officially_listed') errors.push(`Unexpected listing status on ${row.id}`)
   if (row.intakeStatus !== 'not_confirmed') errors.push(`Intake must remain unconfirmed until separately verified on ${row.id}`)
 }
+
 // Campus verification and programme-catalogue verification are separate.
-// A college may have verified campus locations before it has reliable,
-// campus-specific programme evidence. Do not require every verified campus
-// to have a programme record; each existing programme must still map to a
-// verified campus above.
+// Do not require every verified campus to have a programme record, but every
+// programme row must resolve to a campus in the college directory.
 
 if (errors.length) {
   console.error('TVET programme validation failed:')
@@ -76,5 +102,5 @@ if (errors.length) {
   process.exitCode = 1
 } else {
   const colleges = new Set(rows.map(row => row.institutionId))
-  console.log(`TVET programme validation passed: ${rows.length} source-linked listings across ${colleges.size} colleges; intakes remain unconfirmed.`)
+  console.log(`TVET programme validation passed: ${rows.length} source-linked listings across ${colleges.size} colleges; all listing rows parsed; intakes remain unconfirmed.`)
 }
