@@ -303,7 +303,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       // other subjects; required programme subjects are included in the four.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const english = pool.find((m) => isEnglish(m.subject))
-      const otherLanguage = pool.find((m) => m.subject.endsWith('-hl') || m.subject.endsWith('-fal'))
+      const otherLanguage = pool.find((m) => !isEnglish(m.subject) && (m.subject.endsWith('-hl') || m.subject.endsWith('-fal')))
       const chosen: Mark[] = []
       const add = (m: Mark | undefined) => {
         if (m && !chosen.includes(m) && chosen.length < 6) chosen.push(m)
