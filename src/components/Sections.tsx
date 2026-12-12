@@ -17,7 +17,7 @@ const HOW_STEPS = [
   {
     n: '01',
     title: 'Enter your marks once',
-    body: 'Your subjects and percentages — from your final Grade 11 or matric report. Grade 11 results are what universities use for provisional offers.',
+    body: 'Your subjects and percentages from your latest school report or matric results. Some institutions consider Grade 11 results for provisional assessment, but this differs by institution and programme.',
     tint: 'var(--ok-green)',
   },
   {
@@ -29,7 +29,7 @@ const HOW_STEPS = [
   {
     n: '03',
     title: 'See courses & careers',
-    body: 'Every course you meet, every course within reach, what’s missing for the rest — and the careers each qualification leads to. Then let the guide help you plan.',
+    body: 'Explore the courses currently in the catalogue, compare published subject and APS requirements where verified, and see which details still need checking. Then use the Guide to plan your next steps.',
     tint: 'var(--ok-indigo)',
   },
 ]
