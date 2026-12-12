@@ -119,10 +119,12 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
 /** All published minimums met or near-met across the selected universities. */
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  // APS scales differ between institutions, so never sort cross-university
+  // matches by raw score or minimum APS. Keep selected-university order stable.
   return unis
     .flatMap((uni) => matchesForUniversity(uni, profile))
     .filter((match) => match.status !== 'miss')
-    .sort((a, b) => order[a.status] - order[b.status] || a.course.minAps - b.course.minAps)
+    .sort((a, b) => order[a.status] - order[b.status])
 }
 
 /** Courses in the same career family with lower bars — used for alternatives. */
