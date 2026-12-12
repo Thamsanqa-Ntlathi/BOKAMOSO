@@ -12744,7 +12744,7 @@ export const TVET_PROGRAMME_LISTINGS: TvetProgrammeListing[] = [
     lastCheckedAt: "2026-12-12",
     listingStatus: 'officially_listed',
     intakeStatus: 'not_confirmed',
-  }
+  },
   {
     id: "northlink-civil-engineering-and-building-construction-l2-belhar-campus",
     institutionId: "northlink-tvet-college",
