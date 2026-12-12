@@ -75,6 +75,32 @@ else if (numeric(inventoryCoverage[1]) !== rows.length || Number(inventoryCovera
   errors.push(`TVET inventory coverage is stale: expected ${rows.length} listings across ${catalogueCollegeCount} colleges`)
 }
 
+const typeCounts = {
+  NCV: rows.filter(row => row.qualificationType === 'NCV').length,
+  NATED: rows.filter(row => row.qualificationType === 'NATED').length,
+  OCCUPATIONAL: rows.filter(row => row.qualificationType === 'OCCUPATIONAL').length,
+}
+const readmeTypeCoverage = readmeSource.match(/\|\\s*TVET listing types\\s*\|\\s*([\\d,]+) NC\\(V\\),\\s*([\\d,]+) NATED and\\s*([\\d,]+) occupational listings\\s*\|/)
+const inventoryTypeCoverage = inventorySource.match(/contains [\\d,]+ source-linked listings across \\d+ institutions:\\s*([\\d,]+) NC\\(V\\),\\s*([\\d,]+) NATED and\\s*([\\d,]+) occupational records/)
+const documentedTypeCounts = match => match
+  ? match.slice(1).map(numeric)
+  : undefined
+const sameTypeCounts = actual =>
+  actual && actual[0] === typeCounts.NCV &&
+  actual[1] === typeCounts.NATED &&
+  actual[2] === typeCounts.OCCUPATIONAL
+if (!readmeTypeCoverage) errors.push('README is missing the machine-checkable TVET qualification-type totals')
+else if (!sameTypeCounts(documentedTypeCounts(readmeTypeCoverage))) {
+  errors.push(`README TVET type totals are stale: expected ${typeCounts.NCV} NC(V), ${typeCounts.NATED} NATED and ${typeCounts.OCCUPATIONAL} occupational listings`)
+}
+if (!inventoryTypeCoverage) errors.push('TVET inventory is missing the machine-checkable qualification-type totals')
+else if (!sameTypeCounts(documentedTypeCounts(inventoryTypeCoverage))) {
+  errors.push(`TVET inventory type totals are stale: expected ${typeCounts.NCV} NC(V), ${typeCounts.NATED} NATED and ${typeCounts.OCCUPATIONAL} occupational listings`)
+}
+if (typeCounts.NCV + typeCounts.NATED + typeCounts.OCCUPATIONAL !== rows.length) {
+  errors.push('TVET qualification-type totals do not reconcile to the programme row count')
+}
+
 const unique = values => new Set(values).size === values.length
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
 const validLevel = row => row.qualificationType === 'NCV'
