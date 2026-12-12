@@ -74,9 +74,9 @@ function improveTips(ctx: ChatContext, input: string): string {
     }
   }
   return (
-    'General APS strategy:\n' +
-    '• Standard-scale universities (UP, UJ): hunt the band boundaries — 49→50%, 59→60%, 69→70%, 79→80% each buy a full point.\n' +
-    '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
+    'General APS strategy:\\n' +
+    '• Standard-scale universities (UP, UJ and NWU in its 2027 prospectus): 49→50%, 59→60%, 69→70% and 79→80% each add a point.\\n' +
+    '• UKZN uses the 8-point scale: 89→90% adds an eighth point.\\n' +
     '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
     '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
     '• Stellenbosch: its general average has no point bands and excludes LO, but individual faculties can use a different selection mark.'
