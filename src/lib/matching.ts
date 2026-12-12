@@ -1,6 +1,6 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
-import { subjectLabel } from '@/data/subjects'
+import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 import { computeAps } from './aps'
 
 /**
@@ -8,6 +8,52 @@ import { computeAps } from './aps'
  * subject requirements. A "close" result is deliberately narrow: at most
  * two APS points short, or one subject requirement missed by no more than 10%.
  */
+const hasEnteredMark = (profile: LearnerProfile, subjects: string[]): boolean =>
+  profile.subjects.some(
+    (item) =>
+      subjects.includes(item.subject) &&
+      typeof item.mark === 'number' &&
+      Number.isFinite(item.mark) &&
+      item.mark >= 0 &&
+      item.mark <= 100,
+  )
+
+function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsResult): string[] {
+  if (uni.method === 'pending') return []
+  const expected = uni.method === 'wits' || uni.method === 'uwc' ? 7 : 6
+  const gaps: string[] = []
+
+  if (aps.counted.length < expected) {
+    gaps.push(`APS incomplete: ${aps.counted.length} of ${expected} required subject components are entered.`)
+  }
+  if (uni.method === 'uct' && !hasEnteredMark(profile, ENGLISH)) {
+    gaps.push('UCT requires English in the six-subject calculation; enter an English mark.')
+  }
+  if (uni.method === 'wits') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('Wits requires English Home Language or First Additional Language.')
+    if (!hasEnteredMark(profile, ['life-orientation'])) gaps.push('Wits counts Life Orientation among its seven subjects; enter your LO mark.')
+  }
+  if (uni.method === 'uwc') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('UWC requires English as one of its fixed APS components.')
+    if (!hasEnteredMark(profile, LANGUAGES.filter((key) => !ENGLISH.includes(key)))) {
+      gaps.push('UWC requires an additional language as one of its fixed APS components.')
+    }
+    if (!hasEnteredMark(profile, MATHS_ANY)) gaps.push('UWC requires Mathematics or Mathematical Literacy as a fixed APS component.')
+    if (!hasEnteredMark(profile, ['life-orientation'])) gaps.push('UWC requires Life Orientation as a fixed APS component.')
+  }
+  if (uni.method === 'maties' && !hasEnteredMark(profile, ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal'])) {
+    gaps.push('Stellenbosch uses the best English or Afrikaans Home/First Additional Language in its general average.')
+  }
+  const enteredCount = profile.subjects.filter(
+    (item) => typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100,
+  ).length
+  if (uni.method === 'standard8' && enteredCount > 7) {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('When more than seven subjects are taken, UKZN requires English in the six-subject calculation.')
+    if (!hasEnteredMark(profile, MATHS_ANY)) gaps.push('When more than seven subjects are taken, UKZN requires Mathematics or Mathematical Literacy in the six-subject calculation.')
+  }
+  return [...new Set(gaps)]
+}
+
 export function evaluateCourse(
   course: Course,
   uni: University,
@@ -15,7 +61,8 @@ export function evaluateCourse(
   aps?: ApsResult,
 ): CourseMatch {
   const result = aps ?? computeAps(uni, profile, course.requirements.map((req) => req.anyOf))
-  const gaps: string[] = []
+  const gaps: string[] = apsCompletionGaps(uni, profile, result)
+  const apsIncomplete = gaps.length > 0
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
   if (apsShort > 0) {
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
@@ -47,11 +94,13 @@ export function evaluateCourse(
   }
 
   let status: MatchStatus = 'miss'
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (!apsIncomplete && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
   } else if (
-    (apsShort > 0 && apsShort <= 2 && missedSubjects === 0) ||
-    (apsShort === 0 && missedSubjects === 1 && nearSubjectGaps === 1)
+    !apsIncomplete && (
+      (apsShort > 0 && apsShort <= 2 && missedSubjects === 0) ||
+      (apsShort === 0 && missedSubjects === 1 && nearSubjectGaps === 1)
+    )
   ) {
     status = 'close'
   }
