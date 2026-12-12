@@ -14,9 +14,8 @@ for (const match of collegeSource.matchAll(/\{\n    id: '([^']+)',([\s\S]*?)\n  
   }
 }
 
-// The catalogue currently contains both standard multiline TypeScript objects
-// and compact one-line JSON objects. Parse both formats so new records cannot
-// silently bypass validation.
+// The catalogue contains TypeScript objects, compact JSON objects and pretty-printed
+// multiline JSON. Parse all formats so institution batches cannot bypass validation.
 const multilineRows = [...programmeSource.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^"]+)",([\s\S]*?)^[ \t]*\},?[ \t]*$/gm)]
   .map(([, id, body]) => {
     const read = (field, singleQuoted = false) => {
@@ -39,15 +38,25 @@ const multilineRows = [...programmeSource.matchAll(/^[ \t]*\{\r?\n[ \t]*id: "([^
   })
 
 const compactRows = []
-for (const match of programmeSource.matchAll(/^[ \t]*(\{"id":.*\})[,]?[ \t]*$/gm)) {
+for (const match of programmeSource.matchAll(/^[ \\t]*(\\{"id":.*\\})[,]?[ \\t]*$/gm)) {
   try {
     compactRows.push(JSON.parse(match[1]))
   } catch (error) {
     errors.push(`Unable to parse compact programme row: ${String(error)}`)
   }
 }
-const rows = [...multilineRows, ...compactRows]
-const declaredRowCount = [...programmeSource.matchAll(/^[ \t]*id:\s*"[^"]+"|^[ \t]*\{"id":"[^"]+"/gm)].length
+
+const multilineJsonRows = []
+for (const match of programmeSource.matchAll(/^[ \\t]*\\{\\r?\\n(?=[ \\t]*"id"\\s*:)[\\s\\S]*?^[ \\t]*\\},?[ \\t]*$/gm)) {
+  try {
+    multilineJsonRows.push(JSON.parse(match[0].trim().replace(/,$/, '')))
+  } catch (error) {
+    errors.push(`Unable to parse multiline JSON programme row: ${String(error)}`)
+  }
+}
+
+const rows = [...multilineRows, ...compactRows, ...multilineJsonRows]
+const declaredRowCount = [...programmeSource.matchAll(/^[ \\t]*id:\\s*"[^"]+"|^[ \\t]*\\{"id":"[^"]+"|^[ \\t]*\\{\\r?\\n[ \\t]*"id":\\s*"[^"]+"/gm)].length
 
 const unique = values => new Set(values).size === values.length
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
