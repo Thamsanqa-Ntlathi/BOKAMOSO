@@ -131,7 +131,8 @@ export function computeAps(
       // Literacy, Life Orientation and the best three other subjects.
       const english = bestIn(marks, ENGLISH)
       const additionalLanguage = bestIn(marks.filter((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject)), LANGUAGES)
-      const maths = bestIn(marks, MATHS_ANY)
+      // Prefer pure Mathematics as the dedicated UWC core component when both are entered; Maths Literacy is still scored in the other-subject column.
+      const maths = bestIn(marks, ['maths']) ?? bestIn(marks, ['maths-lit'])
       const lo = bestIn(marks, ['life-orientation'])
       const chosen: Mark[] = []
       for (const core of [english, additionalLanguage, maths, lo]) {
