@@ -3,8 +3,43 @@ import { ENGLISH, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
+/**
+ * Validate entered marks before scoring. A duplicated subject could otherwise
+ * be counted more than once, while an out-of-range value could be silently
+ * discarded and leave a misleadingly complete score.
+ */
+const profileMarkIssues = (profile: LearnerProfile): string[] => {
+  const subjects = Array.isArray(profile.subjects) ? profile.subjects : []
+  const entered = subjects.filter((subject) => subject && subject.mark !== '')
+  const issues: string[] = []
+  const invalidSubjects = entered
+    .filter((subject) => typeof subject.mark !== 'number' || !Number.isFinite(subject.mark) || subject.mark < 0 || subject.mark > 100)
+    .map((subject) => subjectLabel(subject.subject))
+
+  if (invalidSubjects.length > 0) {
+    issues.push(
+      `Check the mark entered for ${invalidSubjects.join(', ')}. Marks must be valid percentages from 0 to 100; no APS score is shown until this is corrected.`,
+    )
+  }
+
+  const seen = new Set<string>()
+  const duplicates = new Set<string>()
+  for (const subject of entered) {
+    if (typeof subject.mark !== 'number' || !Number.isFinite(subject.mark) || subject.mark < 0 || subject.mark > 100) continue
+    if (seen.has(subject.subject)) duplicates.add(subject.subject)
+    seen.add(subject.subject)
+  }
+  if (duplicates.size > 0) {
+    issues.push(
+      `More than one mark is entered for ${[...duplicates].map(subjectLabel).join(', ')}. Keep one result per subject before calculating APS.`,
+    )
+  }
+
+  return issues
+}
+
 const validMarks = (profile: LearnerProfile): Mark[] =>
-  profile.subjects
+  (Array.isArray(profile.subjects) ? profile.subjects : [])
     .filter(
       (s): s is SubjectMark & { mark: number } =>
         typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
@@ -47,8 +82,19 @@ function baseResult(uni: University): ApsResult {
  * following that university's published method.
  */
 export function computeAps(uni: University, profile: LearnerProfile, requiredSubjects: string[] = []): ApsResult {
-  const marks = validMarks(profile)
   const res = baseResult(uni)
+  if (uni.method === 'pending') {
+    res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you.')
+    return res
+  }
+
+  const markIssues = profileMarkIssues(profile)
+  if (markIssues.length > 0) {
+    res.notes.push(...markIssues)
+    return res
+  }
+
+  const marks = validMarks(profile)
   if (marks.length === 0) {
     res.notes.push('Add your subject marks to see a score.')
     return res
@@ -693,13 +739,18 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 }
 
 /** Best mark the learner has in any of the given subject keys */
-export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefined =>
-  validMarks(profile)
+export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefined => {
+  if (profileMarkIssues(profile).length > 0) return undefined
+  return validMarks(profile)
     .filter((m) => keys.includes(m.subject))
     .sort((a, b) => b.mark - a.mark)[0]
+}
 
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean } {
+  if (profileMarkIssues(profile).length > 0) {
+    return { type: 'Check subject marks', aps: 0, qualifies: false }
+  }
   const marks = validMarks(profile)
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = bestIn(profile, ENGLISH)
