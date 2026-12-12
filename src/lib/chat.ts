@@ -1,5 +1,6 @@
 import type { ChatMessage, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
+import { TVET_COLLEGES, TVET_PROGRAMMES, programmesForCollege } from '@/data/tvet'
 import { allMatches, findAlternatives } from './matching'
 
 interface ChatContext {
@@ -63,7 +64,7 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'standard8':
         return `${uni.short} uses an extended 8-point scale: 90%+ earns an 8th point. Same band-hunting as the standard scale (50/60/70/80 boundaries), plus anything at 88–89% is one mark away from an extra point.`
       case 'wits':
-        return 'At Wits the single most valuable mark in the whole system is 60% in English or Mathematics: it jumps from 4 points to 7 (the bonus only applies to pure Maths). Life Orientation is also worth up to 4 points — an easy handful most students ignore. All 7 subjects count.'
+        return 'Wits calculates its APS from your best seven subjects, including Life Orientation. English and pure Mathematics receive extra weighting from 60%; Maths Literacy does not receive the Mathematics bonus. LO can contribute up to 4 points. Check the specific faculty requirements as well.'
       case 'uwc':
         return 'At UWC, English and Mathematics carry up to 15 points each — far more than any other subject. Pushing either from 69% to 70% is worth 2 points, and LO quietly adds up to 3.'
       case 'uct':
@@ -78,7 +79,7 @@ function improveTips(ctx: ChatContext, input: string): string {
     '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
     '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
     '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
-    '• Stellenbosch: no boundaries — raise your average; LO never counts.'
+    '• Stellenbosch: its general average has no point bands and excludes LO, but individual faculties can use a different selection mark.'
   )
 }
 
@@ -92,7 +93,7 @@ function alternatives(input: string, ctx: ChatContext): string {
   if (alts.length > 0) {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
-      const flag = m.status === 'qualify' ? '✓ you already qualify' : '~ within reach'
+      const flag = m.status === 'qualify' ? '✓ listed minimums met' : '~ close to the listed minimum'
       return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (
@@ -120,16 +121,35 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
       chips: ['What do I qualify for?', 'How do I improve my APS?', 'My dream course is out of reach'],
     }
 
-  if (has(input, ['tvet', 'college', 'artisan', 'vocational', 'nc(v)', 'n4', 'n6']))
+  if (has(input, ['tvet', 'college', 'artisan', 'vocational', 'nc(v)', 'n4', 'n6'])) {
+    const fieldTerms = ['electrician', 'plumber', 'welder', 'millwright', 'boilermaker', 'diesel mechanic', 'fitter', 'bricklayer', 'carpenter', 'computer technician', 'cybersecurity', 'solar', 'chef', 'hairdressing', 'bookkeeper', 'early childhood']
+    const requestedTerm = fieldTerms.find((term) => input.includes(term))
+    const matches = TVET_PROGRAMMES.filter((programme) =>
+      !requestedTerm || `${programme.name} ${programme.field}`.toLowerCase().includes(requestedTerm),
+    )
+    const provinceColleges = ctx.profile.province
+      ? TVET_COLLEGES.filter((college) => college.province === ctx.profile.province)
+      : TVET_COLLEGES
+    const localMatches = matches
+      .filter((programme) => programme.colleges.some((college) => provinceColleges.some((local) => local.name === college)))
+      .slice(0, 6)
+    const localLines = localMatches.map((programme) => {
+      const providers = programme.colleges.filter((name) => provinceColleges.some((college) => college.name === name))
+      return `• ${programme.name}: ${providers.join(', ')}`
+    })
+    const noLocal = ctx.profile.province
+      ? `I did not find a provider for that search term in ${ctx.profile.province} in the selected 2026 DHET occupational list. This does not mean no college in the province offers a related NC(V), NATED or other programme.`
+      : 'Choose your province in the profile section to narrow the 2026 provider list to colleges near you.'
     return {
       role: 'assistant',
       text:
-        'TVET colleges are a practical post-school route, not a lesser option. South Africa has 50 public TVET colleges. Common routes include NC(V), NATED/Report 191 and occupational programmes. Entry requirements differ by programme and level. To choose well, compare the field you want, the campus you can attend, the exact subject and mark requirements, application dates and NSFAS eligibility. A TVET programme does not use university APS. Tell me your province and the field you like, and I can help you narrow down what to investigate.\n\nThe main routes are:\n' +
-        '• NC(V) levels 2–4 (equivalent to NQF 2–4) — entry from Grade 9 or 12\n' +
-        '• N4–N6 diplomas in engineering studies, IT, business and hospitality\n' +
-        '• Apprenticeships and artisan trades (electricians, welders, fitters, plumbers) with real earning power\n' +
-        'Many diplomas ladder into university degrees later. TVET prospectus matching is still being built — for now, look up your nearest public TVET college (e.g. Tshwane South, False Bay, eThekwini, Majuba or Lovedale) and check their NC(V) offerings.',
+        `TVET is a practical post-school route, and it does not use university APS. The directory currently contains ${TVET_COLLEGES.length} public colleges and ${TVET_PROGRAMMES.length} qualification/provider entries from DHET's 2026 occupational programme register.\\n\\n` +
+        (localLines.length ? `Possible matches${ctx.profile.province ? ` in ${ctx.profile.province}` : ''}:\\n${localLines.join('\\n')}\\n\\n` : `${noLocal}\\n\\n`) +
+        'The register is not a full catalogue of every NC(V), NATED/Report 191 or short course. A provider listing does not guarantee a current intake, a campus opening or a place. Check the college prospectus and contact the campus about entry requirements, applications, workplace placement and current NSFAS rules.\\n\\n' +
+        'Common qualification routes include NC(V), NATED/Report 191 and occupational or artisan programmes. The correct route depends on the qualification and your previous studies.',
+      chips: ['Find engineering TVET routes', 'Find IT TVET routes', 'How does NSFAS work?'],
     }
+  }
 
   if (has(input, ['nsfas', 'bursary', 'bursaries', 'fund', 'money', 'loan', 'fees', 'afford']))
     return {
@@ -203,7 +223,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on your best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), and Stellenbosch simply averages your best 6 subjects. Your results below show all of them side by side.',
+        'APS means Admission Point Score, but each university defines its own calculation. Bokamoso currently models: UCT's six-subject percentage score (maximum 600); Wits' best seven including LO, with English and Mathematics weighting (maximum 56); UWC's seven specified components, including English, an additional language, Maths or Maths Literacy, LO and the best three other subjects (maximum 65); UP, UJ and NWU's six-subject, 7-point scale (maximum 42); UKZN's six-subject scale with 8 points for 90%+ (maximum 48); and a general Stellenbosch six-subject average. Some faculties use different selection scores or additional tests, so always check the current prospectus.',
     }
 
   return {
