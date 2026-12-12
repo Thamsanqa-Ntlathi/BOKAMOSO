@@ -110,7 +110,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'maties',
     methodNote:
-      'This is a general six-subject NSC average: the best language of instruction plus five other 20-credit subjects, excluding Life Orientation. Some faculties use a different selection score, so this general average is not a substitute for the programme's selection formula. Max 100.',
+      'This is a general six-subject NSC average: the best language of instruction plus five other 20-credit subjects, excluding Life Orientation. Some faculties use a different selection score, so this general average is not a substitute for the programme selection formula. Max 100.',
     scaleLabel: 'out of 100 (average %)',
     max: 100,
     website: 'https://www.sun.ac.za',
