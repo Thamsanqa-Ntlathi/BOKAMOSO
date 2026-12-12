@@ -1,0 +1,53 @@
+name: One-time compatible dependency security update
+
+on:
+  push:
+    branches:
+      - development/aps-accuracy-and-tvet-programmes
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: contains(github.event.head_commit.message, 'Run compatible dependency security update')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pull request branch
+        uses: actions/checkout@v4
+        with:
+          ref: development/aps-accuracy-and-tvet-programmes
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Apply compatible audited fixes
+        run: npm audit fix
+
+      - name: Install the exact updated lockfile
+        run: npm ci
+
+      - name: Validate institutional and TVET data
+        run: npm run validate:data
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Type-check and build
+        run: npm run build
+
+      - name: Commit dependency lockfile updates
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "No dependency changes were required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "fix: update vulnerable dependencies within compatible ranges"
+          git push origin development/aps-accuracy-and-tvet-programmes
