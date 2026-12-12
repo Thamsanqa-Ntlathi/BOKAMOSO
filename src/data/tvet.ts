@@ -194,7 +194,22 @@ export const TVET_COLLEGES: TvetCollege[] = [
       { id: 'ehlanzeni-barberton-campus', name: 'Barberton Campus', officialSourceUrl: 'https://www.ehlanzenicollege.co.za/campuses/barberton/', verifiedAt: '2026-12-07' },
     ],
   },
-  { id: 'gert-sibande-tvet-college', name: "Gert Sibande TVET College", province: "Mpumalanga", directoryVerification: 'unverified' },
+  {
+    id: 'gert-sibande-tvet-college',
+    name: "Gert Sibande TVET College",
+    province: "Mpumalanga",
+    website: 'https://gscollege.edu.za/',
+    directoryVerification: 'verified',
+    campuses: [
+      { id: 'gert-sibande-balfour-campus', name: 'Balfour Campus', officialSourceUrl: 'https://gscollege.edu.za/balfour-campus/', verifiedAt: '2026-12-12' },
+      { id: 'gert-sibande-ermelo-campus', name: 'Ermelo Campus', officialSourceUrl: 'https://gscollege.edu.za/ermelo-campus/', verifiedAt: '2026-12-12' },
+      { id: 'gert-sibande-evander-campus', name: 'Evander Campus', officialSourceUrl: 'https://gscollege.edu.za/evander-campus/', verifiedAt: '2026-12-12' },
+      { id: 'gert-sibande-perdekop-campus', name: 'Perdekop Campus', officialSourceUrl: 'https://gscollege.edu.za/perdekop-campus/', verifiedAt: '2026-12-12' },
+      { id: 'gert-sibande-sibanesetfu-campus', name: 'Sibanesetfu Campus', officialSourceUrl: 'https://gscollege.edu.za/sibanesetfu-campus/', verifiedAt: '2026-12-12' },
+      { id: 'gert-sibande-standerton-campus', name: 'Standerton Campus', officialSourceUrl: 'https://gscollege.edu.za/standerton-campus/', verifiedAt: '2026-12-12' },
+      { id: 'gert-sibande-skills-academy', name: 'Skills Academy', officialSourceUrl: 'https://gscollege.edu.za/contact/', verifiedAt: '2026-12-12' },
+    ],
+  },
   {
     id: 'nkangala-tvet-college',
     name: "Nkangala TVET College",
