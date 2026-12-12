@@ -469,6 +469,20 @@ Sources:
 Checked: 12 December 2026.
 
 
+## MUT Management Sciences programme discovery entries — 12 December 2026
+
+Two exact programme records have been added to the indicative course catalogue from the current official Management Sciences page. Both are deliberately marked `needsVerification: true`, and the MUT calculator remains pending:
+- **National Diploma: Office Management & Technology** — the faculty page lists English Home Language Level 3 or First Additional Language Level 4, any other five accredited subjects, and a 25-point minimum. A pass in typing or Computer Studies is an added advantage.
+- **National Diploma: Public Administration** — the faculty page lists English Home Language Level 3 or First Additional Language Level 4, any other five accredited subjects, and a 25-point minimum.
+
+The source page supplies programme-specific entry information and CAO codes (MN-M-OT3 and MN-M-PA3), but it does not publish a complete programme-year selection rule, nor does it settle the university-wide general subject pool and Life Orientation weighting. The application data therefore shows these as programme discovery leads only. The match engine must continue to return **More information needed**; it must not calculate MUT points or issue an eligibility result.
+
+Official source:
+- [MUT — Study Management Sciences](https://www.mut.ac.za/prospective-students/study-at-mut/study-management-sciences/) — current programme table and career descriptions.
+- [MUT — Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) — best-five-subject headline, 8-point bands and general selection caveats.
+
+Checked: 12 December 2026.
+
 ## UNIVEN 2027 programme catalogue — initial verified entries
 
 The catalogue now includes 12 UNIVEN programme records based on the 2027 Undergraduate Prospectus. They cover general BA, Development Studies, LLB, Accounting Sciences, Nursing, Nutrition, Sports and Exercise Science, Biokinetics, Recreation and Leisure Studies, Psychology, Computer Science and Environmental Sciences.
