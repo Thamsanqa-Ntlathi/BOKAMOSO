@@ -52,7 +52,7 @@ npm ci
 npm run dev
 ```
 
-Validate university, course and TVET registry consistency:
+Validate university, course and TVET registry consistency and review dependency advisories in the pull-request checks:
 
 \`\`\`bash
 npm run validate:data
