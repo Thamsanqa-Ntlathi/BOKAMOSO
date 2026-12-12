@@ -203,3 +203,14 @@ Verified Orbit's official college directory and three learning delivery sites (B
 To avoid presenting stale options as open to new applicants, Report 191 Mechanical and Electrical engineering programmes were excluded because the prospectus says no new enrolments from 2027. Occupational Project Manager and Beauty/Nail Technology were held back because the detailed level table did not establish a clear NQF level. No unsupported level or eligibility was inferred.
 
 The national TVET catalogue now has 2,027 source-linked listings across 28 of 50 public-college directory entries. The remaining 22 colleges are still programme-data coverage gaps. The prospectus catalogue is not an intake or admission guarantee.
+
+
+## Taletso TVET College programme expansion — 12 December 2026
+
+Verified the College's three campuses (Mahikeng, Lichtenburg and Lehurutshe) against its official Programmes and Campuses page and updated the directory record. Added 36 campus-specific NCV records: 21 at Mahikeng, 6 at Lichtenburg and 9 at Lehurutshe, each covering Levels L2–L4.
+
+Only programmes explicitly shown as Active or New 2027 were included. NCV and NATED programmes marked Phasing Out were not added to new-entry choices. The College's app lists several QCTO occupational programmes as New 2027 but does not provide an NQF level on the campus page, so they remain a research gap rather than being assigned an inferred level. The page's special note limiting ICT New 2027 to Mahikeng was respected; that listing was not duplicated at Lehurutshe.
+
+All intakeStatus fields remain not_confirmed. The College's current programme badge is not equivalent to a guaranteed live intake or admission offer.
+
+The catalogue now contains 2,063 source-linked listings across 29 of 50 TVET colleges.
