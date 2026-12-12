@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { TvetProgrammeListing } from '@/types'
 import { TVET_COLLEGES } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
@@ -65,23 +65,48 @@ export function TvetSection() {
   const [programmeSearch, setProgrammeSearch] = useState('')
   const [expandedCollege, setExpandedCollege] = useState('')
   const [programmeListings, setProgrammeListings] = useState<TvetProgrammeListing[] | null>(null)
+  const [loadedProgrammeCollege, setLoadedProgrammeCollege] = useState('')
   const [programmeLoading, setProgrammeLoading] = useState(false)
   const [programmeLoadError, setProgrammeLoadError] = useState(false)
+  const programmeRequest = useRef(0)
+  const programmeChunkLoaders = import.meta.glob<{ default: TvetProgrammeListing[] }>('../data/generated/tvet/*.json')
 
   const toggleCollege = (collegeId: string) => {
     if (expandedCollege === collegeId) {
+      programmeRequest.current += 1
       setExpandedCollege('')
+      setProgrammeLoading(false)
       return
     }
+
     setExpandedCollege(collegeId)
-    if (!programmeListings && !programmeLoading) {
-      setProgrammeLoading(true)
-      setProgrammeLoadError(false)
-      void import('@/data/tvet-programmes')
-        .then((module) => setProgrammeListings(module.TVET_PROGRAMME_LISTINGS))
-        .catch(() => setProgrammeLoadError(true))
-        .finally(() => setProgrammeLoading(false))
+    setProgrammeListings(null)
+    setLoadedProgrammeCollege('')
+    setProgrammeLoading(true)
+    setProgrammeLoadError(false)
+    const requestId = ++programmeRequest.current
+    const chunkPath = `../data/generated/tvet/${collegeId}.json`
+    const loadProgrammeChunk = programmeChunkLoaders[chunkPath]
+
+    if (!loadProgrammeChunk) {
+      setProgrammeLoading(false)
+      setProgrammeLoadError(true)
+      return
     }
+
+    void loadProgrammeChunk()
+      .then((module) => {
+        if (programmeRequest.current === requestId) {
+          setProgrammeListings(module.default)
+          setLoadedProgrammeCollege(collegeId)
+        }
+      })
+      .catch(() => {
+        if (programmeRequest.current === requestId) setProgrammeLoadError(true)
+      })
+      .finally(() => {
+        if (programmeRequest.current === requestId) setProgrammeLoading(false)
+      })
   }
   const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
     const matchesText = college.name.toLowerCase().includes(query.toLowerCase())
@@ -144,13 +169,13 @@ export function TvetSection() {
                     className="rounded-full px-4 py-2 text-xs font-semibold text-white"
                     style={{ background: 'var(--ok-teal-deep)' }}
                   >
-                    {expandedCollege === college.id ? 'Hide programme list' : programmeListings ? `View ${programmeListings.filter((item) => item.institutionId === college.id).length} listed programme levels` : 'View listed programmes'}
+                    {expandedCollege === college.id ? 'Hide programme list' : loadedProgrammeCollege === college.id && programmeListings ? `View ${programmeListings.length} listed programme levels` : 'View listed programmes'}
                   </button>
                   {expandedCollege === college.id && (
                     <div className="mt-4 space-y-4 border-t pt-4">
                       {programmeLoading && <p className="text-xs" role="status">Loading the verified programme catalogue…</p>}
                       {programmeLoadError && <p className="text-xs" role="alert">The programme catalogue could not be loaded. Please try opening this college again.</p>}
-                      {programmeListings && (<>
+                      {loadedProgrammeCollege === college.id && programmeListings && (<>
                       <input
                         type="search"
                         value={programmeSearch}
@@ -160,10 +185,10 @@ export function TvetSection() {
                         className="w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
                       />
                       <p className="text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
-                        Showing {programmeListings.filter((item) => item.institutionId === college.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length} of {programmeListings.filter((item) => item.institutionId === college.id).length} listed programme levels
+                        Showing {programmeListings.filter((item) => `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length} of {programmeListings.length} listed programme levels
                       </p>
                       {college.campuses?.map((campus) => {
-                        const listings = programmeListings.filter((item) => item.institutionId === college.id && item.campusId === campus.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase()))
+                        const listings = programmeListings.filter((item) => item.campusId === campus.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase()))
                         if (!listings.length) return null
                         const sources = [...new Map(listings.map((item) => [item.sourceUrl, { url: item.sourceUrl, title: item.sourceTitle }])).values()]
                         return (
@@ -195,7 +220,7 @@ export function TvetSection() {
                           </div>
                         )
                       })}
-                      {programmeListings.filter((item) => item.institutionId === college.id && `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length === 0 && (
+                      {programmeListings.filter((item) => `${item.officialTitle} ${item.level} ${item.qualificationType}`.toLowerCase().includes(programmeSearch.trim().toLowerCase())).length === 0 && (
                         <p className="rounded-xl bg-white/70 p-4 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                           No listed programmes match that search. Try a different programme name, qualification type or level.
                         </p>
