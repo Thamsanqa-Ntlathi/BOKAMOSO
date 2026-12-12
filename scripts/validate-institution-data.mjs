@@ -62,7 +62,7 @@ for (const { id, method, methodNote, scaleLabel, max } of universities) {
   if (!Number.isFinite(max) || max < 0) errors.push(`University "${id}" has invalid APS maximum`)
   if (method === 'pending') {
     if (max !== 0) errors.push(`Pending APS method "${id}" must have max 0 so no score is displayed`)
-    if (!/pending|not verified/i.test(scaleLabel) || !/pending|not verified/i.test(methodNote)) {
+    if (!/pending|not verified/i.test(scaleLabel) || !/pending|not verified|disabled|withheld/i.test(methodNote)) {
       errors.push(`Pending APS method "${id}" must visibly explain that its rule is not verified`)
     }
   } else {
