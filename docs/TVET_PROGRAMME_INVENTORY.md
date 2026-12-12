@@ -18,7 +18,7 @@ The application directory contains 50 TVET college names. Programme-level catalo
 | Vhembe TVET College | Partially inventoried | Official course catalogue lists NC(V) and NATED programme families; campus-level and intake-year verification remains |
 | Waterberg TVET College | Partially inventoried | Official study-materials catalogue lists NC(V) and NATED subjects across centres/campuses; confirm current admissions availability and exact campus mapping |
 | Central Johannesburg TVET College | Partially inventoried | Official course page lists NATED programmes and named campuses; official About page confirms NC(V), NATED and SETA skills programmes. Campus-count wording on About page is internally inconsistent; use named campus/programme allocations rather than a hard-coded count |
-| Ekurhuleni East TVET College | Partially inventoried | Official courses and institutional pages list NC(V), Report 191, occupational and artisan programmes; campus/qualification detail available for several areas, but intake-year confirmation remains |
+| Ekurhuleni East TVET College | Expanded campus-linked catalogue | Current official pages support detailed NC(V) and Report 191 listings at Benoni, Springs, Daveyton, Kwa-Thema and Brakpan; campus allocation and published levels are retained separately. 2027 intake availability remains unconfirmed |
 | Ekurhuleni West TVET College | Partially inventoried | Official programme page lists NC(V) and NATED courses with campus allocations; confirm 2027 intake availability and current programme transition status |
 | Ehlanzeni TVET College | Campus-linked catalogue expanded | Current official campus pages identify programme mixes at seven campuses; the new Report 191 rows distinguish published N-level ranges from listings where the source does not state a level. 2027 intake availability remains unconfirmed |
 | Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
@@ -211,3 +211,25 @@ The catalogue now contains **112 Ehlanzeni records**, including **49 newly added
 Official sources: [Ehlanzeni courses and programme families](https://www.ehlanzenicollege.co.za/courses), [campus directory](https://www.ehlanzenicollege.co.za/campuses), and campus programme pages for [Mbombela](https://www.ehlanzenicollege.co.za/campuses/mbombela), [Barberton](https://www.ehlanzenicollege.co.za/campuses/barberton), [Mthimba](https://www.ehlanzenicollege.co.za/campuses/mthimba), [Mlumati](https://www.ehlanzenicollege.co.za/campuses/mlumati), [Mapulaneng](https://www.ehlanzenicollege.co.za/campuses/mapulaneng) and [Mashishing](https://www.ehlanzenicollege.co.za/campuses/mashishing).
 
 **Coverage change:** 49 additional catalogue rows; the total increases from 862 to **911 records across 10 of 50 TVET colleges**. This is programme-catalogue coverage, not verified intake availability or complete entry-requirement coverage.
+
+
+## Ekurhuleni East TVET College — five-campus catalogue expansion (12 December 2026)
+
+The EEC catalogue now has **93 records**, including **85 new campus-linked entries** across five campus pages:
+
+| Campus | NC(V) records | Report 191 records | Added |
+|---|---:|---:|---:|
+| Benoni | 6 | 12 | 18 |
+| Springs | 15 | 12 | 27 |
+| Daveyton | 6 | 9 | 15 |
+| Kwa-Thema | 12 | 12 | 24 |
+| Brakpan | 0 | 1 | 1 |
+| **Total** | **39** | **46** | **85** |
+
+The catalogue uses the campus pages for the campus-to-programme relationship and the college-wide courses page for the published qualification levels and curriculum details. The additional Brakpan Financial Management N5 row fills a gap: the Brakpan page repeats an N6 label in its Financial Management subsection, while the college-wide programme page lists N4, N5 and N6.
+
+Official sources: [college-wide courses](https://eec.edu.za/courses/), [Benoni](https://eec.edu.za/benoni-campus/), [Springs](https://eec.edu.za/springs-campus/), [Daveyton](https://eec.edu.za/daveyton-campus/), [Kwa-Thema](https://eec.edu.za/kwa-thema-campus/) and [Brakpan](https://eec.edu.za/brakpan-campus/). The college's [About Us page](https://eec.edu.za/about-us/) provides additional campus-to-study-area context.
+
+All new records retain `intakeStatus: 'not_confirmed'`. These are officially listed programme records, not confirmation that the programme is open for 2027 admission, has a current seat available, or is offered in every semester.
+
+**Coverage change:** 85 additional rows; TVET programme catalogue increases from 911 to **996 records across 10 of 50 colleges**.
