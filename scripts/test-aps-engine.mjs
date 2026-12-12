@@ -125,7 +125,7 @@ test('WSU does not count English twice to satisfy its two-language requirement',
   assert.match(result.notes.join(' '), /another language subject/)
 })
 
-test('WSU completes its six-subject score when English and a distinct second language are entered', () => {
+test('WSU completes its six-subject score with English and the complementary language category', () => {
   const learner = profile([
     { subject: 'english-fal', mark: 85 },
     { subject: 'sepedi-hl', mark: 80 },
@@ -141,5 +141,19 @@ test('WSU completes its six-subject score when English and a distinct second lan
   assert.ok(result.counted.some((row) => row.subject === 'english-fal'))
   assert.ok(result.counted.some((row) => row.subject === 'sepedi-hl'))
   assert.ok(!result.counted.some((row) => row.subject === 'life-orientation'))
+})
+
+test('WSU does not treat two First Additional Language subjects as a Home Language plus First Additional Language pair', () => {
+  const learner = profile([
+    { subject: 'english-fal', mark: 85 },
+    { subject: 'sepedi-fal', mark: 80 },
+    { subject: 'maths', mark: 75 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 65 },
+    { subject: 'geography', mark: 60 },
+  ])
+  const result = computeAps(university('wsu', 48), learner)
+  assert.equal(result.complete, false)
+  assert.match(result.notes.join(' '), /another language subject/)
 })
 
