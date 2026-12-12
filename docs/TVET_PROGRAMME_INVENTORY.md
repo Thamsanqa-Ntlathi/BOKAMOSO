@@ -6,7 +6,7 @@
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,830 source-linked listings across 24 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 24 colleges. The live TypeScript catalogue contains 1,863 source-linked listings across 25 institutions after the Flavius Mareka NC(V) expansion on 12 December 2026. Directory presence is not programme coverage, and the 24-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -605,3 +605,13 @@ Official sources: https://cjc.edu.za/our-campuses/ ; https://cjc.edu.za/top-cour
 - The College's website also notes Report 191 / NATED phase-out and transition to occupational qualifications. No legacy NATED listings were added from older material.
 
 Official sources: https://www.cct.edu.za/qualifications/vocational-studies ; https://www.cct.edu.za/faculties/information-technology ; https://cct.edu.za/qualifications/vocational-studies/115-ncv-primary-health-l2-4 ; https://www.cct.edu.za/about-us ; https://cct.edu.za/campuses/king ; https://cct.edu.za/campuses-m/city-campus ; https://cct.edu.za/campuses-m/crawford-campus ; https://cct.edu.za/campuses-m/gardens-campus ; https://cct.edu.za/campuses-m/guguletu-campus ; https://cct.edu.za/campuses-m/thornton-campus ; https://cct.edu.za/campuses-m/pinelands-campus ; https://cct.edu.za/campuses-m/wynberg-campus.
+
+
+
+## Letaba TVET College programme batch — 12 December 2026
+
+Added 33 source-linked programme-level listings for Letaba TVET College across four campuses: NCV Office Administration (Giyani and Tzaneen), NCV Tourism (Tzaneen), NCV Finance, Economics and Accounting (Tzaneen), NCV Civil Engineering & Construction (Maake), NCV Management (Generic) (Giyani), NATED Business Management (Tzaneen, Maake and Modjadji), NATED Management Assistant (Tzaneen), and NATED Financial Management (Tzaneen). NCV records are represented at Levels 2–4; NATED records at N4–N6.
+
+Evidence source caveat: the detailed campus/programme pages are hosted on the college-managed `dev.letcol.co.za` subdomain. The main public college site has NCV and NATED course listings, but detailed programme content is not exposed consistently in its public HTML. These records therefore carry an explicit note to verify the current prospectus and intake directly with Letaba. They must not be interpreted as confirming a 2027 intake. The validator now allows a programme source host that is a subdomain of the college campus source host, while still rejecting unrelated domains.
+
+The typed national catalogue now contains 1,863 source-linked listings across 25 colleges. This is a one-college expansion, not completion of the 50-college programme catalogue.
