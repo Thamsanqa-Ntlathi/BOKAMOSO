@@ -38,6 +38,13 @@ export default function App() {
           Boka<span className="gradient-wordmark">moso</span>
         </span>
         <div className="flex items-center gap-3">
+          <a
+            href="#project-progress"
+            className="rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/60"
+            style={{ borderColor: 'rgba(0,0,0,0.15)', color: 'var(--ok-ink)' }}
+          >
+            Project progress
+          </a>
           <button
             onClick={() => setChatOpen(true)}
             className="cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/60"
