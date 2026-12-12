@@ -77,6 +77,8 @@ npm run preview
 ## Source references
 
 - Department of Higher Education and Training (DHET): [2026 occupational programmes at public TVET colleges](https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf)
+- University of Pretoria: [2027 undergraduate prospectus](https://www.up.ac.za/media/shared/368/2027/2027-undergraduate-prospectus.zp275391.pdf)
+- University of Johannesburg: [2027 undergraduate prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
 - NWU: [2027 undergraduate prospectus](https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/2027%20Prospectus/2027%20Undergraduate%20Prospectus.pdf)
 - Wits: [Undergraduate entry requirements](https://www.wits.ac.za/undergraduate/entry-requirements/)
 - UWC: [APS calculator](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate/aps-calculator)
