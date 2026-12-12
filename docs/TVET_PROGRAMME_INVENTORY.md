@@ -1,12 +1,12 @@
 # BOKAMOSO — TVET Programme Inventory
 
 **Scope:** Public TVET college programme discovery across South Africa  
-**Checked:** 6 December 2026  
+**Checked:** 12 December 2026  
 **Evidence rule:** College websites and prospectuses are preferred. A programme is not marked as currently open for applications merely because it appears in a prospectus or course catalogue. Campus, qualification type, level, intake year and source must be retained separately.
 
 ## Coverage summary
 
-The application directory contains 50 TVET college names. This register begins the programme-level verification; directory presence is not programme coverage. The programme-level research now covers seven Limpopo colleges and all eight Gauteng colleges, with differing evidence depth. Programme-level verification remains distinct from the 50-college directory.
+The application directory contains 50 TVET college names. Programme-level catalogue records currently exist for 10 colleges: five in Limpopo, three in Mpumalanga, one in Free State and one in Gauteng. Directory presence is not programme coverage, and the 10-college programme catalogue is not a completed national catalogue.
 
 | College entry | Programme research status | Evidence / limitation |
 |---|---|---|
@@ -20,6 +20,7 @@ The application directory contains 50 TVET college names. This register begins t
 | Central Johannesburg TVET College | Partially inventoried | Official course page lists NATED programmes and named campuses; official About page confirms NC(V), NATED and SETA skills programmes. Campus-count wording on About page is internally inconsistent; use named campus/programme allocations rather than a hard-coded count |
 | Ekurhuleni East TVET College | Partially inventoried | Official courses and institutional pages list NC(V), Report 191, occupational and artisan programmes; campus/qualification detail available for several areas, but intake-year confirmation remains |
 | Ekurhuleni West TVET College | Partially inventoried | Official programme page lists NC(V) and NATED courses with campus allocations; confirm 2027 intake availability and current programme transition status |
+| Ehlanzeni TVET College | Campus-linked catalogue expanded | Current official campus pages identify programme mixes at seven campuses; the new Report 191 rows distinguish published N-level ranges from listings where the source does not state a level. 2027 intake availability remains unconfirmed |
 | Sedibeng TVET College | Partially inventoried | Official 2027 programme page lists NC(V), occupational and skills programmes with several campus allocations and entry criteria; application page states 2027 NC(V)/occupational applications close 30 September 2026 |
 | South West Gauteng TVET College | Partially inventoried | Official prospective-student page confirms NC(V) and Report 191; 2026 occupational brochure identifies campus footprint and qualification scope; current detailed campus-by-programme list still needs extraction |
 | Tshwane North TVET College | Partially inventoried | Official programme and campus pages list NC(V) and 2027 occupational qualifications with entry criteria and campus allocations; current application availability still needs confirmation |
@@ -196,3 +197,17 @@ The programme data now contains 162 campus-linked catalogue rows transcribed fro
 Official source: [Gert Sibande TVET College 2025 Prospectus](https://gscollege.edu.za/wp-content/uploads/2025/02/2025-Prospectors.pdf). The college's official site confirms the six main campuses and that NC(V) and NATED offerings vary by campus. This is catalogue evidence only: all new records retain `intakeStatus: 'not_confirmed'`; the 2025 prospectus does not establish 2027 intake availability. Some NATED course/subject combinations vary by N-level, so the programme-family rows should not be read as a guarantee that every subject is offered at every level/campus in the next intake.
 
 **Coverage change:** programme catalogue now spans 10 of 50 TVET colleges; total catalogue rows increase from 700 to 862, subject to CI validation.
+
+
+## Ehlanzeni TVET College — current campus listings expanded (12 December 2026)
+
+The catalogue now contains **112 Ehlanzeni records**, including **49 newly added Report 191 programme records** mapped to the college's official campus pages. The additions cover Mbombela, Barberton, Mthimba, Mlumati, Mapulaneng and Mashishing campuses.
+
+- **36 records** use N-levels stated on the college pages (including N1–N6 and N4–N6 ranges, expanded into individual level rows).
+- **13 records** preserve a Report 191 programme name where the campus page does not state the level. These rows say `Level not specified by source`; no N-level has been inferred.
+- Existing NC(V) records remain campus-linked. The college-wide course page lists NC(V) programme families, while its campus pages identify each campus's mix.
+- All new records retain `intakeStatus: 'not_confirmed'`. A programme being listed on the college website is not proof of a current 2027 intake or an available place.
+
+Official sources: [Ehlanzeni courses and programme families](https://www.ehlanzenicollege.co.za/courses), [campus directory](https://www.ehlanzenicollege.co.za/campuses), and campus programme pages for [Mbombela](https://www.ehlanzenicollege.co.za/campuses/mbombela), [Barberton](https://www.ehlanzenicollege.co.za/campuses/barberton), [Mthimba](https://www.ehlanzenicollege.co.za/campuses/mthimba), [Mlumati](https://www.ehlanzenicollege.co.za/campuses/mlumati), [Mapulaneng](https://www.ehlanzenicollege.co.za/campuses/mapulaneng) and [Mashishing](https://www.ehlanzenicollege.co.za/campuses/mashishing).
+
+**Coverage change:** 49 additional catalogue rows; the total increases from 862 to **911 records across 10 of 50 TVET colleges**. This is programme-catalogue coverage, not verified intake availability or complete entry-requirement coverage.
