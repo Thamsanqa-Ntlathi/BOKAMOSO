@@ -356,7 +356,7 @@ Official sources: [Occupational Programmes overview](https://www.ntc.edu.za/occu
 
 ## Current catalogue snapshot — 12 December 2026 (CI-validated)
 
-The current source catalogue contains **1,326 parsed, source-linked programme listings across 13 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The validator reported that all 1,326 rows were parsed and that intake status remains unconfirmed.
+The current source catalogue contains **1,329 parsed, source-linked programme listings across 14 colleges**. The dedicated GitHub Actions run for commit `2e08f5842fbab553039a425da6e843aaa2e3ae87` completed successfully on the programme-data change, and the subsequent documentation run for `78892ab024d464acebcfb71b8892a91d7678aadc` also completed successfully. The latest validator run on commit `a394d5ffcfe1592c0d4f6d56d3c187427d8cd658` passed institution data validation, lint, TypeScript checking and the production build; the catalogue parser reported 1,329 rows and that intake status remains unconfirmed.
 
 | College | Listings |
 |---|---:|
@@ -373,15 +373,16 @@ The current source catalogue contains **1,326 parsed, source-linked programme li
 | Ekurhuleni West | 185 |
 | South West Gauteng | 143 |
 | Tshwane South | 16 |
-| **Total** | **1,326** |
+| Central Johannesburg | 3 |
+| **Total** | **1,329** |
 
-This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 37 colleges in the directory do not yet have programme-level records in this catalogue.
+This is a catalogue parsing and structural-validation result, not a national completeness claim, admission-eligibility certification, live intake check or confirmation of available seats. All programme records retain `intakeStatus: 'not_confirmed'`. The remaining 36 colleges in the directory do not yet have programme-level records in this catalogue.
 
 
 
 ## Central Johannesburg TVET College — initial verified programme record (12 December 2026)
 
-- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus.
+- The official campus page explicitly lists seven named campuses: Alexandra, Ellis Park, Langlaagte, Parktown, Riverlea, Smit Street and Troyeville. The college's About page states eight campuses but names seven; the directory therefore retains the seven individually named sites and flags the campus count for review rather than inventing an eighth campus. The college is now one of 14 colleges with programme-level records.
 - Added three NC(V) Information Technology & Computer Science level records (L2, L3, L4), explicitly located at Troyeville Campus on the official course page.
 - The course page states entry progression as Grade 9 or Level 1 for L2, Level 2 qualification for L3 and Level 3 qualification for L4; these are descriptive source notes and are not used as automatic eligibility guarantees.
 - The official course page says three years full-time and January enrolment, but the records retain `intakeStatus: not_confirmed` because a current intake must be separately confirmed.
