@@ -2,7 +2,7 @@
 
 Last repository inspection: 12 December 2026 (Africa/Johannesburg)  
 Working branch: `application-automation-foundation`  
-Latest fully validated baseline: `2b7b57623c364305b22a71eabf43f86c0aee6091`. GitHub Actions run [49009032199](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/49009032199) passed the 2,450-row / 38-college catalogue and all automated checks. Mnambithi's 61 current-source programme rows and five campus records were added after that baseline and await their own CI result.  
+Latest code/data head: `f1aacb61964e9ac6af2badec9142123bbfbee9b6`. The 2,511-row / 39-college Mnambithi catalogue and its bracketed campus identifiers are in the branch; the validator regex has been corrected, and the final CI failure was a documentation count mismatch (occupational total 255, not 233). The corrected coverage documentation is committed next and its CI run will be the release check.  
 Production branch: `main`  
 PR #1 — [APS accuracy and course matching safeguards](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/1): open, draft and unmerged.  
 PR #2 — [Application automation foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2): open, draft, unmerged and undeployed.
@@ -65,7 +65,7 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Verified six campus records from the College's current campus/contact pages and updated South Cape's directory status from unverified to verified.
 - Added 24 NC(V) programme/campus/level records covering eight combinations: Office Administration at Beaufort West, Bitou and George; Engineering & Related Design, Electrical Infrastructure Construction and Tourism at Mossel Bay; Hospitality and Safety in Society at Oudtshoorn. Each combination is represented at NC(V) Levels 2–4.
 - Programme-to-campus mapping comes from the College's individual programme pages, not the older 2020 campus pamphlet alone. The official 2027 apply page describes the general application process, but it does not confirm that each programme/campus combination will run in the next intake; all 24 rows remain intakeStatus: not_confirmed.
-- National catalogue checkpoint: 2,511 listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 233 occupational. Sixteen college directory entries still have no programme-level rows.
+- National catalogue checkpoint: 2,511 listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 255 occupational. Sixteen college directory entries still have no programme-level rows.
 
 
 ### Latest end-to-end validation — 12 December 2026
@@ -76,27 +76,27 @@ All TVET listings retain `intakeStatus: 'not_confirmed'`. The catalogue is not a
 - Verified all eight college campuses against the current official campus directory and the individual campus pages; changed the college directory record from unverified to verified.
 - Added 72 NC(V) programme/campus/level rows across 24 combinations: Safety in Society; Tourism; Primary Agriculture; Office Administration; Hospitality; Information Technology & Computers; Civil Engineering & Building Construction; Engineering & Related Design; Electrical Infrastructure Construction; and Finance, Economic & Accounting. Each confirmed campus/programme combination is represented at Levels 2–4.
 - Programme-to-campus mapping uses the College's current NC(V) category page. All listings remain intake-unconfirmed: 2027 application adverts exist, but the public listing does not establish that every programme/campus/level combination has a place in the current intake.
-- National catalogue checkpoint: 2,511 listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 233 occupational. Fifteen college directory entries still have no programme-level rows.
+- National catalogue checkpoint: 2,511 listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 255 occupational. Fifteen college directory entries still have no programme-level rows.
 
 ### Coastal KZN TVET College — eight campuses and 63 NC(V) rows — 12 December 2026
 - Verified eight named college campuses using the official campus directory and individual campus pages; changed the Coastal KZN directory record from unverified to verified.
 - Added 63 NC(V) rows across 11 programmes and 21 campus/programme combinations, each at Levels 2–4. Each row links to the corresponding official programme detail page.
 - Audited the separate student registration page and recorded an eligibility conflict: course pages show broad Grade 9 guidance, while registration rules specify different grade/Mathematics conditions by programme group and a possible colour-competency test for Electrical Construction. No generic eligibility rule has been added to the catalogue; automated matching must wait for programme/intake clarification.
 - All new rows remain intake-unconfirmed. Catalogue evidence does not establish open 2027 places or learner eligibility.
-- National catalogue checkpoint: 2,511 source-linked listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 233 occupational. Fourteen college directory entries still have no programme-level rows.
+- National catalogue checkpoint: 2,511 source-linked listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 255 occupational. Fourteen college directory entries still have no programme-level rows.
 
 ### Esayidi TVET College — six main campuses and 36 NC(V) rows — 12 December 2026
 - Verified the six main campus pages and changed Esayidi's directory record from unverified to verified. The College distinguishes these main campuses from five Community Development Centres, Sizanani Skills Centre and the Technology Centre; only the six main campuses are in the current TvetCampus schema.
 - Added 36 NC(V) programme/campus/level rows across 12 combinations: Enyenyezi (Office Administration, Electrical Infrastructure Construction); Gamalakhe (Hospitality, Tourism, Primary Agriculture, Finance, Economics and Accounting); Clydesdale (Office Administration, Education and Development); uMzimkhulu (Primary Agriculture); Port Shepstone (Office Administration); and Kokstad (Office Administration, Civil Engineering).
 - Every row is supported by a College campus page listing the programme at Levels 2–4. All rows remain intake-unconfirmed.
 - Withheld Port Shepstone's Civil Engineering row because its page's vocational detail conflicts with the heading (Freight Logistics appears in the table). Withheld the 2026 occupational leads where the NQF level was not stated. This prevents a programme heading or course title from being treated as sufficient proof of a complete qualification record.
-- National catalogue checkpoint: 2,511 source-linked listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 233 occupational. Thirteen college directory entries still have no programme-level rows.
+- National catalogue checkpoint: 2,511 source-linked listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 255 occupational. Thirteen college directory entries still have no programme-level rows.
 
 ### Majuba TVET College — historical NC(V) catalogue and campus review — 12 December 2026
 - Added five physical campus records from the official Majuba prospectus: Majuba Technology Centre, Newcastle Technology Centre, IT and Business Campus, Dundee Technology Centre, and Centre for People Development. The College's prospectus says eight campuses, but its detailed campus section names these five physical sites plus an Open Learning Unit based at CPD. The directory is intentionally `needs_review`; do not report the five records as a verified complete campus list.
 - Added 42 NC(V) programme/campus/level listings from the official 2023 prospectus: 14 programme/campus combinations, each at Levels 2–4. The campus allocation follows the prospectus matrix and campus descriptions.
 - The source is historical (2023), not a live 2026/2027 intake guide. Each row carries an explicit historical-source caveat; all intakes remain unconfirmed. The prospectus also reserves the College's ability to change offerings based on student numbers and to change delivery venues.
-- National catalogue checkpoint: 2,511 source-linked listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 233 occupational. Twelve college directory entries still have no programme-level rows.
+- National catalogue checkpoint: 2,511 source-linked listings across 39 of 50 colleges — 1,554 NC(V), 702 NATED and 255 occupational. Twelve college directory entries still have no programme-level rows.
 
 ### Mnambithi TVET College — current campus directory and programme catalogue — 12 December 2026
 - Verified five official campus records: Estcourt, Ezakheni [A], Ezakheni [B], Ezakheni [E] and Ladysmith. The official Ezakheni [B] page identifies it as a Skills Centre; the college-wide programme matrix lists it separately as “Ezakheni Skills Centre”, so the two references map to the same campus ID.
