@@ -72,7 +72,7 @@ export default function ProjectProgress() {
       return () => window.cancelAnimationFrame(frame)
     }
 
-    if (!('IntersectionObserver' in window)) {
+    if (typeof IntersectionObserver === 'undefined') {
       const frame = window.requestAnimationFrame(() => setHasEntered(true))
       return () => window.cancelAnimationFrame(frame)
     }
