@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 const programmeSource = readFileSync(new URL('../src/data/tvet-programmes.ts', import.meta.url), 'utf8')
 const collegeSource = readFileSync(new URL('../src/data/tvet.ts', import.meta.url), 'utf8')
 const errors = []
+const institutionIds = new Set([...collegeSource.matchAll(/id: '([^']+)'/g)].map(([, id]) => id))
 
 const collegeCampusMap = new Map()
 for (const match of collegeSource.matchAll(/\{\n    id: '([^']+)',([\s\S]*?)\n  \},/g)) {
