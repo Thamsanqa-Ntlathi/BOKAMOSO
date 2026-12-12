@@ -2,7 +2,7 @@
 
 Last repository audit: 12 December 2026  
 Audited development branch: `application-automation-foundation`  
-Audited commit at this register update: `5fed38129fe33daf5364927ea7992f5f2152cca8`  
+Audited commit at this register update: `a7ffa047d33c4ace2ca73965043564e776990467`  
 PR #2: [application foundation](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/pull/2) (open, draft, unmerged and undeployed)
 
 ## Verified repository baseline
@@ -16,8 +16,8 @@ Counts were recalculated from the TypeScript data files on the audited developme
 | General APS methods | 24 configured; 2 pending | Partial; MUT and UMP general calculators remain deliberately disabled |
 | University course records | 102 across 11 universities | Indicative catalogue; not a completed national programme registry |
 | Course records flagged for verification | 29 | Open verification work; includes two MUT programme discovery leads held incomplete |
-| TVET programme listings | 1,805 across 23 colleges | Source-linked catalogue; 27 colleges still have no programme-level rows |
-| TVET NC(V) listings | 984 | Published programme records; intake unconfirmed |
+| TVET programme listings | 1,830 across 24 colleges | Source-linked catalogue; 26 colleges still have no programme-level rows |
+| TVET NC(V) listings | 1,009 | Published programme records; intake unconfirmed |
 | TVET NATED listings | 644 | Published programme records; lifecycle/phase-out caveats apply where recorded |
 | TVET occupational listings | 177 | Published programme records with source-backed level/campus detail |
 | Verified application schemas | 0 | No authoritative programme/intake application schemas populated |
@@ -39,6 +39,7 @@ TVET catalogue distribution:
 - Waterberg: 64
 - Ikhala: 62
 - Maluti: 4
+- Flavius Mareka: 25
 - Sekhukhune: 56
 - King Hintsa: 45
 - Buffalo City: 43
@@ -56,10 +57,10 @@ The 102-record university course catalogue is separate from the canonical source
 
 - Institution-directory CI validates 26 universities, 50 uniquely identified TVET colleges, university website fields and representation of all nine provinces.
 - University-course validation parses all 102 records and checks unique IDs, valid institution references, course/faculty/APS fields, requirements/career fields, rationale for every verification hold, HTTPS source provenance and check dates where source metadata is present; CI reconciles the course counts in README and this register.
-- TVET validation parses all 1,805 programme rows and checks unique IDs/combinations, institution/campus membership, HTTPS source metadata, qualification type/level, last-checked date and unconfirmed intake status.
+- TVET validation parses all 1,830 programme rows and checks unique IDs/combinations, institution/campus membership, HTTPS source metadata, qualification type/level, last-checked date and unconfirmed intake status.
 - TVET CI also reconciles the README and detailed inventory counts against the actual parsed catalogue, preventing stale headline coverage claims.
-- The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 23 lazy chunks for the 1,805-row catalogue.
-- Latest fully successful national-data/lint/type-check/build workflow at the time of this register: [GitHub Actions run #507](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/48968930703). It validated 26 universities, 50 TVET colleges, 102 university course records across 11 universities (29 explicitly held incomplete), and 1,805 TVET records across 23 colleges using Node 24 and the Node 24-compatible checkout/setup-node actions.
+- The TVET explorer uses generated, per-college JSON chunks. The build-time generator verifies that every source row was parsed and that programme IDs are unique before writing college-specific chunks. It generated 24 lazy chunks for the 1,830-row catalogue.
+- Latest fully successful national-data/lint/type-check/build workflow at the time of this register refresh: pending the post-Flavius CI run. The preceding green run #507 validated 26 universities, 50 TVET colleges, 102 university course records across 11 universities (29 explicitly held incomplete), and 1,805 TVET listings across 23 colleges.
 - Production build #483 reported a 407.31 kB main JS bundle (111.50 kB gzip); the largest individual TVET chunk was Vhembe at 88.27 kB (2.81 kB gzip). The previous single TVET data chunk was 778.13 kB.
 - APS calculators withhold scoring for unresolved general methods. MUT's best-five subject aggregate and 8-point matrix are confirmed on its current official page, but universal subject-pool/LO treatment is not clear enough for a general calculator. Two MUT Management Sciences programme discovery records (Office Management & Technology and Public Administration) are now included with official programme source links; both remain held incomplete and do not calculate MUT APS. UMP's 2026 Almanac confirms the prescribed seven-subject structure; LO is halved on the official BEd Foundation Phase page only. Both general calculators remain pending.
 - Application workflow types cover drafts, learner approval/status transitions and evidence-gated confirmation. Application drafts and shortlists remain local browser data.
