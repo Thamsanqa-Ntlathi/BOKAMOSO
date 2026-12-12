@@ -251,8 +251,8 @@ export const TVET_COLLEGES: TvetCollege[] = [
     website: 'https://leptvetcol.edu.za/',
     directoryVerification: 'verified',
     campuses: [
-      { id: 'lephalale-main-campus', name: 'Lephalale Campus', officialSourceUrl: 'https://www.dhet.gov.za/SitePages/L.aspx', verifiedAt: '2026-12-06' },
-      { id: 'lephalale-modimolle-campus', name: 'Modimolle Campus', officialSourceUrl: 'https://www.dhet.gov.za/SitePages/L.aspx', verifiedAt: '2026-12-06' },
+      { id: 'lephalale-main-campus', name: 'Lephalale Campus', officialSourceUrl: 'https://www.linkedin.com/posts/lephalale-tvet-college_applicationsnowopen-2026applications-applynow-activity-7367096941542801408-jUwg', verifiedAt: '2026-12-12' },
+      { id: 'lephalale-modimolle-campus', name: 'Modimolle Campus', officialSourceUrl: 'https://www.linkedin.com/posts/lephalale-tvet-college_applicationsnowopen-2026applications-applynow-activity-7367096941542801408-jUwg', verifiedAt: '2026-12-12' },
     ],
   },
   {
