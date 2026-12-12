@@ -110,3 +110,36 @@ test('an institution with an unverified method never emits a numeric score', () 
   assert.equal(result.max, 0)
   assert.match(result.notes.join(' '), /not yet been verified/)
 })
+
+test('WSU does not count English twice to satisfy its two-language requirement', () => {
+  const learner = profile([
+    { subject: 'english-fal', mark: 85 },
+    { subject: 'maths', mark: 80 },
+    { subject: 'physical-sciences', mark: 75 },
+    { subject: 'life-sciences', mark: 70 },
+    { subject: 'geography', mark: 65 },
+    { subject: 'history', mark: 60 },
+  ])
+  const result = computeAps(university('wsu', 48), learner)
+  assert.equal(result.complete, false)
+  assert.match(result.notes.join(' '), /another language subject/)
+})
+
+test('WSU completes its six-subject score when English and a distinct second language are entered', () => {
+  const learner = profile([
+    { subject: 'english-fal', mark: 85 },
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'maths', mark: 75 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 65 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'life-orientation', mark: 90 },
+  ])
+  const result = computeAps(university('wsu', 48), learner)
+  assert.equal(result.complete, true)
+  assert.equal(result.counted.length, 6)
+  assert.ok(result.counted.some((row) => row.subject === 'english-fal'))
+  assert.ok(result.counted.some((row) => row.subject === 'sepedi-hl'))
+  assert.ok(!result.counted.some((row) => row.subject === 'life-orientation'))
+})
+
