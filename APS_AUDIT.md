@@ -585,3 +585,45 @@ Official sources:
 - [UMP BEd Foundation Phase admission requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching.aspx)
 
 Checked: 6 December 2026.
+
+
+## APS verification follow-up — 12 December 2026
+
+This follow-up records a fresh check of the two institutions still marked pending in the general APS directory. It does not enable either calculator: the evidence is useful, but neither institution currently has a single complete, unambiguous university-wide 2027 rule in the material reviewed.
+
+### Mangosuthu University of Technology (MUT)
+
+**Decision: keep the general numeric calculator disabled.**
+
+Freshly checked MUT's current official Admission Requirements page. It explicitly says that the points aggregate is calculated from the **best five subjects** and publishes an NSC conversion of 3 points for 40–49%, 4 for 50–59%, 5 for 60–69%, 6 for 70–79%, 7 for 80–89% and 8 for 90–100%. However, the page does not clearly state the general subject pool or settle Life Orientation treatment.
+
+The official Apply page and individual faculty/programme pages show qualification-specific subject conditions and totals. The 2026 General Rules handbook, meanwhile, says six recognised NSC 20-credit subjects are required and excludes Life Orientation. That older general rule conflicts with the current page's best-five headline. The 2026 prospectus is useful historical programme evidence, but it is not a universal 2027 formula.
+
+**Implementation decision:** retain `method: 'pending'`; do not silently choose best five or best six, and do not infer LO treatment. Use programme-specific points only where the exact current qualification page or prospectus states the subject count and treatment clearly. The published point-band table can be retained as source evidence, not used to produce a general learner total until the subject-selection rule is confirmed.
+
+Sources checked:
+- MUT current Admission Requirements: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- MUT Apply and programme requirements: https://www.mut.ac.za/prospective-students/apply/
+- MUT 2026 General Rules and Regulations Handbook: https://www.mut.ac.za/wp-content/uploads/2026/01/2026-General-Rules-and-Regulation-Handbook-14-Jan-2026.pdf
+- MUT 2026 First-Year Prospectus: https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
+
+### University of Mpumalanga (UMP)
+
+**Decision: keep the university-wide calculator pending; preserve programme-specific rules.**
+
+The official UMP 2026 Almanac describes APS as based on the prescribed subjects for the qualification. It states that where more than seven NSC subjects are presented, the four compulsory subjects for the programme plus the best three other subjects are counted. Its NSC subject structure includes Life Orientation and either Mathematics or Mathematical Literacy, as well as two languages (one English). The exact prescribed set depends on the qualification.
+
+A current official UMP Bachelor of Education in Foundation Phase Teaching page explicitly says that the seven prescribed subjects are used and the Life Orientation achievement rating is divided by two. This is direct evidence for that qualification, not proof that the same weighting applies to every UMP programme. The official 2027 online application page confirms the 2027 cycle but does not publish a university-wide APS conversion table.
+
+**Implementation decision:** retain `method: 'pending'` for the general UMP calculator. Record the seven-subject / half-LO rule only against the specific BEd Foundation Phase programme, after its current programme requirements have been represented in the course catalogue. Do not generalise it to other UMP qualifications.
+
+Sources checked:
+- UMP 2026 Almanac: https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US
+- UMP BEd Foundation Phase admission requirements: https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching
+- UMP 2027 Online Applications: https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications
+
+### Audit outcome
+
+- MUT: current best-five headline and point bands confirmed; subject count / LO rule remains unresolved. No formula change.
+- UMP: seven prescribed subjects and half-LO weighting confirmed for BEd Foundation Phase only; no university-wide formula established. No formula change.
+- Both institutions remain safely withheld from general numeric APS output. This is an intentional accuracy safeguard, not an implementation omission.
