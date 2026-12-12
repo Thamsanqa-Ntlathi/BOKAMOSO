@@ -62,7 +62,44 @@ const declaredRowCount = [...programmeSource.matchAll(/\bid:\s*["'][^"']+["']|"i
 // Keep public coverage claims in sync with the catalogue that this validator parses.
 const readmeSource = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
 const inventorySource = readFileSync(new URL('../docs/TVET_PROGRAMME_INVENTORY.md', import.meta.url), 'utf8')
-const catalogueCollegeCount = new Set(rows.map(row => row.institutionId)).size
+const catalogueCollegeIds = new Set(rows.map(row => row.institutionId))
+const catalogueCollegeCount = catalogueCollegeIds.size
+
+// Keep the human-readable "colleges still awaiting programme rows" section
+// synchronized with the actual 50-college directory and parsed catalogue.
+const directoryEntries = []
+const directoryLines = collegeSource.split(/\\r?\\n/)
+for (let index = 0; index < directoryLines.length; index += 1) {
+  const line = directoryLines[index]
+  if (!/^  \\{$/.test(line) && !/^  \\{ id:/.test(line)) continue
+  const block = directoryLines.slice(index, index + 8).join('\\n')
+  const idMatch = block.match(/^  \\{\\s*id: '([^']+)'|^  \\{ id: '([^']+)'/m)
+  const nameMatch = block.match(/^\\s{4}name: "([^"]+)"|^  \\{ id: '[^']+', name: "([^"]+)"/m)
+  const id = idMatch?.[1] ?? idMatch?.[2]
+  const name = nameMatch?.[1] ?? nameMatch?.[2]
+  if (id && name) directoryEntries.push({ id, name })
+}
+const missingDirectoryEntries = directoryEntries.filter(entry => !catalogueCollegeIds.has(entry.id))
+const gapSection = inventorySource.match(
+  /### Colleges still awaiting programme-level records \\((\\d+)\\)\\s+([\\s\\S]*?)\\n\\nThese are programme-catalogue gaps/,
+)
+if (!gapSection) {
+  errors.push('TVET inventory is missing the machine-checkable list of colleges without programme rows')
+} else {
+  const declaredGapCount = Number(gapSection[1])
+  const listedGapNames = [...gapSection[2].matchAll(/^\\*\\*[^*]+:\\*\\*\\s*(.+)$/gm)]
+    .flatMap(([, names]) => names.split(';').map(name => name.trim().replace(/\\.$/, '')).filter(Boolean))
+  const expectedGapNames = missingDirectoryEntries.map(entry => entry.name).sort()
+  const actualGapNames = listedGapNames.slice().sort()
+  if (declaredGapCount !== missingDirectoryEntries.length || listedGapNames.length !== declaredGapNames) {
+    errors.push(`TVET inventory gap count is stale: expected ${missingDirectoryEntries.length} named colleges, heading declares ${declaredGapCount} and list contains ${listedGapNames.length}`)
+  }
+  if (JSON.stringify(actualGapNames) !== JSON.stringify(expectedGapNames)) {
+    const missingNames = expectedGapNames.filter(name => !actualGapNames.includes(name))
+    const extraNames = actualGapNames.filter(name => !expectedGapNames.includes(name))
+    errors.push(`TVET inventory gap list does not match the directory/catalogue; missing: ${missingNames.join(', ') || 'none'}; stale/extra: ${extraNames.join(', ') || 'none'}`)
+  }
+}
 const readmeCoverage = readmeSource.match(/\|\s*TVET programme catalogue\s*\|\s*([\d,]+) source-linked listings across (\d+) colleges\s*\|/)
 const inventoryCoverage = inventorySource.match(/contains ([\d,]+) source-linked listings across (\d+) institutions/)
 const numeric = value => Number(value.replace(/,/g, ''))
