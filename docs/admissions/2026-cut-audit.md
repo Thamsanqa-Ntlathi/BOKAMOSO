@@ -28,17 +28,18 @@ CUT states a general minimum of 27 points, but programme pages set their own hig
 
 CUT's current page says 50% in English Home Language or First Additional Language is generally expected. Its 2026 Calendar states that applicants with at least 27 CUT points and 40–49% in English may be considered individually at the relevant Dean's discretion. Bokamoso flags this case for manual review; it does not treat the discretion as guaranteed admission.
 
-CUT programme pages describe the NSC bachelor or diploma endorsement, including four subjects at the relevant level, Home Language at 40%, and the Language of Learning and Teaching at 30%. The matcher checks the four-subject threshold, a Home Language mark of at least 40%, and English at least 30%. Programme-specific English minima (usually 50%) remain separate.
+CUT programme pages describe the NSC bachelor or diploma endorsement, including four subjects at the relevant level, Home Language at 40%, and the Language of Learning and Teaching at 30%. The matcher checks the four-subject threshold, a Home Language mark of at least 40%, English at least 30%, and the 6-of-7 NSC pass rule. A single subject below 30% is allowed; two failing subjects among the seven counted subjects are not. Programme-specific English minima (usually 50%) remain separate.
 
 ## Programme starter catalogue
 
-Eight routes are currently recorded from CUT's live programme pages:
+Nine routes are currently recorded from CUT's live programme pages:
 
 - Bachelor of Engineering Technology in Mechanical Engineering (APS 32; Mathematics 60%, Physical Sciences 50%, English 50%).
 - Bachelor of Engineering Technology in Electrical Engineering (APS 32; Mathematics 60%, Physical Sciences 50%, English 50%).
 - Diploma in Engineering Technology in Mechanical Engineering (APS 27; Mathematics, Physical Sciences and English 50%).
 - Diploma in Engineering Technology in Electrical Engineering (APS 27; Mathematics, Physical Sciences and English 50%).
 - Diploma in Computer Networking (APS 27; Mathematics or Computer Science 40%, or Mathematical Literacy 60%).
+- Diploma in Computer Networking ECP (APS 22–26; Mathematics or Information Technology/Computer Studies 40%, or Mathematical Literacy 60%; selection test and ECP restrictions apply).
 - Diploma in Information Technology (same mainstream APS and subject alternatives; Bloemfontein and Welkom).
 - Diploma in Information Technology ECP (APS 22–26, Maths or Information Technology 40%, or Maths Literacy 60%, English 50%; subject to selection and ECP regulations).
 - Bachelor of Radiography in Diagnostics (APS 30; Mathematics, Physical Sciences and Life Sciences 50%, LO 40%; formal selection required).

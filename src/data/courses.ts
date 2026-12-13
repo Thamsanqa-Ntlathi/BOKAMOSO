@@ -2759,3 +2759,26 @@ COURSES.push(
     note: 'CUT programme page: Bachelor NSC pass, APS 30, Mathematics 50%, Physical Sciences 50%, Life Sciences 50% and Life Orientation 40%. All applicants complete a formal selection process; ECP places are limited and separately assessed.',
   },
 )
+
+
+  {
+    id: 'cut-diploma-computer-networking-ecp',
+    uni: 'cut',
+    name: 'Diploma in Computer Networking — Extended Curriculum Programme',
+    faculty: 'Engineering, Built Environment & Information Technology',
+    minAps: 22,
+    maxAps: 26,
+    nscEndorsement: 'diploma',
+    pathway: true,
+    campuses: ['Bloemfontein'],
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.cut.ac.za/programmes/dip-computer-networking',
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'it', 'maths-lit'], min: 40, label: 'Mathematics or Information Technology at 40%, or Mathematical Literacy at 60%', minimumBySubject: { maths: 40, it: 40, 'maths-lit': 60 } },
+      { anyOf: ['life-orientation'], min: 50, label: 'Life Orientation for the 22–26 selection-test route' },
+    ],
+    careers: ['Network technician', 'Network administrator', 'Systems analyst', 'IT infrastructure specialist'],
+    note: 'CUT Calendar 2026 and the current programme page: the ECP selection range is APS 22–26, with Mathematics or Information Technology/Computer Studies at 40%, or Mathematical Literacy at 60%. CUT’s general 22–26 selection-test rule requires 50% in Life Orientation. English 50%, diploma endorsement and selection apply.',
+  },
+)

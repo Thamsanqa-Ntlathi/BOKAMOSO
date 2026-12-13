@@ -507,8 +507,9 @@ try {
   const cutDiplomaElectrical = COURSES.find((course) => course.id === 'cut-diploma-eng-tech-electrical')
   const cutNetworking = COURSES.find((course) => course.id === 'cut-diploma-computer-networking')
   const cutItEcp = COURSES.find((course) => course.id === 'cut-diploma-information-technology-ecp')
+  const cutNetworkingEcp = COURSES.find((course) => course.id === 'cut-diploma-computer-networking-ecp')
   const cutRadiography = COURSES.find((course) => course.id === 'cut-bachelor-radiography-diagnostics')
-  assert.ok(cutEngineering && cutDiplomaElectrical && cutNetworking && cutItEcp && cutRadiography,
+  assert.ok(cutEngineering && cutDiplomaElectrical && cutNetworking && cutItEcp && cutNetworkingEcp && cutRadiography,
     'CUT engineering, IT, ECP and Radiography routes must be recorded')
   const cutEngineeringProfile = profile([
     ['english-hl',70], ['maths',80], ['physical-sciences',70],
@@ -561,14 +562,43 @@ try {
     'CUT IT ECP should match only when score range, selection-route LO, subject requirements and diploma pass are met')
   assert.equal(evaluateCourse(cutItEcp, cut, cutEngineeringProfile).status, 'miss',
     'CUT ECP must reject a score above its published 22–26 eligibility range')
+  const cutNetworkingEcpMatch = evaluateCourse(cutNetworkingEcp, cut, cutEcpProfile)
+  assert.ok(cutNetworkingEcpMatch.aps.total >= 22 && cutNetworkingEcpMatch.aps.total <= 26,
+    'CUT Computer Networking ECP must use the 22–26 score range')
+  assert.equal(cutNetworkingEcpMatch.status, 'qualify',
+    'CUT Computer Networking ECP should match when its subject, LO and diploma-pass minima are met')
+  const cutNscOnlyCourse = {
+    id: 'test-cut-nsc-endorsement',
+    uni: 'cut',
+    name: 'CUT NSC endorsement test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+    nscEndorsement: 'diploma',
+  }
+  const cutOneFail = evaluateCourse(cutNscOnlyCourse, cut, profile([
+    ['english-hl',60], ['maths',60], ['physical-sciences',50],
+    ['geography',25], ['life-sciences',50], ['accounting',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutOneFail.status, 'qualify',
+    'CUT diploma entry allows one failed subject when six of seven pass')
+  const cutTwoFails = evaluateCourse(cutNscOnlyCourse, cut, profile([
+    ['english-hl',60], ['maths',60], ['physical-sciences',60],
+    ['geography',25], ['life-sciences',25], ['accounting',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutTwoFails.status, 'miss',
+    'CUT diploma entry must reject a profile with only five passes among its seven counted subjects')
+  assert.ok(cutTwoFails.gaps.some((gap) => gap.includes('at least 6 of the 7 subjects')),
+    'CUT should explain the six-of-seven NSC pass requirement')
   const cutRadiographyMatch = evaluateCourse(cutRadiography, cut, profile([
     ['english-hl',70], ['maths',70], ['physical-sciences',60],
     ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',40],
   ]))
   assert.equal(cutRadiographyMatch.status, 'qualify',
     'CUT Radiography should check its 30-point minimum and programme-specific subject thresholds')
-  assert.equal(COURSES.filter((course) => course.uni === 'cut').length, 8,
-    'CUT starter catalogue should contain eight programme routes')
+  assert.equal(COURSES.filter((course) => course.uni === 'cut').length, 9,
+    'CUT starter catalogue should contain nine mainstream and extended-curriculum programme routes')
 
   console.log('Admission checks passed: CUT, WSU, UNIVEN and UL APS methods; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {

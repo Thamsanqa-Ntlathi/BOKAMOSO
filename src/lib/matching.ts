@@ -214,6 +214,13 @@ export function evaluateCourse(
       gaps.push(`${uni.short} ${qualification} entry requires four recognised 20-credit NSC subjects at ${threshold}% or higher (currently ${qualifying} qualify).`)
     }
     if (uni.method === 'cut') {
+      const sevenSubjectSet = result.counted.filter((item) => item.subject === 'life-orientation' || !item.subject.startsWith('ap-'))
+      if (sevenSubjectSet.length === 7) {
+        const passedSubjects = sevenSubjectSet.filter((item) => item.mark >= 30).length
+        if (passedSubjects < 6) {
+          gaps.push(`CUT NSC endorsement requires passes in at least 6 of the 7 subjects (at least 30%); currently ${passedSubjects} of 7 counted subjects meet that threshold.`)
+        }
+      }
       const homeLanguageMark = profile.subjects
         .filter((item) => item.subject.endsWith('-hl') && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
         .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
