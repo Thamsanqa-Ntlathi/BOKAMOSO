@@ -103,6 +103,37 @@ export function computeAps(
       return res
     }
 
+    case 'unisa': {
+      // UNISA's official 2027 general admission guidance uses the NSC 1–7
+      // achievement scale for the six highest recognised 20-credit subjects.
+      // Life Orientation is a 10-credit subject and is excluded.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
+      for (const mark of chosen) {
+        res.counted.push({ subject: mark.subject, mark: mark.mark, points: band7(mark.mark) })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) {
+        res.notes.push(`Only ${chosen.length} of the six UNISA recognised 20-credit subjects are entered. Add the remaining eligible subject marks for a complete APS estimate.`)
+      }
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this qualification-specific UNISA APS may be incomplete.')
+      }
+      res.notes.push('UNISA 2027 APS: six highest recognised 20-credit subjects, using NSC achievement levels 1–7; Life Orientation is excluded because it is a 10-credit subject. Qualification-specific subject and APS requirements are checked separately.')
+      for (const mark of marks.filter((item) => !chosen.some((selected) => selected.subject === item.subject)).slice(0, 5)) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject)
+            ? 'Life Orientation is a 10-credit subject and is excluded from UNISA APS'
+            : isAP(mark.subject)
+              ? 'Advanced Programme subjects are not included in this UNISA six-subject estimate'
+              : 'Outside the six highest recognised 20-credit subjects',
+        })
+      }
+      return res
+    }
+
     case 'uct': {
       // UCT counts six subjects, excluding LO and AP; English and required
       // programme subjects must be represented in the six-subject calculation.
