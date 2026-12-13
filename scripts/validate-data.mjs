@@ -125,6 +125,7 @@ const courseRows = courseObjects.map((object) => ({
   apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
   apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
   minApsBySubject: getProperty(object, 'minApsBySubject', courseSource),
+  apsMethod: stringValue(getProperty(object, 'apsMethod', courseSource)),
 }))
 assert(courseRows.length > 0, 'No university course records were discovered.')
 assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
@@ -137,6 +138,13 @@ for (const row of courseRows) {
       `Course ${row.id} has an invalid maximum APS score for its entry route.`)
   }
   assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
+  if (row.apsMethod !== undefined) {
+    assert(row.uni === 'cput', `Course ${row.id} assigns a CPUT APS method outside CPUT.`)
+    assert(['method1', 'method2', 'method3'].includes(row.apsMethod), `Course ${row.id} has an invalid CPUT APS method.`)
+  }
+  if (row.uni === 'cput') {
+    assert(Boolean(row.apsMethod), `CPUT course ${row.id} must specify its published APS method.`)
+  }
   if (row.programmeSourceUrl) {
     assert(/^https:\/\//.test(row.programmeSourceUrl), `Course ${row.id} has a programme source URL that is not HTTPS.`)
   }

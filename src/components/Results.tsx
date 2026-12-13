@@ -101,6 +101,12 @@ function MatchCard({ match }: { match: CourseMatch }) {
               ))}
             </ul>
           )}
+          {uni.method === 'cput' && match.aps.formulaLabel && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">This programme's CPUT APS: {match.aps.total.toFixed(1)} / {match.aps.max}</p>
+              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{match.aps.formulaLabel}. The score is calculated using this qualification's published formula.</p>
+            </div>
+          )}
           {match.course.note && (
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
@@ -213,7 +219,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
+                  {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -222,6 +228,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {uni.method === 'cput' && aps.formulaLabel && (
+                    <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
+                      {aps.formulaLabel} is shown as a general preview only; each course card below uses its own published CPUT method.
+                    </p>
+                  )}
                   {aps.notes.length > 0 && (
                     <ul className="mt-2 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ok-coral)' }}>
                       {aps.notes.map((note) => <li key={note}>• {note}</li>)}

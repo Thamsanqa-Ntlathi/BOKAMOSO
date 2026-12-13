@@ -20,7 +20,9 @@ const hasEnteredMark = (profile: LearnerProfile, subjects: string[]): boolean =>
 
 function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsResult): string[] {
   if (uni.method === 'pending') return []
-  const expected = uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' || uni.method === 'ump' ? 7 : 6
+  const expected = uni.method === 'cput'
+    ? (aps.formulaMethod === 'method2' ? 4 : 6)
+    : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' || uni.method === 'ump' ? 7 : 6
   const gaps: string[] = []
   const completedCount = uni.method === 'ump'
     ? aps.counted.length
@@ -43,6 +45,16 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
 
   if (completedCount < expected) {
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
+  }
+  if (uni.method === 'cput' && aps.formulaMethod === 'method2') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('CPUT Method 2 requires English in its four-component formula.')
+    if (!hasEnteredMark(profile, ['maths'])) gaps.push('CPUT Method 2 requires pure Mathematics in its formula; Mathematical Literacy is not a substitute.')
+    if (!hasEnteredMark(profile, ['physical-sciences'])) gaps.push('CPUT Method 2 requires Physical Sciences in its formula.')
+  }
+  if (uni.method === 'cput' && aps.formulaMethod === 'method3') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('CPUT Method 3 requires English in its six-component formula.')
+    if (!hasEnteredMark(profile, ['maths'])) gaps.push('CPUT Method 3 requires pure Mathematics in its formula.')
+    if (!hasEnteredMark(profile, ['accounting'])) gaps.push('CPUT Method 3 requires Accounting in its formula.')
   }
   if (uni.method === 'wsu') {
     const englishEntry = profile.subjects
@@ -182,7 +194,9 @@ export function evaluateCourse(
   const apsSubjectGroups = course.requirements
     .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
     .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
-  const result = aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
+  const result = uni.method === 'cput'
+    ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1')
+    : aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
   const requiredAps = requiredApsForCourse(course, profile)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
   if (uni.method === 'cut' && course.requirements.some((requirement) => requirement.anyOf.includes('it'))) {

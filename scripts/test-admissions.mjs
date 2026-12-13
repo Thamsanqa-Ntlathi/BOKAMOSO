@@ -679,7 +679,83 @@ try {
   assert.equal(COURSES.filter((course) => course.uni === 'cut').length, 9,
     'CUT starter catalogue should contain nine mainstream and extended-curriculum programme routes')
 
-  console.log('Admission checks passed: CUT, WSU, UNIVEN and UL APS methods; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+
+  const cput = UNIVERSITY_MAP.cput
+  assert.equal(cput.method, 'cput', 'CPUT must use its institution-specific programme-method calculator')
+  const cputMethod1Profile = profile([
+    ['english-hl',57], ['maths',55], ['physical-sciences',50],
+    ['life-sciences',54], ['geography',43], ['accounting',45],
+    ['life-orientation',100], ['ap-maths',99],
+  ])
+  const cputMethod1 = computeAps(cput, cputMethod1Profile, [], [], 'method1')
+  assert.equal(cputMethod1.total, 30.4, 'CPUT Method 1 must add the six percentages and divide by 10')
+  assert.equal(cputMethod1.max, 60, 'CPUT Method 1 maximum is 60')
+  assert.equal(cputMethod1.counted.length, 6, 'CPUT Method 1 must count six eligible subjects')
+  assert.ok(!cputMethod1.counted.some((item) => item.subject === 'life-orientation' || item.subject === 'ap-maths'),
+    'CPUT Method 1 must exclude Life Orientation and Advanced Programme subjects')
+  assert.ok(cputMethod1.excluded.some((item) => item.subject === 'life-orientation'),
+    'CPUT should explain that Life Orientation is excluded')
+
+  const cputMethod2Profile = profile([
+    ['english-hl',57], ['maths',55], ['physical-sciences',50], ['accounting',54],
+  ])
+  const cputMethod2 = computeAps(cput, cputMethod2Profile, [], [], 'method2')
+  assert.equal(cputMethod2.total, 32.1, 'CPUT Method 2 must double Mathematics and Physical Sciences')
+  assert.equal(cputMethod2.max, 60, 'CPUT Method 2 maximum is 60')
+  assert.equal(cputMethod2.counted.find((item) => item.subject === 'maths')?.weight, 2,
+    'CPUT Method 2 must weight Mathematics twice')
+  assert.equal(cputMethod2.counted.find((item) => item.subject === 'physical-sciences')?.weight, 2,
+    'CPUT Method 2 must weight Physical Sciences twice')
+
+  const cputMethod3Profile = profile([
+    ['english-hl',57], ['maths',55], ['accounting',62],
+    ['geography',54], ['life-sciences',48], ['business-studies',65],
+  ])
+  const cputMethod3 = computeAps(cput, cputMethod3Profile, [], [], 'method3')
+  assert.equal(cputMethod3.total, 45.8, 'CPUT Method 3 must double Mathematics and Accounting')
+  assert.equal(cputMethod3.max, 80, 'CPUT Method 3 maximum is 80')
+  assert.equal(cputMethod3.counted.length, 6, 'CPUT Method 3 must count English, Maths, Accounting and three others')
+
+  const cputMechanical = COURSES.find((course) => course.id === 'cput-diploma-mechanical-engineering')
+  const cputApplications = COURSES.find((course) => course.id === 'cput-diploma-applications-development')
+  assert.ok(cputMechanical && cputApplications, 'CPUT programme catalogue must include mechanical engineering and applications development')
+  const cputMechanicalMatch = evaluateCourse(cputMechanical, cput, cputMethod2Profile)
+  assert.equal(cputMechanicalMatch.aps.formulaMethod, 'method2',
+    'CPUT matching must calculate the formula attached to the individual programme')
+  assert.equal(cputMechanicalMatch.aps.total, 32.1, 'Mechanical Engineering must use the Method 2 result, not the general Method 1 preview')
+  assert.equal(cputMechanicalMatch.status, 'qualify',
+    'CPUT Mechanical Engineering must pass when Method 2 APS and the three NSC subject requirements are met')
+
+  const cputMathLitProfile = profile([
+    ['english-hl',60], ['maths-lit',60], ['accounting',65],
+    ['life-sciences',60], ['geography',60], ['business-studies',55],
+  ])
+  const cputMathLitMatch = evaluateCourse(cputApplications, cput, cputMathLitProfile)
+  assert.equal(cputMathLitMatch.requiredAps, 30,
+    'CPUT Applications Development must select the higher published APS when the Maths Literacy route is used')
+  assert.equal(cputMathLitMatch.aps.formulaMethod, 'method1',
+    'CPUT Applications Development must use Method 1')
+
+  const cputMissingCore = evaluateCourse(cputMechanical, cput, profile([
+    ['english-hl',70], ['physical-sciences',70], ['accounting',70],
+    ['geography',70], ['life-sciences',70],
+  ]))
+  assert.equal(cputMissingCore.status, 'miss',
+    'CPUT Method 2 must not qualify a learner without its required Mathematics component')
+  assert.ok(cputMissingCore.gaps.some((gap) => gap.includes('pure Mathematics')),
+    'CPUT Method 2 must explain its missing Mathematics component')
+
+  const cputMethod1Required = computeAps(cput, profile([
+    ['english-hl',80], ['maths',25], ['physical-sciences',90],
+    ['life-sciences',85], ['geography',80], ['accounting',75], ['business-studies',99],
+  ]), [['maths']], [], 'method1')
+  assert.ok(cputMethod1Required.counted.some((item) => item.subject === 'maths'),
+    'CPUT Method 1 must include a named programme-required subject in its six counted subjects')
+
+  assert.equal(COURSES.filter((course) => course.uni === 'cput').length, 11,
+    'CPUT should add eleven explicitly sourced NSC programme routes')
+
+  console.log('Admission checks passed: CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; CPUT's programme-specific formulas and course matching, CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }

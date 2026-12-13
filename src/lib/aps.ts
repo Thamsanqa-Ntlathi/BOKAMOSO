@@ -85,6 +85,7 @@ export function computeAps(
   profile: LearnerProfile,
   requiredSubjectGroups: string[][] = [],
   bonusSubjects: string[] = [],
+  cputMethod: 'method1' | 'method2' | 'method3' = 'method1',
 ): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
@@ -362,6 +363,95 @@ export function computeAps(
       for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from UL APS' : isAP(m.subject) ? 'Advanced Programme subjects are not included in this estimate' : 'Outside the six programme-counted subjects' })
       }
+      return res
+    }
+
+    case 'cput': {
+      // CPUT's 2027 prospectus describes three distinct formulas. The formula
+      // belongs to the qualification, so matching supplies its apsMethod.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const formulaLabels = {
+        method1: 'Method 1 — six highest eligible subjects',
+        method2: 'Method 2 — English, double Mathematics, double Physical Sciences, one other',
+        method3: 'Method 3 — English, double Mathematics, double Accounting, three others',
+      } as const
+      res.formulaMethod = cputMethod
+      res.formulaLabel = formulaLabels[cputMethod]
+      res.max = cputMethod === 'method3' ? 80 : 60
+
+      const add = (mark: Mark, weight = 1) => {
+        res.counted.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          points: (mark.mark * weight) / 10,
+          weight,
+        })
+      }
+
+      if (cputMethod === 'method1') {
+        // Method 1 uses the six highest subject percentages and includes
+        // programme-required subjects in those six where the programme names them.
+        const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
+        chosen.forEach((mark) => add(mark))
+        if (chosen.length < 6) {
+          res.notes.push(`Only ${chosen.length} of six CPUT Method 1 subjects are entered; add the remaining eligible subject marks.`)
+        }
+        if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+          res.notes.push('One or more programme-required subjects are missing from the CPUT Method 1 profile.')
+        }
+      } else if (cputMethod === 'method2') {
+        // The published method weights Mathematics and Physical Sciences twice.
+        const english = bestIn(pool, ENGLISH)
+        const mathematics = bestIn(pool, ['maths'])
+        const physicalScience = bestIn(pool, ['physical-sciences'])
+        const core = [english, mathematics, physicalScience].filter((item): item is Mark => Boolean(item))
+        english && add(english)
+        mathematics && add(mathematics, 2)
+        physicalScience && add(physicalScience, 2)
+        const other = pool.find((mark) => !core.some((item) => item.subject === mark.subject))
+        if (other) add(other)
+        if (!english) res.notes.push('CPUT Method 2 requires an English mark in the formula.')
+        if (!mathematics) res.notes.push('CPUT Method 2 requires pure Mathematics; Mathematical Literacy is not a substitute in the published formula.')
+        if (!physicalScience) res.notes.push('CPUT Method 2 requires Physical Sciences; Technical Sciences is not substituted in this NSC estimate.')
+        if (res.counted.length < 4) {
+          res.notes.push(`Only ${res.counted.length} of four CPUT Method 2 components are entered.`)
+        }
+      } else {
+        // Method 3 weights Mathematics and Accounting twice; the three
+        // remaining highest eligible subjects carry their normal weight.
+        const english = bestIn(pool, ENGLISH)
+        const mathematics = bestIn(pool, ['maths'])
+        const accounting = bestIn(pool, ['accounting'])
+        const core = [english, mathematics, accounting].filter((item): item is Mark => Boolean(item))
+        english && add(english)
+        mathematics && add(mathematics, 2)
+        accounting && add(accounting, 2)
+        const others = pool
+          .filter((mark) => !core.some((item) => item.subject === mark.subject))
+          .slice(0, 3)
+        others.forEach((mark) => add(mark))
+        if (!english) res.notes.push('CPUT Method 3 requires an English mark in the formula.')
+        if (!mathematics) res.notes.push('CPUT Method 3 requires pure Mathematics in the formula.')
+        if (!accounting) res.notes.push('CPUT Method 3 requires Accounting in the formula.')
+        if (others.length < 3) {
+          res.notes.push(`Only ${others.length} of three additional CPUT Method 3 subjects are entered.`)
+        }
+      }
+
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      const countedSubjects = new Set(res.counted.map((item) => item.subject))
+      for (const mark of marks.filter((item) => !countedSubjects.has(item.subject))) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject)
+            ? 'Life Orientation is excluded from all CPUT APS formulas'
+            : isAP(mark.subject)
+              ? 'Advanced Programme subjects are excluded from this CPUT estimate'
+              : 'Not selected by the qualification-specific CPUT APS formula',
+        })
+      }
+      res.notes.push('CPUT APS results depend on the method printed for the specific qualification. NC and NC(V) entry routes are separate and are not converted by this NSC calculator.')
       return res
     }
 

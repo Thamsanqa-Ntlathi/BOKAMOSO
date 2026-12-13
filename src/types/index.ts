@@ -13,7 +13,9 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'cut' | 'ump' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'cput' | 'cut' | 'ump' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+
+export type CputApsMethod = 'method1' | 'method2' | 'method3'
 
 export interface University {
   id: string
@@ -61,6 +63,8 @@ export interface Course {
   maxAps?: number
   /** Some programmes publish a different APS minimum for an alternative subject route, e.g. Mathematics vs Mathematical Literacy. */
   minApsBySubject?: Record<string, number>
+  /** CPUT prospectus selects one of three different APS formulas by qualification. */
+  apsMethod?: CputApsMethod
   /** Official programme identifiers and source metadata, when published. */
   programmeCode?: string
   saqaId?: string
@@ -85,6 +89,8 @@ export interface CountedSubject {
   subject: string
   mark: number
   points: number
+  /** Weight applied to the raw percentage in CPUT's formula (normally 1, or 2 for a doubled subject). */
+  weight?: number
   /** Used by institutions whose APS formula assigns subjects to named groups. */
   category?: 'category1' | 'category2' | 'category3'
 }
@@ -98,6 +104,9 @@ export interface ApsResult {
   notes: string[]
   /** Official-source ambiguities that prevent this estimate from being treated as final. */
   reviewNotes?: string[]
+  /** CPUT has a different APS formula per programme; record the one used for this result. */
+  formulaMethod?: CputApsMethod
+  formulaLabel?: string
 }
 
 export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
