@@ -11,7 +11,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 - APS calculators for 12 institutions with implemented methods: UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, UFS, Rhodes, Walter Sisulu University and the University of Venda.
 - Institution-specific subject counting, including course-required subjects where the published APS method requires them.
 - Course matching that shows missing requirements, checks recorded WSU/UNIVEN NSC endorsement rules, and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
-- The working university programme registry contains 163 records across the 12 configured institutions, including 17 WSU and 29 UNIVEN programme records. This is not a complete prospectus catalogue. Fourteen additional universities remain visible with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
+- The working university programme registry contains 164 records across the 12 configured institutions, including 18 WSU and 29 UNIVEN programme records. This is not a complete prospectus catalogue. Fourteen additional universities remain visible with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
 
 ### TVET planning
 - A province-filterable directory of 50 public TVET colleges.
@@ -62,12 +62,6 @@ Validate registry consistency, exercise the admission calculations, lint the cod
 npm run validate:data
 npm run test:admissions
 npm run lint
-npm run build
-```
-
-Create a production build:
-
-```bash
 npm run build
 ```
 
