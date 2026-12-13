@@ -1326,7 +1326,8 @@ const univenManagementOptions = {
 COURSES.push(
   {
     id: 'wsu-diploma-civil-engineering',
-    uni: 'wsu',
+
+    nscEndorsement: 'diploma',    uni: 'wsu',
     name: 'Diploma in Civil Engineering',
     faculty: 'Engineering',
     minAps: 24,
@@ -1336,7 +1337,8 @@ COURSES.push(
   },
   {
     id: 'wsu-diploma-electrical-engineering',
-    uni: 'wsu',
+
+    nscEndorsement: 'diploma',    uni: 'wsu',
     name: 'Diploma in Electrical Engineering',
     faculty: 'Engineering',
     minAps: 24,
@@ -1346,7 +1348,8 @@ COURSES.push(
   },
   {
     id: 'wsu-diploma-mechanical-engineering',
-    uni: 'wsu',
+
+    nscEndorsement: 'diploma',    uni: 'wsu',
     name: 'Diploma in Mechanical Engineering',
     faculty: 'Engineering',
     minAps: 24,
@@ -1360,7 +1363,8 @@ COURSES.push(
   },
   {
     id: 'wsu-bsc-computer-science',
-    uni: 'wsu',
+
+    nscEndorsement: 'bachelor',    uni: 'wsu',
     name: 'Bachelor of Science in Computer Science',
     faculty: 'Science',
     minAps: 25,
@@ -1370,7 +1374,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-computer-science',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BSc in Computer Science',
     faculty: 'Science',
     minAps: 26,
@@ -1380,7 +1385,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-botany-zoology',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BSc in Botany and Zoology',
     faculty: 'Science',
     minAps: 26,
@@ -1390,7 +1396,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-mathematics-physics',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BSc in Mathematics and Physics',
     faculty: 'Science',
     minAps: 26,
@@ -1400,7 +1407,8 @@ COURSES.push(
   },
   {
     id: 'univen-bcom-accounting',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BCom in Accounting',
     faculty: 'Management, Commerce and Law',
     minAps: 32,
@@ -1410,7 +1418,8 @@ COURSES.push(
   },
   {
     id: 'univen-bcom-business-information-systems',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BCom in Business Information Systems',
     faculty: 'Management, Commerce and Law',
     minAps: 32,
@@ -1429,7 +1438,8 @@ COURSES.push(
   },
   {
     id: 'univen-bcom-business-management',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BCom in Business Management',
     faculty: 'Management, Commerce and Law',
     minAps: 32,
@@ -1439,7 +1449,8 @@ COURSES.push(
   },
   {
     id: 'univen-bachelor-nursing',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'Bachelor of Nursing',
     faculty: 'Health Sciences',
     minAps: 38,
@@ -1449,7 +1460,8 @@ COURSES.push(
   },
   {
     id: 'univen-diploma-nursing',
-    uni: 'univen',
+
+    nscEndorsement: 'diploma',    uni: 'univen',
     name: 'Diploma in Nursing',
     faculty: 'Health Sciences',
     minAps: 28,
@@ -1460,7 +1472,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-biokinetics',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BSc in Biokinetics',
     faculty: 'Health Sciences',
     minAps: 34,
@@ -1470,7 +1483,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-nutrition',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BSc in Nutrition',
     faculty: 'Health Sciences',
     minAps: 34,
@@ -1485,7 +1499,8 @@ COURSES.push(
   },
   {
     id: 'univen-ba-development-studies',
-    uni: 'univen',
+
+    nscEndorsement: 'bachelor',    uni: 'univen',
     name: 'BA in Development Studies',
     faculty: 'Humanities',
     minAps: 30,
