@@ -41,15 +41,22 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
   }
   if (uni.method === 'wsu') {
-    const homeLanguages = LANGUAGES.filter((key) => key.endsWith('-hl'))
-    const firstAdditionalLanguages = LANGUAGES.filter((key) => key.endsWith('-fal'))
-    if (!hasEnteredMark(profile, homeLanguages)) gaps.push('WSU Category 1 requires a Home Language subject.')
-    if (!hasEnteredMark(profile, firstAdditionalLanguages)) gaps.push('WSU Category 1 requires a First Additional Language subject.')
-    const englishMarks = profile.subjects
+    const englishEntry = profile.subjects
       .filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
-      .map((item) => Number(item.mark))
-    if (englishMarks.length === 0) gaps.push('WSU general admission requires at least 30% in English as the language of learning and teaching.')
-    else if (Math.max(...englishMarks) < 30) gaps.push(`WSU general admission requires at least 30% in English as the language of learning and teaching (current best: ${Math.max(...englishMarks)}%).`)
+      .sort((a, b) => Number(b.mark) - Number(a.mark))[0]
+    if (!englishEntry) {
+      gaps.push('WSU Category 1 requires English, and general admission requires at least 30% in English as the language of learning and teaching.')
+    } else {
+      const complementaryLanguages = englishEntry.subject.endsWith('-hl')
+        ? LANGUAGES.filter((key) => key.endsWith('-fal') && !ENGLISH.includes(key))
+        : LANGUAGES.filter((key) => key.endsWith('-hl') && !ENGLISH.includes(key))
+      if (!hasEnteredMark(profile, complementaryLanguages)) {
+        gaps.push('WSU Category 1 requires English plus one other language subject at the opposite NSC level.')
+      }
+      if (Number(englishEntry.mark) < 30) {
+        gaps.push(`WSU general admission requires at least 30% in English as the language of learning and teaching (current mark: ${englishEntry.mark}%).`)
+      }
+    }
   }
   if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
     gaps.push('UFS adds 1 AP point for Life Orientation at 60% or higher; enter your LO mark to complete the estimate.')
