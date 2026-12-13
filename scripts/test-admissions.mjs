@@ -755,7 +755,7 @@ try {
   assert.equal(COURSES.filter((course) => course.uni === 'cput').length, 11,
     'CPUT should add eleven explicitly sourced NSC programme routes')
 
-  console.log('Admission checks passed: CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; CPUT's programme-specific formulas and course matching, CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+  console.log('Admission checks passed: CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; CPUT programme-specific formulas and course matching, CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }

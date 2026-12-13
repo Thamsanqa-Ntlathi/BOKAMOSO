@@ -242,7 +242,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
                         <li key={c.subject}>
-                          {subjectLabel(c.subject)}: {c.mark}% → {c.points} pts{c.category ? ` · ${c.category === 'category1' ? 'Category 1 language' : c.category === 'category2' ? 'Category 2 subject' : 'Category 3 subject'}` : ''}
+                          {subjectLabel(c.subject)}: {c.mark}%{c.weight && c.weight > 1 ? ` ×${c.weight}` : ''} → {c.points} pts{c.category ? ` · ${c.category === 'category1' ? 'Category 1 language' : c.category === 'category2' ? 'Category 2 subject' : 'Category 3 subject'}` : ''}
                         </li>
                       ))}
                     </ul>
