@@ -39,7 +39,6 @@ const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 const LANGUAGE_OF_INSTRUCTION = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
-const OTHER_LANGUAGES = LANGUAGES.filter((key) => !ENGLISH.includes(key))
 
 function bestIn(pool: Mark[], keys: string[]): Mark | undefined {
   return pool.filter((m) => keys.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
