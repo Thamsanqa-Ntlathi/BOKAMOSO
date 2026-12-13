@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs {uni.method === 'ufs' ? 'AP' : 'APS'} {match.requiredAps} {uni.scaleLabel}
+            {match.course.faculty} · needs {uni.method === 'ufs' ? 'AP' : 'APS'} {match.requiredAps}{match.course.apsBonusSubjects?.length ? ' including Category 3' : ` ${uni.scaleLabel}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
