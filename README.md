@@ -98,3 +98,8 @@ The Rhodes public admissions page still displays some older faculty wording; the
 ## Dependency security status
 
 The pull-request pipeline reports npm advisories as an informational step. This update runs only on an explicitly named commit and does not force major-version upgrades. Compatible fixes are applied without forcing major-version upgrades. Any remaining advisories must be reviewed against the exact dependency path and patched version before release; a passing build does not mean the dependency audit is clean.
+
+
+## Verified release checks
+
+The dependency remediation run completed successfully on 13 December 2026. Its clean install, npm audit, institutional data validation, ESLint and production build all passed. The audit reported zero vulnerabilities after applying compatible dependency updates. The pull-request CI repeats the data validation, lint and production build checks for the final branch revision.
