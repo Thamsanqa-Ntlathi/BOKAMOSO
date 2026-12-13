@@ -181,14 +181,6 @@ for (const row of courseRows) {
       assert(requiredSubjectCount !== undefined && Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1,
         `Course ${row.id} has combined APS points but no valid minimum distinct-subject count.`)
     }
-    const minimumTotalPoints = numberValue(getProperty(requirement, 'minTotalPoints', courseSource))
-    if (minimumTotalPoints !== undefined) {
-      assert(Number.isFinite(minimumTotalPoints) && minimumTotalPoints > 0,
-        `Course ${row.id} has an invalid combined APS points minimum.`)
-      assert(row.uni === 'wsu', `Course ${row.id} uses combined WSU APS points outside WSU.`)
-      assert(requiredSubjectCount !== undefined && Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1,
-        `Course ${row.id} has combined APS points but no valid minimum distinct-subject count.`)
-    }
     if (requiredSubjectCount !== undefined) {
       const alternativesNode = getProperty(requirement, 'anyOf', courseSource)
       const alternativeCount = resolvedArrayElements(alternativesNode, courseSource).length
