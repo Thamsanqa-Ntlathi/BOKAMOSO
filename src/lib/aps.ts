@@ -221,20 +221,39 @@ export function computeAps(
     }
 
     case 'wsu': {
-      // WSU's 2027 general NSC calculation: two language subjects, including
-      // English, plus the best four other subjects. LO is excluded. Published
-      // achievement bands award 1–8 points per subject (90%+ = 8).
+      // WSU's 2027 method allocates two language subjects (English and a
+      // language at the opposite NSC level), then the best four other
+      // subjects. The four other subjects must include programme prerequisites.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const chosen = chooseSubjects(pool, 6, [ENGLISH, OTHER_LANGUAGES, ...requiredSubjectGroups])
+      const english = bestIn(pool, ENGLISH)
+      const complementaryLanguages = english?.subject.endsWith('-hl')
+        ? LANGUAGES.filter((key) => key.endsWith('-fal'))
+        : english?.subject.endsWith('-fal')
+          ? LANGUAGES.filter((key) => key.endsWith('-hl'))
+          : LANGUAGES.filter((key) => key.endsWith('-fal'))
+      const secondLanguage = bestIn(pool, complementaryLanguages.filter((key) => !english || key !== english.subject))
+      const languageGroups = [
+        english ? [english.subject] : ENGLISH,
+        secondLanguage ? [secondLanguage.subject] : complementaryLanguages,
+      ]
+      const languageSubjects = languageGroups.flat()
+      // If English is already a required Category 1 language, it must not
+      // consume a second Category 2 slot.
+      const categoryTwoRequirements = requiredSubjectGroups.filter(
+        (group) => !group.some((key) => languageSubjects.includes(key)),
+      )
+      const chosen = chooseSubjects(pool, 6, [...languageGroups, ...categoryTwoRequirements])
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      if (!bestIn(pool, ENGLISH)) res.notes.push('WSU requires English among the two language subjects; enter an English mark.')
-      if (!bestIn(pool, OTHER_LANGUAGES)) res.notes.push('WSU requires a second language subject in the six-subject calculation.')
+      if (!english) res.notes.push('WSU requires English as one of the two language subjects; enter an English Home Language or First Additional Language mark.')
+      if (!secondLanguage) res.notes.push('WSU requires two language subjects at different NSC levels (Home Language and First Additional Language).')
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
-      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; the course-specific WSU APS may be incomplete.')
-      res.notes.push('WSU 2027 general calculation: English and one other language, plus the best four other subjects; Life Orientation is excluded. Programme-required subjects must be included in the four other subjects.')
-      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at WSU' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects' })
+      if (categoryTwoRequirements.some((group) => !bestIn(pool.filter((mark) => !languageSubjects.includes(mark.subject)), group))) {
+        res.notes.push('One or more programme-required subjects are missing from the four non-language APS subjects.')
+      }
+      res.notes.push('WSU 2027 calculation: English plus one language at the opposite NSC level, then the best four other subjects. Life Orientation is excluded except where a programme explicitly lists it as a teaching subject.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from the normal WSU six-subject APS' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects' })
       }
       return res
     }
