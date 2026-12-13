@@ -56,6 +56,8 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** General NSC endorsement that must also be met for institutions with explicit baseline rules. */
+  nscEndorsement?: 'bachelor' | 'diploma'
 }
 
 export interface CountedSubject {
