@@ -1009,7 +1009,7 @@ try {
   assert.deepEqual(tutAccounting.campuses, ['Mbombela', 'Polokwane'],
     'TUT Accounting must record its listed Mbombela and Polokwane campuses')
 
-  console.log('Admission checks passed: UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+  console.log('Admission checks passed: TUT six-subject APS and 2027 programme routes, UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }
