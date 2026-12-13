@@ -235,15 +235,28 @@ for (const row of courseRows) {
 const collegeObjects = arrayElements(findVariableInitializer(tvetSource, 'TVET_COLLEGES'))
   .filter(ts.isObjectLiteralExpression)
 const collegeNames = new Set()
+const canonicalCollegeNames = []
+const validProvinces = new Set([
+  'Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo',
+  'Mpumalanga', 'North West', 'Northern Cape', 'Western Cape',
+])
 for (const college of collegeObjects) {
   const name = stringValue(getProperty(college, 'name', tvetSource))
-  if (name) collegeNames.add(name)
+  const province = stringValue(getProperty(college, 'province', tvetSource))
+  assert(Boolean(name), 'A TVET college is missing its canonical name.')
+  assert(validProvinces.has(province), `TVET college ${name || '(unnamed)'} has an invalid province "${province}".`)
+  if (name) {
+    canonicalCollegeNames.push(name)
+    collegeNames.add(name)
+  }
   for (const alias of arrayElements(getProperty(college, 'aliases', tvetSource))) {
     const value = stringValue(alias)
+    assert(Boolean(value), `TVET college ${name || '(unnamed)'} has an empty alias.`)
     if (value) collegeNames.add(value)
   }
 }
 assert(collegeObjects.length === 50, `Expected 50 public TVET colleges; found ${collegeObjects.length}.`)
+assert(duplicates(canonicalCollegeNames).length === 0, 'Canonical TVET college names must be unique.')
 
 const programmeElements = arrayElements(findVariableInitializer(tvetSource, 'TVET_PROGRAMMES'))
 const programmeRows = []
@@ -251,23 +264,51 @@ for (const element of programmeElements) {
   if (ts.isObjectLiteralExpression(element)) {
     programmeRows.push({
       id: stringValue(getProperty(element, 'id', tvetSource)),
+      saqaId: stringValue(getProperty(element, 'saqaId', tvetSource)),
+      programmeCode: stringValue(getProperty(element, 'programmeCode', tvetSource)),
+      field: stringValue(getProperty(element, 'field', tvetSource)),
+      nsfasAllowances: stringValue(getProperty(element, 'nsfasAllowances', tvetSource)),
       colleges: arrayElements(getProperty(element, 'colleges', tvetSource)).map(stringValue).filter(Boolean),
+      sourceSection: stringValue(getProperty(element, 'sourceSection', tvetSource)),
+      sourceYear: numberValue(getProperty(element, 'sourceYear', tvetSource)),
+      nqfLevel: numberValue(getProperty(element, 'nqfLevel', tvetSource)),
     })
     continue
   }
   if (!ts.isCallExpression(element) || !ts.isIdentifier(element.expression)) continue
   const helperName = element.expression.text
   if (helperName !== 'trade' && helperName !== 'supported') continue
-  const collegesIndex = helperName === 'trade' ? 4 : 6
+  const isTrade = helperName === 'trade'
+  const collegesIndex = isTrade ? 4 : 6
   programmeRows.push({
     id: stringValue(element.arguments[0]),
+    saqaId: stringValue(element.arguments[2]),
+    programmeCode: stringValue(element.arguments[3]),
+    field: isTrade ? 'Engineering & trades' : stringValue(element.arguments[4]),
+    nsfasAllowances: isTrade ? 'No' : stringValue(element.arguments[5]),
     colleges: arrayElements(element.arguments[collegesIndex]).map(stringValue).filter(Boolean),
+    sourceSection: 'DHET occupational qualifications',
+    sourceYear: 2026,
+    nqfLevel: isTrade ? undefined : numberValue(element.arguments[7]),
   })
 }
 assert(programmeRows.length >= 40, `Expected at least 40 DHET TVET programme/provider entries; found ${programmeRows.length}.`)
 assert(duplicates(programmeRows.map((row) => row.id).filter(Boolean)).length === 0, 'TVET programme IDs must be unique.')
 for (const row of programmeRows) {
   assert(Boolean(row.id), 'A TVET programme is missing its ID.')
+  assert(Boolean(row.saqaId), `TVET programme ${row.id} is missing its SAQA ID.`)
+  assert(Boolean(row.programmeCode), `TVET programme ${row.id} is missing its programme number.`)
+  assert(Boolean(row.field), `TVET programme ${row.id} is missing its field.`)
+  assert(['Yes', 'No', 'Not stated'].includes(row.nsfasAllowances),
+    `TVET programme ${row.id} has an invalid source NSFAS allowance value.`)
+  assert(['DHET occupational qualifications', 'Dual System Pilot Project'].includes(row.sourceSection),
+    `TVET programme ${row.id} has an invalid source section.`)
+  assert(row.sourceYear === 2026, `TVET programme ${row.id} has an unexpected source year.`)
+  if (row.nqfLevel !== undefined) {
+    assert(Number.isInteger(row.nqfLevel) && row.nqfLevel >= 1 && row.nqfLevel <= 10,
+      `TVET programme ${row.id} has an invalid NQF level.`)
+  }
+  assert(duplicates(row.colleges).length === 0, `TVET programme ${row.id} repeats a provider name.`)
   for (const collegeName of row.colleges) {
     assert(collegeNames.has(collegeName), `TVET programme ${row.id} references unknown college "${collegeName}".`)
   }
