@@ -29,7 +29,7 @@ try {
   assert.equal(band8(0), 1, '0% should enter the 0–29 band')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(band8),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
-    'WSU 2027 APS conversion must preserve every published NSC band boundary')
+    'WSU assigns 30% to Level 2 (2 points) despite the printed overlap between 00–30 and 30–39; confirm the edge with WSU')
 
   const wsuProfile = profile([
     ['english-hl', 80],
@@ -211,6 +211,12 @@ try {
     'WSU Mechanical Engineering retains its published Technical Sciences alternative')
   assert.equal(evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,techOnly).status,'miss',
     'UNIVEN BSc Computer Science requires Physical Sciences, not Technical Sciences')
+  const agriculturalScienceSubstitution = profile([
+    ['english-hl',70],['sepedi-fal',60],['maths',70],['physical-sciences',70],
+    ['agricultural-sciences',60],['accounting',60],['geography',60],['economics',60],
+  ])
+  assert.equal(evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,agriculturalScienceSubstitution).status,'miss',
+    'UNIVEN BSc Science routes require Life Sciences; Agricultural Sciences cannot replace it')
   const agriAlt=profile([
     ['english-hl',70],['sepedi-fal',60],['maths',70],['agricultural-sciences',60],
     ['life-sciences',60],['accounting',60],['geography',60],['economics',60],

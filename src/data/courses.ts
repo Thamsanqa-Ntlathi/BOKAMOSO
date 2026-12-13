@@ -7,6 +7,7 @@ const pureMaths = (min: number) => ({ anyOf: MATHS_PURE, min, label: 'Mathematic
 const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sciences' })
 const physicalScience = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
+const lifeScienceOnly = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
 
 const HOME_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-hl')).map((subject) => subject.key)
 const FIRST_ADDITIONAL_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-fal')).map((subject) => subject.key)
@@ -1396,7 +1397,7 @@ COURSES.push(
     name: 'BSc in Computer Science',
     faculty: 'Science',
     minAps: 26,
-    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeSci(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeScienceOnly(50)],
     careers: ['Software developer', 'Computer scientist', 'Systems analyst', 'Data scientist'],
     note: 'UNIVEN 2027 prospectus: APS 26 and at least 50% in English, Mathematics, Physical Sciences and Life Sciences. The general bachelor-entry rules also apply.',
     sourceYear: 2027,
@@ -1408,7 +1409,7 @@ COURSES.push(
     name: 'BSc in Botany and Zoology',
     faculty: 'Science',
     minAps: 26,
-    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeSci(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeScienceOnly(50)],
     careers: ['Botanist', 'Zoologist', 'Ecologist', 'Research scientist'],
     note: 'UNIVEN 2027 prospectus: APS 26 and at least 50% in English, Mathematics, Physical Sciences and Life Sciences.',
     sourceYear: 2027,
@@ -1420,7 +1421,7 @@ COURSES.push(
     name: 'BSc in Mathematics and Physics',
     faculty: 'Science',
     minAps: 26,
-    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeSci(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeScienceOnly(50)],
     careers: ['Mathematician', 'Physicist', 'Data analyst', 'Science educator'],
     note: 'UNIVEN 2027 prospectus lists APS 26 and at least 50% in English, Mathematics, Physical Sciences and Life Sciences for this subject combination.',
     sourceYear: 2027,
@@ -1477,7 +1478,7 @@ COURSES.push(
     name: 'Bachelor of Nursing',
     faculty: 'Health Sciences',
     minAps: 38,
-    requirements: [eng(60), pureMaths(50), lifeSci(60), physicalScience(60)],
+    requirements: [eng(60), pureMaths(50), lifeScienceOnly(60), physicalScience(60)],
     careers: ['Professional nurse', 'Midwife', 'Nurse educator', 'Clinical nurse specialist'],
     note: 'UNIVEN 2027 prospectus: APS 38, English 60%, Life Sciences 60%, Physical Sciences 60% and Mathematics 50%.',
     sourceYear: 2027,
@@ -1489,7 +1490,7 @@ COURSES.push(
     name: 'Diploma in Nursing',
     faculty: 'Health Sciences',
     minAps: 28,
-    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, lifeSci(50), physicalScience(50)],
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, lifeScienceOnly(50), physicalScience(50)],
     careers: ['Enrolled nurse', 'Nursing practitioner', 'Community health worker'],
     pathway: true,
     note: 'UNIVEN 2027 prospectus: APS 28, English 50%, Life Sciences 50%, Physical Sciences 50% and Mathematics 40%. This is a diploma route, not the bachelor programme.',
@@ -1502,7 +1503,7 @@ COURSES.push(
     name: 'BSc in Biokinetics',
     faculty: 'Health Sciences',
     minAps: 34,
-    requirements: [eng(50), pureMaths(50), lifeSci(50), physicalScience(50)],
+    requirements: [eng(50), pureMaths(50), lifeScienceOnly(50), physicalScience(50)],
     careers: ['Biokineticist', 'Rehabilitation practitioner', 'Sports health specialist'],
     note: 'UNIVEN 2027 prospectus: APS 34, English 50%, Mathematics 50%, Life Sciences 50% and Physical Sciences 50%.',
     sourceYear: 2027,
@@ -1517,7 +1518,7 @@ COURSES.push(
     requirements: [
       eng(50),
       pureMaths(50),
-      lifeSci(50),
+      lifeScienceOnly(50),
       { anyOf: ['physical-sciences', 'agricultural-sciences'], min: 50, label: 'Physical Sciences or Agricultural Sciences' },
     ],
     careers: ['Nutrition scientist', 'Nutrition programme officer', 'Food-health researcher'],
@@ -1645,7 +1646,7 @@ COURSES.push(
     faculty: 'Health Sciences',
     minAps: 34,
     nscEndorsement: 'bachelor',
-    requirements: [eng(50), lifeSci(50), physicalScience(50)],
+    requirements: [eng(50), lifeScienceOnly(50), physicalScience(50)],
     careers: ['Sports scientist', 'Exercise scientist', 'Performance analyst', 'Wellness practitioner'],
     note: 'UNIVEN 2027 prospectus: APS 34, Life Sciences 50%, English 50% and Physical Sciences 50%.',
     sourceYear: 2027,
