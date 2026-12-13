@@ -237,10 +237,11 @@ export function computeAps(
       const languageSubjects = [english, secondLanguage].filter((item): item is Mark => Boolean(item))
       const languageKeys = languageSubjects.map((item) => item.subject)
       const categoryTwoPool = pool.filter((item) => !languageKeys.includes(item.subject))
-      const categoryTwoRequirements = requiredSubjectGroups.filter(
-        (group) => !group.some((key) => languageKeys.includes(key)) &&
-          !group.some((key) => bonusSubjects.includes(key)),
-      )
+      const categoryTwoRequirements = requiredSubjectGroups
+        .map((group) => group.filter((key) =>
+          !languageKeys.includes(key) && !ENGLISH.includes(key) && !bonusSubjects.includes(key),
+        ))
+        .filter((group) => group.length > 0)
       const categoryTwo = chooseSubjects(categoryTwoPool, 4, categoryTwoRequirements)
       const chosen = [...languageSubjects, ...categoryTwo]
       for (const m of languageSubjects) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category1' })
