@@ -96,7 +96,7 @@ Sources:
 
 The 2027 First Year Course Information prospectus states that Life Orientation and NSC Level 1 subjects are not considered in the APS. It requires at least six NSC subjects, including English, Mathematics / Technical Mathematics or Mathematical Literacy as required by the programme, and further programme-required subjects. The NSC conversion table gives Level 2 = 2 points (30–39%), Level 3 = 3 (40–49%), through Level 7 = 7 (80–100%). Because Level 1 (0–29%) is excluded, Bokamoso assigns no APS points to that band. The calculator selects the six best eligible subjects and can force verified programme-required subjects into the six.
 
-**Implementation decision:** configure a dedicated `tut` method rather than reusing the generic `standard7` method, because the generic method awards one point for 0–29% while TUT explicitly excludes Level 1 subjects. TUT's programme-level minimum marks, Mathematics / Mathematical Literacy alternatives, faculty selection conditions and campus availability remain separate requirements and are not yet represented as a complete TUT programme catalogue.
+**Implementation decision:** configure a dedicated `tut` method rather than reusing the generic `standard7` method, because the generic method awards one point for 0–29% while TUT explicitly excludes Level 1 subjects. TUT's programme-level requirements are now represented for 12 2027 routes: six Engineering and Built Environment BEngTech routes, BNursing, BEnvironmental Health, BPharm, HCert Forestry Management, and Diploma in Accounting. Each row carries the 2027 prospectus source and year, APS floor, compulsory subject thresholds and campus listing. The catalogue is still a partial transcription, not the full TUT prospectus; programme-level selection conditions and all remaining qualifications still need to be added.
 
 Sources:
 - TUT 2027 First Year Course Information prospectus: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
@@ -134,3 +134,11 @@ Sources:
 An institution remains `pending` until the current official source establishes all elements needed by the calculator: score bands, number and type of counted subjects, exclusions, compulsory subjects, programme-specific substitutions, and any faculty-specific variation. A programme minimum alone is not enough. Where the official source is incomplete or internally inconsistent, show a confirmation warning rather than silently filling the gap.
 
 This audit is a research register, not a claim that the seven remaining methods have been fully verified. No score has been fabricated for them.
+
+### TUT 2027 programme catalogue — implementation record
+
+Twelve programme routes have been transcribed from the 2027 First Year Course Information prospectus into `src/data/courses.ts`: BEngTech Civil, Electrical, Industrial, Mechanical, Mechatronics and Metallurgical Engineering; BNursing; BEnvironmental Health; BPharm; HCert Forestry Management; and Dip Accounting. The records include the prospectus year and source URL, the published APS minimum, compulsory subject level thresholds, and campus information where the prospectus identifies it. Alternative APS floors are recorded for Forestry Management (18 with Mathematics/Technical Mathematics; 21 with Mathematical Literacy) and Accounting (22 with Accounting/Mathematics/Technical Mathematics; 24 with Mathematical Literacy).
+
+Campus handling follows the prospectus layout: the faculty heading gives the primary campus, while the programme row lists additional campuses. Thus Electrical Engineering records Pretoria and eMalahleni; Accounting records Ga-Rankuwa, Mbombela and Polokwane; Forestry Management is explicitly Mbombela-only. This is a partial 12-route transcription and must not be presented as TUT's complete programme list. Programme closing dates and live capacity are deliberately not modelled as current availability.
+
+Source: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf (2027 First Year Course Information; programme tables in the Engineering and Built Environment, Economics and Finance, and Science faculty sections).
