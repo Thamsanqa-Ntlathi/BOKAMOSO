@@ -209,14 +209,20 @@ try {
     'WSU Civil Engineering requires Physical Sciences, not Technical Sciences')
   assert.equal(evaluateCourse(wsuMechanical,UNIVERSITY_MAP.wsu,techOnly).status,'qualify',
     'WSU Mechanical Engineering retains its published Technical Sciences alternative')
-  assert.equal(evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,techOnly).status,'miss',
-    'UNIVEN BSc Computer Science requires Physical Sciences, not Technical Sciences')
+  const univenTechnicalMatch = evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,techOnly)
+  assert.equal(univenTechnicalMatch.status,'review',
+    'UNIVEN BSc Computer Science must be shown for institutional review because the official page lists a faculty-approved alternative')
+  assert.ok(univenTechnicalMatch.gaps.some((gap) => gap.includes('Physical Sciences:')),
+    'Technical Sciences must not silently satisfy the published Physical Sciences baseline')
   const agriculturalScienceSubstitution = profile([
     ['english-hl',70],['sepedi-fal',60],['maths',70],['physical-sciences',70],
     ['agricultural-sciences',60],['accounting',60],['geography',60],['economics',60],
   ])
-  assert.equal(evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,agriculturalScienceSubstitution).status,'miss',
-    'UNIVEN BSc Science routes require Life Sciences; Agricultural Sciences cannot replace it')
+  const univenAgriculturalMatch = evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,agriculturalScienceSubstitution)
+  assert.equal(univenAgriculturalMatch.status,'review',
+    'UNIVEN BSc Science routes with a faculty-approved subject exception must remain under institutional review')
+  assert.ok(univenAgriculturalMatch.gaps.some((gap) => gap.includes('Life Sciences:')),
+    'Agricultural Sciences must not silently replace the published Life Sciences baseline')
   const agriAlt=profile([
     ['english-hl',70],['sepedi-fal',60],['maths',70],['agricultural-sciences',60],
     ['life-sciences',60],['accounting',60],['geography',60],['economics',60],
