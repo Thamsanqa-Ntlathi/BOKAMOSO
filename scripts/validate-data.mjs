@@ -112,6 +112,7 @@ const courseRows = courseObjects.map((object) => ({
   minAps: numberValue(getProperty(object, 'minAps', courseSource)),
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
+  minApsBySubject: getProperty(object, 'minApsBySubject', courseSource),
 }))
 assert(courseRows.length > 0, 'No university course records were discovered.')
 assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
@@ -120,6 +121,17 @@ for (const row of courseRows) {
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
   assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
   assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
+  if (row.minApsBySubject && ts.isObjectLiteralExpression(row.minApsBySubject)) {
+    for (const property of row.minApsBySubject.properties) {
+      if (!ts.isPropertyAssignment(property)) continue
+      const subject = getPropertyName(property, courseSource)
+      const threshold = numberValue(property.initializer)
+      assert(threshold !== undefined && Number.isFinite(threshold) && threshold >= 0, `Course ${row.id} has an invalid conditional APS threshold for ${subject}.`)
+      const definedSubjects = arrayElements(row.requirements).filter(ts.isObjectLiteralExpression)
+        .flatMap((requirement) => arrayElements(getProperty(requirement, 'anyOf', courseSource)).map(stringValue))
+      assert(definedSubjects.includes(subject), `Course ${row.id} has a conditional APS threshold for ${subject} without a matching subject requirement.`)
+    }
+  }
   for (const requirement of arrayElements(row.requirements)) {
     if (!ts.isObjectLiteralExpression(requirement)) continue
     const minimum = numberValue(getProperty(requirement, 'min', courseSource))
