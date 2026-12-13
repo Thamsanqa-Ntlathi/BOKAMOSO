@@ -52,6 +52,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
   qualify: { label: 'Listed minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  review: { label: 'Confirm with institution', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -104,6 +105,27 @@ function MatchCard({ match }: { match: CourseMatch }) {
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {match.course.admissionReview && (
+            <div
+              role="note"
+              className="mt-3 rounded-xl border p-3 text-sm"
+              style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}
+            >
+              <p className="font-semibold">Admissions verification needed</p>
+              <p className="mt-1 leading-relaxed">{match.course.admissionReview}</p>
+            </div>
+          )}
+          {match.course.programmeSourceUrl && (
+            <a
+              href={match.course.programmeSourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-sm font-semibold underline decoration-2 underline-offset-4"
+              style={{ color: 'var(--ok-indigo)' }}
+            >
+              Official programme page →
+            </a>
           )}
           {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear) && (
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
@@ -225,6 +247,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const review = matches.filter((m) => m.status === 'review')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -267,6 +290,23 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {review.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
+                    Confirm these programme rules with {uni.short}
+                  </p>
+                  <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                    An official prospectus and a current programme page contain different or discretionary requirements.
+                    These records are not confirmed matches until the institution clarifies the rule.
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {review.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>

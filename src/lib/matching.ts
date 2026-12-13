@@ -247,12 +247,16 @@ export function evaluateCourse(
     status = 'close'
   }
 
+  // Unresolved official-source conflicts or discretionary rules must never
+  // be presented as confirmed eligibility, even when the encoded baseline passes.
+  if (course.admissionReview) status = 'review'
+
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
 
 /** Each course is calculated independently because some institutions count required subjects in the APS. */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, review: 2, miss: 3 }
   return coursesFor(uni.id)
     .map((course) => evaluateCourse(course, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
@@ -260,7 +264,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
 
 /** All published minimums met or near-met across the selected universities. */
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, review: 2, miss: 3 }
   // APS scales differ between institutions, so never sort cross-university
   // matches by raw score or minimum APS. Keep selected-university order stable.
   return unis
@@ -297,7 +301,7 @@ export function findAlternatives(
   return unis
     .flatMap((uni) => matchesForUniversity(uni, profile))
     .filter((match) => keys.some((key) => match.course.name.toLowerCase().includes(key)))
-    .filter((match) => match.status !== 'miss')
+    .filter((match) => match.status === 'qualify' || match.status === 'close')
     .sort((a, b) => a.requiredAps - b.requiredAps)
     .slice(0, limit)
 }

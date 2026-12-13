@@ -33,6 +33,17 @@ Previously, if English was missing, the APS routine could still place two non-En
 
 Several records used a shared “Physical Sciences or Technical Sciences” helper even where the 2027 prospectus names **Physical Sciences only**. The affected WSU Civil/Electrical/Computer Science and UNIVEN Science/Health programme records now require Physical Sciences specifically. WSU Mechanical Engineering retains Technical Sciences because its 2027 table explicitly allows it; UNIVEN Nutrition retains Agricultural Sciences as its published alternative.
 
+## Current UNIVEN programme-page cross-check
+
+**Checked:** 13 December 2026. The 2027 prospectus remains the dated source for the programme requirements recorded in the registry. Current official programme pages were checked as a second source; where they add a discretionary rule or disagree with the prospectus, the registry now marks the result for institutional confirmation rather than asserting eligibility.
+
+- **BSc Computer Science (MNBBSP):** [current official programme page](https://www.univen.ac.za/programmes/bsc-computer-science/) states the 26+ APS requirement and 50–59% or better in English, Mathematics, Physical Sciences and Life Sciences, or another relevant subject approved by the Faculty. The page does not publish an approved alternative-subject list.
+- **BSc Botany and Zoology (MNBBSO):** [current official programme page](https://www.univen.ac.za/programmes/bsc-botany-and-zoology/) contains the same faculty-approved relevant-subject caveat; the approved list is not published.
+- **BSc Mathematics and Physics (MNBBSH):** [current official programme page](https://www.univen.ac.za/programmes/bsc-mathematics-and-physics/) contains the same faculty-approved relevant-subject caveat; the approved list is not published.
+- **BCom Human Resource Management (MSBHR):** the [2027 prospectus, PDF page 18](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf#page=18) lists two subjects from Accounting, Business Studies, Economics, Information Technology and Mathematics at 40–49% or better. The [current official programme page](https://www.univen.ac.za/programmes/bachelor-of-commerce-in-human-resource-management/) instead names Accounting, Economics and Mathematics among the four 20-credit subjects. These are conflicting official descriptions for the same programme code. The 2027 prospectus basket remains encoded as the dated baseline, but the match is labelled **Confirm with institution** until the faculty confirms which subject list applies to the 2027 intake.
+
+The three BSc records retain the explicit 2027 prospectus subject baseline, qualification codes and 2027 source year, but carry an admissions-review flag because the live pages describe a faculty-approved alternative that cannot be modelled without the faculty's list. The HRM record retains the 2027 prospectus subject basket but is also flagged because of the current-page conflict. Bokamoso does not assume that Agricultural Sciences, Technical Sciences or another subject is automatically accepted. Review-state records are kept out of the definite-match and alternative-route recommendations; learners are shown the official page and an instruction to confirm with the Faculty.
+
 ## Source and coverage limitations
 
 - WSU ECP variants are not all represented as separate course matches. Where a main-stream route is modelled, the note identifies a separate ECP route rather than implying that the main-stream threshold covers it.

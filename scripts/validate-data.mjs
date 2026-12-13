@@ -117,6 +117,8 @@ const courseRows = courseObjects.map((object) => ({
   id: stringValue(getProperty(object, 'id', courseSource)),
   uni: stringValue(getProperty(object, 'uni', courseSource)),
   minAps: numberValue(getProperty(object, 'minAps', courseSource)),
+  programmeSourceUrl: stringValue(getProperty(object, 'programmeSourceUrl', courseSource)),
+  admissionReview: stringValue(getProperty(object, 'admissionReview', courseSource)),
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
   apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
@@ -130,6 +132,13 @@ for (const row of courseRows) {
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
   assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
   assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
+  if (row.programmeSourceUrl) {
+    assert(/^https:\/\//.test(row.programmeSourceUrl), `Course ${row.id} has a programme source URL that is not HTTPS.`)
+  }
+  if (row.admissionReview) {
+    assert(Boolean(row.programmeSourceUrl), `Course ${row.id} needs a direct programme URL when an admission review is required.`)
+    assert(row.admissionReview.trim().length >= 40, `Course ${row.id} has an admission review explanation that is too short.`)
+  }
   if (row.apsBonusSubjects) {
     const bonusSubjects = arrayElements(row.apsBonusSubjects).map(stringValue).filter(Boolean)
     assert(bonusSubjects.length > 0, `Course ${row.id} has an empty APS bonus subject list.`)

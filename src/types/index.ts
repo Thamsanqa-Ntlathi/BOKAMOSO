@@ -64,6 +64,10 @@ export interface Course {
   saqaId?: string
   campuses?: string[]
   sourceYear?: number
+  /** Direct official programme page used for a current cross-check, where available. */
+  programmeSourceUrl?: string
+  /** Non-computational admission ambiguity that must be confirmed with the institution. */
+  admissionReview?: string
   requirements: SubjectRequirement[]
   careers: string[]
   note?: string
@@ -92,7 +96,7 @@ export interface ApsResult {
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
 
 export interface CourseMatch {
   course: Course

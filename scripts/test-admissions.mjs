@@ -309,6 +309,38 @@ try {
   assert.ok(univenBestSeven.excluded.some((item) => item.subject === 'business-studies' && item.mark === 35 && item.reason.includes('Outside the best seven')),
     'An eighth academic subject must not displace a higher selected subject')
 
+  const reviewProfile = profile([
+    ['english-hl', 70], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['accounting', 55], ['business-studies', 55],
+    ['economics', 55], ['it', 55], ['geography', 50],
+  ])
+  const reviewedUnivenHrm = COURSES.find((course) => course.id === 'univen-bcom-human-resource-management')
+  assert.ok(reviewedUnivenHrm?.admissionReview && reviewedUnivenHrm.programmeSourceUrl,
+    'UNIVEN HRM source conflict must have a review explanation and official programme link')
+  assert.deepEqual(reviewedUnivenHrm.requirements[1].anyOf,
+    ['accounting', 'business-studies', 'economics', 'it', 'maths'],
+    'Retain the 2027 prospectus HRM subject basket until UNIVEN resolves the current-page conflict')
+  const hrmReview = evaluateCourse(reviewedUnivenHrm, UNIVERSITY_MAP.univen, reviewProfile)
+  assert.equal(hrmReview.status, 'review', 'An official-source conflict must never appear as a confirmed HRM match')
+  assert.equal(hrmReview.apsShort, 0, 'The review test profile meets the prospectus APS threshold')
+  assert.equal(hrmReview.gaps.length, 0, 'The review test profile meets the encoded 2027 HRM subject and endorsement minima')
+
+  const reviewedScienceProgrammes = [
+    ['univen-bsc-computer-science', 'MNBBSP'],
+    ['univen-bsc-botany-zoology', 'MNBBSO'],
+    ['univen-bsc-mathematics-physics', 'MNBBSH'],
+  ]
+  for (const [id, programmeCode] of reviewedScienceProgrammes) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course?.admissionReview && course.programmeSourceUrl,
+      id + ' must disclose the official faculty-approved alternative and link its programme page')
+    assert.equal(course.programmeCode, programmeCode, id + ' should carry the published qualification code')
+    const match = evaluateCourse(course, UNIVERSITY_MAP.univen, reviewProfile)
+    assert.equal(match.status, 'review', id + ' must not be shown as a confirmed match while faculty-approved alternatives are unspecified')
+    assert.equal(match.apsShort, 0, id + ' test profile meets the published APS threshold')
+    assert.equal(match.gaps.length, 0, id + ' test profile meets the published subject baseline')
+  }
+
   const passingWsuProfile = profile([
     ['english-hl', 60],
     ['sepedi-fal', 55],
@@ -385,7 +417,7 @@ try {
   assert.equal(evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wsu, invalidMarkProfile).status, 'miss',
     'An out-of-range mark must not satisfy a course prerequisite')
 
-  console.log('Admission calculation checks passed: WSU bands and language categories, physical/technical science alternatives, UNIVEN seven-subject scoring, general admission minima, and invalid-mark rejection.')
+  console.log('Admission calculation checks passed: WSU bands and language categories, physical/technical science alternatives, UNIVEN seven-subject scoring, general admission minima, source-conflict review states, and invalid-mark rejection.')
 } finally {
   await server.close()
 }
