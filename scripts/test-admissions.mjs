@@ -754,7 +754,7 @@ try {
     ['life-orientation',90],
   ])
   const accountancyMathsMatch = evaluateCourse(cputAccountancy, cput, accountancyMathsProfile)
-  assert.equal(accountancyMathsMatch.aps.total, 40.5,
+  assert.equal(accountancyMathsMatch.aps.total, 41.0,
     'CPUT Accountancy must double both pure Mathematics and Accounting while using three additional subjects')
   assert.equal(accountancyMathsMatch.status, 'qualify',
     'CPUT Accountancy should qualify on the published APS 38, English and Mathematics route')
@@ -774,17 +774,24 @@ try {
     ['geography',60], ['business-studies',55], ['history',60], ['tourism',55],
   ])
   const accountingOnlyMatch = evaluateCourse(cputAccountancy, cput, accountancyAccountingRoute)
-  assert.equal(accountingOnlyMatch.status, 'qualify',
-    'CPUT Accountancy must also accept its published Accounting-only alternative to Mathematics')
+  assert.equal(accountingOnlyMatch.status, 'review',
+    'CPUT Accountancy must recognise its published Accounting alternative but flag the incomplete formula pairing for confirmation')
   assert.ok(accountingOnlyMatch.aps.counted.some((item) => item.subject === 'accounting' && item.weight === 2),
     'Accounting receives double weight when it is the selected subject route')
 
+  assert.equal(accountancyMathLitMatch.status, 'review',
+    'The alternate Maths Literacy route must be visibly marked for CPUT confirmation because the prospectus does not detail every Method 3 slot combination')
+  assert.ok(accountancyMathLitMatch.aps.reviewNotes?.some((note) => note.includes('confirm this score with CPUT')),
+    'CPUT Method 3 alternatives need a transparent score-review note')
+
   const accountancyEcpMatch = evaluateCourse(cputAccountancyEcp, cput, profile([
-    ['english-hl',50], ['maths-lit',40], ['life-sciences',60],
-    ['geography',60], ['business-studies',55], ['history',60], ['tourism',55],
+    ['english-hl',50], ['maths-lit',40], ['life-sciences',80],
+    ['geography',80], ['business-studies',80], ['history',80], ['tourism',75],
   ]))
-  assert.equal(accountancyEcpMatch.status, 'qualify',
-    'CPUT Accountancy ECP must use its lower APS and Maths Literacy requirement')
+  assert.equal(accountancyEcpMatch.requiredAps, 35,
+    'CPUT Accountancy ECP must use its lower published APS')
+  assert.equal(accountancyEcpMatch.status, 'review',
+    'The Extended Curriculum alternative route must still be flagged for confirmation when one of the doubled Method 3 subjects is absent')
 
   const cputMethod1Required = computeAps(cput, profile([
     ['english-hl',80], ['maths',25], ['physical-sciences',90],

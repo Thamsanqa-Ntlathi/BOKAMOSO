@@ -373,7 +373,7 @@ export function computeAps(
       const formulaLabels = {
         method1: 'Method 1 — six highest eligible subjects',
         method2: 'Method 2 — English, double Mathematics, double Physical Sciences, one other',
-        method3: 'Method 3 — English, double Mathematics, double Accounting, three others',
+        method3: 'Method 3 — English, double Mathematics / Accounting when present, plus other subjects',
       } as const
       res.formulaMethod = cputMethod
       res.formulaLabel = formulaLabels[cputMethod]

@@ -51,8 +51,16 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     if (!hasEnteredMark(profile, ['maths'])) gaps.push('CPUT Method 2 requires pure Mathematics in its formula; Mathematical Literacy is not a substitute.')
     if (!hasEnteredMark(profile, ['physical-sciences'])) gaps.push('CPUT Method 2 requires Physical Sciences in its formula.')
   }
-  if (uni.method === 'cput' && aps.formulaMethod === 'method3' && !hasEnteredMark(profile, ENGLISH)) {
-    gaps.push('CPUT Method 3 requires English in its formula.')
+  if (uni.method === 'cput' && aps.formulaMethod === 'method3') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('CPUT Method 3 requires English in its formula.')
+    const hasPureMaths = hasEnteredMark(profile, ['maths'])
+    const hasAccounting = hasEnteredMark(profile, ['accounting'])
+    if (!hasPureMaths || !hasAccounting) {
+      result.reviewNotes ??= []
+      result.reviewNotes.push(
+        'The 2027 CPUT prospectus permits one of Mathematics, Mathematical Literacy or Accounting for this programme, and says pure Mathematics and Accounting are doubled when present. It does not separately spell out every possible APS-slot combination when a doubled subject is absent. Bokamoso applies the published double weights to the subjects entered and fills remaining places with the next highest eligible marks; confirm this score with CPUT before relying on it.',
+      )
+    }
   }
   if (uni.method === 'wsu') {
     const englishEntry = profile.subjects
