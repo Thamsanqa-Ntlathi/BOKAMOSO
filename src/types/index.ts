@@ -42,6 +42,8 @@ export interface SubjectRequirement {
   minimumBySubject?: Record<string, number>
   /** Minimum number of distinct subjects from anyOf that must meet the threshold. Defaults to one. */
   minSubjects?: number
+  /** Minimum combined institution-specific APS points for the selected minSubjects, when published. */
+  minTotalPoints?: number
 }
 
 export interface Course {
@@ -65,6 +67,8 @@ export interface Course {
   pathway?: boolean
   /** General NSC endorsement that must also be met for institutions with explicit baseline rules. */
   nscEndorsement?: 'bachelor' | 'diploma'
+  /** Additional subjects scored in a separate institutional APS category, e.g. WSU Category 3 Life Orientation. */
+  apsBonusSubjects?: string[]
 }
 
 export interface CountedSubject {
