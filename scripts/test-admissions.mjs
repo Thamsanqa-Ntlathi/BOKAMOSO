@@ -9,7 +9,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band8 }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
+  const [{ computeAps, band8, bandUl }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -27,6 +27,9 @@ try {
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
   assert.equal(band8(30), 2, '30% should enter the 30–39 band')
   assert.equal(band8(0), 1, '0% should enter the 0–29 band')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,99,100].map(bandUl),
+    [1,1,2,2,3,3,4,4,5,5,6,6,7,7,7],
+    'UL uses the published 2027 NSC achievement-level bands; 100 is provisionally held at the top score pending clarification')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(band8),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
     'WSU assigns 30% to Level 2 (2 points) despite the printed overlap between 00–30 and 30–39; confirm the edge with WSU')
@@ -423,7 +426,61 @@ try {
   assert.equal(evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wsu, invalidMarkProfile).status, 'miss',
     'An out-of-range mark must not satisfy a course prerequisite')
 
-  console.log('Admission calculation checks passed: WSU bands and language categories, physical/technical science alternatives, UNIVEN seven-subject scoring, general admission minima, source-conflict review states, and invalid-mark rejection.')
+  const ulProfile = profile([
+    ['english-hl', 70], ['maths', 80], ['physical-sciences', 70],
+    ['life-sciences', 65], ['accounting', 60], ['geography', 55],
+    ['sepedi-fal', 50], ['life-orientation', 50],
+  ])
+  const ulUniversity = UNIVERSITY_MAP.ul
+  const ulPhysicalSciences = COURSES.find((course) => course.id === 'ul-bsc-physical-sciences')
+  const ulMedicine = COURSES.find((course) => course.id === 'ul-mbchb')
+  assert.ok(ulPhysicalSciences && ulMedicine, 'UL 2027 science and medicine programme records must exist')
+  const ulAps = computeAps(ulUniversity, ulProfile, [['english-hl'], ['maths'], ['physical-sciences']])
+  assert.equal(ulAps.counted.length, 6, 'UL must count six recognised subjects')
+  assert.equal(ulAps.counted.some((item) => item.subject === 'life-orientation'), false, 'UL must exclude Life Orientation from APS')
+  assert.ok(ulAps.counted.some((item) => item.subject === 'physical-sciences'), 'UL must force programme-required subjects into the six-subject calculation')
+  assert.equal(ulAps.total, 33, 'UL APS should add the achievement levels for the six counted subjects')
+  assert.equal(evaluateCourse(ulPhysicalSciences, ulUniversity, ulProfile).status, 'qualify',
+    'UL Physical Sciences stream should pass when faculty minima, six-subject APS and UL general NSC rules are met')
+
+  const ulHundredProfile = profile([
+    ['english-hl',100], ['maths',90], ['physical-sciences',80],
+    ['life-sciences',70], ['accounting',60], ['geography',50], ['life-orientation',50],
+  ])
+  const ulHundred = computeAps(ulUniversity, ulHundredProfile, [['english-hl'], ['maths'], ['physical-sciences']])
+  assert.equal(ulHundred.total, 36, 'UL provisionally scores a selected 100% as 7 within the top band')
+  assert.ok(ulHundred.reviewNotes?.some((note) => note.includes('does not state how exactly 100% is treated')),
+    'A selected 100% must create an explicit institutional-review note')
+  const ulHundredMatch = evaluateCourse(ulPhysicalSciences, ulUniversity, ulHundredProfile)
+  assert.equal(ulHundredMatch.status, 'review', 'UL results with a selected 100% must never be presented as fully confirmed')
+
+  const ulMissingLO = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',65], ['accounting',60], ['geography',55],
+  ]))
+  assert.equal(ulMissingLO.status, 'miss', 'UL general admission must require a Life Orientation mark')
+  assert.ok(ulMissingLO.gaps.some((gap) => gap.includes('at least 40% in Life Orientation')),
+    'UL should explain its separate Life Orientation minimum')
+  const ulLowLO = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',65], ['accounting',60], ['geography',55], ['life-orientation',39],
+  ]))
+  assert.equal(ulLowLO.status, 'miss', 'UL general admission must enforce the 40% Life Orientation minimum')
+  assert.ok(ulLowLO.gaps.some((gap) => gap.includes('at least 40% in Life Orientation')),
+    'UL should explain when the Life Orientation mark is below its general minimum')
+
+  const ulFailGeneralNsc = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
+    ['english-hl',50], ['maths',60], ['physical-sciences',60],
+    ['life-sciences',40], ['accounting',40], ['geography',39], ['life-orientation',40],
+  ]))
+  assert.equal(ulFailGeneralNsc.status, 'miss', 'UL degree entry must require four recognised 20-credit subjects at 50% or higher')
+
+  assert.equal(COURSES.filter((course) => course.uni === 'ul').length, 28,
+    'UL starter programme catalogue should contain the 28 prospectus-backed degree/ECP records')
+  assert.equal(ulMedicine.admissionReview !== undefined, true,
+    'Health programmes must disclose that the prospectus does not name the permitted additional-subject group')
+
+  console.log('Admission checks passed: WSU, UNIVEN and UL APS bands; UL six-subject faculty selection, general NSC minima and 100% review; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }

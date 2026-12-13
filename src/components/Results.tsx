@@ -106,14 +106,15 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
-          {match.course.admissionReview && (
+          {(match.course.admissionReview || match.aps.reviewNotes?.length) && (
             <div
               role="note"
               className="mt-3 rounded-xl border p-3 text-sm"
               style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}
             >
               <p className="font-semibold">Admissions verification needed</p>
-              <p className="mt-1 leading-relaxed">{match.course.admissionReview}</p>
+              {match.course.admissionReview && <p className="mt-1 leading-relaxed">{match.course.admissionReview}</p>}
+              {match.aps.reviewNotes?.map((note) => <p key={note} className="mt-1 leading-relaxed">{note}</p>)}
             </div>
           )}
           {match.course.programmeSourceUrl && (

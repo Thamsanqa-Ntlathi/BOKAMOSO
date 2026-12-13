@@ -17,6 +17,10 @@ export const band7 = (pct: number): number =>
 /** UKZN's enhanced scale: 90%+ receives 8 points; all lower bands follow the 7-point scale. */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
+/** UL's 2027 NSC APS band. The prospectus table stops at 99%; 100% is flagged separately for review. */
+export const bandUl = (pct: number): number =>
+  pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
+
 /** UFS's 2027 AP scale: 0–29% earns zero; 90–100% earns eight points. */
 export const bandUfs = (pct: number): number =>
   pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
@@ -283,6 +287,32 @@ export function computeAps(
       }
       for (const m of marks.filter((mark) => !selected.some((item) => item.subject === mark.subject)).slice(0, 5)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at UNIVEN' : isAP(m.subject) ? 'Advanced Programme subjects are not counted in this estimate' : 'Outside the best seven subjects' })
+      }
+      return res
+    }
+
+    case 'ul': {
+      // UL requires six recognised 20-credit NSC subjects selected to satisfy
+      // the faculty's programme-specific subject requirements. Life Orientation
+      // and Advanced Programme subjects are not part of this six-subject APS.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandUl(m.mark) })
+        if (m.mark === 100) {
+          res.reviewNotes ??= []
+          res.reviewNotes.push('UL’s 2027 NSC table lists 80–99% as APS 7 but does not state how exactly 100% is treated. This estimate provisionally assigns 7 points; confirm the 100% boundary with UL before relying on this score.')
+          res.notes.push('A selected 100% mark is provisionally scored as 7 because the published NSC table does not define 100%.')
+        }
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push('Only ' + chosen.length + ' of six UL recognised 20-credit subjects are entered. Add the missing eligible marks for a complete APS estimate.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; the course-specific UL APS may be incomplete.')
+      }
+      res.notes.push('UL 2027 NSC APS: add the achievement levels of six recognised 20-credit subjects according to the faculty’s programme requirements. Life Orientation is excluded.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from UL APS' : isAP(m.subject) ? 'Advanced Programme subjects are not included in this estimate' : 'Outside the six programme-counted subjects' })
       }
       return res
     }

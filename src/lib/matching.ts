@@ -61,6 +61,16 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
     gaps.push('UFS adds 1 AP point for Life Orientation at 60% or higher; enter your LO mark to complete the estimate.')
   }
+  if (uni.method === 'ul') {
+    const englishMark = profile.subjects
+      .filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+      .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+    const loMark = profile.subjects
+      .filter((item) => item.subject === 'life-orientation' && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+      .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+    if (englishMark < 40) gaps.push('UL general admission requires at least 40% in English as the language of learning and teaching.')
+    if (loMark < 40) gaps.push('UL general admission requires at least 40% in Life Orientation; LO is not included in the APS.')
+  }
   if (uni.method === 'uct' && !hasEnteredMark(profile, ENGLISH)) {
     gaps.push('UCT requires English in the six-subject calculation; enter an English mark.')
   }
@@ -249,7 +259,7 @@ export function evaluateCourse(
 
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility, even when the encoded baseline passes.
-  if (course.admissionReview) status = 'review'
+  if (course.admissionReview || result.reviewNotes?.length) status = 'review'
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }

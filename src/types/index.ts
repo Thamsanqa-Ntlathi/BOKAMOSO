@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
 
 export interface University {
   id: string
@@ -94,6 +94,8 @@ export interface ApsResult {
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
+  /** Official-source ambiguities that prevent this estimate from being treated as final. */
+  reviewNotes?: string[]
 }
 
 export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
