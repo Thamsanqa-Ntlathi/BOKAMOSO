@@ -31,8 +31,8 @@ The occupational programme list is a dated source snapshot, not a guarantee that
 - Meeting a published minimum does not guarantee admission. Selection may also depend on capacity, faculty-specific rules, NBTs, portfolios, interviews or other criteria.
 - Stellenbosch and several other universities may use faculty-specific selection marks that differ from a general APS or average.
 - The result screen provides planning guidance; it is not an NSC certificate endorsement or an official admissions decision.
-- WSU's 2027 APS counts English and one other language in Category 1, plus the best four remaining subjects in Category 2. Programme-required subjects must be included in those four. English also has a separate 30% minimum for general admission. Life Orientation is normally excluded, but selected teaching programmes add it separately as Category 3.
-- UNIVEN's 2027 APS uses the best seven subjects, excludes Life Orientation, and does not score a selected subject below 40%. Included marks are divided by ten.
+- WSU's 2027 APS counts English and one other language in Category 1, plus the best four remaining subjects in Category 2. Programme-required subjects must be included in those four. English also has a separate 30% minimum for general admission. Life Orientation is normally excluded, but selected teaching programmes add it separately as Category 3. The printed conversion table overlaps at exactly 30% (Level 1 shows 00–30 and Level 2 shows 30–39); Bokamoso currently assigns 2 points using the Level 2 row and flags this edge for WSU confirmation.
+- UNIVEN's 2027 APS uses the best seven subjects, excludes Life Orientation, and does not score a selected subject below 40%. Included marks are divided by ten. In the audited science and health routes, Life Sciences and Physical Sciences are separate prerequisites; Agricultural Sciences is accepted only where a programme explicitly lists it as an alternative, such as Nutrition.
 - WSU general entry requires the relevant NSC diploma/bachelor endorsement and four recognised 20-credit subjects at the required level; UNIVEN degree entry also has a four-subject requirement and a minimum general APS of 26. The course matcher checks these baseline rules for the programmes where they are recorded.
 - WSU ICT diploma records select the correct published APS minimum for Mathematics (22) versus Mathematical Literacy (24). The Foundation Phase BEd now models its additional Life Orientation Category 3 score and its two-other-subject combined APS threshold. The working WSU catalogue includes main-stream records; several extended-curriculum variants still need separate modelling.
 - Confirm current requirements, application dates, fees, funding rules and campus availability on the institution's official website.
@@ -94,6 +94,7 @@ npm run preview
 - UKZN: [Prospectus and admission information](https://www.ukzn.ac.za/undergraduate/)
 - Walter Sisulu University: [2027 information brochure and admission requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
 - University of Venda: [2027 undergraduate prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
+- [2027 WSU and UNIVEN APS audit notes](docs/admissions/2027-wsu-univen-audit.md)
 
 The Rhodes public admissions page still displays some older faculty wording; the course thresholds above use the 2027 undergraduate prospectus copy and should be checked against the current university admissions office. The source date matters: a 2026 provider register or a 2027 prospectus should not be treated as confirmation of later intakes.
 
