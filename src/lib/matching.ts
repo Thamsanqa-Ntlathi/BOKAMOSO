@@ -319,7 +319,7 @@ export function evaluateCourse(
 
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility, even when the encoded baseline passes.
-  if (course.admissionReview || result.reviewNotes?.length) status = 'review'
+  if (status !== 'miss' && (course.admissionReview || result.reviewNotes?.length)) status = 'review'
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
