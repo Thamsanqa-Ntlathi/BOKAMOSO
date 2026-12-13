@@ -8,10 +8,10 @@ The guiding principle is simple: show learners useful possibilities without pres
 
 ### University planning
 - A directory of South Africa's 26 public universities.
-- APS calculators for the nine institutions whose calculation methods are currently configured in the app: UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch.
+- APS calculators for 12 institutions with implemented methods: UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, UFS, Rhodes, Walter Sisulu University and the University of Venda.
 - Institution-specific subject counting, including course-required subjects where the published APS method requires them.
 - Course matching that shows missing requirements and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
-- Eighteen additional universities remain visible in the directory with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
+- Fourteen additional universities remain visible in the directory with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
 
 ### TVET planning
 - A province-filterable directory of 50 public TVET colleges.
@@ -91,6 +91,8 @@ npm run preview
 - Wits: [Undergraduate entry requirements](https://www.wits.ac.za/undergraduate/entry-requirements/)
 - UWC: [APS calculator](https://www.uwc.ac.za/admission-and-financial-aid/undergraduate/aps-calculator)
 - UKZN: [Prospectus and admission information](https://www.ukzn.ac.za/undergraduate/)
+- Walter Sisulu University: [2027 information brochure and admission requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
+- University of Venda: [2027 undergraduate prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
 
 The Rhodes public admissions page still displays some older faculty wording; the course thresholds above use the 2027 undergraduate prospectus copy and should be checked against the current university admissions office. The source date matters: a 2026 provider register or a 2027 prospectus should not be treated as confirmation of later intakes.
 
