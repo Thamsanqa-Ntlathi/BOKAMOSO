@@ -911,6 +911,31 @@ try {
   assert.ok(unisaRequired.notes.some((note) => note.includes('six highest recognised 20-credit subjects')),
     'UNISA result must explain the official six-subject method')
 
+  const tut = UNIVERSITY_MAP.tut
+  assert.ok(tut && tut.method === 'tut' && tut.max === 42,
+    'TUT must use its verified six-subject 2027 APS method')
+  assert.equal(computeAps(tut, profile([
+    ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 50], ['history', 40], ['geography', 30],
+    ['accounting', 29], ['life-orientation', 99],
+  ])).total, 27,
+    'TUT must count six best eligible subjects, award 2 points at 30–39%, and exclude LO and Level 1 marks')
+  assert.equal(computeAps(tut, profile([
+    ['english-fal', 29], ['maths', 30], ['physical-sciences', 40],
+    ['life-sciences', 50], ['history', 60], ['geography', 70],
+    ['accounting', 80], ['life-orientation', 99],
+  ])).total, 27,
+    'TUT must give zero for 0–29%, then count the six best remaining subjects')
+  const tutRequired = computeAps(tut, profile([
+    ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
+    ['life-sciences', 60], ['history', 50], ['geography', 40],
+    ['accounting', 30], ['life-orientation', 99],
+  ]), [['accounting']])
+  assert.ok(tutRequired.counted.some((item) => item.subject === 'accounting'),
+    'TUT programme-required subjects must be included in the six APS subjects when provided')
+  assert.equal(COURSES.filter((course) => course.uni === 'tut').length, 0,
+    'TUT should not imply programme catalogue coverage until its 2027 programme rows are added')
+
   console.log('Admission checks passed: UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
