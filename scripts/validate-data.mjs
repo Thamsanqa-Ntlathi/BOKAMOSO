@@ -117,6 +117,7 @@ const courseRows = courseObjects.map((object) => ({
   id: stringValue(getProperty(object, 'id', courseSource)),
   uni: stringValue(getProperty(object, 'uni', courseSource)),
   minAps: numberValue(getProperty(object, 'minAps', courseSource)),
+  maxAps: numberValue(getProperty(object, 'maxAps', courseSource)),
   programmeSourceUrl: stringValue(getProperty(object, 'programmeSourceUrl', courseSource)),
   admissionReview: stringValue(getProperty(object, 'admissionReview', courseSource)),
   requirements: getProperty(object, 'requirements', courseSource),
@@ -131,6 +132,10 @@ for (const row of courseRows) {
   assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university (ID: ${row.id ?? 'missing'}, university: ${row.uni ?? 'missing'}).`)
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
   assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
+  if (row.maxAps !== undefined) {
+    assert(Number.isFinite(row.maxAps) && row.maxAps >= row.minAps,
+      `Course ${row.id} has an invalid maximum APS score for its entry route.`)
+  }
   assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
   if (row.programmeSourceUrl) {
     assert(/^https:\/\//.test(row.programmeSourceUrl), `Course ${row.id} has a programme source URL that is not HTTPS.`)

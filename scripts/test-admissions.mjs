@@ -9,7 +9,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band8, bandUl }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
+  const [{ computeAps, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -27,6 +27,9 @@ try {
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
   assert.equal(band8(30), 2, '30% should enter the 30–39 band')
   assert.equal(band8(0), 1, '0% should enter the 0–29 band')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(bandCut),
+    [0,0,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
+    'CUT maps the published 30–100% bands correctly and provisionally assigns zero below the lowest published band')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,99,100].map(bandUl),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7,7],
     'UL uses the published 2027 NSC achievement-level bands; 100 is provisionally held at the top score pending clarification')
@@ -480,7 +483,94 @@ try {
   assert.equal(ulMedicine.admissionReview !== undefined, true,
     'Health programmes must disclose that the prospectus does not name the permitted additional-subject group')
 
-  console.log('Admission checks passed: WSU, UNIVEN and UL APS bands; UL six-subject faculty selection, general NSC minima and 100% review; source-conflict safeguards; and invalid-mark rejection.')
+  const cut = UNIVERSITY_MAP.cut
+  const cutAps = computeAps(cut, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50],
+    ['business-studies',100], ['life-orientation',25],
+  ]))
+  assert.equal(cutAps.counted.filter((item) => item.subject !== 'life-orientation').length, 6,
+    'CUT must count the best six academic subjects and keep LO outside those six')
+  assert.equal(cutAps.counted.find((item) => item.subject === 'life-orientation')?.points, 1,
+    'CUT awards the additional LO point regardless of the entered percentage')
+  assert.equal(cutAps.total, 38, 'CUT should total the six highest academic scores plus one LO point')
+  assert.equal(cutAps.max, 49, 'CUT maximum is six 8-point subjects plus one LO point')
+  const cutBelowThirty = computeAps(cut, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',29],
+    ['life-orientation',50],
+  ]))
+  assert.ok(cutBelowThirty.reviewNotes?.some((note) => note.includes('does not state the points')),
+    'A selected subject below 30% must be flagged because CUT does not publish that band')
+
+  const cutEngineering = COURSES.find((course) => course.id === 'cut-beng-tech-mechanical')
+  const cutDiplomaElectrical = COURSES.find((course) => course.id === 'cut-diploma-eng-tech-electrical')
+  const cutNetworking = COURSES.find((course) => course.id === 'cut-diploma-computer-networking')
+  const cutItEcp = COURSES.find((course) => course.id === 'cut-diploma-information-technology-ecp')
+  const cutRadiography = COURSES.find((course) => course.id === 'cut-bachelor-radiography-diagnostics')
+  assert.ok(cutEngineering && cutDiplomaElectrical && cutNetworking && cutItEcp && cutRadiography,
+    'CUT engineering, IT, ECP and Radiography routes must be recorded')
+  const cutEngineeringProfile = profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50],
+    ['business-studies',100], ['life-orientation',70],
+  ])
+  assert.equal(evaluateCourse(cutEngineering, cut, cutEngineeringProfile).status, 'qualify',
+    'CUT Mechanical BEngTech should pass when APS, Maths, Physical Sciences and NSC endorsement minima are met')
+  assert.equal(evaluateCourse(cutEngineering, cut, profile([
+    ['english-hl',70], ['maths-lit',99], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',70],
+  ])).status, 'miss',
+    'CUT engineering must not accept Mathematical Literacy in place of Mathematics')
+  const cutEnglishDiscretion = evaluateCourse(cutEngineering, cut, profile([
+    ['english-hl',45], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',70],
+  ]))
+  assert.equal(cutEnglishDiscretion.status, 'review',
+    'CUT English at 40–49% with 27+ points must be escalated for discretionary review')
+  assert.ok(cutEnglishDiscretion.aps.reviewNotes?.some((note) => note.includes('Faculty Dean’s discretion')),
+    'CUT English discretion must be explained to the learner')
+  const cutDiplomaProfile = profile([
+    ['english-hl',60], ['maths',70], ['physical-sciences',60],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ])
+  assert.equal(evaluateCourse(cutDiplomaElectrical, cut, cutDiplomaProfile).status, 'qualify',
+    'CUT Electrical Engineering Diploma should apply the 27-point and programme subject minima')
+  const cutNetworkingMathLit = profile([
+    ['english-hl',60], ['maths-lit',60], ['physical-sciences',50],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ])
+  assert.equal(evaluateCourse(cutNetworking, cut, cutNetworkingMathLit).status, 'qualify',
+    'CUT Computer Networking must accept the published Mathematical Literacy 60% route')
+  const cutNetworkingItOnly = evaluateCourse(cutNetworking, cut, profile([
+    ['english-hl',70], ['it',60], ['physical-sciences',50],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutNetworkingItOnly.status, 'review',
+    'A CAPS IT mark mapped to CUT’s Computer Science alternative must be confirmed')
+  assert.ok(cutNetworkingItOnly.aps.reviewNotes?.some((note) => note.includes('maps the CAPS Information Technology')),
+    'The IT-to-Computer-Science mapping must be visible')
+  const cutEcpProfile = profile([
+    ['english-hl',60], ['maths',40], ['physical-sciences',40],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',50],
+  ])
+  const cutEcpMatch = evaluateCourse(cutItEcp, cut, cutEcpProfile)
+  assert.ok(cutEcpMatch.aps.total >= 22 && cutEcpMatch.aps.total <= 26,
+    'CUT ECP regression profile must fall inside the published 22–26 band')
+  assert.equal(cutEcpMatch.status, 'qualify',
+    'CUT IT ECP should match only when score range, selection-route LO, subject requirements and diploma pass are met')
+  assert.equal(evaluateCourse(cutItEcp, cut, cutEngineeringProfile).status, 'miss',
+    'CUT ECP must reject a score above its published 22–26 eligibility range')
+  const cutRadiographyMatch = evaluateCourse(cutRadiography, cut, profile([
+    ['english-hl',70], ['maths',70], ['physical-sciences',60],
+    ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutRadiographyMatch.status, 'qualify',
+    'CUT Radiography should check its 30-point minimum and programme-specific subject thresholds')
+  assert.equal(COURSES.filter((course) => course.uni === 'cut').length, 8,
+    'CUT starter catalogue should contain eight programme routes')
+
+  console.log('Admission checks passed: CUT, WSU, UNIVEN and UL APS methods; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }

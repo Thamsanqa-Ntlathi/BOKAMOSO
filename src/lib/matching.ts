@@ -22,8 +22,10 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (uni.method === 'pending') return []
   const expected = uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' ? 7 : 6
   const gaps: string[] = []
-  const completedCount = uni.method === 'ufs'
+  const completedCount = uni.method === 'cut'
     ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
+    : uni.method === 'ufs'
+      ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
     : uni.method === 'wsu'
       ? aps.counted.filter((item) => item.category !== 'category3').length
       : uni.method === 'univen'
@@ -60,6 +62,19 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   }
   if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
     gaps.push('UFS adds 1 AP point for Life Orientation at 60% or higher; enter your LO mark to complete the estimate.')
+  }
+  if (uni.method === 'cut') {
+    if (!hasEnteredMark(profile, ['life-orientation'])) {
+      gaps.push('CUT includes Life Orientation as an additional one-point APS component; enter your LO mark to complete the estimate.')
+    }
+    const englishMark = profile.subjects
+      .filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+      .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+    if (englishMark < 40) {
+      gaps.push(englishMark < 0
+        ? 'CUT generally expects at least 50% in English; its Calendar documents individual discretion only for 40–49% cases with 27 or more CUT points.'
+        : `CUT expects 50% in English. The published individual-discretion range begins at 40% (current mark: ${englishMark}%).`)
+    }
   }
   if (uni.method === 'ul') {
     const englishMark = profile.subjects
@@ -153,6 +168,23 @@ export function evaluateCourse(
   const result = aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
   const requiredAps = requiredApsForCourse(course, profile)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
+  if (uni.method === 'cut' && course.requirements.some((requirement) => requirement.anyOf.includes('it'))) {
+    const mathematicsRoute = profile.subjects.some((item) =>
+      (item.subject === 'maths' && typeof item.mark === 'number' && item.mark >= 40) ||
+      (item.subject === 'maths-lit' && typeof item.mark === 'number' && item.mark >= 60))
+    const informationTechnologyRoute = profile.subjects.some((item) =>
+      item.subject === 'it' && typeof item.mark === 'number' && item.mark >= 40)
+    if (!mathematicsRoute && informationTechnologyRoute) {
+      result.reviewNotes ??= []
+      result.reviewNotes.push('The CUT programme page names Computer Science (and its ECP wording names Information Technology) as an alternative. Bokamoso maps the CAPS Information Technology subject to that option; confirm this equivalence with the faculty before relying on it.')
+    }
+  }
+  if (uni.method === 'cut' && course.maxAps !== undefined) {
+    const lo = profile.subjects.find((item) => item.subject === 'life-orientation' && typeof item.mark === 'number' && Number.isFinite(item.mark))
+    if (!lo || typeof lo.mark !== 'number' || lo.mark < 50) {
+      gaps.push('CUT’s 22–26 point selection-test pathway requires at least 50% in Life Orientation.')
+    }
+  }
   if (course.nscEndorsement) {
     // WSU and UNIVEN both publish general NSC subject-count requirements in
     // addition to their APS and programme-specific minimums.
@@ -181,6 +213,27 @@ export function evaluateCourse(
       const qualification = course.nscEndorsement === 'bachelor' ? 'bachelor' : 'diploma'
       gaps.push(`${uni.short} ${qualification} entry requires four recognised 20-credit NSC subjects at ${threshold}% or higher (currently ${qualifying} qualify).`)
     }
+    if (uni.method === 'cut') {
+      const homeLanguageMark = profile.subjects
+        .filter((item) => item.subject.endsWith('-hl') && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+        .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+      if (homeLanguageMark < 40) {
+        gaps.push(homeLanguageMark < 0
+          ? 'CUT’s NSC endorsement requires at least 40% in a Home Language; enter the relevant Home Language mark.'
+          : `CUT’s NSC endorsement requires at least 40% in a Home Language (current best: ${homeLanguageMark}%).`)
+      }
+      const englishMark = profile.subjects
+        .filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+        .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+      if (englishMark < 30) {
+        gaps.push(englishMark < 0
+          ? 'CUT’s NSC endorsement requires at least 30% in the English language of learning and teaching.'
+          : `CUT’s NSC endorsement requires at least 30% in English as the language of learning and teaching (current mark: ${englishMark}%).`)
+      }
+    }
+  }
+  if (course.maxAps !== undefined && result.total > course.maxAps) {
+    gaps.push(`${uni.short} extended-curriculum entry is limited to APS ${course.minAps}–${course.maxAps}; the entered score is ${result.total}.`)
   }
   const apsIncomplete = gaps.length > 0
   const apsShort = Math.max(0, Math.ceil(requiredAps - result.total))

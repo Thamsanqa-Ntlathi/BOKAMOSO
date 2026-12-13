@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'cut' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
 
 export interface University {
   id: string
@@ -57,6 +57,8 @@ export interface Course {
   faculty: string
   /** Minimum APS in that university's own scale */
   minAps: number
+  /** Optional upper APS bound for a restricted alternative-entry route, e.g. an ECP band. */
+  maxAps?: number
   /** Some programmes publish a different APS minimum for an alternative subject route, e.g. Mathematics vs Mathematical Literacy. */
   minApsBySubject?: Record<string, number>
   /** Official programme identifiers and source metadata, when published. */

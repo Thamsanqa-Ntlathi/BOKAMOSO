@@ -21,6 +21,10 @@ export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 export const bandUl = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
+/** CUT's published NSC scale. The 2026 Calendar omits a band below 30%, so 0 is provisional there. */
+export const bandCut = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
 /** UFS's 2027 AP scale: 0–29% earns zero; 90–100% earns eight points. */
 export const bandUfs = (pct: number): number =>
   pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
@@ -313,6 +317,42 @@ export function computeAps(
       res.notes.push('UL 2027 NSC APS: add the achievement levels of six recognised 20-credit subjects according to the faculty’s programme requirements. Life Orientation is excluded.')
       for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from UL APS' : isAP(m.subject) ? 'Advanced Programme subjects are not included in this estimate' : 'Outside the six programme-counted subjects' })
+      }
+      return res
+    }
+
+    case 'cut': {
+      // CUT counts the best six academic subjects and adds one LO point.
+      // Life Orientation is outside the six academic subject slots.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandCut(m.mark) })
+        if (m.mark < 30) {
+          res.reviewNotes ??= []
+          res.reviewNotes.push(`CUT's published NSC conversion table does not state the points for ${subjectLabel(m.subject)} at ${m.mark}%. Bokamoso provisionally assigns 0; confirm this boundary with CUT.`)
+          res.notes.push(`${subjectLabel(m.subject)} is below 30%; 0 points is provisional because the published CUT scale begins at 30%.`)
+        }
+      }
+      const lo = bestIn(marks, ['life-orientation'])
+      if (lo) {
+        // The current CUT Admission Points page says LO contributes one
+        // point regardless of the percentage achieved.
+        res.counted.push({ subject: lo.subject, mark: lo.mark, points: 1 })
+      } else {
+        res.notes.push('Enter Life Orientation to include CUT’s additional one-point component.')
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six CUT academic subjects are entered. Add the remaining subject marks for a complete estimate.`)
+      if (lo) res.notes.push('CUT adds one Life Orientation point (maximum 1), regardless of the percentage achieved.')
+      res.notes.push('CUT counts the best six academic subjects and adds one Life Orientation point. Programme-specific subject minimums and selection are checked separately.')
+      const english = bestIn(marks, ENGLISH)
+      if (english && english.mark >= 40 && english.mark < 50 && res.total >= 27) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('CUT generally expects 50% in English. Its 2026 Calendar says candidates with at least 27 CUT points and 40–49% English may be considered individually at the relevant Faculty Dean’s discretion; this is not automatic eligibility.')
+      }
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !isLO(mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted in this CUT estimate' : 'Outside the best six academic subjects' })
       }
       return res
     }
