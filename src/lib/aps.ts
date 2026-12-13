@@ -237,7 +237,8 @@ export function computeAps(
       )
       const categoryTwo = chooseSubjects(categoryTwoPool, 4, categoryTwoRequirements)
       const chosen = [...languageSubjects, ...categoryTwo]
-      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      for (const m of languageSubjects) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category1' })
+      for (const m of categoryTwo) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category2' })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (!homeLanguage) res.notes.push('WSU Category 1 requires a Home Language subject; enter one to complete the APS.')
       if (!firstAdditionalLanguage) res.notes.push('WSU Category 1 requires a First Additional Language subject; enter one to complete the APS.')
