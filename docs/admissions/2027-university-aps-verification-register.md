@@ -19,7 +19,18 @@ Implementation notes:
 - Programme-specific subject prerequisites and minimum APS thresholds remain separate. A general APS score is not an admission guarantee.
 - Added regression cases for band boundaries, six-subject selection, Life Orientation exclusion and programme-required subject inclusion.
 
-## Remaining eight institutions — evidence review
+## Completed in this change: Tshwane University of Technology (TUT)
+
+**Status: configured — dedicated 2027 APS method implemented and regression-tested.**
+
+The official 2027 prospectus says Life Orientation and achievement Level 1 are excluded from APS, and lists the NSC level-to-point conversion. Bokamoso counts the six best eligible subjects, awards 2 points for 30–39%, and assigns zero to 0–29% because Level 1 is excluded. Programme-required subjects can be included in the six when their official requirements are entered. A separate `tut` method was added instead of reusing `standard7`, which awards one point below 30%.
+
+The TUT directory entry is now configured with a maximum of 42. The TUT programme catalogue is still pending; programme-specific thresholds, subject minima, route alternatives and campus details must be added from the prospectus before course matches can be shown.
+
+Source:
+- TUT 2027 First Year Course Information prospectus: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
+
+## Remaining seven institutions — evidence review
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — official method partially published; exclusions and lower score bands remain unresolved.**
@@ -81,13 +92,15 @@ Sources:
 - https://www.spu.ac.za/
 
 ### Tshwane University of Technology (TUT)
-**Status: pending — programme-specific APS and LO exclusion evidenced; general formula needs a complete official source audit.**
+**Status: configured — official 2027 prospectus states the general six-subject APS rules.**
 
-The official 2027 prospectus lists programme-specific APS thresholds and compulsory subject levels. Current official programme pages explicitly state Life Orientation is excluded in some routes. A consistent institution-wide band table, eligible subject rules and exceptions still need to be checked against the complete current prospectus before enabling one calculator.
+The 2027 First Year Course Information prospectus states that Life Orientation and NSC Level 1 subjects are not considered in the APS. It requires at least six NSC subjects, including English, Mathematics / Technical Mathematics or Mathematical Literacy as required by the programme, and further programme-required subjects. The NSC conversion table gives Level 2 = 2 points (30–39%), Level 3 = 3 (40–49%), through Level 7 = 7 (80–100%). Because Level 1 (0–29%) is excluded, Bokamoso assigns no APS points to that band. The calculator selects the six best eligible subjects and can force verified programme-required subjects into the six.
 
-Source lead:
-- https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
-- https://www.tut.ac.za/
+**Implementation decision:** configure a dedicated `tut` method rather than reusing the generic `standard7` method, because the generic method awards one point for 0–29% while TUT explicitly excludes Level 1 subjects. TUT's programme-level minimum marks, Mathematics / Mathematical Literacy alternatives, faculty selection conditions and campus availability remain separate requirements and are not yet represented as a complete TUT programme catalogue.
+
+Sources:
+- TUT 2027 First Year Course Information prospectus: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
+- TUT official study information: https://www.tut.ac.za/study-at-tut/
 
 ### University of Zululand (UNIZULU)
 **Status: pending — official faculty handbook source is dated 2026 and should be reconciled with 2027 rules.**
@@ -120,4 +133,4 @@ Sources:
 
 An institution remains `pending` until the current official source establishes all elements needed by the calculator: score bands, number and type of counted subjects, exclusions, compulsory subjects, programme-specific substitutions, and any faculty-specific variation. A programme minimum alone is not enough. Where the official source is incomplete or internally inconsistent, show a confirmation warning rather than silently filling the gap.
 
-This audit is a research register, not a claim that the eight remaining methods have been fully verified. No score has been fabricated for them.
+This audit is a research register, not a claim that the seven remaining methods have been fully verified. No score has been fabricated for them.
