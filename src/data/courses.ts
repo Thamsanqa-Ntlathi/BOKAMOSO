@@ -1374,8 +1374,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-computer-science',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BSc in Computer Science',
     faculty: 'Science',
     minAps: 26,
@@ -1385,8 +1385,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-botany-zoology',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BSc in Botany and Zoology',
     faculty: 'Science',
     minAps: 26,
@@ -1396,8 +1396,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-mathematics-physics',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BSc in Mathematics and Physics',
     faculty: 'Science',
     minAps: 26,
@@ -1407,8 +1407,8 @@ COURSES.push(
   },
   {
     id: 'univen-bcom-accounting',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BCom in Accounting',
     faculty: 'Management, Commerce and Law',
     minAps: 32,
@@ -1418,8 +1418,8 @@ COURSES.push(
   },
   {
     id: 'univen-bcom-business-information-systems',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BCom in Business Information Systems',
     faculty: 'Management, Commerce and Law',
     minAps: 32,
@@ -1438,8 +1438,8 @@ COURSES.push(
   },
   {
     id: 'univen-bcom-business-management',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BCom in Business Management',
     faculty: 'Management, Commerce and Law',
     minAps: 32,
@@ -1449,8 +1449,8 @@ COURSES.push(
   },
   {
     id: 'univen-bachelor-nursing',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'Bachelor of Nursing',
     faculty: 'Health Sciences',
     minAps: 38,
@@ -1460,8 +1460,8 @@ COURSES.push(
   },
   {
     id: 'univen-diploma-nursing',
-
-    nscEndorsement: 'diploma',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'diploma',
     name: 'Diploma in Nursing',
     faculty: 'Health Sciences',
     minAps: 28,
@@ -1472,8 +1472,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-biokinetics',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BSc in Biokinetics',
     faculty: 'Health Sciences',
     minAps: 34,
@@ -1483,8 +1483,8 @@ COURSES.push(
   },
   {
     id: 'univen-bsc-nutrition',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BSc in Nutrition',
     faculty: 'Health Sciences',
     minAps: 34,
@@ -1499,8 +1499,8 @@ COURSES.push(
   },
   {
     id: 'univen-ba-development-studies',
-
-    nscEndorsement: 'bachelor',    uni: 'univen',
+    uni: 'univen',
+    nscEndorsement: 'bachelor',
     name: 'BA in Development Studies',
     faculty: 'Humanities',
     minAps: 30,
@@ -1510,6 +1510,7 @@ COURSES.push(
   },
 )
 
+COURSES.push(
   {
     id: 'univen-badmin-public-administration',
     uni: 'univen',
@@ -1768,5 +1769,4 @@ COURSES.push(
     careers: ['Industrial psychologist (with postgraduate study)', 'HR specialist', 'Organisational development practitioner', 'Talent management specialist'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, and at least two of Accounting, Business Studies, Economics, IT or Mathematics at 40% or higher.',
   },
-
-
+)
