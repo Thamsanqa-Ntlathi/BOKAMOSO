@@ -44,6 +44,10 @@ export interface SubjectRequirement {
   minSubjects?: number
   /** Minimum combined institution-specific APS points for the selected minSubjects, when published. */
   minTotalPoints?: number
+  /** Require distinct subjects from earlier requirements in the same programme. */
+  distinctFromPrevious?: boolean
+  /** Exclude subjects already allocated to named institutional APS categories. */
+  excludeApsCategories?: Array<'category1' | 'category2' | 'category3'>
 }
 
 export interface Course {
