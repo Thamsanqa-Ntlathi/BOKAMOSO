@@ -1511,6 +1511,88 @@ COURSES.push(
 )
 
   {
+    id: 'univen-badmin-public-administration',
+    uni: 'univen',
+    name: 'Bachelor of Administration in Public Administration',
+    faculty: 'Management, Commerce and Law',
+    minAps: 32,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      eng(50),
+      {
+        anyOf: SUBJECTS.filter((subject) => subject.key !== 'life-orientation' && !ENGLISH.includes(subject.key)).map((subject) => subject.key),
+        min: 40,
+        minSubjects: 3,
+        label: 'At least three additional subjects at 40% or higher',
+      },
+    ],
+    careers: ['Public administration officer', 'Policy support officer', 'Municipal administrator', 'Public-sector programme coordinator'],
+    note: 'UNIVEN 2027 prospectus: APS 32, English 50% and moderate achievement (40–49%) in any three additional subjects.',
+  },
+  {
+    id: 'univen-bed-fet-science',
+    uni: 'univen',
+    name: 'Bachelor of Education (Senior Phase and FET) — Science stream',
+    faculty: 'Humanities, Social Sciences and Education',
+    minAps: 36,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'physical-sciences', 'life-sciences'], min: 50, minSubjects: 2, label: 'At least two of Mathematics, Physical Sciences or Life Sciences' },
+    ],
+    careers: ['Senior Phase teacher', 'FET science teacher', 'Curriculum developer'],
+    note: 'UNIVEN 2027 prospectus: APS 36, English 50% and at least two of Mathematics, Physical Sciences and Life Sciences at 50% or higher.',
+  },
+  {
+    id: 'univen-bed-fet-commerce',
+    uni: 'univen',
+    name: 'Bachelor of Education (Senior Phase and FET) — Commerce stream',
+    faculty: 'Humanities, Social Sciences and Education',
+    minAps: 36,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      eng(50),
+      { anyOf: ['accounting', 'business-studies', 'economics'], min: 50, minSubjects: 2, label: 'At least two of Accounting, Business Studies or Economics' },
+    ],
+    careers: ['Senior Phase teacher', 'FET commerce teacher', 'Curriculum developer'],
+    note: 'UNIVEN 2027 prospectus: APS 36, English 50% and at least two of Accounting, Business Studies and Economics at 50% or higher.',
+  },
+  {
+    id: 'univen-bed-fet-humanities',
+    uni: 'univen',
+    name: 'Bachelor of Education (Senior Phase and FET) — Humanities stream',
+    faculty: 'Humanities, Social Sciences and Education',
+    minAps: 36,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      eng(50),
+      { anyOf: ['history', 'geography', 'sepedi-hl', 'sepedi-fal', 'tshivenda-hl', 'tshivenda-fal', 'xitsonga-hl', 'xitsonga-fal'], min: 50, minSubjects: 2, label: 'At least two of History, Geography, Sepedi, Tshivenda or Xitsonga' },
+    ],
+    careers: ['Senior Phase teacher', 'FET humanities teacher', 'Curriculum developer'],
+    note: 'UNIVEN 2027 prospectus: APS 36, English 50% and at least two of History, Geography, Sepedi, Tshivenda and Xitsonga at 50% or higher.',
+  },
+  {
+    id: 'univen-bed-foundation-phase',
+    uni: 'univen',
+    name: 'Bachelor of Education (Foundation Phase Teaching)',
+    faculty: 'Humanities, Social Sciences and Education',
+    minAps: 36,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      eng(50),
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 40,
+        label: 'Mathematics 40% or Mathematical Literacy 50%',
+        minimumBySubject: { maths: 40, 'maths-lit': 50 },
+      },
+      { anyOf: ['sepedi-hl', 'sepedi-fal', 'tshivenda-hl', 'tshivenda-fal', 'xitsonga-hl', 'xitsonga-fal'], min: 50, label: 'Sepedi, Tshivenda or Xitsonga' },
+    ],
+    careers: ['Foundation Phase teacher', 'Early literacy educator', 'Learning support teacher'],
+    note: 'UNIVEN 2027 prospectus: APS 36, English 50%, Mathematics 40% or Mathematical Literacy 50%, and one of Sepedi, Tshivenda or Xitsonga at 50% or higher.',
+  },
+
+  {
     id: 'univen-bsc-sports-exercise-science',
     uni: 'univen',
     name: 'BSc in Sports and Exercise Science',
