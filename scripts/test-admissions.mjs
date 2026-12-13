@@ -1006,6 +1006,29 @@ try {
   const tutCivilDiploma = COURSES.find((course) => course.id === 'tut-dip-civil-engineering')
   assert.ok(tutCivilDiploma && tutCivilDiploma.minAps === 26,
     'TUT Civil Engineering Diploma must preserve the published APS minimum of 26')
+  const tutElectricalBeng = COURSES.find((course) => course.id === 'tut-bengtech-electrical')
+  const tutElectricalBengMatch = evaluateCourse(tutElectricalBeng, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['geography', 70], ['history', 70],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutElectricalBengMatch.status, 'qualify',
+    'TUT Electrical Engineering should qualify when three additional subjects meet Level 4 and the six-subject APS is met')
+  const tutElectricalBengMissingAdditional = evaluateCourse(tutElectricalBeng, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['life-orientation', 80],
+  ]))
+  assert.ok(tutElectricalBengMissingAdditional.gaps.some((gap) => gap.includes('Any three additional subjects')),
+    'TUT Electrical Engineering must report when fewer than three additional subjects are entered')
+  const tutPharmacy = COURSES.find((course) => course.id === 'tut-bpharm')
+  const tutPharmacyMatch = evaluateCourse(tutPharmacy, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['geography', 70], ['history', 70],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutPharmacyMatch.status, 'qualify',
+    'TUT Pharmacy must require two additional Level 4 subjects in addition to its four named subjects')
+
   const tutIndustrialChemistry = COURSES.find((course) => course.id === 'tut-bsc-industrial-chemistry')
   assert.ok(tutIndustrialChemistry && tutIndustrialChemistry.minAps === 24,
     'TUT Industrial Chemistry BSc must preserve the published APS minimum of 24')
