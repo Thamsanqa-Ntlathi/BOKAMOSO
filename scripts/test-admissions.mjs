@@ -141,6 +141,14 @@ try {
     'Life Orientation must be counted separately as WSU Category 3 for this programme')
   assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.points, 6,
     'Life Orientation at 70% should contribute 6 APS points under the WSU conversion table')
+  const foundationCategoryTwo = foundationMatch.aps.counted.filter((item) => item.category === 'category2').map((item) => item.subject)
+  assert.equal(foundationCategoryTwo.length, 4, 'WSU Foundation Phase must still fill all four Category 2 slots')
+  assert.ok(foundationCategoryTwo.includes('maths'), 'The programme-required Mathematics subject must be included in Category 2')
+  assert.ok(foundationCategoryTwo.includes('accounting') && foundationCategoryTwo.includes('geography'),
+    'The two additional subjects used for the combined APS minimum must be separate Category 2 subjects')
+  assert.ok(!foundationCategoryTwo.includes('english-fal') && !foundationCategoryTwo.includes('isixhosa-hl'),
+    'Category 1 language subjects must not be double-counted as the two additional subjects')
+
 
   const lowAdditionalSubjects = profile([
     ['english-fal', 65],
@@ -174,6 +182,31 @@ try {
   assert.equal(missingWsuSecondLanguage.status, 'miss', 'Two English levels must not substitute for English plus a different language')
   assert.ok(missingWsuSecondLanguage.gaps.some((gap) => gap.includes('one other language subject')),
     'WSU should explain that a second, different language is required')
+
+  const duplicateSubjectProfile = profile([
+    ['english-hl', 70],
+    ['sepedi-fal', 65],
+    ['maths', 70],
+    ['business-studies', 60],
+    ['life-sciences', 60],
+    ['geography', 60],
+  ])
+  const noDoubleCountCourse = {
+    id: 'test-no-double-count',
+    uni: 'wsu',
+    name: 'Subject distinctness test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [
+      { anyOf: ['maths'], min: 50, label: 'First Mathematics requirement' },
+      { anyOf: ['maths', 'physical-sciences'], min: 50, distinctFromPrevious: true, label: 'A separate Mathematics or Physical Sciences subject' },
+    ],
+    careers: [],
+  }
+  const noDoubleCountMatch = evaluateCourse(noDoubleCountCourse, UNIVERSITY_MAP.wsu, duplicateSubjectProfile)
+  assert.equal(noDoubleCountMatch.status, 'miss', 'A single Mathematics mark must not satisfy two separate subject requirements')
+  assert.ok(noDoubleCountMatch.gaps.some((gap) => gap.includes('A separate Mathematics or Physical Sciences subject: subject not entered')),
+    'The second requirement should ask for a different subject instead of reusing Mathematics')
 
   const univenProfile = profile([
     ['english-hl', 100],
