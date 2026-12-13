@@ -926,6 +926,18 @@ try {
     ['accounting', 80], ['life-orientation', 99],
   ])).total, 27,
     'TUT must give zero for 0–29%, then count the six best remaining subjects')
+  const tutLevelOne = computeAps(tut, profile([
+    ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
+    ['life-sciences', 60], ['history', 50], ['geography', 29],
+    ['life-orientation', 99],
+  ]))
+  assert.equal(tutLevelOne.counted.length, 5,
+    'TUT must exclude a Level 1 subject from the six APS slots rather than counting it as a zero-point subject')
+  assert.ok(tutLevelOne.excluded.some((item) => item.subject === 'geography' && item.reason.includes('Level 1')),
+    'TUT must explain why an entered Level 1 subject is excluded')
+  assert.equal(tutLevelOne.total, 29,
+    'TUT must calculate the five remaining eligible subjects without treating Level 1 as an APS subject')
+
   const tutRequired = computeAps(tut, profile([
     ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
     ['life-sciences', 60], ['history', 50], ['geography', 40],
