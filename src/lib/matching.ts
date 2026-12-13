@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
-import { computeAps } from './aps'
+import { band8, computeAps } from './aps'
 
 /**
  * Evaluate one course using its university's APS rules and the programme's
@@ -24,7 +24,9 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   const gaps: string[] = []
   const completedCount = uni.method === 'ufs'
     ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
-    : uni.method === 'univen'
+    : uni.method === 'wsu'
+      ? aps.counted.filter((item) => item.category !== 'category3').length
+      : uni.method === 'univen'
       ? profile.subjects.filter((item) =>
           item.subject !== 'life-orientation' &&
           !item.subject.startsWith('ap-') &&
@@ -127,10 +129,11 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const apsSubjectGroups = course.requirements.flatMap((req) =>
-    Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf),
-  )
-  const result = aps ?? computeAps(uni, profile, apsSubjectGroups)
+  const bonusSubjects = course.apsBonusSubjects ?? []
+  const apsSubjectGroups = course.requirements
+    .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
+    .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
+  const result = aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
   const requiredAps = requiredApsForCourse(course, profile)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
   if (course.nscEndorsement) {
@@ -202,6 +205,13 @@ export function evaluateCourse(
         }
       } else {
         gaps.push(`${label}: ${passing.length} of ${requiredCount} required subjects currently meet the minimum.`)
+      }
+    } else if (req.minTotalPoints !== undefined && uni.method === 'wsu') {
+      const totalPoints = passing.slice(0, requiredCount).reduce((total, item) => total + band8(item.mark), 0)
+      if (totalPoints < req.minTotalPoints) {
+        missedSubjects += 1
+        if (req.minTotalPoints - totalPoints <= 1) nearSubjectGaps += 1
+        gaps.push(`${label}: selected subjects total ${totalPoints} WSU APS points; ${req.minTotalPoints} are required.`)
       }
     }
   }
