@@ -1937,6 +1937,56 @@ const WSU_ADDITIONAL_SUBJECTS = [
   'civil-tech', 'mechanical-tech', 'electrical-tech',
 ]
 
+
+const WSU_BED_FOUNDATION_EXTRA_SUBJECTS = [
+  'afrikaans-hl', 'afrikaans-fal',
+  'isizulu-hl', 'isizulu-fal', 'isixhosa-fal',
+  'sesotho-hl', 'sesotho-fal', 'sepedi-hl', 'sepedi-fal',
+  'setswana-hl', 'setswana-fal', 'siswati-hl', 'siswati-fal',
+  'tshivenda-hl', 'tshivenda-fal', 'isindebele-hl', 'isindebele-fal',
+  'xitsonga-hl', 'xitsonga-fal',
+  'tech-maths', 'physical-sciences', 'tech-sciences',
+  'life-sciences', 'agricultural-sciences', 'accounting', 'business-studies',
+  'economics', 'geography', 'history', 'tourism', 'cat', 'it', 'egd',
+  'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
+  'civil-tech', 'mechanical-tech', 'electrical-tech',
+]
+
+COURSES.push(
+  {
+    id: 'wsu-bed-foundation-phase',
+    uni: 'wsu',
+    name: 'Bachelor of Education in Foundation Phase Teaching',
+    faculty: 'Education',
+    minAps: 24,
+    nscEndorsement: 'bachelor',
+    apsBonusSubjects: ['life-orientation'],
+    programmeCode: 'W62006',
+    saqaId: '99749',
+    campuses: ['Mthatha', 'Komani'],
+    sourceYear: 2027,
+    requirements: [
+      { anyOf: ['english-fal'], min: 50, label: 'English First Additional Language' },
+      { anyOf: ['isixhosa-hl'], min: 50, label: 'isiXhosa Home Language' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 30,
+        label: 'Mathematics 30% or Mathematical Literacy 50%',
+        minimumBySubject: { maths: 30, 'maths-lit': 50 },
+      },
+      {
+        anyOf: WSU_BED_FOUNDATION_EXTRA_SUBJECTS,
+        min: 0,
+        minSubjects: 2,
+        minTotalPoints: 8,
+        label: 'Any other two additional subjects totalling at least 8 WSU APS points',
+      },
+      { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation (Category 3): at least 60%' },
+    ],
+    careers: ['Foundation Phase teacher', 'Early-years educator', 'Literacy and numeracy teacher', 'Learning support educator'],
+    note: 'WSU 2027 requirements: APS 24, English FAL 50%, isiXhosa HL 50%, Mathematics 30% or Mathematical Literacy 50%, and any other two additional subjects totalling at least 8 APS points. Life Orientation is separately scored in Category 3 and must be at least 60%. The prospectus lists Mthatha/Komani; confirm current delivery arrangements with WSU.',
+  },
+)
 COURSES.push(
   {
     id: 'wsu-diploma-accountancy',
