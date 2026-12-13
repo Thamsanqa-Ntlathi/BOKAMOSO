@@ -8,6 +8,13 @@ const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sc
 const physicalScience = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
 const lifeScienceOnly = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
+const TUT_CORE_ADMISSION_SUBJECTS = new Set([
+  'english-hl', 'english-fal', 'maths', 'tech-maths', 'maths-lit',
+  'physical-sciences', 'tech-sciences', 'life-sciences', 'life-orientation',
+])
+const TUT_OTHER_SUBJECTS = SUBJECTS
+  .map((subject) => subject.key)
+  .filter((subject) => !TUT_CORE_ADMISSION_SUBJECTS.has(subject))
 
 const HOME_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-hl')).map((subject) => subject.key)
 const FIRST_ADDITIONAL_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-fal')).map((subject) => subject.key)
@@ -92,6 +99,13 @@ export const COURSES: Course[] = [
       eng(50),
       { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' },
       science(60),
+      {
+        anyOf: TUT_OTHER_SUBJECTS,
+        min: 50,
+        minSubjects: 3,
+        distinctFromPrevious: true,
+        label: 'Any three additional subjects',
+      },
     ],
     careers: ['Electrical engineering technologist', 'Power systems technologist', 'Electrical design technologist'],
     note: 'The prospectus lists eMalahleni as the additional campus for this programme; subject minima are NSC Level 4 English and Level 5 Mathematics/Technical Mathematics and Sciences.',
@@ -189,7 +203,19 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     programmeSourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf',
     nscEndorsement: 'bachelor',
-    requirements: [eng(50), { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' }, science(50), lifeScienceOnly(50)],
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' },
+      science(50),
+      lifeScienceOnly(50),
+      {
+        anyOf: TUT_OTHER_SUBJECTS,
+        min: 50,
+        minSubjects: 2,
+        distinctFromPrevious: true,
+        label: 'Any two additional subjects',
+      },
+    ],
     careers: ['Environmental health practitioner', 'Food safety officer', 'Environmental compliance officer'],
   },
   {
@@ -202,7 +228,19 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     programmeSourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf',
     nscEndorsement: 'bachelor',
-    requirements: [eng(50), { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' }, science(50), lifeScienceOnly(50)],
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' },
+      science(50),
+      lifeScienceOnly(50),
+      {
+        anyOf: TUT_OTHER_SUBJECTS,
+        min: 50,
+        minSubjects: 2,
+        distinctFromPrevious: true,
+        label: 'Any two additional subjects',
+      },
+    ],
     careers: ['Pharmacist', 'Hospital pharmacist', 'Community pharmacist'],
   },
   {
