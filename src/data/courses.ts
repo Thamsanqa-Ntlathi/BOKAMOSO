@@ -84,7 +84,7 @@ export const COURSES: Course[] = [
     name: 'BEngTech (Electrical Engineering)',
     faculty: 'Engineering and the Built Environment',
     minAps: 30,
-    campuses: ['eMalahleni'],
+    campuses: ['Pretoria', 'eMalahleni'],
     sourceYear: 2027,
     programmeSourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf',
     nscEndorsement: 'bachelor',
@@ -215,7 +215,6 @@ export const COURSES: Course[] = [
     campuses: ['Mbombela'],
     sourceYear: 2027,
     programmeSourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf',
-    nscEndorsement: 'diploma',
     requirements: [
       eng(40),
       {
@@ -235,7 +234,7 @@ export const COURSES: Course[] = [
     faculty: 'Economics and Finance',
     minAps: 22,
     minApsBySubject: { 'maths-lit': 24 },
-    campuses: ['Mbombela', 'Polokwane'],
+    campuses: ['Ga-Rankuwa', 'Mbombela', 'Polokwane'],
     sourceYear: 2027,
     programmeSourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf',
     nscEndorsement: 'diploma',
