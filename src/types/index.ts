@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'pending'
 
 export interface University {
   id: string
@@ -40,6 +40,8 @@ export interface SubjectRequirement {
   label: string
   /** Optional different thresholds for alternative subjects in the same requirement. */
   minimumBySubject?: Record<string, number>
+  /** Minimum number of distinct subjects from anyOf that must meet the threshold. Defaults to one. */
+  minSubjects?: number
 }
 
 export interface Course {
