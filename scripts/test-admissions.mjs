@@ -56,12 +56,12 @@ try {
     ['life-orientation', 99],
   ])
   const wsuLanguageAps = computeAps(UNIVERSITY_MAP.wsu, wsuLanguageProfile, [['physical-sciences']])
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'english-fal')?.category, 'category1',
+    'WSU Category 1 must include English when it is First Additional Language')
   assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'sepedi-hl')?.category, 'category1',
-    'WSU Category 1 must select the strongest Home Language')
-  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'setswana-fal')?.category, 'category1',
-    'WSU Category 1 must select the strongest First Additional Language, not automatically English')
-  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'english-fal')?.category, 'category2',
-    'English can be counted in Category 2 when another First Additional Language has the stronger mark')
+    'WSU Category 1 must pair English FAL with another Home Language')
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'setswana-fal')?.category, 'category2',
+    'A second First Additional Language belongs in Category 2, not in place of English')
 
   const wsuIctCourse = {
     id: 'test-wsu-ict-route',
@@ -95,6 +95,85 @@ try {
   ])
   const wsuMathLitMatch = evaluateCourse(wsuIctCourse, UNIVERSITY_MAP.wsu, wsuMathLitRoute)
   assert.equal(wsuMathLitMatch.requiredAps, 24, 'WSU ICT APS should be 24 when the Mathematical Literacy route is used')
+
+  const wsuFoundationCourse = {
+    id: 'test-wsu-foundation-phase',
+    uni: 'wsu',
+    name: 'Test WSU Foundation Phase BEd',
+    faculty: 'Education',
+    minAps: 24,
+    nscEndorsement: 'bachelor',
+    apsBonusSubjects: ['life-orientation'],
+    requirements: [
+      { anyOf: ['english-fal'], min: 50, label: 'English First Additional Language' },
+      { anyOf: ['isixhosa-hl'], min: 50, label: 'isiXhosa Home Language' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 30,
+        label: 'Mathematics 30% or Mathematical Literacy 50%',
+        minimumBySubject: { maths: 30, 'maths-lit': 50 },
+      },
+      {
+        anyOf: ['accounting', 'geography', 'life-sciences', 'business-studies', 'physical-sciences'],
+        min: 0,
+        minSubjects: 2,
+        minTotalPoints: 8,
+        label: 'Other two subjects totalling at least 8 WSU APS points',
+      },
+      { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation Category 3' },
+    ],
+    careers: [],
+  }
+  const foundationProfile = profile([
+    ['english-fal', 65],
+    ['isixhosa-hl', 62],
+    ['maths', 35],
+    ['accounting', 60],
+    ['geography', 60],
+    ['life-sciences', 55],
+    ['physical-sciences', 55],
+    ['life-orientation', 70],
+  ])
+  const foundationMatch = evaluateCourse(wsuFoundationCourse, UNIVERSITY_MAP.wsu, foundationProfile)
+  assert.equal(foundationMatch.status, 'qualify', 'WSU Foundation Phase should qualify when its subject, APS and Category 3 rules are met')
+  assert.equal(foundationMatch.aps.max, 56, 'WSU Category 3 should extend the course-specific maximum by 8 points')
+  assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.category, 'category3',
+    'Life Orientation must be counted separately as WSU Category 3 for this programme')
+  assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.points, 5,
+    'Life Orientation at 70% should contribute 6 APS points under the WSU conversion table')
+
+  const lowAdditionalSubjects = profile([
+    ['english-fal', 65],
+    ['isixhosa-hl', 62],
+    ['maths', 35],
+    ['accounting', 40],
+    ['geography', 40],
+    ['physical-sciences', 40],
+    ['life-orientation', 70],
+  ])
+  const foundationGroupFailure = evaluateCourse(
+    { ...wsuFoundationCourse, nscEndorsement: undefined },
+    UNIVERSITY_MAP.wsu,
+    lowAdditionalSubjects,
+  )
+  assert.equal(foundationGroupFailure.status, 'miss', 'Two additional subjects with only 6 combined WSU points must not qualify')
+  assert.ok(foundationGroupFailure.gaps.some((gap) => gap.includes('6 WSU APS points') && gap.includes('8 are required')),
+    'Bokamoso should explain when the WSU two-subject combined APS points requirement is missed')
+
+  const englishOnlyLanguageCategories = profile([
+    ['english-hl', 70],
+    ['english-fal', 65],
+    ['maths', 60],
+    ['physical-sciences', 60],
+    ['life-sciences', 60],
+    ['accounting', 60],
+    ['geography', 60],
+    ['life-orientation', 70],
+  ])
+  const missingWsuSecondLanguage = evaluateCourse(wsuCourse, UNIVERSITY_MAP.wsu, englishOnlyLanguageCategories)
+  assert.equal(missingWsuSecondLanguage.status, 'miss', 'Two English levels must not substitute for English plus a different language')
+  assert.ok(missingWsuSecondLanguage.gaps.some((gap) => gap.includes('one other language subject')),
+    'WSU should explain that a second, different language is required')
 
   const univenProfile = profile([
     ['english-hl', 100],
