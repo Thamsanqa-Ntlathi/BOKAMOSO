@@ -119,6 +119,7 @@ const courseRows = courseObjects.map((object) => ({
   minAps: numberValue(getProperty(object, 'minAps', courseSource)),
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
+  apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
   minApsBySubject: getProperty(object, 'minApsBySubject', courseSource),
 }))
 assert(courseRows.length > 0, 'No university course records were discovered.')
@@ -128,6 +129,20 @@ for (const row of courseRows) {
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
   assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
   assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
+  if (row.apsBonusSubjects) {
+    const bonusSubjects = arrayElements(row.apsBonusSubjects).map(stringValue).filter(Boolean)
+    assert(bonusSubjects.length > 0, `Course ${row.id} has an empty APS bonus subject list.`)
+    for (const subject of bonusSubjects) {
+      const referenced = arrayElements(row.requirements).some((requirement) => {
+        if (!ts.isObjectLiteralExpression(requirement)) return false
+        return resolvedArrayElements(getProperty(requirement, 'anyOf', courseSource), courseSource)
+          .map(stringValue)
+          .includes(subject)
+      })
+      assert(referenced, `Course ${row.id} scores bonus subject "${subject}" but does not declare it as a programme requirement.`)
+    }
+    assert(row.uni === 'wsu', `Course ${row.id} uses WSU-style APS bonus subjects outside WSU.`)
+  }
   if (row.minApsBySubject && ts.isObjectLiteralExpression(row.minApsBySubject)) {
     for (const property of row.minApsBySubject.properties) {
       if (!ts.isPropertyAssignment(property)) continue
@@ -143,6 +158,14 @@ for (const row of courseRows) {
     if (!ts.isObjectLiteralExpression(requirement)) continue
     const minimum = numberValue(getProperty(requirement, 'min', courseSource))
     const requiredSubjectCount = numberValue(getProperty(requirement, 'minSubjects', courseSource))
+    const minimumTotalPoints = numberValue(getProperty(requirement, 'minTotalPoints', courseSource))
+    if (minimumTotalPoints !== undefined) {
+      assert(Number.isFinite(minimumTotalPoints) && minimumTotalPoints > 0,
+        `Course ${row.id} has an invalid combined APS points minimum.`)
+      assert(row.uni === 'wsu', `Course ${row.id} uses combined WSU APS points outside WSU.`)
+      assert(requiredSubjectCount !== undefined && Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1,
+        `Course ${row.id} has combined APS points but no valid minimum distinct-subject count.`)
+    }
     if (requiredSubjectCount !== undefined) {
       const alternativesNode = getProperty(requirement, 'anyOf', courseSource)
       const alternativeCount = resolvedArrayElements(alternativesNode, courseSource).length
