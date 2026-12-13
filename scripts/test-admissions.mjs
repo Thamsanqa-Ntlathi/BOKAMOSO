@@ -976,7 +976,7 @@ try {
     'TUT should not imply programme catalogue coverage until its 2027 programme rows are added')
 
   const tutCourses = COURSES.filter((course) => course.uni === 'tut')
-  assert.equal(tutCourses.length, 12, 'TUT catalogue should include twelve source-linked 2027 programme routes')
+  assert.equal(tutCourses.length, 22, 'TUT catalogue should include twenty-two source-linked 2027 programme routes')
   assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('TUT2027.pdf')),
     'Every TUT programme route must identify the 2027 prospectus source')
   const tutMechanical = COURSES.find((course) => course.id === 'tut-bengtech-mechanical')
@@ -1003,6 +1003,21 @@ try {
     'TUT Forestry Management must select its 21-point Mathematical Literacy route')
   assert.equal(tutForestryMathLit.status, 'qualify',
     'TUT Forestry Management Mathematical Literacy route should qualify at the published subject and APS minimums')
+  const tutCivilDiploma = COURSES.find((course) => course.id === 'tut-dip-civil-engineering')
+  assert.ok(tutCivilDiploma && tutCivilDiploma.minAps === 26,
+    'TUT Civil Engineering Diploma must preserve the published APS minimum of 26')
+  const tutIndustrialChemistry = COURSES.find((course) => course.id === 'tut-bsc-industrial-chemistry')
+  assert.ok(tutIndustrialChemistry && tutIndustrialChemistry.minAps === 24,
+    'TUT Industrial Chemistry BSc must preserve the published APS minimum of 24')
+  assert.ok(tutIndustrialChemistry.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 60),
+    'TUT Industrial Chemistry must require Mathematics at NSC Level 5')
+  const tutElectricalDiploma = COURSES.find((course) => course.id === 'tut-dip-electrical-engineering')
+  assert.deepEqual(tutElectricalDiploma.campuses, ['Pretoria', 'eMalahleni'],
+    'TUT Electrical Engineering Diploma must include its Pretoria base campus and eMalahleni additional campus')
+  const tutHcertWater = COURSES.find((course) => course.id === 'tut-hcert-construction-water-waste')
+  assert.ok(tutHcertWater && tutHcertWater.minAps === 20 && tutHcertWater.nscEndorsement === undefined,
+    'TUT Higher Certificate route must not inherit a diploma/bachelor NSC endorsement rule')
+
   const tutAccounting = COURSES.find((course) => course.id === 'tut-dip-accounting')
   assert.ok(tutAccounting && tutAccounting.minAps === 22 && tutAccounting.minApsBySubject?.['maths-lit'] === 24,
     'TUT Accounting must preserve the separate Mathematical Literacy APS minimum')
