@@ -63,6 +63,39 @@ try {
   assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'english-fal')?.category, 'category2',
     'English can be counted in Category 2 when another First Additional Language has the stronger mark')
 
+  const wsuIctCourse = {
+    id: 'test-wsu-ict-route',
+    uni: 'wsu',
+    name: 'Test WSU ICT diploma',
+    faculty: 'Test',
+    minAps: 22,
+    minApsBySubject: { maths: 22, 'maths-lit': 24 },
+    requirements: [
+      { anyOf: ['english-hl', 'english-fal'], min: 50, label: 'English' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 40,
+        label: 'Mathematics 40% or Mathematical Literacy 60%',
+        minimumBySubject: { maths: 40, 'maths-lit': 60 },
+      },
+    ],
+    careers: [],
+    nscEndorsement: 'diploma',
+  }
+  const wsuMathsRoute = profile([
+    ['english-hl', 75], ['sepedi-fal', 70], ['maths', 40],
+    ['physical-sciences', 65], ['life-sciences', 60], ['accounting', 55],
+  ])
+  const wsuMathsMatch = evaluateCourse(wsuIctCourse, UNIVERSITY_MAP.wsu, wsuMathsRoute)
+  assert.equal(wsuMathsMatch.requiredAps, 22, 'WSU ICT APS should be 22 when the Mathematics route is used')
+
+  const wsuMathLitRoute = profile([
+    ['english-hl', 75], ['sepedi-fal', 70], ['maths-lit', 60],
+    ['physical-sciences', 65], ['life-sciences', 60], ['accounting', 55],
+  ])
+  const wsuMathLitMatch = evaluateCourse(wsuIctCourse, UNIVERSITY_MAP.wsu, wsuMathLitRoute)
+  assert.equal(wsuMathLitMatch.requiredAps, 24, 'WSU ICT APS should be 24 when the Mathematical Literacy route is used')
+
   const univenProfile = profile([
     ['english-hl', 100],
     ['sepedi-fal', 90],
