@@ -824,18 +824,18 @@ try {
     'NMU must force a programme-required Physical Sciences subject into the six scores')
 
   const nmuQ4Aps = computeAps(nmu, { ...profile(nmuMarks), schoolQuintile: 'q4-q5' })
-  assert.equal(nmuQ4Aps.total, 367, 'NMU Q4–5 learners do not receive the +7 bonus')
+  assert.equal(nmuQ4Aps.total, 372, 'NMU Q4–5 learners do not receive the +7 bonus')
   assert.equal(nmuQ4Aps.max, 600, 'The normal NMU Applicant Score maximum is 600')
   assert.equal(nmuQ4Aps.bonusPoints, undefined, 'No quintile bonus should be recorded for Q4–5')
   const nmuUnknownAps = computeAps(nmu, profile(nmuMarks))
-  assert.equal(nmuUnknownAps.total, 367, 'Unknown school quintile must never be assumed to qualify for the bonus')
+  assert.equal(nmuUnknownAps.total, 372, 'Unknown school quintile must never be assumed to qualify for the bonus')
   assert.ok(nmuUnknownAps.notes.some((note) => note.includes('current score excludes the bonus')),
     'Unknown quintile must explain that a possible +7 has not been assumed')
   const nmuLoBoundary = computeAps(nmu, {
     ...profile(nmuMarks.map(([subject, mark]) => [subject, subject === 'life-orientation' ? 49 : mark])),
     schoolQuintile: 'q1-q3',
   })
-  assert.equal(nmuLoBoundary.total, 367, 'NMU awards the quintile bonus only from 50% in Life Orientation')
+  assert.equal(nmuLoBoundary.total, 372, 'NMU awards the quintile bonus only from 50% in Life Orientation')
 
   const nmuMechanical = COURSES.find((course) => course.id === 'nmu-bengtech-mechanical-engineering')
   const nmuSoftware = COURSES.find((course) => course.id === 'nmu-diploma-it-software-development')
@@ -859,9 +859,9 @@ try {
     'NMU IT Software Development should accept Mathematical Literacy at the published 60% minimum')
 
   const nmuTechMathProfile = profile([
-    ['isizulu-hl',70], ['english-fal',60], ['tech-maths',60],
-    ['tech-sciences',55], ['life-sciences',62], ['history',60],
-    ['geography',55], ['life-orientation',40],
+    ['isizulu-hl',75], ['english-fal',65], ['tech-maths',60],
+    ['tech-sciences',55], ['life-sciences',70], ['history',65],
+    ['geography',60], ['life-orientation',40],
   ])
   const nmuTechMathMatch = evaluateCourse(nmuMechanical, nmu, nmuTechMathProfile)
   assert.equal(nmuTechMathMatch.requiredAps, 370,

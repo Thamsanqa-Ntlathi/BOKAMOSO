@@ -3123,22 +3123,10 @@ COURSES.push(
 // ─── Nelson Mandela University (2027 Applicant Score / AS) ──────────────────
 // NMU uses six raw percentage marks, not NSC APS bands. The three fundamental
 // subjects and each programme's own required subjects are included in the six.
-const nmuMechanicalMaths = {
-  anyOf: ['maths', 'tech-maths'],
-  min: 60,
-  label: 'Mathematics 60% or Technical Mathematics 60%',
-  minimumBySubject: { maths: 60, 'tech-maths': 60 },
-}
 const nmuEngineeringScience = {
   anyOf: ['physical-sciences', 'tech-sciences'],
   min: 50,
   label: 'Physical Sciences 50% or Technical Sciences 50%',
-}
-const nmuItMathsRoute = {
-  anyOf: ['maths', 'maths-lit', 'tech-maths'],
-  min: 40,
-  label: 'Mathematics 40%, Mathematical Literacy 60% or Technical Mathematics 40%',
-  minimumBySubject: { maths: 40, 'maths-lit': 60, 'tech-maths': 40 },
 }
 COURSES.push(
   {
@@ -3151,7 +3139,12 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'bachelor',
-    requirements: [nmuMechanicalMaths, nmuEngineeringScience],
+    requirements: [{
+      anyOf: ['maths', 'tech-maths'],
+      min: 60,
+      label: 'Mathematics 60% or Technical Mathematics 60%',
+      minimumBySubject: { maths: 60, 'tech-maths': 60 },
+    }, nmuEngineeringScience],
     careers: ['Mechanical engineer', 'Manufacturing engineer', 'Maintenance engineer', 'Mechanical design technologist'],
     note: '2027 NSC route: Applicant Score 370 with Mathematics or Technical Mathematics; Mathematics/Technical Mathematics 60% and Physical Sciences/Technical Sciences 50%. The Z-card also lists a separate Higher Certificate progression route; that tertiary route is not converted into this school-leaver estimate.',
   },
@@ -3165,7 +3158,12 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'bachelor',
-    requirements: [nmuMechanicalMaths, nmuEngineeringScience],
+    requirements: [{
+      anyOf: ['maths', 'tech-maths'],
+      min: 60,
+      label: 'Mathematics 60% or Technical Mathematics 60%',
+      minimumBySubject: { maths: 60, 'tech-maths': 60 },
+    }, nmuEngineeringScience],
     careers: ['Electrical engineer', 'Power systems engineer', 'Control systems technologist', 'Electrical design technologist'],
     note: '2027 NSC route: Applicant Score 370 with Mathematics or Technical Mathematics; Mathematics/Technical Mathematics 60% and Physical Sciences/Technical Sciences 50%. A separate Higher Certificate progression route is also listed by NMU and is not represented as a school-leaver route here.',
   },
@@ -3179,7 +3177,12 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'bachelor',
-    requirements: [nmuMechanicalMaths, nmuEngineeringScience],
+    requirements: [{
+      anyOf: ['maths', 'tech-maths'],
+      min: 60,
+      label: 'Mathematics 60% or Technical Mathematics 60%',
+      minimumBySubject: { maths: 60, 'tech-maths': 60 },
+    }, nmuEngineeringScience],
     careers: ['Civil engineer', 'Structural engineering technologist', 'Construction technologist', 'Site engineer'],
     note: '2027 NSC route: Applicant Score 370 with Mathematics or Technical Mathematics; Mathematics/Technical Mathematics 60% and Physical Sciences/Technical Sciences 50%. The 2027 Z-card separately identifies alternative prior-NMU-Higher-Certificate progression.',
   },
@@ -3193,7 +3196,12 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'bachelor',
-    requirements: [nmuMechanicalMaths, nmuEngineeringScience],
+    requirements: [{
+      anyOf: ['maths', 'tech-maths'],
+      min: 60,
+      label: 'Mathematics 60% or Technical Mathematics 60%',
+      minimumBySubject: { maths: 60, 'tech-maths': 60 },
+    }, nmuEngineeringScience],
     careers: ['Industrial engineer', 'Process improvement engineer', 'Production systems engineer', 'Operations analyst'],
     note: '2027 NSC route: Applicant Score 370 with Mathematics or Technical Mathematics; Mathematics/Technical Mathematics 60% and Physical Sciences 50% or Technical Sciences 50%. An alternative prior-NMU-Higher-Certificate route is listed separately.',
   },
@@ -3207,7 +3215,7 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'bachelor',
-    requirements: [pureMaths(60)],
+    requirements: [{ anyOf: ['maths'], min: 60, label: 'Mathematics' }],
     careers: ['Software developer', 'Business systems analyst', 'Data analyst', 'Systems consultant'],
     note: '2027 NSC route: Applicant Score 390; Mathematics 60%. The 2027 Z-card shows no Mathematical Literacy or Technical Mathematics Applicant Score for this programme.',
   },
@@ -3221,7 +3229,7 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'bachelor',
-    requirements: [pureMaths(65)],
+    requirements: [{ anyOf: ['maths'], min: 65, label: 'Mathematics' }],
     careers: ['Applied mathematician', 'Computer scientist', 'Statistician', 'Data scientist', 'Physics researcher'],
     note: '2027 NSC route: Applicant Score 410; Mathematics 65%. No Mathematical Literacy or Technical Mathematics Applicant Score is published for this BSc route.',
   },
@@ -3235,7 +3243,12 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'diploma',
-    requirements: [nmuItMathsRoute],
+    requirements: [{
+      anyOf: ['maths', 'maths-lit', 'tech-maths'],
+      min: 40,
+      label: 'Mathematics 40%, Mathematical Literacy 60% or Technical Mathematics 40%',
+      minimumBySubject: { maths: 40, 'maths-lit': 60, 'tech-maths': 40 },
+    }],
     careers: ['Software developer', 'Application developer', 'Web developer', 'Mobile developer', 'Quality assurance tester'],
     note: '2027 NSC route: Applicant Score 330 with Mathematics, 345 with Mathematical Literacy, or 330 with Technical Mathematics. Subject minimums: Mathematics 40%, Mathematical Literacy 60% or Technical Mathematics 40%.',
   },
@@ -3249,7 +3262,12 @@ COURSES.push(
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     nscEndorsement: 'diploma',
-    requirements: [nmuItMathsRoute],
+    requirements: [{
+      anyOf: ['maths', 'maths-lit', 'tech-maths'],
+      min: 40,
+      label: 'Mathematics 40%, Mathematical Literacy 60% or Technical Mathematics 40%',
+      minimumBySubject: { maths: 40, 'maths-lit': 60, 'tech-maths': 40 },
+    }],
     careers: ['IT support specialist', 'Systems administrator', 'Network support technician', 'ICT service desk analyst'],
     note: '2027 NSC route: Applicant Score 330 with Mathematics, 345 with Mathematical Literacy, or 330 with Technical Mathematics. Subject minimums: Mathematics 40%, Mathematical Literacy 60% or Technical Mathematics 40%.',
   },
