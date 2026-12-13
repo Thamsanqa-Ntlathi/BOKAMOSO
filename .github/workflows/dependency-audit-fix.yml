@@ -29,8 +29,8 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Regenerate the dependency lockfile
-        run: npm install --package-lock-only
+      - name: Apply remaining compatible security fixes
+        run: npm audit fix || true
 
       - name: Install the exact updated lockfile
         run: npm ci
