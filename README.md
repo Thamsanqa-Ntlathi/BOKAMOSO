@@ -20,7 +20,8 @@ The guiding principle is simple: show learners useful possibilities without pres
 ### TVET planning
 - A province-filterable directory of 50 public TVET colleges.
 - A searchable set of occupational qualification/provider entries drawn from DHET's 2026 published list.
-- College cards that show the mapped occupational qualifications, SAQA identifiers and information recorded in the source list.
+- College cards that show mapped occupational qualifications, SAQA identifiers and information recorded in the source list.
+- Direct links to DHET's NC(V) curriculum library, 2026 NC(V) Level 3 textbook catalogue, 2026 NATED / Report 191 textbook catalogue and occupational provider register. These are reference documents, not proof of a current college intake.
 - Separate explanations of NC(V), NATED / Report 191, and occupational or artisan routes.
 
 The occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. It is not a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
