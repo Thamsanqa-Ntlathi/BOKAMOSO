@@ -22,11 +22,17 @@ Implementation notes:
 ## Remaining eight institutions — evidence review
 
 ### Mangosuthu University of Technology (MUT)
-**Status: pending — partial official method, unresolved scoring details.**
+**Status: pending — official method partially published; exclusions and lower score bands remain unresolved.**
 
-The current official admissions page says faculty aggregates use the best five subjects and publishes points from 40% upward, including 90–100 = 8. The accessible table does not define the 0–39 range or clearly state Life Orientation treatment and a complete common subject pool. Programme minimums are also faculty-specific. Do not enable a calculator from this partial table.
+The current official MUT admissions page confirms that faculty aggregates use the best five subjects. Its NSC points table publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. The same page says programme requirements and minimum point totals are faculty-specific and refers applicants to the CAO handbook.
 
-Source: https://www.mut.ac.za/admission-requirements/
+The accessible official table does not define the points for marks below 40%, and the page does not explicitly state the Life Orientation counting/exclusion rule. A five-subject formula cannot safely be coded until those details are confirmed against the current prospectus or written institutional guidance.
+
+**Implementation decision:** retain `pending`; do not invent the 0–39 bands or assume Life Orientation is excluded.
+
+Sources:
+- Current official admissions requirements and points matrix: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- Official application and faculty requirement information: https://www.mut.ac.za/prospective-students/apply/
 
 ### University of Fort Hare (UFH)
 **Status: pending — official general minimums found, full calculator mapping not yet captured.**
