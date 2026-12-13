@@ -926,6 +926,19 @@ try {
     ['accounting', 80], ['life-orientation', 99],
   ])).total, 27,
     'TUT must give zero for 0–29%, then count the six best remaining subjects')
+  const tutSixNscSubjectsWithLo = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
+    tut,
+    profile([
+      ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+      ['life-sciences', 60], ['geography', 60], ['life-orientation', 80],
+    ]),
+  )
+  assert.ok(!tutSixNscSubjectsWithLo.gaps.some((gap) => gap.includes('APS incomplete')),
+    'TUT minimum six NSC subjects may include Life Orientation even though LO is excluded from APS scoring')
+  assert.equal(tutSixNscSubjectsWithLo.aps.counted.length, 5,
+    'TUT should exclude Life Orientation from the score while still recognising it as an entered NSC subject')
+
   const tutSixEnteredOneLevelOne = evaluateCourse(
     COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
     tut,
