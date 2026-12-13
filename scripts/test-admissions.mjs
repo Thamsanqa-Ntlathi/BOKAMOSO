@@ -948,6 +948,40 @@ try {
   assert.equal(COURSES.filter((course) => course.uni === 'tut').length, 0,
     'TUT should not imply programme catalogue coverage until its 2027 programme rows are added')
 
+  const tutCourses = COURSES.filter((course) => course.uni === 'tut')
+  assert.equal(tutCourses.length, 12, 'TUT catalogue should include twelve source-linked 2027 programme routes')
+  assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('TUT2027.pdf')),
+    'Every TUT programme route must identify the 2027 prospectus source')
+  const tutMechanical = COURSES.find((course) => course.id === 'tut-bengtech-mechanical')
+  assert.ok(tutMechanical && tutMechanical.minAps === 28 && tutMechanical.campuses?.includes('Pretoria'),
+    'TUT Mechanical Engineering must carry the published APS threshold and Pretoria campus')
+  const tutMechanicalMatch = evaluateCourse(tutMechanical, tut, profile([
+    ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['geography', 60], ['history', 60],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutMechanicalMatch.status, 'qualify',
+    'TUT Mechanical Engineering should qualify when the 2027 APS and compulsory subject levels are met')
+  const tutForestry = COURSES.find((course) => course.id === 'tut-hcert-forestry-management')
+  assert.ok(tutForestry && tutForestry.minAps === 18 && tutForestry.minApsBySubject?.['maths-lit'] === 21,
+    'TUT Forestry Management must preserve the distinct Mathematical Literacy APS minimum')
+  assert.deepEqual(tutForestry.campuses, ['Mbombela'],
+    'TUT Forestry Management is listed only at Mbombela in the 2027 prospectus')
+  const tutForestryMathLit = evaluateCourse(tutForestry, tut, profile([
+    ['english-fal', 50], ['maths-lit', 70], ['accounting', 50],
+    ['history', 50], ['geography', 50], ['tourism', 50],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutForestryMathLit.requiredAps, 21,
+    'TUT Forestry Management must select its 21-point Mathematical Literacy route')
+  assert.equal(tutForestryMathLit.status, 'qualify',
+    'TUT Forestry Management Mathematical Literacy route should qualify at the published subject and APS minimums')
+  const tutAccounting = COURSES.find((course) => course.id === 'tut-dip-accounting')
+  assert.ok(tutAccounting && tutAccounting.minAps === 22 && tutAccounting.minApsBySubject?.['maths-lit'] === 24,
+    'TUT Accounting must preserve the separate Mathematical Literacy APS minimum')
+  assert.deepEqual(tutAccounting.campuses, ['Mbombela', 'Polokwane'],
+    'TUT Accounting must record its listed Mbombela and Polokwane campuses')
+
   console.log('Admission checks passed: UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
