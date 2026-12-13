@@ -56,8 +56,8 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     const hasPureMaths = hasEnteredMark(profile, ['maths'])
     const hasAccounting = hasEnteredMark(profile, ['accounting'])
     if (!hasPureMaths || !hasAccounting) {
-      result.reviewNotes ??= []
-      result.reviewNotes.push(
+      aps.reviewNotes ??= []
+      aps.reviewNotes.push(
         'The 2027 CPUT prospectus permits one of Mathematics, Mathematical Literacy or Accounting for this programme, and says pure Mathematics and Accounting are doubled when present. It does not separately spell out every possible APS-slot combination when a doubled subject is absent. Bokamoso applies the published double weights to the subjects entered and fills remaining places with the next highest eligible marks; confirm this score with CPUT before relying on it.',
       )
     }

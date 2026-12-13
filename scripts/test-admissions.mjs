@@ -766,8 +766,8 @@ try {
   const accountancyMathLitMatch = evaluateCourse(cputAccountancy, cput, accountancyMathLitProfile)
   assert.equal(accountancyMathLitMatch.aps.total, 39.0,
     'CPUT must not double Mathematical Literacy on the Accountancy Method 3 route')
-  assert.equal(accountancyMathLitMatch.status, 'qualify',
-    'CPUT Accountancy must allow its published Mathematical Literacy 60% route')
+  assert.equal(accountancyMathLitMatch.status, 'review',
+    'CPUT Accountancy must allow its published Mathematical Literacy 60% route while showing an APS review note')
 
   const accountancyAccountingRoute = profile([
     ['english-hl',50], ['accounting',50], ['life-sciences',60],
