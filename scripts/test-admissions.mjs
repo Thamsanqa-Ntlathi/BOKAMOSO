@@ -46,7 +46,7 @@ try {
   const wsuLanguageProfile = profile([
     ['english-fal', 80],
     ['sepedi-hl', 90],
-    ['setswana-fal', 70],
+    ['setswana-fal', 95],
     ['tshivenda-hl', 75],
     ['maths', 95],
     ['physical-sciences', 45],
@@ -56,10 +56,12 @@ try {
     ['life-orientation', 99],
   ])
   const wsuLanguageAps = computeAps(UNIVERSITY_MAP.wsu, wsuLanguageProfile, [['physical-sciences']])
-  assert.ok(wsuLanguageAps.counted.some((item) => item.subject === 'sepedi-hl'), 'WSU must select a Home Language even when it is not English')
-  assert.ok(wsuLanguageAps.counted.some((item) => item.subject === 'english-fal'), 'WSU must select a First Additional Language when English is FAL')
-  assert.ok(!wsuLanguageAps.counted.some((item) => item.subject === 'tshivenda-hl'), 'A second Home Language must not replace the required First Additional Language category')
-  assert.ok(!wsuLanguageAps.counted.some((item) => item.subject === 'setswana-fal'), 'A second First Additional Language must not replace the required Home Language category')
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'sepedi-hl')?.category, 'category1',
+    'WSU Category 1 must select the strongest Home Language')
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'setswana-fal')?.category, 'category1',
+    'WSU Category 1 must select the strongest First Additional Language, not automatically English')
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'english-fal')?.category, 'category2',
+    'English can be counted in Category 2 when another First Additional Language has the stronger mark')
 
   const univenProfile = profile([
     ['english-hl', 100],
