@@ -121,6 +121,13 @@ for (const row of courseRows) {
   for (const requirement of arrayElements(row.requirements)) {
     if (!ts.isObjectLiteralExpression(requirement)) continue
     const minimum = numberValue(getProperty(requirement, 'min', courseSource))
+    const requiredSubjectCount = numberValue(getProperty(requirement, 'minSubjects', courseSource))
+    if (requiredSubjectCount !== undefined) {
+      const alternativesNode = getProperty(requirement, 'anyOf', courseSource)
+      const alternativeCount = arrayElements(alternativesNode).length
+      assert(Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1 && requiredSubjectCount <= alternativeCount,
+        `Course ${row.id} has an invalid minimum distinct-subject count.`)
+    }
     if (minimum !== undefined) assert(minimum >= 0 && minimum <= 100, `Course ${row.id} has a subject minimum outside 0–100%.`)
     const alternatives = getProperty(requirement, 'minimumBySubject', courseSource)
     if (alternatives && ts.isObjectLiteralExpression(alternatives)) {
