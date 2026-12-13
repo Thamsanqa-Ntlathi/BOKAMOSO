@@ -74,7 +74,7 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'maties':
         return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
       case 'wsu':
-        return 'WSU Category 1 counts your best Home Language and best First Additional Language. Category 2 adds the best four remaining subjects and must include the programme-required subjects. English also needs at least 30% for general admission. Life Orientation is normally excluded, except where a teaching programme specifies it. Some diploma APS thresholds differ between Mathematics and Mathematical Literacy routes.'
+        return 'WSU Category 1 counts English plus one other language subject. Category 2 adds the best four remaining subjects and must include programme-required subjects. English also needs at least 30% for general admission. Some teaching programmes add Life Orientation as Category 3. Some diploma APS thresholds differ between Mathematics and Mathematical Literacy routes.'
       case 'univen':
         return 'UNIVEN uses the best seven subjects, excludes Life Orientation, and divides each included percentage by ten. A selected mark below 40% earns no APS points. General degree entry also needs a minimum APS of 26 and four recognised 20-credit subjects at 50% or higher; diploma entry has a four-subject 40% baseline. Check the exact programme requirements too.'
     }
