@@ -174,6 +174,18 @@ for (const row of courseRows) {
     const minimum = numberValue(getProperty(requirement, 'min', courseSource))
     const requiredSubjectCount = numberValue(getProperty(requirement, 'minSubjects', courseSource))
     const minimumTotalPoints = numberValue(getProperty(requirement, 'minTotalPoints', courseSource))
+    const distinctFromPrevious = getProperty(requirement, 'distinctFromPrevious', courseSource)
+    if (distinctFromPrevious) {
+      assert(distinctFromPrevious.kind === ts.SyntaxKind.TrueKeyword || distinctFromPrevious.kind === ts.SyntaxKind.FalseKeyword,
+        `Course ${row.id} has an invalid distinct-subject allocation flag.`)
+    }
+    const excludedCategories = getProperty(requirement, 'excludeApsCategories', courseSource)
+    if (excludedCategories) {
+      const allowedCategories = new Set(['category1', 'category2', 'category3'])
+      for (const category of arrayElements(excludedCategories).map(stringValue).filter(Boolean)) {
+        assert(allowedCategories.has(category), `Course ${row.id} has an invalid excluded APS category "${category}".`)
+      }
+    }
     if (minimumTotalPoints !== undefined) {
       assert(Number.isFinite(minimumTotalPoints) && minimumTotalPoints > 0,
         `Course ${row.id} has an invalid combined APS points minimum.`)
