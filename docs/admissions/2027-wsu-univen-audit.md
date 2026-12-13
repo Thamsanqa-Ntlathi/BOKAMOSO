@@ -1,0 +1,41 @@
+# 2027 WSU and UNIVEN admissions audit
+
+**Checked:** 13 December 2026  
+**Scope:** independent verification of the WSU and UNIVEN APS calculation rules, general admission minima, and the programme rules changed in this audit. This does not certify that every programme or extended-curriculum route at either institution has been fully modelled.
+
+## Walter Sisulu University (WSU)
+
+**Primary source:** [2027 Undergraduate Information Brochure & Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
+
+- **PDF page 4 — APS calculation:** six subjects are used, excluding Life Orientation. Category 1 is two language subjects (Home Language and First Additional Language); the brochure describes the six-subject set as English plus one other language, followed by four further subjects. Category 2 selects the four highest remaining subjects after Category 1 and Life Orientation, and programme-required subjects must be included.
+- **PDF page 4 — NSC conversion:** 0–29% = 1 point; 30–39% = 2; 40–49% = 3; 50–59% = 4; 60–69% = 5; 70–79% = 6; 80–89% = 7; 90–100% = 8. A 30% mark belongs to the 30–39% NSC level.
+- **PDF page 5 — Category 3:** Life Orientation is separately added only when the qualification includes it. The worked Foundation Phase example keeps the four Category 2 subjects and adds LO as Category 3; LO does not replace a Category 2 subject.
+- **PDF page 9 — BEd Foundation Phase:** APS 24; LO 60–69% or better; isiXhosa Home Language 50–59% or better; English First Additional Language 50–59% or better; Mathematics 30–39% or better or Mathematical Literacy 50–59% or better; and any other two additional subjects totalling at least 8 WSU APS points.
+- **PDF pages 12–14 — engineering routes:** the brochure lists qualification codes, SAQA IDs and delivery campuses. Civil and Electrical Engineering require Physical Sciences; Mechanical Engineering explicitly accepts Physical Sciences or Technical Sciences. The records now distinguish those rules.
+- **PDF page 7 — economic and financial sciences:** the main-stream APS and subject minima for Accountancy, Financial Information Systems, Internal Auditing, Accounting, Accounting Science and Economics were checked against the published table. Internal Auditing's lower ECP threshold and Mathematical Literacy concession remain described as a separate route.
+- **PDF pages 25 and 27 — Natural Sciences:** BSc Computer Science is tied to code W64015, SAQA ID 112446 and the Mthatha campus; its main-stream requirements include English, Mathematics and Physical Sciences. The ECP route is not represented as if it had the same minimums.
+- **General NSC endorsement:** WSU's [official admission requirements page](https://www.wsu.ac.za/af/study-with-us/undergraduate-programmes/new-students/admission-requirement) separately states the 30% language-of-learning-and-teaching minimum, four recognised 20-credit subjects at 40% or better for diploma entry, and four at 50% or better for bachelor entry.
+
+### WSU correction made
+
+Previously, if English was missing, the APS routine could still place two non-English languages in Category 1. That did not follow the brochure's English-plus-another-language description. Category 1 now remains incomplete until an English mark is entered; other eligible marks can still be shown in Category 2, and the missing English rule is surfaced to the learner.
+
+## University of Venda (UNIVEN)
+
+**Primary source:** [2027 UNIVEN Undergraduate Prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
+
+- **PDF page 7 — general admission:** degree entry requires an NSC with at least four recognised 20-credit subjects at 50% or higher and a minimum APS of 26. Diploma entry requires four recognised 20-credit subjects at 40% or higher.
+- **PDF page 8 — APS calculation:** Life Orientation is excluded. The seven highest school-subject marks are used when more than seven are entered. Marks below 40% do not contribute APS points. Each included percentage is divided by ten, preserving one decimal place (for example, 65% = 6.5 points). The seven-subject maximum is 70.
+- **PDF pages 15 and 23–24 — programme subject rules:** Health Sciences and Science, Engineering and Agriculture tables were checked for the named subject requirements and alternatives. Physical Sciences is specifically required for the audited Nursing, Biokinetics, Sports and Exercise Science and BSc science routes; Nutrition expressly allows Agricultural Sciences as an alternative to Physical Sciences.
+- The general four-subject bachelor requirement is separate from programme prerequisites. A learner can meet the general subject-count rule and still miss a higher programme APS or a required subject.
+
+### UNIVEN correction made
+
+Several records used a shared “Physical Sciences or Technical Sciences” helper even where the 2027 prospectus names **Physical Sciences only**. The affected WSU Civil/Electrical/Computer Science and UNIVEN Science/Health programme records now require Physical Sciences specifically. WSU Mechanical Engineering retains Technical Sciences because its 2027 table explicitly allows it; UNIVEN Nutrition retains Agricultural Sciences as its published alternative.
+
+## Source and coverage limitations
+
+- WSU ECP variants are not all represented as separate course matches. Where a main-stream route is modelled, the note identifies a separate ECP route rather than implying that the main-stream threshold covers it.
+- Every WSU and UNIVEN course record is dated 2027; the institution records link directly to their official 2027 prospectuses.
+- Selection tests, interviews, portfolios, health/professional-body screening, capacity limits and final faculty discretion are not reducible to APS matching. Check the prospectus and relevant faculty before applying.
+- This is a focused audit of the APS methods and the programme requirements described above, not a declaration that all 18 WSU and 29 UNIVEN programme records, all delivery arrangements, or all future intakes are fully verified.

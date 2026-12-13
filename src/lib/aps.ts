@@ -228,12 +228,12 @@ export function computeAps(
       // must include programme-specific subjects.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const english = bestIn(pool, ENGLISH)
-      const complementaryLanguages = english?.subject.endsWith('-hl')
-        ? LANGUAGES.filter((key) => key.endsWith('-fal') && !ENGLISH.includes(key))
-        : english?.subject.endsWith('-fal')
-          ? LANGUAGES.filter((key) => key.endsWith('-hl') && !ENGLISH.includes(key))
-          : LANGUAGES.filter((key) => !ENGLISH.includes(key))
-      const secondLanguage = bestIn(pool, complementaryLanguages)
+      const complementaryLanguages = english
+        ? english.subject.endsWith('-hl')
+          ? FIRST_ADDITIONAL_LANGUAGES.filter((key) => !ENGLISH.includes(key))
+          : HOME_LANGUAGES.filter((key) => !ENGLISH.includes(key))
+        : []
+      const secondLanguage = english ? bestIn(pool, complementaryLanguages) : undefined
       const languageSubjects = [english, secondLanguage].filter((item): item is Mark => Boolean(item))
       const languageKeys = languageSubjects.map((item) => item.subject)
       const categoryTwoPool = pool.filter((item) => !languageKeys.includes(item.subject))

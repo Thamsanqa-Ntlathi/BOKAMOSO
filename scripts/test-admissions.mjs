@@ -9,10 +9,11 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band8 }, { UNIVERSITY_MAP }, { evaluateCourse }] = await Promise.all([
+  const [{ computeAps, band8 }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
+    server.ssrLoadModule('/src/data/courses.ts'),
   ])
 
   const profile = (subjects) => ({
@@ -26,6 +27,9 @@ try {
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
   assert.equal(band8(30), 2, '30% should enter the 30–39 band')
   assert.equal(band8(0), 1, '0% should enter the 0–29 band')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(band8),
+    [1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
+    'WSU 2027 APS conversion must preserve every published NSC band boundary')
 
   const wsuProfile = profile([
     ['english-hl', 80],
@@ -168,6 +172,52 @@ try {
   assert.ok(foundationGroupFailure.gaps.some((gap) => gap.includes('6 WSU APS points') && gap.includes('8 are required')),
     'Bokamoso should explain when the WSU two-subject combined APS points requirement is missed')
 
+  const wsuCourse = {
+    id: 'test-wsu-degree',
+    uni: 'wsu',
+    name: 'Test WSU degree',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+    nscEndorsement: 'bachelor',
+  }
+
+  assert.ok(COURSES.filter((course) => course.uni === 'wsu' || course.uni === 'univen').every((course) => course.sourceYear === 2027),
+    'Every WSU and UNIVEN programme record must carry the 2027 prospectus year')
+  const wsuWithoutEnglish = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['sepedi-hl',90],['setswana-fal',80],['maths',70],['physical-sciences',60],
+    ['life-sciences',50],['accounting',40],['geography',30],['life-orientation',99],
+  ]))
+  assert.equal(wsuWithoutEnglish.counted.filter((item) => item.category === 'category1').length, 0,
+    'WSU must not allocate Category 1 to non-English languages when English is missing')
+  assert.equal(wsuWithoutEnglish.counted.filter((item) => item.category === 'category2').length, 4,
+    'Without English, WSU must leave Category 1 incomplete and count only four Category 2 subjects')
+  assert.ok(wsuWithoutEnglish.notes.some((note) => note.includes('English as one of the two counted language subjects')),
+    'WSU should explain the missing English Category 1 subject')
+
+  const wsuCivil = COURSES.find((course) => course.id === 'wsu-diploma-civil-engineering')
+  const wsuMechanical = COURSES.find((course) => course.id === 'wsu-diploma-mechanical-engineering')
+  const univenBsc = COURSES.find((course) => course.id === 'univen-bsc-computer-science')
+  const univenNutrition = COURSES.find((course) => course.id === 'univen-bsc-nutrition')
+  assert.ok(wsuCivil && wsuMechanical && univenBsc && univenNutrition, 'Audited WSU and UNIVEN programmes must exist')
+  const techOnly = profile([
+    ['english-hl',70],['sepedi-fal',60],['maths',70],['tech-sciences',70],
+    ['life-sciences',60],['accounting',60],['geography',60],['economics',60],
+  ])
+  assert.equal(evaluateCourse(wsuCivil,UNIVERSITY_MAP.wsu,techOnly).status,'miss',
+    'WSU Civil Engineering requires Physical Sciences, not Technical Sciences')
+  assert.equal(evaluateCourse(wsuMechanical,UNIVERSITY_MAP.wsu,techOnly).status,'qualify',
+    'WSU Mechanical Engineering retains its published Technical Sciences alternative')
+  assert.equal(evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,techOnly).status,'miss',
+    'UNIVEN BSc Computer Science requires Physical Sciences, not Technical Sciences')
+  const agriAlt=profile([
+    ['english-hl',70],['sepedi-fal',60],['maths',70],['agricultural-sciences',60],
+    ['life-sciences',60],['accounting',60],['geography',60],['economics',60],
+  ])
+  assert.equal(evaluateCourse(univenNutrition,UNIVERSITY_MAP.univen,agriAlt).status,'qualify',
+    'UNIVEN Nutrition retains Agricultural Sciences as the published alternative to Physical Sciences')
+
   const englishOnlyLanguageCategories = profile([
     ['english-hl', 70],
     ['english-fal', 65],
@@ -222,6 +272,14 @@ try {
   assert.equal(univenAps.total, 45, 'UNIVEN should divide each included mark by 10 and ignore a selected mark below 40%')
   assert.equal(univenAps.max, 70, 'UNIVEN seven-subject maximum should be 70')
   assert.ok(univenAps.excluded.some((item) => item.subject === 'geography' && item.mark === 35), 'UNIVEN must explain why a selected sub-40 mark is not scored')
+  const univenBoundaries = computeAps(UNIVERSITY_MAP.univen, profile([
+    ['english-hl',100],['sepedi-fal',89],['maths',79],['physical-sciences',69],
+    ['life-sciences',59],['accounting',49],['geography',39],['life-orientation',99],
+  ]))
+  assert.deepEqual(univenBoundaries.counted.map((item) => item.points),[10,8.9,7.9,6.9,5.9,4.9],
+    'UNIVEN 2027 must score each included percentage continuously as percentage divided by ten')
+  assert.ok(univenBoundaries.excluded.some((item) => item.subject === 'geography' && item.mark === 39),
+    'UNIVEN must exclude selected marks below 40% from APS points')
 
   const passingWsuProfile = profile([
     ['english-hl', 60],
@@ -231,18 +289,15 @@ try {
     ['life-sciences', 55],
     ['accounting', 50],
   ])
-  const wsuCourse = {
-    id: 'test-wsu-degree',
-    uni: 'wsu',
-    name: 'Test WSU degree',
-    faculty: 'Test',
-    minAps: 0,
-    requirements: [],
-    careers: [],
-    nscEndorsement: 'bachelor',
-  }
   assert.equal(evaluateCourse(wsuCourse, UNIVERSITY_MAP.wsu, passingWsuProfile).status, 'qualify',
     'A complete WSU profile meeting the four-subject bachelor endorsement should pass this test case')
+  const wsuDiploma = {...wsuCourse,nscEndorsement:'diploma'}
+  const belowEnglish = evaluateCourse(wsuDiploma,UNIVERSITY_MAP.wsu,profile([
+    ['english-hl',29],['sepedi-fal',40],['maths',40],['physical-sciences',40],['life-sciences',40],['accounting',40],
+  ]))
+  assert.equal(belowEnglish.status,'miss','WSU diploma entry must separately enforce the 30% English minimum')
+  assert.ok(belowEnglish.gaps.some((gap) => gap.includes('at least 30% in English')),
+    'WSU should explain when the general English minimum is not met')
 
   const passingUnivenCourse = {
     id: 'test-univen-degree',
@@ -270,6 +325,13 @@ try {
   assert.equal(failingUnivenMatch.status, 'miss', 'UNIVEN bachelor matching must enforce four subjects at 50% or higher')
   assert.ok(failingUnivenMatch.gaps.some((gap) => gap.includes('four recognised 20-credit NSC subjects')),
     'The UNIVEN bachelor endorsement gap should be displayed')
+  const lowApsUniven = evaluateCourse({...passingUnivenCourse,minAps:26},UNIVERSITY_MAP.univen,profile([
+    ['english-hl',50],['sepedi-fal',50],['maths',50],['physical-sciences',50],
+    ['life-sciences',39],['accounting',39],['geography',39],
+  ]))
+  assert.equal(lowApsUniven.status,'miss','UNIVEN general degree admission must enforce the 26-point minimum APS')
+  assert.ok(lowApsUniven.gaps.some((gap) => gap.includes('UNIVEN APS 20 vs 26 needed')),
+    'UNIVEN should explain when the general 26-point APS minimum is not met')
 
   const invalidMarkProfile = profile([
     ['english-hl', 80],
@@ -295,7 +357,7 @@ try {
   assert.equal(evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wsu, invalidMarkProfile).status, 'miss',
     'An out-of-range mark must not satisfy a course prerequisite')
 
-  console.log('Admission calculation checks passed: WSU bands and required-subject inclusion, UNIVEN seven-subject scoring, NSC endorsements, and invalid-mark rejection.')
+  console.log('Admission calculation checks passed: WSU bands and language categories, physical/technical science alternatives, UNIVEN seven-subject scoring, general admission minima, and invalid-mark rejection.')
 } finally {
   await server.close()
 }

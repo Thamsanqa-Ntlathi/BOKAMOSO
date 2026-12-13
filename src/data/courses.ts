@@ -5,6 +5,7 @@ const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
 const pureMaths = (min: number) => ({ anyOf: MATHS_PURE, min, label: 'Mathematics' })
 const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sciences' })
+const physicalScience = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
 
 const HOME_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-hl')).map((subject) => subject.key)
@@ -1331,7 +1332,7 @@ COURSES.push(
     name: 'Diploma in Civil Engineering',
     faculty: 'Engineering',
     minAps: 24,
-    requirements: [eng(50), pureMaths(50), science(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50)],
     careers: ['Civil engineering technician', 'Construction technologist', 'Site supervisor'],
     note: 'WSU 2027 main-stream minimum: APS 24, English 50%, Mathematics 50% and Physical Sciences 50%. The prospectus also lists an extended curriculum route; eligibility is assessed separately.',
     programmeCode: 'W60003',
@@ -1346,7 +1347,7 @@ COURSES.push(
     name: 'Diploma in Electrical Engineering',
     faculty: 'Engineering',
     minAps: 24,
-    requirements: [eng(50), pureMaths(50), science(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50)],
     careers: ['Electrical engineering technician', 'Control systems technician', 'Electrical technologist'],
     note: 'WSU 2027 main-stream minimum: APS 24, English 50%, Mathematics 50% and Physical Sciences 50%. The extended curriculum route has separate conditions.',
     programmeCode: 'W60005',
@@ -1380,9 +1381,13 @@ COURSES.push(
     name: 'Bachelor of Science in Computer Science',
     faculty: 'Science',
     minAps: 25,
-    requirements: [eng(50), pureMaths(60), science(50)],
+    requirements: [eng(50), pureMaths(60), physicalScience(50)],
     careers: ['Software developer', 'Computer scientist', 'Systems analyst', 'Data technologist'],
     note: 'WSU 2027 prospectus lists APS 25, English 50%, Mathematics 60% and Physical Sciences 50%. Check the prospectus for the exact programme route and selection conditions.',
+    programmeCode: 'W64015',
+    saqaId: '112446',
+    campuses: ['Mthatha'],
+    sourceYear: 2027,
   },
   {
     id: 'univen-bsc-computer-science',
@@ -1391,9 +1396,10 @@ COURSES.push(
     name: 'BSc in Computer Science',
     faculty: 'Science',
     minAps: 26,
-    requirements: [eng(50), pureMaths(50), science(50), lifeSci(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeSci(50)],
     careers: ['Software developer', 'Computer scientist', 'Systems analyst', 'Data scientist'],
     note: 'UNIVEN 2027 prospectus: APS 26 and at least 50% in English, Mathematics, Physical Sciences and Life Sciences. The general bachelor-entry rules also apply.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bsc-botany-zoology',
@@ -1402,9 +1408,10 @@ COURSES.push(
     name: 'BSc in Botany and Zoology',
     faculty: 'Science',
     minAps: 26,
-    requirements: [eng(50), pureMaths(50), science(50), lifeSci(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeSci(50)],
     careers: ['Botanist', 'Zoologist', 'Ecologist', 'Research scientist'],
     note: 'UNIVEN 2027 prospectus: APS 26 and at least 50% in English, Mathematics, Physical Sciences and Life Sciences.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bsc-mathematics-physics',
@@ -1413,9 +1420,10 @@ COURSES.push(
     name: 'BSc in Mathematics and Physics',
     faculty: 'Science',
     minAps: 26,
-    requirements: [eng(50), pureMaths(50), science(50), lifeSci(50)],
+    requirements: [eng(50), pureMaths(50), physicalScience(50), lifeSci(50)],
     careers: ['Mathematician', 'Physicist', 'Data analyst', 'Science educator'],
     note: 'UNIVEN 2027 prospectus lists APS 26 and at least 50% in English, Mathematics, Physical Sciences and Life Sciences for this subject combination.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-accounting',
@@ -1427,6 +1435,7 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['accounting', 'maths'], min: 50, label: 'Accounting or Mathematics' }],
     careers: ['Accountant', 'Auditor', 'Financial analyst', 'Tax practitioner'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, and Accounting or Mathematics 50%.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-business-information-systems',
@@ -1447,6 +1456,7 @@ COURSES.push(
     ],
     careers: ['Business systems analyst', 'IT consultant', 'Business analyst', 'Systems administrator'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, Mathematics 40% or Mathematical Literacy 75%, plus at least two of Accounting, Business Studies, Economics or IT at 40% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-business-management',
@@ -1458,6 +1468,7 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['business-studies'], min: 50, label: 'Business Studies' }, univenManagementOptions],
     careers: ['Business manager', 'Entrepreneur', 'Operations manager', 'Management consultant'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, Business Studies 50%, and at least two of Accounting, Economics, IT or Mathematics at 40% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bachelor-nursing',
@@ -1466,9 +1477,10 @@ COURSES.push(
     name: 'Bachelor of Nursing',
     faculty: 'Health Sciences',
     minAps: 38,
-    requirements: [eng(60), pureMaths(50), lifeSci(60), science(60)],
+    requirements: [eng(60), pureMaths(50), lifeSci(60), physicalScience(60)],
     careers: ['Professional nurse', 'Midwife', 'Nurse educator', 'Clinical nurse specialist'],
     note: 'UNIVEN 2027 prospectus: APS 38, English 60%, Life Sciences 60%, Physical Sciences 60% and Mathematics 50%.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-diploma-nursing',
@@ -1477,10 +1489,11 @@ COURSES.push(
     name: 'Diploma in Nursing',
     faculty: 'Health Sciences',
     minAps: 28,
-    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, lifeSci(50), science(50)],
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, lifeSci(50), physicalScience(50)],
     careers: ['Enrolled nurse', 'Nursing practitioner', 'Community health worker'],
     pathway: true,
     note: 'UNIVEN 2027 prospectus: APS 28, English 50%, Life Sciences 50%, Physical Sciences 50% and Mathematics 40%. This is a diploma route, not the bachelor programme.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bsc-biokinetics',
@@ -1489,9 +1502,10 @@ COURSES.push(
     name: 'BSc in Biokinetics',
     faculty: 'Health Sciences',
     minAps: 34,
-    requirements: [eng(50), pureMaths(50), lifeSci(50), science(50)],
+    requirements: [eng(50), pureMaths(50), lifeSci(50), physicalScience(50)],
     careers: ['Biokineticist', 'Rehabilitation practitioner', 'Sports health specialist'],
     note: 'UNIVEN 2027 prospectus: APS 34, English 50%, Mathematics 50%, Life Sciences 50% and Physical Sciences 50%.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bsc-nutrition',
@@ -1508,6 +1522,7 @@ COURSES.push(
     ],
     careers: ['Nutrition scientist', 'Nutrition programme officer', 'Food-health researcher'],
     note: 'UNIVEN 2027 prospectus: APS 34, English 50%, Mathematics 50%, Life Sciences 50%, and Physical Sciences or Agricultural Sciences 50%.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-ba-development-studies',
@@ -1519,6 +1534,7 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['history', 'economics'], min: 50, label: 'History or Economics' }],
     careers: ['Development practitioner', 'Policy analyst', 'Community development officer', 'Research assistant'],
     note: 'UNIVEN 2027 prospectus: APS 30, English 50%, and History or Economics at 50% or higher.',
+    sourceYear: 2027,
   },
 )
 
@@ -1553,6 +1569,7 @@ COURSES.push(
     ],
     careers: ['Public administration officer', 'Policy support officer', 'Municipal administrator', 'Public-sector programme coordinator'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50% and moderate achievement (40–49%) in any three additional subjects.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bed-fet-science',
@@ -1567,6 +1584,7 @@ COURSES.push(
     ],
     careers: ['Senior Phase teacher', 'FET science teacher', 'Curriculum developer'],
     note: 'UNIVEN 2027 prospectus: APS 36, English 50% and at least two of Mathematics, Physical Sciences and Life Sciences at 50% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bed-fet-commerce',
@@ -1581,6 +1599,7 @@ COURSES.push(
     ],
     careers: ['Senior Phase teacher', 'FET commerce teacher', 'Curriculum developer'],
     note: 'UNIVEN 2027 prospectus: APS 36, English 50% and at least two of Accounting, Business Studies and Economics at 50% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bed-fet-humanities',
@@ -1595,6 +1614,7 @@ COURSES.push(
     ],
     careers: ['Senior Phase teacher', 'FET humanities teacher', 'Curriculum developer'],
     note: 'UNIVEN 2027 prospectus: APS 36, English 50% and at least two of History, Geography, Sepedi, Tshivenda and Xitsonga at 50% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bed-foundation-phase',
@@ -1615,6 +1635,7 @@ COURSES.push(
     ],
     careers: ['Foundation Phase teacher', 'Early literacy educator', 'Learning support teacher'],
     note: 'UNIVEN 2027 prospectus: APS 36, English 50%, Mathematics 40% or Mathematical Literacy 50%, and one of Sepedi, Tshivenda or Xitsonga at 50% or higher.',
+    sourceYear: 2027,
   },
 
   {
@@ -1624,9 +1645,10 @@ COURSES.push(
     faculty: 'Health Sciences',
     minAps: 34,
     nscEndorsement: 'bachelor',
-    requirements: [eng(50), lifeSci(50), science(50)],
+    requirements: [eng(50), lifeSci(50), physicalScience(50)],
     careers: ['Sports scientist', 'Exercise scientist', 'Performance analyst', 'Wellness practitioner'],
     note: 'UNIVEN 2027 prospectus: APS 34, Life Sciences 50%, English 50% and Physical Sciences 50%.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-accounting-sciences',
@@ -1638,6 +1660,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50)],
     careers: ['Accountancy pathway candidate', 'Accountant', 'Auditor', 'Financial analyst'],
     note: 'UNIVEN 2027 prospectus: APS 35, English 50% and Mathematics 50%. This is distinct from the BCom in Accounting route.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-llb',
@@ -1649,6 +1672,7 @@ COURSES.push(
     requirements: [eng(60)],
     careers: ['Attorney', 'Advocate', 'Legal adviser', 'State prosecutor'],
     note: 'UNIVEN 2027 prospectus: APS 38 and English at 60% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-ba-criminal-justice',
@@ -1660,6 +1684,7 @@ COURSES.push(
     requirements: [eng(50)],
     careers: ['Criminal justice officer', 'Policy researcher', 'Community safety practitioner', 'Justice-sector administrator'],
     note: 'UNIVEN 2027 prospectus: APS 34 and English at 50% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-ba-media-studies',
@@ -1680,6 +1705,7 @@ COURSES.push(
     ],
     careers: ['Media researcher', 'Broadcast assistant', 'Digital content producer', 'Communications officer'],
     note: 'UNIVEN 2027 prospectus: APS 30 and an adequate achievement (50–59%) or better in English or an African language.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-ba-international-relations',
@@ -1691,6 +1717,7 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['history', 'economics'], min: 50, label: 'History or Economics' }],
     careers: ['Diplomatic services officer', 'Policy analyst', 'International development practitioner', 'Researcher'],
     note: 'UNIVEN 2027 prospectus: APS 30 and 50% or higher in English and either History or Economics.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bachelor-social-work',
@@ -1702,6 +1729,7 @@ COURSES.push(
     requirements: [eng(50)],
     careers: ['Social worker', 'Community development practitioner', 'Family support practitioner'],
     note: 'UNIVEN 2027 prospectus: APS 35 and English at 50% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bachelor-psychology',
@@ -1713,6 +1741,7 @@ COURSES.push(
     requirements: [eng(50)],
     careers: ['Psychology research assistant', 'Community wellness practitioner', 'Human-services practitioner'],
     note: 'UNIVEN 2027 prospectus: APS 36 and English at 50% or higher. A selection test is also required and is not assessed by Bokamoso.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-cost-management-accounting',
@@ -1724,6 +1753,7 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['accounting', 'maths'], min: 50, label: 'Accounting or Mathematics' }],
     careers: ['Cost accountant', 'Management accountant', 'Budget analyst', 'Financial controller'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, and Accounting or Mathematics at 50% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-tourism-management',
@@ -1749,6 +1779,7 @@ COURSES.push(
     ],
     careers: ['Tourism manager', 'Destination marketer', 'Travel operations coordinator', 'Tourism development officer'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, Mathematical Literacy 50% or Mathematics 40%, plus two of Accounting, Business Studies, Economics, IT, Geography or Tourism at 40% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-economics',
@@ -1764,6 +1795,7 @@ COURSES.push(
     ],
     careers: ['Economist', 'Economic researcher', 'Financial analyst', 'Market analyst'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, Economics or Mathematics 50%, plus two of Accounting, Business Studies or IT at 40% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-human-resource-management',
@@ -1778,6 +1810,7 @@ COURSES.push(
     ],
     careers: ['Human resources officer', 'Talent acquisition specialist', 'Learning and development practitioner', 'HR manager'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, and at least two of Accounting, Business Studies, Economics, IT or Mathematics at 40% or higher.',
+    sourceYear: 2027,
   },
   {
     id: 'univen-bcom-industrial-psychology',
@@ -1792,6 +1825,7 @@ COURSES.push(
     ],
     careers: ['Industrial psychologist (with postgraduate study)', 'HR specialist', 'Organisational development practitioner', 'Talent management specialist'],
     note: 'UNIVEN 2027 prospectus: APS 32, English 50%, and at least two of Accounting, Business Studies, Economics, IT or Mathematics at 40% or higher.',
+    sourceYear: 2027,
   },
 )
 

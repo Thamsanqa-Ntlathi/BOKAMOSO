@@ -105,7 +105,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
-          {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length) && (
+          {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear) && (
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.programmeCode && <span>Qualification code: {match.course.programmeCode}</span>}
               {match.course.saqaId && <span>SAQA ID: {match.course.saqaId}</span>}
@@ -241,7 +241,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   className="text-sm font-semibold underline decoration-2 underline-offset-4"
                   style={{ color: 'var(--ok-indigo)' }}
                 >
-                  Official site →
+                  {uni.method === 'wsu' || uni.method === 'univen' ? `${uni.short} 2027 prospectus →` : 'Official site →'}
                 </a>
               </div>
 
