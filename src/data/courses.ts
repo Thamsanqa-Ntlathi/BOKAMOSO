@@ -1979,6 +1979,8 @@ COURSES.push(
         min: 0,
         minSubjects: 2,
         minTotalPoints: 8,
+        distinctFromPrevious: true,
+        excludeApsCategories: ['category1'],
         label: 'Any other two additional subjects totalling at least 8 WSU APS points',
       },
       { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation (Category 3): at least 60%' },
