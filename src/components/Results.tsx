@@ -125,7 +125,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
               className="mt-3 inline-flex text-sm font-semibold underline decoration-2 underline-offset-4"
               style={{ color: 'var(--ok-indigo)' }}
             >
-              Official programme page →
+              Official programme/admission source →
             </a>
           )}
           {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear) && (

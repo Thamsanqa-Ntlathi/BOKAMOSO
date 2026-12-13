@@ -2543,6 +2543,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(60), physicalScience(60), lifeScienceOnly(60), ulTwoAdditionalSubjects],
     careers: ['Medical doctor', 'Medical researcher', 'Clinical academic'],
     admissionReview: 'The 2027 prospectus lists two additional subjects at 50–59% but does not name the accepted subject group in the table. Bokamoso uses two other distinct recognised 20-credit subjects as a provisional representation; confirm the acceptable subject choices with the Faculty of Health Sciences.',
+    programmeSourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     note: 'UL 2027 prospectus: APS 27; English 50%, Mathematics 60%, Physical Sciences 60%, Life Sciences 60%, and two additional subjects at 50% or higher.',
   },
   {
@@ -2556,6 +2557,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), physicalScience(60), lifeScienceOnly(60), ulTwoAdditionalSubjects],
     careers: ['Dietitian', 'Clinical dietitian', 'Community dietitian', 'Food service manager'],
     admissionReview: 'The 2027 prospectus lists two additional subjects at 50–59% but does not name the accepted subject group in the table. Bokamoso uses two other distinct recognised 20-credit subjects as a provisional representation; confirm the acceptable subject choices with the Faculty of Health Sciences.',
+    programmeSourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     note: 'UL 2027 prospectus: APS 26; English 50%, Mathematics 50%, Physical Sciences 60%, Life Sciences 60%, and two additional subjects at 50% or higher.',
   },
   {
@@ -2569,6 +2571,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(60), physicalScience(60), lifeScienceOnly(60), ulTwoAdditionalSubjects],
     careers: ['Optometrist', 'Primary eye-care practitioner', 'Vision-care researcher'],
     admissionReview: 'The 2027 prospectus lists two additional subjects at 50–59% but does not name the accepted subject group in the table. Bokamoso uses two other distinct recognised 20-credit subjects as a provisional representation; confirm the acceptable subject choices with the Faculty of Health Sciences.',
+    programmeSourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     note: 'UL 2027 prospectus: APS 27; English 50%, Mathematics 60%, Physical Sciences 60%, Life Sciences 60%, and two additional subjects at 50% or higher.',
   },
   {
@@ -2582,6 +2585,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), physicalScience(60), lifeScienceOnly(60), ulTwoAdditionalSubjects],
     careers: ['Medical scientist', 'Laboratory researcher', 'Biomedical research assistant'],
     admissionReview: 'The 2027 prospectus lists two additional subjects at 50–59% but does not name the accepted subject group in the table. Bokamoso uses two other distinct recognised 20-credit subjects as a provisional representation; confirm the acceptable subject choices with the Faculty of Health Sciences.',
+    programmeSourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     note: 'UL 2027 prospectus: APS 26; English 50%, Mathematics 50%, Physical Sciences 60%, Life Sciences 60%, and two additional subjects at 50% or higher.',
   },
   {
@@ -2595,6 +2599,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), physicalScience(60), lifeScienceOnly(60), ulTwoAdditionalSubjects],
     careers: ['General nurse', 'Psychiatric nurse', 'Community health nurse', 'Midwife'],
     admissionReview: 'The 2027 prospectus lists two additional subjects at 50–59% but does not name the accepted subject group in the table. Bokamoso uses two other distinct recognised 20-credit subjects as a provisional representation; confirm the acceptable subject choices with the Faculty of Health Sciences.',
+    programmeSourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     note: 'UL 2027 prospectus: APS 26; English 50%, Mathematics 50%, Physical Sciences 60%, Life Sciences 60%, and two additional subjects at 50% or higher.',
   },
   {
@@ -2608,6 +2613,7 @@ COURSES.push(
     requirements: [eng(50), pureMaths(60), physicalScience(60), lifeScienceOnly(60), ulTwoAdditionalSubjects],
     careers: ['Pharmacist', 'Clinical pharmacist', 'Medicines information pharmacist', 'Pharmaceutical researcher'],
     admissionReview: 'The 2027 prospectus lists two additional subjects at 50–59% but does not name the accepted subject group in the table. Bokamoso uses two other distinct recognised 20-credit subjects as a provisional representation; confirm the acceptable subject choices with the Faculty of Health Sciences.',
+    programmeSourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     note: 'UL 2027 prospectus: APS 27; English 50%, Mathematics 60%, Physical Sciences 60%, Life Sciences 60%, and two additional subjects at 50% or higher.',
   },
 )
