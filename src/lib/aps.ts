@@ -417,8 +417,9 @@ export function computeAps(
           res.notes.push(`Only ${res.counted.length} of four CPUT Method 2 components are entered.`)
         }
       } else {
-        // Method 3 weights Mathematics and Accounting twice; the three
-        // remaining highest eligible subjects carry their normal weight.
+        // Method 3 reserves English, doubles pure Mathematics and Accounting
+        // when those subjects are present, and fills the remaining places with
+        // the next highest eligible marks. Mathematical Literacy is never doubled.
         const english = bestIn(pool, ENGLISH)
         const mathematics = bestIn(pool, ['maths'])
         const accounting = bestIn(pool, ['accounting'])
@@ -426,15 +427,16 @@ export function computeAps(
         if (english) add(english)
         if (mathematics) add(mathematics, 2)
         if (accounting) add(accounting, 2)
+        const remainingSlots = 5 - Number(Boolean(mathematics)) - Number(Boolean(accounting))
         const others = pool
           .filter((mark) => !core.some((item) => item.subject === mark.subject))
-          .slice(0, 3)
+          .slice(0, remainingSlots)
         others.forEach((mark) => add(mark))
-        if (!english) res.notes.push('CPUT Method 3 requires an English mark in the formula.')
-        if (!mathematics) res.notes.push('CPUT Method 3 requires pure Mathematics in the formula.')
-        if (!accounting) res.notes.push('CPUT Method 3 requires Accounting in the formula.')
-        if (others.length < 3) {
-          res.notes.push(`Only ${others.length} of three additional CPUT Method 3 subjects are entered.`)
+        if (!english) res.notes.push('CPUT Method 3 requires English in the formula.')
+        if (!mathematics) res.notes.push('Pure Mathematics is not present to receive the Method 3 double weighting; an approved Mathematical Literacy route is checked separately where the programme allows it.')
+        if (!accounting) res.notes.push('Accounting is not present to receive the Method 3 double weighting; only programmes that publish an alternative subject route can still meet entry requirements without it.')
+        if (others.length < remainingSlots) {
+          res.notes.push(`Only ${others.length} of ${remainingSlots} remaining CPUT Method 3 subject places are entered.`)
         }
       }
 

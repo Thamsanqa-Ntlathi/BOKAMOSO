@@ -718,7 +718,10 @@ try {
 
   const cputMechanical = COURSES.find((course) => course.id === 'cput-diploma-mechanical-engineering')
   const cputApplications = COURSES.find((course) => course.id === 'cput-diploma-applications-development')
-  assert.ok(cputMechanical && cputApplications, 'CPUT programme catalogue must include mechanical engineering and applications development')
+  const cputAccountancy = COURSES.find((course) => course.id === 'cput-diploma-accountancy')
+  const cputAccountancyEcp = COURSES.find((course) => course.id === 'cput-diploma-accountancy-extended')
+  assert.ok(cputMechanical && cputApplications && cputAccountancy && cputAccountancyEcp,
+    'CPUT programme catalogue must include Mechanical Engineering, Applications Development and both Accountancy routes')
   const cputMechanicalMatch = evaluateCourse(cputMechanical, cput, cputMethod2Profile)
   assert.equal(cputMechanicalMatch.aps.formulaMethod, 'method2',
     'CPUT matching must calculate the formula attached to the individual programme')
@@ -745,6 +748,44 @@ try {
   assert.ok(cputMissingCore.gaps.some((gap) => gap.includes('pure Mathematics')),
     'CPUT Method 2 must explain its missing Mathematics component')
 
+  const accountancyMathsProfile = profile([
+    ['english-hl',50], ['maths',40], ['accounting',50],
+    ['life-sciences',60], ['geography',60], ['business-studies',55], ['history',60],
+    ['life-orientation',90],
+  ])
+  const accountancyMathsMatch = evaluateCourse(cputAccountancy, cput, accountancyMathsProfile)
+  assert.equal(accountancyMathsMatch.aps.total, 40.5,
+    'CPUT Accountancy must double both pure Mathematics and Accounting while using three additional subjects')
+  assert.equal(accountancyMathsMatch.status, 'qualify',
+    'CPUT Accountancy should qualify on the published APS 38, English and Mathematics route')
+
+  const accountancyMathLitProfile = profile([
+    ['english-hl',50], ['maths-lit',60], ['accounting',50],
+    ['life-sciences',60], ['geography',60], ['business-studies',55], ['history',60],
+  ])
+  const accountancyMathLitMatch = evaluateCourse(cputAccountancy, cput, accountancyMathLitProfile)
+  assert.equal(accountancyMathLitMatch.aps.total, 38.5,
+    'CPUT must not double Mathematical Literacy on the Accountancy Method 3 route')
+  assert.equal(accountancyMathLitMatch.status, 'qualify',
+    'CPUT Accountancy must allow its published Mathematical Literacy 60% route')
+
+  const accountancyAccountingRoute = profile([
+    ['english-hl',50], ['accounting',50], ['life-sciences',60],
+    ['geography',60], ['business-studies',55], ['history',60], ['tourism',55],
+  ])
+  const accountingOnlyMatch = evaluateCourse(cputAccountancy, cput, accountancyAccountingRoute)
+  assert.equal(accountingOnlyMatch.status, 'qualify',
+    'CPUT Accountancy must also accept its published Accounting-only alternative to Mathematics')
+  assert.ok(accountingOnlyMatch.aps.counted.some((item) => item.subject === 'accounting' && item.weight === 2),
+    'Accounting receives double weight when it is the selected subject route')
+
+  const accountancyEcpMatch = evaluateCourse(cputAccountancyEcp, cput, profile([
+    ['english-hl',50], ['maths-lit',40], ['life-sciences',60],
+    ['geography',60], ['business-studies',55], ['history',60], ['tourism',55],
+  ]))
+  assert.equal(accountancyEcpMatch.status, 'qualify',
+    'CPUT Accountancy ECP must use its lower APS and Maths Literacy requirement')
+
   const cputMethod1Required = computeAps(cput, profile([
     ['english-hl',80], ['maths',25], ['physical-sciences',90],
     ['life-sciences',85], ['geography',80], ['accounting',75], ['business-studies',99],
@@ -752,8 +793,8 @@ try {
   assert.ok(cputMethod1Required.counted.some((item) => item.subject === 'maths'),
     'CPUT Method 1 must include a named programme-required subject in its six counted subjects')
 
-  assert.equal(COURSES.filter((course) => course.uni === 'cput').length, 11,
-    'CPUT should add eleven explicitly sourced NSC programme routes')
+  assert.equal(COURSES.filter((course) => course.uni === 'cput').length, 13,
+    'CPUT should contain thirteen explicitly sourced NSC programme routes, including the Method 3 Accountancy pathways')
 
   console.log('Admission checks passed: CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; CPUT programme-specific formulas and course matching, CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {

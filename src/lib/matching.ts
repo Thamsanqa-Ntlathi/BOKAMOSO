@@ -51,10 +51,8 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     if (!hasEnteredMark(profile, ['maths'])) gaps.push('CPUT Method 2 requires pure Mathematics in its formula; Mathematical Literacy is not a substitute.')
     if (!hasEnteredMark(profile, ['physical-sciences'])) gaps.push('CPUT Method 2 requires Physical Sciences in its formula.')
   }
-  if (uni.method === 'cput' && aps.formulaMethod === 'method3') {
-    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('CPUT Method 3 requires English in its six-component formula.')
-    if (!hasEnteredMark(profile, ['maths'])) gaps.push('CPUT Method 3 requires pure Mathematics in its formula.')
-    if (!hasEnteredMark(profile, ['accounting'])) gaps.push('CPUT Method 3 requires Accounting in its formula.')
+  if (uni.method === 'cput' && aps.formulaMethod === 'method3' && !hasEnteredMark(profile, ENGLISH)) {
+    gaps.push('CPUT Method 3 requires English in its formula.')
   }
   if (uni.method === 'wsu') {
     const englishEntry = profile.subjects
