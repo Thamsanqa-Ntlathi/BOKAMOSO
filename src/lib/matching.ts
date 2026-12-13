@@ -100,6 +100,27 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   return [...new Set(gaps)]
 }
 
+function requiredApsForCourse(course: Course, profile: LearnerProfile): number {
+  if (!course.minApsBySubject) return course.minAps
+  const options = Object.entries(course.minApsBySubject).map(([subject, minimumAps]) => {
+    const enteredMarks = profile.subjects
+      .filter((item) => item.subject === subject && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+      .map((item) => Number(item.mark))
+    const mark = enteredMarks.length ? Math.max(...enteredMarks) : undefined
+    const requirement = course.requirements.find((item) => item.anyOf.includes(subject))
+    const minimumMark = requirement?.minimumBySubject?.[subject] ?? requirement?.min ?? 0
+    const markGap = mark === undefined ? Number.POSITIVE_INFINITY : Math.max(0, minimumMark - mark)
+    return { minimumAps, mark, minimumMark, markGap, qualifies: mark !== undefined && mark >= minimumMark }
+  })
+  const qualified = options.filter((option) => option.qualifies).sort((a, b) => a.minimumAps - b.minimumAps)
+  if (qualified.length) return qualified[0].minimumAps
+  const entered = options.filter((option) => option.mark !== undefined).sort((a, b) => a.markGap - b.markGap || a.minimumAps - b.minimumAps)
+  if (entered.length) return entered[0].minimumAps
+  // No alternative subject has been entered: use the most demanding route
+  // until the learner supplies enough information to determine eligibility.
+  return Math.max(...options.map((option) => option.minimumAps), course.minAps)
+}
+
 export function evaluateCourse(
   course: Course,
   uni: University,
@@ -110,6 +131,7 @@ export function evaluateCourse(
     Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf),
   )
   const result = aps ?? computeAps(uni, profile, apsSubjectGroups)
+  const requiredAps = requiredApsForCourse(course, profile)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
   if (course.nscEndorsement) {
     // WSU and UNIVEN both publish general NSC subject-count requirements in
@@ -141,10 +163,10 @@ export function evaluateCourse(
     }
   }
   const apsIncomplete = gaps.length > 0
-  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
+  const apsShort = Math.max(0, Math.ceil(requiredAps - result.total))
   if (apsShort > 0) {
     const scoreLabel = uni.method === 'ufs' ? 'AP' : 'APS'
-    gaps.push(`${uni.short} ${scoreLabel} ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+    gaps.push(`${uni.short} ${scoreLabel} ${result.total} vs ${requiredAps} needed (${apsShort} points short)`)
   }
 
   let missedSubjects = 0
@@ -196,7 +218,7 @@ export function evaluateCourse(
     status = 'close'
   }
 
-  return { course, aps: result, status, gaps, apsShort }
+  return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
 
 /** Each course is calculated independently because some institutions count required subjects in the APS. */
@@ -247,6 +269,6 @@ export function findAlternatives(
     .flatMap((uni) => matchesForUniversity(uni, profile))
     .filter((match) => keys.some((key) => match.course.name.toLowerCase().includes(key)))
     .filter((match) => match.status !== 'miss')
-    .sort((a, b) => a.course.minAps - b.course.minAps)
+    .sort((a, b) => a.requiredAps - b.requiredAps)
     .slice(0, limit)
 }
