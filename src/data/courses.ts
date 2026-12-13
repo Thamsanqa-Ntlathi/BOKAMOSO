@@ -2760,8 +2760,7 @@ COURSES.push(
   },
 )
 
-
-  {
+COURSES.push({
     id: 'cut-diploma-computer-networking-ecp',
     uni: 'cut',
     name: 'Diploma in Computer Networking — Extended Curriculum Programme',
