@@ -26,6 +26,8 @@ function uniMentioned(input: string): University | undefined {
     nwu: 'nwu', 'north-west': 'nwu', 'north west': 'nwu', 'potchefstroom': 'nwu',
     uwc: 'uwc', 'western cape': 'uwc',
     stellenbosch: 'maties', 'maties': 'maties', 'sun ': 'maties',
+    wsu: 'wsu', 'walter sisulu': 'wsu',
+    univen: 'univen', venda: 'univen',
   }
   for (const [alias, id] of Object.entries(aliases)) {
     if (input.includes(alias)) return UNIVERSITY_MAP[id]
@@ -47,7 +49,7 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
     const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.requiredAps} ${uni.scaleLabel})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
@@ -71,6 +73,10 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
       case 'maties':
         return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+      case 'wsu':
+        return 'WSU Category 1 counts your best Home Language and best First Additional Language. Category 2 adds the best four remaining subjects and must include the programme-required subjects. English also needs at least 30% for general admission. Life Orientation is normally excluded, except where a teaching programme specifies it. Some diploma APS thresholds differ between Mathematics and Mathematical Literacy routes.'
+      case 'univen':
+        return 'UNIVEN uses the best seven subjects, excludes Life Orientation, and divides each included percentage by ten. A selected mark below 40% earns no APS points. General degree entry also needs a minimum APS of 26 and four recognised 20-credit subjects at 50% or higher; diploma entry has a four-subject 40% baseline. Check the exact programme requirements too.'
     }
   }
   return [
@@ -80,6 +86,8 @@ function improveTips(ctx: ChatContext, input: string): string {
     '• Wits counts the best seven including LO. English and pure Maths get bonus points from 60%; Maths Literacy does not get the pure-Maths bonus.',
     '• UWC uses seven fixed components. English and pure Maths get the higher points column; Maths Literacy is scored as an other subject.',
     '• UCT adds percentages for the six counted subjects, but any subject below 40% scores zero. English and course-required subjects must be included.',
+    '• WSU counts the best Home Language and First Additional Language, then the best four remaining subjects; required programme subjects must be in those four.',
+    '• UNIVEN counts the best seven subjects, excludes LO and scores eligible percentages as mark ÷ 10; bachelor entry also needs four subjects at 50% or higher.',
     '• Stellenbosch shows a general average, but some faculties use a separate selection mark.',
   ].join('\\n')
 }
@@ -95,7 +103,7 @@ function alternatives(input: string, ctx: ChatContext): string {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
       const flag = m.status === 'qualify' ? '✓ listed minimums met' : '~ close to the listed minimum'
-      return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
+      return `• ${m.course.name} — ${uni.short} (${flag}; APS ${m.requiredAps} ${uni.scaleLabel})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (
       encouragement +
