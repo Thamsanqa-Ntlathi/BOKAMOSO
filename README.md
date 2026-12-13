@@ -93,3 +93,8 @@ npm run preview
 - UKZN: [Prospectus and admission information](https://www.ukzn.ac.za/undergraduate/)
 
 The Rhodes public admissions page still displays some older faculty wording; the course thresholds above use the 2027 undergraduate prospectus copy and should be checked against the current university admissions office. The source date matters: a 2026 provider register or a 2027 prospectus should not be treated as confirmation of later intakes.
+
+
+## Dependency security status
+
+The pull-request pipeline reports npm advisories as an informational step. Compatible fixes are applied without forcing major-version upgrades. Any remaining advisories must be reviewed against the exact dependency path and patched version before release; a passing build does not mean the dependency audit is clean.
