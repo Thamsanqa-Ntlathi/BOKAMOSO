@@ -258,16 +258,20 @@ export function computeAps(
     }
 
     case 'univen': {
-      // UNIVEN's 2027 prospectus scores the best seven eligible subjects.
-      // LO and marks below 40% are excluded; each percentage is divided by 10.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
-      const chosen = pool.slice(0, 7)
+      // UNIVEN chooses the best seven entered school subjects. Life Orientation
+      // is excluded, and any selected subject below 40% contributes no points.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const selected = pool.slice(0, 7)
+      const chosen = selected.filter((m) => m.mark >= 40)
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: Math.round((m.mark / 10) * 10) / 10 })
       res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
-      if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of the seven eligible UNIVEN subjects are entered. UNIVEN excludes marks below 40%, so add enough eligible subject marks for a complete estimate.`)
-      res.notes.push('UNIVEN 2027 calculation: best seven subjects, excluding Life Orientation and subjects below 40%; each mark is divided by 10. General bachelor entry also requires four recognised 20-credit subjects at 50% or higher.')
-      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at UNIVEN' : isAP(m.subject) ? 'Advanced Programme subjects are not counted in this estimate' : m.mark < 40 ? 'UNIVEN excludes subjects below 40%' : 'Outside the best seven eligible subjects' })
+      if (pool.length < 7) res.notes.push(`Only ${pool.length} of seven school-subject marks are entered. Add the remaining subject marks to complete the UNIVEN APS estimate.`)
+      res.notes.push('UNIVEN 2027 calculation: best seven subjects, excluding Life Orientation; selected marks below 40% are not scored. Each included percentage is divided by 10. General bachelor entry also requires four recognised 20-credit subjects at 50% or higher.')
+      for (const m of selected.filter((mark) => mark.mark < 40)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'UNIVEN excludes subjects below 40% from APS scoring' })
+      }
+      for (const m of marks.filter((mark) => !selected.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at UNIVEN' : isAP(m.subject) ? 'Advanced Programme subjects are not counted in this estimate' : 'Outside the best seven subjects' })
       }
       return res
     }
