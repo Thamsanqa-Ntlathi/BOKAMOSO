@@ -46,6 +46,19 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (completedCount < expected) {
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
   }
+  if (uni.method === 'nmu') {
+    const homeLanguages = LANGUAGES.filter((key) => key.endsWith('-hl'))
+    const firstAdditionalLanguages = LANGUAGES.filter((key) => key.endsWith('-fal'))
+    if (!hasEnteredMark(profile, homeLanguages)) gaps.push('NMU requires a Home Language among the six subjects used for its Applicant Score.')
+    if (!hasEnteredMark(profile, firstAdditionalLanguages)) gaps.push('NMU requires a First Additional Language among the six subjects used for its Applicant Score.')
+    if (!hasEnteredMark(profile, ['maths', 'maths-lit', 'tech-maths'])) gaps.push('NMU requires Mathematics, Mathematical Literacy or Technical Mathematics among the six Applicant Score subjects.')
+    const englishMark = profile.subjects
+      .filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+      .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+    if (englishMark < 30) gaps.push(englishMark < 0
+      ? 'NMU’s general NSC entry rule requires at least 30% in English as the language of learning and teaching.'
+      : `NMU’s general NSC entry rule requires at least 30% in English as the language of learning and teaching (current mark: ${englishMark}%).`)
+  }
   if (uni.method === 'cput' && aps.formulaMethod === 'method2') {
     if (!hasEnteredMark(profile, ENGLISH)) gaps.push('CPUT Method 2 requires English in its four-component formula.')
     if (!hasEnteredMark(profile, ['maths'])) gaps.push('CPUT Method 2 requires pure Mathematics in its formula; Mathematical Literacy is not a substitute.')

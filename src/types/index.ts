@@ -11,9 +11,11 @@ export interface LearnerProfile {
   province: string
   interests: string[]
   subjects: SubjectMark[]
+  /** NMU's 7-point Applicant Score bonus depends on the learner's public-school quintile. */
+  schoolQuintile?: 'q1-q3' | 'q4-q5' | 'private-or-other' | 'unknown'
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'cput' | 'cut' | 'ump' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'nmu' | 'cput' | 'cut' | 'ump' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
 
 export type CputApsMethod = 'method1' | 'method2' | 'method3'
 
@@ -107,6 +109,9 @@ export interface ApsResult {
   /** CPUT has a different APS formula per programme; record the one used for this result. */
   formulaMethod?: CputApsMethod
   formulaLabel?: string
+  /** A separately published addition to the main six-subject score, e.g. NMU's quintile bonus. */
+  bonusPoints?: number
+  bonusLabel?: string
 }
 
 export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'

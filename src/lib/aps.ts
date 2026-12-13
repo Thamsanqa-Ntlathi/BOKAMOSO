@@ -366,6 +366,58 @@ export function computeAps(
       return res
     }
 
+    case 'nmu': {
+      // NMU's 2027 Applicant Score adds six raw percentages, not NSC band
+      // points. The three fundamentals are compulsory, with programme-specific
+      // requirements also forced into the six counted subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const nmuMaths = ['maths', 'maths-lit', 'tech-maths']
+      const chosen = chooseSubjects(pool, 6, [
+        HOME_LANGUAGES,
+        FIRST_ADDITIONAL_LANGUAGES,
+        nmuMaths,
+        ...requiredSubjectGroups,
+      ])
+      for (const mark of chosen) {
+        res.counted.push({ subject: mark.subject, mark: mark.mark, points: mark.mark })
+      }
+      const baseTotal = res.counted.reduce((sum, item) => sum + item.points, 0)
+      const lo = bestIn(marks, ['life-orientation'])
+      res.max = 600
+      res.total = baseTotal
+      if (profile.schoolQuintile === 'q1-q3' && lo && lo.mark >= 50) {
+        res.bonusPoints = 7
+        res.bonusLabel = 'Quintile 1–3 school + Life Orientation 50% or higher'
+        res.max = 607
+        res.total += 7
+        res.notes.push('NMU adds 7 points to the Applicant Score for public ordinary-school Quintile 1–3 applicants with at least 50% in Life Orientation.')
+      } else if (profile.schoolQuintile === 'q1-q3' && (!lo || lo.mark < 50)) {
+        res.notes.push('The NMU Quintile 1–3 bonus requires at least 50% in Life Orientation; no bonus has been added.')
+      } else if ((profile.schoolQuintile ?? 'unknown') === 'unknown' && lo && lo.mark >= 50) {
+        res.notes.push('A +7 NMU bonus may apply if this is a public ordinary Quintile 1–3 school and Life Orientation is at least 50%. Select the correct school quintile to include it; the current score excludes the bonus.')
+      }
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of six NMU 20-credit subjects are entered. Add the missing marks for a complete Applicant Score.`)
+      if (!bestIn(pool, HOME_LANGUAGES)) res.notes.push('NMU requires a Home Language as one of the three compulsory subjects in the six-subject Applicant Score.')
+      if (!bestIn(pool, FIRST_ADDITIONAL_LANGUAGES)) res.notes.push('NMU requires a First Additional Language as one of the three compulsory subjects in the six-subject Applicant Score.')
+      if (!bestIn(pool, nmuMaths)) res.notes.push('NMU requires Mathematics, Mathematical Literacy or Technical Mathematics as one of the three compulsory subjects.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; the course-specific NMU Applicant Score may be incomplete.')
+      }
+      res.notes.push('NMU 2027 Applicant Score: add the percentages of six 20-credit subjects, excluding Life Orientation. For eight or more Grade 12 subjects, include the three fundamentals and any subject(s) required by the programme before filling the remaining places with the next-highest eligible marks.')
+      for (const mark of marks.filter((item) => !chosen.some((selected) => selected.subject === item.subject)).slice(0, 5)) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject)
+            ? 'Life Orientation is excluded from the six NMU subject slots; it only determines the separate Quintile 1–3 bonus'
+            : isAP(mark.subject)
+              ? 'Advanced Programme subjects are not included in this NMU NSC Applicant Score estimate'
+              : 'Outside the six selected 20-credit subjects',
+        })
+      }
+      return res
+    }
+
     case 'cput': {
       // CPUT's 2027 prospectus describes three distinct formulas. The formula
       // belongs to the qualification, so matching supplies its apsMethod.

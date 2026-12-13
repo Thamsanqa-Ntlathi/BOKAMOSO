@@ -803,7 +803,82 @@ try {
   assert.equal(COURSES.filter((course) => course.uni === 'cput').length, 13,
     'CPUT should contain thirteen explicitly sourced NSC programme routes, including the Method 3 Accountancy pathways')
 
-  console.log('Admission checks passed: CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; CPUT programme-specific formulas and course matching, CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+
+  const nmu = UNIVERSITY_MAP.nmu
+  assert.equal(nmu.method, 'nmu', 'NMU must use its raw-percentage Applicant Score method')
+  const nmuMarks = [
+    ['isizulu-hl',70], ['english-fal',60], ['maths',65],
+    ['physical-sciences',50], ['life-sciences',62], ['history',60],
+    ['geography',55], ['life-orientation',88],
+  ]
+  const nmuQ1Profile = { ...profile(nmuMarks), schoolQuintile: 'q1-q3' }
+  const nmuQ1Aps = computeAps(nmu, nmuQ1Profile, [['maths'], ['physical-sciences']])
+  assert.equal(nmuQ1Aps.total, 374,
+    'NMU adds six raw percentages and a separate 7-point bonus for an eligible Q1–3 school with LO at 50%+')
+  assert.equal(nmuQ1Aps.max, 607, 'The NMU maximum is 607 only when the Q1–3 LO bonus applies')
+  assert.equal(nmuQ1Aps.bonusPoints, 7, 'NMU must show the Q1–3 bonus separately')
+  assert.equal(nmuQ1Aps.counted.length, 6, 'NMU Applicant Score uses exactly six 20-credit subjects')
+  assert.ok(!nmuQ1Aps.counted.some((item) => item.subject === 'life-orientation'),
+    'Life Orientation does not occupy one of NMU’s six AS subject slots')
+  assert.ok(nmuQ1Aps.counted.some((item) => item.subject === 'physical-sciences'),
+    'NMU must force a programme-required Physical Sciences subject into the six scores')
+
+  const nmuQ4Aps = computeAps(nmu, { ...profile(nmuMarks), schoolQuintile: 'q4-q5' })
+  assert.equal(nmuQ4Aps.total, 367, 'NMU Q4–5 learners do not receive the +7 bonus')
+  assert.equal(nmuQ4Aps.max, 600, 'The normal NMU Applicant Score maximum is 600')
+  assert.equal(nmuQ4Aps.bonusPoints, undefined, 'No quintile bonus should be recorded for Q4–5')
+  const nmuUnknownAps = computeAps(nmu, profile(nmuMarks))
+  assert.equal(nmuUnknownAps.total, 367, 'Unknown school quintile must never be assumed to qualify for the bonus')
+  assert.ok(nmuUnknownAps.notes.some((note) => note.includes('current score excludes the bonus')),
+    'Unknown quintile must explain that a possible +7 has not been assumed')
+  const nmuLoBoundary = computeAps(nmu, {
+    ...profile(nmuMarks.map(([subject, mark]) => [subject, subject === 'life-orientation' ? 49 : mark])),
+    schoolQuintile: 'q1-q3',
+  })
+  assert.equal(nmuLoBoundary.total, 367, 'NMU awards the quintile bonus only from 50% in Life Orientation')
+
+  const nmuMechanical = COURSES.find((course) => course.id === 'nmu-bengtech-mechanical-engineering')
+  const nmuSoftware = COURSES.find((course) => course.id === 'nmu-diploma-it-software-development')
+  assert.ok(nmuMechanical && nmuSoftware, 'NMU catalogue must include Mechanical Engineering and IT Software Development')
+  const nmuMechanicalMatch = evaluateCourse(nmuMechanical, nmu, nmuQ1Profile)
+  assert.equal(nmuMechanicalMatch.aps.total, 374, 'Mechanical Engineering must include Maths and Physical Sciences in the programme AS')
+  assert.equal(nmuMechanicalMatch.requiredAps, 370, 'NMU Mechanical Engineering requires AS 370 for the Maths route')
+  assert.equal(nmuMechanicalMatch.status, 'qualify', 'NMU Mechanical Engineering should pass when all published minimums are met')
+  assert.ok(nmuMechanicalMatch.aps.counted.some((item) => item.subject === 'physical-sciences'),
+    'NMU course-specific required subjects must be included in the six-subject AS')
+
+  const nmuMathLitProfile = profile([
+    ['isizulu-hl',70], ['english-fal',60], ['maths-lit',60],
+    ['physical-sciences',50], ['life-sciences',62], ['history',60],
+    ['geography',55], ['life-orientation',88],
+  ])
+  const nmuMathLitMatch = evaluateCourse(nmuSoftware, nmu, nmuMathLitProfile)
+  assert.equal(nmuMathLitMatch.requiredAps, 345,
+    'NMU IT Software Development uses the distinct 345 AS threshold for the Mathematical Literacy route')
+  assert.equal(nmuMathLitMatch.status, 'qualify',
+    'NMU IT Software Development should accept Mathematical Literacy at the published 60% minimum')
+
+  const nmuTechMathProfile = profile([
+    ['isizulu-hl',70], ['english-fal',60], ['tech-maths',60],
+    ['tech-sciences',55], ['life-sciences',62], ['history',60],
+    ['geography',55], ['life-orientation',40],
+  ])
+  const nmuTechMathMatch = evaluateCourse(nmuMechanical, nmu, nmuTechMathProfile)
+  assert.equal(nmuTechMathMatch.requiredAps, 370,
+    'NMU Mechanical Engineering uses the published Technical Mathematics AS threshold')
+  assert.equal(nmuTechMathMatch.status, 'qualify',
+    'NMU Mechanical Engineering should accept Technical Mathematics with Technical Sciences at the published thresholds')
+
+  const nmuMissingFundamental = evaluateCourse(nmuMechanical, nmu, profile([
+    ['english-fal',70], ['maths',70], ['physical-sciences',60],
+    ['life-sciences',60], ['history',60], ['geography',60], ['life-orientation',70],
+  ]))
+  assert.ok(nmuMissingFundamental.gaps.some((gap) => gap.includes('Home Language')),
+    'NMU must report a missing Home Language fundamental')
+  assert.equal(COURSES.filter((course) => course.uni === 'nmu').length, 8,
+    'NMU should include eight source-linked 2027 NSC programme routes')
+
+  console.log('Admission checks passed: NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }

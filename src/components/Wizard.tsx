@@ -148,6 +148,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   ))}
                 </select>
               </div>
+              <div>
+                <label htmlFor="w-school-quintile" className="label-caps">
+                  Public school quintile (optional)
+                </label>
+                <select
+                  id="w-school-quintile"
+                  value={profile.schoolQuintile ?? 'unknown'}
+                  onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
+                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  <option value="unknown">I’m not sure</option>
+                  <option value="q1-q3">Public school — Quintile 1, 2 or 3</option>
+                  <option value="q4-q5">Public school — Quintile 4 or 5</option>
+                  <option value="private-or-other">Independent school / other</option>
+                </select>
+                <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                  NMU adds 7 Applicant Score points only for public ordinary-school Quintile 1–3 applicants with 50% or higher in Life Orientation. Leave this as “not sure” unless you know your school’s official quintile.
+                </p>
+              </div>
             </div>
             <div>
               <span className="label-caps">What excites you? (pick any)</span>

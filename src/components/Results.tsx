@@ -78,7 +78,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs {uni.method === 'ufs' ? 'AP' : 'APS'} {match.requiredAps}{match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}{match.course.apsBonusSubjects?.length ? ' including Category 3' : ` ${uni.scaleLabel}`}
+            {match.course.faculty} · needs {uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} {match.requiredAps}{match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}{match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : ` ${uni.scaleLabel}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -100,6 +100,13 @@ function MatchCard({ match }: { match: CourseMatch }) {
                 <li key={g}>— {g}</li>
               ))}
             </ul>
+          )}
+          {uni.method === 'nmu' && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">NMU Applicant Score (AS): {match.aps.total} / {match.aps.max}</p>
+              {match.aps.bonusPoints ? <p className="mt-1 text-xs">Includes the separate +{match.aps.bonusPoints} Quintile 1–3 Life Orientation bonus.</p> : null}
+              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>This is a raw-percentage score from six 20-credit subjects, not a points-band APS.</p>
+            </div>
           )}
           {uni.method === 'cput' && match.aps.formulaLabel && (
             <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
@@ -233,6 +240,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                       {aps.formulaLabel} is shown as a general preview only; each course card below uses its own published CPUT method.
                     </p>
                   )}
+                  {aps.bonusPoints ? (
+                    <p className="mt-2 rounded-lg px-3 py-2 text-xs font-semibold" style={{ background: 'rgba(71,160,160,0.12)', color: 'var(--ok-teal-deep)' }}>
+                      {aps.bonusLabel}: +{aps.bonusPoints} Applicant Score points
+                    </p>
+                  ) : null}
                   {aps.notes.length > 0 && (
                     <ul className="mt-2 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ok-coral)' }}>
                       {aps.notes.map((note) => <li key={note}>• {note}</li>)}
@@ -266,7 +278,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'nmu' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
@@ -276,7 +288,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   className="text-sm font-semibold underline decoration-2 underline-offset-4"
                   style={{ color: 'var(--ok-indigo)' }}
                 >
-                  {uni.method === 'wsu' || uni.method === 'univen' ? `${uni.short} 2027 prospectus →` : 'Official site →'}
+                  {uni.method === 'wsu' || uni.method === 'univen' || uni.method === 'nmu' ? `${uni.short} 2027 prospectus →` : 'Official site →'}
                 </a>
               </div>
 
