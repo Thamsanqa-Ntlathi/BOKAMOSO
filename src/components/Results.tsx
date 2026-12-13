@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs {uni.method === 'ufs' ? 'AP' : 'APS'} {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · needs {uni.method === 'ufs' ? 'AP' : 'APS'} {match.requiredAps} {uni.scaleLabel}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -104,6 +104,14 @@ function MatchCard({ match }: { match: CourseMatch }) {
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length) && (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+              {match.course.programmeCode && <span>Qualification code: {match.course.programmeCode}</span>}
+              {match.course.saqaId && <span>SAQA ID: {match.course.saqaId}</span>}
+              {match.course.sourceYear && <span>Prospectus: {match.course.sourceYear}</span>}
+              {match.course.campuses?.length && <span>Listed campus: {match.course.campuses.join(', ')}</span>}
+            </div>
           )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
