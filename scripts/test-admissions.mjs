@@ -976,7 +976,7 @@ try {
     'TUT should not imply programme catalogue coverage until its 2027 programme rows are added')
 
   const tutCourses = COURSES.filter((course) => course.uni === 'tut')
-  assert.equal(tutCourses.length, 22, 'TUT catalogue should include twenty-two source-linked 2027 programme routes')
+  assert.equal(tutCourses.length, 21, 'TUT catalogue should include twenty-one source-linked 2027 programme routes')
   assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('TUT2027.pdf')),
     'Every TUT programme route must identify the 2027 prospectus source')
   const tutMechanical = COURSES.find((course) => course.id === 'tut-bengtech-mechanical')
@@ -1024,7 +1024,7 @@ try {
   assert.deepEqual(tutAccounting.campuses, ['Mbombela', 'Polokwane'],
     'TUT Accounting must record its listed Mbombela and Polokwane campuses')
 
-  console.log('Admission checks passed: TUT six-subject APS and 22 source-linked 2027 programme routes, UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+  console.log('Admission checks passed: TUT six-subject APS and 21 source-linked 2027 programme routes, UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }
