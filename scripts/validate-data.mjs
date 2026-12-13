@@ -78,7 +78,7 @@ const tvetSource = readSource('src/data/tvet.ts')
 
 const universityText = readFileSync(path.join(root, 'src/data/universities.ts'), 'utf8')
 const universityRows = [...universityText.matchAll(
-  /^[ \t]*id: '([^']+)',\r?\n[ \t]*name: '([^']+)',[\s\S]*?^[ \t]*method: '([^']+)',[\s\S]*?^[ \t]*max: (\d+),/gm,
+  /^[ \t]*id: '([^']+)',\r?\n[ \t]*name: '([^']+)',[\s\S]*?^[ \t]*method: '([^']+)',[\s\S]*?^[ \t]*max: (\d+(?:\.\d+)?),/gm,
 )].map((match) => ({
   id: match[1],
   name: match[2],

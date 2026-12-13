@@ -3,6 +3,7 @@
 **Checked:** 13 December 2026  
 **General structure source:** [UMP Almanac 2026, undergraduate admissions section](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US)  
 **APS points/LO weighting cross-check:** [Bachelor of Education in Foundation Phase Teaching](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching)
+**Current ICT programme source:** [Diploma in ICT in Applications Development](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Diploma-in-ICT-in-Applications-Development.aspx)
 
 ## Seven-subject NSC calculation
 

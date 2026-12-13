@@ -37,16 +37,19 @@ const ujNursingMaths = {
   label: 'Mathematics or Mathematical Literacy',
   minimumBySubject: { maths: 50, 'maths-lit': 50 },
 }
-const UMP_OTHER_LANGUAGES = SUBJECTS
-  .filter((subject) => (subject.key.endsWith('-hl') || subject.key.endsWith('-fal')) && !ENGLISH.includes(subject.key))
-  .map((subject) => subject.key)
-const UMP_ELECTIVES = SUBJECTS
-  .filter((subject) =>
-    !subject.key.endsWith('-hl') &&
-    !subject.key.endsWith('-fal') &&
-    !['maths', 'maths-lit', 'tech-maths', 'life-orientation'].includes(subject.key),
-  )
-  .map((subject) => subject.key)
+const UMP_OTHER_LANGUAGES = [
+  'afrikaans-hl', 'afrikaans-fal', 'isizulu-hl', 'isizulu-fal',
+  'isixhosa-hl', 'isixhosa-fal', 'sesotho-hl', 'sesotho-fal',
+  'sepedi-hl', 'sepedi-fal', 'setswana-hl', 'setswana-fal',
+  'siswati-hl', 'siswati-fal', 'tshivenda-hl', 'tshivenda-fal',
+  'isindebele-hl', 'isindebele-fal', 'itsonga-hl', 'itsonga-fal',
+]
+const UMP_ELECTIVES = [
+  'physical-sciences', 'tech-sciences', 'life-sciences', 'agricultural-sciences',
+  'accounting', 'business-studies', 'economics', 'geography', 'history', 'tourism',
+  'cat', 'it', 'egd', 'dramatic-arts', 'visual-arts', 'music',
+  'consumer-studies', 'religion-studies', 'civil-tech', 'mechanical-tech', 'electrical-tech',
+]
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -2823,7 +2826,7 @@ COURSES.push(
     minAps: 24,
     nscEndorsement: 'diploma',
     sourceYear: 2026,
-    programmeSourceUrl: 'https://www.ump.ac.za/getdoc/9e2d5183-6eb6-414e-b8c0-ec6ad78de465/Diploma-in-Information-and-Communication-Technolog.aspx',
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Diploma-in-ICT-in-Applications-Development.aspx',
     requirements: [
       { anyOf: ['english-hl'], min: 50, label: 'English Home Language' },
       {
@@ -2858,7 +2861,7 @@ COURSES.push(
   {
     id: 'ump-bsc-environmental-sciences',
     uni: 'ump',
-    name: 'Bachelor of Science in Environmental Sciences',
+    name: 'Bachelor of Science in Environmental Science',
     faculty: 'Faculty of Agriculture and Natural Sciences',
     minAps: 30,
     nscEndorsement: 'bachelor',

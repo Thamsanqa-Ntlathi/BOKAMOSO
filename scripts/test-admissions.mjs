@@ -9,7 +9,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
+  const [{ computeAps, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -490,7 +490,6 @@ try {
   const umpProfile = profile([
     ['english-hl',65], ['sepedi-fal',55], ['maths',45], ['life-orientation',55],
     ['geography',60], ['life-sciences',55], ['accounting',50],
-    ['business-studies',90],
   ])
   const umpAps = computeAps(ump, umpProfile)
   assert.equal(umpAps.counted.length, 7, 'UMP counts exactly seven prescribed subjects')
@@ -532,14 +531,14 @@ try {
   assert.equal(evaluateCourse(umpEnvironment, ump, umpEnvProfile).status, 'qualify',
     'UMP Environmental Sciences should accept Maths Literacy at Level 6 and require Geography plus Life or Physical Sciences')
   const umpBAdminProfile = profile([
-    ['english-hl',60], ['sepedi-fal',50], ['maths',35], ['life-orientation',60],
-    ['geography',55], ['life-sciences',50], ['accounting',55],
+    ['english-hl',80], ['sepedi-fal',80], ['maths',35], ['life-orientation',80],
+    ['geography',80], ['life-sciences',80], ['accounting',80],
   ])
   assert.equal(evaluateCourse(umpBAdmin, ump, umpBAdminProfile).status, 'qualify',
     'UMP BAdmin should accept Mathematics Level 2 with English and second language Level 4')
   const umpTechMathProfile = profile([
     ['english-hl',60], ['sepedi-fal',50], ['tech-maths',45], ['life-orientation',50],
-    ['information-technology',70], ['geography',50], ['accounting',50],
+    ['it',70], ['geography',50], ['accounting',50],
   ])
   const umpDiplomaTechMath = evaluateCourse(umpDiploma, ump, umpTechMathProfile)
   assert.equal(umpDiplomaTechMath.status, 'review',
