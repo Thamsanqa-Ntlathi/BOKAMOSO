@@ -39,6 +39,13 @@ function arrayElements(node) {
   return node && ts.isArrayLiteralExpression(node) ? [...node.elements] : []
 }
 
+function resolvedArrayElements(node, sourceFile) {
+  if (node && ts.isIdentifier(node)) {
+    return arrayElements(findVariableInitializer(sourceFile, node.text))
+  }
+  return arrayElements(node)
+}
+
 function findVariableInitializer(sourceFile, variableName) {
   let initializer
   function visit(node) {
@@ -138,7 +145,7 @@ for (const row of courseRows) {
     const requiredSubjectCount = numberValue(getProperty(requirement, 'minSubjects', courseSource))
     if (requiredSubjectCount !== undefined) {
       const alternativesNode = getProperty(requirement, 'anyOf', courseSource)
-      const alternativeCount = arrayElements(alternativesNode).length
+      const alternativeCount = resolvedArrayElements(alternativesNode, courseSource).length
       assert(Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1 && requiredSubjectCount <= alternativeCount,
         `Course ${row.id} has an invalid minimum distinct-subject count.`)
     }
