@@ -287,6 +287,28 @@ try {
   assert.ok(univenBoundaries.excluded.some((item) => item.subject === 'geography' && item.mark === 39),
     'UNIVEN must exclude selected marks below 40% from APS points')
 
+  const univenFortyPercentBoundary = computeAps(UNIVERSITY_MAP.univen, profile([
+    ['maths', 60], ['physical-sciences', 55], ['life-sciences', 50],
+    ['accounting', 49], ['geography', 48], ['english-hl', 40],
+    ['sepedi-fal', 39], ['life-orientation', 100],
+  ]))
+  assert.equal(univenFortyPercentBoundary.counted.find((item) => item.subject === 'english-hl')?.points, 4,
+    'UNIVEN must award 4.0 APS points at exactly 40%')
+  assert.ok(univenFortyPercentBoundary.excluded.some((item) => item.subject === 'sepedi-fal' && item.mark === 39),
+    'UNIVEN must award no APS points at 39%, immediately below the 40% threshold')
+
+  const univenBestSeven = computeAps(UNIVERSITY_MAP.univen, profile([
+    ['maths', 90], ['physical-sciences', 80], ['life-sciences', 70],
+    ['accounting', 60], ['geography', 50], ['english-hl', 40],
+    ['sepedi-fal', 39], ['business-studies', 35], ['life-orientation', 100],
+  ]))
+  assert.equal(univenBestSeven.counted.length, 6,
+    'UNIVEN must select only the seven highest non-LO subjects, then exclude a selected subject below 40% from scoring')
+  assert.ok(univenBestSeven.excluded.some((item) => item.subject === 'sepedi-fal' && item.mark === 39 && item.reason.includes('below 40%')),
+    'A below-40 subject inside the best seven must remain selected but contribute zero')
+  assert.ok(univenBestSeven.excluded.some((item) => item.subject === 'business-studies' && item.mark === 35 && item.reason.includes('Outside the best seven')),
+    'An eighth academic subject must not displace a higher selected subject')
+
   const passingWsuProfile = profile([
     ['english-hl', 60],
     ['sepedi-fal', 55],
