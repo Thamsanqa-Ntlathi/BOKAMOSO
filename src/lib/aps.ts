@@ -39,6 +39,7 @@ const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 const LANGUAGE_OF_INSTRUCTION = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
+const OTHER_LANGUAGES = LANGUAGES.filter((key) => !ENGLISH.includes(key))
 
 function bestIn(pool: Mark[], keys: string[]): Mark | undefined {
   return pool.filter((m) => keys.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
@@ -48,8 +49,10 @@ function chooseSubjects(pool: Mark[], limit: number, requiredGroups: string[][] 
   const sorted = [...pool].sort((a, b) => b.mark - a.mark)
   const chosen: Mark[] = []
   for (const group of requiredGroups) {
-    const best = bestIn(pool, group)
-    if (best && !chosen.some((m) => m.subject === best.subject) && chosen.length < limit) chosen.push(best)
+    // Repeated groups represent requirements for multiple distinct subjects.
+    const available = pool.filter((mark) => !chosen.some((item) => item.subject === mark.subject))
+    const best = bestIn(available, group)
+    if (best && chosen.length < limit) chosen.push(best)
   }
   for (const mark of sorted) {
     if (chosen.length >= limit) break
@@ -213,6 +216,40 @@ export function computeAps(
       res.notes.push('Life Orientation is excluded from Rhodes APS, but Rhodes requires at least 50% in LO and a valid NSC bachelor\'s pass.')
       for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from Rhodes APS' : isAP(m.subject) ? 'Advanced Programme subject is not counted in this estimate' : 'Outside the six counted subjects' })
+      }
+      return res
+    }
+
+    case 'wsu': {
+      // WSU's 2027 general NSC calculation: two language subjects, including
+      // English, plus the best four other subjects. LO is excluded. Published
+      // achievement bands award 1–8 points per subject (90%+ = 8).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, [ENGLISH, OTHER_LANGUAGES, ...requiredSubjectGroups])
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (!bestIn(pool, ENGLISH)) res.notes.push('WSU requires English among the two language subjects; enter an English mark.')
+      if (!bestIn(pool, OTHER_LANGUAGES)) res.notes.push('WSU requires a second language subject in the six-subject calculation.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; the course-specific WSU APS may be incomplete.')
+      res.notes.push('WSU 2027 general calculation: English and one other language, plus the best four other subjects; Life Orientation is excluded. Programme-required subjects must be included in the four other subjects.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at WSU' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects' })
+      }
+      return res
+    }
+
+    case 'univen': {
+      // UNIVEN's 2027 prospectus scores the best seven eligible subjects.
+      // LO and marks below 40% are excluded; each percentage is divided by 10.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const chosen = pool.slice(0, 7)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: Math.round((m.mark / 10) * 10) / 10 })
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of the seven eligible UNIVEN subjects are entered. UNIVEN excludes marks below 40%, so add enough eligible subject marks for a complete estimate.`)
+      res.notes.push('UNIVEN 2027 calculation: best seven subjects, excluding Life Orientation and subjects below 40%; each mark is divided by 10. General bachelor entry also requires four recognised 20-credit subjects at 50% or higher.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at UNIVEN' : isAP(m.subject) ? 'Advanced Programme subjects are not counted in this estimate' : m.mark < 40 ? 'UNIVEN excludes subjects below 40%' : 'Outside the best seven eligible subjects' })
       }
       return res
     }
