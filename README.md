@@ -97,4 +97,4 @@ The Rhodes public admissions page still displays some older faculty wording; the
 
 ## Dependency security status
 
-The pull-request pipeline reports npm advisories as an informational step. Compatible fixes are applied without forcing major-version upgrades. Any remaining advisories must be reviewed against the exact dependency path and patched version before release; a passing build does not mean the dependency audit is clean.
+The pull-request pipeline reports npm advisories as an informational step. This update runs only on an explicitly named commit and does not force major-version upgrades. Compatible fixes are applied without forcing major-version upgrades. Any remaining advisories must be reviewed against the exact dependency path and patched version before release; a passing build does not mean the dependency audit is clean.
