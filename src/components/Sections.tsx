@@ -248,6 +248,62 @@ export function TvetSection() {
           </div>
         </div>
 
+        <div className="mt-8 rounded-2xl border bg-white/70 p-5 md:p-6" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
+          <p className="label-caps">Official curriculum references</p>
+          <h3 className="font-display mt-2 text-xl font-semibold md:text-2xl">Check the national programme frameworks</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+            These DHET resources help you understand NC(V), NATED / Report 191 and occupational qualification structures.
+            They are curriculum and reference documents, not proof that a particular college or campus is offering a course
+            in the current intake. Always confirm the actual programme, campus, entry rules and application dates with the college.
+          </p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <a
+              href="https://www.dhet.gov.za/SitePages/DocCurriculumDocuments.aspx"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border bg-white p-4 transition hover:shadow-sm"
+              style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>DHET curriculum library</span>
+              <span className="mt-1 block text-sm font-semibold">NC(V) subject guidelines and curriculum documents ↗</span>
+              <span className="mt-1 block text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>Official subject guidelines and curriculum documents for vocational levels.</span>
+            </a>
+            <a
+              href="https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/NC%28V%29%20Level%203%20Textbook%20Catalogue%202026_Updated_30%20September%202026.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border bg-white p-4 transition hover:shadow-sm"
+              style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>2026 reference</span>
+              <span className="mt-1 block text-sm font-semibold">NC(V) Level 3 textbook catalogue ↗</span>
+              <span className="mt-1 block text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>DHET catalogue of Level 3 vocational subjects and prescribed learning materials.</span>
+            </a>
+            <a
+              href="https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/Report%20191%20Catalogue%20for%20Reviewed%20Curriculum/Report%20191%20NATED%20Textbooks%20Catalogue%20for%20Revised%20Curriculum%20_10%20February%202026.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border bg-white p-4 transition hover:shadow-sm"
+              style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>2026 reference</span>
+              <span className="mt-1 block text-sm font-semibold">NATED / Report 191 textbook catalogue ↗</span>
+              <span className="mt-1 block text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>DHET catalogue for reviewed Report 191 subjects and levels.</span>
+            </a>
+            <a
+              href={TVET_SOURCE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border bg-white p-4 transition hover:shadow-sm"
+              style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>2026 provider register</span>
+              <span className="mt-1 block text-sm font-semibold">Occupational qualifications at public TVET colleges ↗</span>
+              <span className="mt-1 block text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>The dated DHET list used for the provider mappings above.</span>
+            </a>
+          </div>
+        </div>
+
         <div className="mt-14">
           <p className="label-caps">Course explorer</p>
           <h3 className="font-display mt-2 text-2xl font-semibold md:text-3xl">Explore more fields of study</h3>
