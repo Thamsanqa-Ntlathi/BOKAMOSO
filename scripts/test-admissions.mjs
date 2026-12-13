@@ -581,8 +581,10 @@ try {
     ['english-hl',60], ['maths',60], ['physical-sciences',50],
     ['geography',25], ['life-sciences',50], ['accounting',50], ['life-orientation',40],
   ]))
-  assert.equal(cutOneFail.status, 'qualify',
-    'CUT diploma entry allows one failed subject when six of seven pass')
+  assert.equal(cutOneFail.status, 'review',
+    'One failed subject can meet the six-of-seven NSC endorsement threshold, but a below-30 APS band still requires source confirmation')
+  assert.ok(!cutOneFail.gaps.some((gap) => gap.includes('at least 6 of the 7 subjects')),
+    'Exactly one failed subject must not violate CUT’s six-of-seven endorsement rule')
   const cutTwoFails = evaluateCourse(cutNscOnlyCourse, cut, profile([
     ['english-hl',60], ['maths',60], ['physical-sciences',60],
     ['geography',25], ['life-sciences',25], ['accounting',50], ['life-orientation',40],
