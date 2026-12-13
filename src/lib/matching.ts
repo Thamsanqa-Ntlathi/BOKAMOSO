@@ -181,13 +181,23 @@ export function evaluateCourse(
 
   let missedSubjects = 0
   let nearSubjectGaps = 0
+  const usedRequirementSubjects = new Set<string>()
+  const apsCategoryBySubject = new Map(
+    result.counted
+      .filter((item) => item.category)
+      .map((item) => [item.subject, item.category] as const),
+  )
   for (const req of course.requirements) {
     const requiredCount = Math.max(1, req.minSubjects ?? 1)
-    // Collapse duplicate subject entries so one school subject can never fill
-    // two slots in a multi-subject requirement.
+    // Collapse duplicate profile rows so one subject can never fill multiple
+    // slots. Some prospectuses also require a subject to be distinct from
+    // earlier programme requirements or from a named APS category.
     const bySubject = new Map<string, number>()
     for (const item of profile.subjects) {
       if (!req.anyOf.includes(item.subject) || typeof item.mark !== 'number' || !Number.isFinite(item.mark) || item.mark < 0 || item.mark > 100) continue
+      if (req.distinctFromPrevious && usedRequirementSubjects.has(item.subject)) continue
+      const apsCategory = apsCategoryBySubject.get(item.subject)
+      if (apsCategory && req.excludeApsCategories?.includes(apsCategory)) continue
       const previous = bySubject.get(item.subject)
       if (previous === undefined || item.mark > previous) bySubject.set(item.subject, item.mark)
     }
@@ -196,6 +206,8 @@ export function evaluateCourse(
       .sort((a, b) => (b.mark - b.minimum) - (a.mark - a.minimum))
     const passing = candidates.filter((item) => item.mark >= item.minimum)
     const missingCount = Math.max(0, requiredCount - passing.length)
+    const selectedForRequirement = (missingCount > 0 ? candidates : passing).slice(0, requiredCount)
+    for (const item of selectedForRequirement) usedRequirementSubjects.add(item.subject)
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
     if (missingCount > 0) {
       missedSubjects += missingCount
@@ -214,7 +226,7 @@ export function evaluateCourse(
         gaps.push(`${label}: ${passing.length} of ${requiredCount} required subjects currently meet the minimum.`)
       }
     } else if (req.minTotalPoints !== undefined && uni.method === 'wsu') {
-      const totalPoints = passing.slice(0, requiredCount).reduce((total, item) => total + band8(item.mark), 0)
+      const totalPoints = selectedForRequirement.reduce((total, item) => total + band8(item.mark), 0)
       if (totalPoints < req.minTotalPoints) {
         missedSubjects += 1
         if (req.minTotalPoints - totalPoints <= 1) nearSubjectGaps += 1
