@@ -1020,6 +1020,15 @@ try {
   ]))
   assert.ok(tutElectricalBengMissingAdditional.gaps.some((gap) => gap.includes('Any three additional subjects')),
     'TUT Electrical Engineering must report when fewer than three additional subjects are entered')
+  const tutEnvironmentalHealth = COURSES.find((course) => course.id === 'tut-benvironmental-health')
+  const tutEnvironmentalHealthMatch = evaluateCourse(tutEnvironmentalHealth, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['geography', 70], ['history', 70],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutEnvironmentalHealthMatch.status, 'qualify',
+    'TUT Environmental Health must require two additional Level 4 subjects in addition to its four named subjects')
+
   const tutPharmacy = COURSES.find((course) => course.id === 'tut-bpharm')
   const tutPharmacyMatch = evaluateCourse(tutPharmacy, tut, profile([
     ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
