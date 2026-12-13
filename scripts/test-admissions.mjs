@@ -507,8 +507,9 @@ try {
   const umpForestry = COURSES.find((course) => course.id === 'ump-bsc-forestry')
   const umpEnvironment = COURSES.find((course) => course.id === 'ump-bsc-environmental-sciences')
   const umpBAdmin = COURSES.find((course) => course.id === 'ump-badmin')
-  assert.ok(umpBEd && umpDiploma && umpForestry && umpEnvironment && umpBAdmin,
-    'UMP BEd, ICT, Forestry, Environmental Science and BAdmin routes must be recorded')
+  const umpBICT = COURSES.find((course) => course.id === 'ump-bachelor-information-communication-technology')
+  assert.ok(umpBEd && umpDiploma && umpForestry && umpEnvironment && umpBAdmin && umpBICT,
+    'UMP BEd, ICT diploma and BICT, Forestry, Environmental Science and BAdmin routes must be recorded')
   assert.equal(evaluateCourse(umpBEd, ump, umpProfile).status, 'qualify',
     'UMP BEd with Mathematics, APS 26+, two languages, LO and three Level 4 electives should qualify')
   const umpMathLitBEdProfile = profile([
@@ -536,6 +537,17 @@ try {
   ])
   assert.equal(evaluateCourse(umpBAdmin, ump, umpBAdminProfile).status, 'qualify',
     'UMP BAdmin should accept Mathematics Level 2 with English and second language Level 4')
+  const umpBICTProfile = profile([
+    ['english-fal',60], ['sepedi-fal',70], ['maths',70], ['life-orientation',60],
+    ['it',75], ['physical-sciences',65], ['geography',60],
+  ])
+  assert.equal(evaluateCourse(umpBICT, ump, umpBICTProfile).status, 'qualify',
+    'UMP BICT should require APS 32, a Bachelor pass, English level 4 and Mathematics level 4')
+  assert.equal(evaluateCourse(umpBICT, ump, profile([
+    ['english-fal',60], ['sepedi-fal',70], ['maths-lit',90], ['life-orientation',60],
+    ['it',75], ['physical-sciences',65], ['geography',60],
+  ])).status, 'miss',
+    'UMP BICT must not accept Mathematical Literacy in place of the published Mathematics requirement')
   const umpTechMathProfile = profile([
     ['english-hl',60], ['sepedi-fal',50], ['tech-maths',45], ['life-orientation',50],
     ['it',70], ['geography',50], ['accounting',50],
@@ -545,8 +557,8 @@ try {
     'UMP ICT Technical Mathematics alternative should require confirmation against the general compulsory APS maths rule')
   assert.ok(umpDiplomaTechMath.aps.reviewNotes?.some((note) => note.includes('Technical Mathematics')),
     'UMP technical-maths ambiguity should be explained in the result')
-  assert.equal(COURSES.filter((course) => course.uni === 'ump').length, 5,
-    'UMP starter catalogue should contain five undergraduate programme records')
+  assert.equal(COURSES.filter((course) => course.uni === 'ump').length, 6,
+    'UMP starter catalogue should contain six undergraduate programme records')
 
   const cut = UNIVERSITY_MAP.cut
   const cutAps = computeAps(cut, profile([
