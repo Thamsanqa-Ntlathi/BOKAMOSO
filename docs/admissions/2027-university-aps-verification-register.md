@@ -37,6 +37,23 @@ Sources:
 - https://www.ufh.ac.za/admission
 - https://www.ufh.ac.za/apply/apply-undergraduate
 
+
+### University of Fort Hare (UFH) — updated 2027 evidence review
+**Status: pending — 2027 programme rules are clearer, but the exact scoring conversion is inconsistent across official material.**
+
+The current official 2027 admissions page exposes a seven-subject calculator with fixed fields for a first language, second language, Mathematics, Life Orientation and three further subjects. It describes the calculation as using the NSC seven-point scale. Its general bachelor's baseline is English at Level 4 or higher, four subjects at Level 4 or higher, one subject at Level 2 or higher, and Life Orientation at Level 4 or higher; the stated minimum APS is 26, subject to programme-specific requirements.
+
+The official 2027 Undergraduate Study Guide provides programme codes, SAQA IDs, programme APS thresholds and detailed faculty subject requirements. It also states that Life Orientation is capped at Level 4 for APS calculation in the Management and Commerce selection rules. The study guide does not, however, provide a single unambiguous institution-wide conversion table for all 2027 routes.
+
+A conflict remains: the official 2026 General Prospectus describes a UFH-specific table with 0 points for 0–29%, 2 for 30–39%, through 7 for 80–89% and 8 for 90–100%, with Life Orientation capped at 4. The live 2027 admissions page instead describes a seven-point NSC scale. The 2027 calculator interface confirms seven inputs but does not expose the underlying conversion table in its accessible page text.
+
+**Implementation decision:** keep UFH marked pending. Do not silently reuse the 2026 0–8 table or replace it with the generic 1–7 NSC band table until UFH confirms the 2027 calculation. The 2027 programme thresholds can be researched and captured separately, but should not be turned into definitive match results while the scoring basis is unresolved.
+
+Sources:
+- 2027 admissions page and calculator: https://www.ufh.ac.za/admission
+- 2027 Undergraduate Study Guide: https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
+- 2026 General Prospectus scoring table: https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+
 ### Sefako Makgatho Health Sciences University (SMU)
 **Status: pending — faculty/programme scoring is not yet a single verified general method.**
 
