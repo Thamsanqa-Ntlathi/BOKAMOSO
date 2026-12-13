@@ -64,6 +64,8 @@ export interface CountedSubject {
   subject: string
   mark: number
   points: number
+  /** Used by institutions whose APS formula assigns subjects to named groups. */
+  category?: 'category1' | 'category2' | 'category3'
 }
 
 export interface ApsResult {
