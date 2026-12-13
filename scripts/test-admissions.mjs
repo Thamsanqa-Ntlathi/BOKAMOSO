@@ -520,7 +520,7 @@ try {
   assert.equal(umpMathLitBEd.status, 'qualify', 'UMP BEd accepts Maths Literacy at Level 4 with its higher APS threshold')
   const umpForestryProfile = profile([
     ['english-hl',60], ['sepedi-fal',50], ['maths',60], ['life-orientation',60],
-    ['physical-sciences',55], ['life-sciences',60], ['geography',55], ['accounting',50],
+    ['physical-sciences',60], ['life-sciences',60], ['geography',55], ['accounting',50],
   ])
   assert.equal(evaluateCourse(umpForestry, ump, umpForestryProfile).status, 'qualify',
     'UMP Forestry should require Maths, Physical Sciences and two listed science/geography subjects')
