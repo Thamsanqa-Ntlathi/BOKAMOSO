@@ -30,8 +30,14 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
   }
   if (uni.method === 'wsu') {
-    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('WSU requires English as one of the two language subjects in its six-subject calculation.')
-    if (!hasEnteredMark(profile, LANGUAGES.filter((key) => !ENGLISH.includes(key)))) gaps.push('WSU requires a second language subject in its six-subject calculation.')
+    const english = profile.subjects.find((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number')
+    const complementary = english?.subject.endsWith('-hl')
+      ? LANGUAGES.filter((key) => key.endsWith('-fal'))
+      : english?.subject.endsWith('-fal')
+        ? LANGUAGES.filter((key) => key.endsWith('-hl'))
+        : LANGUAGES.filter((key) => key.endsWith('-fal'))
+    if (!english) gaps.push('WSU requires English as one of the two language subjects in its six-subject calculation.')
+    if (!hasEnteredMark(profile, complementary)) gaps.push('WSU requires a second language at the opposite NSC level (Home Language and First Additional Language).')
   }
   if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
     gaps.push('UFS adds 1 AP point for Life Orientation at 60% or higher; enter your LO mark to complete the estimate.')
@@ -95,6 +101,35 @@ export function evaluateCourse(
   )
   const result = aps ?? computeAps(uni, profile, apsSubjectGroups)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
+  if (course.nscEndorsement) {
+    // WSU and UNIVEN both publish general NSC subject-count requirements in
+    // addition to their APS and programme-specific minimums.
+    const threshold = course.nscEndorsement === 'bachelor' ? 50 : 40
+    const eligible = new Map<string, number>()
+    for (const item of profile.subjects) {
+      if (
+        item.subject === 'life-orientation' ||
+        item.subject.startsWith('ap-') ||
+        typeof item.mark !== 'number' ||
+        !Number.isFinite(item.mark) ||
+        item.mark < 0 ||
+        item.mark > 100
+      ) continue
+      const previous = eligible.get(item.subject)
+      if (previous === undefined || item.mark > previous) eligible.set(item.subject, item.mark)
+    }
+    const qualifying = [...eligible.values()].filter((mark) => mark >= threshold).length
+    if (uni.method === 'wsu' && !hasEnteredMark(profile, ENGLISH)) {
+      gaps.push('WSU general admission requires at least 30% in the language of learning and teaching (English).')
+    } else if (uni.method === 'wsu') {
+      const englishMark = Math.max(...profile.subjects.filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number').map((item) => Number(item.mark)))
+      if (englishMark < 30) gaps.push(`WSU general admission requires at least 30% in English; current mark: ${englishMark}%.`)
+    }
+    if (qualifying < 4) {
+      const qualification = course.nscEndorsement === 'bachelor' ? 'bachelor' : 'diploma'
+      gaps.push(`${uni.short} ${qualification} entry requires four recognised 20-credit NSC subjects at ${threshold}% or higher (currently ${qualifying} qualify).`)
+    }
+  }
   const apsIncomplete = gaps.length > 0
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
   if (apsShort > 0) {
