@@ -614,7 +614,7 @@ export function computeAps(
       const chosen = chooseSubjects(pool, 6, required)
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: bandTut(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six TUT APS subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} eligible subjects are available for TUT's six-subject APS. Life Orientation and Level 1 (0–29%) marks are excluded; add more eligible subject results if available.`)
       if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
       res.notes.push('TUT 2027 counts six best eligible subjects; Life Orientation and Level 1 marks (0–29%) are excluded. Programme-specific subject minima and selection rules apply.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
