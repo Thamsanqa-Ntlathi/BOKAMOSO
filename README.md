@@ -10,7 +10,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 - A directory of South Africa's 26 public universities.
 - APS calculators for 12 institutions with implemented methods: UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, UFS, Rhodes, Walter Sisulu University and the University of Venda.
 - Institution-specific subject counting, including course-required subjects where the published APS method requires them.
-- Course matching that shows missing requirements and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
+- Course matching that shows missing requirements, checks recorded WSU/UNIVEN NSC endorsement rules, and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
 - Fourteen additional universities remain visible in the directory with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
 
 ### TVET planning
@@ -31,6 +31,7 @@ The occupational programme list is a dated source snapshot, not a guarantee that
 - Meeting a published minimum does not guarantee admission. Selection may also depend on capacity, faculty-specific rules, NBTs, portfolios, interviews or other criteria.
 - Stellenbosch and several other universities may use faculty-specific selection marks that differ from a general APS or average.
 - The result screen provides planning guidance; it is not an NSC certificate endorsement or an official admissions decision.
+- WSU general entry requires the relevant NSC diploma/bachelor endorsement and four recognised 20-credit subjects at the required level; UNIVEN degree entry also has a four-subject requirement. The course matcher checks these baseline rules for the programmes where they are recorded.
 - Confirm current requirements, application dates, fees, funding rules and campus availability on the institution's official website.
 - Learner marks are stored locally in the browser using local storage. Do not use a shared or public device to store personal results.
 
