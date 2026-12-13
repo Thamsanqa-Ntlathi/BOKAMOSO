@@ -139,7 +139,7 @@ try {
   assert.equal(foundationMatch.aps.max, 56, 'WSU Category 3 should extend the course-specific maximum by 8 points')
   assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.category, 'category3',
     'Life Orientation must be counted separately as WSU Category 3 for this programme')
-  assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.points, 5,
+  assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.points, 6,
     'Life Orientation at 70% should contribute 6 APS points under the WSU conversion table')
 
   const lowAdditionalSubjects = profile([
