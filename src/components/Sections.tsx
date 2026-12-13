@@ -172,7 +172,7 @@ export function TvetSection() {
                   <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Also listed as: {college.aliases.join(', ')}</p>
                 ) : null}
                 <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {programmes.length} DHET-listed occupational programme{programmes.length === 1 ? '' : 's'} in the 2026 register
+                  {programmes.length} DHET-listed qualification entr{programmes.length === 1 ? 'y' : 'ies'} in the 2026 register
                 </p>
                 <button
                   type="button"
@@ -194,6 +194,9 @@ export function TvetSection() {
                             <p style={{ color: 'var(--ok-ink-soft)' }}>
                               SAQA ID {programme.saqaId}
                               {programme.nqfLevel ? ` · NQF Level ${programme.nqfLevel}` : ''}
+                            </p>
+                            <p style={{ color: 'var(--ok-ink-soft)' }}>
+                              Programme number {programme.programmeCode} · Field: {programme.field}
                             </p>
                             <p style={{ color: 'var(--ok-ink-soft)' }}>
                               NSFAS allowance in DHET list: {programme.nsfasAllowances}
