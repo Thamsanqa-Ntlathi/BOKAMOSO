@@ -11,7 +11,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 - APS calculators for 12 institutions with implemented methods: UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, UFS, Rhodes, Walter Sisulu University and the University of Venda.
 - Institution-specific subject counting, including course-required subjects where the published APS method requires them.
 - Course matching that shows missing requirements, checks recorded WSU/UNIVEN NSC endorsement rules, and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
-- Fourteen additional universities remain visible in the directory with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
+- The working university programme registry contains 150 records across the 12 configured institutions; this is not a complete prospectus catalogue. Fourteen additional universities remain visible with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
 
 ### TVET planning
 - A province-filterable directory of 50 public TVET colleges.
@@ -31,6 +31,8 @@ The occupational programme list is a dated source snapshot, not a guarantee that
 - Meeting a published minimum does not guarantee admission. Selection may also depend on capacity, faculty-specific rules, NBTs, portfolios, interviews or other criteria.
 - Stellenbosch and several other universities may use faculty-specific selection marks that differ from a general APS or average.
 - The result screen provides planning guidance; it is not an NSC certificate endorsement or an official admissions decision.
+- WSU's 2027 general APS uses English and a language at the opposite NSC level, plus the best four other subjects; its programme-required subjects must be included in those four. Life Orientation is excluded from the normal six-subject calculation.
+- UNIVEN's 2027 APS uses the best seven subjects, excludes Life Orientation, and does not score a selected subject below 40%. Included marks are divided by ten.
 - WSU general entry requires the relevant NSC diploma/bachelor endorsement and four recognised 20-credit subjects at the required level; UNIVEN degree entry also has a four-subject requirement. The course matcher checks these baseline rules for the programmes where they are recorded.
 - Confirm current requirements, application dates, fees, funding rules and campus availability on the institution's official website.
 - Learner marks are stored locally in the browser using local storage. Do not use a shared or public device to store personal results.
@@ -105,4 +107,4 @@ The pull-request pipeline reports npm advisories as an informational step. This 
 
 ## Verified release checks
 
-The dependency remediation run completed successfully on 13 December 2026. Its clean install, npm audit, institutional data validation, ESLint and production build all passed. The audit reported zero vulnerabilities after applying compatible dependency updates. The pull-request CI repeats the data validation, lint and production build checks for the final branch revision.
+The dependency remediation run completed successfully on 13 December 2026. Its clean install, npm audit, institutional data validation, ESLint and production build all passed. The audit reported zero vulnerabilities after applying compatible dependency updates. The pull-request CI also runs the WSU/UNIVEN admission regression suite, data validation, lint and production build for each revision.
