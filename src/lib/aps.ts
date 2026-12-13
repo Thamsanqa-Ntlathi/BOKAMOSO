@@ -14,6 +14,10 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
+/** TUT's 2027 APS: NSC level 1 (0–29%) is excluded and earns zero points. */
+export const bandTut = (pct: number): number =>
+  pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
 /** UKZN's enhanced scale: 90%+ receives 8 points; all lower bands follow the 7-point scale. */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
@@ -598,6 +602,27 @@ export function computeAps(
       res.notes.push('UFS 2027 AP = best six academic subjects (0–29% earns zero) plus 1 point for Life Orientation at 60% or higher.')
       for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !isLO(mark.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted in the six academic subjects in this estimate' : 'Outside the six best academic subjects' })
+      }
+      return res
+    }
+
+    case 'tut': {
+      // TUT's 2027 prospectus excludes Life Orientation and all Level 1
+      // subjects (0–29%) from APS. The six best remaining subjects count.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const required = requiredSubjectGroups
+      const chosen = chooseSubjects(pool, 6, required)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: bandTut(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six TUT APS subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
+      res.notes.push('TUT 2027 counts six best eligible subjects; Life Orientation and Level 1 marks (0–29%) are excluded. Programme-specific subject minima and selection rules apply.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : m.mark < 30 ? 'NSC Level 1 (0–29%) is excluded from TUT APS' : 'Outside the six counted subjects',
+        })
       }
       return res
     }
