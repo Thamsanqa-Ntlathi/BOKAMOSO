@@ -76,6 +76,7 @@ export function computeAps(
   uni: University,
   profile: LearnerProfile,
   requiredSubjectGroups: string[][] = [],
+  bonusSubjects: string[] = [],
 ): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
@@ -222,33 +223,46 @@ export function computeAps(
     }
 
     case 'wsu': {
-      // WSU's 2027 APS Category 1 is the best Home Language and the best
-      // First Additional Language, regardless of which language is English.
-      // Category 2 is the best four remaining subjects and must include the
-      // programme's specified subjects. Life Orientation is normally excluded.
+      // WSU Category 1 is English plus one other language subject. Category 2
+      // is the best four remaining subjects, excluding LO and Category 1, and
+      // must include programme-specific subjects.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const homeLanguage = bestIn(pool, HOME_LANGUAGES)
-      const firstAdditionalLanguage = bestIn(pool, FIRST_ADDITIONAL_LANGUAGES)
-      const languageSubjects = [homeLanguage, firstAdditionalLanguage].filter((item): item is Mark => Boolean(item))
+      const english = bestIn(pool, ENGLISH)
+      const complementaryLanguages = english?.subject.endsWith('-hl')
+        ? LANGUAGES.filter((key) => key.endsWith('-fal') && !ENGLISH.includes(key))
+        : english?.subject.endsWith('-fal')
+          ? LANGUAGES.filter((key) => key.endsWith('-hl') && !ENGLISH.includes(key))
+          : LANGUAGES.filter((key) => !ENGLISH.includes(key))
+      const secondLanguage = bestIn(pool, complementaryLanguages)
+      const languageSubjects = [english, secondLanguage].filter((item): item is Mark => Boolean(item))
       const languageKeys = languageSubjects.map((item) => item.subject)
       const categoryTwoPool = pool.filter((item) => !languageKeys.includes(item.subject))
       const categoryTwoRequirements = requiredSubjectGroups.filter(
-        (group) => !group.some((key) => languageKeys.includes(key)),
+        (group) => !group.some((key) => languageKeys.includes(key)) &&
+          !group.some((key) => bonusSubjects.includes(key)),
       )
       const categoryTwo = chooseSubjects(categoryTwoPool, 4, categoryTwoRequirements)
       const chosen = [...languageSubjects, ...categoryTwo]
       for (const m of languageSubjects) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category1' })
       for (const m of categoryTwo) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category2' })
+      const categoryThree = bonusSubjects
+        .map((subject) => bestIn(marks, [subject]))
+        .filter((item): item is Mark => Boolean(item))
+      for (const m of categoryThree) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category3' })
+      if (bonusSubjects.length > 0) res.max = uni.max + (bonusSubjects.length * 8)
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      if (!homeLanguage) res.notes.push('WSU Category 1 requires a Home Language subject; enter one to complete the APS.')
-      if (!firstAdditionalLanguage) res.notes.push('WSU Category 1 requires a First Additional Language subject; enter one to complete the APS.')
-      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU subjects are entered. Add the missing language or other subject marks for a complete estimate.`)
+      if (!english) res.notes.push('WSU Category 1 requires English as one of the two counted language subjects.')
+      if (!secondLanguage) res.notes.push('WSU Category 1 requires one other language subject alongside English.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU Category 1 and 2 subjects are entered. Add the missing language or other subject marks for a complete estimate.`)
       if (categoryTwoRequirements.some((group) => !bestIn(categoryTwoPool, group))) {
         res.notes.push('One or more programme-required subjects are missing from the four Category 2 subjects.')
       }
-      res.notes.push('WSU 2027 calculation: the best Home Language and First Additional Language, plus the best four remaining subjects. Category 2 must include programme-required subjects. Life Orientation is normally excluded; some teaching programmes explicitly use it as an additional teaching subject.')
-      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from the normal WSU six-subject APS' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects' })
+      if (bonusSubjects.some((subject) => !bestIn(marks, [subject]))) {
+        res.notes.push('A programme-specific Category 3 subject has not been entered.')
+      }
+      res.notes.push('WSU 2027 calculation: English and one other language in Category 1, plus the best four remaining subjects in Category 2. Some teaching programmes add a Category 3 subject such as Life Orientation.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !categoryThree.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded unless the programme specifies it as a Category 3 subject' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six Category 1 and 2 subjects' })
       }
       return res
     }
