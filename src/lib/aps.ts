@@ -39,6 +39,8 @@ const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 const LANGUAGE_OF_INSTRUCTION = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
+const HOME_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-hl'))
+const FIRST_ADDITIONAL_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-fal'))
 
 function bestIn(pool: Mark[], keys: string[]): Mark | undefined {
   return pool.filter((m) => keys.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
@@ -220,37 +222,30 @@ export function computeAps(
     }
 
     case 'wsu': {
-      // WSU's 2027 method allocates two language subjects (English and a
-      // language at the opposite NSC level), then the best four other
-      // subjects. The four other subjects must include programme prerequisites.
+      // WSU's 2027 APS Category 1 is the best Home Language and the best
+      // First Additional Language, regardless of which language is English.
+      // Category 2 is the best four remaining subjects and must include the
+      // programme's specified subjects. Life Orientation is normally excluded.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const english = bestIn(pool, ENGLISH)
-      const complementaryLanguages = english?.subject.endsWith('-hl')
-        ? LANGUAGES.filter((key) => key.endsWith('-fal'))
-        : english?.subject.endsWith('-fal')
-          ? LANGUAGES.filter((key) => key.endsWith('-hl'))
-          : LANGUAGES.filter((key) => key.endsWith('-fal'))
-      const secondLanguage = bestIn(pool, complementaryLanguages.filter((key) => !english || key !== english.subject))
-      const languageGroups = [
-        english ? [english.subject] : ENGLISH,
-        secondLanguage ? [secondLanguage.subject] : complementaryLanguages,
-      ]
-      const languageSubjects = languageGroups.flat()
-      // If English is already a required Category 1 language, it must not
-      // consume a second Category 2 slot.
+      const homeLanguage = bestIn(pool, HOME_LANGUAGES)
+      const firstAdditionalLanguage = bestIn(pool, FIRST_ADDITIONAL_LANGUAGES)
+      const languageSubjects = [homeLanguage, firstAdditionalLanguage].filter((item): item is Mark => Boolean(item))
+      const languageKeys = languageSubjects.map((item) => item.subject)
+      const categoryTwoPool = pool.filter((item) => !languageKeys.includes(item.subject))
       const categoryTwoRequirements = requiredSubjectGroups.filter(
-        (group) => !group.some((key) => languageSubjects.includes(key)),
+        (group) => !group.some((key) => languageKeys.includes(key)),
       )
-      const chosen = chooseSubjects(pool, 6, [...languageGroups, ...categoryTwoRequirements])
+      const categoryTwo = chooseSubjects(categoryTwoPool, 4, categoryTwoRequirements)
+      const chosen = [...languageSubjects, ...categoryTwo]
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      if (!english) res.notes.push('WSU requires English as one of the two language subjects; enter an English Home Language or First Additional Language mark.')
-      if (!secondLanguage) res.notes.push('WSU requires two language subjects at different NSC levels (Home Language and First Additional Language).')
-      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
-      if (categoryTwoRequirements.some((group) => !bestIn(pool.filter((mark) => !languageSubjects.includes(mark.subject)), group))) {
-        res.notes.push('One or more programme-required subjects are missing from the four non-language APS subjects.')
+      if (!homeLanguage) res.notes.push('WSU Category 1 requires a Home Language subject; enter one to complete the APS.')
+      if (!firstAdditionalLanguage) res.notes.push('WSU Category 1 requires a First Additional Language subject; enter one to complete the APS.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU subjects are entered. Add the missing language or other subject marks for a complete estimate.`)
+      if (categoryTwoRequirements.some((group) => !bestIn(categoryTwoPool, group))) {
+        res.notes.push('One or more programme-required subjects are missing from the four Category 2 subjects.')
       }
-      res.notes.push('WSU 2027 calculation: English plus one language at the opposite NSC level, then the best four other subjects. Life Orientation is excluded except where a programme explicitly lists it as a teaching subject.')
+      res.notes.push('WSU 2027 calculation: the best Home Language and First Additional Language, plus the best four remaining subjects. Category 2 must include programme-required subjects. Life Orientation is normally excluded; some teaching programmes explicitly use it as an additional teaching subject.')
       for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from the normal WSU six-subject APS' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects' })
       }
