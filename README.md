@@ -11,7 +11,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 - APS calculators for 12 institutions with implemented methods: UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, UFS, Rhodes, Walter Sisulu University and the University of Venda.
 - Institution-specific subject counting, including course-required subjects where the published APS method requires them.
 - Course matching that shows missing requirements, checks recorded WSU/UNIVEN NSC endorsement rules, and only uses a narrow "close" label when the learner is genuinely near the listed thresholds.
-- The working university programme registry contains 150 records across the 12 configured institutions; this is not a complete prospectus catalogue. Fourteen additional universities remain visible with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
+- The working university programme registry contains 163 records across the 12 configured institutions, including 17 WSU and 29 UNIVEN programme records. This is not a complete prospectus catalogue. Fourteen additional universities remain visible with APS calculation marked as pending until their current rules are verified. Bokamoso deliberately does not invent scores for them.
 
 ### TVET planning
 - A province-filterable directory of 50 public TVET colleges.
@@ -31,9 +31,10 @@ The occupational programme list is a dated source snapshot, not a guarantee that
 - Meeting a published minimum does not guarantee admission. Selection may also depend on capacity, faculty-specific rules, NBTs, portfolios, interviews or other criteria.
 - Stellenbosch and several other universities may use faculty-specific selection marks that differ from a general APS or average.
 - The result screen provides planning guidance; it is not an NSC certificate endorsement or an official admissions decision.
-- WSU's 2027 general APS uses English and a language at the opposite NSC level, plus the best four other subjects; its programme-required subjects must be included in those four. Life Orientation is excluded from the normal six-subject calculation.
+- WSU's 2027 APS uses the best Home Language and best First Additional Language, plus the best four remaining subjects. Programme-required subjects must be included in those four. English also has a separate 30% minimum for general admission. Life Orientation is normally excluded; selected teaching programmes may add it as an extra subject.
 - UNIVEN's 2027 APS uses the best seven subjects, excludes Life Orientation, and does not score a selected subject below 40%. Included marks are divided by ten.
-- WSU general entry requires the relevant NSC diploma/bachelor endorsement and four recognised 20-credit subjects at the required level; UNIVEN degree entry also has a four-subject requirement. The course matcher checks these baseline rules for the programmes where they are recorded.
+- WSU general entry requires the relevant NSC diploma/bachelor endorsement and four recognised 20-credit subjects at the required level; UNIVEN degree entry also has a four-subject requirement and a minimum general APS of 26. The course matcher checks these baseline rules for the programmes where they are recorded.
+- WSU ICT diploma records select the correct published APS minimum for Mathematics (22) versus Mathematical Literacy (24). The working WSU catalogue includes main-stream records; several extended-curriculum variants still need separate modelling.
 - Confirm current requirements, application dates, fees, funding rules and campus availability on the institution's official website.
 - Learner marks are stored locally in the browser using local storage. Do not use a shared or public device to store personal results.
 
@@ -55,11 +56,14 @@ npm ci
 npm run dev
 ```
 
-Validate university, course and TVET registry consistency, review dependency advisories in the pull-request checks, and keep the TypeScript ESLint toolchain on a patched release:
+Validate registry consistency, exercise the admission calculations, lint the code and build the app:
 
-\`\`\`bash
+```bash
 npm run validate:data
-\`\`\`
+npm run test:admissions
+npm run lint
+npm run build
+```
 
 Create a production build:
 
