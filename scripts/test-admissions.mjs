@@ -25,6 +25,9 @@ try {
   })
 
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
+    [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
+    'UMP uses the standard seven-point achievement scale')
   assert.equal(band8(30), 2, '30% should enter the 30–39 band')
   assert.equal(band8(0), 1, '0% should enter the 0–29 band')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(bandCut),
@@ -482,6 +485,69 @@ try {
     'UL starter programme catalogue should contain the 28 prospectus-backed degree/ECP records')
   assert.equal(ulMedicine.admissionReview !== undefined, true,
     'Health programmes must disclose that the prospectus does not name the permitted additional-subject group')
+
+  const ump = UNIVERSITY_MAP.ump
+  const umpProfile = profile([
+    ['english-hl',65], ['sepedi-fal',55], ['maths',45], ['life-orientation',55],
+    ['geography',60], ['life-sciences',55], ['accounting',50],
+    ['business-studies',90],
+  ])
+  const umpAps = computeAps(ump, umpProfile)
+  assert.equal(umpAps.counted.length, 7, 'UMP counts exactly seven prescribed subjects')
+  assert.equal(umpAps.counted.find((item) => item.subject === 'life-orientation')?.points, 2,
+    'UMP halves the normal NSC band points for Life Orientation')
+  assert.equal(umpAps.total, 27,
+    'UMP test profile should total English 5, second language 4, Maths 3, LO 2 and best three electives 13')
+  assert.equal(umpAps.max, 45.5, 'UMP maximum is six full-value subject scores plus half-value LO')
+  assert.ok(umpAps.counted.some((item) => item.subject === 'geography') &&
+    umpAps.counted.some((item) => item.subject === 'life-sciences') &&
+    umpAps.counted.some((item) => item.subject === 'accounting'),
+    'UMP should select the best three electives after the four compulsory subjects')
+  const umpBEd = COURSES.find((course) => course.id === 'ump-bed-foundation-phase')
+  const umpDiploma = COURSES.find((course) => course.id === 'ump-diploma-ict-applications-development')
+  const umpForestry = COURSES.find((course) => course.id === 'ump-bsc-forestry')
+  const umpEnvironment = COURSES.find((course) => course.id === 'ump-bsc-environmental-sciences')
+  const umpBAdmin = COURSES.find((course) => course.id === 'ump-badmin')
+  assert.ok(umpBEd && umpDiploma && umpForestry && umpEnvironment && umpBAdmin,
+    'UMP BEd, ICT, Forestry, Environmental Science and BAdmin routes must be recorded')
+  assert.equal(evaluateCourse(umpBEd, ump, umpProfile).status, 'qualify',
+    'UMP BEd with Mathematics, APS 26+, two languages, LO and three Level 4 electives should qualify')
+  const umpMathLitBEdProfile = profile([
+    ['english-hl',70], ['sepedi-fal',60], ['maths-lit',55], ['life-orientation',60],
+    ['geography',55], ['life-sciences',55], ['accounting',55],
+  ])
+  const umpMathLitBEd = evaluateCourse(umpBEd, ump, umpMathLitBEdProfile)
+  assert.equal(umpMathLitBEd.requiredAps, 27, 'UMP BEd Maths Literacy route requires APS 27')
+  assert.equal(umpMathLitBEd.status, 'qualify', 'UMP BEd accepts Maths Literacy at Level 4 with its higher APS threshold')
+  const umpForestryProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['maths',60], ['life-orientation',60],
+    ['physical-sciences',55], ['life-sciences',60], ['geography',55], ['accounting',50],
+  ])
+  assert.equal(evaluateCourse(umpForestry, ump, umpForestryProfile).status, 'qualify',
+    'UMP Forestry should require Maths, Physical Sciences and two listed science/geography subjects')
+  const umpEnvProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['maths-lit',70], ['life-orientation',50],
+    ['geography',60], ['life-sciences',50], ['accounting',55],
+  ])
+  assert.equal(evaluateCourse(umpEnvironment, ump, umpEnvProfile).status, 'qualify',
+    'UMP Environmental Sciences should accept Maths Literacy at Level 6 and require Geography plus Life or Physical Sciences')
+  const umpBAdminProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['maths',35], ['life-orientation',60],
+    ['geography',55], ['life-sciences',50], ['accounting',55],
+  ])
+  assert.equal(evaluateCourse(umpBAdmin, ump, umpBAdminProfile).status, 'qualify',
+    'UMP BAdmin should accept Mathematics Level 2 with English and second language Level 4')
+  const umpTechMathProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['tech-maths',45], ['life-orientation',50],
+    ['information-technology',70], ['geography',50], ['accounting',50],
+  ])
+  const umpDiplomaTechMath = evaluateCourse(umpDiploma, ump, umpTechMathProfile)
+  assert.equal(umpDiplomaTechMath.status, 'review',
+    'UMP ICT Technical Mathematics alternative should require confirmation against the general compulsory APS maths rule')
+  assert.ok(umpDiplomaTechMath.aps.reviewNotes?.some((note) => note.includes('Technical Mathematics')),
+    'UMP technical-maths ambiguity should be explained in the result')
+  assert.equal(COURSES.filter((course) => course.uni === 'ump').length, 5,
+    'UMP starter catalogue should contain five undergraduate programme records')
 
   const cut = UNIVERSITY_MAP.cut
   const cutAps = computeAps(cut, profile([

@@ -276,6 +276,50 @@ export function computeAps(
       return res
     }
 
+    case 'ump': {
+      // UMP's NSC calculation uses seven prescribed subjects: English,
+      // another recognised language, Mathematics or Maths Literacy, LO,
+      // and the best three other subjects. The BEd page states LO's band
+      // points are divided by two. Programme-required subjects occupy
+      // elective slots when they are not already in a compulsory slot.
+      const pool = sortedByMark.filter((m) => !isAP(m.subject))
+      const otherLanguages = LANGUAGES.filter((key) => !ENGLISH.includes(key))
+      const technicalMathRoute = requiredSubjectGroups.some((group) => group.includes('tech-maths'))
+      const mathsGroup = technicalMathRoute ? [...MATHS_ANY, 'tech-maths'] : MATHS_ANY
+      const core = chooseSubjects(pool, 4, [ENGLISH, otherLanguages, mathsGroup, ['life-orientation']])
+      const electiveRequirements = requiredSubjectGroups.filter(
+        (group) => !core.some((item) => group.includes(item.subject)),
+      )
+      const electivePool = pool.filter((item) => !core.some((chosen) => chosen.subject === item.subject))
+      const electives = chooseSubjects(electivePool, 3, electiveRequirements)
+      const chosen = [...core, ...electives]
+      for (const m of chosen) {
+        const points = m.subject === 'life-orientation' ? band7(m.mark) / 2 : band7(m.mark)
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (!bestIn(pool, ENGLISH)) res.notes.push('UMP requires English as one of the two prescribed language subjects.')
+      if (!bestIn(pool.filter((item) => !ENGLISH.includes(item.subject)), otherLanguages)) {
+        res.notes.push('UMP requires a second recognised language alongside English.')
+      }
+      if (!bestIn(pool, mathsGroup)) res.notes.push('UMP requires Mathematics or Mathematical Literacy as a prescribed subject.')
+      if (!bestIn(pool, ['life-orientation'])) res.notes.push('UMP includes Life Orientation in its seven-subject APS; enter your LO mark.')
+      if (core.length < 4) res.notes.push(`Only ${core.length} of UMP's four compulsory subject slots are filled.`)
+      if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of UMP's seven prescribed subjects are entered. Add the remaining subject marks for a complete APS estimate.`)
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; the course-specific UMP APS may be incomplete.')
+      }
+      if (technicalMathRoute && !bestIn(pool, MATHS_ANY) && bestIn(pool, ['tech-maths'])) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('The Diploma in ICT page accepts Technical Mathematics, while UMP’s general Almanac describes the compulsory APS subject as Mathematics or Mathematical Literacy. Bokamoso uses Technical Mathematics in that slot for this programme only; confirm the equivalence with UMP admissions.')
+      }
+      res.notes.push('UMP counts two languages (one English), Mathematics or Mathematical Literacy, Life Orientation and the best three other eligible subjects. Life Orientation contributes half of its normal NSC band points.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subjects are not included in this UMP seven-subject estimate' : 'Outside the seven prescribed UMP subjects' })
+      }
+      return res
+    }
+
     case 'univen': {
       // UNIVEN chooses the best seven entered school subjects. Life Orientation
       // is excluded, and any selected subject below 40% contributes no points.

@@ -37,6 +37,16 @@ const ujNursingMaths = {
   label: 'Mathematics or Mathematical Literacy',
   minimumBySubject: { maths: 50, 'maths-lit': 50 },
 }
+const UMP_OTHER_LANGUAGES = SUBJECTS
+  .filter((subject) => (subject.key.endsWith('-hl') || subject.key.endsWith('-fal')) && !ENGLISH.includes(subject.key))
+  .map((subject) => subject.key)
+const UMP_ELECTIVES = SUBJECTS
+  .filter((subject) =>
+    !subject.key.endsWith('-hl') &&
+    !subject.key.endsWith('-fal') &&
+    !['maths', 'maths-lit', 'tech-maths', 'life-orientation'].includes(subject.key),
+  )
+  .map((subject) => subject.key)
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -2779,5 +2789,105 @@ COURSES.push({
     ],
     careers: ['Network technician', 'Network administrator', 'Systems analyst', 'IT infrastructure specialist'],
     note: 'CUT Calendar 2026 and the current programme page: the ECP selection range is APS 22–26, with Mathematics or Information Technology/Computer Studies at 40%, or Mathematical Literacy at 60%. CUT’s general 22–26 selection-test rule requires 50% in Life Orientation. English 50%, diploma endorsement and selection apply.',
+  },
+)
+
+
+// ─── UMP (2026 official programme pages and University Almanac) ──────────────
+COURSES.push(
+  {
+    id: 'ump-bed-foundation-phase',
+    uni: 'ump',
+    name: 'Bachelor of Education in Foundation Phase Teaching',
+    faculty: 'Faculty of Education',
+    minAps: 26,
+    minApsBySubject: { maths: 26, 'maths-lit': 27 },
+    nscEndorsement: 'bachelor',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching',
+    requirements: [
+      { anyOf: ENGLISH, min: 60, label: 'Language of teaching and learning' },
+      { anyOf: UMP_OTHER_LANGUAGES, min: 50, label: 'Other recognised language', distinctFromPrevious: true },
+      { anyOf: ['maths', 'maths-lit'], min: 40, label: 'Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'maths-lit': 50 }, distinctFromPrevious: true },
+      { anyOf: ['life-orientation'], min: 50, label: 'Life Orientation', distinctFromPrevious: true },
+      { anyOf: UMP_ELECTIVES, min: 50, minSubjects: 3, label: 'Three other subjects at Level 4 or higher', distinctFromPrevious: true },
+    ],
+    careers: ['Foundation Phase teacher', 'Early childhood educator', 'Learning support teacher', 'Education specialist'],
+    note: 'UMP lists APS 26 with Mathematics or 27 with Mathematical Literacy. The published table requires a language of teaching and learning at Level 5, another recognised language at Level 4, Mathematics at Level 3 or Maths Literacy at Level 4, Life Orientation at Level 4, and three other subjects at Level 4. Formal selection and available places may apply.',
+  },
+  {
+    id: 'ump-diploma-ict-applications-development',
+    uni: 'ump',
+    name: 'Diploma in Information and Communication Technology in Applications Development',
+    faculty: 'Faculty of Agriculture, Health and Natural Sciences',
+    minAps: 24,
+    nscEndorsement: 'diploma',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.ump.ac.za/getdoc/9e2d5183-6eb6-414e-b8c0-ec6ad78de465/Diploma-in-Information-and-Communication-Technolog.aspx',
+    requirements: [
+      { anyOf: ['english-hl'], min: 50, label: 'English Home Language' },
+      {
+        anyOf: ['maths', 'tech-maths', 'maths-lit'],
+        min: 40,
+        label: 'Mathematics or Technical Mathematics at 40%, or Mathematical Literacy at 70%',
+        minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 70 },
+      },
+      { anyOf: UMP_OTHER_LANGUAGES, min: 0, label: 'One additional language', distinctFromPrevious: true },
+    ],
+    careers: ['Application developer', 'Software developer', 'Mobile app developer', 'Web developer', 'Systems analyst'],
+    note: 'UMP publishes APS 24, English Home Language at 50%, Mathematics or Technical Mathematics at 40% or Mathematical Literacy at 70%, plus one additional language and four other modules. The diploma NSC endorsement also applies. Technical Mathematics as the UMP compulsory APS maths slot is flagged for institutional confirmation.',
+  },
+  {
+    id: 'ump-bsc-forestry',
+    uni: 'ump',
+    name: 'Bachelor of Science in Forestry',
+    faculty: 'Faculty of Agriculture and Natural Sciences',
+    minAps: 30,
+    nscEndorsement: 'bachelor',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture-and-Natural-Sciences/School-of-Agricultural-Sciences/Bachelor-of-Science-in-Forestry',
+    requirements: [
+      { anyOf: ENGLISH, min: 50, label: 'English' },
+      { anyOf: ['maths'], min: 50, label: 'Mathematics' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+      { anyOf: ['life-sciences', 'agricultural-sciences', 'geography'], min: 50, minSubjects: 2, label: 'Two of Life Sciences, Agricultural Sciences or Geography', distinctFromPrevious: true },
+    ],
+    careers: ['Forestry scientist', 'Forest ecologist', 'Forest manager', 'Natural resources specialist', 'GIS and remote-sensing technician'],
+    note: 'UMP requires a Bachelor pass, APS 30, English Level 4, Mathematics Level 4, Physical Sciences Level 4, and two of Life Sciences, Agricultural Sciences or Geography at Level 4.',
+  },
+  {
+    id: 'ump-bsc-environmental-sciences',
+    uni: 'ump',
+    name: 'Bachelor of Science in Environmental Sciences',
+    faculty: 'Faculty of Agriculture and Natural Sciences',
+    minAps: 30,
+    nscEndorsement: 'bachelor',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture-and-Natural-Sciences/School-of-Biology-and-Environmental-Sciences/Bachelor-of-Science-in-Environmental-Science.aspx',
+    requirements: [
+      { anyOf: ENGLISH, min: 50, label: 'English' },
+      { anyOf: ['maths', 'maths-lit'], min: 50, label: 'Mathematics or Mathematical Literacy', minimumBySubject: { maths: 50, 'maths-lit': 70 } },
+      { anyOf: ['geography'], min: 50, label: 'Geography' },
+      { anyOf: ['life-sciences', 'physical-sciences'], min: 50, label: 'Life Sciences or Physical Sciences', distinctFromPrevious: true },
+    ],
+    careers: ['Environmental scientist', 'Environmental consultant', 'Conservation specialist', 'Water resource analyst', 'GIS technician'],
+    note: 'UMP requires APS 30, English Level 4, Mathematics Level 4 or Mathematical Literacy Level 6, Geography Level 4, and either Life Sciences or Physical Sciences at Level 4.',
+  },
+  {
+    id: 'ump-badmin',
+    uni: 'ump',
+    name: 'Bachelor of Administration',
+    faculty: 'Faculty of Economics, Development and Business Sciences',
+    minAps: 32,
+    nscEndorsement: 'bachelor',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Economics%2C-Development-and-Business-Sci/School-of-Development-Studies/Bachelor-of-Administration-%28BADMIN%29',
+    requirements: [
+      { anyOf: ENGLISH, min: 50, label: 'English (Home or First Additional Language)' },
+      { anyOf: UMP_OTHER_LANGUAGES, min: 50, label: 'Second recognised language', distinctFromPrevious: true },
+      { anyOf: ['maths', 'maths-lit'], min: 30, label: 'Mathematics at Level 2 or Mathematical Literacy at Level 3', minimumBySubject: { maths: 30, 'maths-lit': 40 } },
+    ],
+    careers: ['Public administrator', 'Local government officer', 'Human resources officer', 'Policy analyst', 'Public-sector manager'],
+    note: 'UMP publishes APS 32, Mathematics Level 2 or Mathematical Literacy Level 3, English Level 4, and a second language at Level 4. Students who want Economics as an elective need Mathematics Level 4.',
   },
 )
