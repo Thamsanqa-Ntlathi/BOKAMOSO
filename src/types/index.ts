@@ -51,6 +51,13 @@ export interface Course {
   faculty: string
   /** Minimum APS in that university's own scale */
   minAps: number
+  /** Some programmes publish a different APS minimum for an alternative subject route, e.g. Mathematics vs Mathematical Literacy. */
+  minApsBySubject?: Record<string, number>
+  /** Official programme identifiers and source metadata, when published. */
+  programmeCode?: string
+  saqaId?: string
+  campuses?: string[]
+  sourceYear?: number
   requirements: SubjectRequirement[]
   careers: string[]
   note?: string
@@ -87,6 +94,8 @@ export interface CourseMatch {
   gaps: string[]
   /** How many APS points short (in that uni's scale), 0 if met */
   apsShort: number
+  /** APS threshold for the route selected from the learner's entered subject marks. */
+  requiredAps: number
 }
 
 export interface ChatMessage {
