@@ -609,7 +609,7 @@ export function computeAps(
     case 'tut': {
       // TUT's 2027 prospectus excludes Life Orientation and all Level 1
       // subjects (0–29%) from APS. The six best remaining subjects count.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
       const required = requiredSubjectGroups
       const chosen = chooseSubjects(pool, 6, required)
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: bandTut(m.mark) })
