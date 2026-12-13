@@ -1521,7 +1521,19 @@ COURSES.push(
     requirements: [
       eng(50),
       {
-        anyOf: SUBJECTS.filter((subject) => subject.key !== 'life-orientation' && !ENGLISH.includes(subject.key)).map((subject) => subject.key),
+        anyOf: [
+          'afrikaans-hl', 'afrikaans-fal',
+          'isizulu-hl', 'isizulu-fal', 'isixhosa-hl', 'isixhosa-fal',
+          'sesotho-hl', 'sesotho-fal', 'sepedi-hl', 'sepedi-fal',
+          'setswana-hl', 'setswana-fal', 'siswati-hl', 'siswati-fal',
+          'tshivenda-hl', 'tshivenda-fal', 'isindebele-hl', 'isindebele-fal',
+          'xitsonga-hl', 'xitsonga-fal',
+          'maths', 'maths-lit', 'tech-maths', 'physical-sciences', 'tech-sciences',
+          'life-sciences', 'agricultural-sciences', 'accounting', 'business-studies',
+          'economics', 'geography', 'history', 'tourism', 'cat', 'it', 'egd',
+          'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
+          'civil-tech', 'mechanical-tech', 'electrical-tech',
+        ],
         min: 40,
         minSubjects: 3,
         label: 'At least three additional subjects at 40% or higher',
