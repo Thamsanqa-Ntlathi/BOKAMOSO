@@ -524,7 +524,7 @@ try {
   ])).status, 'miss',
     'CUT engineering must not accept Mathematical Literacy in place of Mathematics')
   const cutEnglishDiscretion = evaluateCourse(cutEngineering, cut, profile([
-    ['english-hl',45], ['maths',80], ['physical-sciences',70],
+    ['english-hl',45], ['maths',90], ['physical-sciences',70],
     ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',70],
   ]))
   assert.equal(cutEnglishDiscretion.status, 'review',
