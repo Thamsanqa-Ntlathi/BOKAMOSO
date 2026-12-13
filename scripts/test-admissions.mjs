@@ -878,7 +878,40 @@ try {
   assert.equal(COURSES.filter((course) => course.uni === 'nmu').length, 8,
     'NMU should include eight source-linked 2027 NSC programme routes')
 
-  console.log('Admission checks passed: NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+  const unisa = UNIVERSITY_MAP.unisa
+  assert.ok(unisa && unisa.method === 'unisa' && unisa.max === 42,
+    'UNISA should have its own verified six-subject, 42-point method')
+  const unisaProfile = profile([
+    ['english-fal', 82],
+    ['maths', 73],
+    ['physical-sciences', 64],
+    ['life-sciences', 59],
+    ['history', 45],
+    ['geography', 35],
+    ['accounting', 25],
+    ['life-orientation', 99],
+  ])
+  const unisaAps = computeAps(unisa, unisaProfile)
+  assert.equal(unisaAps.total, 27,
+    'UNISA should add the six highest eligible 1–7 bands (7+6+5+4+3+2)')
+  assert.equal(unisaAps.counted.length, 6,
+    'UNISA should count exactly six recognised 20-credit subjects')
+  assert.ok(!unisaAps.counted.some((item) => item.subject === 'life-orientation'),
+    'UNISA must exclude 10-credit Life Orientation')
+  assert.ok(unisaAps.excluded.some((item) => item.subject === 'accounting'),
+    'UNISA should leave a seventh eligible subject outside the six-subject total')
+  assert.equal(computeAps(unisa, profile([
+    ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 50], ['history', 40], ['geography', 30],
+  ])).total, 27,
+    'UNISA must award the published 1–7 bands including 30–39%=2')
+  const unisaRequired = computeAps(unisa, unisaProfile, [['accounting']])
+  assert.ok(unisaRequired.counted.some((item) => item.subject === 'accounting'),
+    'A qualification-required subject must be included in UNISA’s six where the course rules require it')
+  assert.ok(unisaRequired.notes.some((note) => note.includes('six highest recognised 20-credit subjects')),
+    'UNISA result must explain the official six-subject method')
+
+  console.log('Admission checks passed: UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }
