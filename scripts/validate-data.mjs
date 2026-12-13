@@ -123,7 +123,6 @@ const courseRows = courseObjects.map((object) => ({
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
   apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
-  apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
   minApsBySubject: getProperty(object, 'minApsBySubject', courseSource),
   apsMethod: stringValue(getProperty(object, 'apsMethod', courseSource)),
 }))
