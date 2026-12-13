@@ -145,7 +145,7 @@ export function evaluateCourse(
     // two slots in a multi-subject requirement.
     const bySubject = new Map<string, number>()
     for (const item of profile.subjects) {
-      if (!req.anyOf.includes(item.subject) || typeof item.mark !== 'number' || !Number.isFinite(item.mark)) continue
+      if (!req.anyOf.includes(item.subject) || typeof item.mark !== 'number' || !Number.isFinite(item.mark) || item.mark < 0 || item.mark > 100) continue
       const previous = bySubject.get(item.subject)
       if (previous === undefined || item.mark > previous) bySubject.set(item.subject, item.mark)
     }
