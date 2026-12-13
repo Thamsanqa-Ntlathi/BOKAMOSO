@@ -20,7 +20,7 @@ const hasEnteredMark = (profile: LearnerProfile, subjects: string[]): boolean =>
 
 function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsResult): string[] {
   if (uni.method === 'pending') return []
-  const expected = uni.method === 'wits' || uni.method === 'uwc' ? 7 : 6
+  const expected = uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' ? 7 : 6
   const gaps: string[] = []
   const completedCount = uni.method === 'ufs'
     ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
@@ -28,6 +28,10 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
 
   if (completedCount < expected) {
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
+  }
+  if (uni.method === 'wsu') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('WSU requires English as one of the two language subjects in its six-subject calculation.')
+    if (!hasEnteredMark(profile, LANGUAGES.filter((key) => !ENGLISH.includes(key)))) gaps.push('WSU requires a second language subject in its six-subject calculation.')
   }
   if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
     gaps.push('UFS adds 1 AP point for Life Orientation at 60% or higher; enter your LO mark to complete the estimate.')
@@ -86,7 +90,10 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile, course.requirements.map((req) => req.anyOf))
+  const apsSubjectGroups = course.requirements.flatMap((req) =>
+    Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf),
+  )
+  const result = aps ?? computeAps(uni, profile, apsSubjectGroups)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
   const apsIncomplete = gaps.length > 0
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
@@ -98,25 +105,37 @@ export function evaluateCourse(
   let missedSubjects = 0
   let nearSubjectGaps = 0
   for (const req of course.requirements) {
-    const candidates = profile.subjects
-      .filter((subject) => req.anyOf.includes(subject.subject) && typeof subject.mark === 'number')
-      .sort((a, b) => {
-        const aMark = Number(a.mark)
-        const bMark = Number(b.mark)
-        const aMinimum = req.minimumBySubject?.[a.subject] ?? req.min
-        const bMinimum = req.minimumBySubject?.[b.subject] ?? req.min
-        return (bMark - bMinimum) - (aMark - aMinimum)
-      })
-    const best = candidates[0]
-    const requiredMark = best ? (req.minimumBySubject?.[best.subject] ?? req.min) : req.min
+    const requiredCount = Math.max(1, req.minSubjects ?? 1)
+    // Collapse duplicate subject entries so one school subject can never fill
+    // two slots in a multi-subject requirement.
+    const bySubject = new Map<string, number>()
+    for (const item of profile.subjects) {
+      if (!req.anyOf.includes(item.subject) || typeof item.mark !== 'number' || !Number.isFinite(item.mark)) continue
+      const previous = bySubject.get(item.subject)
+      if (previous === undefined || item.mark > previous) bySubject.set(item.subject, item.mark)
+    }
+    const candidates = [...bySubject.entries()]
+      .map(([subject, mark]) => ({ subject, mark, minimum: req.minimumBySubject?.[subject] ?? req.min }))
+      .sort((a, b) => (b.mark - b.minimum) - (a.mark - a.minimum))
+    const passing = candidates.filter((item) => item.mark >= item.minimum)
+    const missingCount = Math.max(0, requiredCount - passing.length)
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
-    if (!best || typeof best.mark !== 'number') {
-      missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}% or the listed alternative)`)
-    } else if (best.mark < requiredMark) {
-      missedSubjects += 1
-      if (requiredMark - best.mark <= 10) nearSubjectGaps += 1
-      gaps.push(`${label}: ${best.mark}% vs ${requiredMark}% needed`)
+    if (missingCount > 0) {
+      missedSubjects += missingCount
+      const nearMisses = candidates
+        .filter((item) => item.mark < item.minimum && item.minimum - item.mark <= 10)
+        .slice(0, missingCount)
+      nearSubjectGaps += nearMisses.length
+      if (requiredCount === 1) {
+        const best = candidates[0]
+        if (!best) {
+          gaps.push(`${label}: subject not entered (needs ${req.min}% or the listed alternative)`)
+        } else {
+          gaps.push(`${label}: ${best.mark}% vs ${best.minimum}% needed`)
+        }
+      } else {
+        gaps.push(`${label}: ${passing.length} of ${requiredCount} required subjects currently meet the minimum.`)
+      }
     }
   }
 
