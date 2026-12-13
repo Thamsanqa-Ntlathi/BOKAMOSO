@@ -926,6 +926,20 @@ try {
     ['accounting', 80], ['life-orientation', 99],
   ])).total, 27,
     'TUT must give zero for 0–29%, then count the six best remaining subjects')
+  const tutSixEnteredOneLevelOne = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
+    tut,
+    profile([
+      ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+      ['life-sciences', 60], ['geography', 60], ['history', 29],
+      ['life-orientation', 80],
+    ]),
+  )
+  assert.ok(!tutSixEnteredOneLevelOne.gaps.some((gap) => gap.includes('APS incomplete')),
+    'TUT should validate six NSC subject entries separately from its exclusion of Level 1 marks in the APS')
+  assert.equal(tutSixEnteredOneLevelOne.aps.counted.length, 5,
+    'TUT should exclude a Level 1 mark from the APS while still recognising six entered NSC subjects')
+
   const tutLevelOne = computeAps(tut, profile([
     ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
     ['life-sciences', 60], ['history', 50], ['geography', 29],
