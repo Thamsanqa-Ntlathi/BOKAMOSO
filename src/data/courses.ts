@@ -93,12 +93,6 @@ const VUT_OTHER_SUBJECTS = [
   'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
   'civil-tech', 'mechanical-tech', 'electrical-tech',
 ]
-const vutMaths = (maths: number, mathsLit: number) => ({
-  anyOf: ['maths', 'tech-maths', 'maths-lit'],
-  min: Math.min(maths, mathsLit),
-  label: 'Mathematics / Technical Mathematics or Mathematical Literacy',
-  minimumBySubject: { maths, 'tech-maths': maths, 'maths-lit': mathsLit },
-})
 const vutPureMaths = (min: number) => ({ anyOf: ['maths'], min, label: 'Mathematics' })
 const vutMathsOrTech = (min: number) => ({ anyOf: ['maths', 'tech-maths'], min, label: 'Mathematics or Technical Mathematics' })
 const vutOther = (min: number, label = 'One other subject', count = 1) => ({
