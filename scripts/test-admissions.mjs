@@ -1391,6 +1391,23 @@ try {
   assert.ok(ulTips.text.startsWith('UL:'),
     'Short university acronyms must match as whole words and not inside another university name')
 
+  const unizulu = UNIVERSITY_MAP.uzulu
+  assert.equal(unizulu.method, 'pending',
+    'UNIZULU must remain unscored while the 2026 faculty handbooks show differing NSC scoring methods')
+  assert.ok(unizulu.methodNote.includes('8-point') && unizulu.methodNote.includes('1–7'),
+    'UNIZULU directory warning must explain the cross-faculty conversion conflict')
+  assert.equal(COURSES.filter((course) => course.uni === 'uzulu').length, 0,
+    '2026 UNIZULU faculty programme tables must not be presented as confirmed 2027 entry requirements')
+  const unizuluAps = computeAps(unizulu, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+    ['physical-sciences', 100], ['life-sciences', 100], ['accounting', 100],
+    ['geography', 100], ['life-orientation', 100],
+  ]))
+  assert.equal(unizuluAps.total, 0, 'No learner APS total may be calculated for UNIZULU while its common method is pending')
+  assert.equal(unizuluAps.max, 0, 'UNIZULU must not advertise a provisional maximum from one faculty handbook')
+  assert.ok(unizuluAps.notes.some((note) => note.includes('has not yet been verified')),
+    'UNIZULU results must explain why no score is displayed')
+
   const dut = UNIVERSITY_MAP.dut
   const dutCourses = COURSES.filter((course) => course.uni === 'dut')
   assert.equal(dut.method, 'pending',
@@ -1432,7 +1449,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: TUT 47 routes; DUT 15 faculty leads remain unscored with faculty-specific 2027 deadlines; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: TUT 47 routes; DUT 15 faculty leads remain unscored with faculty-specific 2027 deadlines; UNIZULU's cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
