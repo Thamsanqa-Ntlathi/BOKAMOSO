@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "validate:data": "node scripts/validate-data.mjs",
     "test:admissions": "node scripts/test-admissions.mjs",
-    "test:service-worker": "node scripts/test-service-worker.mjs"
+    "test:service-worker": "node scripts/test-service-worker.mjs",
+    "test:tvet-directory": "node scripts/test-tvet-directory.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
