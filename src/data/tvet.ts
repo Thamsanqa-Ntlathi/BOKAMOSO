@@ -549,6 +549,33 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("swgc-nated-popular-music", "South West Gauteng TVET College", "Popular Music (Composition, Performance and Studio Work)", "NATED / Report 191", "NATED N4–N6", "https://www.swgc.co.za/report-191-nated-n1-n6/"),
   collegeOffering("swgc-nated-clothing-production", "South West Gauteng TVET College", "Clothing Production", "NATED / Report 191", "NATED N4–N6", "https://www.swgc.co.za/report-191-nated-n1-n6/"),
   collegeOffering("swgc-nated-tourism", "South West Gauteng TVET College", "Tourism", "NATED / Report 191", "NATED N4–N6", "https://www.swgc.co.za/report-191-nated-n1-n6/"),
+  // Coastal KZN TVET College — programme families transcribed from the
+  // college's official NC(V), NATED and individual course pages.
+  collegeOffering("coastal-ncv-finance-economics-accounting", "Coastal KZN TVET College", "Finance, Economics and Accounting", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_finance.html"),
+  collegeOffering("coastal-ncv-marketing", "Coastal KZN TVET College", "Marketing", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_marketing.html"),
+  collegeOffering("coastal-ncv-management", "Coastal KZN TVET College", "Management", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_management.html", "Durban Campus"),
+  collegeOffering("coastal-ncv-office-administration", "Coastal KZN TVET College", "Office Administration", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_office.html", "As-Salaam, Umlazi-BB, Appelsbosch and Ubuhle-Bogu Campuses"),
+  collegeOffering("coastal-ncv-it-computer-science", "Coastal KZN TVET College", "Information Technology and Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_it.html", "Durban Campus"),
+  collegeOffering("coastal-ncv-civil-engineering-building-construction", "Coastal KZN TVET College", "Civil Engineering and Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_civil.html", "Appelsbosch and Umlazi-V Campuses"),
+  collegeOffering("coastal-ncv-electrical-infrastructure", "Coastal KZN TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_electrical.html", "As-Salaam, Appelsbosch and Swinton Campuses"),
+  collegeOffering("coastal-ncv-engineering-related-design", "Coastal KZN TVET College", "Engineering and Related Design (Automotive, Fabrication, Fitting and Turning)", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_engineering_related.html"),
+  collegeOffering("coastal-ncv-education-development", "Coastal KZN TVET College", "Education and Development", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_education.html"),
+  collegeOffering("coastal-ncv-hospitality", "Coastal KZN TVET College", "Hospitality", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_hospitality.html", "Appelsbosch, Swinton and Umbumbulu Campuses"),
+  collegeOffering("coastal-ncv-primary-agriculture", "Coastal KZN TVET College", "Primary Agriculture", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_agriculture.html"),
+  collegeOffering("coastal-ncv-tourism", "Coastal KZN TVET College", "Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.coastalkzn.co.za/ncv_tourism.html"),
+  collegeOffering("coastal-nated-financial-management", "Coastal KZN TVET College", "Financial Management", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_financial.html"),
+  collegeOffering("coastal-nated-farming-management", "Coastal KZN TVET College", "Farming Management", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/programmes_nated.html"),
+  collegeOffering("coastal-nated-management-assistant", "Coastal KZN TVET College", "Management Assistant", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_management.html", "Umlazi BB Campus"),
+  collegeOffering("coastal-nated-marketing-management", "Coastal KZN TVET College", "Marketing Management", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_marketing.html", "Umlazi BB Campus"),
+  collegeOffering("coastal-nated-public-management", "Coastal KZN TVET College", "Public Management", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_public.html", "Appelsbosch, Umbumbulu and As-Salaam Campuses"),
+  collegeOffering("coastal-nated-tourism", "Coastal KZN TVET College", "Tourism", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_tourism.html"),
+  collegeOffering("coastal-nated-civil-engineering-n1-n3", "Coastal KZN TVET College", "Civil Engineering", "NATED / Report 191", "NATED N1–N3", "https://www.coastalkzn.co.za/nated_civil.html", "Swinton and Umlazi-V Campuses"),
+  collegeOffering("coastal-nated-civil-engineering-n4-n6", "Coastal KZN TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_civil.html", "Umlazi-V Campus"),
+  collegeOffering("coastal-nated-electrical-engineering-n1-n3", "Coastal KZN TVET College", "Electrical Engineering", "NATED / Report 191", "NATED N1–N3", "https://www.coastalkzn.co.za/nated_electrical.html", "Appelsbosch, Durban, Swinton and Umlazi-V Campuses"),
+  collegeOffering("coastal-nated-electrical-engineering-n4-n6", "Coastal KZN TVET College", "Electrical Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_electrical.html", "Appelsbosch, Durban, Swinton and Umlazi-V Campuses"),
+  collegeOffering("coastal-nated-mechanical-engineering-n1-n3", "Coastal KZN TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N1–N3", "https://www.coastalkzn.co.za/nated_mechanical.html", "Durban, Swinton and Umlazi-V Campuses"),
+  collegeOffering("coastal-nated-mechanical-engineering-n4-n6", "Coastal KZN TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.coastalkzn.co.za/nated_mechanical.html", "Durban and Swinton Campuses"),
+  collegeOffering("coastal-nated-mddop", "Coastal KZN TVET College", "Multi Disciplinary Drawing Office Practice / Draughting", "NATED / Report 191", "NATED N1–N6", "https://www.coastalkzn.co.za/nated_mddop.html"),
 ]
 
 function canonicalCollegeName(collegeName: string): string {
