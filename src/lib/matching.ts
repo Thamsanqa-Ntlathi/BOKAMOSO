@@ -43,6 +43,7 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
         ).map((item) => item.subject)).size
       : uni.method === 'tut'
         ? new Set(profile.subjects.filter((item) =>
+            item.subject !== 'life-orientation' &&
             !item.subject.startsWith('ap-') &&
             typeof item.mark === 'number' &&
             Number.isFinite(item.mark) &&
