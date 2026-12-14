@@ -1147,7 +1147,43 @@ try {
   assert.deepEqual(tutAccounting.campuses, ['Ga-Rankuwa', 'Mbombela', 'Polokwane'],
     'TUT Accounting must record its listed Mbombela and Polokwane campuses')
 
-  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes, UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+  const ufh = UNIVERSITY_MAP.ufh
+  const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
+  assert.equal(ufhCourses.length, 31,
+    'UFH should expose 31 source-linked 2027 programme routes as research leads')
+  assert.ok(ufhCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl?.includes('Study-Guide-2027.pdf') &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.saqaId) &&
+    Boolean(course.admissionReview),
+  ), 'Every UFH research lead must carry its 2027 official source, qualification code, SAQA ID and scoring-conflict warning')
+  const ufhNursing = COURSES.find((course) => course.id === 'ufh-bachelor-nursing')
+  assert.ok(ufhNursing && ufhNursing.minAps === 28 && ufhNursing.minApsBySubject?.['maths-lit'] === 29,
+    'UFH Nursing must preserve the published APS 28 / APS 29 Mathematical Literacy threshold')
+  const ufhNursingLead = evaluateCourse(ufhNursing, ufh, profile([
+    ['english-fal', 95], ['maths', 95], ['physical-sciences', 95],
+    ['life-sciences', 95], ['accounting', 95], ['geography', 95],
+    ['life-orientation', 95],
+  ]))
+  assert.equal(ufhNursingLead.status, 'review',
+    'UFH programme entries must remain review-only even when entered marks are very high')
+  assert.equal(ufhNursingLead.aps.total, 0,
+    'UFH must not calculate a placeholder APS while the 2027 scoring conversion is unresolved')
+  assert.equal(ufhNursingLead.apsShort, 0,
+    'A pending UFH score must not be represented as zero points short or below the programme threshold')
+  assert.ok(ufhNursingLead.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+    'UFH review leads must explicitly state that no eligibility assessment has been made')
+  const ufhExtended = COURSES.find((course) => course.id === 'ufh-bsc-agriculture-soil-science-extended')
+  assert.ok(ufhExtended?.pathway && ufhExtended.minAps === 27,
+    'UFH Science and Agriculture extended routes must remain distinct from their mainstream programme')
+  const ufhAgriculture = COURSES.find((course) => course.id === 'ufh-bachelor-agriculture')
+  assert.equal(ufhAgriculture?.requirements.find((requirement) =>
+    requirement.anyOf.includes('maths') && requirement.anyOf.includes('maths-lit'),
+  )?.minimumBySubject?.['maths-lit'], 60,
+  'UFH Bachelor of Agriculture must preserve its higher Mathematical Literacy subject threshold')
+
+  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; 31 source-linked UFH 2027 programme leads remain unscored pending APS clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
 } finally {
   await server.close()
 }
