@@ -90,6 +90,24 @@ const universityIds = new Set(universityRows.map((row) => row.id).filter(Boolean
 assert(universityRows.length === 26, `Expected 26 public universities; found ${universityRows.length}.`)
 assert(duplicates(universityRows.map((row) => row.id).filter(Boolean)).length === 0, 'University IDs must be unique.')
 assert(duplicates(universityRows.map((row) => row.name).filter(Boolean)).length === 0, 'University names must be unique.')
+const universityObjects = arrayElements(findVariableInitializer(universitySource, 'UNIVERSITIES'))
+  .filter(ts.isObjectLiteralExpression)
+for (const university of universityObjects) {
+  const id = stringValue(getProperty(university, 'id', universitySource))
+  const method = stringValue(getProperty(university, 'method', universitySource))
+  const note = stringValue(getProperty(university, 'methodNote', universitySource))
+  if (method === 'pending') {
+    assert(Boolean(note && note.length >= 100),
+      `Pending university ${id ?? 'unknown'} needs a specific learner-facing explanation of why its score is unavailable.`)
+    assert(!note?.includes('This institution is included in the national directory'),
+      `Pending university ${id ?? 'unknown'} still has the generic placeholder admission note.`)
+  }
+  if (id === 'uzulu') {
+    const vibe = stringValue(getProperty(university, 'vibe', universitySource)) ?? ''
+    assert(!/\\bVUT\\b/.test(vibe),
+      'UNIZULU directory copy must not accidentally point learners to another university.')
+  }
+}
 for (const row of universityRows) {
   assert(Boolean(row.id && row.name && row.method), `University entry is missing an ID, name or APS method: ${JSON.stringify(row)}`)
   if (row.method === 'pending') assert(row.max === 0, `${row.name} is pending but has a non-zero score maximum.`)
