@@ -474,7 +474,9 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("vhembe-mashamba-ncv-2", "Vhembe TVET College", "Primary Agriculture", "NC(V)", "NC(V) Levels 2–4", "https://www.vhembecollege.edu.za/mashamba-campus/", "Mashamba Campus"),
   collegeOffering("vhembe-mashamba-ncv-3", "Vhembe TVET College", "Travel and Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.vhembecollege.edu.za/mashamba-campus/", "Mashamba Campus"),
   collegeOffering("vhembe-mashamba-nated-business-1", "Vhembe TVET College", "Farming Management", "NATED / Report 191", "NATED N4–N6", "https://www.vhembecollege.edu.za/mashamba-campus/", "Mashamba Campus"),
-  collegeOffering("vhembe-mashamba-nated-business-2", "Vhembe TVET College", "Clothing Production", "NATED / Report 191", "NATED N4–N6", "https://www.vhembecollege.edu.za/mashamba-campus/", "Mashamba Campus"),
+  collegeOffering("vhembe-musina-nated-chemical", "Vhembe TVET College", "Chemical Engineering", "NATED / Report 191", "NATED N1–N6", "https://www.vhembecollege.edu.za/musina-campus/", "Musina Campus"),
+  collegeOffering("vhembe-musina-nated-civil", "Vhembe TVET College", "Civil Engineering", "NATED / Report 191", "NATED N1–N6", "https://www.vhembecollege.edu.za/musina-campus/", "Musina Campus"),
+  collegeOffering("vhembe-musina-nated-electrical", "Vhembe TVET College", "Electrical Engineering", "NATED / Report 191", "NATED N1–N6", "https://www.vhembecollege.edu.za/musina-campus/", "Musina Campus"),
 ]
 
 export function offeringsForCollege(collegeName: string): TvetCollegeOffering[] {
