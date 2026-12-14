@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_SOURCE_URL, TVET_COLLEGE_DIRECTORY_SOURCE_URL, programmesForCollege } from '@/data/tvet'
+import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_COLLEGE_OFFERINGS, TVET_SOURCE_URL, TVET_COLLEGE_DIRECTORY_SOURCE_URL, offeringsForCollege, programmesForCollege } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
 
 const HOW_STEPS = [
@@ -54,11 +54,13 @@ export function TvetSection() {
 
   const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
     const programmes = programmesForCollege(college.name)
+    const collegeOfferings = offeringsForCollege(college.name)
     const search = query.trim().toLowerCase()
     const matchesText =
       college.name.toLowerCase().includes(search) ||
       (college.aliases ?? []).some((alias) => alias.toLowerCase().includes(search)) ||
-      programmes.some((programme) => programme.name.toLowerCase().includes(search) || programme.field.toLowerCase().includes(search))
+      programmes.some((programme) => programme.name.toLowerCase().includes(search) || programme.field.toLowerCase().includes(search)) ||
+      collegeOfferings.some((offering) => `${offering.programme} ${offering.system} ${offering.campus ?? ''}`.toLowerCase().includes(search))
     const matchesProvince = province === 'All provinces' || college.province === province
     return matchesText && matchesProvince
   }), [query, province])
@@ -73,6 +75,17 @@ export function TvetSection() {
         .includes(search),
     )
   }, [query])
+
+  const matchedCollegeOfferings = useMemo(() => {
+    const search = query.trim().toLowerCase()
+    if (!search) return []
+    return TVET_COLLEGE_OFFERINGS.filter((offering) =>
+      `${offering.programme} ${offering.system} ${offering.college} ${offering.campus ?? ''}`
+        .toLowerCase()
+        .includes(search),
+    )
+  }, [query])
+  const collegeOfferingCollegeCount = new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size
 
   const occupationalCount = TVET_PROGRAMMES.filter(
     (programme) => programme.sourceSection === 'DHET occupational qualifications',
@@ -117,6 +130,7 @@ export function TvetSection() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
           <p>Showing {colleges.length} of {TVET_COLLEGES.length} public TVET colleges</p>
           <p>{occupationalCount} occupational qualifications + {pilotCount} Dual System Pilot entries in DHET's 2026 list</p>
+          <p>{TVET_COLLEGE_OFFERINGS.length} NC(V)/NATED entries from {collegeOfferingCollegeCount} college programme pages (checked 14 December 2026)</p>
         </div>
         <p className="mt-2 max-w-4xl text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
           The programme catalogue is based on DHET's 2026 published list. A listed college is a participating
@@ -163,10 +177,36 @@ export function TvetSection() {
             </div>
           </div>
         )}
+        {query.trim() && matchedCollegeOfferings.length > 0 && (
+          <div className="mt-5 rounded-2xl border bg-white/70 p-4" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-display text-lg font-semibold">Matching college-published NC(V) / NATED listings</h3>
+              <p className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{matchedCollegeOfferings.length} listing{matchedCollegeOfferings.length === 1 ? '' : 's'}</p>
+            </div>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {matchedCollegeOfferings.map((offering) => (
+                <article key={offering.id} className="rounded-xl bg-white/80 p-4">
+                  <h4 className="text-sm font-semibold">{offering.programme}</h4>
+                  <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                    {offering.college} · {offering.system} · {offering.levelLabel}
+                    {offering.campus ? ` · ${offering.campus}` : ''}
+                  </p>
+                  <a href={offering.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                    College programme source ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+            <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+              These are entries transcribed from college programme pages, checked 14 December 2026. They are not confirmation of a current intake or a particular campus opening.
+            </p>
+          </div>
+        )}
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {colleges.map((college) => {
             const programmes = programmesForCollege(college.name)
+            const collegeOfferings = offeringsForCollege(college.name)
             const expanded = expandedCollege === college.name
             const panelId = `tvet-programmes-${college.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
             return (
@@ -191,6 +231,11 @@ export function TvetSection() {
                 <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
                   {programmes.length} DHET-listed qualification entr{programmes.length === 1 ? 'y' : 'ies'} in the 2026 register
                 </p>
+                {collegeOfferings.length > 0 && (
+                  <p className="mt-1 text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
+                    {collegeOfferings.length} college-published NC(V)/NATED listings
+                  </p>
+                )}
                 <button
                   type="button"
                   aria-expanded={expanded}
@@ -229,6 +274,30 @@ export function TvetSection() {
                         No occupational programme from this particular 2026 DHET list is mapped to this college.
                         This does not mean the college offers no occupational, NC(V) or NATED programmes.
                       </p>
+                    )}
+                    {collegeOfferings.length > 0 && (
+                      <div className="mt-4 border-t pt-3" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
+                        <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>
+                          College-published NC(V) / NATED routes
+                        </p>
+                        <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                          Source pages checked 14 December 2026. Levels and campuses are shown only where the page states them.
+                        </p>
+                        <ul className="mt-3 space-y-2">
+                          {collegeOfferings.map((offering) => (
+                            <li key={offering.id} className="text-xs leading-relaxed">
+                              <p className="font-semibold">{offering.programme}</p>
+                              <p style={{ color: 'var(--ok-ink-soft)' }}>
+                                {offering.system} · {offering.levelLabel}
+                                {offering.campus ? ` · ${offering.campus}` : ''}
+                              </p>
+                              <a href={offering.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                                View college source ↗
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 )}
