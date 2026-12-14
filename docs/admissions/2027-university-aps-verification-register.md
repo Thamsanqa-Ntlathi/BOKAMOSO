@@ -132,13 +132,27 @@ Source:
 - https://www.dut.ac.za/
 
 ### Vaal University of Technology (VUT)
-**Status: pending — official 2027 minimum-requirements tables found; full method and programme coverage need review.**
+**Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**
 
-The official 2027 minimum-admission-requirements PDF publishes programme-specific totals, including six-subject APS examples that exclude Life Orientation, and different thresholds for Mathematics/Technical Mathematics versus Mathematical Literacy. It is a useful implementation source, but every programme's subject basket and route-specific formula needs to be transcribed and tested before enabling a general VUT calculator.
+Checked against the official **2027 Undergraduate Minimum Admission Requirements** PDF on **14 December 2026**. The document publishes programme-specific subject levels and totals across Applied and Computer Sciences, Management Sciences, Human Sciences, and Engineering and Technology.
 
-Sources:
-- https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
-- https://vut.ac.za/en_gb/how-to-apply/
+The conversion key on the brochure publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–99% = 8. It does not publish any score for 0–39% and does not explain the 100% boundary. More importantly, the explicit maximum-six-subject / Life Orientation exclusion is stated for Information Technology and its extended route. It is not safe to generalise that rule to all faculties without an explicit university-wide method.
+
+**Implementation decision:** retain VUT as 'pending'. All 46 routes are source-linked research leads with the published programme minimums and CAPS-compatible subject requirements. The matching engine returns **review / not assessed** for every one of them; it does not compute APS totals, deficits or qualification outcomes. TVET N4 / NC(V) alternative routes in the PDF are not mapped to NSC school subjects. No qualification codes, SAQA IDs or campus locations are invented.
+
+**Programme coverage (46 routes):**
+- **Applied and Computer Sciences (8):** Analytical Chemistry; Biotechnology; Agricultural Management; Environmental Science; mainstream and extended Information Technology; Non-Destructive Testing; and Medical Laboratory Science.
+- **Management Sciences (9):** Financial Information Systems; Cost and Management Accounting; Internal Auditing; Human Resource Management; Logistics and Supply Chain Management; Marketing; Retail Business Management; Sport Management; and Operations Management.
+- **Human Sciences (11):** Fashion / Photography / Graphic Design / Fine Art (the combined admissions row); Food Service Management; Tourism Management; Public Relations Management; Ecotourism Management; Legal Assistance; Labour Law; Safety Management; Policing; BEd Senior Phase and FET; and Bachelor of Communication Studies.
+- **Engineering and Technology (18):** nine mainstream three-year diploma streams plus nine separate four-year extended streams.
+
+Selected examples: Mechanical Engineering has a published minimum of 24 with English, Mathematics and Physical Sciences at Level 4; the separate extended route has a minimum of 22 and Level 3 requirements. Information Technology publishes 26 for the Mathematics / Technical Mathematics route and 28 for Mathematical Literacy; the explicit six-subject and LO exclusion rule applies to those IT rows. Medical Laboratory Science is 27, with Life Sciences at Level 5. The institution notes that meeting subject minimums does not guarantee acceptance.
+
+The live VUT how-to-apply page currently states that **2027 online applications are closed**. These source-year 2027 programme details must not be presented as proof that a current intake is open, nor should any closing date be inferred from an older PDF.
+
+Sources (official VUT material, checked 14 December 2026):
+- 2027 Undergraduate Minimum Admission Requirements: https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
+- Current how-to-apply / intake status: https://vut.ac.za/how-to-apply/
 
 ## Decision rule
 
