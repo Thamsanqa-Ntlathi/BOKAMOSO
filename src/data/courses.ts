@@ -494,7 +494,7 @@ export const COURSES: Course[] = [
     nscEndorsement: 'diploma',
     requirements: [eng(50)],
     careers: ['Interior designer', 'Interior stylist', 'Design project manager'],
-    note: 'Civil Technology, Design Studies, Engineering Graphics and Design, and Visual Arts are recommended subjects in the prospectus, not compulsory admission requirements.',
+    note: 'The prospectus lists Civil Technology, Design Studies, Engineering Graphics and Design, and Visual Arts as recommended, not compulsory, subjects.',
   },
   {
     id: 'tut-dip-jewellery-design-manufacture',
