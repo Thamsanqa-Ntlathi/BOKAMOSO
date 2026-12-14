@@ -55,30 +55,25 @@ Sources (official MUT pages checked 14 December 2026; source year stated where p
 - Official application and faculty requirement information: https://www.mut.ac.za/prospective-students/apply/
 
 ### University of Fort Hare (UFH)
-**Status: pending — official general minimums found, full calculator mapping not yet captured.**
+**Status: pending — 2027 programme requirements are transcribed, but the 2027 institution-wide score conversion is not sufficiently specified.**
 
-The official 2027 admission page states a general bachelor entry baseline: English at Level 4 or higher, four subjects at Level 4 or higher plus one at Level 2 or higher, Life Orientation at Level 4 or higher, and a minimum APS of 26 subject to programme rules. The page links an APS calculator, but the complete calculation formula and subject-counting details must be recorded before implementing it.
+Checked against current official material on **14 December 2026**:
 
-Sources:
-- https://www.ufh.ac.za/admission
-- https://www.ufh.ac.za/apply/apply-undergraduate
+1. The live 2027 admissions page says the online calculator uses the **National Senior Certificate seven-point scale**. Its visible calculator exposes seven subject slots: first language, second language, Mathematics, Life Orientation and three additional selections. The page does not expose the full conversion table or explain the exact APS treatment of each slot.
+2. The same 2027 page publishes a general bachelor-entry baseline: English at NSC Level 4 or higher; four subjects at Level 4 or higher; one subject at Level 2 or higher; Life Orientation at Level 4 or higher; and a stated minimum APS of 26, subject to programme-specific requirements.
+3. The official 2027 Undergraduate Study Guide provides programme names, ITS qualification codes, SAQA IDs, subject requirements, minimum achievement levels and APS thresholds for a range of programmes. Its Management and Commerce selection section specifically says Life Orientation is capped at Level 4 for APS calculation for that faculty. The guide does not give a complete, institution-wide score-conversion table.
+4. The official **2026 General Prospectus** gives a different UFH-specific conversion: 0–29% = 0; 30–39% = 2; 40–49% = 3; 50–59% = 4; 60–69% = 5; 70–79% = 6; 80–89% = 7; and 90–100% = 8. It also states that LO is capped at 4 points for all undergraduate academic programmes. This is a 2026 source, not confirmation that the same conversion remains in force for 2027.
 
+The 2027 page's "seven-point scale" description is therefore not enough to replace the 2026 UFH-specific 0–8 table. It is also not safe to infer that the seven visible calculator slots are a universal best-seven formula: they are fixed subject categories, and the 2027 programme guide gives faculty-specific requirements. The Management and Commerce LO cap must not be generalised to every faculty without explicit 2027 evidence.
 
-### University of Fort Hare (UFH) — updated 2027 evidence review
-**Status: pending — 2027 programme rules are clearer, but the exact scoring conversion is inconsistent across official material.**
+**Programme data added separately from calculator logic:** 31 source-linked 2027 programme entries have been transcribed into `src/data/courses.ts`. They cover Management and Commerce, Law, Health Sciences, Science and Agriculture, and Social Science and Humanities. The records preserve the official programme code, SAQA ID, published APS floor, explicit subject thresholds, source year and separate mainstream/extended route where the guide lists both. The programme guide does not map every route to a delivery campus, so no campus is inferred. The Speech Language Pathology row retains the guide's instruction to contact the faculty about availability; it is not presented as an open intake.
 
-The current official 2027 admissions page exposes a seven-subject calculator with fixed fields for a first language, second language, Mathematics, Life Orientation and three further subjects. It describes the calculation as using the NSC seven-point scale. Its general bachelor's baseline is English at Level 4 or higher, four subjects at Level 4 or higher, one subject at Level 2 or higher, and Life Orientation at Level 4 or higher; the stated minimum APS is 26, subject to programme-specific requirements.
+**Learner-facing implementation decision:** keep the UFH university-wide APS method as `pending`. The 31 records are displayed as source-backed, unscored programme research leads. They are labelled **not assessed**; the app does not calculate an APS, compare learner marks, or report a qualify/close/miss outcome for these routes until UFH clarifies the current 2027 conversion and subject-counting rule. This avoids turning useful programme information into false eligibility guidance.
 
-The official 2027 Undergraduate Study Guide provides programme codes, SAQA IDs, programme APS thresholds and detailed faculty subject requirements. It also states that Life Orientation is capped at Level 4 for APS calculation in the Management and Commerce selection rules. The study guide does not, however, provide a single unambiguous institution-wide conversion table for all 2027 routes.
-
-A conflict remains: the official 2026 General Prospectus describes a UFH-specific table with 0 points for 0–29%, 2 for 30–39%, through 7 for 80–89% and 8 for 90–100%, with Life Orientation capped at 4. The live 2027 admissions page instead describes a seven-point NSC scale. The 2027 calculator interface confirms seven inputs but does not expose the underlying conversion table in its accessible page text.
-
-**Implementation decision:** keep UFH marked pending. Do not silently reuse the 2026 0–8 table or replace it with the generic 1–7 NSC band table until UFH confirms the 2027 calculation. The 2027 programme thresholds can be researched and captured separately, but should not be turned into definitive match results while the scoring basis is unresolved.
-
-Sources:
-- 2027 admissions page and calculator: https://www.ufh.ac.za/admission
-- 2027 Undergraduate Study Guide: https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
-- 2026 General Prospectus scoring table: https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+Sources (official UFH material):
+- Live 2027 admissions page and APS calculator: https://www.ufh.ac.za/admission
+- 2027 Undergraduate Study Guide (programme codes, SAQA IDs, APS floors and subject requirements): https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
+- 2026 General Prospectus, APS conversion table and LO cap: https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
 
 ### Sefako Makgatho Health Sciences University (SMU)
 **Status: pending — faculty/programme scoring is not yet a single verified general method.**
