@@ -48,8 +48,21 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   }
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
-    const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.requiredAps} ${uni.scaleLabel})`
+    if (uni.method === 'pending') {
+      const threshold = m.course.minApsBySubject
+        ? Object.entries(m.course.minApsBySubject)
+            .map(([subject, points]) => `${subject.replaceAll('-', ' ')}: ${points} published points`)
+            .join(' / ')
+        : `published programme threshold: ${m.requiredAps} points`
+      return `! ${m.course.name} — ${uni.short} (not assessed; ${threshold}; no learner APS or eligibility decision is calculated)`
+    }
+    const status = m.status === 'qualify'
+      ? 'listed minimums met'
+      : m.status === 'review'
+        ? 'manual verification needed'
+        : 'close to the listed minimum'
+    const score = `${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${m.requiredAps} ${uni.scaleLabel}`
+    return `${m.status === 'qualify' ? '✓' : '~'} ${m.course.name} — ${uni.short} (${status}; ${score})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
