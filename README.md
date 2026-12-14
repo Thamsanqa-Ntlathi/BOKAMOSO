@@ -25,6 +25,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 - A searchable set of occupational qualification/provider entries drawn from DHET's 2026 published list.
 - **197 college-published NC(V) and NATED / Report 191 programme listings** across eight TVET colleges: Capricorn (30), Waterberg (22), Sekhukhune (19), Letaba (13), Vhembe (56), Mopani (19), Ekurhuleni West (8) and South West Gauteng (30). The records preserve campuses and levels only where official college pages state them; omitted details are not guessed.
 - College cards that show mapped DHET occupational qualifications, SAQA identifiers, the college-page NC(V)/NATED listings transcribed so far, and a direct route to the college's own current prospectus and admissions notices.
+- Mopani's 2026/2027 prospectus records that Business Studies N4 was not offered to new students in 2026 (N4 remained a teach-out route for repeaters), with the first N5 and N6 opportunities scheduled later. Its Engineering N4-to-N5/N6 transition is separately dated. Bokamoso surfaces these official transition notices instead of presenting N4–N6 as one uninterrupted new-entrant route.
 - Direct links to DHET's NC(V) curriculum library, 2026 NC(V) Level 3 textbook catalogue, 2026 NATED / Report 191 textbook catalogue and occupational provider register. These are reference documents, not proof of a current college intake.
 - Separate explanations of NC(V), NATED / Report 191, and occupational or artisan routes.
 
