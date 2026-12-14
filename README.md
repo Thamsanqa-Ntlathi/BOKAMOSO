@@ -21,14 +21,14 @@ The guiding principle is simple: show learners useful possibilities without pres
 ### TVET planning
 
 - [2026 TVET curriculum source register](docs/tvet/2026-curriculum-source-register.md): official DHET references and safeguards distinguishing curriculum documents from actual campus-level programme availability.
-- A province-filterable directory of 50 public TVET colleges, each with a direct official college-website link.
+- A province-filterable directory of 50 public TVET colleges, with direct official college websites where currently accessible and a DHET institutional contact listing where the college domain is unavailable.
 - A searchable set of occupational qualification/provider entries drawn from DHET's 2026 published list.
 - **159 college-published NC(V) and NATED / Report 191 programme listings** across six TVET colleges: Capricorn (30), Waterberg (22), Sekhukhune (19), Letaba (13), Vhembe (56) and Mopani (19). The records preserve campuses and levels only where official college pages state them; omitted details are not guessed.
 - College cards that show mapped DHET occupational qualifications, SAQA identifiers, the college-page NC(V)/NATED listings transcribed so far, and a direct route to the college's own current prospectus and admissions notices.
 - Direct links to DHET's NC(V) curriculum library, 2026 NC(V) Level 3 textbook catalogue, 2026 NATED / Report 191 textbook catalogue and occupational provider register. These are reference documents, not proof of a current college intake.
 - Separate explanations of NC(V), NATED / Report 191, and occupational or artisan routes.
 
-The DHET occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. The 159 college-page NC(V)/NATED records are a six-college tranche, not national coverage; 45 public colleges still need the same official-page transcription, and source pages may omit levels, delivery campuses or intake dates. Neither dataset is a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
+The DHET occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. The 159 college-page NC(V)/NATED records are a six-college tranche, not national coverage; 45 public colleges still need the same official-page transcription, and source pages may omit levels, delivery campuses or intake dates. Lephalale's DHET-listed website currently resolves to an unavailable/parked domain, so its college card links to the current DHET contact listing instead; no Lephalale programme routes are transcribed until a current official college programme page is accessible. Neither dataset is a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
 
 ### Career exploration
 - Broad study fields and related career ideas.
