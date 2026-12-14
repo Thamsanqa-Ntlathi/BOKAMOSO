@@ -45,7 +45,7 @@ try {
     'Letaba should expose 13 NC(V) and NATED routes from its official programme pages')
   assert.equal(offeringsForCollege('Vhembe TVET College').length, 56,
     'Vhembe should expose 56 campus-specific routes transcribed from official campus pages')
-  assert.equal(offeringsForCollege('Mopani TVET College').length, 19,
+  assert.equal(offeringsForCollege('Mopani South East TVET College').length, 19,
     'Mopani should expose five NC(V) and six NATED routes at Phalaborwa and five NC(V) and three NATED routes at Sir Val Duncan')
   assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 6,
     'The source-backed college-page tranche must span six public TVET colleges')
@@ -73,13 +73,16 @@ try {
   ), 'Vhembe Mashamba must retain Primary Agriculture')
   assert.equal(vhembe.filter((offering) => offering.campus === 'Musina Campus').length, 3,
     'Vhembe Musina must preserve three NATED Engineering routes from its campus page')
-  const mopani = offeringsForCollege('Mopani TVET College')
+  const mopani = offeringsForCollege('Mopani South East TVET College')
   assert.ok(mopani.some((offering) => offering.campus === 'Phalaborwa Campus' && offering.programme === 'Finance, Economics and Accounting' && offering.system === 'NC(V)'),
     'Mopani Phalaborwa must retain its NC(V) FEA route')
   assert.ok(mopani.some((offering) => offering.campus === 'Sir Val Duncan Campus' && offering.programme === 'Information Technology and Computer Science (Programming and Robotics)'),
     'Mopani Sir Val Duncan must retain the Robotics NC(V) option')
   assert.ok(mopani.some((offering) => offering.campus === 'Phalaborwa Campus' && offering.programme === 'Human Resource Management' && offering.levelLabel === 'NATED N4–N6'),
     'Mopani Phalaborwa must retain its NATED HR route')
+  const mopaniBusiness = mopani.find((offering) => offering.id === 'mopani-nated-phal-business')
+  assert.equal(mopaniBusiness?.levelLabel, 'NATED N5–N6 new-entrant stages; N4 teach-out only for 2026 repeaters',
+    'Mopani NATED Business Management must warn that N4 is a teach-out stage, not a new-student entry route')
   const waterberg = offeringsForCollege('Waterberg TVET College')
   assert.ok(waterberg.some((offering) =>
     offering.campus === 'Thabazimbi Campus' && offering.levelLabel === 'NATED N1–N3',
