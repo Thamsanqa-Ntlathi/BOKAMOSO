@@ -28,7 +28,7 @@ try {
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
   assert.equal(TVET_COLLEGE_OFFERINGS.length, 223,
-    'The current college-page NC(V)/NATED catalogue tranche must contain 222 source-linked listings across nine colleges')
+    'The current college-page NC(V)/NATED catalogue tranche must contain 223 source-linked listings across nine colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
   ), 'Every college-page course listing must carry an official source URL and review date')
@@ -229,7 +229,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 college website links; 222 college-published NC(V)/NATED listings across nine colleges including Coastal KZN; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 college website links; 223 college-published NC(V)/NATED listings across nine colleges including Coastal KZN and SWGC Fundamentals; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
