@@ -27,8 +27,8 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 197,
-    'The initial college-page NC(V)/NATED catalogue tranche must contain 197 transcribed listings')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 222,
+    'The current college-page NC(V)/NATED catalogue tranche must contain 222 source-linked listings across nine colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
   ), 'Every college-page course listing must carry an official source URL and review date')
