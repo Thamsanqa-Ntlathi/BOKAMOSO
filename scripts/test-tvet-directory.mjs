@@ -57,8 +57,8 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 8,
-    'The source-backed college-page tranche must span eight public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 9,
+    'The source-backed college-page tranche must span nine public TVET colleges')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -138,6 +138,58 @@ try {
     'SWGC web programme pages do not state a campus for each individual route; do not infer one')
   assert.ok(swgc.some((offering) => offering.programme === 'Water and Waste – Water Treatment Practice' && offering.levelLabel === 'NATED N1–N3'),
     'SWGC Water and Waste treatment route must preserve its distinct N1–N3 range')
+  const coastal = offeringsForCollege('Coastal KZN TVET College')
+  assert.equal(coastal.length, 25,
+    'Coastal KZN should expose 12 NC(V) and 13 NATED programme-family listings from its official course pages')
+  assert.equal(coastal.filter((offering) => offering.system === 'NC(V)').length, 12,
+    'Coastal KZN NC(V) listings must match the 12 programme families on its official NC(V) page')
+  assert.equal(coastal.filter((offering) => offering.system === 'NATED / Report 191').length, 13,
+    'Coastal KZN NATED listings must preserve six Business Studies and seven stage-specific Engineering routes')
+  assert.ok(coastal.every((offering) =>
+    offering.sourceUrl.startsWith('https://www.coastalkzn.co.za/') &&
+    offering.sourceCheckedAt === '2026-12-14',
+  ), 'Coastal KZN listings must retain official source links and the verification date')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Management' && offering.campus === 'Durban Campus',
+  ), 'Coastal KZN NC(V) Management must retain the named Durban campus')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Office Administration' &&
+    offering.campus?.includes('As-Salaam') &&
+    offering.campus.includes('Ubuhle-Bogu'),
+  ), 'Coastal KZN Office Administration must preserve the campuses listed on its course page')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Electrical Infrastructure Construction' &&
+    offering.campus?.includes('Swinton'),
+  ), 'Coastal KZN NC(V) Electrical Infrastructure Construction must preserve its named campus options')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Hospitality' && offering.campus === 'Appelsbosch, Swinton and Umbumbulu Campuses',
+  ), 'Coastal KZN Hospitality must preserve its three named campus options')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Public Management' && offering.campus === 'Appelsbosch, Umbumbulu and As-Salaam Campuses',
+  ), 'Coastal KZN Public Management must preserve its three named campuses')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Civil Engineering' && offering.levelLabel === 'NATED N1–N3' &&
+    offering.campus === 'Swinton and Umlazi-V Campuses',
+  ), 'Coastal KZN Civil Engineering must keep its N1–N3 route separate')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Civil Engineering' && offering.levelLabel === 'NATED N4–N6' &&
+    offering.campus === 'Umlazi-V Campus',
+  ), 'Coastal KZN Civil Engineering must retain its separately published N4–N6 route')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Electrical Engineering' && offering.levelLabel === 'NATED N4–N6' &&
+    offering.campus?.includes('Appelsbosch') && offering.campus.includes('Umlazi-V'),
+  ), 'Coastal KZN Electrical Engineering N4–N6 must preserve its four named campus options')
+  assert.ok(coastal.some((offering) =>
+    offering.programme === 'Mechanical Engineering' && offering.levelLabel === 'NATED N4–N6' &&
+    offering.campus === 'Durban and Swinton Campuses',
+  ), 'Coastal KZN Mechanical Engineering N4–N6 must preserve its named campuses')
+  assert.equal(coastal.filter((offering) =>
+    offering.programme === 'Multi Disciplinary Drawing Office Practice / Draughting',
+  ).length, 1, 'Coastal KZN MDDOP must be listed once without an inferred campus')
+  assert.equal(coastal.find((offering) =>
+    offering.programme === 'Multi Disciplinary Drawing Office Practice / Draughting',
+  )?.campus, undefined, 'Coastal KZN MDDOP source page does not state a campus; do not invent one')
+
   const waterberg = offeringsForCollege('Waterberg TVET College')
   assert.ok(waterberg.some((offering) =>
     offering.campus === 'Thabazimbi Campus' && offering.levelLabel === 'NATED N1–N3',
@@ -155,7 +207,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 college website links; 197 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba, Vhembe, Mopani, Ekurhuleni West and South West Gauteng; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 college website links; 222 college-published NC(V)/NATED listings across nine colleges including Coastal KZN; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
