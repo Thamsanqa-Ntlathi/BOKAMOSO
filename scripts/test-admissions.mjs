@@ -913,8 +913,8 @@ try {
   const unisaBcom = COURSES.find((course) => course.id === 'unisa-bcom-general')
   const unisaDipIt = COURSES.find((course) => course.id === 'unisa-diploma-information-technology')
   const unisaHigherCertificates = COURSES.filter((course) => course.uni === 'unisa' && course.pathway)
-  assert.equal(COURSES.filter((course) => course.uni === 'unisa').length, 6,
-    'UNISA should include six source-linked 2027 undergraduate routes in this catalogue tranche')
+  assert.equal(COURSES.filter((course) => course.uni === 'unisa').length, 9,
+    'UNISA should include nine source-linked 2027 undergraduate routes in this catalogue tranche')
   assert.equal(unisaBcom?.minAps, 21, 'UNISA BCom General should carry its published APS 21')
   assert.equal(unisaBcom?.programmeCode, '98314 - GEN', 'UNISA BCom General should carry its published qualification code')
   assert.equal(unisaBcom?.nscEndorsement, 'bachelor', 'UNISA BCom General requires a bachelor NSC endorsement')
@@ -922,6 +922,16 @@ try {
     'UNISA BCom General requires 50% in pure Mathematics, not Mathematical Literacy')
   assert.equal(unisaDipIt?.minAps, 18, 'UNISA Diploma in IT should carry its published APS 18')
   assert.equal(unisaDipIt?.nscEndorsement, 'diploma', 'UNISA Diploma in IT requires a diploma NSC endorsement')
+  const unisaBba = COURSES.find((course) => course.id === 'unisa-bachelor-business-administration')
+  const unisaAccounting = COURSES.find((course) => course.id === 'unisa-bachelor-accounting-financial')
+  const unisaBed = COURSES.find((course) => course.id === 'unisa-bed-foundation-phase')
+  assert.equal(unisaBba?.minAps, 21, 'UNISA BBA should carry its published APS 21')
+  assert.equal(unisaAccounting?.minAps, 21, 'UNISA Accounting Sciences should carry its published APS 21')
+  assert.equal(unisaAccounting?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 60,
+    'UNISA Financial Accounting must preserve its separate 60% Mathematical Literacy route')
+  assert.equal(unisaBed?.minAps, 23, 'UNISA Foundation Phase BEd should carry its published APS 23')
+  assert.equal(unisaBed?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 50,
+    'UNISA Foundation Phase BEd must preserve its separate 50% Mathematical Literacy route')
   assert.equal(unisaHigherCertificates.length, 4, 'Four verified UNISA Higher Certificate pathways should be present')
   assert.ok(COURSES.filter((course) => course.uni === 'unisa').every((course) =>
     course.sourceYear === 2027 && Boolean(course.programmeCode) && Boolean(course.saqaId) &&
