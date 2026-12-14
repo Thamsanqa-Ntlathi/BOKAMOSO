@@ -1038,11 +1038,11 @@ try {
 
   const tutPublicFinance = COURSES.find((course) => course.id === 'tut-dip-public-finance')
   const tutPublicFinanceAccounting = evaluateCourse(tutPublicFinance, tut, profile([
-    ['english-fal',60], ['accounting',50], ['maths',60],
-    ['physical-sciences',50], ['life-sciences',50], ['geography',50], ['life-orientation',80],
+    ['english-fal',60], ['accounting',50], ['physical-sciences',50],
+    ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
   ]))
   assert.equal(tutPublicFinanceAccounting.requiredAps, 23,
-    'TUT Public Finance must use APS 23 when the Accounting route is selected')
+    'TUT Public Finance must use APS 23 when Accounting is the only entered alternative route')
   const tutPublicFinanceMaths = evaluateCourse(tutPublicFinance, tut, profile([
     ['english-fal',60], ['maths',40], ['physical-sciences',50],
     ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
