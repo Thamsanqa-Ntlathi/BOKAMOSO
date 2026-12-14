@@ -33,16 +33,25 @@ Source:
 ## Remaining seven institutions — evidence review
 
 ### Mangosuthu University of Technology (MUT)
-**Status: pending — official method partially published; exclusions and lower score bands remain unresolved.**
+**Status: pending — official general scoring table is incomplete and programme-level sources show different subject baskets.**
 
-The current official MUT admissions page confirms that faculty aggregates use the best five subjects. Its NSC points table publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. The same page says programme requirements and minimum point totals are faculty-specific and refers applicants to the CAO handbook.
+The current official general admissions page (checked 14 December 2026; the page does not identify a specific intake year) says faculty aggregates use the best five subjects. Its NSC matrix publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It does not publish a value for 0–39%, and it does not state a general Life Orientation rule. The page says faculty minimums are programme-specific and points applicants to the CAO handbook.
 
-The accessible official table does not define the points for marks below 40%, and the page does not explicitly state the Life Orientation counting/exclusion rule. A five-subject formula cannot safely be coded until those details are confirmed against the current prospectus or written institutional guidance.
+The official department pages do not establish one uniform five-subject method:
+- Information and Communication Technology states a minimum of 23 points from the **best six subjects excluding Life Orientation**, including English and Mathematics or Mathematical Literacy. It also warns that final placement can use ranking and/or an entrance test.
+- Accounting and Law lists a 25-point minimum and specific English, Accounting, Mathematics/Mathematical Literacy and three-additional-subject requirements; the additional subjects are explicitly excluding Life Orientation.
+- Marketing lists a 25-point total, requires English plus Mathematics, Mathematical Literacy or Accounting and four other subjects, and explicitly excludes Life Orientation and subjects at achievement levels 1 or 2 from selection.
 
-**Implementation decision:** retain `pending`; do not invent the 0–39 bands or assume Life Orientation is excluded.
+The official 2026 First-Year Prospectus repeats the 40–100% points bands and a general 25-point minimum, but it is a **2026** publication and does not fill the missing 0–39% bands or establish a universal Life Orientation rule for 2027. The 2026 prospectus therefore cannot be silently treated as a complete 2027 scoring specification.
 
-Sources:
-- Current official admissions requirements and points matrix: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+**Implementation decision:** retain `pending`. Do not encode a generic five-subject calculator: the general page leaves the lower bands and LO treatment unresolved, while official programme pages show different subject counts and explicit programme-specific exclusions. Programme-specific admission requirements may be recorded separately only with their own source year and pathway; they do not resolve the institution-wide calculator.
+
+Sources (official MUT pages checked 14 December 2026; source year stated where published):
+- General admissions requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- Official 2026 First-Year Prospectus (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
+- ICT department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
+- Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
+- Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
 - Official application and faculty requirement information: https://www.mut.ac.za/prospective-students/apply/
 
 ### University of Fort Hare (UFH)
