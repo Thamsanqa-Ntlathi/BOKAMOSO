@@ -173,7 +173,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   const enteredMarks = validMarks(profile)
   const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
-  const english = bestIn({ ...profile, subjects: profile.subjects.filter((s) => s.mark !== '') }, ENGLISH)
+  const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
   const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
   const aps6 = pool
     .sort((a, b) => b.mark - a.mark)
