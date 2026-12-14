@@ -79,7 +79,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
             {match.course.faculty} · {uni.method === 'pending'
-              ? `published threshold APS ${match.requiredAps} · not scored`
+              ? (match.course.minApsBySubject
+                ? `published minimums by subject: ${Object.entries(match.course.minApsBySubject).map(([subject, points]) => `${subjectLabel(subject)} ${points}`).join(' / ')} · not scored`
+                : `published threshold APS ${match.requiredAps} · not scored`)
               : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
