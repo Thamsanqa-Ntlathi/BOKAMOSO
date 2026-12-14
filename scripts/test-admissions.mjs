@@ -13,11 +13,12 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }] = await Promise.all([
+  const [{ computeAps, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }, { getReply }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
     server.ssrLoadModule('/src/data/courses.ts'),
+    server.ssrLoadModule('/src/lib/chat.ts'),
   ])
 
   const profile = (subjects) => ({
@@ -1327,6 +1328,21 @@ try {
     match.apsShort === 0 &&
     match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
   ), 'No VUT programme lead may calculate an unofficial APS or eligibility result while the institution method remains pending')
+
+  const vutChatReply = getReply('What can I study?', {
+    profile: profile([
+      ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+      ['maths-lit', 100], ['tech-maths', 100], ['physical-sciences', 100],
+      ['life-sciences', 100], ['accounting', 100], ['geography', 100],
+      ['business-studies', 100], ['tourism', 100], ['it', 100],
+      ['life-orientation', 100],
+    ]),
+    selectedUnis: [vut],
+  })
+  assert.ok(vutChatReply.text.includes('not assessed') && vutChatReply.text.includes('no learner APS or eligibility decision is calculated'),
+    'The Guide must not turn a pending-university programme lead into an APS or eligibility claim')
+  assert.ok(!/\\bAPS \\d+ official method pending\\b/.test(vutChatReply.text),
+    'The Guide must not display the pending method label as if it were a valid APS scale')
 
   console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; VUT 46 source-linked 2027 programme leads remain unscored pending clarification; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
 } finally {
