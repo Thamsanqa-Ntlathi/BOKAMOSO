@@ -28,6 +28,21 @@ function uniMentioned(input: string): University | undefined {
     stellenbosch: 'maties', 'maties': 'maties', 'sun ': 'maties',
     wsu: 'wsu', 'walter sisulu': 'wsu',
     univen: 'univen', venda: 'univen',
+    cput: 'cput', 'cape peninsula': 'cput',
+    cut: 'cut', 'central university of technology': 'cut',
+    dut: 'dut', 'durban university of technology': 'dut',
+    mut: 'mut', mangosuthu: 'mut',
+    nmu: 'nmu', 'nelson mandela': 'nmu',
+    rhodes: 'ru', 'rhodes university': 'ru',
+    smu: 'smu', 'sefako makgatho': 'smu',
+    spu: 'spu', 'sol plaatje': 'spu',
+    unisa: 'unisa', 'south africa': 'unisa',
+    ufs: 'ufs', 'free state': 'ufs',
+    ufh: 'ufh', 'fort hare': 'ufh',
+    ul: 'ul', limpopo: 'ul',
+    uzulu: 'uzulu', unizulu: 'uzulu', 'university of zululand': 'uzulu',
+    vut: 'vut', 'vaal university': 'vut',
+    ump: 'ump', mpumalanga: 'ump',
   }
   for (const [alias, id] of Object.entries(aliases)) {
     if (input.includes(alias)) return UNIVERSITY_MAP[id]
