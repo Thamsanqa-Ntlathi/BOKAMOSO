@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_SOURCE_URL, programmesForCollege } from '@/data/tvet'
+import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_SOURCE_URL, TVET_COLLEGE_DIRECTORY_SOURCE_URL, programmesForCollege } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
 
 const HOW_STEPS = [
@@ -268,6 +268,17 @@ export function TvetSection() {
             in the current intake. Always confirm the actual programme, campus, entry rules and application dates with the college.
           </p>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <a
+              href={TVET_COLLEGE_DIRECTORY_SOURCE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border bg-white p-4 transition hover:shadow-sm"
+              style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>Official college directory</span>
+              <span className="mt-1 block text-sm font-semibold">DHET TVET college links by province ↗</span>
+              <span className="mt-1 block text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>National directory used to cross-check the 50 college website links shown above.</span>
+            </a>
             <a
               href="https://www.dhet.gov.za/SitePages/DocCurriculumDocuments.aspx"
               target="_blank"
