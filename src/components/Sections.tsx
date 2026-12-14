@@ -221,11 +221,11 @@ export function TvetSection() {
                     href={college.website}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Visit official website for ${college.name}`}
+                    aria-label={`Open ${college.websiteLabel ? 'DHET college contact listing' : 'official college website'} for ${college.name}`}
                     className="mt-2 inline-flex text-xs font-semibold underline decoration-2 underline-offset-4"
                     style={{ color: 'var(--ok-indigo)' }}
                   >
-                    Official college website ↗
+                    {college.websiteLabel ?? 'Official college website ↗'}
                   </a>
                 )}
                 <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
