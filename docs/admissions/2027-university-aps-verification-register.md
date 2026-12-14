@@ -1,6 +1,6 @@
 # 2027 university APS verification — outstanding institutions
 
-Checked: 13 December 2026  
+Checked: 14 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
 ## Completed in this change: University of South Africa (UNISA)
@@ -105,31 +105,45 @@ Sources (official SMU material checked 14 December 2026):
 - Science and Technology programme list: https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/
 
 ### Sol Plaatje University (SPU)
-**Status: pending — current programme minimums surfaced; common scoring formula not fully verified.**
+**Status: pending — the latest located undergraduate scoring guide is for 2026, not the 2027 intake.**
 
-The official site publishes programme information and a 2027 application page. A 2026 official prospectus search result shows programme-specific minimum APS and subject thresholds, but a current 2027 source defining the common score conversion and subject-counting method is still required. Do not treat an individual programme's minimum as the institution's scoring formula.
+The current official application page states that undergraduate and postgraduate applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed as at this register's 14 December 2026 review. The university's prospectus page still links the latest located undergraduate guide as the **2026 Undergraduate Prospectus**; the page does not provide a confirmed 2027 undergraduate prospectus.
 
-Sources:
-- https://www.spu.ac.za/index.php/how-to-apply/
-- https://www.spu.ac.za/
+The 2026 prospectus publishes a distinctive weighted system: an eight-point NSC conversion (90–100% = 8, 80–89% = 7, descending to 0–29% = 1), additional points for Mathematics and the Home Language, and a separate Life Orientation points column. This is not a plain six-best-subject APS. It must not be carried forward to 2027 without a current source confirming the same subject slots, bonus rules, and programme-specific exceptions.
+
+**Implementation decision:** keep SPU pending. The 2026 conversion is retained as historical research only; no 2027 score is calculated and no live application availability is implied.
+
+Sources (official SPU pages, reviewed 14 December 2026):
+- 2027 application page and deadline: https://www.spu.ac.za/index.php/how-to-apply/
+- Prospectus index showing the latest undergraduate prospectus as 2026: https://www.spu.ac.za/index.php/prospectus-2026/
+- 2026 Undergraduate Prospectus, admission scoring table: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
 
 ### University of Zululand (UNIZULU)
-**Status: pending — official faculty handbook source is dated 2026 and should be reconciled with 2027 rules.**
+**Status: pending — explicit 2026 Faculty of Education scoring rules found, but not a verified 2027 university-wide method.**
 
-The official Faculty of Education 2026 handbook describes six relevant NSC subjects, four prescribed/designated plus two recognised subjects, exclusion of Life Orientation, and a 1–8 scale (90–100 = 8; 80–89 = 7; continuing down to 0–29 = 1). It is a faculty handbook and not sufficient by itself to generalise the method to every faculty or the 2027 intake. Confirm the current 2027 general rules and subject designation.
+The official **2026 Faculty of Education Undergraduate Handbook** explicitly states that its APS uses six relevant NSC subjects: four prescribed/designated subjects and two recognised NSC subjects. Life Orientation is excluded. Its table publishes the following conversion: 90–100% = 8; 80–89% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; and 0–29% = 1. It also requires a Level 4 pass in two languages, including the language of teaching and learning at Home or First Additional Language level.
 
-Source:
-- https://www.education.unizulu.ac.za/undergraduate/
-- https://www.unizulu.ac.za/
+The official 2026 undergraduate brochure gives faculty-specific programme minimum points and subject requirements, and explicitly warns that meeting minimums makes an applicant eligible for selection but does not guarantee acceptance. It is dated for 2026 entry (the brochure lists an October 2025 closing date). These 2026 materials do not establish that the same designated-subject rules and table apply unchanged across all faculties for 2027. The Faculty of Education handbook must not be generalised to the whole university without confirmation.
+
+**Implementation decision:** retain UNIZULU as pending. Do not calculate a general score or an eligibility result until the current 2027 general rules and faculty-specific subject designations are verified.
+
+Sources (official UNIZULU publications):
+- 2026 Faculty of Education Undergraduate Handbook: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf
+- 2026 Undergraduate Programmes brochure: https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf
 
 ### Durban University of Technology (DUT)
-**Status: pending — current official application page confirms CAO route, not the complete APS algorithm.**
+**Status: pending — 2027 application route and deadline verified; institution-wide APS formula still not verified.**
 
-The current DUT 2027 application and registration information directs undergraduate applicants to CAO and points learners to DUT's programme information for requirements. The APS formula and programme-specific scoring must be sourced from the current official prospectus/CAO programme entries before coding.
+DUT's official **2027 Application and Registration Information** says undergraduate first-year applications are submitted through the Central Applications Office (CAO). It states that 2027 applications closed on **30 September 2026**, with some programmes having earlier closing dates, and directs applicants to the relevant DUT programme pages for course requirements. The same page describes conditional admission as dependent on satisfying the final requirements in the admission letter.
 
-Source:
-- https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
-- https://www.dut.ac.za/
+The page does not publish a complete institutional scoring conversion, subject-counting rule, or consistent faculty-wide selection formula. Programme-specific points cannot safely be converted into a general APS method.
+
+**Implementation decision:** retain DUT as pending. Do not calculate a universal APS or eligibility status from isolated programme thresholds. The application window is recorded as closed for the 2027 intake; the app must not imply that a current application can still be submitted.
+
+Sources (official DUT pages, reviewed 14 December 2026):
+- 2027 Application and Registration Information: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
+- 2027 programme announcement: https://www.dut.ac.za/2027-programmes-open-for-applications/
+- DUT academic programme directory: https://www.dut.ac.za/academic/
 
 ### Vaal University of Technology (VUT)
 **Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**
