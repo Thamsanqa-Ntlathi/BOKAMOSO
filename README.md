@@ -131,9 +131,16 @@ The Rhodes public admissions page still displays some older faculty wording; the
 
 ## Dependency security status
 
-The pull-request pipeline reports npm advisories as an informational step. This update runs only on an explicitly named commit and does not force major-version upgrades. Compatible fixes are applied without forcing major-version upgrades. Any remaining advisories must be reviewed against the exact dependency path and patched version before release; a passing build does not mean the dependency audit is clean.
+The pull-request CI now runs `npm audit --audit-level=high` as a blocking check. High- and critical-severity advisories fail the pipeline instead of being reported as informational warnings. The most recent successful audit reported **zero vulnerabilities**.
 
+The workflow uses `actions/checkout@v5`, `actions/setup-node@v5` and Node.js 24. The old one-time dependency updater workflow has been removed; the regular CI workflow has read-only repository contents permission and does not push dependency changes.
 
 ## Verified release checks
 
-The dependency remediation run completed successfully on 13 December 2026. Its clean install, npm audit, institutional data validation, ESLint and production build all passed. The audit reported zero vulnerabilities after applying compatible dependency updates. The pull-request CI also runs the WSU/UNIVEN admission regression suite, data validation, lint and production build for each revision.
+The pull-request CI runs clean dependency installation, a blocking high/critical npm audit, institutional data validation, ESLint, admission/matching regression tests, service-worker offline behavior tests, TypeScript checks and a production build.
+
+The service worker uses network-first navigation and stores the last successful application HTML for later offline launches. This is a last-known-good fallback after at least one successful online visit; it is not an offline-first first-install experience. Static resources are also cached for network-failure fallback.
+
+The built-in Guide is currently a local, rule-based helper using the profile and admission data in the app. It is not connected to a hosted large language model or a live admissions feed. This distinction is intentional until a secure server-side integration and learner-data privacy controls are designed.
+
+The latest verified branch-head CI run is recorded in the pull request. Production deployment and PR merge remain separate release decisions.
