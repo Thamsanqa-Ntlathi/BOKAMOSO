@@ -187,7 +187,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
   if (unis.length === 0) return null
 
   return (
-    <section id="results" className="scroll-mt-6">
+    <section className="scroll-mt-6">
       <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
