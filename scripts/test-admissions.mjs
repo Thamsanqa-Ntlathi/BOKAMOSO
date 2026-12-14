@@ -1295,6 +1295,16 @@ try {
   'VUT mainstream Mechanical Engineering must preserve its 24-point minimum and compulsory subject thresholds')
   assert.ok(vutMechanicalExtended?.pathway && vutMechanicalExtended.minAps === 22,
     'VUT four-year extended Mechanical Engineering must remain a separate 22-point pathway')
+  const vutFis = COURSES.find((course) => course.id === "vut-dip-financial-information-systems")
+  const vutFisMaths = vutFis?.requirements.find((requirement) => requirement.minimumBySubject)
+  assert.equal(vutFisMaths?.minimumBySubject?.maths, 40,
+    'VUT Accountancy Mathematics / Technical Mathematics requirement must reflect Level 3 (40%)')
+  assert.equal(vutFisMaths?.minimumBySubject?.['maths-lit'], 60,
+    'VUT Financial Information Systems Mathematical Literacy requirement must reflect Level 5 (60%)')
+  const vutAudit = COURSES.find((course) => course.id === "vut-dip-internal-auditing")
+  const vutAuditMaths = vutAudit?.requirements.find((requirement) => requirement.minimumBySubject)
+  assert.equal(vutAuditMaths?.minimumBySubject?.['maths-lit'], 70,
+    'VUT Internal Auditing Mathematical Literacy requirement must reflect Level 6 (70%)')
   const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
   assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
     'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
