@@ -25,10 +25,10 @@ Implementation notes:
 
 The official 2027 prospectus says Life Orientation and achievement Level 1 are excluded from APS, and lists the NSC level-to-point conversion. Bokamoso counts the six best eligible subjects, awards 2 points for 30–39%, and assigns zero to 0–29% because Level 1 is excluded. Programme-required subjects can be included in the six when their official requirements are entered. A separate `tut` method was added instead of reusing `standard7`, which awards one point below 30%.
 
-The TUT directory entry is now configured with a maximum of 42. The TUT programme catalogue is still pending; programme-specific thresholds, subject minima, route alternatives and campus details must be added from the prospectus before course matches can be shown.
+The TUT directory entry is configured with a maximum of 42. The programme catalogue now contains 47 source-linked 2027 routes across Arts and Design, Economics and Finance, Engineering and the Built Environment, and Science. This remains a partial transcription of TUT's much larger prospectus; the new routes are not a claim of complete faculty coverage.
 
 Source:
-- TUT 2027 First Year Course Information prospectus: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
+- TUT 2027 First Year Course Information prospectus: https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/First-Year-Course_Information.pdf
 
 ## Remaining seven institutions — evidence review
 
@@ -91,17 +91,6 @@ Sources:
 - https://www.spu.ac.za/index.php/how-to-apply/
 - https://www.spu.ac.za/
 
-### Tshwane University of Technology (TUT)
-**Status: configured — official 2027 prospectus states the general six-subject APS rules.**
-
-The 2027 First Year Course Information prospectus states that Life Orientation and NSC Level 1 subjects are not considered in the APS. It requires at least six NSC subjects, including English, Mathematics / Technical Mathematics or Mathematical Literacy as required by the programme, and further programme-required subjects. The NSC conversion table gives Level 2 = 2 points (30–39%), Level 3 = 3 (40–49%), through Level 7 = 7 (80–100%). Because Level 1 (0–29%) is excluded, Bokamoso assigns no APS points to that band. The calculator selects the six best eligible subjects and can force verified programme-required subjects into the six.
-
-**Implementation decision:** configure a dedicated `tut` method rather than reusing the generic `standard7` method, because the generic method awards one point for 0–29% while TUT explicitly excludes Level 1 subjects. TUT's programme-level requirements are now represented for 12 2027 routes: six Engineering and Built Environment BEngTech routes, BNursing, BEnvironmental Health, BPharm, HCert Forestry Management, and Diploma in Accounting. Each row carries the 2027 prospectus source and year, APS floor, compulsory subject thresholds and campus listing. The catalogue is still a partial transcription, not the full TUT prospectus; programme-level selection conditions and all remaining qualifications still need to be added.
-
-Sources:
-- TUT 2027 First Year Course Information prospectus: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
-- TUT official study information: https://www.tut.ac.za/study-at-tut/
-
 ### University of Zululand (UNIZULU)
 **Status: pending — official faculty handbook source is dated 2026 and should be reconciled with 2027 rules.**
 
@@ -137,8 +126,19 @@ This audit is a research register, not a claim that the seven remaining methods 
 
 ### TUT 2027 programme catalogue — implementation record
 
-Twenty-one programme routes have been transcribed from the 2027 First Year Course Information prospectus into `src/data/courses.ts`: BEngTech Civil, Electrical, Industrial, Mechanical, Mechatronics and Metallurgical Engineering; Dip Building Science, Civil Engineering, Electrical Engineering, Geomatics and Analytical Chemistry; BSc Industrial Chemistry; BNursing; BEnvironmental Health; BPharm; HCert Forestry Management, Construction Engineering (Material Test and Water and Waste), Electrical Engineering and Mechanical Engineering; and Dip Accounting. The records include the prospectus year and source URL, the published APS minimum, compulsory subject level thresholds, and campus information where the prospectus identifies it. Three multi-subject conditions are explicitly modelled: Electrical Engineering requires three additional subjects at Level 4, while Pharmacy and Environmental Health each require two additional subjects at Level 4. These additional subjects must be distinct from the named compulsory subjects. Alternative APS floors are recorded for Forestry Management (18 with Mathematics/Technical Mathematics; 21 with Mathematical Literacy) and Accounting (22 with Accounting/Mathematics/Technical Mathematics; 24 with Mathematical Literacy).
+Forty-seven programme routes are now transcribed from the official 2027 First Year Course Information prospectus into `src/data/courses.ts`. The catalogue is still partial and is not a complete transcription of TUT's more than 300 programme options.
 
-Campus handling follows the prospectus layout: the faculty heading gives the primary campus, while the programme row lists additional campuses. Thus Electrical Engineering records Pretoria and eMalahleni; Accounting records Ga-Rankuwa, Mbombela and Polokwane; Forestry Management is explicitly Mbombela-only. This is a partial 21-route transcription and must not be presented as TUT's complete programme list. Programme closing dates and live capacity are deliberately not modelled as current availability.
+The 47 records are grouped as follows:
 
-Source: https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf (2027 First Year Course Information; programme tables in the Engineering and Built Environment, Economics and Finance, and Science faculty sections).
+- **Arts and Design (13):** Commercial Photography; Fashion Design and Technology; Fine and Applied Arts; Integrated Communication Design; Interior Design; Jewellery Design and Manufacture; Motion Picture Production; Performing Arts (Dance, Jazz Music, Opera, Technical Theatre and Design, and Theatre Arts and Performance); and HCert Music.
+- **Economics and Finance (7):** Accounting; Economics; Financial Management; Financial Planning; Internal Auditing; Public Finance; and HCert Accounting.
+- **Engineering and the Built Environment (21):** BArch/Bachelor of Architecture; the separate five-year BArch Extended route; BGeomatics; BEngTech Chemical, Civil, Electrical, Industrial, Mechanical, Mechatronics and Metallurgical Engineering; BEng Materials Engineering (Polymer Technology); Diplomas in Building Science, Civil Engineering, Electrical Engineering, Geomatics and Industrial Design; and Higher Certificates in Construction Engineering (Material Test and Water and Waste), Electrical Engineering, Industrial Engineering and Mechanical Engineering.
+- **Science (6):** BSc Industrial Chemistry; Diploma in Analytical Chemistry; BNursing; BEnvironmental Health; BPharm; and HCert Forestry Management.
+
+Each route records the 2027 source year, APS minimum, compulsory subject thresholds and the campus stated by the faculty heading; additional campuses are included only where the prospectus lists them. The 13 Arts and Design routes use Arts Campus; the Economics and Finance routes use Ga-Rankuwa with Mbombela and Polokwane added only for the rows that list them; the new Engineering and Built Environment routes use Pretoria. The general TUT requirement of at least six NSC subjects, including English, is checked separately from APS completion. Diploma routes also apply the prospectus's general four-subject Level 3 NSC endorsement rule; bachelor routes apply the four-subject Level 4 rule. Higher Certificate routes are not assigned a bachelor or diploma endorsement.
+
+Conditional APS floors are kept distinct from subject minima: Forestry Management uses 18 with Mathematics/Technical Mathematics and 21 with Mathematical Literacy; Accounting, Financial Management, Financial Planning and Internal Auditing use 22 with Accounting/Mathematics/Technical Mathematics and 24 with Mathematical Literacy; Economics uses 22 with Mathematics/Technical Mathematics and 24 with Mathematical Literacy; Public Finance uses 22 with Mathematics/Technical Mathematics, 23 with Accounting and 24 with Mathematical Literacy; HCert Accounting uses 22 with Mathematics/Technical Mathematics and 23 with Mathematical Literacy. These routes select the lowest published APS floor only when the learner's entered subject meets that route's own minimum.
+
+Recommended subjects are not treated as compulsory: for example, Interior Design's named design/technology subjects remain recommendations. The 2027 First Year Course Information tables used for these records do not publish qualification codes or SAQA IDs, so those fields remain unset rather than guessed. Programme closing dates, live capacity and current intake availability are deliberately not modelled.
+
+Source: https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/First-Year-Course_Information.pdf (2027 First Year Course Information; Arts and Design, Economics and Finance, and Engineering and the Built Environment programme tables, pages 3–6).

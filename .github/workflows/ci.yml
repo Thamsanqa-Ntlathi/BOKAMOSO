@@ -4,6 +4,9 @@ on:
   pull_request:
     branches:
       - main
+  push:
+    branches:
+      - development/aps-accuracy-and-tvet-programmes
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}

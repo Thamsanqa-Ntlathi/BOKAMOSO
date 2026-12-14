@@ -972,13 +972,69 @@ try {
   ]), [['accounting']])
   assert.ok(tutRequired.counted.some((item) => item.subject === 'accounting'),
     'TUT programme-required subjects must be included in the six APS subjects when provided')
-  assert.equal(COURSES.filter((course) => course.uni === 'tut').length, 0,
-    'TUT should not imply programme catalogue coverage until its 2027 programme rows are added')
 
   const tutCourses = COURSES.filter((course) => course.uni === 'tut')
-  assert.equal(tutCourses.length, 21, 'TUT catalogue should include twenty-one source-linked 2027 programme routes')
-  assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('TUT2027.pdf')),
+  assert.equal(tutCourses.length, 47, 'TUT catalogue should include forty-seven source-linked 2027 programme routes')
+  assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('First-Year-Course_Information.pdf')),
     'Every TUT programme route must identify the 2027 prospectus source')
+
+  const tutExpandedRouteExpectations = [["tut-dip-commercial-photography",22,40,"Arts Campus","diploma"],["tut-dip-fashion-design-technology",20,40,"Arts Campus","diploma"],["tut-dip-fine-applied-arts",20,40,"Arts Campus","diploma"],["tut-dip-integrated-communication-design",24,50,"Arts Campus","diploma"],["tut-dip-interior-design",22,50,"Arts Campus","diploma"],["tut-dip-jewellery-design-manufacture",20,40,"Arts Campus","diploma"],["tut-dip-motion-picture-production",22,50,"Arts Campus","diploma"],["tut-dip-performing-arts-dance",20,50,"Arts Campus","diploma"],["tut-dip-performing-arts-jazz-music",20,50,"Arts Campus","diploma"],["tut-dip-performing-arts-opera",20,50,"Arts Campus","diploma"],["tut-dip-performing-arts-technical-theatre",20,50,"Arts Campus","diploma"],["tut-dip-performing-arts-theatre-arts",20,50,"Arts Campus","diploma"],["tut-hcert-music",18,40,"Arts Campus",null],["tut-dip-economics",22,50,"Ga-Rankuwa","diploma"],["tut-dip-financial-management",22,50,"Ga-Rankuwa","diploma"],["tut-dip-financial-planning",22,50,"Ga-Rankuwa","diploma"],["tut-dip-internal-auditing",22,50,"Ga-Rankuwa","diploma"],["tut-dip-public-finance",22,50,"Ga-Rankuwa","diploma"],["tut-hcert-accounting",22,50,"Ga-Rankuwa",null],["tut-bachelor-architecture",25,50,"Pretoria","bachelor"],["tut-bachelor-architecture-extended",25,50,"Pretoria","bachelor"],["tut-bgeomatics",25,50,"Pretoria","bachelor"],["tut-bengtech-chemical",28,50,"Pretoria","bachelor"],["tut-beng-materials-polymer-technology",28,50,"Pretoria","bachelor"],["tut-dip-industrial-design",21,50,"Pretoria","diploma"],["tut-hcert-industrial-engineering",20,50,"Pretoria",null]]
+  for (const [id, minAps, englishMinimum, campus, endorsement] of tutExpandedRouteExpectations) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course, `TUT 2027 route ${id} must be present`)
+    assert.equal(course.minAps, minAps, `TUT route ${id} must retain its published APS minimum`)
+    assert.deepEqual(course.campuses, [campus], `TUT route ${id} must retain its prospectus campus`)
+    assert.equal(course.sourceYear, 2027, `TUT route ${id} must retain its source year`)
+    assert.ok(course.requirements.some((requirement) =>
+      requirement.min === englishMinimum &&
+      requirement.anyOf.some((subject) => subject === 'english-hl' || subject === 'english-fal')),
+    `TUT route ${id} must enforce its published English level`)
+    assert.equal(course.nscEndorsement, endorsement, `TUT route ${id} must use the correct NSC endorsement rule`)
+  }
+  assert.equal(tutExpandedRouteExpectations.length, 26, 'This update must add twenty-six prospectus-backed TUT routes')
+
+  const tutFashion = COURSES.find((course) => course.id === 'tut-dip-fashion-design-technology')
+  const tutArtsProfile = profile([
+    ['english-fal',40], ['maths',50], ['physical-sciences',50],
+    ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
+  ])
+  assert.equal(evaluateCourse(tutFashion, tut, tutArtsProfile).status, 'qualify',
+    'TUT Fashion Design and Technology should qualify when its English, diploma endorsement and APS minimums are met')
+
+  const tutIntegratedDesign = COURSES.find((course) => course.id === 'tut-dip-integrated-communication-design')
+  const tutIntegratedLowEnglish = evaluateCourse(tutIntegratedDesign, tut, profile([
+    ['english-fal',45], ['maths',60], ['physical-sciences',60],
+    ['life-sciences',60], ['geography',60], ['history',60], ['life-orientation',80],
+  ]))
+  assert.ok(tutIntegratedLowEnglish.gaps.some((gap) => gap.includes('English') && gap.includes('50%')),
+    'TUT Integrated Communication Design must enforce its higher English Level 4 minimum')
+
+  const tutInteriorDesign = COURSES.find((course) => course.id === 'tut-dip-interior-design')
+  assert.equal(tutInteriorDesign.requirements.length, 1,
+    'TUT Interior Design recommended subjects must not be promoted to compulsory requirements')
+  assert.ok(tutInteriorDesign.note.includes('recommended, not compulsory'),
+    'TUT Interior Design must explain that its additional named subjects are recommendations')
+
+  const tutChemicalEngineering = COURSES.find((course) => course.id === 'tut-bengtech-chemical')
+  assert.equal(evaluateCourse(tutChemicalEngineering, tut, profile([
+    ['english-fal',60], ['maths',60], ['physical-sciences',60],
+    ['life-sciences',60], ['geography',60], ['history',60], ['life-orientation',80],
+  ])).status, 'qualify',
+    'TUT Chemical Engineering must match at the published APS and compulsory subject levels')
+
+  const tutEconomicsMathLit = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-dip-economics'),
+    tut,
+    profile([
+      ['english-fal',60], ['maths-lit',70], ['accounting',50],
+      ['history',50], ['geography',50], ['life-sciences',50], ['life-orientation',80],
+    ]),
+  )
+  assert.equal(tutEconomicsMathLit.requiredAps, 24,
+    'TUT Economics must use the 24-point Mathematical Literacy route')
+  assert.equal(tutEconomicsMathLit.status, 'qualify',
+    'TUT Economics Mathematical Literacy route should match when its Level 6 subject minimum is met')
+
   const tutMechanical = COURSES.find((course) => course.id === 'tut-bengtech-mechanical')
   assert.ok(tutMechanical && tutMechanical.minAps === 28 && tutMechanical.campuses?.includes('Pretoria'),
     'TUT Mechanical Engineering must carry the published APS threshold and Pretoria campus')
@@ -1001,6 +1057,12 @@ try {
   ]))
   assert.equal(tutForestryMathLit.requiredAps, 21,
     'TUT Forestry Management must select its 21-point Mathematical Literacy route')
+  const tutForestryMaths = evaluateCourse(tutForestry, tut, profile([
+    ['english-fal',50], ['maths',60], ['accounting',50],
+    ['history',50], ['geography',50], ['tourism',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutForestryMaths.requiredAps, 18,
+    'TUT Forestry Management must retain its 18-point Mathematics route when Mathematical Literacy is not used')
   assert.equal(tutForestryMathLit.status, 'qualify',
     'TUT Forestry Management Mathematical Literacy route should qualify at the published subject and APS minimums')
   const tutCivilDiploma = COURSES.find((course) => course.id === 'tut-dip-civil-engineering')
@@ -1053,10 +1115,16 @@ try {
   const tutAccounting = COURSES.find((course) => course.id === 'tut-dip-accounting')
   assert.ok(tutAccounting && tutAccounting.minAps === 22 && tutAccounting.minApsBySubject?.['maths-lit'] === 24,
     'TUT Accounting must preserve the separate Mathematical Literacy APS minimum')
+  const tutAccountingMaths = evaluateCourse(tutAccounting, tut, profile([
+    ['english-fal',60], ['maths',60], ['accounting',50],
+    ['history',50], ['geography',50], ['life-sciences',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutAccountingMaths.requiredAps, 22,
+    'TUT Accounting must retain the 22-point Accounting/Mathematics route when Mathematical Literacy is not used')
   assert.deepEqual(tutAccounting.campuses, ['Mbombela', 'Polokwane'],
     'TUT Accounting must record its listed Mbombela and Polokwane campuses')
 
-  console.log('Admission checks passed: TUT six-subject APS and 21 source-linked 2027 programme routes, UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
+  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes, UNISA six-subject APS, NMU Applicant Score, CPUT Method 1/2/3, CUT, WSU, UNIVEN and UL APS methods; NMU quintile bonus, six-subject selection and programme routes; CPUT programme-specific formulas and course matching; CUT six-plus-LO scoring, boundaries, programme prerequisites and ECP limits; source-conflict safeguards; and invalid-mark rejection.')
 } finally {
   await server.close()
 }
