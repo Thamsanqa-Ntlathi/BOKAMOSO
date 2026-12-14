@@ -27,7 +27,7 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 222,
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 223,
     'The current college-page NC(V)/NATED catalogue tranche must contain 222 source-linked listings across nine colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
@@ -128,15 +128,19 @@ try {
     'Ekurhuleni West must retain the Civil Engineering and Building Construction campus')
   assert.ok(ewc.every((offering) => offering.levelLabel === 'NC(V) Levels 2–4'),
     'Ekurhuleni West programme page identifies the NC(V) Level 2–4 range')
-  assert.equal(offeringsForCollege('South West Gauteng TVET College').length, 30,
-    'SWGC should expose 15 NC(V) and 15 NATED listings from its current official programme pages')
+  assert.equal(offeringsForCollege('South West Gauteng TVET College').length, 31,
+    'SWGC should expose 16 NC(V) and 15 NATED listings from its current official programme pages')
   const swgc = offeringsForCollege('South West Gauteng TVET College')
-  assert.equal(swgc.filter((offering) => offering.system === 'NC(V)').length, 15,
+  assert.equal(swgc.filter((offering) => offering.system === 'NC(V)').length, 16,
     'SWGC current NCV page should retain its 15 named programme families')
   assert.equal(swgc.filter((offering) => offering.system === 'NATED / Report 191').length, 15,
     'SWGC current Report 191 page should retain its 15 NATED programme families')
   assert.ok(swgc.every((offering) => offering.campus === undefined),
     'SWGC web programme pages do not state a campus for each individual route; do not infer one')
+  assert.ok(swgc.some((offering) => offering.programme === 'Fundamentals' && offering.system === 'NC(V)'),
+    'SWGC programme directory lists Fundamentals Levels 2–4')
+  assert.ok(swgc.some((offering) => offering.programme === 'Transport and Logistics' && offering.system === 'NC(V)'),
+    'SWGC programme directory separately lists Transport and Logistics Levels 2–4')
   assert.ok(swgc.some((offering) => offering.programme === 'Water and Waste – Water Treatment Practice' && offering.levelLabel === 'NATED N1–N3'),
     'SWGC Water and Waste treatment route must preserve its distinct N1–N3 range')
   const coastalProvinceSearch = searchCollegeOfferings('N4', 'KwaZulu-Natal')
