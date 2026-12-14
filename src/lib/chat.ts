@@ -44,8 +44,10 @@ function uniMentioned(input: string): University | undefined {
     vut: 'vut', 'vaal university': 'vut',
     ump: 'ump', mpumalanga: 'ump',
   }
+  const normalizedInput = ` ${input.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `
   for (const [alias, id] of Object.entries(aliases)) {
-    if (input.includes(alias)) return UNIVERSITY_MAP[id]
+    const normalizedAlias = ` ${alias.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `
+    if (normalizedInput.includes(normalizedAlias)) return UNIVERSITY_MAP[id]
   }
   return undefined
 }
