@@ -76,15 +76,33 @@ Sources (official UFH material):
 - 2026 General Prospectus, APS conversion table and LO cap: https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
 
 ### Sefako Makgatho Health Sciences University (SMU)
-**Status: pending — faculty/programme scoring is not yet a single verified general method.**
+**Status: pending — current school pages contain different scoring conversions and faculty-specific subject baskets; they do not establish one 2027 institution-wide calculator.**
 
-Current official faculty pages show programme-specific subject baskets and totals, including Life Orientation in several health-sciences routes. The BSc pages publish APS minima and required subject points; the Medicine and Health Care Sciences pages use separate selection criteria. Do not assume one universal best-six formula or treat a faculty-specific total as the university-wide APS method.
+Checked against official SMU material on **14 December 2026**. The current Undergraduate Students page links the **2026/2027 Undergraduate Prospectus** and lists 2026 school calendars for Medicine, Dentistry, Pharmacy and Science and Technology; the Health Care Sciences school calendar linked there is 2025. The faculty admission pages do not consistently identify an intake year, and the university states that school admission rules may be amended after publication. Treat these as dated official research evidence, not a verified 2027 calculator specification.
 
-Sources:
-- https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
+The scoring evidence is not internally uniform:
+- **Medicine:** the MBChB page publishes a 1–7 NSC conversion (80–100% = 7, 70–79 = 6, 60–69 = 5, 50–59 = 4, 40–49 = 3, 30–39 = 2, 0–29 = 1). MBChB's published minimum is APS 38: English, Mathematics, Physical Sciences and Life Sciences each at 6 points, an additional subject at 5, another at 4, and Life Orientation at 5. Final selection then ranks actual percentages in English, Mathematics, Physical Sciences, Life Sciences and Life Orientation, with limited places and quota/selection rules. Diagnostic Radiography is listed separately with its own APS/subject basket.
+- **Dentistry:** the NSC conversion also gives 80–100% = 7 and uses a 1–7 band table. BDS publishes APS 37 with English 5, Mathematics/Physical Sciences/Life Sciences 6 each, additional subjects at 5 and 4, and Life Orientation 5. Final ranking uses the four core subjects; Life Orientation is used as a tie-breaker. Dental Therapy and Oral Hygiene have separate totals and selection criteria. Oral Hygiene publishes APS 28 with Mathematics and APS 31 with Mathematical Literacy, plus a distinct Mathematics Literacy point requirement.
+- **Pharmacy:** the BPharm admission page labels the qualification **BPRA01**, publishes minimum total 32, and gives five points each for English, Mathematics, Physical Sciences and Life Sciences, four for Life Orientation and four for each of two additional subjects. Its NSC conversion lists only 50–100% (50–59 = 4, 60–69 = 5, 70–79 = 6, 80–89 = 7, 90–100 = 8); it does not publish 0–49% bands. The separate Pharmacy programme page identifies **BPHA01**, so the programme code is deliberately left blank in the structured record until SMU resolves the mismatch. The Medicine scale must not be substituted for Pharmacy.
+- **Health Care Sciences:** the admissions page gives programme-specific subject baskets, usually including Life Orientation. Dietetics is APS 25; Nursing and Midwifery is APS 25 or a combined score of 16 on its first four subjects; Occupational Therapy is APS 25; Physiotherapy is APS 28; Speech Language Pathology and Audiology are APS 25. The separate Health Care Sciences programme page gives Nursing and Midwifery an alternative **21-point** NSC construction (any two of Mathematics, Physical Sciences and Life Sciences; English; three additional subjects) plus computer literacy at NQF Level 3. The admissions page and programme page therefore disagree on the Nursing entry construction; that record stays review-only rather than choosing one rule.
+- **Science and Technology:** normal BSc admission requires an NSC bachelor endorsement and APS 25, with English 4, Mathematics 5, Life Sciences 4, Physical Sciences 4 and any two other NSC subjects at 4 each. Subject-stream selection then requires the relevant stream subject at 5. The BSc Extended Curriculum Programme requires a bachelor endorsement, APS 24, English/Mathematics/Life Sciences/Physical Sciences at 4 each and any two other NSC subjects at 4; the ECP is described as four years.
+
+**Programme data added separately from calculator logic:** 19 source-linked SMU programme leads have been added across Medicine, Dentistry, Pharmacy, Health Care Sciences, and Science and Technology. They retain the published programme name, subject basket, published programme minimum, available official code, source URL and 2026 evidence year. The MBChB ECP (BMCA01) is listed on the official Medicine programme page, but the live admission page does not publish a separate current NSC entry threshold for that ECP; it is therefore not given an inferred minimum or shown as a scored route. Where the programme code is conflicted or absent, it is left blank. No campus or intake availability is inferred.
+
+**Learner-facing implementation decision:** retain SMU's university-wide APS method as `pending`. All 19 records are source-backed research leads marked **not assessed**. The app does not calculate an SMU APS, compare marks, or issue qualify/close/miss results for them. The current evidence supports programme discovery, but it is not enough to build a single common 2027 scoring engine.
+
+Sources (official SMU material checked 14 December 2026):
+- Undergraduate Students page and 2026/2027 prospectus link: https://www.smu.ac.za/students/apply/undergraduate-students/
+- Medicine admission requirements: https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
+- Medicine undergraduate programme list (BMC01, BDR01, BMCA01): https://www.smu.ac.za/schools/medicine/school-of-medicine-undergraduate-programmes/
+- Dentistry admission requirements: https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/
+- Dentistry programme list: https://www.smu.ac.za/schools/oral-health-sciences/school-of-oral-health-academic-programmes/
+- Pharmacy admission requirements (BPRA01): https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
+- Pharmacy programme list (BPHA01): https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/
+- Health Care Sciences admission requirements: https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
+- Health Care Sciences programme list (including Nursing and Midwifery): https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/
+- Science and Technology admission requirements: https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/
+- Science and Technology programme list: https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/
 
 ### Sol Plaatje University (SPU)
 **Status: pending — current programme minimums surfaced; common scoring formula not fully verified.**
