@@ -1341,7 +1341,7 @@ try {
   })
   assert.ok(vutChatReply.text.includes('not assessed') && vutChatReply.text.includes('no learner APS or eligibility decision is calculated'),
     'The Guide must not turn a pending-university programme lead into an APS or eligibility claim')
-  assert.ok(!/\\bAPS \\d+ official method pending\\b/.test(vutChatReply.text),
+  assert.ok(!vutChatReply.text.includes('official method pending'),
     'The Guide must not display the pending method label as if it were a valid APS scale')
 
   console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; VUT 46 source-linked 2027 programme leads remain unscored pending clarification; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
