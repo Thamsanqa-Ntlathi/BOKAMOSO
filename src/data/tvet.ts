@@ -26,7 +26,7 @@ export const TVET_COLLEGES: TvetCollege[] = [
   { name: "Capricorn TVET College", province: "Limpopo" , website: 'https://capricornonline.co.za' },
   { name: "Lephalale TVET College", province: "Limpopo", website: 'https://www.dhet.gov.za/SitePages/L.aspx', websiteLabel: 'DHET college contact listing ↗' },
   { name: "Letaba TVET College", province: "Limpopo" , website: 'https://www.letcol.co.za' },
-  { name: "Mopani South East TVET College", province: "Limpopo", aliases: ["Mopani South East TVET College"] , website: 'https://www.mopanicollege.edu.za' },
+  { name: "Mopani South East TVET College", province: "Limpopo", aliases: ["Mopani South East TVET College", "Mopani TVET College"] , website: 'https://www.mopanicollege.edu.za' },
   { name: "Sekhukhune TVET College", province: "Limpopo" , website: 'https://www.sekhukhunetvet.edu.za' },
   { name: "Vhembe TVET College", province: "Limpopo" , website: 'https://www.vhembecollege.edu.za' },
   { name: "Waterberg TVET College", province: "Limpopo" , website: 'https://www.waterbergcollege.co.za' },
