@@ -5,6 +5,10 @@ const server = await createServer({
   configFile: './vite.config.ts',
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
+  // The admission suite imports modules directly through ssrLoadModule; it
+  // does not serve browser pages, so dependency discovery only starts a scan
+  // that races with server.close() during teardown.
+  optimizeDeps: { noDiscovery: true, include: [] },
   logLevel: 'error',
 })
 
