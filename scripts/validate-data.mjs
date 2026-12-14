@@ -29,6 +29,12 @@ function stringValue(node) {
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
   return undefined
 }
+function resolvedStringValue(node, sourceFile) {
+  const direct = stringValue(node)
+  if (direct !== undefined) return direct
+  if (node && ts.isIdentifier(node)) return stringValue(findVariableInitializer(sourceFile, node.text))
+  return undefined
+}
 
 function numberValue(node) {
   if (node && ts.isNumericLiteral(node)) return Number(node.text)
@@ -136,10 +142,10 @@ const courseRows = courseObjects.map((object) => ({
   uni: stringValue(getProperty(object, 'uni', courseSource)),
   minAps: numberValue(getProperty(object, 'minAps', courseSource)),
   maxAps: numberValue(getProperty(object, 'maxAps', courseSource)),
-  thresholdDescription: stringValue(getProperty(object, 'thresholdDescription', courseSource)),
-  applicationDeadline: stringValue(getProperty(object, 'applicationDeadline', courseSource)),
-  programmeSourceUrl: stringValue(getProperty(object, 'programmeSourceUrl', courseSource)),
-  admissionReview: stringValue(getProperty(object, 'admissionReview', courseSource)),
+  thresholdDescription: resolvedStringValue(getProperty(object, 'thresholdDescription', courseSource), courseSource),
+  applicationDeadline: resolvedStringValue(getProperty(object, 'applicationDeadline', courseSource), courseSource),
+  programmeSourceUrl: resolvedStringValue(getProperty(object, 'programmeSourceUrl', courseSource), courseSource),
+  admissionReview: resolvedStringValue(getProperty(object, 'admissionReview', courseSource), courseSource),
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
   apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
@@ -157,7 +163,7 @@ for (const row of courseRows) {
       `Course ${row.id} has no numeric APS but is missing its published threshold description.`)
   }
   if (row.applicationDeadline !== undefined) {
-    assert(/^\\d{4}-\\d{2}-\\d{2}$/.test(row.applicationDeadline),
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(row.applicationDeadline),
       `Course ${row.id} has an application deadline that is not an ISO calendar date.`)
     assert(Boolean(row.programmeSourceUrl),
       `Course ${row.id} needs a direct official source for its application deadline.`)
