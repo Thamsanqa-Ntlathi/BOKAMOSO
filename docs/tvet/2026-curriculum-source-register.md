@@ -25,7 +25,7 @@ Bokamoso therefore:
 
 ## College-page NC(V) and NATED pilot — 14 December 2026
 
-The first college-page programme tranche is now implemented as a separate `TVET_COLLEGE_OFFERINGS` dataset, not mixed into the DHET occupational-provider table. It contains **140 listings across five colleges**:
+The first college-page programme tranche is now implemented as a separate `TVET_COLLEGE_OFFERINGS` dataset, not mixed into the DHET occupational-provider table. It contains **159 listings across six colleges**:
 
 | College | Listings | Evidence captured |
 | --- | ---: | --- |
@@ -34,6 +34,7 @@ The first college-page programme tranche is now implemented as a separate `TVET_
 | Sekhukhune TVET College | 19 | Eight NC(V) routes with CS Barlow / CN Phatudi campus labels, plus eleven NATED Engineering and Business Studies routes from the college's course pages. |
 | Letaba TVET College | 13 | Six NC(V) and seven NATED programme pages with published levels and campus locations where stated. NATED routes include Business Management, Management Assistant, Financial Management, Electrical, Civil and Mechanical Engineering, and Farming Management & Mechanisation. |
 | Vhembe TVET College | 56 | Campus-specific routes across Makwarela (23), Thengwe (4), Tshisimani (16), Mavhoi (6), Mashamba (4) and Musina (3), using the college's own campus programme pages. The visible pages explicitly identify NC(V) Levels 2–4 and NATED N4–N6 or N1–N6 ranges. Mashamba records only Farming Management where its campus page names it; the three Musina Engineering routes are transcribed from the Musina campus page. |
+| Mopani TVET College | 19 | Five NC(V) and six NATED / Report 191 routes from Phalaborwa Campus, plus five NC(V) and three NATED routes from Sir Val Duncan Campus. Current college programme pages show NC(V) Levels 2–4 and NATED N4–N6 subject structures. |
 
 The implementation stores the college, programme name, system (NC(V) or NATED / Report 191), level label, campus where published, official source URL and source-check date. It does not create APS scores for TVET programmes, and it does not infer that every route is open for the next intake. Where a college page does not state a level or campus, the user interface says so instead of filling in a guessed value.
 
@@ -43,8 +44,9 @@ Official college programme pages:
 - Sekhukhune TVET College — [NC(V) programmes](https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html), [NATED programmes](https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html).
 - Letaba TVET College — [NC(V) Office Administration](https://dev.letcol.co.za/programs/ncv-office-administration-l2-l4), [NC(V) Tourism](https://dev.letcol.co.za/programs/ncv-tourism-l2-l4), [NATED Business Management](https://www.dev.letcol.co.za/programs/business-management-nated), and the [official course index](https://dev.letcol.co.za/about/courses-offered).
 - Vhembe TVET College — [Makwarela](https://www.vhembecollege.edu.za/makwarela/), [Thengwe](https://www.vhembecollege.edu.za/thengwe-campus/), [Tshisimani](https://www.vhembecollege.edu.za/tshisimani-campus/), [Mavhoi](https://www.vhembecollege.edu.za/mavhoi-campus/), [Mashamba](https://www.vhembecollege.edu.za/mashamba-campus/) and [Musina](https://www.vhembecollege.edu.za/musina-campus/) campus programme pages.
+- Mopani TVET College — [NC(V) programme list](https://mopanicollege.edu.za/national-certificate-vocational/) and [NATED / Report 191 programme list](https://mopanicollege.edu.za/nated-report-191-programmes/).
 
-**Next data collection step:** extend this source-backed college-page catalogue to the remaining 45 public colleges. For each college, use its current official programme page or prospectus and record programme system, level, campus (where published), source URL and date checked. Keep these programme-page records separate from the DHET occupational provider register. Do not infer a campus or current intake from a curriculum document or an old prospectus.
+**Next data collection step:** extend this source-backed college-page catalogue to the remaining 44 public colleges. For each college, use its current official programme page or prospectus and record programme system, level, campus (where published), source URL and date checked. Keep these programme-page records separate from the DHET occupational provider register. Do not infer a campus or current intake from a curriculum document or an old prospectus.
 
 ## Official college websites
 
