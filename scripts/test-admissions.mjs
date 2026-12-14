@@ -989,7 +989,7 @@ try {
       requirement.min === englishMinimum &&
       requirement.anyOf.some((subject) => subject === 'english-hl' || subject === 'english-fal')),
     `TUT route ${id} must enforce its published English level`)
-    assert.equal(course.nscEndorsement, endorsement, `TUT route ${id} must use the correct NSC endorsement rule`)
+    assert.equal(course.nscEndorsement ?? null, endorsement, `TUT route ${id} must use the correct NSC endorsement rule`)
   }
   assert.equal(tutExpandedRouteExpectations.length, 26, 'This update must add twenty-six prospectus-backed TUT routes')
 
@@ -1034,6 +1034,29 @@ try {
     'TUT Economics must use the 24-point Mathematical Literacy route')
   assert.equal(tutEconomicsMathLit.status, 'qualify',
     'TUT Economics Mathematical Literacy route should match when its Level 6 subject minimum is met')
+
+
+  const tutPublicFinance = COURSES.find((course) => course.id === 'tut-dip-public-finance')
+  const tutPublicFinanceAccounting = evaluateCourse(tutPublicFinance, tut, profile([
+    ['english-fal',60], ['accounting',50], ['maths',60],
+    ['physical-sciences',50], ['life-sciences',50], ['geography',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutPublicFinanceAccounting.requiredAps, 23,
+    'TUT Public Finance must use APS 23 when the Accounting route is selected')
+  const tutPublicFinanceMaths = evaluateCourse(tutPublicFinance, tut, profile([
+    ['english-fal',60], ['maths',40], ['physical-sciences',50],
+    ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutPublicFinanceMaths.requiredAps, 22,
+    'TUT Public Finance must use APS 22 when the Mathematics route is selected')
+
+  const tutHigherCertificateAccounting = COURSES.find((course) => course.id === 'tut-hcert-accounting')
+  const tutHigherCertificateAccountingMathLit = evaluateCourse(tutHigherCertificateAccounting, tut, profile([
+    ['english-fal',60], ['maths-lit',50], ['accounting',50],
+    ['history',50], ['geography',50], ['life-sciences',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutHigherCertificateAccountingMathLit.requiredAps, 23,
+    'TUT Higher Certificate Accounting must use APS 23 for its Mathematical Literacy route')
 
   const tutMechanical = COURSES.find((course) => course.id === 'tut-bengtech-mechanical')
   assert.ok(tutMechanical && tutMechanical.minAps === 28 && tutMechanical.campuses?.includes('Pretoria'),
