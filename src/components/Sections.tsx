@@ -76,10 +76,9 @@ export function TvetSection() {
     )
   }, [query])
 
-  const matchedCollegeOfferings = useMemo(
-    () => searchCollegeOfferings(query, province),
-    [query, province],
-  )
+  // The catalogue is small enough to filter directly; avoid adding a
+  // manual memo boundary the React Compiler cannot preserve.
+  const matchedCollegeOfferings = searchCollegeOfferings(query, province)
   const collegeOfferingCollegeCount = new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size
 
   const occupationalCount = TVET_PROGRAMMES.filter(
