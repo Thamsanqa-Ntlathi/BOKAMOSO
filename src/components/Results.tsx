@@ -78,7 +78,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs {uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} {match.requiredAps}{match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}{match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : ` ${uni.scaleLabel}`}
+            {match.course.faculty} · {uni.method === 'pending'
+              ? `published threshold APS ${match.requiredAps} · not scored`
+              : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -294,7 +296,9 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
 
               {uni.method === 'pending' ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
-                  Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
+                  {matches.length > 0
+                    ? 'The entries below are transcribed from an official programme guide. They are unscored research leads, not eligibility matches: Bokamoso does not calculate an APS or compare your marks while this university’s scoring method remains unverified.'
+                    : 'Programme matching will appear once this university’s official APS formula and programme entry requirements have been verified. For now, use the official site above to confirm the latest prospectus.'}
                 </div>
               ) : qualifying.length > 0 && (
                 <>
@@ -323,11 +327,12 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {review.length > 0 && (
                 <>
                   <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    Confirm these programme rules with {uni.short}
+                    {uni.method === 'pending' ? 'Published programme requirements — not assessed' : `Confirm these programme rules with ${uni.short}`}
                   </p>
                   <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                    An official prospectus and a current programme page contain different or discretionary requirements.
-                    These records are not confirmed matches until the institution clarifies the rule.
+                    {uni.method === 'pending'
+                      ? 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.'
+                      : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {review.map((m) => (
