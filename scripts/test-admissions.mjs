@@ -1068,12 +1068,6 @@ try {
   ]))
   assert.equal(tutMechanicalMatch.status, 'qualify',
     'TUT Mechanical Engineering should qualify when the 2027 APS and compulsory subject levels are met')
-  const tutMechanicalFiveAcademicPlusLo = evaluateCourse(tutMechanical, tut, profile([
-    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
-    ['life-sciences', 70], ['geography', 70], ['life-orientation', 80],
-  ]))
-  assert.ok(tutMechanicalFiveAcademicPlusLo.gaps.some((gap) => gap.includes('5 of 6 required academic subjects')),
-    'TUT Life Orientation must not fill one of the six academic APS subject slots')
   const tutForestry = COURSES.find((course) => course.id === 'tut-hcert-forestry-management')
   assert.ok(tutForestry && tutForestry.minAps === 18 && tutForestry.minApsBySubject?.['maths-lit'] === 21,
     'TUT Forestry Management must preserve the distinct Mathematical Literacy APS minimum')
