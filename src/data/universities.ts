@@ -149,7 +149,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Durban',
     province: 'KwaZulu-Natal',
     method: 'pending',
-    methodNote: "DUT’s 2027 application page says undergraduate applications closed on 30 September 2026. Programme requirements are published separately by faculty, but Bokamoso has not verified a complete institution-wide score conversion and subject-counting formula. No APS or eligibility result is calculated.",
+    methodNote: "DUT’s 2027 faculty notices show different admission routes and subject rules, but no complete university-wide APS conversion and subject-counting formula has been verified. The Applied Sciences extension closed on 31 October 2026; the Engineering and Built Environment ECP notice lists 31 December 2026. The 15 source-linked programme leads are unscored research references, not eligibility decisions. Confirm the exact programme and CAO status directly with DUT.",
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.dut.ac.za',
