@@ -47,5 +47,8 @@ jobs:
       - name: Test offline service worker behavior
         run: npm run test:service-worker
 
+      - name: Test TVET college directory and programme listings
+        run: npm run test:tvet-directory
+
       - name: Type-check and build
         run: npm run build
