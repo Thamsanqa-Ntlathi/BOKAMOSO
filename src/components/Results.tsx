@@ -79,9 +79,11 @@ function MatchCard({ match }: { match: CourseMatch }) {
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
             {match.course.faculty} · {uni.method === 'pending'
-              ? (match.course.minApsBySubject
-                ? `published minimums by subject: ${Object.entries(match.course.minApsBySubject).map(([subject, points]) => `${subjectLabel(subject)} ${points}`).join(' / ')} · not scored`
-                : `published threshold APS ${match.requiredAps} · not scored`)
+              ? (match.course.thresholdDescription
+                ? `${match.course.thresholdDescription} · not scored`
+                : match.course.minApsBySubject
+                  ? `published minimums by subject: ${Object.entries(match.course.minApsBySubject).map(([subject, points]) => `${subjectLabel(subject)} ${points}`).join(' / ')} · not scored`
+                  : `published threshold APS ${match.requiredAps} · not scored`)
               : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
@@ -145,11 +147,12 @@ function MatchCard({ match }: { match: CourseMatch }) {
               Official programme/admission source →
             </a>
           )}
-          {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear) && (
+          {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear || match.course.applicationDeadline) && (
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.programmeCode && <span>Qualification code: {match.course.programmeCode}</span>}
               {match.course.saqaId && <span>SAQA ID: {match.course.saqaId}</span>}
               {match.course.sourceYear && <span>Prospectus: {match.course.sourceYear}</span>}
+              {match.course.applicationDeadline && <span>Published CAO closing date: {new Date(`${match.course.applicationDeadline}T00:00:00`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>}
               {match.course.campuses?.length && <span>Listed campus: {match.course.campuses.join(', ')}</span>}
             </div>
           )}
