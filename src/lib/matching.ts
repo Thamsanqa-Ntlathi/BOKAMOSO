@@ -218,9 +218,14 @@ export function evaluateCourse(
   aps?: ApsResult,
 ): CourseMatch {
   const bonusSubjects = course.apsBonusSubjects ?? []
-  const apsSubjectGroups = course.requirements
-    .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
-    .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
+  // UNISA publishes a six-recognised-subject score. Its programme subject
+  // prerequisites are separate entry conditions and must not displace a
+  // higher-scoring subject from the institution-wide APS total.
+  const apsSubjectGroups = uni.method === 'unisa'
+    ? []
+    : course.requirements
+      .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
+      .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
   const result = uni.method === 'cput'
     ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1')
     : aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
