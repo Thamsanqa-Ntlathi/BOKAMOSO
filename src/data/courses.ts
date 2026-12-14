@@ -5002,13 +5002,9 @@ COURSES.push(
  * confirmed by SMU.
  */
 const SMU_MEDICINE_SOURCE = 'https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/'
-const SMU_MEDICINE_PROGRAMMES_SOURCE = 'https://www.smu.ac.za/schools/medicine/school-of-medicine-undergraduate-programmes/'
 const SMU_DENTISTRY_SOURCE = 'https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/'
-const SMU_DENTISTRY_PROGRAMMES_SOURCE = 'https://www.smu.ac.za/schools/oral-health-sciences/school-of-oral-health-academic-programmes/'
 const SMU_HEALTH_SOURCE = 'https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/'
-const SMU_HEALTH_PROGRAMMES_SOURCE = 'https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/'
 const SMU_SCIENCE_SOURCE = 'https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/'
-const SMU_SCIENCE_PROGRAMMES_SOURCE = 'https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/'
 const SMU_PHARMACY_SOURCE = 'https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/'
 const SMU_ADMISSION_REVIEW =
   'SMU publishes faculty-specific selection rules rather than one verified university-wide APS method. The current Medicine page maps NSC 80–100% to 7 points, while the Pharmacy page maps 90–100% to 8 points and 80–89% to 7; Health Care Sciences and Science and Technology publish their own subject baskets and totals. The university links a 2026/2027 prospectus, but these school-rule pages do not state a common 2027 conversion and subject-counting rule. This record is an official-source research lead only: Bokamoso does not calculate an SMU APS or assess eligibility until SMU confirms the applicable 2027 rules.'
@@ -5050,7 +5046,7 @@ COURSES.push(
       physicalScience(70),
       lifeScience(70),
       smuOther(smuMedicineCore, 60, 1, 'One other NSC subject 60%'),
-      smuOther([...smuMedicineCore, ...smuOtherSubjects(smuMedicineCore)], 50, 1, 'One further NSC subject 50%'),
+      smuOther(smuMedicineCore, 50, 1, 'One further distinct NSC subject 50%'),
       { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation 60%' },
     ],
     careers: ['Medical doctor', 'Clinical specialist (with further study)', 'Medical researcher'],
@@ -5114,7 +5110,7 @@ COURSES.push(
       physicalScience(70),
       lifeScience(70),
       smuOther(smuDentistryCore, 60, 1, 'One other NSC subject 60%'),
-      smuOther([...smuDentistryCore, ...smuOtherSubjects(smuDentistryCore)], 50, 1, 'One further NSC subject 50%'),
+      smuOther(smuDentistryCore, 50, 1, 'One further distinct NSC subject 50%'),
       { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation 60%' },
     ],
     careers: ['Dentist (subject to professional registration)', 'Oral health researcher', 'Dental academic (with further study)'],
@@ -5299,7 +5295,6 @@ COURSES.push(
     name: 'Bachelor of Pharmacy (BPharm)',
     faculty: 'School of Pharmacy',
     minAps: 32,
-    programmeCode: 'BPHA01',
     sourceYear: SMU_SOURCE_YEAR,
     programmeSourceUrl: SMU_PHARMACY_SOURCE,
     admissionReview: SMU_ADMISSION_REVIEW + ' The School programme page uses code BPHA01, while its admissions page labels the programme BPRA01. The current table gives points only from 50–100%; the 0–49 score bands are not published on that page. Do not substitute the Medicine scale.',
@@ -5394,10 +5389,9 @@ COURSES.push(
     requirements: [
       eng(50),
       pureMaths(60),
-      lifeScience(50),
+      lifeScience(60),
       physicalScience(50),
       smuOther(smuScienceCore, 50, 2, 'Two other NSC subjects 50%'),
-      lifeScience(60),
     ],
     careers: ['Biologist', 'Biochemistry researcher', 'Laboratory scientist'],
     note: 'Science and Technology page: NSC bachelor endorsement and APS 25; English 4, Mathematics 5, Life Sciences 4, Physical Sciences 4 and any two other NSC subjects at 4. Life Sciences stream selection requires the relevant subject at 5. Programme code BSCG01.',
@@ -5419,7 +5413,6 @@ COURSES.push(
       lifeScience(50),
       physicalScience(50),
       smuOther(smuScienceCore, 50, 2, 'Two other NSC subjects 50%'),
-      pureMaths(60),
     ],
     careers: ['Mathematician', 'Statistician', 'Computer scientist'],
     note: 'Science and Technology page: NSC bachelor endorsement and APS 25; English 4, Mathematics 5, Life Sciences 4, Physical Sciences 4 and any two other NSC subjects at 4. Mathematical Sciences stream selection requires Mathematics 5. Programme code BSCH01.',
@@ -5459,10 +5452,9 @@ COURSES.push(
     requirements: [
       eng(50),
       pureMaths(60),
-      lifeScience(50),
+      lifeScience(60),
       physicalScience(50),
       smuOther(smuScienceCore, 50, 2, 'Two other NSC subjects 50%'),
-      lifeScience(60),
     ],
     careers: ['Occupational health practitioner', 'Environmental health specialist', 'Workplace safety researcher'],
     note: 'Science and Technology page: NSC bachelor endorsement and APS 25; English 4, Mathematics 5, Life Sciences 4, Physical Sciences 4 and any two other NSC subjects at 4. Occupational and Environmental Health stream selection requires Life Sciences 5. Programme code BSCJ01.',
