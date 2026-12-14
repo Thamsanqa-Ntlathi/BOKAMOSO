@@ -534,6 +534,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("swgc-ncv-safety-in-society", "South West Gauteng TVET College", "Safety in Society", "NC(V)", "NC(V) Levels 2–4 (campus not specified on this programme page)", "https://www.swgc.co.za/ncv/"),
   collegeOffering("swgc-ncv-tourism", "South West Gauteng TVET College", "Tourism", "NC(V)", "NC(V) Levels 2–4 (campus not specified on this programme page)", "https://www.swgc.co.za/ncv/"),
   collegeOffering("swgc-ncv-transport-logistics", "South West Gauteng TVET College", "Transport and Logistics", "NC(V)", "NC(V) Levels 2–4 (campus not specified on this programme page)", "https://www.swgc.co.za/ncv/"),
+  collegeOffering("swgc-ncv-fundamentals", "South West Gauteng TVET College", "Fundamentals", "NC(V)", "NC(V) Levels 2–4 (campus not specified on this programme page)", "https://www.swgc.co.za/ncv/"),
   collegeOffering("swgc-nated-business-management", "South West Gauteng TVET College", "Business Management", "NATED / Report 191", "NATED N4–N6", "https://www.swgc.co.za/report-191-nated-n1-n6/"),
   collegeOffering("swgc-nated-financial-management", "South West Gauteng TVET College", "Financial Management", "NATED / Report 191", "NATED N4–N6", "https://www.swgc.co.za/report-191-nated-n1-n6/"),
   collegeOffering("swgc-nated-human-resource-management", "South West Gauteng TVET College", "Human Resource Management", "NATED / Report 191", "NATED N4–N6", "https://www.swgc.co.za/report-191-nated-n1-n6/"),
