@@ -52,6 +52,11 @@ try {
     'Vhembe should expose 56 campus-specific routes transcribed from official campus pages')
   assert.equal(offeringsForCollege('Mopani South East TVET College').length, 19,
     'Mopani should expose five NC(V) and six NATED routes at Phalaborwa and five NC(V) and three NATED routes at Sir Val Duncan')
+  assert.equal(offeringsForCollege('Mopani TVET College').length, 19,
+    'The historical Mopani TVET College alias should resolve to the canonical directory entry')
+  assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
+    TVET_COLLEGES.some((college) => college.name === offering.college),
+  ), 'Every programme listing must store its college under the canonical directory name')
   assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 8,
     'The source-backed college-page tranche must span eight public TVET colleges')
 
@@ -83,11 +88,36 @@ try {
     'Mopani Phalaborwa must retain its NC(V) FEA route')
   assert.ok(mopani.some((offering) => offering.campus === 'Sir Val Duncan Campus' && offering.programme === 'Information Technology and Computer Science (Programming and Robotics)'),
     'Mopani Sir Val Duncan must retain the Robotics NC(V) option')
-  assert.ok(mopani.some((offering) => offering.campus === 'Phalaborwa Campus' && offering.programme === 'Human Resource Management' && offering.levelLabel === 'NATED N4–N6'),
-    'Mopani Phalaborwa must retain its NATED HR route')
+  assert.ok(mopani.some((offering) => offering.campus === 'Phalaborwa Campus' && offering.programme === 'Human Resource Management' && offering.levelLabel === 'NATED N5–N6 new-entrant stages; N4 teach-out only for 2026 repeaters'),
+    'Mopani Phalaborwa must retain its NATED HR route and flag the Business Studies N4 teach-out')
   const mopaniBusiness = mopani.find((offering) => offering.id === 'mopani-nated-phal-business')
   assert.equal(mopaniBusiness?.levelLabel, 'NATED N5–N6 new-entrant stages; N4 teach-out only for 2026 repeaters',
     'Mopani NATED Business Management must warn that N4 is a teach-out stage, not a new-student entry route')
+  assert.ok(mopaniBusiness?.statusNote?.includes('not offered to new students in 2026') &&
+    mopaniBusiness.statusNote.includes('Semester 2, 2027') &&
+    mopaniBusiness.statusNote.includes('Semester 2, 2028') &&
+    mopaniBusiness.statusSourceUrl?.includes('2026-2027-PROSPECTUS.pdf'),
+    'Mopani Business Management must link the N4/N5/N6 phase-out timetable to the 2026/2027 prospectus')
+  const mopaniBusinessRoutes = mopani.filter((offering) =>
+    offering.system === 'NATED / Report 191' && offering.campus === 'Phalaborwa Campus',
+  )
+  assert.equal(mopaniBusinessRoutes.length, 6, 'Mopani Phalaborwa must retain its six listed Business Studies NATED routes')
+  assert.ok(mopaniBusinessRoutes.every((offering) =>
+    offering.levelLabel === 'NATED N5–N6 new-entrant stages; N4 teach-out only for 2026 repeaters' &&
+    offering.statusNote?.includes('not offered to new students in 2026') &&
+    offering.statusSourceUrl === mopaniBusiness.statusSourceUrl,
+  ), 'All Mopani Business Studies routes must show the same prospectus-backed teach-out notice')
+  const mopaniEngineeringRoutes = mopani.filter((offering) =>
+    offering.system === 'NATED / Report 191' && offering.campus === 'Sir Val Duncan Campus',
+  )
+  assert.equal(mopaniEngineeringRoutes.length, 3, 'Mopani Sir Val Duncan must retain three NATED Engineering routes')
+  assert.ok(mopaniEngineeringRoutes.every((offering) =>
+    offering.levelLabel === 'NATED N5–N6 progression; N4 final national examination in 2026' &&
+    offering.statusNote?.includes('Trimester 3, 2026') &&
+    offering.statusNote.includes('Trimester 1, 2027') &&
+    offering.statusNote.includes('Trimester 3, 2027') &&
+    offering.statusSourceUrl === mopaniBusiness.statusSourceUrl,
+  ), 'Mopani Engineering routes must show their separate prospectus transition timetable')
   assert.equal(offeringsForCollege('Ekurhuleni West TVET College').length, 8,
     'Ekurhuleni West should show the eight NC(V) programme routes on its current official programmes page')
   const ewc = offeringsForCollege('Ekurhuleni West TVET College')
