@@ -166,5 +166,9 @@ export interface TvetCollegeOffering {
   levelLabel: string
   campus?: string
   sourceUrl: string
+  /** Official admission, phase-out, or teach-out caveat for this offering. */
+  statusNote?: string
+  /** Direct official source supporting the caveat, where published. */
+  statusSourceUrl?: string
   sourceCheckedAt: string
 }
