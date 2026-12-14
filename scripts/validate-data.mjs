@@ -136,6 +136,8 @@ const courseRows = courseObjects.map((object) => ({
   uni: stringValue(getProperty(object, 'uni', courseSource)),
   minAps: numberValue(getProperty(object, 'minAps', courseSource)),
   maxAps: numberValue(getProperty(object, 'maxAps', courseSource)),
+  thresholdDescription: stringValue(getProperty(object, 'thresholdDescription', courseSource)),
+  applicationDeadline: stringValue(getProperty(object, 'applicationDeadline', courseSource)),
   programmeSourceUrl: stringValue(getProperty(object, 'programmeSourceUrl', courseSource)),
   admissionReview: stringValue(getProperty(object, 'admissionReview', courseSource)),
   requirements: getProperty(object, 'requirements', courseSource),
@@ -150,6 +152,16 @@ for (const row of courseRows) {
   assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university (ID: ${row.id ?? 'missing'}, university: ${row.uni ?? 'missing'}).`)
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
   assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
+  if (row.minAps === 0) {
+    assert(Boolean(row.thresholdDescription && row.thresholdDescription.length >= 30),
+      `Course ${row.id} has no numeric APS but is missing its published threshold description.`)
+  }
+  if (row.applicationDeadline !== undefined) {
+    assert(/^\\d{4}-\\d{2}-\\d{2}$/.test(row.applicationDeadline),
+      `Course ${row.id} has an application deadline that is not an ISO calendar date.`)
+    assert(Boolean(row.programmeSourceUrl),
+      `Course ${row.id} needs a direct official source for its application deadline.`)
+  }
   if (row.maxAps !== undefined) {
     assert(Number.isFinite(row.maxAps) && row.maxAps >= row.minAps,
       `Course ${row.id} has an invalid maximum APS score for its entry route.`)
