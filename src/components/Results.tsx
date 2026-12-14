@@ -177,10 +177,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
             </p>
           </div>
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            Standard-scale APS {pass.aps}/42 from your best 6 subjects.
+            {pass.detail}
             {totalQualifying > 0
-              ? ` You meet the published minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' No published minimums met yet — scroll down for your closest routes, or ask the guide.'}
+              ? ` You meet the indicative minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+              : ' Course requirements remain separate from the national pass level — check the routes below.'}
           </p>
         </div>
 
