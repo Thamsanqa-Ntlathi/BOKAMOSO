@@ -4386,8 +4386,8 @@ COURSES.push(
     admissionReview: UFH_ADMISSION_REVIEW,
     requirements: [
       ufhLanguage,
-      { anyOf: ['maths', 'physical-sciences'], min: 40, label: 'Mathematics or Physical Sciences 40%' },
-      { anyOf: ['maths', 'physical-sciences'], min: 50, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 50, label: 'Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 40, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 40%' },
       { anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agriculture or Information Technology 50%' },
       ufhOther(50, 2, 'Two other subjects 50%'),
       ufhLo,
@@ -4431,8 +4431,8 @@ COURSES.push(
     admissionReview: UFH_ADMISSION_REVIEW,
     requirements: [
       ufhLanguage,
-      { anyOf: ['maths', 'physical-sciences'], min: 40, label: 'Mathematics or Physical Sciences 40%' },
-      { anyOf: ['maths', 'physical-sciences'], min: 50, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 50, label: 'Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 40, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 40%' },
       { anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agriculture or Information Technology 50%' },
       ufhOther(50, 2, 'Two other subjects 50%'),
       ufhLo,
@@ -4476,8 +4476,8 @@ COURSES.push(
     admissionReview: UFH_ADMISSION_REVIEW,
     requirements: [
       ufhLanguage,
-      { anyOf: ['maths', 'physical-sciences'], min: 40, label: 'Mathematics or Physical Sciences 40%' },
-      { anyOf: ['maths', 'physical-sciences'], min: 50, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 50, label: 'Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 40, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 40%' },
       { anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agriculture or Information Technology 50%' },
       ufhOther(50, 2, 'Two other subjects 50%'),
       ufhLo,
@@ -4521,8 +4521,8 @@ COURSES.push(
     admissionReview: UFH_ADMISSION_REVIEW,
     requirements: [
       ufhLanguage,
-      { anyOf: ['maths', 'physical-sciences'], min: 40, label: 'Mathematics or Physical Sciences 40%' },
-      { anyOf: ['maths', 'physical-sciences'], min: 50, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 50, label: 'Mathematics or Physical Sciences 50%' },
+      { anyOf: ['maths', 'physical-sciences'], min: 40, distinctFromPrevious: true, label: 'The other of Mathematics or Physical Sciences 40%' },
       { anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agriculture or Information Technology 50%' },
       ufhOther(50, 2, 'Two other subjects 50%'),
       ufhLo,
@@ -4620,7 +4620,8 @@ COURSES.push(
       {
         anyOf: ['maths', 'maths-lit'],
         min: 40,
-        label: 'Mathematics or Mathematical Literacy 40%',
+        label: 'Mathematics 40% or Mathematical Literacy 50%',
+        minimumBySubject: { maths: 40, 'maths-lit': 50 },
       },
       { anyOf: ['agricultural-sciences'], min: 50, label: 'Agricultural Sciences 50%' },
       ufhOther(50, 3, 'Three other subjects 50%'),
