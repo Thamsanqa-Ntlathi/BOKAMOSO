@@ -14,10 +14,35 @@ UNISA's official 2027 general-admission page states that its APS uses six recogn
 
 Implementation notes:
 - Added a dedicated `unisa` method; did not reuse a generic method label that could conceal institutional differences.
-- Six highest eligible subjects are selected; course-required subject groups can be forced into those six when verified programme data supplies them.
-- Life Orientation and Advanced Programme subjects are excluded.
-- Programme-specific subject prerequisites and minimum APS thresholds remain separate. A general APS score is not an admission guarantee.
-- Added regression cases for band boundaries, six-subject selection, Life Orientation exclusion and programme-required subject inclusion.
+- Six recognised 20-credit NSC subjects are scored on the 1–7 scale; Life Orientation (10 credits) and Advanced Programme subjects are excluded.
+- Qualification-specific subject prerequisites are checked separately from the general APS. Unless an official programme source explicitly instructs otherwise, a required subject is not forced into the six APS slots. This avoids replacing a higher-scoring recognised subject with a lower-scoring prerequisite and keeps the displayed general APS consistent with the published six-subject method.
+- UNISA's 2027 selection process also considers factors beyond APS, including the school attended and other socio-economic factors, and is subject to available spaces. Meeting a programme minimum is not an admission offer.
+- Added regression cases for band boundaries, six-subject selection, Life Orientation exclusion, independent programme prerequisites and six source-linked 2027 qualification routes.
+
+### UNISA 2027 programme catalogue tranche — implementation record
+
+Six current official UNISA qualification pages have been transcribed into `src/data/courses.ts`:
+
+| Qualification | Published APS | Qualification code | NSC entry checks represented |
+| --- | ---: | --- | --- |
+| Bachelor of Commerce (General) | 21 | 98314 - GEN | Bachelor endorsement; 50% language of teaching and learning; 50% pure Mathematics |
+| Diploma in Information Technology | 18 | 98806 - ITE | Diploma endorsement; 50% language of teaching and learning; 50% Mathematics |
+| Higher Certificate in Economic and Management Sciences | 15 | 98237 | 30% language of teaching and learning |
+| Higher Certificate in Marketing | 15 | 98229 | 30% language of teaching and learning |
+| Higher Certificate in Mathematics and Statistics | 15 | 90129 | 30% language of teaching and learning; 40% Mathematics |
+| Higher Certificate in Physical Sciences | 15 | 90101 | 30% language of teaching and learning; 40% Mathematics |
+
+Every record includes the 2027 source year, official qualification code, SAQA identifier and direct official qualification-page URL. Higher Certificates are labelled as alternative entry/pathway options. The Diploma in IT record models the published NSC route only; UNISA also publishes a separate N4 entry route that is not calculated from matric subject marks. The BCom page also allows certain applicants with prior UNISA Higher Certificates or College of Economic and Management Sciences diplomas; those routes are not assessed by this NSC-mark model.
+
+The Unisa qualification pages state that qualification-specific prerequisites and the academic APS operate alongside a selection process with capacity limits. Bokamoso therefore describes its output as listed minimums, not an admission decision. The six-subject APS is calculated independently from these programme subject prerequisites; the prerequisites do not displace a higher-scoring subject from the six APS slots without an explicit official instruction.
+
+Official sources (UNISA 2027 qualification pages):
+- BCom General: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Commerce-%2898314-%E2%80%93-GEN%29
+- Diploma in Information Technology: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Information-Technology-%2898806-%E2%80%93-ITE%29
+- Higher Certificate in Economic and Management Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Economic-and-Management-Sciences-%2898237%29
+- Higher Certificate in Marketing: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Marketing-%2898229%29
+- Higher Certificate in Mathematics and Statistics: https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Mathematics-and-Statistics-%2890129%29
+- Higher Certificate in Physical Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Physical-Sciences-%2890101%29
 
 ## Completed in this change: Tshwane University of Technology (TUT)
 
