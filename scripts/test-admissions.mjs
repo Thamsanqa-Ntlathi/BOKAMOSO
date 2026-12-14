@@ -1095,7 +1095,7 @@ try {
   const tutElectricalBengMatch = evaluateCourse(tutElectricalBeng, tut, profile([
     ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
     ['life-sciences', 70], ['geography', 70], ['history', 70],
-    ['life-orientation', 80],
+    ['accounting', 70], ['life-orientation', 80],
   ]))
   assert.equal(tutElectricalBengMatch.status, 'qualify',
     'TUT Electrical Engineering should qualify when three additional subjects meet Level 4 and the six-subject APS is met')
