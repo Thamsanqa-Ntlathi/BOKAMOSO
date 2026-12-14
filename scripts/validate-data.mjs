@@ -347,6 +347,8 @@ const collegeOfferingRows = collegeOfferingElements
     levelLabel: stringValue(element.arguments[4]),
     sourceUrl: stringValue(element.arguments[5]),
     campus: stringValue(element.arguments[6]),
+    statusNote: stringValue(element.arguments[7]),
+    statusSourceUrl: stringValue(element.arguments[8]),
   }))
 assert(collegeOfferingRows.length >= 70,
   `Expected at least 70 college-page NC(V)/NATED programme entries; found ${collegeOfferingRows.length}.`)
@@ -359,8 +361,8 @@ assert(Boolean(sourceCheckedAt && /^\d{4}-\d{2}-\d{2}$/.test(sourceCheckedAt)),
 for (const row of collegeOfferingRows) {
   assert(Boolean(row.id && row.college && row.programme),
     'A college-page TVET offering is missing its ID, college or programme name.')
-  assert(collegeNames.has(row.college),
-    `College-page offering ${row.id} references an unknown college "${row.college}".`)
+  assert(canonicalCollegeNames.includes(row.college),
+    `College-page offering ${row.id} must use a canonical public-college name, not an alias: "${row.college}".`)
   assert(['NC(V)', 'NATED / Report 191'].includes(row.system),
     `College-page offering ${row.id} has an unsupported qualification system.`)
   assert(Boolean(row.levelLabel && row.levelLabel.length >= 6),
@@ -369,6 +371,14 @@ for (const row of collegeOfferingRows) {
     `College-page offering ${row.id} must have an official HTTPS source URL.`)
   if (row.campus !== undefined) assert(row.campus.trim().length > 0,
     `College-page offering ${row.id} has an empty campus label.`)
+  assert(Boolean(row.statusNote) === Boolean(row.statusSourceUrl),
+    `College-page offering ${row.id} must provide both a transition note and official source, or neither.`)
+  if (row.statusNote) {
+    assert(row.statusNote.length >= 60,
+      `College-page offering ${row.id} has an incomplete transition note.`)
+    assert(/^https:\/\//.test(row.statusSourceUrl ?? ''),
+      `College-page offering ${row.id} has an invalid transition-source URL.`)
+  }
   if (row.college) collegeOfferingColleges.add(row.college)
 }
 assert(collegeOfferingColleges.size >= 3,
