@@ -8,13 +8,25 @@ const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sc
 const physicalScience = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
 const lifeScienceOnly = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
-const TUT_CORE_ADMISSION_SUBJECTS = new Set([
-  'english-hl', 'english-fal', 'maths', 'tech-maths', 'maths-lit',
-  'physical-sciences', 'tech-sciences', 'life-sciences', 'life-orientation',
-])
-const TUT_OTHER_SUBJECTS = SUBJECTS
-  .map((subject) => subject.key)
-  .filter((subject) => !TUT_CORE_ADMISSION_SUBJECTS.has(subject))
+// TUT's "additional subjects" pool excludes the named core subjects above.
+// Keep this as an explicit array so the static registry validator can verify
+// that each programme's minimum distinct-subject count is satisfiable.
+const TUT_OTHER_SUBJECTS = [
+  'afrikaans-hl', 'afrikaans-fal',
+  'isizulu-hl', 'isizulu-fal',
+  'isixhosa-hl', 'isixhosa-fal',
+  'sesotho-hl', 'sesotho-fal',
+  'sepedi-hl', 'sepedi-fal',
+  'setswana-hl', 'setswana-fal',
+  'siswati-hl', 'siswati-fal',
+  'tshivenda-hl', 'tshivenda-fal',
+  'isindebele-hl', 'isindebele-fal',
+  'xitsonga-hl', 'xitsonga-fal',
+  'agricultural-sciences', 'accounting', 'business-studies', 'economics',
+  'geography', 'history', 'tourism', 'cat', 'it', 'egd',
+  'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
+  'civil-tech', 'mechanical-tech', 'electrical-tech',
+]
 
 const HOME_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-hl')).map((subject) => subject.key)
 const FIRST_ADDITIONAL_LANGUAGES = SUBJECTS.filter((subject) => subject.key.endsWith('-fal')).map((subject) => subject.key)
