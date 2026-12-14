@@ -1,4 +1,4 @@
-import type { TvetCollege, TvetProgramme } from '@/types'
+import type { TvetCollege, TvetProgramme, TvetCollegeOffering } from '@/types'
 
 // Public TVET college directory, based on DHET/NSFAS public-college listings.
 // Programme availability varies by campus and intake; confirm with each college.
