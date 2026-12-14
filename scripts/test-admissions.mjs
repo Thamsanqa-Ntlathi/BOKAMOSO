@@ -1272,7 +1272,47 @@ try {
   assert.equal(COURSES.some((course) => course.id === 'smu-mbchb-ecp'), false,
     'SMU MBChB ECP must not be presented with an inferred entry threshold that the current admissions page does not publish')
 
-  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
+
+  const vut = UNIVERSITY_MAP.vut
+  const vutCourses = COURSES.filter((course) => course.uni === 'vut')
+  assert.equal(vut.method, 'pending',
+    'VUT must remain pending because its 2027 document does not specify all required APS bands and subject-counting rules')
+  assert.equal(vutCourses.length, 46,
+    'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
+  assert.ok(vutCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf' &&
+    Boolean(course.admissionReview) &&
+    course.minAps > 0,
+  ), 'Every VUT programme lead must carry its official 2027 source, published threshold and review warning')
+  const vutMechanical = COURSES.find((course) => course.id === 'vut-dip-engineering-mechanical')
+  const vutMechanicalExtended = COURSES.find((course) => course.id === 'vut-dip-engineering-extended-mechanical')
+  assert.ok(vutMechanical && vutMechanical.minAps === 24 &&
+    vutMechanical.requirements.some((requirement) => requirement.anyOf.includes('maths')) &&
+    vutMechanical.requirements.some((requirement) => requirement.anyOf.includes('physical-sciences')),
+  'VUT mainstream Mechanical Engineering must preserve its 24-point minimum and compulsory subject thresholds')
+  assert.ok(vutMechanicalExtended?.pathway && vutMechanicalExtended.minAps === 22,
+    'VUT four-year extended Mechanical Engineering must remain a separate 22-point pathway')
+  const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
+  assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
+    'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
+  const vutLeads = matchesForUniversity(vut, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+    ['maths-lit', 100], ['tech-maths', 100], ['physical-sciences', 100],
+    ['life-sciences', 100], ['accounting', 100], ['geography', 100],
+    ['business-studies', 100], ['tourism', 100], ['it', 100],
+    ['life-orientation', 100],
+  ]))
+  assert.equal(vutLeads.length, 46,
+    'All VUT source-linked programme routes must appear in the university results workflow')
+  assert.ok(vutLeads.every((match) =>
+    match.status === 'review' &&
+    match.aps.total === 0 &&
+    match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'No VUT programme lead may calculate an unofficial APS or eligibility result while the institution method remains pending')
+
+  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; VUT 46 source-linked 2027 programme leads remain unscored pending clarification; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
 } finally {
   await server.close()
 }
