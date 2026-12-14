@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import Hero from '@/components/Hero'
 import Marquee from '@/components/Marquee'
 import Wizard from '@/components/Wizard'
-import Results from '@/components/Results'
-import ChatDrawer from '@/components/ChatDrawer'
+const Results = lazy(() => import('@/components/Results'))
+const ChatDrawer = lazy(() => import('@/components/ChatDrawer'))
 import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { UNIVERSITY_MAP } from '@/data/universities'
@@ -80,18 +80,28 @@ export default function App() {
         setSelected={setSelected}
         onComplete={finishWizard}
       />
-      {showResults && <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => scrollTo('wizard')} />}
+      {showResults && (
+        <div id="results">
+          <Suspense fallback={<p className="mx-auto max-w-6xl px-5 py-8 text-sm" style={{ color: 'var(--ok-ink-soft)' }} aria-live="polite">Preparing your university results…</p>}>
+            <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => scrollTo('wizard')} />
+          </Suspense>
+        </div>
+      )}
       <TvetSection />
       <Footer onChat={openChat} />
 
-      <ChatDrawer
-        key={`${wizardInstance}-${chatSession}`}
-        open={chatOpen}
-        onClose={() => setChatOpen(false)}
-        profile={profile}
-        selected={selected}
-        unis={selectedUnis}
-      />
+      {chatOpen && (
+        <Suspense fallback={null}>
+          <ChatDrawer
+            key={`${wizardInstance}-${chatSession}`}
+            open={chatOpen}
+            onClose={() => setChatOpen(false)}
+            profile={profile}
+            selected={selected}
+            unis={selectedUnis}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }
