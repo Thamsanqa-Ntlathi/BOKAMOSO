@@ -23,11 +23,12 @@ The guiding principle is simple: show learners useful possibilities without pres
 - [2026 TVET curriculum source register](docs/tvet/2026-curriculum-source-register.md): official DHET references and safeguards distinguishing curriculum documents from actual campus-level programme availability.
 - A province-filterable directory of 50 public TVET colleges, each with a direct official college-website link.
 - A searchable set of occupational qualification/provider entries drawn from DHET's 2026 published list.
-- College cards that show mapped occupational qualifications, SAQA identifiers and information recorded in the source list, with a separate route to the college's own current prospectus and admissions notices.
+- An initial **71 college-published NC(V) and NATED / Report 191 programme listings** across Capricorn, Waterberg and Sekhukhune TVET Colleges. The records preserve campus and level only where the source page states them; omitted details are not guessed.
+- College cards that show mapped DHET occupational qualifications, SAQA identifiers, the college-page NC(V)/NATED listings transcribed so far, and a direct route to the college's own current prospectus and admissions notices.
 - Direct links to DHET's NC(V) curriculum library, 2026 NC(V) Level 3 textbook catalogue, 2026 NATED / Report 191 textbook catalogue and occupational provider register. These are reference documents, not proof of a current college intake.
 - Separate explanations of NC(V), NATED / Report 191, and occupational or artisan routes.
 
-The occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. It is not a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
+The DHET occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. The 71 college-page NC(V)/NATED records are an initial three-college tranche, not national coverage; pages may not state levels, delivery campuses or intake dates. Neither dataset is a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
 
 ### Career exploration
 - Broad study fields and related career ideas.
@@ -98,7 +99,10 @@ npm run preview
 ## Source references
 
 - University of South Africa: [2027 application information](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Whats-new-for-2027) and [official general admission requirements / APS method](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/?P_XSLFile=unisa%2Flms.xsl)
-- Department of Higher Education and Training (DHET): [official TVET college links directory](https://www.dhet.gov.za/SitePages/TVETlinks.aspx) and [2026 occupational programmes at public TVET colleges](https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf)
+- Department of Higher Education and Training (DHET): [official TVET college links directory]- Capricorn TVET College: [business programme listings](https://capricornonline.co.za/business-courses/) and [engineering programme listings](https://capricornonline.co.za/engineering-courses/).
+- Waterberg TVET College: [study materials and college programme listings](https://www.waterbergcollege.co.za/study_materials.php).
+- Sekhukhune TVET College: [NC(V) programme listings](https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html) and [NATED programme listings](https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html).
+(https://www.dhet.gov.za/SitePages/TVETlinks.aspx) and [2026 occupational programmes at public TVET colleges](https://www.dhet.gov.za/Technical%20and%20Vocational%20Education%20and%20Training%20Co/List%20of%20Occupational%20Programmes%20updated%20for%202026%20for%20website.pdf)
 - University of Pretoria: [2027 undergraduate prospectus](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf?VersionId=vw30gCBk2BMAXzOhFSBflmkFOHOMFOoa)
 - University of Johannesburg: [2027 undergraduate prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
 - NWU: [2027 undergraduate prospectus](https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/2027%20Prospectus/2027%20Undergraduate%20Prospectus.pdf)
