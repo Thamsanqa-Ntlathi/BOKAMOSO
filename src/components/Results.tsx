@@ -125,6 +125,21 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
+          {uni.method === 'pending' && match.course.requirements.length > 0 && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.22)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">Published subject requirements (reference only)</p>
+              <ul className="mt-2 space-y-1">
+                {match.course.requirements.map((requirement, index) => {
+                  const threshold = requirement.minimumBySubject
+                    ? Object.entries(requirement.minimumBySubject).map(([subject, minimum]) => `${subjectLabel(subject)} ${minimum}%`).join(' or ')
+                    : `${requirement.min}%`
+                  const count = requirement.minSubjects ? ` · ${requirement.minSubjects} distinct subjects` : ''
+                  return <li key={`${requirement.label}-${index}`}>— {requirement.label}: {threshold}{count}</li>
+                })}
+              </ul>
+              <p className="mt-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>These are transcribed entry requirements, not an eligibility decision. Confirm any alternatives and subject-count rules with the institution.</p>
+            </div>
+          )}
           {(match.course.admissionReview || match.aps.reviewNotes?.length) && (
             <div
               role="note"
