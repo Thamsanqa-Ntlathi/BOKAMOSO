@@ -16,6 +16,7 @@ try {
     TVET_COLLEGE_OFFERINGS,
     offeringsForCollege,
     programmesForCollege,
+    searchCollegeOfferings,
   } = await server.ssrLoadModule('/src/data/tvet.ts')
 
   assert.equal(TVET_COLLEGES.length, 50, 'The national public-college directory must contain all 50 colleges')
@@ -138,6 +139,23 @@ try {
     'SWGC web programme pages do not state a campus for each individual route; do not infer one')
   assert.ok(swgc.some((offering) => offering.programme === 'Water and Waste – Water Treatment Practice' && offering.levelLabel === 'NATED N1–N3'),
     'SWGC Water and Waste treatment route must preserve its distinct N1–N3 range')
+  const coastalProvinceSearch = searchCollegeOfferings('N4', 'KwaZulu-Natal')
+  assert.ok(coastalProvinceSearch.length > 0, 'A province-filtered N4 search should return matching local college listings')
+  assert.ok(coastalProvinceSearch.every((offering) =>
+    TVET_COLLEGES.find((college) => college.name === offering.college)?.province === 'KwaZulu-Natal',
+  ), 'College-published search results must respect the chosen province')
+  assert.ok(coastalProvinceSearch.some((offering) => offering.college === 'Coastal KZN TVET College'),
+    'The Coastal KZN NATED entries should appear in a KwaZulu-Natal search')
+  assert.equal(searchCollegeOfferings('Mopani', 'KwaZulu-Natal').length, 0,
+    'A Limpopo college must not leak into a KwaZulu-Natal search result')
+  const mopaniTransitionSearch = searchCollegeOfferings('not offered to new students', 'Limpopo')
+  assert.ok(mopaniTransitionSearch.length > 0 &&
+    mopaniTransitionSearch.every((offering) =>
+      TVET_COLLEGES.find((college) => college.name === offering.college)?.province === 'Limpopo',
+    ), 'Learners must be able to search the NATED teach-out warning and still respect their province')
+  assert.equal(searchCollegeOfferings('', 'KwaZulu-Natal').length, 0,
+    'An empty query must not display every college-published course as a search match')
+
   const coastal = offeringsForCollege('Coastal KZN TVET College')
   assert.equal(coastal.length, 25,
     'Coastal KZN should expose 12 NC(V) and 13 NATED programme-family listings from its official course pages')
