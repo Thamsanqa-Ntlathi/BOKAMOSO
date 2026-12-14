@@ -25,13 +25,15 @@ Bokamoso therefore:
 
 ## College-page NC(V) and NATED pilot — 14 December 2026
 
-The first college-page programme tranche is now implemented as a separate `TVET_COLLEGE_OFFERINGS` dataset, not mixed into the DHET occupational-provider table. It contains **71 listings across three colleges**:
+The first college-page programme tranche is now implemented as a separate `TVET_COLLEGE_OFFERINGS` dataset, not mixed into the DHET occupational-provider table. It contains **138 listings across five colleges**:
 
 | College | Listings | Evidence captured |
 | --- | ---: | --- |
 | Capricorn TVET College | 30 | Business and Engineering course pages; 8 NATED business routes, 8 NC(V) business routes, 7 NATED engineering routes and 7 NC(V) engineering routes. The pages do not consistently state level ranges or campuses, so Bokamoso labels those details as unspecified. |
 | Waterberg TVET College | 22 | NC(V) and NATED listings grouped by IT and Computer Science Centre, Business Studies Centre, Engineering and Skills Training Centre, and Thabazimbi Campus. The study-materials page states NC(V) Levels 2–4 and several NATED ranges. |
 | Sekhukhune TVET College | 19 | Eight NC(V) routes with CS Barlow / CN Phatudi campus labels, plus eleven NATED Engineering and Business Studies routes from the college's course pages. |
+| Letaba TVET College | 13 | Six NC(V) and seven NATED programme pages with published levels and campus locations where stated. NATED routes include Business Management, Management Assistant, Financial Management, Electrical, Civil and Mechanical Engineering, and Farming Management & Mechanisation. |
+| Vhembe TVET College | 54 | Campus-specific routes across Makwarela (23), Thengwe (4), Tshisimani (16), Mavhoi (6) and Mashamba (5), using the college's own campus programme pages. The visible pages explicitly identify NC(V) Levels 2–4 and NATED N4–N6 or N1–N6 ranges. |
 
 The implementation stores the college, programme name, system (NC(V) or NATED / Report 191), level label, campus where published, official source URL and source-check date. It does not create APS scores for TVET programmes, and it does not infer that every route is open for the next intake. Where a college page does not state a level or campus, the user interface says so instead of filling in a guessed value.
 
@@ -40,7 +42,7 @@ Official college programme pages:
 - Waterberg TVET College — [Study materials / programme listings](https://www.waterbergcollege.co.za/study_materials.php).
 - Sekhukhune TVET College — [NC(V) programmes](https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html), [NATED programmes](https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html).
 
-**Next data collection step:** extend this source-backed college-page catalogue to the remaining 47 public colleges. For each college, use its current official programme page or prospectus and record programme system, level, campus (where published), source URL and date checked. Keep these programme-page records separate from the DHET occupational provider register. Do not infer a campus or current intake from a curriculum document or an old prospectus.
+**Next data collection step:** extend this source-backed college-page catalogue to the remaining 45 public colleges. For each college, use its current official programme page or prospectus and record programme system, level, campus (where published), source URL and date checked. Keep these programme-page records separate from the DHET occupational provider register. Do not infer a campus or current intake from a curriculum document or an old prospectus.
 
 ## Official college websites
 
