@@ -27,8 +27,8 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 223,
-    'The current college-page NC(V)/NATED catalogue tranche must contain 223 source-linked listings across nine colleges')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 247,
+    'The current college-page NC(V)/NATED catalogue must contain 247 source-linked listings across ten colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
   ), 'Every college-page course listing must carry an official source URL and review date')
@@ -58,8 +58,8 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 9,
-    'The source-backed college-page tranche must span nine public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 10,
+    'The source-backed college-page tranche must span ten public TVET colleges')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -128,6 +128,24 @@ try {
     'Ekurhuleni West must retain the Civil Engineering and Building Construction campus')
   assert.ok(ewc.every((offering) => offering.levelLabel === 'NC(V) Levels 2–4'),
     'Ekurhuleni West programme page identifies the NC(V) Level 2–4 range')
+  assert.equal(offeringsForCollege('Ekurhuleni East TVET College').length, 24,
+    'Ekurhuleni East should expose twelve NC(V) and twelve NATED routes from its official courses page')
+  const eec = offeringsForCollege('Ekurhuleni East TVET College')
+  assert.equal(eec.filter((offering) => offering.system === 'NC(V)').length, 12,
+    'Ekurhuleni East current courses page lists twelve NC(V) programme families')
+  assert.equal(eec.filter((offering) => offering.system === 'NATED / Report 191').length, 12,
+    'Ekurhuleni East current courses page lists twelve NATED programme families')
+  assert.ok(eec.every((offering) => offering.campus === undefined),
+    'Ekurhuleni East course index does not assign individual campuses; do not infer one')
+  assert.ok(eec.some((offering) => offering.programme === 'Process Plant Operations' && offering.levelLabel.startsWith('NC(V) Levels 2–4')),
+    'Ekurhuleni East must preserve Process Plant Operations at NC(V) Levels 2–4')
+  assert.ok(eec.some((offering) => offering.programme === 'Electrical Engineering – Light Current' && offering.levelLabel.startsWith('NATED N4–N6')),
+    'Ekurhuleni East must distinguish Electrical Engineering Light Current from Heavy Current')
+  assert.ok(eec.some((offering) => offering.programme === 'Mechanical Engineering (N1–N3)' && offering.levelLabel === 'NATED N1–N3'),
+    'Ekurhuleni East must preserve the separate Mechanical Engineering N1–N3 route')
+  assert.ok(searchCollegeOfferings('Process Plant Operations', 'Gauteng').some((offering) =>
+    offering.college === 'Ekurhuleni East TVET College',
+  ), 'Ekurhuleni East listings must appear in province-filtered TVET search')
   assert.equal(offeringsForCollege('South West Gauteng TVET College').length, 31,
     'SWGC should expose 16 NC(V) and 15 NATED listings from its current official programme pages')
   const swgc = offeringsForCollege('South West Gauteng TVET College')
@@ -229,7 +247,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 college website links; 223 college-published NC(V)/NATED listings across nine colleges including Coastal KZN and SWGC Fundamentals; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 public college destinations; 247 college-page NC(V)/NATED listings across ten colleges including Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
