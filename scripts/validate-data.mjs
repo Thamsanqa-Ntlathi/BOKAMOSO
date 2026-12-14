@@ -353,8 +353,8 @@ assert(collegeOfferingRows.length >= 70,
 assert(duplicates(collegeOfferingRows.map((row) => row.id).filter(Boolean)).length === 0,
   'College-page TVET offering IDs must be unique.')
 const collegeOfferingColleges = new Set()
-const sourceCheckedAt = tvetSource.getText().match(/sourceCheckedAt:\\s*'([^']+)'/)?.[1]
-assert(Boolean(sourceCheckedAt && /^\\d{4}-\\d{2}-\\d{2}$/.test(sourceCheckedAt)),
+const sourceCheckedAt = tvetSource.getText().match(/sourceCheckedAt:\s*'([^']+)'/)?.[1]
+assert(Boolean(sourceCheckedAt && /^\d{4}-\d{2}-\d{2}$/.test(sourceCheckedAt)),
   'College-page TVET entries need a valid shared source-check date.')
 for (const row of collegeOfferingRows) {
   assert(Boolean(row.id && row.college && row.programme),
@@ -365,7 +365,7 @@ for (const row of collegeOfferingRows) {
     `College-page offering ${row.id} has an unsupported qualification system.`)
   assert(Boolean(row.levelLabel && row.levelLabel.length >= 6),
     `College-page offering ${row.id} must state its published level or that the source does not specify it.`)
-  assert(Boolean(row.sourceUrl && /^https:\\/\\//.test(row.sourceUrl)),
+  assert(Boolean(row.sourceUrl && /^https:\/\//.test(row.sourceUrl)),
     `College-page offering ${row.id} must have an official HTTPS source URL.`)
   if (row.campus !== undefined) assert(row.campus.trim().length > 0,
     `College-page offering ${row.id} has an empty campus label.`)
