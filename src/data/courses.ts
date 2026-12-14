@@ -121,7 +121,7 @@ export const COURSES: Course[] = [
     nscEndorsement: 'bachelor',
     requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
     careers: ['Business analyst', 'Commercial manager', 'Entrepreneur', 'Operations manager'],
-    admissionReview: 'UNISA’s 2027 selection also considers factors beyond the academic APS, including school and socio-economic factors, and available qualification capacity. Meeting the listed minimums is not an admission offer. The separate prior-UNISA Higher Certificate/Diploma routes shown on the official page are not assessed by this NSC-mark model.',
+    admissionReview: 'As at 14 December 2026, UNISA’s 2027 undergraduate application window is closed. UNISA’s 2027 selection also considers factors beyond the academic APS, including school and socio-economic factors, and available qualification capacity. Meeting the listed minimums is not an admission offer. The separate prior-UNISA Higher Certificate/Diploma routes shown on the official page are not assessed by this NSC-mark model.',
     note: 'The 2027 page publishes APS 21, NSC bachelor endorsement, 50% in the language of teaching and learning, and 50% in Mathematics. The required subjects are checked separately from the six-subject APS score.',
   },
   {
@@ -137,7 +137,7 @@ export const COURSES: Course[] = [
     nscEndorsement: 'diploma',
     requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
     careers: ['Software developer', 'IT support specialist', 'Systems analyst', 'Application developer'],
-    admissionReview: 'UNISA’s 2027 selection also considers factors beyond the academic APS and available qualification capacity. The official page publishes an alternative N4 route; this record models the NSC route only, so applicants using N4 must check that route directly with UNISA.',
+    admissionReview: 'As at 14 December 2026, UNISA’s 2027 undergraduate application window is closed. UNISA’s 2027 selection also considers factors beyond the academic APS and available qualification capacity. The official page publishes an alternative N4 route; this record models the NSC route only, so applicants using N4 must check that route directly with UNISA.',
     note: 'The 2027 page publishes APS 18, a Diploma NSC endorsement, and 50% in the language of teaching and learning and Mathematics. The official N4 alternative is not calculated from school marks.',
   },
   {
@@ -217,7 +217,7 @@ export const COURSES: Course[] = [
     pathway: true,
     requirements: [eng(30)],
     careers: ['Business administrator', 'Accounts clerk', 'Junior business analyst', 'Office administrator'],
-    admissionReview: 'UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
+    admissionReview: 'As at 14 December 2026, UNISA’s 2027 undergraduate application window is closed. UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
     note: 'The 2027 page publishes APS 15 and at least 30% in the language of teaching and learning. This Higher Certificate is an entry-level route into further Economic and Management Sciences study, but progression is not automatic.',
   },
   {
@@ -233,7 +233,7 @@ export const COURSES: Course[] = [
     pathway: true,
     requirements: [eng(30)],
     careers: ['Marketing assistant', 'Sales representative', 'Brand support coordinator', 'Customer research assistant'],
-    admissionReview: 'UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
+    admissionReview: 'As at 14 December 2026, UNISA’s 2027 undergraduate application window is closed. UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
     note: 'The 2027 page publishes APS 15 and at least 30% in the language of teaching and learning.',
   },
   {
@@ -249,7 +249,7 @@ export const COURSES: Course[] = [
     pathway: true,
     requirements: [eng(30), { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
     careers: ['Statistics assistant', 'Data support technician', 'Mathematics support worker', 'Research assistant'],
-    admissionReview: 'UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
+    admissionReview: 'As at 14 December 2026, UNISA’s 2027 undergraduate application window is closed. UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
     note: 'The 2027 page publishes APS 15, at least 30% in the language of teaching and learning, and 40% in Mathematics.',
   },
   {
@@ -265,7 +265,7 @@ export const COURSES: Course[] = [
     pathway: true,
     requirements: [eng(30), { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
     careers: ['Laboratory assistant', 'Science support technician', 'Quality control assistant', 'Technical support worker'],
-    admissionReview: 'UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
+    admissionReview: 'As at 14 December 2026, UNISA’s 2027 undergraduate application window is closed. UNISA’s 2027 selection process remains subject to qualification capacity and factors beyond the academic APS. Meeting the listed minimums is not an admission offer.',
     note: 'The 2027 page publishes APS 15, at least 30% in the language of teaching and learning, and 40% in Mathematics.',
   },
 
