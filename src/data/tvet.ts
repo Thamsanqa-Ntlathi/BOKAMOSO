@@ -496,6 +496,14 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("mopani-nated-svd-electrical-heavy", "Mopani South East TVET College", "Electrical Engineering: Heavy Current", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus"),
   collegeOffering("mopani-nated-svd-mechanical", "Mopani South East TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus"),
   collegeOffering("mopani-nated-svd-civil", "Mopani South East TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus"),
+  collegeOffering("ewc-ncv-transport-logistics", "Ekurhuleni West TVET College", "Transport & Logistics", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Kempton Park Campus"),
+  collegeOffering("ewc-ncv-civil", "Ekurhuleni West TVET College", "Civil Engineering and Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Tembisa Campus"),
+  collegeOffering("ewc-ncv-electrical-infrastructure", "Ekurhuleni West TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Boksburg, Germiston, Kathorus, Kempton and Tembisa campuses"),
+  collegeOffering("ewc-ncv-engineering-design", "Ekurhuleni West TVET College", "Engineering and Related Design", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Boksburg, Germiston, Kathorus, Kempton and Tembisa campuses"),
+  collegeOffering("ewc-ncv-it-computer-science", "Ekurhuleni West TVET College", "Information Technology and Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Boksburg, Germiston, Kathorus, Kempton and Tembisa campuses"),
+  collegeOffering("ewc-ncv-mechatronics", "Ekurhuleni West TVET College", "Mechatronics", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Germiston Campus"),
+  collegeOffering("ewc-ncv-hospitality", "Ekurhuleni West TVET College", "Hospitality", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Germiston, Kathorus, Alberton and Kempton campuses"),
+  collegeOffering("ewc-ncv-tourism", "Ekurhuleni West TVET College", "Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Kempton Park Campus"),
 ]
 
 export function offeringsForCollege(collegeName: string): TvetCollegeOffering[] {
