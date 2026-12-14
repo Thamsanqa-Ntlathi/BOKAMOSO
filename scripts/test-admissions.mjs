@@ -1353,7 +1353,7 @@ try {
     profile: profile([['english-fal', 70], ['sepedi-hl', 80], ['maths', 60]]),
     selectedUnis: [UNIVERSITY_MAP.uct],
   })
-  assert.ok(ulTips.text.startsWith('UL is in the institution directory'),
+  assert.ok(ulTips.text.startsWith('UL:'),
     'Short university acronyms must match as whole words and not inside another university name')
 
   console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; VUT 46 source-linked 2027 programme leads remain unscored pending clarification; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
