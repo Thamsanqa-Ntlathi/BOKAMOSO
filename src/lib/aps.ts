@@ -170,16 +170,17 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
 
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
-  const marks = validMarks(profile)
+  const enteredMarks = validMarks(profile)
+  const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
-  const english = bestIn(profile, ENGLISH)
+  const english = bestIn({ ...profile, subjects: profile.subjects.filter((s) => s.mark !== '') }, ENGLISH)
   const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
   const aps6 = pool
     .sort((a, b) => b.mark - a.mark)
     .slice(0, 6)
     .reduce((s, m) => s + band7(m.mark), 0)
 
-  if (marks.length !== 7) {
+  if (marks.length < 7) {
     return {
       type: '7 subjects needed',
       aps: aps6,
@@ -228,6 +229,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
   if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
 
+  if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
   return { type, aps: aps6, qualifies, detail }
 }
 
