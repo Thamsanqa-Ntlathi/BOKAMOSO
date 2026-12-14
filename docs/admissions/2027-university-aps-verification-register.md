@@ -163,18 +163,39 @@ Sources (official UNIZULU publications):
 - 2026 Undergraduate Programmes brochure: https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf
 
 ### Durban University of Technology (DUT)
-**Status: pending — 2027 application route and deadline verified; institution-wide APS formula still not verified.**
+**Status: pending — 15 source-linked 2027 faculty programme leads transcribed; the institutional APS/AP scoring method remains unverified.**
 
-DUT's official **2027 Application and Registration Information** says undergraduate first-year applications are submitted through the Central Applications Office (CAO). It states that 2027 applications closed on **30 September 2026**, with some programmes having earlier closing dates, and directs applicants to the relevant DUT programme pages for course requirements. The same page describes conditional admission as dependent on satisfying the final requirements in the admission letter.
+The official DUT 2027 application information routes undergraduate applications through the Central Applications Office (CAO) and gives **30 September 2026** as the general closing date, with programmes able to set earlier or different faculty-level deadlines. The current 2027 programme announcement links two faculty-specific extension notices that must be kept distinct:
 
-The page does not publish a complete institutional scoring conversion, subject-counting rule, or consistent faculty-wide selection formula. Programme-specific points cannot safely be converted into a general APS method.
+- **Faculty of Applied Sciences:** the official extension flyer lists seven programmes and gives **31 October 2026** as the closing date. This deadline has passed as at 14 December 2026.
+- **Faculty of Engineering and the Built Environment:** the official ECP notice lists eight extended-curriculum routes and gives **31 December 2026** as the closing date. This deadline has not yet passed as at 14 December 2026. Do not state that every DUT 2027 programme application is closed.
 
-**Implementation decision:** retain DUT as pending. Do not calculate a universal APS or eligibility status from isolated programme thresholds. The application window is recorded as closed for the 2027 intake; the app must not imply that a current application can still be submitted.
+The seven Applied Sciences records are:
+- **Bachelor of Applied Science in Biotechnology** (CAO `DU-D-BBT`): published 28 points; English, Mathematics, Physical Sciences and Life Sciences at NSC Level 4, plus one additional 20-credit subject at Level 4.
+- **Bachelor of Applied Science in Food Science and Technology** (CAO `DU-D-BFS`): published 28 points; English, Mathematics and Physical Sciences at Level 4, plus one Level 4 additional subject. The flyer includes Life Science but does not visibly state its level; no requirement level is inferred.
+- **Bachelor of Applied Science in Industrial Chemistry** (CAO `DU-D-BSY`): no numeric APS total in the notice; NSC degree entry; English, Mathematics and Physical Sciences at Level 4; plus two Level 4 additional 20-credit subjects, with no more than one language.
+- **Bachelor of Applied Science in Sport Science and Management** (CAO `DU-D-SSM`): published 28 points; English and Mathematics at Level 4; one of Physical Sciences, Life Sciences or Sport Science at Level 4; plus three Level 4 additional 20-credit subjects, with no more than one language. Sport Science is not currently a separate selectable CAPS subject in Bokamoso, so that alternative cannot be validated by the subject picker.
+- **Bachelor of Applied Science in Textile Science** (CAO `DU-D-ATT`): no numeric APS total in the notice; English, Mathematics and Physical Sciences at Level 4; plus two Level 4 additional 20-credit subjects, with no more than one language.
+- **Diploma in Nautical Studies (Sea Going)** (CAO `DU-D-NS3`): no numeric APS total in the notice; NSC diploma entry; English, Mathematics and Physical Sciences at Level 4; plus two Level 3 additional 20-credit subjects, with no more than one language.
+- **Diploma in Sustainable Horticulture and Landscaping** (CAO `DU-D-SHL`): no numeric APS total in the notice; NSC diploma entry; English at Level 4; Mathematics at Level 3 or Mathematical Literacy at Level 4; Life Science at Level 4; plus two Level 3 additional 20-credit subjects, with no more than one language.
 
-Sources (official DUT pages, reviewed 14 December 2026):
+The eight Engineering and Built Environment records are separate ECP routes:
+- **Bachelor of the Built Environment in Architecture (ECP)** (CAO `DU-D-BXA`): NSC degree entry; English, Mathematics and Technical Mathematics at Level 4 and three additional recognised 20-credit subjects at Level 4. The flyer lists both Mathematics and Technical Mathematics without making the alternative relationship explicit; confirm whether both are required.
+- **BEngTech Chemical Engineering (ECP)** (CAO `DU-D-BXC`): NSC degree entry; English Level 4; Mathematics or Technical Mathematics Level 4; Physical Sciences or Technical Sciences Level 5; two additional recognised 20-credit subjects at Level 4.
+- **BEngTech Civil Engineering (ECP)** (CAO `DU-D-BXV`): same core engineering subject levels as the Chemical ECP, plus three additional recognised subjects at Level 4.
+- **BEngTech Electronic Engineering (ECP)** (CAO `DU-D-BXE`): same core engineering subject levels as the Chemical ECP, plus two additional recognised subjects at Level 4.
+- **BEngTech Industrial Engineering (ECP)** (CAO `DU-D-BXI`): NSC degree entry; English, Mathematics and Physical Sciences at Level 4; three additional recognised 20-credit subjects at Level 4, excluding any additional official language.
+- **BEngTech Mechanical Engineering (ECP)** (CAO `DU-D-BXM`): NSC degree entry; English Level 4; Mathematics or Technical Mathematics Level 4; Physical Sciences or Technical Sciences Level 5; two additional recognised subjects at Level 4.
+- **BEngTech Power Engineering (ECP)** (CAO `DU-D-BXP`): same core engineering alternatives as Mechanical ECP, plus three additional recognised subjects at Level 4, excluding any additional official language.
+- **Bachelor of the Built Environment in Construction Studies (ECP)** (CAO `DU-D-BXN`): NSC degree entry; English Level 4; Mathematics or Technical Mathematics Level 4; Physical Sciences or Technical Sciences Level 5; three additional recognised subjects at Level 4.
+
+**Implementation decision:** retain DUT's institution method as `pending`. The seven Applied Sciences entries preserve the numeric 28-point minima only where the flyer states them. The remaining eight ECP entries have no numeric APS in the published notice; they are labelled “NSC degree entry and published subject levels; no numeric APS total stated” rather than receiving an invented zero- or guessed-score calculation. All 15 records are shown as **review / not assessed**, with no APS total, points deficit, qualify or miss status. Faculty additional-subject limits (including no more than one language) are preserved in source notes; the app's standard subject-group matching does not claim a final CAO points calculation. Dates are recorded as the exact published faculty deadlines, not a live capacity or offer-status feed.
+
+Sources (official DUT pages and faculty notices reviewed 14 December 2026):
 - 2027 Application and Registration Information: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
-- 2027 programme announcement: https://www.dut.ac.za/2027-programmes-open-for-applications/
-- DUT academic programme directory: https://www.dut.ac.za/academic/
+- DUT 2027 programme announcement: https://www.dut.ac.za/2027-programmes-open-for-applications/
+- Faculty of Applied Sciences 2027 CAO extended applications flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
+- Faculty of Engineering and the Built Environment 2027 ECP CAO extended applications flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
 
 ### Vaal University of Technology (VUT)
 **Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**
