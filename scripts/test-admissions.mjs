@@ -929,12 +929,12 @@ try {
   ), 'Every UNISA 2027 route must retain source year, qualification identifiers, official URL and capacity caveat')
 
   const unisaCourseProfile = profile([
-    ['english-fal', 82], ['maths', 73], ['physical-sciences', 64],
+    ['english-fal', 82], ['maths', 45], ['physical-sciences', 64],
     ['life-sciences', 59], ['history', 45], ['geography', 35],
     ['accounting', 25], ['life-orientation', 99],
   ])
   const unisaBcomMatch = evaluateCourse(unisaBcom, unisa, unisaCourseProfile)
-  assert.equal(unisaBcomMatch.aps.total, 27,
+  assert.equal(unisaBcomMatch.aps.total, 24,
     'A programme requirement must not force a lower seventh subject into UNISA’s six recognised subjects')
   assert.ok(unisaBcomMatch.aps.excluded.some((item) => item.subject === 'accounting'),
     'UNISA course matching must preserve the six highest subjects and keep a lower seventh subject excluded')
