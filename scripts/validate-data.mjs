@@ -104,7 +104,7 @@ for (const university of universityObjects) {
   }
   if (id === 'uzulu') {
     const vibe = stringValue(getProperty(university, 'vibe', universitySource)) ?? ''
-    assert(!/\\bVUT\\b/.test(vibe),
+    assert(!/\bVUT\b/.test(vibe),
       'UNIZULU directory copy must not accidentally point learners to another university.')
   }
 }
