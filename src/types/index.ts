@@ -72,6 +72,10 @@ export interface Course {
   saqaId?: string
   campuses?: string[]
   sourceYear?: number
+  /** Published programme deadline (ISO date), if an official intake notice states one. */
+  applicationDeadline?: string
+  /** Human-readable published entry route when a numeric APS floor is not stated. */
+  thresholdDescription?: string
   /** Direct official programme page used for a current cross-check, where available. */
   programmeSourceUrl?: string
   /** Non-computational admission ambiguity that must be confirmed with the institution. */
