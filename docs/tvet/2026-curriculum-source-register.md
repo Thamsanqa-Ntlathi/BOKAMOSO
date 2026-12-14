@@ -1,6 +1,6 @@
 # TVET curriculum source register
 
-**Last reviewed:** 13 December 2026  
+**Last reviewed:** 14 December 2026  
 **Purpose:** Give learners direct access to authoritative national TVET curriculum references while keeping curriculum structure separate from actual campus-level programme availability.
 
 ## Official DHET references
@@ -26,3 +26,14 @@ Bokamoso therefore:
 ## Next data collection step
 
 Build a separate NC(V) and Report 191 catalogue from the current DHET curriculum documents, then verify delivery against each college's current prospectus or official programme page. Each programme record should carry its source year, qualification/subject level, provider evidence, campus (where published), source URL and verification status. Do not merge these records into the occupational provider table until their qualification systems and evidence fields are modelled separately.
+
+## Official college websites
+
+The directory now stores a direct official website URL for each of the 50 public TVET colleges. The national cross-check source is DHET's [TVETlinks directory](https://www.dhet.gov.za/SitePages/TVETlinks.aspx), which groups the public colleges by province and publishes their website domains. Where the DHET page still points to an older or misspelled domain, the app uses a current college-owned domain where independently confirmed (for example Coastal KZN, Elangeni, Central Johannesburg, Capricorn, Letaba, Sekhukhune, Vhembe, Flavius Mareka and Mthashana).
+
+The website field is navigation assistance, not a verification of a current course offering. A link does not prove that an institution is accepting applications, that a listed programme is available at every campus, or that a place is available. Learners should verify the current prospectus, campus delivery, entry rules, fees, funding and deadlines on the college's own site or with its admissions office.
+
+Implementation safeguards:
+- Every college record must have an HTTPS website URL; the data validator fails if any of the 50 is missing it.
+- Links open the institution website in a new tab and use `rel="noreferrer"`.
+- The DHET occupational provider register remains a separate, dated 2026 data source; college website links are not used to infer any new provider/qualification relationships.
