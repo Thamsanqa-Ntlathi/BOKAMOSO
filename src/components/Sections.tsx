@@ -171,6 +171,17 @@ export function TvetSection() {
                 {college.aliases?.length ? (
                   <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Also listed as: {college.aliases.join(', ')}</p>
                 ) : null}
+                {college.website && (
+                  <a
+                    href={college.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex text-xs font-semibold underline decoration-2 underline-offset-4"
+                    style={{ color: 'var(--ok-indigo)' }}
+                  >
+                    Official college website ↗
+                  </a>
+                )}
                 <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
                   {programmes.length} DHET-listed qualification entr{programmes.length === 1 ? 'y' : 'ies'} in the 2026 register
                 </p>
