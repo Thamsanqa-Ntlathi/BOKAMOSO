@@ -224,6 +224,21 @@ export function evaluateCourse(
   const result = uni.method === 'cput'
     ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1')
     : aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
+
+  // A pending institution can still have source-backed programme records.
+  // Surface them as unscored research leads, never as qualifies/misses based
+  // on the placeholder zero returned by the deliberately disabled calculator.
+  if (uni.method === 'pending') {
+    return {
+      course,
+      aps: result,
+      status: 'review',
+      gaps: [`No APS or eligibility decision is calculated because ${uni.short}'s scoring method remains unverified. The published programme requirements below are reference information only.`],
+      apsShort: 0,
+      requiredAps: course.minAps,
+    }
+  }
+
   const requiredAps = requiredApsForCourse(course, profile)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
   if (uni.method === 'cut' && course.requirements.some((requirement) => requirement.anyOf.includes('it'))) {
