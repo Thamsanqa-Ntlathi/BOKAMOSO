@@ -316,6 +316,106 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
   },
 ]
 
+
+const collegeOffering = (
+  id: string,
+  college: string,
+  programme: string,
+  system: 'NC(V)' | 'NATED / Report 191',
+  levelLabel: string,
+  sourceUrl: string,
+  campus?: string,
+): TvetCollegeOffering => ({
+  id, college, programme, system, levelLabel, sourceUrl, campus,
+  sourceCheckedAt: '2026-12-14',
+})
+
+/**
+ * Initial college-page catalogue tranche. These are programme titles shown
+ * on college-owned public pages, not a national or live intake feed. A source
+ * may not state the level or the delivery campus; those omissions are kept
+ * visible instead of being inferred.
+ */
+export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
+  collegeOffering("cap-nated-business-1", "Capricorn TVET College", "Management Assistant", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-2", "Capricorn TVET College", "Business Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-3", "Capricorn TVET College", "Human Resource Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-4", "Capricorn TVET College", "Marketing Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-5", "Capricorn TVET College", "Financial Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-6", "Capricorn TVET College", "Tourism Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-7", "Capricorn TVET College", "Hospitality Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-business-8", "Capricorn TVET College", "Public Management", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-1", "Capricorn TVET College", "Office Administration", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-2", "Capricorn TVET College", "Marketing", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-3", "Capricorn TVET College", "Finance, Economics and Accounting", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-4", "Capricorn TVET College", "Generic Management", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-5", "Capricorn TVET College", "Transport & Logistics", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-6", "Capricorn TVET College", "Hospitality Management", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-7", "Capricorn TVET College", "IT & Computer Science", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-ncv-business-8", "Capricorn TVET College", "Safety & Security", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/business-courses/"),
+  collegeOffering("cap-nated-engineering-1", "Capricorn TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-nated-engineering-2", "Capricorn TVET College", "Electrical Engineering", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-nated-engineering-3", "Capricorn TVET College", "Civil Engineering", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-nated-engineering-4", "Capricorn TVET College", "Chemical Engineering", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-nated-engineering-5", "Capricorn TVET College", "Mechanical Engineering: Fitting and Turning", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-nated-engineering-6", "Capricorn TVET College", "Mechanical Engineering: Motor and Diesel", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-nated-engineering-7", "Capricorn TVET College", "Civil Engineering: Bricklaying", "NATED / Report 191", "NATED level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-1", "Capricorn TVET College", "Civil and Building", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-2", "Capricorn TVET College", "Engineering and Related Design", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-3", "Capricorn TVET College", "Mechatronics", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-4", "Capricorn TVET College", "Electrical Infrastructure and Construction", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-5", "Capricorn TVET College", "Information Technology and Computer Science", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-6", "Capricorn TVET College", "Process Plant Operations", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("cap-ncv-engineering-7", "Capricorn TVET College", "Drawing Office Practice", "NC(V)", "NC(V) level not specified on the programme page", "https://capricornonline.co.za/engineering-courses/"),
+  collegeOffering("water-it-ncv-1", "Waterberg TVET College", "Hospitality", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "IT and Computer Science Centre"),
+  collegeOffering("water-it-ncv-2", "Waterberg TVET College", "Information Technology and Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "IT and Computer Science Centre"),
+  collegeOffering("water-it-ncv-3", "Waterberg TVET College", "Primary Agriculture", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "IT and Computer Science Centre"),
+  collegeOffering("water-it-ncv-4", "Waterberg TVET College", "Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "IT and Computer Science Centre"),
+  collegeOffering("water-it-nated-tourism", "Waterberg TVET College", "Tourism", "NATED / Report 191", "NATED N4–N6", "https://www.waterbergcollege.co.za/study_materials.php", "IT and Computer Science Centre"),
+  collegeOffering("water-business-ncv-1", "Waterberg TVET College", "Finance, Economics and Accounting", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Business Studies Centre"),
+  collegeOffering("water-business-ncv-2", "Waterberg TVET College", "Office Administration", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Business Studies Centre"),
+  collegeOffering("water-business-ncv-3", "Waterberg TVET College", "Primary Health", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Business Studies Centre"),
+  collegeOffering("water-business-ncv-4", "Waterberg TVET College", "Safety in Society", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Business Studies Centre"),
+  collegeOffering("water-business-nated-management", "Waterberg TVET College", "Business Management", "NATED / Report 191", "NATED N4–N6", "https://www.waterbergcollege.co.za/study_materials.php", "Business Studies Centre"),
+  collegeOffering("water-business-nated-assistant", "Waterberg TVET College", "Management Assistant", "NATED / Report 191", "NATED N4–N6", "https://www.waterbergcollege.co.za/study_materials.php", "Business Studies Centre"),
+  collegeOffering("water-engineering-ncv-1", "Waterberg TVET College", "Civil Engineering and Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Engineering and Skills Training Centre"),
+  collegeOffering("water-engineering-ncv-2", "Waterberg TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Engineering and Skills Training Centre"),
+  collegeOffering("water-engineering-ncv-3", "Waterberg TVET College", "Engineering and Related Design", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Engineering and Skills Training Centre"),
+  collegeOffering("water-engineering-nated-civil", "Waterberg TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4 (only level shown on page)", "https://www.waterbergcollege.co.za/study_materials.php", "Engineering and Skills Training Centre"),
+  collegeOffering("water-thabazimbi-ncv-1", "Waterberg TVET College", "Education and Development", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("water-thabazimbi-ncv-2", "Waterberg TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("water-thabazimbi-ncv-3", "Waterberg TVET College", "Engineering and Related Design", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("water-thabazimbi-ncv-4", "Waterberg TVET College", "Office Administration", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("water-thabazimbi-ncv-5", "Waterberg TVET College", "Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("water-thabazimbi-nated-millwright", "Waterberg TVET College", "Millwright", "NATED / Report 191", "NATED N1–N3", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("water-thabazimbi-nated-assistant", "Waterberg TVET College", "Management Assistant", "NATED / Report 191", "NATED N4–N6", "https://www.waterbergcollege.co.za/study_materials.php", "Thabazimbi Campus"),
+  collegeOffering("sek-ncv-1", "Sekhukhune TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CS Barlow Campus"),
+  collegeOffering("sek-ncv-2", "Sekhukhune TVET College", "Engineering and Related Design (Fabrication, Fitting and Turning; Automotive Repairs and Maintenance)", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CS Barlow Campus"),
+  collegeOffering("sek-ncv-3", "Sekhukhune TVET College", "Civil Engineering and Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CS Barlow Campus"),
+  collegeOffering("sek-ncv-4", "Sekhukhune TVET College", "IT and Computer Science (Programming and Robotics)", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CS Barlow Campus"),
+  collegeOffering("sek-ncv-5", "Sekhukhune TVET College", "Primary Agriculture", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CS Barlow Campus"),
+  collegeOffering("sek-ncv-6", "Sekhukhune TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CN Phatudi Campus"),
+  collegeOffering("sek-ncv-7", "Sekhukhune TVET College", "Engineering and Related Design (Boilermaking, Automotive Repairs and Maintenance; Fitting and Turning)", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CN Phatudi Campus"),
+  collegeOffering("sek-ncv-8", "Sekhukhune TVET College", "Renewable Energy", "NC(V)", "NC(V) Levels 2–4", "https://www.sekhukhunetvet.edu.za/courses/ncv-programmes.html", "CN Phatudi Campus"),
+  collegeOffering("sek-nated-1", "Sekhukhune TVET College", "Civil Engineering", "NATED / Report 191", "NATED N3", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-2", "Sekhukhune TVET College", "Electrical Engineering", "NATED / Report 191", "NATED N3", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-3", "Sekhukhune TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N3", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-4", "Sekhukhune TVET College", "Mining Engineering", "NATED / Report 191", "NATED N3", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-5", "Sekhukhune TVET College", "Financial Management", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-6", "Sekhukhune TVET College", "Human Resource Management", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-7", "Sekhukhune TVET College", "Marketing Management", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-8", "Sekhukhune TVET College", "Travel and Tourism Management", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-9", "Sekhukhune TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-10", "Sekhukhune TVET College", "Electrical Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+  collegeOffering("sek-nated-11", "Sekhukhune TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
+]
+
+export function offeringsForCollege(collegeName: string): TvetCollegeOffering[] {
+  return TVET_COLLEGE_OFFERINGS
+    .filter((offering) => offering.college === collegeName)
+    .sort((a, b) => a.programme.localeCompare(b.programme) || a.system.localeCompare(b.system))
+}
+
 export function programmesForCollege(collegeName: string): TvetProgramme[] {
   return TVET_PROGRAMMES
     .filter((programme) => programme.colleges.includes(collegeName))
