@@ -331,7 +331,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.method === 'pending'
-                      ? 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.'
+                      ? (uni.id === 'vut' ? uni.methodNote : 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.')
                       : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
