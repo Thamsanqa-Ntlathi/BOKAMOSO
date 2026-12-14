@@ -150,52 +150,26 @@ Sources (official SPU pages, reviewed 14 December 2026):
 - 2026 Undergraduate Prospectus, admission scoring table: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
 
 ### University of Zululand (UNIZULU)
-**Status: pending — explicit 2026 Faculty of Education scoring rules found, but not a verified 2027 university-wide method.**
+**Status: pending — additional 2026 evidence confirms faculty-level APS differences; no unified 2027 calculator can be safely inferred.**
 
-The official **2026 Faculty of Education Undergraduate Handbook** explicitly states that its APS uses six relevant NSC subjects: four prescribed/designated subjects and two recognised NSC subjects. Life Orientation is excluded. Its table publishes the following conversion: 90–100% = 8; 80–89% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; and 0–29% = 1. It also requires a Level 4 pass in two languages, including the language of teaching and learning at Home or First Additional Language level.
+The 2026 source review now covers four faculties and exposes material differences in the subject-counting and points rules:
 
-The official 2026 undergraduate brochure gives faculty-specific programme minimum points and subject requirements, and explicitly warns that meeting minimums makes an applicant eligible for selection but does not guarantee acceptance. It is dated for 2026 entry (the brochure lists an October 2025 closing date). These 2026 materials do not establish that the same designated-subject rules and table apply unchanged across all faculties for 2027. The Faculty of Education handbook must not be generalised to the whole university without confirmation.
+- **Education (2026 Undergraduate Handbook):** six relevant NSC subjects — four prescribed/designated plus two recognised subjects — with Life Orientation excluded. Its table awards 8 points at 90–100%, 7 at 80–89%, 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. It also requires Level 4 in two languages, including the language of teaching and learning at Home or First Additional Language level.
+- **Commerce, Administration and Law (2026 Handbook):** six NSC subjects — four designated and two recognised — excluding Life Orientation. Its table also uses an 8-point top band (90–100%=8) and 1 point for 0–29%. The faculty stresses strict programme quotas and states that meeting minimum requirements does not guarantee admission. Its programme table includes Accountancy Higher Certificate (APS22), Logistics/Co-operative Management/Transport diplomas (APS24), BCom Augmented (26), BCom routes (28), BAdmin (28) and LLB (30), with programme-specific English and Mathematics/Mathematical Literacy levels. The National Higher Certificate in Marketing entry is a teach-out qualification with no new intake in 2026 and is deliberately not represented as an available route.
+- **Science, Agriculture and Engineering (2026 Undergraduate Prospectus):** its NSC section describes the six best subjects, excluding Life Orientation, with 80%+ as 7 points, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and below 30%=1. This is a different published conversion from the 8-point top band in the 2026 Education and Commerce faculty documents. An example is BSc Geography and Zoology (UNIZULU code 4BSC27), with 28 points, NSC degree endorsement, English 50%, Mathematics 50% and Life Sciences 50%.
+- **Humanities and Social Sciences (2026 Undergraduate Handbook):** the bachelor entry section states five designated 20-credit NSC subjects at Level 4 or above, plus English at Level 4, and a minimum of 26 points. This is not interchangeable with the six-subject formula stated in the other faculties.
 
-**Implementation decision:** retain UNIZULU as pending. Do not calculate a general score or an eligibility result until the current 2027 general rules and faculty-specific subject designations are verified.
+Current departmental webpages add further uncertainty: the Science Faculty's Computer Science pages publish more than one subject/points combination for different programme descriptions, while the Engineering page still includes legacy Higher/Standard Grade symbols. These pages do not establish a complete 2027-wide NSC calculation method.
 
-Sources (official UNIZULU publications):
+**Implementation decision:** retain UNIZULU as pending. Do not generalise the Education/Commerce eight-point rule to Science/Agriculture/Engineering, or the Science 1–7 conversion to other faculties. The 2026 source material is a dated reference, not confirmation of 2027 admission. No institution-wide score or qualification eligibility result is calculated.
+
+Sources (official UNIZULU publications and current faculty pages):
 - 2026 Faculty of Education Undergraduate Handbook: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf
-- 2026 Undergraduate Programmes brochure: https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf
-
-### Durban University of Technology (DUT)
-**Status: pending — 15 source-linked 2027 faculty programme leads transcribed; the institutional APS/AP scoring method remains unverified.**
-
-The official DUT 2027 application information routes undergraduate applications through the Central Applications Office (CAO) and gives **30 September 2026** as the general closing date, with programmes able to set earlier or different faculty-level deadlines. The current 2027 programme announcement links two faculty-specific extension notices that must be kept distinct:
-
-- **Faculty of Applied Sciences:** the official extension flyer lists seven programmes and gives **31 October 2026** as the closing date. This deadline has passed as at 14 December 2026.
-- **Faculty of Engineering and the Built Environment:** the official ECP notice lists eight extended-curriculum routes and gives **31 December 2026** as the closing date. This deadline has not yet passed as at 14 December 2026. Do not state that every DUT 2027 programme application is closed.
-
-The seven Applied Sciences records are:
-- **Bachelor of Applied Science in Biotechnology** (CAO `DU-D-BBT`): published 28 points; English, Mathematics, Physical Sciences and Life Sciences at NSC Level 4, plus one additional 20-credit subject at Level 4.
-- **Bachelor of Applied Science in Food Science and Technology** (CAO `DU-D-BFS`): published 28 points; English, Mathematics and Physical Sciences at Level 4, plus one Level 4 additional subject. The flyer includes Life Science but does not visibly state its level; no requirement level is inferred.
-- **Bachelor of Applied Science in Industrial Chemistry** (CAO `DU-D-BSY`): no numeric APS total in the notice; NSC degree entry; English, Mathematics and Physical Sciences at Level 4; plus two Level 4 additional 20-credit subjects, with no more than one language.
-- **Bachelor of Applied Science in Sport Science and Management** (CAO `DU-D-SSM`): published 28 points; English and Mathematics at Level 4; one of Physical Sciences, Life Sciences or Sport Science at Level 4; plus three Level 4 additional 20-credit subjects, with no more than one language. Sport Science is not currently a separate selectable CAPS subject in Bokamoso, so that alternative cannot be validated by the subject picker.
-- **Bachelor of Applied Science in Textile Science** (CAO `DU-D-ATT`): no numeric APS total in the notice; English, Mathematics and Physical Sciences at Level 4; plus two Level 4 additional 20-credit subjects, with no more than one language.
-- **Diploma in Nautical Studies (Sea Going)** (CAO `DU-D-NS3`): no numeric APS total in the notice; NSC diploma entry; English, Mathematics and Physical Sciences at Level 4; plus two Level 3 additional 20-credit subjects, with no more than one language.
-- **Diploma in Sustainable Horticulture and Landscaping** (CAO `DU-D-SHL`): no numeric APS total in the notice; NSC diploma entry; English at Level 4; Mathematics at Level 3 or Mathematical Literacy at Level 4; Life Science at Level 4; plus two Level 3 additional 20-credit subjects, with no more than one language.
-
-The eight Engineering and Built Environment records are separate ECP routes:
-- **Bachelor of the Built Environment in Architecture (ECP)** (CAO `DU-D-BXA`): NSC degree entry; English, Mathematics and Technical Mathematics at Level 4 and three additional recognised 20-credit subjects at Level 4. The flyer lists both Mathematics and Technical Mathematics without making the alternative relationship explicit; confirm whether both are required.
-- **BEngTech Chemical Engineering (ECP)** (CAO `DU-D-BXC`): NSC degree entry; English Level 4; Mathematics or Technical Mathematics Level 4; Physical Sciences or Technical Sciences Level 5; two additional recognised 20-credit subjects at Level 4.
-- **BEngTech Civil Engineering (ECP)** (CAO `DU-D-BXV`): same core engineering subject levels as the Chemical ECP, plus three additional recognised subjects at Level 4.
-- **BEngTech Electronic Engineering (ECP)** (CAO `DU-D-BXE`): same core engineering subject levels as the Chemical ECP, plus two additional recognised subjects at Level 4.
-- **BEngTech Industrial Engineering (ECP)** (CAO `DU-D-BXI`): NSC degree entry; English, Mathematics and Physical Sciences at Level 4; three additional recognised 20-credit subjects at Level 4, excluding any additional official language.
-- **BEngTech Mechanical Engineering (ECP)** (CAO `DU-D-BXM`): NSC degree entry; English Level 4; Mathematics or Technical Mathematics Level 4; Physical Sciences or Technical Sciences Level 5; two additional recognised subjects at Level 4.
-- **BEngTech Power Engineering (ECP)** (CAO `DU-D-BXP`): same core engineering alternatives as Mechanical ECP, plus three additional recognised subjects at Level 4, excluding any additional official language.
-- **Bachelor of the Built Environment in Construction Studies (ECP)** (CAO `DU-D-BXN`): NSC degree entry; English Level 4; Mathematics or Technical Mathematics Level 4; Physical Sciences or Technical Sciences Level 5; three additional recognised subjects at Level 4.
-
-**Implementation decision:** retain DUT's institution method as `pending`. The seven Applied Sciences entries preserve the numeric 28-point minima only where the flyer states them. The remaining eight ECP entries have no numeric APS in the published notice; they are labelled “NSC degree entry and published subject levels; no numeric APS total stated” rather than receiving an invented zero- or guessed-score calculation. All 15 records are shown as **review / not assessed**, with no APS total, points deficit, qualify or miss status. Faculty additional-subject limits (including no more than one language) are preserved in source notes; the app's standard subject-group matching does not claim a final CAO points calculation. Dates are recorded as the exact published faculty deadlines, not a live capacity or offer-status feed.
-
-Sources (official DUT pages and faculty notices reviewed 14 December 2026):
-- 2027 Application and Registration Information: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
-- DUT 2027 programme announcement: https://www.dut.ac.za/2027-programmes-open-for-applications/
-- Faculty of Applied Sciences 2027 CAO extended applications flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
-- Faculty of Engineering and the Built Environment 2027 ECP CAO extended applications flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
+- 2026 Faculty of Commerce, Administration and Law Handbook: https://www.fcal.unizulu.ac.za/wp-content/uploads/2026/01/FCAL-Handbook-2026.pdf
+- 2026 Faculty of Science, Agriculture and Engineering Undergraduate Prospectus: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FSAE-Undergraduate-Handbook-2026.cleaned.pdf
+- 2026 Faculty of Humanities and Social Sciences Undergraduate Handbook: https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FHSS-Undergrad-Handbook-2026.pdf
+- Current Computer Science admissions page: https://www.science.unizulu.ac.za/cs/apply-now/
+- Current Engineering admissions page: https://www.science.unizulu.ac.za/engineering/apply-now/
 
 ### Vaal University of Technology (VUT)
 **Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**
