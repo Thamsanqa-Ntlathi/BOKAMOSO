@@ -26,8 +26,8 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 167,
-    'The initial college-page NC(V)/NATED catalogue tranche must contain 167 transcribed listings')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 197,
+    'The initial college-page NC(V)/NATED catalogue tranche must contain 197 transcribed listings')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
   ), 'Every college-page course listing must carry an official source URL and review date')
@@ -52,8 +52,8 @@ try {
     'Vhembe should expose 56 campus-specific routes transcribed from official campus pages')
   assert.equal(offeringsForCollege('Mopani South East TVET College').length, 19,
     'Mopani should expose five NC(V) and six NATED routes at Phalaborwa and five NC(V) and three NATED routes at Sir Val Duncan')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 7,
-    'The source-backed college-page tranche must span seven public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 8,
+    'The source-backed college-page tranche must span eight public TVET colleges')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -97,6 +97,17 @@ try {
     'Ekurhuleni West must retain the Civil Engineering and Building Construction campus')
   assert.ok(ewc.every((offering) => offering.levelLabel === 'NC(V) Levels 2–4'),
     'Ekurhuleni West programme page identifies the NC(V) Level 2–4 range')
+  assert.equal(offeringsForCollege('South West Gauteng TVET College').length, 30,
+    'SWGC should expose 15 NC(V) and 15 NATED listings from its current official programme pages')
+  const swgc = offeringsForCollege('South West Gauteng TVET College')
+  assert.equal(swgc.filter((offering) => offering.system === 'NC(V)').length, 15,
+    'SWGC current NCV page should retain its 15 named programme families')
+  assert.equal(swgc.filter((offering) => offering.system === 'NATED / Report 191').length, 15,
+    'SWGC current Report 191 page should retain its 15 NATED programme families')
+  assert.ok(swgc.every((offering) => offering.campus === undefined),
+    'SWGC web programme pages do not state a campus for each individual route; do not infer one')
+  assert.ok(swgc.some((offering) => offering.programme === 'Water and Waste – Water Treatment Practice' && offering.levelLabel === 'NATED N1–N3'),
+    'SWGC Water and Waste treatment route must preserve its distinct N1–N3 range')
   const waterberg = offeringsForCollege('Waterberg TVET College')
   assert.ok(waterberg.some((offering) =>
     offering.campus === 'Thabazimbi Campus' && offering.levelLabel === 'NATED N1–N3',
@@ -114,7 +125,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 college website links; 167 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba, Vhembe, Mopani and Ekurhuleni West; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 college website links; 197 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba, Vhembe, Mopani, Ekurhuleni West and South West Gauteng; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
