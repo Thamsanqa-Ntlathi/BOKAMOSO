@@ -155,3 +155,16 @@ export interface TvetProgramme {
   sourceSection: 'DHET occupational qualifications' | 'Dual System Pilot Project'
   sourceYear: 2026
 }
+
+/** Course routes transcribed from a college's own current public programme page. */
+export interface TvetCollegeOffering {
+  id: string
+  college: string
+  programme: string
+  system: 'NC(V)' | 'NATED / Report 191'
+  /** Exact level range stated by the source, or an explicit note where it is omitted. */
+  levelLabel: string
+  campus?: string
+  sourceUrl: string
+  sourceCheckedAt: string
+}
