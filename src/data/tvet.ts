@@ -408,7 +408,6 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("sek-nated-9", "Sekhukhune TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
   collegeOffering("sek-nated-10", "Sekhukhune TVET College", "Electrical Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
   collegeOffering("sek-nated-11", "Sekhukhune TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N4–N6", "https://www.sekhukhunetvet.edu.za/forms/enrollment/courses-full-time/nated-programmes.html"),
-,
   collegeOffering("letaba-ncv-office-admin", "Letaba TVET College", "NCV Office Administration", "NC(V)", "NC(V) Levels 2–4", "https://dev.letcol.co.za/programs/ncv-office-administration-l2-l4", "Giyani Campus / Tzaneen Campus"),
   collegeOffering("letaba-ncv-tourism", "Letaba TVET College", "NCV Tourism", "NC(V)", "NC(V) Levels 2–4", "https://dev.letcol.co.za/programs/ncv-tourism-l2-l4", "Tzaneen Campus"),
   collegeOffering("letaba-ncv-fea", "Letaba TVET College", "NCV Finance, Economics and Accounting", "NC(V)", "NC(V) Levels 2–4", "https://www.dev.letcol.co.za/programs/ncv-finance-economics-and-accounting-l2-l4", "Tzaneen Campus"),
