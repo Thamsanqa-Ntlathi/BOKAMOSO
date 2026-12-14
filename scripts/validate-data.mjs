@@ -279,7 +279,10 @@ const validProvinces = new Set([
 for (const college of collegeObjects) {
   const name = stringValue(getProperty(college, 'name', tvetSource))
   const province = stringValue(getProperty(college, 'province', tvetSource))
+  const website = stringValue(getProperty(college, 'website', tvetSource))
   assert(Boolean(name), 'A TVET college is missing its canonical name.')
+  assert(Boolean(website && /^https:\/\//.test(website)),
+    `TVET college ${name || '(unnamed)'} must have an official HTTPS website link.`)
   assert(validProvinces.has(province), `TVET college ${name || '(unnamed)'} has an invalid province "${province}".`)
   if (name) {
     canonicalCollegeNames.push(name)
@@ -292,6 +295,9 @@ for (const college of collegeObjects) {
   }
 }
 assert(collegeObjects.length === 50, `Expected 50 public TVET colleges; found ${collegeObjects.length}.`)
+assert(collegeObjects.every((college) =>
+  Boolean(stringValue(getProperty(college, 'website', tvetSource))),
+), 'Every one of the 50 public TVET colleges must link to its official website.')
 assert(duplicates(canonicalCollegeNames).length === 0, 'Canonical TVET college names must be unique.')
 
 const programmeElements = arrayElements(findVariableInitializer(tvetSource, 'TVET_PROGRAMMES'))
