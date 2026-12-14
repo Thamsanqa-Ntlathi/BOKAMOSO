@@ -1391,6 +1391,47 @@ try {
   assert.ok(ulTips.text.startsWith('UL:'),
     'Short university acronyms must match as whole words and not inside another university name')
 
+  const dut = UNIVERSITY_MAP.dut
+  const dutCourses = COURSES.filter((course) => course.uni === 'dut')
+  assert.equal(dut.method, 'pending',
+    'DUT must stay pending until a complete university-wide APS and subject-counting method is verified')
+  assert.equal(dutCourses.length, 15,
+    'DUT should expose the seven Applied Sciences and eight Engineering and Built Environment programme leads')
+  assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 3,
+    'Only the three Applied Sciences routes with a published 28-point minimum should carry that numeric floor')
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 12,
+    'DUT routes without a published numeric point total must use a descriptive NSC-entry label, never a made-up APS')
+  assert.ok(dutCourses.filter((course) => course.faculty === 'Engineering and the Built Environment').every((course) =>
+    course.applicationDeadline === '2026-12-31' && course.thresholdDescription?.includes('no numeric APS total'),
+  ), 'DUT 2027 Engineering ECP leads must preserve the stated 31 December deadline and the absence of a numeric APS')
+  assert.ok(dutCourses.filter((course) => course.faculty === 'Applied Sciences').every((course) =>
+    course.applicationDeadline === '2026-10-31',
+  ), 'DUT Applied Sciences leads must preserve the earlier 31 October 2026 closing date')
+  const dutLeads = matchesForUniversity(dut, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['maths-lit', 100],
+    ['tech-maths', 100], ['physical-sciences', 100], ['tech-sciences', 100],
+    ['life-sciences', 100], ['accounting', 100], ['geography', 100],
+    ['business-studies', 100], ['tourism', 100], ['it', 100],
+    ['life-orientation', 100],
+  ]))
+  assert.equal(dutLeads.length, 15, 'All DUT source-linked programme leads must appear in the results workflow')
+  assert.ok(dutLeads.every((match) =>
+    match.status === 'review' && match.aps.total === 0 && match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'No DUT programme lead may produce an unofficial APS total or eligibility outcome while its university method is pending')
+  assert.ok(dutLeads.some((match) => match.course.id === 'dut-bengtech-chemical-ecp' &&
+    match.course.requirements.some((requirement) => requirement.anyOf.includes('tech-sciences') && requirement.min === 60)),
+  'DUT engineering ECP requirements must preserve Technical Sciences as a valid Level 5 alternative')
+  assert.ok(dutLeads.every((match) => match.course.programmeSourceUrl && match.course.programmeCode && match.course.admissionReview),
+    'Every DUT research lead must retain official source, CAO code and review warning')
+
+  const dutChatReply = getReply('What can I study?', {
+    profile: profile([['english-fal', 80], ['sepedi-hl', 80], ['maths', 70], ['physical-sciences', 70]]),
+    selectedUnis: [dut],
+  })
+  assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
+    'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
+
   console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; VUT 46 source-linked 2027 programme leads remain unscored pending clarification; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
 } finally {
   await server.close()
