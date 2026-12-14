@@ -21,8 +21,8 @@ try {
   assert.equal(TVET_COLLEGES.length, 50, 'The national public-college directory must contain all 50 colleges')
   assert.ok(TVET_COLLEGES.every((college) => college.website?.startsWith('https://')),
     'Every public college must have a direct HTTPS website link')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 138,
-    'The initial college-page NC(V)/NATED catalogue tranche must contain 138 transcribed listings')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 140,
+    'The initial college-page NC(V)/NATED catalogue tranche must contain 140 transcribed listings')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
   ), 'Every college-page course listing must carry an official source URL and review date')
@@ -43,8 +43,8 @@ try {
     'An untranscribed college must not receive invented NC(V) or NATED programme listings')
   assert.equal(offeringsForCollege('Letaba TVET College').length, 13,
     'Letaba should expose 13 NC(V) and NATED routes from its official programme pages')
-  assert.equal(offeringsForCollege('Vhembe TVET College').length, 54,
-    'Vhembe should expose 54 campus-specific routes transcribed from official campus pages')
+  assert.equal(offeringsForCollege('Vhembe TVET College').length, 56,
+    'Vhembe should expose 56 campus-specific routes transcribed from official campus pages')
   assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 5,
     'The source-backed college-page tranche must span five public TVET colleges')
 
@@ -69,6 +69,8 @@ try {
   assert.ok(vhembe.some((offering) =>
     offering.campus === 'Mashamba Campus' && offering.programme === 'Primary Agriculture',
   ), 'Vhembe Mashamba must retain Primary Agriculture')
+  assert.equal(vhembe.filter((offering) => offering.campus === 'Musina Campus').length, 3,
+    'Vhembe Musina must preserve three NATED Engineering routes from its campus page')
   const waterberg = offeringsForCollege('Waterberg TVET College')
   assert.ok(waterberg.some((offering) =>
     offering.campus === 'Thabazimbi Campus' && offering.levelLabel === 'NATED N1–N3',
@@ -86,7 +88,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 college website links; 138 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba and Vhembe; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 college website links; 140 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba and Vhembe; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
