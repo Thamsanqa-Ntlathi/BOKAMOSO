@@ -1149,8 +1149,8 @@ try {
 
   const ufh = UNIVERSITY_MAP.ufh
   const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
-  assert.equal(ufhCourses.length, 31,
-    'UFH should expose 31 source-linked 2027 programme routes as research leads')
+  assert.equal(ufhCourses.length, 41,
+    'UFH should expose 41 source-linked 2027 programme routes as research leads')
   assert.ok(ufhCourses.every((course) =>
     course.sourceYear === 2027 &&
     course.programmeSourceUrl?.includes('Study-Guide-2027.pdf') &&
@@ -1183,7 +1183,44 @@ try {
   )?.minimumBySubject?.['maths-lit'], 60,
   'UFH Bachelor of Agriculture must preserve its higher Mathematical Literacy subject threshold')
 
-  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; 31 source-linked UFH 2027 programme leads remain unscored pending APS clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
+  const ufhLawExtended = COURSES.find((course) => course.id === 'ufh-llb-extended')
+  assert.ok(ufhLawExtended?.pathway && ufhLawExtended.minAps === 28,
+    'UFH LLB Extended must remain separate and retain the published conditional APS note')
+  assert.ok(ufhLawExtended?.requirements.some((requirement) => requirement.anyOf.includes('tech-maths')),
+    'UFH LLB Extended must include the published Technical Mathematics alternative')
+  const ufhCropsExtended = COURSES.find((course) => course.id === 'ufh-bsc-agriculture-crops-extended')
+  assert.ok(ufhCropsExtended?.pathway && ufhCropsExtended.minAps === 27,
+    'UFH Crops ECP must remain a separate 2027 route')
+  const ufhExtension = COURSES.find((course) => course.id === 'ufh-bachelor-agriculture-agricultural-extension')
+  assert.equal(ufhExtension?.minApsBySubject?.['maths-lit'], 29,
+    'UFH Agricultural Extension must preserve APS 29 for the Mathematical Literacy route')
+  const ufhExtensionEcp = COURSES.find((course) => course.id === 'ufh-bachelor-agriculture-agricultural-extension-extended')
+  assert.equal(ufhExtensionEcp?.minApsBySubject?.['maths-lit'], 28,
+    'UFH Agricultural Extension ECP must preserve APS 28 for the Mathematical Literacy route')
+  assert.ok(['ufh-bachelor-fine-art', 'ufh-bachelor-library-information-science', 'ufh-bachelor-music',
+    'ufh-bachelor-social-science-communication', 'ufh-bachelor-arts-philosophy-politics-law']
+    .every((id) => ufhCourses.some((course) => course.id === id)),
+  'UFH Humanities 2027 catalogue must include the published Fine Art, Library and Information Science, Music, Communication, and Philosophy/Politics/Law routes')
+  assert.ok(ufhCourses.every((course) =>
+    evaluateCourse(course, ufh, profile([
+      ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
+      ['maths-lit', 95], ['tech-maths', 95], ['physical-sciences', 95],
+      ['life-sciences', 95], ['geography', 95], ['agricultural-sciences', 95],
+      ['accounting', 95], ['business-studies', 95], ['economics', 95],
+      ['it', 95], ['dramatic-arts', 95], ['life-orientation', 95],
+    ])).status === 'review'),
+  'All UFH research leads must remain review-only even when a learner enters high marks across every subject')
+  assert.ok(ufhCourses.every((course) =>
+    evaluateCourse(course, ufh, profile([
+      ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
+      ['maths-lit', 95], ['tech-maths', 95], ['physical-sciences', 95],
+      ['life-sciences', 95], ['geography', 95], ['agricultural-sciences', 95],
+      ['accounting', 95], ['business-studies', 95], ['economics', 95],
+      ['it', 95], ['dramatic-arts', 95], ['life-orientation', 95],
+    ])).aps.total === 0),
+  'No UFH research lead may calculate an unofficial APS while the institution method remains pending')
+
+  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; 41 source-linked UFH 2027 programme leads remain unscored pending APS clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
 } finally {
   await server.close()
 }
