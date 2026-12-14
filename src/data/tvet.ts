@@ -598,3 +598,31 @@ export function programmesForCollege(collegeName: string): TvetProgramme[] {
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
+/**
+ * Search college-published NC(V)/NATED offerings while respecting the
+ * selected province. Search covers programme, level, college, campus and
+ * official transition notes so a learner can find a teach-out warning.
+ */
+export function searchCollegeOfferings(
+  query: string,
+  province = 'All provinces',
+): TvetCollegeOffering[] {
+  const search = query.trim().toLowerCase()
+  if (!search) return []
+  return TVET_COLLEGE_OFFERINGS
+    .filter((offering) => {
+      const college = TVET_COLLEGES.find((item) => item.name === offering.college)
+      const matchesProvince = province === 'All provinces' || college?.province === province
+      const searchable = [
+        offering.programme,
+        offering.system,
+        offering.college,
+        offering.levelLabel,
+        offering.campus ?? '',
+        offering.statusNote ?? '',
+      ].join(' ').toLowerCase()
+      return matchesProvince && searchable.includes(search)
+    })
+    .sort((a, b) => a.college.localeCompare(b.college) || a.programme.localeCompare(b.programme))
+}
+
