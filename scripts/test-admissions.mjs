@@ -1449,7 +1449,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: TUT 47 routes; DUT 15 faculty leads remain unscored with faculty-specific 2027 deadlines; UNIZULU's cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: TUT 47 routes; DUT 15 faculty leads remain unscored with faculty-specific 2027 deadlines; UNIZULU cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
