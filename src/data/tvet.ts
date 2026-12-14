@@ -317,6 +317,17 @@ export const TVET_PROGRAMMES: TvetProgramme[] = [
 ]
 
 
+const MOPANI_NATED_TRANSITION_SOURCE_URL =
+  'https://mopanicollege.edu.za/wp-content/uploads/2026/04/2026-2027-PROSPECTUS.pdf#page=15'
+const MOPANI_BUSINESS_NATED_LEVEL =
+  'NATED N5–N6 new-entrant stages; N4 teach-out only for 2026 repeaters'
+const MOPANI_BUSINESS_NATED_NOTE =
+  'Mopani’s 2026/2027 prospectus says Business Studies N4 was not offered to new students in 2026; N4 was available only for repeating modules during the transition. The prospectus lists the first N5 opportunity in Semester 2, 2027 and the first N6 opportunity in Semester 2, 2028. N5 entry requires the prior N4 stage; confirm the current registration window with the college.'
+const MOPANI_ENGINEERING_NATED_LEVEL =
+  'NATED N5–N6 progression; N4 final national examination in 2026'
+const MOPANI_ENGINEERING_NATED_NOTE =
+  'Mopani’s 2026/2027 prospectus lists the Engineering N4 final national examination in Trimester 3, 2026, followed by N5 first opportunity in Trimester 1, 2027 and N6 first opportunity in Trimester 3, 2027. N5/N6 progression requires the preceding N-level. This is a published transition schedule, not confirmation that a particular 2027 campus intake is open.'
+
 const collegeOffering = (
   id: string,
   college: string,
@@ -325,8 +336,12 @@ const collegeOffering = (
   levelLabel: string,
   sourceUrl: string,
   campus?: string,
+  statusNote?: string,
+  statusSourceUrl?: string,
 ): TvetCollegeOffering => ({
   id, college, programme, system, levelLabel, sourceUrl, campus,
+  ...(statusNote ? { statusNote } : {}),
+  ...(statusSourceUrl ? { statusSourceUrl } : {}),
   sourceCheckedAt: '2026-12-14',
 })
 
@@ -487,15 +502,15 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("mopani-ncv-svd-erd", "Mopani South East TVET College", "Engineering and Related Design", "NC(V)", "NC(V) Levels 2–4", "https://mopanicollege.edu.za/national-certificate-vocational/", "Sir Val Duncan Campus"),
   collegeOffering("mopani-ncv-svd-itcs", "Mopani South East TVET College", "Information Technology and Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://mopanicollege.edu.za/national-certificate-vocational/", "Sir Val Duncan Campus"),
   collegeOffering("mopani-ncv-svd-itcs-robotics", "Mopani South East TVET College", "Information Technology and Computer Science (Programming and Robotics)", "NC(V)", "NC(V) Levels 2–4", "https://mopanicollege.edu.za/national-certificate-vocational/", "Sir Val Duncan Campus"),
-  collegeOffering("mopani-nated-phal-business", "Mopani South East TVET College", "Business Management", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus"),
-  collegeOffering("mopani-nated-phal-financial", "Mopani South East TVET College", "Financial Management", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus"),
-  collegeOffering("mopani-nated-phal-management-assistant", "Mopani South East TVET College", "Management Assistant", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus"),
-  collegeOffering("mopani-nated-phal-hr", "Mopani South East TVET College", "Human Resource Management", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus"),
-  collegeOffering("mopani-nated-phal-public", "Mopani South East TVET College", "Public Management", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus"),
-  collegeOffering("mopani-nated-phal-tourism", "Mopani South East TVET College", "Tourism", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus"),
-  collegeOffering("mopani-nated-svd-electrical-heavy", "Mopani South East TVET College", "Electrical Engineering: Heavy Current", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus"),
-  collegeOffering("mopani-nated-svd-mechanical", "Mopani South East TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus"),
-  collegeOffering("mopani-nated-svd-civil", "Mopani South East TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4–N6", "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus"),
+  collegeOffering("mopani-nated-phal-business", "Mopani South East TVET College", "Business Management", "NATED / Report 191", MOPANI_BUSINESS_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus", MOPANI_BUSINESS_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-phal-financial", "Mopani South East TVET College", "Financial Management", "NATED / Report 191", MOPANI_BUSINESS_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus", MOPANI_BUSINESS_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-phal-management-assistant", "Mopani South East TVET College", "Management Assistant", "NATED / Report 191", MOPANI_BUSINESS_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus", MOPANI_BUSINESS_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-phal-hr", "Mopani South East TVET College", "Human Resource Management", "NATED / Report 191", MOPANI_BUSINESS_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus", MOPANI_BUSINESS_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-phal-public", "Mopani South East TVET College", "Public Management", "NATED / Report 191", MOPANI_BUSINESS_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus", MOPANI_BUSINESS_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-phal-tourism", "Mopani South East TVET College", "Tourism", "NATED / Report 191", MOPANI_BUSINESS_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Phalaborwa Campus", MOPANI_BUSINESS_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-svd-electrical-heavy", "Mopani South East TVET College", "Electrical Engineering: Heavy Current", "NATED / Report 191", MOPANI_ENGINEERING_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus", MOPANI_ENGINEERING_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-svd-mechanical", "Mopani South East TVET College", "Mechanical Engineering", "NATED / Report 191", MOPANI_ENGINEERING_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus", MOPANI_ENGINEERING_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
+  collegeOffering("mopani-nated-svd-civil", "Mopani South East TVET College", "Civil Engineering", "NATED / Report 191", MOPANI_ENGINEERING_NATED_LEVEL, "https://mopanicollege.edu.za/nated-report-191-programmes/", "Sir Val Duncan Campus", MOPANI_ENGINEERING_NATED_NOTE, MOPANI_NATED_TRANSITION_SOURCE_URL),
   collegeOffering("ewc-ncv-transport-logistics", "Ekurhuleni West TVET College", "Transport & Logistics", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Kempton Park Campus"),
   collegeOffering("ewc-ncv-civil", "Ekurhuleni West TVET College", "Civil Engineering and Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Tembisa Campus"),
   collegeOffering("ewc-ncv-electrical-infrastructure", "Ekurhuleni West TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Boksburg, Germiston, Kathorus, Kempton and Tembisa campuses"),
@@ -506,15 +521,23 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("ewc-ncv-tourism", "Ekurhuleni West TVET College", "Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.ewc.edu.za/programmes.html", "Kempton Park Campus"),
 ]
 
+function canonicalCollegeName(collegeName: string): string {
+  return TVET_COLLEGES.find((college) =>
+    college.name === collegeName || college.aliases?.includes(collegeName),
+  )?.name ?? collegeName
+}
+
 export function offeringsForCollege(collegeName: string): TvetCollegeOffering[] {
+  const canonicalName = canonicalCollegeName(collegeName)
   return TVET_COLLEGE_OFFERINGS
-    .filter((offering) => offering.college === collegeName)
+    .filter((offering) => offering.college === canonicalName)
     .sort((a, b) => a.programme.localeCompare(b.programme) || a.system.localeCompare(b.system))
 }
 
 export function programmesForCollege(collegeName: string): TvetProgramme[] {
+  const canonicalName = canonicalCollegeName(collegeName)
   return TVET_PROGRAMMES
-    .filter((programme) => programme.colleges.includes(collegeName))
+    .filter((programme) => programme.colleges.includes(canonicalName))
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
