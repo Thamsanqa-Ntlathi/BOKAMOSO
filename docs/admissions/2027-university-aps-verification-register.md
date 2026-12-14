@@ -21,11 +21,14 @@ Implementation notes:
 
 ### UNISA 2027 programme catalogue tranche — implementation record
 
-Six current official UNISA qualification pages have been transcribed into `src/data/courses.ts`:
+Nine current official UNISA 2027 qualification pages have been transcribed into `src/data/courses.ts`:
 
 | Qualification | Published APS | Qualification code | NSC entry checks represented |
 | --- | ---: | --- | --- |
 | Bachelor of Commerce (General) | 21 | 98314 - GEN | Bachelor endorsement; 50% language of teaching and learning; 50% pure Mathematics |
+| Bachelor of Business Administration | 21 | 98316 - BBA | Bachelor endorsement; 50% language of teaching and learning; 50% Mathematics |
+| Bachelor of Accounting Sciences in Financial Accounting | 21 | 98302 - FA1 | Bachelor endorsement; 50% language of teaching and learning; 50% Mathematics or 60% Mathematical Literacy |
+| Bachelor of Education in Foundation Phase Teaching | 23 | 90102 | Bachelor endorsement; 50% language of teaching and learning; 40% Mathematics or 50% Mathematical Literacy |
 | Diploma in Information Technology | 18 | 98806 - ITE | Diploma endorsement; 50% language of teaching and learning; 50% Mathematics |
 | Higher Certificate in Economic and Management Sciences | 15 | 98237 | 30% language of teaching and learning |
 | Higher Certificate in Marketing | 15 | 98229 | 30% language of teaching and learning |
@@ -34,10 +37,13 @@ Six current official UNISA qualification pages have been transcribed into `src/d
 
 Every record includes the 2027 source year, official qualification code, SAQA identifier and direct official qualification-page URL. Higher Certificates are labelled as alternative entry/pathway options. The Diploma in IT record models the published NSC route only; UNISA also publishes a separate N4 entry route that is not calculated from matric subject marks. The BCom page also allows certain applicants with prior UNISA Higher Certificates or College of Economic and Management Sciences diplomas; those routes are not assessed by this NSC-mark model.
 
-The Unisa qualification pages state that qualification-specific prerequisites and the academic APS operate alongside a selection process with capacity limits. Bokamoso therefore describes its output as listed minimums, not an admission decision. The six-subject APS is calculated independently from these programme subject prerequisites; the prerequisites do not displace a higher-scoring subject from the six APS slots without an explicit official instruction.
+As at 14 December 2026, UNISA’s official FAQs say undergraduate applications for the 2027 academic year are closed. These are historical 2027 requirements snapshots, not an open intake or invitation to submit an application. The Unisa qualification pages state that qualification-specific prerequisites and the academic APS operate alongside a selection process with capacity limits and other selection factors. Bokamoso therefore describes its output as listed minimums, not an admission decision. The six-subject APS is calculated independently from these programme subject prerequisites; the prerequisites do not displace a higher-scoring subject from the six APS slots without an explicit official instruction.
 
 Official sources (UNISA 2027 qualification pages):
 - BCom General: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Commerce-%2898314-%E2%80%93-GEN%29
+- Bachelor of Business Administration: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Business-Administration-%2898316-%E2%80%93-BBA%29
+- Bachelor of Accounting Sciences in Financial Accounting: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Accounting-Sciences-in-Financial-Accounting-%28Revised-Curriculum-2020%29-%2898302-%E2%80%93-FA1%29
+- Bachelor of Education in Foundation Phase Teaching: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Education-in-Foundation-Phase-Teaching-%2890102%29
 - Diploma in Information Technology: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Information-Technology-%2898806-%E2%80%93-ITE%29
 - Higher Certificate in Economic and Management Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Economic-and-Management-Sciences-%2898237%29
 - Higher Certificate in Marketing: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Marketing-%2898229%29
