@@ -910,11 +910,36 @@ try {
     ['life-sciences', 50], ['history', 40], ['geography', 30],
   ])).total, 27,
     'UNISA must award the published 1–7 bands including 30–39%=2')
-  const unisaRequired = computeAps(unisa, unisaProfile, [['accounting']])
-  assert.ok(unisaRequired.counted.some((item) => item.subject === 'accounting'),
-    'A qualification-required subject must be included in UNISA’s six where the course rules require it')
-  assert.ok(unisaRequired.notes.some((note) => note.includes('six highest recognised 20-credit subjects')),
-    'UNISA result must explain the official six-subject method')
+  const unisaBcom = COURSES.find((course) => course.id === 'unisa-bcom-general')
+  const unisaDipIt = COURSES.find((course) => course.id === 'unisa-diploma-information-technology')
+  const unisaHigherCertificates = COURSES.filter((course) => course.uni === 'unisa' && course.pathway)
+  assert.equal(COURSES.filter((course) => course.uni === 'unisa').length, 6,
+    'UNISA should include six source-linked 2027 undergraduate routes in this catalogue tranche')
+  assert.equal(unisaBcom?.minAps, 21, 'UNISA BCom General should carry its published APS 21')
+  assert.equal(unisaBcom?.programmeCode, '98314 - GEN', 'UNISA BCom General should carry its published qualification code')
+  assert.equal(unisaBcom?.nscEndorsement, 'bachelor', 'UNISA BCom General requires a bachelor NSC endorsement')
+  assert.ok(unisaBcom?.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 50),
+    'UNISA BCom General requires 50% in pure Mathematics, not Mathematical Literacy')
+  assert.equal(unisaDipIt?.minAps, 18, 'UNISA Diploma in IT should carry its published APS 18')
+  assert.equal(unisaDipIt?.nscEndorsement, 'diploma', 'UNISA Diploma in IT requires a diploma NSC endorsement')
+  assert.equal(unisaHigherCertificates.length, 4, 'Four verified UNISA Higher Certificate pathways should be present')
+  assert.ok(COURSES.filter((course) => course.uni === 'unisa').every((course) =>
+    course.sourceYear === 2027 && Boolean(course.programmeCode) && Boolean(course.saqaId) &&
+    Boolean(course.programmeSourceUrl) && Boolean(course.admissionReview?.includes('capacity')),
+  ), 'Every UNISA 2027 route must retain source year, qualification identifiers, official URL and capacity caveat')
+
+  const unisaCourseProfile = profile([
+    ['english-fal', 82], ['maths', 73], ['physical-sciences', 64],
+    ['life-sciences', 59], ['history', 45], ['geography', 35],
+    ['accounting', 25], ['life-orientation', 99],
+  ])
+  const unisaBcomMatch = evaluateCourse(unisaBcom, unisa, unisaCourseProfile)
+  assert.equal(unisaBcomMatch.aps.total, 27,
+    'A programme requirement must not force a lower seventh subject into UNISA’s six recognised subjects')
+  assert.ok(unisaBcomMatch.aps.excluded.some((item) => item.subject === 'accounting'),
+    'UNISA course matching must preserve the six highest subjects and keep a lower seventh subject excluded')
+  assert.ok(unisaBcomMatch.gaps.some((gap) => gap.includes('Mathematics') && gap.includes('50%')),
+    'UNISA should separately check the BCom Mathematics threshold after computing the institution APS')
 
   const tut = UNIVERSITY_MAP.tut
   assert.ok(tut && tut.method === 'tut' && tut.max === 42,
