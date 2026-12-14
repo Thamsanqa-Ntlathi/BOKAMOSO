@@ -21,6 +21,11 @@ try {
   assert.equal(TVET_COLLEGES.length, 50, 'The national public-college directory must contain all 50 colleges')
   assert.ok(TVET_COLLEGES.every((college) => college.website?.startsWith('https://')),
     'Every public college must have a direct HTTPS website link')
+  const lephalale = TVET_COLLEGES.find((college) => college.name === 'Lephalale TVET College')
+  assert.equal(lephalale?.website, 'https://www.dhet.gov.za/SitePages/L.aspx',
+    'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
+  assert.ok(lephalale?.websiteLabel?.includes('DHET'),
+    'Lephalale must not mislabel the DHET contact page as the college website')
   assert.equal(TVET_COLLEGE_OFFERINGS.length, 159,
     'The initial college-page NC(V)/NATED catalogue tranche must contain 159 transcribed listings')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
