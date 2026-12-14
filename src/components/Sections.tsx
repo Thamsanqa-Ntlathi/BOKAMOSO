@@ -123,6 +123,11 @@ export function TvetSection() {
           provider in that list; it does not confirm a specific campus, available seats, application dates or
           the next intake. Confirm all details directly with the college before applying.
         </p>
+        <p className="mt-2 max-w-4xl text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+          Every college card links to the institution's official website. Use that link to check its current
+          prospectus, campus locations, application notices and contact details; a website link is not proof
+          that a particular qualification is currently open.
+        </p>
 
         {query.trim() && matchedProgrammes.length > 0 && (
           <div className="mt-5 rounded-2xl border bg-white/70 p-4" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
@@ -176,6 +181,7 @@ export function TvetSection() {
                     href={college.website}
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={`Visit official website for ${college.name}`}
                     className="mt-2 inline-flex text-xs font-semibold underline decoration-2 underline-offset-4"
                     style={{ color: 'var(--ok-indigo)' }}
                   >
