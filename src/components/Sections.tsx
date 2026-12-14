@@ -60,7 +60,7 @@ export function TvetSection() {
       college.name.toLowerCase().includes(search) ||
       (college.aliases ?? []).some((alias) => alias.toLowerCase().includes(search)) ||
       programmes.some((programme) => programme.name.toLowerCase().includes(search) || programme.field.toLowerCase().includes(search)) ||
-      collegeOfferings.some((offering) => `${offering.programme} ${offering.system} ${offering.campus ?? ''}`.toLowerCase().includes(search))
+      collegeOfferings.some((offering) => `${offering.programme} ${offering.system} ${offering.levelLabel} ${offering.campus ?? ''} ${offering.statusNote ?? ''}`.toLowerCase().includes(search))
     const matchesProvince = province === 'All provinces' || college.province === province
     return matchesText && matchesProvince
   }), [query, province])
@@ -80,7 +80,7 @@ export function TvetSection() {
     const search = query.trim().toLowerCase()
     if (!search) return []
     return TVET_COLLEGE_OFFERINGS.filter((offering) =>
-      `${offering.programme} ${offering.system} ${offering.college} ${offering.campus ?? ''}`
+      `${offering.programme} ${offering.system} ${offering.college} ${offering.levelLabel} ${offering.campus ?? ''} ${offering.statusNote ?? ''}`
         .toLowerCase()
         .includes(search),
     )
@@ -191,6 +191,17 @@ export function TvetSection() {
                     {offering.college} · {offering.system} · {offering.levelLabel}
                     {offering.campus ? ` · ${offering.campus}` : ''}
                   </p>
+                  {offering.statusNote && (
+                    <div role="note" className="mt-2 rounded-lg border p-3 text-xs leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}>
+                      <p className="font-semibold">Qualification transition note</p>
+                      <p className="mt-1">{offering.statusNote}</p>
+                      {offering.statusSourceUrl && (
+                        <a href={offering.statusSourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                          Official transition schedule ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
                   <a href={offering.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
                     College programme source ↗
                   </a>
@@ -291,6 +302,17 @@ export function TvetSection() {
                                 {offering.system} · {offering.levelLabel}
                                 {offering.campus ? ` · ${offering.campus}` : ''}
                               </p>
+                              {offering.statusNote && (
+                                <div role="note" className="mt-2 rounded-lg border p-3 leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}>
+                                  <p className="font-semibold">Qualification transition note</p>
+                                  <p className="mt-1">{offering.statusNote}</p>
+                                  {offering.statusSourceUrl && (
+                                    <a href={offering.statusSourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                                      Official transition schedule ↗
+                                    </a>
+                                  )}
+                                </div>
+                              )}
                               <a href={offering.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
                                 View college source ↗
                               </a>
