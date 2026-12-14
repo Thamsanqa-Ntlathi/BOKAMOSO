@@ -1277,6 +1277,8 @@ try {
   const vutCourses = COURSES.filter((course) => course.uni === 'vut')
   assert.equal(vut.method, 'pending',
     'VUT must remain pending because its 2027 document does not specify all required APS bands and subject-counting rules')
+  assert.ok(vut.methodNote.includes('0–39%') && vut.methodNote.includes('Information Technology'),
+    'VUT institution card must explain the incomplete score bands and the limited scope of its six-subject IT method')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
   assert.ok(vutCourses.every((course) =>
