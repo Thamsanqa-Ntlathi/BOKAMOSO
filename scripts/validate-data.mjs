@@ -336,6 +336,44 @@ for (const element of programmeElements) {
 }
 assert(programmeRows.length >= 40, `Expected at least 40 DHET TVET programme/provider entries; found ${programmeRows.length}.`)
 assert(duplicates(programmeRows.map((row) => row.id).filter(Boolean)).length === 0, 'TVET programme IDs must be unique.')
+const collegeOfferingElements = arrayElements(findVariableInitializer(tvetSource, 'TVET_COLLEGE_OFFERINGS'))
+const collegeOfferingRows = collegeOfferingElements
+  .filter(ts.isCallExpression)
+  .map((element) => ({
+    id: stringValue(element.arguments[0]),
+    college: stringValue(element.arguments[1]),
+    programme: stringValue(element.arguments[2]),
+    system: stringValue(element.arguments[3]),
+    levelLabel: stringValue(element.arguments[4]),
+    sourceUrl: stringValue(element.arguments[5]),
+    campus: stringValue(element.arguments[6]),
+  }))
+assert(collegeOfferingRows.length >= 70,
+  `Expected at least 70 college-page NC(V)/NATED programme entries; found ${collegeOfferingRows.length}.`)
+assert(duplicates(collegeOfferingRows.map((row) => row.id).filter(Boolean)).length === 0,
+  'College-page TVET offering IDs must be unique.')
+const collegeOfferingColleges = new Set()
+const sourceCheckedAt = tvetSource.getText().match(/sourceCheckedAt:\\s*'([^']+)'/)?.[1]
+assert(Boolean(sourceCheckedAt && /^\\d{4}-\\d{2}-\\d{2}$/.test(sourceCheckedAt)),
+  'College-page TVET entries need a valid shared source-check date.')
+for (const row of collegeOfferingRows) {
+  assert(Boolean(row.id && row.college && row.programme),
+    'A college-page TVET offering is missing its ID, college or programme name.')
+  assert(collegeNames.has(row.college),
+    `College-page offering ${row.id} references an unknown college "${row.college}".`)
+  assert(['NC(V)', 'NATED / Report 191'].includes(row.system),
+    `College-page offering ${row.id} has an unsupported qualification system.`)
+  assert(Boolean(row.levelLabel && row.levelLabel.length >= 6),
+    `College-page offering ${row.id} must state its published level or that the source does not specify it.`)
+  assert(Boolean(row.sourceUrl && /^https:\\/\\//.test(row.sourceUrl)),
+    `College-page offering ${row.id} must have an official HTTPS source URL.`)
+  if (row.campus !== undefined) assert(row.campus.trim().length > 0,
+    `College-page offering ${row.id} has an empty campus label.`)
+  if (row.college) collegeOfferingColleges.add(row.college)
+}
+assert(collegeOfferingColleges.size >= 3,
+  'The pilot college-page catalogue should cover at least three public TVET colleges.')
+
 for (const row of programmeRows) {
   assert(Boolean(row.id), 'A TVET programme is missing its ID.')
   assert(Boolean(row.saqaId), `TVET programme ${row.id} is missing its SAQA ID.`)
@@ -362,5 +400,5 @@ if (errors.length > 0) {
   process.exitCode = 1
 } else {
   const configuredCount = universityRows.filter((row) => row.method !== 'pending').length
-  console.log(`Bokamoso data checks passed: ${universityRows.length} universities (${configuredCount} configured APS/AP methods), ${courseRows.length} programme records, ${collegeObjects.length} public TVET colleges and ${programmeRows.length} DHET TVET qualification/provider records.`)
+  console.log(`Bokamoso data checks passed: ${universityRows.length} universities (${configuredCount} configured APS/AP methods), ${courseRows.length} programme records, ${collegeObjects.length} public TVET colleges, ${programmeRows.length} DHET TVET qualification/provider records, and ${collegeOfferingRows.length} college-page NC(V)/NATED listings across ${collegeOfferingColleges.size} colleges.`)
 }
