@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_COLLEGE_OFFERINGS, TVET_SOURCE_URL, TVET_COLLEGE_DIRECTORY_SOURCE_URL, offeringsForCollege, programmesForCollege } from '@/data/tvet'
+import { TVET_COLLEGES, TVET_PROGRAMMES, TVET_COLLEGE_OFFERINGS, TVET_SOURCE_URL, TVET_COLLEGE_DIRECTORY_SOURCE_URL, offeringsForCollege, programmesForCollege, searchCollegeOfferings } from '@/data/tvet'
 import { COURSE_EXPLORER } from '@/data/courseExplorer'
 
 const HOW_STEPS = [
@@ -76,15 +76,10 @@ export function TvetSection() {
     )
   }, [query])
 
-  const matchedCollegeOfferings = useMemo(() => {
-    const search = query.trim().toLowerCase()
-    if (!search) return []
-    return TVET_COLLEGE_OFFERINGS.filter((offering) =>
-      `${offering.programme} ${offering.system} ${offering.college} ${offering.levelLabel} ${offering.campus ?? ''} ${offering.statusNote ?? ''}`
-        .toLowerCase()
-        .includes(search),
-    )
-  }, [query])
+  const matchedCollegeOfferings = useMemo(
+    () => searchCollegeOfferings(query, province),
+    [query, province],
+  )
   const collegeOfferingCollegeCount = new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size
 
   const occupationalCount = TVET_PROGRAMMES.filter(
