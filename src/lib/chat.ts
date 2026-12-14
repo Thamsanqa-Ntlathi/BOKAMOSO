@@ -66,11 +66,11 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
     if (uni.method === 'pending') {
-      const threshold = m.course.minApsBySubject
+      const threshold = m.course.thresholdDescription ?? (m.course.minApsBySubject
         ? Object.entries(m.course.minApsBySubject)
             .map(([subject, points]) => `${subject.replaceAll('-', ' ')}: ${points} published points`)
             .join(' / ')
-        : `published programme threshold: ${m.requiredAps} points`
+        : `published programme threshold: ${m.requiredAps} points`)
       return `! ${m.course.name} — ${uni.short} (not assessed; ${threshold}; no learner APS or eligibility decision is calculated)`
     }
     const status = m.status === 'qualify'
