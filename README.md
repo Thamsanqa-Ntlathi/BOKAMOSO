@@ -21,6 +21,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 ### TVET planning
 
 - [2026 TVET curriculum source register](docs/tvet/2026-curriculum-source-register.md): official DHET references and safeguards distinguishing curriculum documents from actual campus-level programme availability.
+- [Coastal KZN college-page programme audit](docs/tvet/2026-coastal-kzn-offerings-audit.md): source URLs, the 12 NC(V) and 13 NATED programme families, named campus evidence, and intake limitations.
 - A province-filterable directory of 50 public TVET colleges, with direct official college websites where currently accessible and a DHET institutional contact listing where the college domain is unavailable.
 - A searchable set of occupational qualification/provider entries drawn from DHET's 2026 published list.
 - **222 college-published NC(V) and NATED / Report 191 programme listings** across nine TVET colleges: Capricorn (30), Waterberg (22), Sekhukhune (19), Letaba (13), Vhembe (56), Mopani (19), Ekurhuleni West (8), South West Gauteng (30) and Coastal KZN (25). The records preserve campuses and levels only where official college pages state them; omitted details are not guessed.
