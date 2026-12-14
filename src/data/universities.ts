@@ -240,7 +240,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Pretoria',
     province: 'Gauteng',
     method: 'unisa',
-    methodNote: 'UNISA 2027 APS: add the achievement points for the six highest recognised 20-credit subjects (maximum 42). Life Orientation is excluded because it is a 10-credit subject. Programme-specific subject and minimum APS requirements remain separate.',
+    methodNote: 'UNISA 2027 APS: add the achievement points for six recognised 20-credit NSC subjects (maximum 42); Life Orientation is excluded because it is a 10-credit subject. Programme subject thresholds are checked separately. The 2027 selection process also considers factors beyond APS and available qualification capacity, so meeting a minimum is not an admission offer.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.unisa.ac.za',
