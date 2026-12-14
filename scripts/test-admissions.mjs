@@ -9,7 +9,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse }, { COURSES }] = await Promise.all([
+  const [{ computeAps, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -1220,7 +1220,59 @@ try {
     ])).aps.total === 0),
   'No UFH research lead may calculate an unofficial APS while the institution method remains pending')
 
-  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; 41 source-linked UFH 2027 programme leads remain unscored pending APS clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
+  const smu = UNIVERSITY_MAP.smu
+  const smuCourses = COURSES.filter((course) => course.uni === 'smu')
+  assert.equal(smu.method, 'pending',
+    'SMU must remain pending while its current school pages do not establish one common APS conversion')
+  assert.equal(smuCourses.length, 19,
+    'SMU should expose 19 source-linked programme research leads while withholding the unverified Medicine ECP threshold')
+  assert.ok(smuCourses.every((course) =>
+    course.sourceYear === 2026 &&
+    Boolean(course.programmeSourceUrl?.startsWith('https://www.smu.ac.za/')) &&
+    Boolean(course.admissionReview) &&
+    course.minAps > 0,
+  ), 'Every SMU programme lead must carry an official SMU HTTPS source, evidence year, published threshold and explicit review warning')
+  const smuTestProfile = profile([
+    ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
+    ['maths-lit', 95], ['physical-sciences', 95], ['life-sciences', 95],
+    ['agricultural-sciences', 95], ['accounting', 95], ['economics', 95],
+    ['geography', 95], ['history', 95], ['business-studies', 95],
+    ['life-orientation', 95], ['it', 95], ['tourism', 95],
+  ])
+  const smuLeads = matchesForUniversity(smu, smuTestProfile)
+  assert.equal(smuLeads.length, 19,
+    'SMU research leads must be discoverable through the university results workflow')
+  assert.ok(smuLeads.every((match) =>
+    match.status === 'review' &&
+    match.aps.total === 0 &&
+    match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'No SMU programme lead may produce an APS score, a points deficit or an eligibility decision while its method remains pending')
+  const smuMedicine = COURSES.find((course) => course.id === 'smu-mbchb')
+  assert.equal(smuMedicine?.minAps, 38,
+    'SMU MBChB must preserve the published minimum total of 38')
+  assert.ok(smuMedicine?.requirements.some((requirement) => requirement.anyOf.includes('life-orientation')),
+    'SMU MBChB entry criteria must retain Life Orientation as a separately listed requirement')
+  assert.equal(smuMedicine?.requirements.filter((requirement) =>
+    requirement.anyOf.some((subject) => !['english-hl', 'english-fal', 'maths', 'physical-sciences', 'life-sciences', 'life-orientation'].includes(subject)),
+  ).length, 2,
+  'SMU MBChB must keep its two additional-subject thresholds as distinct requirements')
+  const smuOralHygiene = COURSES.find((course) => course.id === 'smu-oral-hygiene')
+  assert.equal(smuOralHygiene?.minApsBySubject?.['maths-lit'], 31,
+    'SMU Oral Hygiene must preserve the separate Mathematical Literacy APS minimum')
+  assert.equal(smuOralHygiene?.requirements.find((requirement) =>
+    requirement.anyOf.includes('maths-lit'),
+  )?.minimumBySubject?.['maths-lit'], 80,
+  'SMU Oral Hygiene must preserve the published higher Mathematical Literacy percentage threshold')
+  const smuPharmacy = COURSES.find((course) => course.id === 'smu-bpharm')
+  assert.equal(smuPharmacy?.programmeCode, undefined,
+    'SMU Pharmacy qualification code must remain unset while official admission and programme pages disagree')
+  assert.ok(smuPharmacy?.admissionReview?.includes('BPRA01') && smuPharmacy.admissionReview.includes('BPHA01'),
+    'SMU Pharmacy code conflict must remain visible for institutional confirmation')
+  assert.equal(COURSES.some((course) => course.id === 'smu-mbchb-ecp'), false,
+    'SMU MBChB ECP must not be presented with an inferred entry threshold that the current admissions page does not publish')
+
+  console.log('Admission checks passed: TUT six-subject APS and 47 source-linked 2027 programme routes; 41 UFH and 19 SMU source-linked programme leads remain unscored pending clarification; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; matching safeguards; source-conflict and invalid-mark checks.')
 } finally {
   await server.close()
 }
