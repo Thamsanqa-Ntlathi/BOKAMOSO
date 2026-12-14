@@ -340,15 +340,15 @@ const collegeOfferingElements = arrayElements(findVariableInitializer(tvetSource
 const collegeOfferingRows = collegeOfferingElements
   .filter(ts.isCallExpression)
   .map((element) => ({
-    id: stringValue(element.arguments[0]),
-    college: stringValue(element.arguments[1]),
-    programme: stringValue(element.arguments[2]),
-    system: stringValue(element.arguments[3]),
-    levelLabel: stringValue(element.arguments[4]),
-    sourceUrl: stringValue(element.arguments[5]),
-    campus: stringValue(element.arguments[6]),
-    statusNote: stringValue(element.arguments[7]),
-    statusSourceUrl: stringValue(element.arguments[8]),
+    id: resolvedStringValue(element.arguments[0], tvetSource),
+    college: resolvedStringValue(element.arguments[1], tvetSource),
+    programme: resolvedStringValue(element.arguments[2], tvetSource),
+    system: resolvedStringValue(element.arguments[3], tvetSource),
+    levelLabel: resolvedStringValue(element.arguments[4], tvetSource),
+    sourceUrl: resolvedStringValue(element.arguments[5], tvetSource),
+    campus: resolvedStringValue(element.arguments[6], tvetSource),
+    statusNote: resolvedStringValue(element.arguments[7], tvetSource),
+    statusSourceUrl: resolvedStringValue(element.arguments[8], tvetSource),
   }))
 assert(collegeOfferingRows.length >= 70,
   `Expected at least 70 college-page NC(V)/NATED programme entries; found ${collegeOfferingRows.length}.`)
