@@ -21,8 +21,8 @@ try {
   assert.equal(TVET_COLLEGES.length, 50, 'The national public-college directory must contain all 50 colleges')
   assert.ok(TVET_COLLEGES.every((college) => college.website?.startsWith('https://')),
     'Every public college must have a direct HTTPS website link')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 140,
-    'The initial college-page NC(V)/NATED catalogue tranche must contain 140 transcribed listings')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 159,
+    'The initial college-page NC(V)/NATED catalogue tranche must contain 159 transcribed listings')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
   ), 'Every college-page course listing must carry an official source URL and review date')
@@ -45,8 +45,10 @@ try {
     'Letaba should expose 13 NC(V) and NATED routes from its official programme pages')
   assert.equal(offeringsForCollege('Vhembe TVET College').length, 56,
     'Vhembe should expose 56 campus-specific routes transcribed from official campus pages')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 5,
-    'The source-backed college-page tranche must span five public TVET colleges')
+  assert.equal(offeringsForCollege('Mopani TVET College').length, 19,
+    'Mopani should expose five NC(V) and six NATED routes at Phalaborwa and five NC(V) and three NATED routes at Sir Val Duncan')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 6,
+    'The source-backed college-page tranche must span six public TVET colleges')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -71,6 +73,13 @@ try {
   ), 'Vhembe Mashamba must retain Primary Agriculture')
   assert.equal(vhembe.filter((offering) => offering.campus === 'Musina Campus').length, 3,
     'Vhembe Musina must preserve three NATED Engineering routes from its campus page')
+  const mopani = offeringsForCollege('Mopani TVET College')
+  assert.ok(mopani.some((offering) => offering.campus === 'Phalaborwa Campus' && offering.programme === 'Finance, Economics and Accounting' && offering.system === 'NC(V)'),
+    'Mopani Phalaborwa must retain its NC(V) FEA route')
+  assert.ok(mopani.some((offering) => offering.campus === 'Sir Val Duncan Campus' && offering.programme === 'Information Technology and Computer Science (Programming and Robotics)'),
+    'Mopani Sir Val Duncan must retain the Robotics NC(V) option')
+  assert.ok(mopani.some((offering) => offering.campus === 'Phalaborwa Campus' && offering.programme === 'Human Resource Management' && offering.levelLabel === 'NATED N4–N6'),
+    'Mopani Phalaborwa must retain its NATED HR route')
   const waterberg = offeringsForCollege('Waterberg TVET College')
   assert.ok(waterberg.some((offering) =>
     offering.campus === 'Thabazimbi Campus' && offering.levelLabel === 'NATED N1–N3',
@@ -88,7 +97,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 college website links; 140 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba and Vhembe; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 college website links; 159 college-published NC(V)/NATED listings across Capricorn, Waterberg, Sekhukhune, Letaba, Vhembe and Mopani; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
