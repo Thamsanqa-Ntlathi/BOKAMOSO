@@ -1503,8 +1503,14 @@ try {
     'UNIZULU directory warning must explain the cross-faculty conversion conflict')
   assert.ok(unizulu.methodNote.includes('28 vs 30') && unizulu.methodNote.includes('50% vs 60%'),
     'UNIZULU directory warning must surface the current Computer Science page discrepancies')
-  assert.equal(COURSES.filter((course) => course.uni === 'uzulu').length, 0,
-    '2026 UNIZULU faculty programme tables must not be presented as confirmed 2027 entry requirements')
+  const unizuluProgrammeRoutes = COURSES.filter((course) => course.uni === 'uzulu')
+  assert.equal(unizuluProgrammeRoutes.length, 9,
+    'Only the nine 2027 CAO handbook routes may be represented as current UNIZULU programme references')
+  assert.ok(unizuluProgrammeRoutes.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf' &&
+    Boolean(course.admissionReview),
+  ), 'UNIZULU programme records based on the 2026 faculty handbooks must not be relabelled as 2027 requirements')
   const unizuluAps = computeAps(unizulu, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
     ['physical-sciences', 100], ['life-sciences', 100], ['accounting', 100],
