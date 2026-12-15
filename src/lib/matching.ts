@@ -53,10 +53,17 @@ export function evaluateCourse(
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
+  const scoreIncomplete =
+    (uni.method === 'top6Standard7' || uni.method === 'top6Standard8' || uni.method === 'wsu') &&
+    result.counted.length < 6
+  if (scoreIncomplete) {
+    gaps.push(`APS estimate incomplete: ${result.counted.length} of 6 required subjects are currently counted.`)
+  }
+
   let status: MatchStatus
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (!scoreIncomplete && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
+  } else if (!scoreIncomplete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1))) {
     // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
     status = 'close'
   } else {
