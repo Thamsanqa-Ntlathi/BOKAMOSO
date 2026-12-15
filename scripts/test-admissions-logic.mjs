@@ -263,7 +263,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 281, 'The selected programme catalogue contains 281 records, including four TUT engineering routes')
+same(COURSES.length, 329, 'The selected programme catalogue contains 329 records, including 48 UNIVEN and four TUT routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 17, 'Seventeen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 9, 'Nine universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')

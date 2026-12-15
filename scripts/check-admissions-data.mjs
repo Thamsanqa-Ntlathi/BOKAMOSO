@@ -74,9 +74,10 @@ for (const [id, expected] of Object.entries(requiredMethods)) {
 
 const generatedUnivenBachelorRoutes = (coursesText.match(/\bunivenBachelor\(/g) ?? []).length
 const generatedUnivenDiplomaRoutes = (coursesText.match(/\bunivenDiploma\(/g) ?? []).length
+const generatedUnivenRouteCount = generatedUnivenBachelorRoutes + generatedUnivenDiplomaRoutes
 courseCounts.set(
   'univen',
-  (courseCounts.get('univen') ?? 0) + generatedUnivenBachelorRoutes + generatedUnivenDiplomaRoutes,
+  (courseCounts.get('univen') ?? 0) + generatedUnivenRouteCount,
 )
 
 const sharedUnivenSource = coursesText.match(/const UNIVEN_2027_PROSPECTUS\s*=\s*'(https?:[^']+)'/)?.[1]
@@ -119,5 +120,5 @@ if (process.exitCode) {
   const selected = ['ul', 'ufs', 'unisa', 'wsu', 'tut', 'univen']
     .map((id) => `${id.toUpperCase()}: ${courseCounts.get(id) ?? 0}`)
     .join(' | ')
-  console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${courseBlocks.length} programmes; ${selected}.`)
+  console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${courseBlocks.length + generatedUnivenRouteCount} programmes; ${selected}.`)
 }
