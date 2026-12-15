@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 15 scoring methods enabled; 11 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU and 10 Nelson Mandela University records (185 selected programme records across five institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
+**Current implementation status:** 15 scoring methods enabled; 11 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU and 15 Nelson Mandela University records (190 selected programme records across five institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -16,7 +16,7 @@ The following eight methods were already in the calculator before this work: **U
 
 The official 2027 Undergraduate Programmes Z-card specifies a six-subject percentage total, excluding Life Orientation. Home Language, First Additional Language and one of Mathematics, Mathematical Literacy or Technical Mathematics are compulsory. For seven NSC subjects, the six 20-credit subject percentages are added. For eight or more subjects, the compulsory subjects and programme-required subjects are prioritised, then the next-highest subjects up to six. Quintile 1–3 applicants with at least 50% in Life Orientation receive seven bonus points. A minimum score is not a guarantee of admission, and programme-specific subject requirements still apply.
 
-Implementation: the profile captures school quintile; the calculator recognises Technical Mathematics as a fundamental route, counts overlapping programme/fundamental subjects only once, and tests the seven/eight-subject paths and quintile bonus. Ten selected programme records are included; this is not a complete NMU catalogue.
+Implementation: the profile captures school quintile; the calculator recognises Technical Mathematics as a fundamental route, counts overlapping programme/fundamental subjects only once, and tests the seven/eight-subject paths and quintile bonus. Fifteen selected programme records are included; this is not a complete NMU catalogue.
 
 Official source: 2027 Undergraduate Programmes Z-card, especially the Applicant Score explanation and programme directory: https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment
 
