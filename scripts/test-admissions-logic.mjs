@@ -265,7 +265,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 413, 'The selected programme catalogue contains 413 records, including 38 UFH, 46 VUT, 48 UNIVEN and four TUT routes')
+same(COURSES.length, 424, 'The selected programme catalogue contains 424 records, including 49 UFH, 46 VUT, 48 UNIVEN and four TUT routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 18, 'Eighteen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 8, 'Eight universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
@@ -972,6 +972,26 @@ const ufhNursingProfile = profile({
 })
 const ufhNursingMatch = evaluateCourse(ufhNursingLit, ufh, ufhNursingProfile)
 same(ufhNursingMatch.status, 'qualify', 'UFH Nursing Mathematical Literacy route passes the subject screen when every programme gate is met')
+const ufhSocialCourses = ufhCourses.filter((item) => item.faculty === 'Social Sciences and Humanities')
+same(ufhSocialCourses.length, 11, 'Eleven selected UFH Social Sciences and Humanities routes are present')
+const ufhBa = ufhSocialCourses.find((item) => item.id === 'ufh-ba-general')
+check(Boolean(ufhBa?.minimumSubjectGroups?.length), 'UFH BA models its separate subject-count tiers')
+const ufhBaProfile = profile({
+  'english-fal': 50, 'sepedi-hl': 50, geography: 40, history: 50,
+  accounting: 50, 'business-studies': 50, 'life-orientation': 50,
+})
+const ufhBaMatch = evaluateCourse(ufhBa, ufh, ufhBaProfile)
+same(ufhBaMatch.status, 'qualify', 'UFH BA passes with English, a separate language, one further subject at 40%, three at 50%, and the published APS threshold')
+const ufhBaInsufficientLevel4 = evaluateCourse(ufhBa, ufh, profile({
+  'english-fal': 50, 'sepedi-hl': 50, geography: 40, history: 40,
+  accounting: 50, 'business-studies': 50, 'life-orientation': 50,
+}))
+check(ufhBaInsufficientLevel4.gaps.some((gap) => gap.includes('Three of the four further subjects')), 'UFH BA rejects a profile with only two of the four further subjects at 50%')
+const ufhBaExtended = ufhSocialCourses.find((item) => item.id === 'ufh-ba-general-extended')
+same(ufhBaExtended?.minAps, 26, 'UFH BA Extended route uses the published 26-point threshold')
+const ufhDiplomaFineArt = ufhSocialCourses.find((item) => item.id === 'ufh-diploma-fine-art')
+same(ufhDiplomaFineArt?.minAps, 22, 'UFH Diploma in Fine Art uses the published 22-point threshold')
+check(ufhDiplomaFineArt?.minimumSubjectGroups?.some((rule) => rule.count === 5 && rule.min === 30), 'UFH Diploma Fine Art checks a fifth distinct subject at level 2 as well as four at level 3')
 const ufhBaselineAps = computeAps(ufh, profile({
   'english-hl': 50, maths: 50, 'physical-sciences': 50, 'life-sciences': 50,
   geography: 50, history: 30, 'life-orientation': 70,

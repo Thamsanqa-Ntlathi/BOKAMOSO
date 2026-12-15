@@ -5005,4 +5005,216 @@ const UFH_2027_COURSES: Course[] = [
 ]
 COURSES.push(...UFH_2027_COURSES)
 
+
+/**
+ * Selected 2027 Social Sciences & Humanities routes from the official UFH guide.
+ * Language of learning and the separately listed "Another Language" are
+ * screened independently; the four "Other Subjects" are counted from the
+ * non-language pool to avoid double-counting a language result.
+ */
+const UFH_SOCIAL_2027_STUDY_GUIDE = UFH_2027_STUDY_GUIDE
+const UFH_SOCIAL_OTHER_LANGUAGES = SUBJECTS
+  .filter((subject) =>
+    (subject.key.endsWith('-hl') || subject.key.endsWith('-fal')) &&
+    !ENGLISH.includes(subject.key)
+  )
+  .map((subject) => subject.key)
+const UFH_SOCIAL_OTHER_SUBJECTS = SUBJECTS
+  .map((subject) => subject.key)
+  .filter((key) =>
+    !ENGLISH.includes(key) &&
+    !key.endsWith('-hl') &&
+    !key.endsWith('-fal') &&
+    key !== 'life-orientation' &&
+    !key.startsWith('ap-')
+  )
+const UFH_SOCIAL_MAIN_OTHER_SUBJECTS = {
+  anyOf: UFH_SOCIAL_OTHER_SUBJECTS,
+  count: 4,
+  min: 40,
+  label: 'Four further 20-credit subjects: one at 40% or higher and three at 50% or higher',
+}
+const UFH_SOCIAL_EXTENDED_OTHER_SUBJECTS = {
+  anyOf: UFH_SOCIAL_OTHER_SUBJECTS,
+  count: 4,
+  min: 30,
+  label: 'Four further 20-credit subjects: one at 30% or higher and three at 50% or higher',
+}
+const UFH_SOCIAL_THREE_OF_FOUR = {
+  anyOf: UFH_SOCIAL_OTHER_SUBJECTS,
+  count: 3,
+  min: 50,
+  label: 'Three of the four further subjects at 50% or higher',
+}
+
+const UFH_SOCIAL_2027_COURSES: Course[] = [
+  {
+    id: 'ufh-ba-general',
+    uni: 'ufh',
+    name: 'Bachelor of Arts',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 30000: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27. Merit selection applies; an aptitude test may resolve ties.',
+    careers: ['Social researcher', 'Policy analyst', 'Communications practitioner'],
+  },
+  {
+    id: 'ufh-ba-general-extended',
+    uni: 'ufh',
+    name: 'Bachelor of Arts — Extended Programme',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 26,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_EXTENDED_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 30040: English and another language at level 4, plus four further subjects (one at level 2 and three at level 4). APS minimum 26. This is a separate extended pathway.',
+    careers: ['Social researcher', 'Policy analyst', 'Communications practitioner'],
+  },
+  {
+    id: 'ufh-bachelor-fine-art',
+    uni: 'ufh',
+    name: 'Bachelor of Fine Art',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 30100: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27.',
+    careers: ['Fine artist', 'Visual arts educator (with further study)', 'Arts practitioner'],
+  },
+  {
+    id: 'ufh-bachelor-library-information-science',
+    uni: 'ufh',
+    name: 'Bachelor of Library and Information Science',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 32000: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27.',
+    careers: ['Librarian (with required professional pathway)', 'Information services officer', 'Knowledge management practitioner'],
+  },
+  {
+    id: 'ufh-bachelor-music',
+    uni: 'ufh',
+    name: 'Bachelor of Music',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 30003: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27. Confirm additional Music selection criteria with UFH.',
+    careers: ['Musician', 'Music educator (with required further study)', 'Music industry practitioner'],
+  },
+  {
+    id: 'ufh-bachelor-social-science',
+    uni: 'ufh',
+    name: 'Bachelor of Social Science',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 30002: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27.',
+    careers: ['Social researcher', 'Community development practitioner', 'Policy analyst'],
+  },
+  {
+    id: 'ufh-bachelor-social-science-extended',
+    uni: 'ufh',
+    name: 'Bachelor of Social Science — Extended Programme',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 26,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_EXTENDED_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 30041: English and another language at level 4, plus four further subjects (one at level 2 and three at level 4). APS minimum 26.',
+    careers: ['Social researcher', 'Community development practitioner', 'Policy analyst'],
+  },
+  {
+    id: 'ufh-bachelor-social-science-communication',
+    uni: 'ufh',
+    name: 'Bachelor of Social Science in Communication',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 30201: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27.',
+    careers: ['Communications specialist', 'Media researcher', 'Public relations practitioner'],
+  },
+  {
+    id: 'ufh-bachelor-social-work',
+    uni: 'ufh',
+    name: 'Bachelor of Social Work',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 33002: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27. Confirm current professional registration requirements.',
+    careers: ['Social worker (after required registration)', 'Community development practitioner', 'Social services practitioner'],
+  },
+  {
+    id: 'ufh-ba-philosophy-politics-law',
+    uni: 'ufh',
+    name: 'Bachelor of Arts in Philosophy, Politics and Law',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 27,
+    requirements: [eng(50)],
+    oneOfRequirements: [{ anyOf: UFH_SOCIAL_OTHER_LANGUAGES, min: 50, label: 'Another language' }],
+    minimumSubjectGroup: UFH_SOCIAL_MAIN_OTHER_SUBJECTS,
+    minimumSubjectGroups: [UFH_SOCIAL_THREE_OF_FOUR],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 30006: English and another language at level 4, plus four further 20-credit subjects (one at level 3 and three at level 4). APS minimum 27.',
+    careers: ['Policy analyst', 'Legal researcher', 'Public administration practitioner'],
+  },
+  {
+    id: 'ufh-diploma-fine-art',
+    uni: 'ufh',
+    name: 'Diploma in Fine Art',
+    faculty: 'Social Sciences and Humanities',
+    minAps: 22,
+    requirements: [eng(50)],
+    minimumSubjectGroup: { anyOf: UFH_SOCIAL_OTHER_SUBJECTS, count: 4, min: 40, label: 'Four additional 20-credit NSC subjects at 40% or higher' },
+    minimumSubjectGroups: [{ anyOf: UFH_SOCIAL_OTHER_SUBJECTS, count: 5, min: 30, label: 'Five additional 20-credit NSC subjects at 30% or higher' }],
+    requiredNscPassLevel: 'diploma',
+    sourceUrl: UFH_SOCIAL_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 35000: English at level 4, four further 20-credit subjects at level 3, and one more 20-credit subject at level 2. APS minimum 22.',
+    careers: ['Fine artist', 'Visual arts practitioner', 'Arts project assistant'],
+  },
+]
+COURSES.push(...UFH_SOCIAL_2027_COURSES)
+
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)

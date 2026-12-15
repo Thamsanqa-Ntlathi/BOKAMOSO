@@ -68,6 +68,8 @@ export interface Course {
   apsSubjectGroups?: string[][]
   /** Extra distinct subjects from a permitted pool that must meet a level threshold. */
   minimumSubjectGroup?: { anyOf: string[]; count: number; min: number; label: string }
+  /** Additional independent subject-count thresholds over the same or another pool. */
+  minimumSubjectGroups?: { anyOf: string[]; count: number; min: number; label: string }[]
   /** Programme-level NSC certificate pattern, separate from APS. */
   minimumSubjectsAtLevel?: { count: number; min: number; label: string }
   /** At least one of these alternative subject thresholds must be met. */

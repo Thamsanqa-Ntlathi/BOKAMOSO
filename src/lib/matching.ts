@@ -196,9 +196,13 @@ export function evaluateCourse(
     }
   }
 
-  // A programme may require two or more distinct subjects from a broader pool.
-  if (course.minimumSubjectGroup) {
-    const rule = course.minimumSubjectGroup
+  // Some prospectuses publish tiered subject counts, e.g. four subjects at
+  // level 3 or higher, of which at least three must be at level 4 or higher.
+  const minimumSubjectRules = [
+    ...(course.minimumSubjectGroup ? [course.minimumSubjectGroup] : []),
+    ...(course.minimumSubjectGroups ?? []),
+  ]
+  for (const rule of minimumSubjectRules) {
     const qualifying = profile.subjects.filter((s) =>
       rule.anyOf.includes(s.subject) &&
       typeof s.mark === 'number' &&

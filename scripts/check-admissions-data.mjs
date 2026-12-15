@@ -98,7 +98,7 @@ const sharedVutRequirements = coursesText.match(/const VUT_2027_REQUIREMENTS = '
 const sharedVutFms = coursesText.match(/const VUT_FMS_2027 = '(https?:[^']+)'/)?.[1]
 assert(sharedVutRequirements === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf', 'VUT shared undergraduate source must point to the official 2027 leaflet')
 assert(sharedVutFms === 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf', 'VUT shared FMS source must point to the approved 2027 prospectus')
-const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4, univen: 48, vut: 46, ufh: 38 }
+const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4, univen: 48, vut: 46, ufh: 49 }
 for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   const actual = courseCounts.get(id) ?? 0
   assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
