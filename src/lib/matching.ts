@@ -51,6 +51,7 @@ export function evaluateCourse(
       typeof s.mark === 'number' &&
       s.mark >= rule.min &&
       (!rule.anyOf || rule.anyOf.includes(s.subject)) &&
+      (!rule.excludeAnyOf || !rule.excludeAnyOf.includes(s.subject)) &&
       s.subject !== 'life-orientation' &&
       !s.subject.startsWith('ap-')
     )
@@ -67,6 +68,7 @@ export function evaluateCourse(
       typeof subject.mark === 'number' &&
       subject.mark >= rule.min &&
       (!rule.anyOf || rule.anyOf.includes(subject.subject)) &&
+      (!rule.excludeAnyOf || !rule.excludeAnyOf.includes(subject.subject)) &&
       subject.subject !== 'life-orientation' &&
       !subject.subject.startsWith('ap-')
     )
