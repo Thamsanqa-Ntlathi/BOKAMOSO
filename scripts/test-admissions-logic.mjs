@@ -162,7 +162,7 @@ for (const institution of UNIVERSITIES) {
   // The all-subject synthetic profile below intentionally contains every
   // selectable subject key, so use a realistic seven-subject fixture for its
   // institution-level score while retaining the broad profile for course smoke tests.
-  const scoringProfile = institution.id === 'wits'
+  const scoringProfile = ['wits', 'uwc'].includes(institution.id)
     ? profile({
         'english-hl': 70,
         maths: 70,
