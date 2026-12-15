@@ -49,7 +49,7 @@ for (const course of courseBlocks) {
     assert(Number.isInteger(minimum) && minimum > 0, `${course.id} has invalid minimum APS/AP`)
   } else {
     assert(/selectionNote: '[^']+'/.test(course.body), `${course.id} has no numeric minimum and must explain the published selection basis`)
-    const hasDirectSource = /sourceUrl: 'https?:\\/\\//.test(course.body)
+    const hasDirectSource = course.body.includes("sourceUrl: 'https://") || course.body.includes("sourceUrl: 'http://")
     const hasVutSharedSource = /sourceUrl: VUT_2027_REQUIREMENTS|sourceUrl: VUT_FMS_2027/.test(course.body)
     assert(hasDirectSource || hasVutSharedSource, `${course.id} has no numeric minimum and must link to an official source`)
   }
