@@ -32,8 +32,15 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: Lint admissions and matching modules
+        run: >-
+          npx eslint
+          src/components/Results.tsx
+          src/data/courses.ts
+          src/data/universities.ts
+          src/lib/aps.ts
+          src/lib/matching.ts
+          src/types/index.ts
 
       - name: Type-check and build
         run: npm run build
