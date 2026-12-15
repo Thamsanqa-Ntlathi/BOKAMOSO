@@ -113,6 +113,7 @@ export function evaluateCourse(
     ((uni.method === 'top6Standard7' || uni.method === 'top6Standard8' || uni.method === 'wsu') && result.counted.length < 6) ||
     (uni.method === 'ufs' && result.counted.filter((item) => item.subject !== 'life-orientation').length < 6) ||
     (uni.method === 'tut' && result.counted.length < 6) ||
+    (uni.method === 'univen' && result.counted.length < 7) ||
     (uni.method === 'uct' && (result.counted.length < 6 || result.notes.some((note) => note.includes('requires English')))) ||
     (uni.method === 'maties' && (result.counted.length < 6 || result.notes.some((note) => note.startsWith('Stellenbosch requires')))) ||
     ((uni.method === 'standard7' || uni.method === 'standard8') && (
