@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · your {uni.scoreLabel ?? 'APS'} {match.aps.total} {uni.scaleLabel} · minimum {match.course.minAps}
+            {match.course.faculty} · {match.aps.complete ? 'your' : 'partial'} {uni.scoreLabel ?? 'APS'} {match.aps.total} {uni.scaleLabel} · minimum {match.course.minAps}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -201,7 +201,9 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                     ? 'Not verified'
                     : uni.method === 'ul'
                       ? 'Programme-specific'
-                      : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                      : !aps.complete
+                        ? 'Incomplete'
+                        : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -238,7 +240,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'ul' ? 'programme-specific' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'ul' ? 'programme-specific' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : `incomplete (partial: ${aps.total} ${uni.scaleLabel})`}
                   </span>
                 </h3>
                 <a
