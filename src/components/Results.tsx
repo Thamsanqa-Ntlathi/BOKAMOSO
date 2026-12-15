@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs {uni.scoreLabel ?? 'APS'} {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · your {uni.scoreLabel ?? 'APS'} {match.aps.total} {uni.scaleLabel} · minimum {match.course.minAps}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -197,7 +197,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending'
+                    ? 'Not verified'
+                    : uni.method === 'ul'
+                      ? 'Programme-specific'
+                      : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -205,6 +209,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </summary>
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
+                    {uni.method === 'ul' ? ' The APS shown on each programme card below is recalculated using that faculty’s required six-subject basket; this summary card does not substitute one universal UL APS.' : ''}
                   </p>
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
@@ -251,6 +256,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
                 </div>
+              ) : matches.length === 0 ? (
+                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  The scoring method is verified, but the current programme entry requirements have not yet been added to Bokamoso. Check the official prospectus before making an application decision.
+                </div>
               ) : qualifying.length > 0 && (
                 <>
                   <p className="label-caps mt-6">You meet the published minimum for</p>
@@ -275,7 +284,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              {uni.method !== 'pending' && matches.length > 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
