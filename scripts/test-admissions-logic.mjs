@@ -393,6 +393,40 @@ same(cputMethod3.counted.length, 6, 'CPUT Method 3 counts six subjects')
 const cputMethod2Missing = computeAps(cput, profile({ 'english-hl': 70, maths: 60, 'life-sciences': 65, geography: 55 }), [], false, 'method2')
 same(cputMethod2Missing.complete, false, 'CPUT Method 2 remains incomplete without Physical Sciences')
 
+const cputMethod2MissingMaths = computeAps(cput, profile({
+  'english-hl': 80,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 70,
+  accounting: 65,
+}), [], false, 'method2')
+same(cputMethod2MissingMaths.complete, false, 'CPUT Method 2 remains incomplete without Mathematics even when other marks are high')
+check(cputMethod2MissingMaths.notes.some((note) => note.includes('Mathematics, Physical Sciences, English')), 'CPUT Method 2 explains its compulsory weighted subject basket')
+
+const cputMethod2MissingEnglish = computeAps(cput, profile({
+  maths: 80,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 70,
+  accounting: 65,
+}), [], false, 'method2')
+same(cputMethod2MissingEnglish.complete, false, 'CPUT Method 2 remains incomplete without English')
+
+const cputMethod3MissingAccounting = computeAps(cput, profile({
+  'english-hl': 80,
+  maths: 80,
+  'physical-sciences': 75,
+  'life-sciences': 70,
+  geography: 65,
+  business-studies: 60,
+}), [], false, 'method3')
+same(cputMethod3MissingAccounting.complete, false, 'CPUT Method 3 remains incomplete without Accounting')
+check(cputMethod3MissingAccounting.notes.some((note) => note.includes('Mathematics, Accounting, English')), 'CPUT Method 3 explains its compulsory weighted subject basket')
+
+const cputMethod1MissingMaths = computeAps(cput, cputMarks, [['maths'], ['accounting']], false, 'method1')
+same(cputMethod1MissingMaths.complete, false, 'CPUT Method 1 remains incomplete when a programme-required subject group is missing')
+check(!cputMethod1MissingMaths.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1 even when the LO mark is the highest')
+
 const unisa = university('unisa', 'unisa', 42)
 const unisaResult = computeAps(unisa, profile({
   'english-hl': 95,
