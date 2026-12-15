@@ -120,6 +120,31 @@ export function computeAps(
       return res
     }
 
+    case 'rhodes': {
+      // Rhodes: the six best eligible NSC subjects, including English and
+      // programme-prescribed subjects. A percentage is converted to points
+      // by dividing by ten; a subject below 40% contributes zero.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const { chosen, missingGroups } = chooseSix(pool, [ENGLISH, ...requiredSubjectGroups])
+      for (const m of chosen) {
+        const points = m.mark >= 40 ? Math.round((m.mark / 10) * 10) / 10 : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      res.complete = chosen.length === 6 && missingGroups.length === 0
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of six eligible Rhodes subjects are entered; add six results for a complete APS.`)
+      if (missingGroups.length > 0) res.notes.push('English or a programme-required subject is missing from the six-subject APS basket.')
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded from Rhodes APS' : 'Outside the six-subject APS basket',
+        })
+      }
+      res.notes.push('Rhodes converts each counted subject percentage to points by dividing by 10; results below 40% contribute zero. Life Orientation is excluded.')
+      return res
+    }
+
     case 'wsu': {
       // WSU 2027 Category 1: the best Home Language and the best First Additional Language.
       // Category 2: the best four other subjects, excluding LO and the two languages,
