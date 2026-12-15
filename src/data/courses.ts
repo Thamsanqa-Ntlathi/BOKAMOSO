@@ -3549,6 +3549,89 @@ COURSES.push(
   },
 
 
+  {
+    id: 'cput-bsc-diagnostic-ultrasound',
+    uni: 'cput',
+    name: 'BSc in Diagnostic Ultrasound',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50)],
+    alternativeRequirementGroups: [[
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences (alternative to Life Sciences)' },
+    ]],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences', 'physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Diagnostic medical sonographer', 'Ultrasound practitioner', 'Medical imaging specialist'],
+    note: '2027 mainstream route: APS 30; English and Mathematics level 4; Life Sciences level 4 or Physical Sciences level 4 as the alternative. Selected applicants complete digital health screening.'
+  },
+  {
+    id: 'cput-bsc-radiation-therapy',
+    uni: 'cput',
+    name: 'BSc in Radiation Therapy',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50)],
+    alternativeRequirementGroups: [[
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences (alternative to Life Sciences)' },
+    ]],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences', 'physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Radiation therapist', 'Radiotherapy technologist', 'Oncology treatment practitioner'],
+    note: '2027 mainstream route: APS 30; English and Mathematics level 4; Life Sciences level 4 or Physical Sciences level 4 as the alternative. Selected applicants complete digital health screening.'
+  },
+  {
+    id: 'cput-bsc-nuclear-medicine-technology',
+    uni: 'cput',
+    name: 'BSc in Nuclear Medicine Technology',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 30,
+    requirements: [
+      eng(50),
+      pureMaths(50),
+      lifeSci(50),
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+    ],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences'], ['physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Nuclear medicine technologist', 'Molecular imaging technologist', 'Clinical imaging specialist'],
+    note: '2027 mainstream route: APS 30; English and Mathematics level 4, with both Life Sciences and Physical Sciences compulsory at level 4. Selected applicants complete digital health screening.'
+  },
+  {
+    id: 'cput-bhsc-opticianry',
+    uni: 'cput',
+    name: 'BHSc in Opticianry',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 32,
+    requirements: [
+      eng(50),
+      lifeSci(50),
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+    ],
+    oneOfRequirements: [
+      { anyOf: ['maths'], min: 50, label: 'Mathematics' },
+      { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy' },
+    ],
+    apsSubjectGroups: [ENGLISH, ['maths', 'maths-lit'], ['life-sciences'], ['physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Dispensing optician', 'Ophthalmic lens specialist', 'Optical practice manager'],
+    note: '2027 mainstream route: APS 32; English level 4, Mathematics level 4 or Mathematical Literacy level 5, Life Sciences level 4 and Physical Sciences level 4.'
+  },
+
+
 
 )
 
