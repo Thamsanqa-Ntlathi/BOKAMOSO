@@ -125,7 +125,6 @@ export function computeAps(
       const quintileKnown = Boolean(profile.schoolQuintile)
       const bonusEligible = ['1', '2', '3'].includes(profile.schoolQuintile ?? '') && Boolean(lo && lo.mark >= 50)
       res.total = baseScore + (bonusEligible ? 7 : 0)
-      const needsLoForBonusCheck = ['1', '2', '3'].includes(profile.schoolQuintile ?? '')
       res.complete = chosen.length === 6 && missingGroups.length === 0 && totalNscSubjects >= 7 && quintileKnown && Boolean(lo)
       if (chosen.length < 6 || totalNscSubjects < 7) {
         res.notes.push('NMU needs six 20-credit subject results, including Home Language, First Additional Language and Mathematics, Mathematical Literacy or Technical Mathematics.')
