@@ -133,6 +133,12 @@ for (const institution of UNIVERSITIES) {
   if (institution.minimumSubjectsAtLevel?.anyOf) {
     validateGroup(institution.minimumSubjectsAtLevel.anyOf, `${institution.id} minimum-subject rule`)
   }
+  if (institution.additionalMinimumSubjectsAtLevel) {
+    const rule = institution.additionalMinimumSubjectsAtLevel
+    check(Number.isInteger(rule.count) && rule.count > 0, `${institution.id} additional subject rule has a positive subject count`)
+    check(Number.isFinite(rule.min) && rule.min >= 0 && rule.min <= 100, `${institution.id} additional subject rule has a valid percentage threshold`)
+    if (rule.anyOf) validateGroup(rule.anyOf, `${institution.id} additional minimum-subject rule`)
+  }
 }
 for (const item of COURSES) {
   check(!courseIds.has(item.id), `course ID "${item.id}" is unique`)
