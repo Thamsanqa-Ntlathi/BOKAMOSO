@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify admissions data coverage and source metadata
+        run: node scripts/verify-admissions-data.mjs
+
       - name: TypeScript and production build
         run: npm run build
 
