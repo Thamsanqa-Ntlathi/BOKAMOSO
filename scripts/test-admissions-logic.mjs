@@ -676,13 +676,14 @@ const ufhMeetsGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
   'physical-sciences': 51,
   'life-sciences': 50,
   geography: 35,
-  accounting: 25,
+  accounting: 50,
   'life-orientation': 55,
 }))
 check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('English (Home Language')), 'UFH English level-4 gate passes at 50%+')
 check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation')), 'UFH Life Orientation level-4 gate passes at 50%+')
-check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH four-subject level-4 gate passes')
-check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH additional level-2 subject gate passes')
+check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH four-subject level-4 gate passes with four non-English subjects')
+check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH fifth non-English subject meets the level-2 gate')
+
 check(ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Incomplete APS estimate')), 'UFH remains provisional because the common APS method is still pending')
 const ufhMissesGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
   'english-hl': 45,
@@ -694,7 +695,8 @@ const ufhMissesGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
 }))
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('English (Home Language')), 'UFH flags English below level 4')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation')), 'UFH flags Life Orientation below level 4')
-check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth subject at level 2')
+check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH does not count English as one of the four additional level-4 subjects')
+check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth non-English subject at level 2')
 
 const incompleteUfs = evaluateCourse(
   course(ufs, { id: 'ufs-incomplete-test', minAps: 1 }),
