@@ -201,6 +201,53 @@ same(band7(0), 1, 'The NSC 1–7 band maps 0–29% to one point')
 same(band7(80), 7, 'The NSC 1–7 band maps 80–100% to seven points')
 same(band8(90), 8, 'The extended band maps 90–100% to eight points')
 
+const nmu = university('nmu', 'nmu', 607, { scoreLabel: 'Applicant Score (AS)' })
+const nmuSeven = {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    maths: 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+    'life-orientation': 80,
+  }),
+  schoolQuintile: '2',
+}
+const nmuSevenResult = computeAps(nmu, nmuSeven)
+same(nmuSevenResult.total, 427, 'NMU adds six percentages directly and awards the verified 7-point quintile bonus')
+same(nmuSevenResult.counted.length, 6, 'NMU Applicant Score uses six 20-credit subjects')
+same(nmuSevenResult.complete, true, 'NMU seven-subject calculation is complete when quintile and LO are known')
+check(!nmuSevenResult.counted.some((item) => item.subject === 'life-orientation'), 'NMU excludes LO from the six-subject score')
+const nmuEight = {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    maths: 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+    history: 90,
+    'life-orientation': 80,
+  }),
+  schoolQuintile: '4',
+}
+const nmuEightResult = computeAps(nmu, nmuEight, [['history']])
+same(nmuEightResult.total, 445, 'NMU eight-subject route prioritises a programme-required subject and does not award quintile bonus')
+check(nmuEightResult.counted.some((item) => item.subject === 'history'), 'NMU includes the programme-required subject in the six-subject basket')
+same(nmuEightResult.complete, true, 'NMU eight-subject calculation is complete with required subject and quintile known')
+const nmuUnknownQuintile = computeAps(nmu, profile({
+  'sepedi-hl': 80,
+  'english-fal': 70,
+  maths: 60,
+  'physical-sciences': 70,
+  'life-sciences': 65,
+  geography: 75,
+  'life-orientation': 80,
+}))
+same(nmuUnknownQuintile.total, 420, 'NMU shows the base Applicant Score when school quintile is unknown')
+same(nmuUnknownQuintile.complete, false, 'NMU score remains provisional until the school quintile is confirmed')
+
 const wits = UNIVERSITIES.find((item) => item.id === 'wits')
 const witsResult = computeAps(wits, profile({
   'english-hl': 70,
