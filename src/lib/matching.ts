@@ -17,6 +17,14 @@ export function evaluateCourse(
   const result = aps ?? computeAps(uni, profile, course.apsSubjectGroups ?? [])
   const gaps: string[] = []
 
+  // A score based on fewer subjects than the institution requires is only provisional.
+  let missedSubjects = 0
+  let nearSubjectMisses = 0
+  if (!result.complete) {
+    missedSubjects += 1
+    gaps.push(`Incomplete ${uni.scoreLabel ?? 'APS'} estimate: add the remaining subjects required by ${uni.short} before relying on this match.`)
+  }
+
   // APS gap
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
   if (apsShort > 0) {
@@ -24,8 +32,6 @@ export function evaluateCourse(
   }
 
   // Institution-wide gates (for example, UL's Life Orientation minimum).
-  let missedSubjects = 0
-  let nearSubjectMisses = 0
   for (const req of uni.generalRequirements ?? []) {
     const best = bestIn(profile, req.anyOf)
     if (!best) {
