@@ -6,6 +6,7 @@ type Mark = { subject: string; mark: number }
 const validMarks = (profile: LearnerProfile): Mark[] => {
   const bestBySubject = new Map<string, Mark>()
   for (const item of profile.subjects) {
+    if (item.mark === '') continue
     const mark = Number(item.mark)
     if (!Number.isFinite(mark) || mark < 0) continue
     const candidate = { subject: item.subject, mark: Math.min(100, mark) }
