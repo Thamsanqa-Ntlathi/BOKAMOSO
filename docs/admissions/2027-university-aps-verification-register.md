@@ -2,13 +2,13 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 11 scoring methods enabled; 15 institutions remain deliberately marked `pending`. The selected catalogues now contain 48 UL, 61 UFS and 2 UNISA programme records (111 selected programme records across the three institutions).
+**Current implementation status:** 12 scoring methods enabled; 14 institutions remain deliberately marked `pending`. The selected catalogues contain 48 UL, 61 UFS, 2 UNISA and 57 WSU programme records (168 selected programme records across four institutions).
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
 ## Verified scoring methods
 
-The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds three more verified methods:
+The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds four more verified methods:
 
 ### University of South Africa (UNISA)
 
@@ -70,7 +70,25 @@ Implementation:
 
 Official source: [UFS — Undergraduate Prospectus 2027 (PDF)](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
 
-## Remaining 15 institutions — still pending
+### Walter Sisulu University (WSU)
+
+**Status: dedicated 2027 APS method and 57 selected programme records implemented; catalogue is not yet exhaustive.**
+
+The official 2027 WSU Information Brochure describes a two-category six-subject calculation: the best Home Language and First Additional Language are counted in Category 1, together with the four best other eligible subjects in Category 2. The Category 2 basket must include the programme-required subjects. Life Orientation is normally excluded. The published NSC conversion is an eight-point scale: 90–100 = 8; 80–89 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; and 0–29 = 1. The standard six-subject maximum is 48.
+
+A specific exception applies to the WSU BEd Foundation Phase route: because Life Orientation is taught as a subject, its mark is included as a seventh APS subject. Bokamoso therefore calculates that route separately, displays its scale as out of 56, and does not add Life Orientation to other WSU programmes.
+
+Implementation:
+- Added a dedicated `wsu` method rather than mapping WSU to a generic university scale.
+- The calculation explicitly separates Home Language, First Additional Language and the four Category 2 subjects.
+- Programme-required subjects are forced into Category 2; repeated broad subject groups require distinct subjects rather than counting the same subject twice.
+- Added 57 selected programme records across Economic and Financial Sciences, Education, Engineering and ICT, Law/Humanities, Management and Public Administration, Medicine and Health Sciences, and Natural Sciences.
+- Added Diploma and Bachelor certificate-endorsement checks separately from the APS calculation, plus programme-specific subject thresholds and combinations.
+- Each WSU course record links to the official 2027 brochure. Several programmes have selection, portfolio or additional faculty checks; the catalogue is selected rather than exhaustive.
+
+Official source: [WSU — 2027 Information Brochure and Admission Requirements (PDF)](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
+
+## Remaining 14 institutions — still pending
 
 No calculator score is fabricated for these institutions. Their entries remain `method: 'pending'` until the official 2027 source establishes the complete formula and all material exceptions.
 
@@ -90,7 +108,6 @@ No calculator score is fabricated for these institutions. Their entries remain `
 | University of Venda (UNIVEN) | Verify the 2027 formula, required subject groupings and faculty exceptions. |
 | University of Zululand (UNIZULU) | Reconcile the 2026 faculty handbook with a current 2027 institution-wide source before enabling a calculator. |
 | Vaal University of Technology (VUT) | 2027 minimum-requirements tables provide programme data, but the full common method and special subject routes need validation. |
-| Walter Sisulu University (WSU) | Verify 2027 score bands, subject counting and programme-specific minima. |
 
 ## Implementation quality rules
 
@@ -102,7 +119,7 @@ An institution stays pending until the current official source confirms:
 5. Faculty-specific and alternative subject routes, including different minima for Mathematics and Mathematical Literacy.
 6. Selection processes, capacity limits and any first-choice or application conditions that are material to the course.
 
-When a university-specific formula is verified but its course catalogue is incomplete, Bokamoso displays the score method separately from the missing programme catalogue. It does not imply that a university's full set of programmes has been added. The 111 selected UL, UFS and UNISA course records carry direct links to their official 2027 prospectus or qualification page.
+When a university-specific formula is verified but its course catalogue is incomplete, Bokamoso displays the score method separately from the missing programme catalogue. It does not imply that a university's full set of programmes has been added. The 168 selected UL, UFS, UNISA and WSU course records carry direct links to their official 2027 prospectus or qualification source.
 
 ## Engineering note
 
@@ -113,7 +130,7 @@ Programme matching distinguishes:
 - alternative subject routes,
 - subject groups that must form part of the APS/AP basket.
 
-Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional, and results distinguish academic minimums from guaranteed admission. Programme-level subject baskets, NSC Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
+Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional, and results distinguish academic minimums from guaranteed admission. Programme-level subject baskets, NSC Diploma/Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. WSU's two-language Category 1 and four-subject Category 2 method is calculated separately, with the Foundation Phase LO exception applied only to that specific course. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
 
 The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. GitHub Actions now checks catalogue integrity (26 universities, unique IDs, valid course-to-university references, source links and minimum record counts), lints the changed admissions modules, then type-checks and builds the full application. The latest push and pull-request checks passed on 15 December 2026.
 
