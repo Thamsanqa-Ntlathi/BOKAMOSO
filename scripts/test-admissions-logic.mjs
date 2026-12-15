@@ -1015,6 +1015,41 @@ const ufhExtendedAgriculture = ufhCourses.filter((item) => [
 ].includes(item.id))
 same(ufhExtendedAgriculture.length, 5, 'Five discipline-specific UFH extended BSc Agriculture routes are included')
 check(ufhExtendedAgriculture.every((item) => item.pathway && item.minAps === 27 && item.requiredNscPassLevel === 'bachelor'), 'UFH extended BSc Agriculture routes preserve the 27-point threshold and Bachelor endorsement')
+
+const ufhBedCommerceProfile = profile({
+  'english-fal': 50, maths: 40, accounting: 50, economics: 50,
+  'business-studies': 50, geography: 50, history: 50, 'life-orientation': 50,
+})
+const ufhBedCommerceMatch = evaluateCourse(ufhBedCommerceMaths, ufh, ufhBedCommerceProfile)
+same(ufhBedCommerceMatch.status, 'qualify', 'UFH BEd Commerce Maths route passes its 27-point score and both distinct subject groups')
+const ufhBedCommerceMathLit = ufhEducationCourses.find((item) => item.id === 'ufh-bed-senior-fet-commerce-maths-lit')
+const ufhBedCommerceMathLitMatch = evaluateCourse(ufhBedCommerceMathLit, ufh, profile({
+  'english-fal': 50, 'maths-lit': 50, accounting: 50, economics: 50,
+  'business-studies': 50, geography: 50, history: 50, 'life-orientation': 50,
+}))
+same(ufhBedCommerceMathLitMatch.status, 'qualify', 'UFH BEd Commerce MathLit route passes its 28-point score and separate subject tiers')
+const ufhBedSocialMatch = evaluateCourse(ufhBedSocialScience, ufh, profile({
+  'english-fal': 50, 'isixhosa-hl': 50, history: 50, geography: 50,
+  accounting: 50, economics: 50, 'business-studies': 50, 'life-orientation': 50,
+}))
+same(ufhBedSocialMatch.status, 'qualify', 'UFH BEd Social Science passes both language and History/Geography alternatives plus three other subjects')
+const ufhBedFoundationMathLit = ufhEducationCourses.find((item) => item.id === 'ufh-bed-foundation-phase-maths-lit')
+const ufhBedFoundationMatch = evaluateCourse(ufhBedFoundationMathLit, ufh, profile({
+  'english-fal': 50, 'maths-lit': 60, 'isixhosa-hl': 50,
+  accounting: 50, 'business-studies': 50, tourism: 50, 'life-orientation': 50,
+}))
+same(ufhBedFoundationMatch.status, 'qualify', 'UFH Foundation Phase MathLit route passes the 29-point threshold and three additional subject gates')
+const ufhExtendedSoil = ufhExtendedAgriculture.find((item) => item.id === 'ufh-bsc-agriculture-soil-science-extended')
+const ufhExtendedSoilMatch = evaluateCourse(ufhExtendedSoil, ufh, profile({
+  'english-fal': 50, maths: 40, 'physical-sciences': 50, 'life-sciences': 50,
+  accounting: 50, 'business-studies': 50, geography: 50, 'life-orientation': 50,
+}))
+same(ufhExtendedSoilMatch.status, 'qualify', 'UFH extended Soil Science accepts one of Mathematics or Physical Sciences at level 3 and the other at level 4')
+const ufhExtendedSoilBelowBoth = evaluateCourse(ufhExtendedSoil, ufh, profile({
+  'english-fal': 50, maths: 40, 'physical-sciences': 40, 'life-sciences': 50,
+  accounting: 50, 'business-studies': 50, geography: 50, 'life-orientation': 50,
+}))
+check(ufhExtendedSoilBelowBoth.gaps.some((gap) => gap.includes('At least one of Mathematics or Physical Sciences at level 4')), 'UFH extended Soil Science rejects a profile where both Mathematics and Physical Sciences are only level 3')
 const ufhBaselineAps = computeAps(ufh, profile({
   'english-hl': 50, maths: 50, 'physical-sciences': 50, 'life-sciences': 50,
   geography: 50, history: 30, 'life-orientation': 70,
