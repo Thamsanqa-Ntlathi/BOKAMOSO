@@ -229,6 +229,22 @@ same(ufsLo60.total, 31, 'UFS adds one AP point for LO at 60%')
 const ufsNoLo = computeAps(ufs, profile(Object.fromEntries(Object.entries(ufsMarks).filter(([key]) => key !== 'life-orientation'))))
 same(ufsNoLo.complete, false, 'UFS score remains incomplete without the LO result')
 
+const pending = university('cput', 'pending', 0)
+const pendingResult = computeAps(pending, profile({
+  'english-hl': 95,
+  maths: 90,
+  'physical-sciences': 85,
+  'life-sciences': 80,
+  geography: 75,
+  accounting: 70,
+  'life-orientation': 100,
+}))
+same(pendingResult.total, 0, 'An unverified university method must not fabricate an APS total')
+same(pendingResult.max, 0, 'An unverified university method must not imply a score maximum')
+same(pendingResult.counted.length, 0, 'An unverified university method must not select a subject basket')
+same(pendingResult.complete, false, 'An unverified university method must remain incomplete')
+check(pendingResult.notes.some((note) => note.includes('has not yet been verified')), 'Pending method explains why no score is displayed')
+
 const unisa = university('unisa', 'unisa', 42)
 const unisaResult = computeAps(unisa, profile({
   'english-hl': 95,
