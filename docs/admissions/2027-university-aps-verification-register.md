@@ -2,13 +2,27 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 15 scoring methods enabled; 11 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU and 15 Nelson Mandela University records (190 selected programme records across five institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
+**Current implementation status:** 16 scoring methods enabled; 10 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU, 15 Nelson Mandela University and 10 CPUT records (200 selected programme records across six institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
 ## Verified scoring methods
 
-The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds seven more verified methods: **UNISA, UL, UFS, WSU, Rhodes, UNIVEN and Nelson Mandela University (NMU)**.
+The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds eight more verified methods: **UNISA, UL, UFS, WSU, Rhodes, UNIVEN, Nelson Mandela University (NMU) and Cape Peninsula University of Technology (CPUT)**.
+
+### Cape Peninsula University of Technology (CPUT)
+
+**2027 method status: enabled as a programme-specific APS family with three distinct formulas.** The official 2027 prospectus explicitly excludes Life Orientation from all three methods and says each qualification must meet both its own subject thresholds and the APS formula specified for that qualification.
+
+- **Method 1:** the six highest eligible subject percentages, including programme-required subjects, divided by 10. Maximum 60.
+- **Method 2:** Mathematics and Physical Sciences are each doubled; add English and the next-highest eligible subject, then divide by 10. Maximum 60.
+- **Method 3:** Mathematics and Accounting are each doubled; add English and the next three highest eligible subjects, then divide by 10. Maximum 80.
+
+Implementation: CPUT now has a dedicated scoring method, but the formula is selected per programme rather than treating every CPUT course as if it used the same formula. Ten selected 2027 routes have been transcribed: six Engineering & the Built Environment qualifications using Method 2 and four Applied Sciences routes using Method 1. Mainstream score thresholds and NSC subject-level requirements are modelled separately. Technical Mathematics routes are only represented where the prospectus supports the particular course route; the Method 2 score formula itself explicitly doubles Mathematics and Physical Sciences, so the calculator does not silently substitute Technical Mathematics into that weighted calculation.
+
+The selected routes are not a complete CPUT catalogue. Extended Curriculum Programme (ECP), NC(V), N4–N6, professional-body, portfolio, medical/eyesight and other faculty selection requirements are not comprehensively modelled. Applicants must check the qualification-specific prospectus and faculty updates. Meeting minimum requirements does not guarantee admission.
+
+Official source: [CPUT — 2027 Undergraduate Prospectus and programme requirements](https://cput.ac.za/study-at-cput/undergraduate/apply/step-1). The prospectus pages headed “Calculating the APS Score” and “Minimum Admission Requirement (National Senior Certificate)” contain the formulas and programme tables.
 
 ### Nelson Mandela University (NMU)
 
@@ -151,13 +165,12 @@ Implementation:
 
 Official source: [UNIVEN — Undergraduate Prospectus 2027 (PDF)](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
 
-## Remaining 11 institutions — still pending
+## Remaining 10 institutions — still pending
 
 No calculator score is fabricated for these institutions. Their entries remain `method: 'pending'` until the official 2027 source establishes the complete formula and all material exceptions.
 
 | Institution | Status / next verification target |
 |---|---|
-| Cape Peninsula University of Technology (CPUT) | The official 2027 Undergraduate Prospectus is published. CPUT's official admissions policy explicitly confirms that it uses an Application Point Score (APS), but says the minimum APS for each qualification is determined by the relevant Faculty Board and published in the faculty prospectus. The 2027 undergraduate application page directs applicants to the prospectus for each programme's subject and mark requirements and notes that full acceptance depends on final Grade 12 results. The complete faculty score tables and programme-specific subject rules still need transcription and reconciliation; do not infer a universal best-six formula or enable a single common method prematurely. [Official 2027 prospectus and admissions page](https://cput.ac.za/study-at-cput/undergraduate/apply/step-1) · [CPUT Admission of Students Policy (PDF)](https://sda.cput.ac.za/media/attachments/2025/06/10/admission-of-students-to-formal-undergraduate-qualifications-for-nqf-level-5-7-policy-.pdf). |
 | Central University of Technology (CUT) | The current official admission-points page confirms the 2027-facing NSC scale (2–8), a general 27-point threshold, and Life Orientation contributing at most one point. The 2026 CUT Calendar explicitly describes the best six subjects plus LO, but the newer admission-points page does not restate the counted-subject basket. Reconcile the 2027 basket and course-specific subject rules before enabling a score method. [Official admission-points page](https://www.cut.ac.za/admission-points-ap) · [CUT Calendar 2026 (PDF)](https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf). |
 | Durban University of Technology (DUT) | The official DUT 2027 application/registration FAQ directs applicants to faculty Career Leaflets and explicitly says both compulsory subjects and points must be checked; it does not publish one reusable university-wide formula on that page. The 2027 CAO Entry Requirement Changes notice also records programme-specific revisions (for example, Sport Science and Management changes the number of additional 20-credit subjects required). Keep the calculator pending until the official faculty leaflets and CAO programme rows have been transcribed and reconciled; do not infer a universal best-six formula from third-party summaries. [DUT 2027 application and registration information](https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/) · [CAO 2027 entry-requirement changes (PDF)](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf). |
 | Mangosuthu University of Technology (MUT) | Official page shows faculty aggregates but the accessible scoring table is incomplete below 40% and does not fully resolve exclusions. |
