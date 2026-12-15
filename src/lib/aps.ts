@@ -64,6 +64,10 @@ function chooseSix(
   // Faculty-required subjects must remain in the six-subject total when the
   // institution's prospectus specifies the APS subject basket.
   for (const [index, group] of requiredGroups.entries()) {
+    // A subject may satisfy more than one published rule (for example,
+    // Mathematics is both an NMU fundamental subject and a programme prerequisite).
+    // Count it once in the six-subject basket, but do not report the second rule missing.
+    if (chosen.some((m) => group.includes(m.subject))) continue
     const required = pool
       .filter((m) => group.includes(m.subject) && !chosen.includes(m))
       .sort((a, b) => b.mark - a.mark)[0]
@@ -106,7 +110,7 @@ export function computeAps(
       // Home Language, First Additional Language and one maths route are compulsory.
       const homeGroup = marks.filter((m) => m.subject.endsWith('-hl')).map((m) => m.subject)
       const additionalGroup = marks.filter((m) => m.subject.endsWith('-fal')).map((m) => m.subject)
-      const mathsGroup = [...MATHS_ANY]
+      const mathsGroup = [...MATHS_ANY, 'tech-maths']
       const fundamentalGroups = [homeGroup, additionalGroup, mathsGroup]
       const academicPool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const totalNscSubjects = marks.filter((m) => !isAP(m.subject)).length
