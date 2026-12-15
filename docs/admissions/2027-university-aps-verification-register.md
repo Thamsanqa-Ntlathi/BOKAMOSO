@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 11 scoring methods enabled; 15 institutions remain deliberately marked `pending`. The selected catalogues contain 34 UL, 21 UFS and 2 UNISA programme records.
+**Current implementation status:** 11 scoring methods enabled; 15 institutions remain deliberately marked `pending`. The selected catalogues now contain 48 UL, 61 UFS and 2 UNISA programme records (111 selected programme records across the three institutions).
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -19,8 +19,11 @@ The official UNISA general-admission page states that the APS uses six recognise
 Implementation:
 - Dedicated `unisa` scoring method.
 - Selects the best six eligible subjects and excludes Life Orientation.
-- Supports a programme-prescribed subject basket through `apsSubjectGroups` when course data is added.
-- Added the Bachelor of Laws (LLB, code 98680; APS/AS 20) and Bachelor of Science in Computing (code 98906; APS/AS 20) from current official qualification pages. These are selected entries, not a complete UNISA catalogue.
+- Supports a programme-prescribed subject basket through `apsSubjectGroups`.
+- Added the Bachelor of Laws (LLB, code 98680; APS/AS 20) and Bachelor of Science in Computing (code 98906; APS/AS 20) from current official qualification pages.
+- Both NSC degree routes now check for a Bachelor pass endorsement, rather than relying on the APS/AS score alone.
+- Computing additionally checks for CAT or IT at 50%+; accepted Computer Studies / ICDL alternatives are noted for manual verification because those are not NSC subject marks in this profile form.
+- Each programme card links directly to its official qualification page.
 
 Important caveat: UNISA explicitly warns that meeting general and specific requirements does not guarantee a space for the 2027 academic year.
 
@@ -28,7 +31,7 @@ Official source: [UNISA — General admission requirements](https://www.unisa.ac
 
 ### University of Limpopo (UL)
 
-**Status: scoring formula and 34 selected 2027 programme records implemented; catalogue is not yet exhaustive.**
+**Status: scoring formula and 48 selected 2027 programme records implemented; catalogue is not yet exhaustive.**
 
 The official 2027 Undergraduate Prospectus states that the APS is the sum of achievement levels for six recognised 20-credit subjects prescribed by the relevant faculty. Life Orientation is excluded. The NSC 1–7 bands are used, with 0–29 = 1 and a maximum of 42.
 
@@ -43,23 +46,27 @@ Implementation:
 - Dedicated `ul` method; no generic best-six-only score is presented as the final programme APS.
 - The APS is recalculated within each programme card so the faculty-required subjects are included in that programme's six-subject basket.
 - General LO and four-subject-at-50% gates are checked separately from the programme-specific subjects.
-- Added selected 2027 programme data from Accountancy, Economics and Management, Law, Agriculture and Environmental Sciences, Mathematical and Computer Sciences, Molecular and Life Sciences, Physical Sciences, Medicine, and Health Care Sciences.
+- Added selected 2027 programme data from Humanities (Social Sciences, Education, Language and Communication), Management and Law, Agriculture and Environmental Sciences, Mathematical and Computer Sciences, Molecular and Life Sciences, Physical Sciences, Medicine, and Health Care Sciences.
+- Added South African language subject choices for Sepedi, Tshivenda and Xitsonga, plus Hospitality Studies, because these appear in the programme subject baskets.
 - The current data includes mainstream and selected extended-curriculum routes. More UL qualifications still need transcription and review.
+- Programme cards link to the official 2027 prospectus.
 
 Official source: [UL — Undergraduate Prospectus 2027 (PDF)](https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf)
 
 ### University of the Free State (UFS)
 
-**Status: scoring formula and 21 selected 2027 programme records implemented; catalogue is not yet exhaustive.**
+**Status: scoring formula and 61 selected 2027 programme records implemented; catalogue is not yet exhaustive.**
 
 The official UFS Undergraduate Prospectus 2027 calls the score an **Admission Point (AP)**, not APS. It awards points for the best six academic subjects. Academic marks below 30% earn no points. Life Orientation adds one additional point when the mark is 60% or higher. The scale is 90–100 = 8; 80–89 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; and below 30 = 0. Maximum: 49.
 
 Implementation:
 - Dedicated `ufs` method and AP label in results.
 - Life Orientation is calculated separately from the six academic subjects.
-- Programme records include selected Health Sciences, IT, computer information systems, agricultural economics, geology, humanities, social work, community development and law qualifications.
-- Either/or subject rules (for example Mathematics versus Mathematical Literacy) are represented as alternatives rather than being treated as two mandatory subjects.
-- Several Health Sciences programmes and all listed BSc (IT) programmes are subject to selection; this is displayed in course notes. The list is not exhaustive.
+- Programme records now include selected Health Sciences, biological and forensic sciences, BSc Agriculture streams, actuarial and mathematical sciences, IT, computer information systems, agricultural economics, geology, architecture, building sciences, humanities, social work, community development, education, sport coaching and law.
+- Either/or subject rules (for example Mathematics versus Mathematical Literacy, and Life Sciences versus Physical Sciences) are represented as alternatives rather than being treated as two mandatory subjects.
+- Added the Forensic Science cumulative AP rule across Mathematics, Life Sciences and Physical Sciences.
+- The university-wide English minimum is checked separately. Several Health Sciences, BSc (IT), Forensic Science, Architecture and Building Sciences routes are subject to selection; this is displayed in course notes. The list is not exhaustive.
+- Programme cards link directly to the official 2027 prospectus.
 
 Official source: [UFS — Undergraduate Prospectus 2027 (PDF)](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
 
@@ -106,7 +113,7 @@ Programme matching distinguishes:
 - alternative subject routes,
 - subject groups that must form part of the APS/AP basket.
 
-Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
+Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional. Programme-level subject baskets, NSC Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
 
 The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. A GitHub Actions CI workflow now runs lint and production build on pull requests and admissions-branch pushes; the results still need to be checked after opening the review PR.
 
