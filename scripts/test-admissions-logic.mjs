@@ -429,7 +429,7 @@ const cputMethod1MissingMaths = computeAps(cput, profile({
   accounting: 70,
   'life-sciences': 65,
   geography: 60,
-  business-studies: 55,
+  'business-studies': 55,
   'life-orientation': 100,
 }), [['maths'], ['accounting']], false, 'method1')
 same(cputMethod1MissingMaths.complete, false, 'CPUT Method 1 remains incomplete when a programme-required subject group is missing')
