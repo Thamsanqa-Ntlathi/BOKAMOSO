@@ -231,6 +231,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                       {uni.apsSourceLabel ?? 'Official APS source'} · verified {uni.apsVerifiedOn ?? 'date not recorded'} →
                     </a>
                   )}
+                  {aps.notes.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-xs" style={{ color: 'var(--ok-coral)' }}>
+                      {aps.notes.map((note) => <li key={note}>— {note}</li>)}
+                    </ul>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
