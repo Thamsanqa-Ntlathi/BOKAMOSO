@@ -1523,13 +1523,29 @@ try {
   assert.ok(unizulu.methodNote.includes('28 vs 30') && unizulu.methodNote.includes('50% vs 60%'),
     'UNIZULU directory warning must surface the current Computer Science page discrepancies')
   const unizuluProgrammeRoutes = COURSES.filter((course) => course.uni === 'uzulu')
-  assert.equal(unizuluProgrammeRoutes.length, 9,
-    'Only the nine 2027 CAO handbook routes may be represented as current UNIZULU programme references')
-  assert.ok(unizuluProgrammeRoutes.every((course) =>
+  const unizuluHandbookRoutes = unizuluProgrammeRoutes.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+  )
+  const unizuluIndexOnlyRoutes = unizuluProgrammeRoutes.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/download/New_Programmes.html',
+  )
+  assert.equal(unizuluProgrammeRoutes.length, 19,
+    'Only nine detailed 2027 CAO Handbook routes and ten index-only 2027 CAO Education listings may be represented as current UNIZULU programme references')
+  assert.equal(unizuluHandbookRoutes.length, 9,
+    'The detailed 2027 Handbook records must be distinguishable from the index-only CAO listings')
+  assert.ok(unizuluHandbookRoutes.every((course) =>
+    course.sourceYear === 2027 && Boolean(course.admissionReview),
+  ), 'UNIZULU Handbook route records must remain official-source 2027 references with pending-method warnings')
+  assert.equal(unizuluIndexOnlyRoutes.length, 10,
+    'The ten additional CAO listings must remain a distinct catalogue-only group')
+  assert.ok(unizuluIndexOnlyRoutes.every((course) =>
     course.sourceYear === 2027 &&
-    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf' &&
+    course.minAps === 0 &&
+    course.requirements.length === 0 &&
+    course.applicationDeadline === '2026-11-30' &&
+    course.thresholdDescription?.includes('does not display the detailed minimum entry requirements') &&
     Boolean(course.admissionReview),
-  ), 'UNIZULU programme records based on the 2026 faculty handbooks must not be relabelled as 2027 requirements')
+  ), 'Additional UNIZULU CAO routes must not infer undisplayed entry rules or points thresholds')
   const unizuluAps = computeAps(unizulu, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
     ['physical-sciences', 100], ['life-sciences', 100], ['accounting', 100],
