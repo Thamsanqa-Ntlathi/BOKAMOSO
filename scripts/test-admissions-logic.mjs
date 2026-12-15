@@ -193,6 +193,8 @@ for (const item of COURSES) {
 }
 
 same(COURSES.length, 277, 'The selected programme catalogue contains 277 records')
+same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 17, 'Seventeen of 26 university scoring methods are enabled')
+same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 9, 'Nine universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
 same(COURSES.filter((item) => item.uni === 'cput').length, 17, 'Seventeen selected CPUT 2027 programme routes are present')
 
