@@ -72,6 +72,34 @@ The official flyer lists eight new 2027 ECP routes and a 31 December 2026 closin
 - Preserve route-specific deadlines without applying them to the whole institution.
 - Do not implement the 8-point conversion as a universal calculator until the university clarifies subject count, subject categories, Life Orientation handling and selection rules for all faculties.
 
+## Additional 2027 programme routes — official CAO Handbook
+
+The official **CAO Handbook Entry 2027** adds eight more DUT programme routes beyond the earlier Applied Sciences and Engineering & Built Environment faculty notices. All eight are stored as programme-specific review leads; they do not resolve the common DUT APS formula.
+
+| Programme | CAO code | Published minimum points | NSC entry summary |
+| --- | --- | ---: | --- |
+| Diploma in Business & Information Management | DU-D-BI3 | Not stated | Diploma endorsement; English HL Level 3 / FAL Level 4; Mathematics Level 3 / Mathematical Literacy Level 4; four 20-credit subjects Level 3, excluding LO |
+| Diploma in Business and Information (Four-Year Foundation Programme) | DU-D-BI4 | Not stated | Same NSC subject levels; distinct four-year foundation route |
+| Diploma in Accounting (Four-Year Foundation Programme), Durban | DU-D-DA4 | No single figure (24–25 points considered) | English Level 4; Mathematics Level 3 / Mathematical Literacy Level 5 / Accounting Level 4; three further 20-credit subjects Level 3 |
+| Diploma in Accounting (Four-Year Foundation Programme), Pietermaritzburg | DU-P-DA4 | No single figure (24–25 points considered) | Same NSC subject requirements; separate campus code |
+| Diploma in Clothing Management | DU-D-CLM | Not stated | Diploma endorsement; English Level 3; four 20-credit subjects Level 3; selection test |
+| Diploma in Pulp and Paper Technology | DU-D-DPP | Not stated | Diploma endorsement; English Level 3; Mathematics and Physical Sciences Level 4; two additional 20-credit subjects Level 3 |
+| Diploma in Management Sciences: Operations | DU-D-PD3 | 25 | Diploma endorsement; English HL Level 3 / FAL Level 4; Mathematics Level 3 / Mathematical Literacy Level 4; three 20-credit subjects Level 3 |
+| BEd Senior Phase and FET Teaching: Civil Technology | DU-I-ECT | 28 | Bachelor endorsement; English Level 4; named technical/mathematics subject Level 4 or Mathematical Literacy Level 5; three 20-credit subjects Level 4 |
+
+The CAO source states a “not more than one language” restriction for several additional-subject groups. The current subject matcher can require distinct subjects but cannot enforce a maximum-language count, so that restriction is preserved in learner-facing notes and these courses remain review-only. Business and Information routes exclude Life Orientation. Pulp and Paper Technology explicitly does not accept Mathematical Literacy or Technical Mathematics instead of Mathematics, or Technical Sciences instead of Physical Sciences. The BEd Civil Technology route is listed at Indumiso Campus.
+
+The distinction between fixed numeric points and incomplete ranges is deliberate:
+- Operations (25) and BEd Civil Technology (28) each carry a single CAO-published points minimum.
+- Accounting Foundation says 24–25 points will be considered. This is not a single threshold, so Bokamoso does not assign 24 or 25.
+- The other five records do not publish one numeric points total.
+
+The general CAO first-term closing date for these entries is **30 September 2026**, which had passed by this audit date (15 December 2026). CAO late-application handling is programme-specific; the app does not treat a passed date as proof that late applications remain available.
+
+All eight records carry source year 2027, their exact CAO programme code, the official CAO Handbook source and a pending-method review warning. They expand course discovery only and do not calculate a DUT APS or determine eligibility.
+
+Official source: [CAO Handbook Entry 2027](https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf), Administration (printed page 61), Accounting/Financial Management (page 48), Education (page 83), Manufacturing (page 149) and Technology/Processing (page 188).
+
 ## 5. Official sources
 
 - 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/

@@ -1529,26 +1529,59 @@ try {
     'DUT card must distinguish the general 2027 close date from the two named faculty extensions')
   assert.ok(dut.methodNote.includes('8-point top band') && dut.methodNote.includes('subject baskets'),
     'DUT card must explain why a points conversion table alone does not establish the general APS formula')
-  assert.equal(dutCourses.length, 15,
-    'DUT should expose the seven Applied Sciences and eight Engineering and Built Environment programme leads')
-  assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 3,
-    'Only the three Applied Sciences routes with a published 28-point minimum should carry that numeric floor')
-  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 12,
-    'DUT routes without a published numeric point total must use a descriptive NSC-entry label, never a made-up APS')
+  assert.equal(dutCourses.length, 23,
+    'DUT should expose fifteen faculty-flyer leads plus eight additional official 2027 CAO Handbook programme routes')
+  assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
+    'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should be the only 28-point DUT routes')
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 18,
+    'DUT routes without a single published numeric point total must use a descriptive NSC-entry label, never a made-up APS')
+
+  const dutCaoRoutes = dutCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+  )
+  assert.equal(dutCaoRoutes.length, 8,
+    'DUT should expose eight additional programme routes from the official CAO 2027 Handbook')
+  assert.ok(dutCaoRoutes.every((course) =>
+    course.sourceYear === 2027 && course.applicationDeadline === '2026-09-30' && Boolean(course.programmeCode) && Boolean(course.admissionReview),
+  ), 'Every added DUT CAO route must preserve source year, published closing date, programme code and pending-method review warning')
+  assert.deepEqual(
+    Object.fromEntries(dutCaoRoutes.map((course) => [course.programmeCode, course.minAps])),
+    {
+      'DU-D-BI3': 0,
+      'DU-D-BI4': 0,
+      'DU-D-DA4': 0,
+      'DU-P-DA4': 0,
+      'DU-D-CLM': 0,
+      'DU-D-DPP': 0,
+      'DU-D-PD3': 25,
+      'DU-I-ECT': 28,
+    },
+    'DUT CAO numeric thresholds must only be entered where the handbook prints a single explicit minimum'
+  )
+  assert.ok(dutCaoRoutes.filter((course) => course.minAps === 0).every((course) =>
+    course.thresholdDescription?.length >= 30,
+  ), 'DUT CAO routes without a fixed numeric minimum must retain descriptive threshold text')
+  assert.equal(COURSES.find((course) => course.programmeCode === 'DU-D-DA4')?.campuses?.[0], 'ML Sultan/Steve Biko Campus',
+    'DUT Durban Accounting Foundation route must retain the handbook campus code')
+  assert.equal(COURSES.find((course) => course.programmeCode === 'DU-P-DA4')?.campuses?.[0], 'Pietermaritzburg',
+    'DUT Pietermaritzburg Accounting Foundation route must remain separate')
+  assert.equal(COURSES.find((course) => course.programmeCode === 'DU-I-ECT')?.campuses?.[0], 'Indumiso Campus',
+    'DUT Civil Technology Education route must preserve the Indumiso campus')
+
   assert.ok(dutCourses.filter((course) => course.faculty === 'Engineering and the Built Environment').every((course) =>
     course.applicationDeadline === '2026-12-31' && course.thresholdDescription?.includes('no numeric APS total'),
   ), 'DUT 2027 Engineering ECP leads must preserve the stated 31 December deadline and the absence of a numeric APS')
-  assert.ok(dutCourses.filter((course) => course.faculty === 'Applied Sciences').every((course) =>
+  assert.ok(dutCourses.filter((course) => course.programmeSourceUrl === 'https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf').every((course) =>
     course.applicationDeadline === '2026-10-31',
-  ), 'DUT Applied Sciences leads must preserve the earlier 31 October 2026 closing date')
+  ), 'DUT Applied Sciences faculty-flyer leads must preserve the 31 October 2026 extension date')
   const dutLeads = matchesForUniversity(dut, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['maths-lit', 100],
     ['tech-maths', 100], ['physical-sciences', 100], ['tech-sciences', 100],
-    ['life-sciences', 100], ['accounting', 100], ['geography', 100],
+    ['civil-tech', 100], ['life-sciences', 100], ['accounting', 100], ['agricultural-sciences', 100], ['geography', 100],
     ['business-studies', 100], ['tourism', 100], ['it', 100],
     ['life-orientation', 100],
   ]))
-  assert.equal(dutLeads.length, 15, 'All DUT source-linked programme leads must appear in the results workflow')
+  assert.equal(dutLeads.length, 23, 'All DUT source-linked programme leads must appear in the results workflow')
   assert.ok(dutLeads.every((match) =>
     match.status === 'review' && match.aps.total === 0 && match.apsShort === 0 &&
     match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
@@ -1566,7 +1599,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: TUT 47 routes; DUT 15 faculty leads remain unscored with faculty-specific 2027 deadlines; UNIZULU cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }

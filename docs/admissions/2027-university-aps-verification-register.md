@@ -66,6 +66,8 @@ Source:
 ### Durban University of Technology (DUT)
 **Status: pending — official 2027 programme routes and points bands have been located, but one university-wide counted-subject method has not been verified. Rechecked 15 December 2026.**
 
+**Additional CAO 2027 programme tranche:** eight more NSC-facing routes have been transcribed from the official CAO Handbook: Business & Information Management and ECP, Accounting Foundation at two campuses, Clothing Management, Pulp and Paper Technology, Management Sciences: Operations, and BEd Civil Technology. Only Operations (25) and BEd Civil Technology (28) carry single numeric point values. Accounting Foundation says 24–25 points will be considered, so no fixed threshold is encoded. The other five routes do not print numeric points totals. All remain review-only while the institution-wide scoring method is pending. Source: https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+
 The official DUT 2027 Application and Registration FAQ says undergraduate applications go through the Central Applications Office (CAO) and gives **30 September 2026** as the general 2027 closing date. It says some programmes have earlier closing dates and directs applicants to the official Study Opportunities and Career Leaflets pages to check compulsory subjects and points. The FAQ does not publish a common APS subject-counting formula.
 
 Two named official faculty notices publish later, route-specific dates:
