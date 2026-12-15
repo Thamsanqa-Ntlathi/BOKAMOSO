@@ -64,9 +64,16 @@ for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
 }
 
+const sharedWsuSource = coursesText.match(/const WSU_2027_PROSPECTUS = '(https?:[^']+)'/)?.[1]
+assert(
+  sharedWsuSource === 'https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf',
+  'WSU shared source constant must point to the official 2027 admission brochure',
+)
+
 for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa|wsu)'/.test(body))) {
-  const sourceUrl = course.body.match(/sourceUrl: '(https?:[^']+)'/)?.[1]
-  assert(Boolean(sourceUrl), `${course.id} has no direct official source URL`)
+  const literalSource = course.body.match(/sourceUrl: '(https?:[^']+)'/)?.[1]
+  const sharedSource = /sourceUrl: WSU_2027_PROSPECTUS/.test(course.body) ? sharedWsuSource : undefined
+  assert(Boolean(literalSource || sharedSource), `${course.id} has no direct official source URL`)
 }
 
 for (const id of ['unisa-llb', 'unisa-bsc-computing']) {
