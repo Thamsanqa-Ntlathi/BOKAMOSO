@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · {match.aps.complete ? 'your' : 'partial'} {uni.scoreLabel ?? 'APS'} {match.aps.total} {uni.scaleLabel} · minimum {match.course.minAps}
+            {match.course.faculty} · {match.aps.complete ? 'your' : 'partial'} {uni.scoreLabel ?? 'APS'} {match.aps.total} {match.course.apsScaleLabel ?? uni.scaleLabel} · minimum {match.course.minAps}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -122,7 +122,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
               <ul className="mt-2 grid gap-1 sm:grid-cols-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                 {match.aps.counted.map((item) => (
                   <li key={item.subject}>
-                    {subjectLabel(item.subject)}: {item.mark}% → {item.points} {uni.scoreLabel ?? 'pts'}
+                    {subjectLabel(item.subject)}: {item.mark}% → {item.points} {uni.scoreLabel === 'AP' ? 'AP' : 'pts'}
                   </li>
                 ))}
               </ul>
