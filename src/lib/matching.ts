@@ -17,12 +17,6 @@ export function evaluateCourse(
   const gaps: string[] = []
   const requiredApsSubjects: string[] = []
 
-  // APS gap
-  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
-  if (apsShort > 0) {
-    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
-  }
-
   // Subject requirements
   let missedSubjects = 0
   for (const req of course.requirements) {
@@ -51,6 +45,13 @@ export function evaluateCourse(
   }
 
   const result = aps ?? computeAps(uni, profile, requiredApsSubjects)
+
+  // Programme-specific requirements may affect which subjects count toward
+  // the APS at some institutions, so calculate the gap only after scoring.
+  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
+  if (apsShort > 0) {
+    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+  }
 
   let status: MatchStatus
   if (apsShort === 0 && missedSubjects === 0) {
