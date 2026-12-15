@@ -48,17 +48,24 @@ function chooseRequiredFirst(pool: Mark[], requiredSubjects: string[], limit: nu
   return chosen
 }
 
-function baseResult(uni: University): ApsResult {
-  return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
+function baseResult(uni: University, max = uni.max): ApsResult {
+  return { uni, total: 0, max, counted: [], excluded: [], notes: [] }
+}
+
+function apsMaximum(method: University['method']): number {
+  if (method === 'cputMathAccounting') return 80
+  if (method === 'cputBest6' || method === 'cputMathScience') return 60
+  return 0
 }
 
 /**
  * Compute the APS for one university from the learner's marks,
  * following that university's published method.
  */
-export function computeAps(uni: University, profile: LearnerProfile, requiredSubjects: string[] = []): ApsResult {
+export function computeAps(uni: University, profile: LearnerProfile, requiredSubjects: string[] = [], methodOverride?: University['method']): ApsResult {
+  const method = methodOverride ?? uni.method
   const marks = validMarks(profile)
-  const res = baseResult(uni)
+  const res = baseResult(uni, method.startsWith('cput') ? apsMaximum(method) : uni.max)
 
   if (marks.length === 0) {
     res.notes.push('Add your subject marks to see a score.')
@@ -67,7 +74,58 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
 
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
 
-  switch (uni.method) {
+  switch (method) {
+    case 'cputBest6': {
+      // CPUT Method 1: six highest raw percentages, including required subjects, excluding LO; divide by 10.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseRequiredFirst(pool, requiredSubjects, 6)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark / 10 })
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (chosen.length < 6) res.notes.push(`APS estimate incomplete: CPUT Method 1 needs six subjects; only ${chosen.length} are entered.`)
+      res.notes.push('CPUT Method 1 adds the six highest raw subject percentages, including programme-required subjects, and divides by 10. Life Orientation is excluded.')
+      return res
+    }
+
+    case 'cputMathScience': {
+      // CPUT Method 2: English + Mathematics x2 + Physical Sciences x2 + next-best subject, divided by 10.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const mathematics = pool.find((m) => m.subject === 'maths')
+      const physicalSciences = pool.find((m) => m.subject === 'physical-sciences')
+      const core = [english, mathematics, physicalSciences].filter((m): m is Mark => Boolean(m))
+      const remainder = pool.filter((m) => !core.includes(m)).sort((a, b) => b.mark - a.mark)
+      const nextBest = remainder[0]
+      const chosen = [...core, ...(nextBest ? [nextBest] : [])]
+      for (const m of chosen) {
+        const weight = m === mathematics || m === physicalSciences ? 2 : 1
+        res.counted.push({ subject: m.subject, mark: m.mark, points: (m.mark * weight) / 10 })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (!english || !mathematics || !physicalSciences || !nextBest) res.notes.push(`APS estimate incomplete: CPUT Method 2 requires English, Mathematics, Physical Sciences and one other subject; ${chosen.length} of 4 components are entered.`)
+      res.notes.push('CPUT Method 2 weights Mathematics and Physical Sciences twice, then adds English and the next-highest eligible subject; the total is divided by 10. Life Orientation is excluded.')
+      return res
+    }
+
+    case 'cputMathAccounting': {
+      // CPUT Method 3: English + Mathematics x2 + Accounting x2 + next three subjects, divided by 10.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const mathematics = pool.find((m) => m.subject === 'maths')
+      const accounting = pool.find((m) => m.subject === 'accounting')
+      const core = [english, mathematics, accounting].filter((m): m is Mark => Boolean(m))
+      const remainder = pool.filter((m) => !core.includes(m)).sort((a, b) => b.mark - a.mark)
+      const nextThree = remainder.slice(0, 3)
+      const chosen = [...core, ...nextThree]
+      for (const m of chosen) {
+        const weight = m === mathematics || m === accounting ? 2 : 1
+        res.counted.push({ subject: m.subject, mark: m.mark, points: (m.mark * weight) / 10 })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (!english || !mathematics || !accounting || nextThree.length < 3) res.notes.push(`APS estimate incomplete: CPUT Method 3 requires English, Mathematics, Accounting and three other subjects; ${chosen.length} of 6 components are entered.`)
+      res.notes.push('CPUT Method 3 weights Mathematics and Accounting twice, then adds English and the three next-highest eligible subjects; the total is divided by 10. Life Orientation is excluded.')
+      return res
+    }
+
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
@@ -154,7 +212,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       // Used only where the institution documents a six-subject formula without
       // a universal English/Maths requirement. Programme-required subjects are
       // pulled into the six when the official rules say they form part of APS.
-      const band = uni.method === 'top6Standard8' ? band8 : band7
+      const band = method === 'top6Standard8' ? band8 : band7
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const chosen = chooseRequiredFirst(pool, requiredSubjects, 6)
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
@@ -167,7 +225,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
         })
       }
       if (chosen.length < 6) res.notes.push(`Your score currently uses ${chosen.length} of the 6 subjects required for a complete APS estimate.`)
-      if (uni.method === 'top6Standard7') {
+      if (method === 'top6Standard7') {
         res.notes.push('The standard NSC 1–7 bands are used; programme-specific subject minimums are checked separately.')
       } else {
         res.notes.push('The institution uses an 8-point band: 90%+ earns 8 points. Programme-specific subject minimums are checked separately.')
@@ -230,7 +288,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation does not count here' : 'Outside the best 6' })
       }
-      if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
+      if (method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
       return res
     }
   }
