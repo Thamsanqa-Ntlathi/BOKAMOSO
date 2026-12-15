@@ -30,8 +30,9 @@ try {
   assert.equal(TVET_COLLEGE_OFFERINGS.length, 247,
     'The current college-page NC(V)/NATED catalogue must contain 247 source-linked listings across ten colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
-    offering.sourceUrl.startsWith('https://') && offering.sourceCheckedAt === '2026-12-14',
-  ), 'Every college-page course listing must carry an official source URL and review date')
+    offering.sourceUrl.startsWith('https://') &&
+    offering.sourceCheckedAt === (offering.college === 'Ekurhuleni East TVET College' ? '2026-12-15' : '2026-12-14'),
+  ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every college-page offering must reference a canonical public-college directory entry')
@@ -131,6 +132,8 @@ try {
   assert.equal(offeringsForCollege('Ekurhuleni East TVET College').length, 24,
     'Ekurhuleni East should expose twelve NC(V) and twelve NATED routes from its official courses page')
   const eec = offeringsForCollege('Ekurhuleni East TVET College')
+  assert.ok(eec.every((offering) => offering.sourceCheckedAt === '2026-12-15'),
+    'Ekurhuleni East programme rows must record the 15 December 2026 official-page recheck')
   assert.equal(eec.filter((offering) => offering.system === 'NC(V)').length, 12,
     'Ekurhuleni East current courses page lists twelve NC(V) programme families')
   assert.equal(eec.filter((offering) => offering.system === 'NATED / Report 191').length, 12,
