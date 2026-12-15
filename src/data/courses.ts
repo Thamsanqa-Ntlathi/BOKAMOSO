@@ -5827,7 +5827,6 @@ COURSES.push(
     careers: ['Mechanical engineering technologist', 'Mechanical design technician', 'Maintenance technologist'],
     note: 'The 2027 CAO Handbook lists a four-year ECP route. Mechanical Technology Level 4 is recommended rather than compulsory; no numeric minimum points total is printed.',
   },
-  ,
   {
     id: 'mut-diploma-accounting',
     uni: 'mut',
