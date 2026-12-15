@@ -50,6 +50,7 @@ const requiredMethods = {
   wsu: { method: 'wsu', max: 48 },
   ru: { method: 'rhodes', max: 60 },
   univen: { method: 'univen', max: 70 },
+  dut: { method: 'dut', max: 42 },
 }
 for (const [id, expected] of Object.entries(requiredMethods)) {
   const record = universityBlocks.find((block) => block.id === id)

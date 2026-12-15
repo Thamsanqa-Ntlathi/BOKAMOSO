@@ -468,6 +468,23 @@ export function computeAps(
       return res
     }
 
+    case 'dut': {
+      // DUT 2027 Study Opportunities, printed page 1 / PDF page 7:
+      // sum the NSC achievement levels for the six highest 20-credit subjects.
+      // Life Orientation is excluded; course prerequisites are evaluated separately.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = pool.slice(0, 6)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length === 6
+      if (!res.complete) res.notes.push(`A complete DUT estimate needs six eligible 20-credit NSC subjects; ${chosen.length} entered.`)
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from the DUT APS' : 'Outside the six highest eligible NSC subjects' })
+      }
+      res.notes.push('DUT 2027 general NSC score: add the achievement levels of the six highest 20-credit NSC subjects. Life Orientation is excluded. Programme-specific subject minimums, language limits, tests and selection rules must be checked separately; meeting minimums does not guarantee admission.')
+      return res
+    }
+
     case 'standard7':
     case 'standard8': {
       const band = uni.method === 'standard8' ? band8 : band7

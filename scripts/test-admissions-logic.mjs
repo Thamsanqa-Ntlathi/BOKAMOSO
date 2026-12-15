@@ -69,6 +69,7 @@ same(apsDisplayDecimals('univen'), 1, 'UNIVEN decimal APS remains visible in the
 same(apsDisplayDecimals('cput'), 1, 'CPUT raw-percentage APS displays one decimal place')
 same(apsDisplayDecimals('rhodes'), 1, 'Rhodes decimal APS remains visible in the results UI')
 same(apsDisplayDecimals('maties'), 1, 'Stellenbosch decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('dut'), 0, 'DUT integer-based APS is displayed without unnecessary decimals')
 same(apsDisplayDecimals('ufs'), 0, 'Integer-based UFS AP is displayed without unnecessary decimals')
 same(apsDisplayDecimals('pending'), 0, 'Pending score precision is irrelevant and remains integer default')
 
@@ -695,6 +696,37 @@ same(cut.method, 'pending', 'CUT remains unscored until its academic-subject bas
 check(cut.methodNote.includes('30–39% = 2 points'), 'CUT pending card reports the current official lower NSC points band')
 check(cut.methodNote.includes('Life Orientation contributes at most 1 point'), 'CUT pending card reports the official LO cap')
 check(cut.methodNote.includes('does not state the academic-subject selection basket'), 'CUT pending card explains why no total is calculated')
+
+const dut = UNIVERSITIES.find((institution) => institution.id === 'dut')
+check(Boolean(dut), 'DUT remains present in the 26-university directory')
+same(dut.method, 'dut', 'DUT uses its verified 2027 six-best-subject method')
+same(dut.max, 42, 'DUT general NSC APS maximum is 42 points')
+const dutResult = computeAps(dut, profile({
+  'english-fal': 35,
+  maths: 32,
+  'physical-sciences': 95,
+  'life-sciences': 90,
+  geography: 85,
+  accounting: 80,
+  'business-studies': 75,
+  history: 70,
+  'life-orientation': 100,
+}))
+same(dutResult.total, 40, 'DUT adds the six highest NSC achievement levels and excludes LO')
+same(dutResult.complete, true, 'DUT score is complete when six eligible NSC subjects are present')
+check(!dutResult.counted.some((item) => item.subject === 'life-orientation'), 'DUT never counts Life Orientation')
+check(!dutResult.counted.some((item) => item.subject === 'english-fal'), 'DUT generic APS does not force English into the top-six basket')
+check(!dutResult.counted.some((item) => item.subject === 'maths'), 'DUT generic APS does not force Mathematics into the top-six basket')
+check(dutResult.notes.some((note) => note.includes('Programme-specific subject minimums')), 'DUT score warns that course requirements and selection are separate')
+const dutIncomplete = computeAps(dut, profile({
+  'english-fal': 65,
+  maths: 60,
+  'physical-sciences': 70,
+  'life-sciences': 75,
+  geography: 55,
+  'life-orientation': 100,
+}))
+same(dutIncomplete.complete, false, 'DUT does not label fewer than six eligible subjects as a complete APS')
 
 const ufh = UNIVERSITIES.find((institution) => institution.id === 'ufh')
 check(Boolean(ufh), 'UFH remains present in the 26-university directory')
