@@ -138,10 +138,15 @@ export function computeAps(
       const categoryTwoPool = sortedByMark.filter(
         (m) => !isLO(m.subject) && !isAP(m.subject) && !chosen.includes(m),
       )
+      const occurrences = new Map<string, number>()
       for (const [index, group] of requiredSubjectGroups.entries()) {
-        // If a programme rule is already satisfied by a Category 1 language, it
-        // does not need to consume a second Category 2 subject slot.
-        if (chosen.some((m) => group.includes(m.subject))) continue
+        const groupKey = [...group].sort().join('|')
+        const occurrence = (occurrences.get(groupKey) ?? 0) + 1
+        occurrences.set(groupKey, occurrence)
+        // A subject already in Category 1 can satisfy the first matching
+        // programme group. Repeated broad groups require distinct subjects.
+        const alreadyCounted = chosen.filter((m) => group.includes(m.subject)).length
+        if (alreadyCounted >= occurrence) continue
         const required = categoryTwoPool
           .filter((m) => group.includes(m.subject) && !chosen.includes(m))
           .sort((a, b) => b.mark - a.mark)[0]
