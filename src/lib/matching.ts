@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { band7, band8, bestIn, computeAps } from './aps'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -45,6 +45,48 @@ export function evaluateCourse(
       missedSubjects += 1
       if (selected.minimum - selected.best.mark <= 10) closeSubjectGap = true
       gaps.push(`${subjectLabel(selected.subject)}: ${selected.best.mark}% vs ${selected.minimum}% needed`)
+    }
+  }
+
+  for (const extra of course.additionalSubjectRequirements ?? []) {
+    const remaining = profile.subjects
+      .filter((row) =>
+        typeof row.mark === 'number' &&
+        row.subject !== 'life-orientation' &&
+        !row.subject.startsWith('ap-') &&
+        !requiredApsSubjects.includes(row.subject),
+      )
+      .map((row) => ({ subject: row.subject, mark: row.mark as number }))
+      .sort((a, b) => b.mark - a.mark)
+    const selected = remaining.slice(0, extra.count)
+    for (const item of selected) {
+      if (!requiredApsSubjects.includes(item.subject)) requiredApsSubjects.push(item.subject)
+    }
+
+    if (selected.length < extra.count) {
+      missedSubjects += 1
+      missingSubjectInput = true
+      gaps.push(`${extra.label}: enter ${extra.count} additional recognised subject${extra.count === 1 ? '' : 's'}.`)
+      continue
+    }
+
+    if (extra.min !== undefined) {
+      const belowMinimum = selected.filter((item) => item.mark < extra.min!)
+      if (belowMinimum.length > 0) {
+        missedSubjects += 1
+        const closest = belowMinimum[0]
+        if (extra.min - closest.mark <= 10) closeSubjectGap = true
+        gaps.push(`${extra.label}: highest available mark is ${closest.mark}% vs ${extra.min}% needed.`)
+      }
+    }
+
+    if (extra.minTotalPoints !== undefined) {
+      const band = uni.method === 'top6Standard8' || uni.method === 'wsu' ? band8 : band7
+      const totalPoints = selected.reduce((sum, item) => sum + band(item.mark), 0)
+      if (totalPoints < extra.minTotalPoints) {
+        missedSubjects += 1
+        gaps.push(`${extra.label}: combined score is ${totalPoints} points vs ${extra.minTotalPoints} needed.`)
+      }
     }
   }
 
