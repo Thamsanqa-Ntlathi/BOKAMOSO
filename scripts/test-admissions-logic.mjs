@@ -685,6 +685,17 @@ check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Four academic sub
 check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH fifth non-English subject meets the level-2 gate')
 
 check(ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Incomplete APS estimate')), 'UFH remains provisional because the common APS method is still pending')
+const ufhEnglishCannotReplaceFourSubjects = evaluateCourse(ufhCourse, ufh, profile({
+  'english-hl': 100,
+  maths: 52,
+  'physical-sciences': 51,
+  'life-sciences': 50,
+  geography: 25,
+  accounting: 25,
+  'life-orientation': 50,
+}))
+check(ufhEnglishCannotReplaceFourSubjects.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH does not allow a high English mark to replace one of the four additional level-4 subjects')
+check(ufhEnglishCannotReplaceFourSubjects.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH does not allow a high English mark to replace the additional level-2 subject')
 const ufhMissesGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
   'english-hl': 45,
   maths: 52,

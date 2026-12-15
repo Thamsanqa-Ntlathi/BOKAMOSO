@@ -280,7 +280,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Alice',
     province: 'Eastern Cape',
     method: 'pending',
-    methodNote: 'UFH 2027 general Bachelor entry requires English at level 4, four subjects at level 4, one subject at level 2 and Life Orientation at level 4. Faculty and programme rules can be higher. The 2027 guide confirms that LO is capped at level 4 for Management & Commerce degrees, but does not establish one common score-conversion and subject-selection method across all faculties; no institutional score is guessed.',
+    methodNote: 'UFH 2027 general Bachelor entry requires English at level 4 separately, four additional subjects at level 4, one subject at level 2 and Life Orientation at level 4. Faculty and programme rules can be higher. The 2027 guide confirms that LO is capped at level 4 for Management & Commerce degrees, but does not establish one common score-conversion and subject-selection method across all faculties; no institutional score is guessed.',
     scaleLabel: 'official method pending',
     max: 0,
     generalRequirements: [
