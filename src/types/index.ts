@@ -34,9 +34,9 @@ export interface University {
   /** General non-programme admission gates that apply across this institution. */
   generalRequirements?: SubjectRequirement[]
   /** Minimum number of distinct academic subjects at or above a percentage threshold. */
-  minimumSubjectsAtLevel?: { count: number; min: number; label: string; anyOf?: string[] }
+  minimumSubjectsAtLevel?: { count: number; min: number; label: string; anyOf?: string[]; excludeAnyOf?: string[] }
   /** Additional distinct academic-subject count at a lower threshold, where an institution publishes a tiered entry pattern. */
-  additionalMinimumSubjectsAtLevel?: { count: number; min: number; label: string; anyOf?: string[] }
+  additionalMinimumSubjectsAtLevel?: { count: number; min: number; label: string; anyOf?: string[]; excludeAnyOf?: string[] }
   website: string
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
