@@ -3485,6 +3485,70 @@ COURSES.push(
     note: '2027 mainstream Mathematics route; the Technical Mathematics route has a higher APS minimum and is not represented by this entry.'
   },
 
+  {
+    id: 'cput-bachelor-nursing',
+    uni: 'cput',
+    name: 'Bachelor of Nursing',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 30,
+    requirements: [eng(50)],
+    oneOfRequirements: [
+      { anyOf: ['maths'], min: 50, label: 'Mathematics' },
+      { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy' },
+    ],
+    alternativeRequirementGroups: [[
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences (alternative to Life Sciences)' },
+    ]],
+    apsSubjectGroups: [ENGLISH, ['maths', 'maths-lit'], ['life-sciences', 'physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Professional nurse', 'Community health nurse', 'Clinical nurse specialist', 'Nurse educator'],
+    note: '2027 mainstream route: APS 30; English level 4; Mathematics level 4 or Mathematical Literacy level 5; Life Sciences level 4 or Physical Sciences level 4. Selected applicants are invited to an online interview. Extended route not represented here.'
+  },
+  {
+    id: 'cput-bsc-diagnostic-radiography',
+    uni: 'cput',
+    name: 'BSc in Diagnostic Radiography',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50)],
+    alternativeRequirementGroups: [[
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences (alternative to Life Sciences)' },
+    ]],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences', 'physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Diagnostic radiographer', 'Medical imaging technologist', 'Radiology practitioner'],
+    note: '2027 mainstream route: APS 30; English, Mathematics and Life Sciences at level 4, with Physical Sciences level 4 accepted as an alternative to Life Sciences. Selected applicants complete an online digital health screening questionnaire.'
+  },
+  {
+    id: 'cput-bhsc-medical-laboratory-sciences',
+    uni: 'cput',
+    name: 'BHSc in Medical Laboratory Sciences',
+    faculty: 'Health & Wellness Sciences',
+    minAps: 38,
+    requirements: [
+      eng(50),
+      pureMaths(50),
+      lifeSci(60),
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+    ],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences'], ['physical-sciences']],
+    cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
+    careers: ['Medical laboratory scientist', 'Clinical laboratory technologist', 'Biomedical laboratory researcher'],
+    note: '2027 mainstream route: APS 38; English level 4, Mathematics level 4, Life Sciences level 5 and Physical Sciences level 4. The extended route has a lower APS range and different subject thresholds and is not represented here.'
+  },
+
+
 
 )
 
