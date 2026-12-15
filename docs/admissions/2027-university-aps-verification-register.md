@@ -27,18 +27,19 @@ Official source: [VUT — 2027 Undergraduate Minimum Admission Requirements (PDF
 
 ### Central University of Technology, Free State (CUT)
 
-**2027 scoring status: pending — the current public admissions pages establish the point bands and general thresholds, but the precise subject-selection basket still needs confirmation against a 2027 academic source.**
+**2027 scoring status: pending — the latest official Admission Points page clarifies the NSC points bands and several general rules, but it still does not publish the academic-subject selection basket.**
 
 Evidence checked on 15 December 2026:
 
-- The current official **Admission Points** page publishes an NSC scale of 2 points for 30–39%, rising to 8 for 90–100%; Life Orientation contributes at most 1 point; the general admission benchmark is 27 points; and English at 50% is generally expected. It also describes applicants scoring 22–26 as potentially subject to a selection/potential assessment, subject to programme vacancies, and says programme-specific subject minimums apply.
-- The current official **Course Calculator** lists 45 programmes and displays programme-specific point thresholds. It confirms that programme matching is not determined by the general 27-point benchmark alone.
-- CUT's official **2026 Calendar** explicitly describes the NSC calculation as the best six subjects plus the separate Life Orientation point. This is useful corroborating evidence, but it is not sufficient by itself to certify that the same subject-selection basket is the definitive 2027 rule.
+- CUT's official Admission Points page says the page was uploaded on 30 October 2026. It publishes the NSC scale: 30–39% = 2 points, 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7, and 90–100% = 8.
+- The same page states that Life Orientation contributes to the final score but is capped at 1 point; the general admission benchmark is 27; English at 50% is generally expected; and applicants scoring 22–26 may be subject to selection/potential assessment depending on vacancies. Programme-specific requirements may be higher.
+- The official Course Calculator lists programme-level thresholds. These should be treated as course-specific gates, not as evidence of a universal subject basket.
+- CUT's 2026 Calendar describes a best-six-plus-separate-LO calculation, but this remains prior-year evidence. The latest Admission Points page does not explicitly confirm the best-six basket for 2027.
 
-**Implementation decision:** keep CUT marked `pending`. Do not treat the 2026 Calendar as proof of the 2027 basket, and do not infer that every programme shares one set of subject prerequisites. Before enabling CUT, verify the six-subject basket in a current 2027 prospectus/calendar or obtain clear confirmation from CUT's admissions office; then transcribe each course's own prerequisites and minimum points. This avoids presenting an apparently precise score that could be wrong.
+**Implementation decision:** keep CUT marked `pending`. The published scale is now documented for verification, but enabling an automated total without a confirmed 2027 subject basket could mislead applicants. Do not infer the basket from the 2026 Calendar; verify it against a current 2027 academic source or admissions confirmation, then encode each programme's own prerequisites and selection conditions.
 
 Official sources:
-- [CUT — Admission Points](https://www.cut.ac.za/admission-points-ap)
+- [CUT — Admission Points](https://www.cut.ac.za/admission-points-ap) (uploaded 30 October 2026)
 - [CUT — Course Calculator](https://www.cut.ac.za/Course-calculator)
 - [CUT — Academic and Institutional Calendars](https://www.cut.ac.za/calendar/) (2026 Calendar currently published)
 
