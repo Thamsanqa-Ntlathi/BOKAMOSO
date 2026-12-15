@@ -5239,7 +5239,7 @@ const UFH_EDU_SCIENCE_OTHER = SUBJECTS.map((subject) => subject.key).filter((key
 )
 const UFH_EDU_SOCIAL_OTHER = SUBJECTS.map((subject) => subject.key).filter((key) =>
   !ENGLISH.includes(key) &&
-  !['isixhosa-hl', 'isixhosa-fal', 'afrikaans-hl', 'afrikaans-fal', 'history', 'geography', 'life-orientation'].includes(key) &&
+  !['isixhosa-hl', 'isixhosa-fal', 'afrikaans-hl', 'afrikaans-fal', 'maths', 'maths-lit', 'tech-maths', 'history', 'geography', 'life-orientation'].includes(key) &&
   !key.startsWith('ap-')
 )
 const UFH_EDU_ISIXHOSA_OR_AFRIKAANS = [
