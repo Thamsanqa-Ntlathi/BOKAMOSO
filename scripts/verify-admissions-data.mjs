@@ -76,7 +76,7 @@ for (const language of languages) {
 assert(aps.includes("otherAt50 >= 4 && otherAt30 >= 5"), 'Bachelor pass estimate must check four 50% subjects and the additional 30% subject')
 assert(results.includes('Department of Basic Education · NSC pass requirements'), 'NSC pass banner should link to the official DBE source')
 assert(readme.includes('APS calculators with current-source records are active for 15 universities') && readme.includes('169 indicative programme records'), 'README coverage totals are stale')
-assert(verification.includes('| APS methods active | 15 |') && verification.includes('| Programme records in the catalogue | 160 |'), 'Verification register coverage totals are stale')
+assert(verification.includes('| APS methods active | 15 |') && verification.includes('| Programme records in the catalogue | 169 |'), 'Verification register coverage totals are stale')
 
 console.log([
   'Admissions data checks passed.',
