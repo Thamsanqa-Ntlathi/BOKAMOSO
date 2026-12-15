@@ -65,6 +65,8 @@ export interface Course {
   pathway?: boolean
   /** Some universities use different APS formulas for different programmes. */
   apsMethodOverride?: ApsMethod
+  /** Additional admission checks that the app cannot reliably automate. */
+  manualVerificationRequired?: string[]
   /** Official institution source for this qualification's listed requirements. */
   sourceUrl?: string
   sourceYear?: string
@@ -86,7 +88,7 @@ export interface ApsResult {
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
 
 export interface CourseMatch {
   course: Course
