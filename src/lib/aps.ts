@@ -171,11 +171,9 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
       if (english) chosen.push(english)
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
+      const remainingRequired = requiredSubjects.filter((subject) => !chosen.some((m) => m.subject === subject))
+      const remainingPool = pool.filter((m) => !chosen.includes(m))
+      chosen.push(...chooseRequiredFirst(remainingPool, remainingRequired, 6 - chosen.length))
       for (const m of chosen) {
         const pts = m.mark >= 40 ? m.mark : 0
         res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
@@ -187,7 +185,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       }
       res.total = res.counted.reduce((s, c) => s + c.points, 0)
       if (!english) res.notes.push('UCT requires English — add your English mark.')
-      res.notes.push('At UCT every percentage point counts; some faculties double-count Maths & Physical Sciences or add NBTs.')
+      res.notes.push('UCT counts English and any programme-required subjects among the six APS subjects. Some faculties also apply faculty points, weighting or NBT requirements.')
       return res
     }
 
@@ -222,7 +220,9 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     case 'maties': {
       // Best language + 5 best other 20-credit subjects, excluding LO. Result = average %.
       const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.filter((m) => LANGUAGES.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const language = noLO
+        .filter((m) => isEnglish(m.subject) || m.subject === 'afrikaans-hl' || m.subject === 'afrikaans-fal')
+        .sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
       if (language) chosen.push(language)
       for (const m of noLO) {
@@ -233,7 +233,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
       const sum = chosen.reduce((s, c) => s + c.mark, 0)
       res.total = chosen.length ? Math.round((sum / chosen.length) * 10) / 10 : 0
-      if (!language) res.notes.push('Stellenbosch requires your best language mark (English or Afrikaans HL).')
+      if (!language) res.notes.push('Stellenbosch requires the better of English or Afrikaans (Home or First Additional Language) as its language-of-learning mark.')
       res.notes.push('Stellenbosch uses your average percentage — there are no band boundaries, so steady improvement everywhere pays.')
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at Stellenbosch' : 'Outside the best 6' })
