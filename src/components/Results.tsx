@@ -197,6 +197,15 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               ? ` You meet the indicative minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
               : ' Course requirements remain separate from the national pass level — check the routes below.'}
           </p>
+          <a
+            href="https://www.education.gov.za/Portals/0/Documents/Reports/2025%20DG%20Technical%20Briefing%20NSC.pdf?ver=2026-01-12-191524-000#page=44"
+            target="_blank"
+            rel="noreferrer"
+            className="basis-full text-xs font-semibold underline underline-offset-4"
+            style={{ color: 'var(--ok-indigo)' }}
+          >
+            Department of Basic Education · NSC pass requirements (page 44) →
+          </a>
         </div>
 
         {/* APS cards */}
