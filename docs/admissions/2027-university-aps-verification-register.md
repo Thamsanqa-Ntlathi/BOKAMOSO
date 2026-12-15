@@ -1,6 +1,6 @@
 # 2027 university APS verification — outstanding institutions
 
-Checked: 14 December 2026  
+Checked: 15 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
 ## Completed in this change: University of South Africa (UNISA)
@@ -140,18 +140,27 @@ Sources (official SMU pages checked 15 December 2026; page year is stated where 
 - Science and Technology programme list: https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/
 
 ### Sol Plaatje University (SPU)
-**Status: pending — the latest located undergraduate scoring guide is for 2026, not the 2027 intake.**
+**Status: pending — the latest official undergraduate prospectus located remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 15 December 2026.**
 
-The current official application page states that undergraduate and postgraduate applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed as at this register's 14 December 2026 review. The university's prospectus page still links the latest located undergraduate guide as the **2026 Undergraduate Prospectus**; the page does not provide a confirmed 2027 undergraduate prospectus.
+The official application page states that applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed as at this review. SPU's official undergraduate prospectus index links the latest undergraduate prospectus, and the linked official PDF is explicitly titled **2026 Undergraduate Prospectus**. The official page does not identify a university-hosted 2027 undergraduate prospectus.
 
-The 2026 prospectus publishes a distinctive weighted system: an eight-point NSC conversion (90–100% = 8, 80–89% = 7, descending to 0–29% = 1), additional points for Mathematics and the Home Language, and a separate Life Orientation points column. This is not a plain six-best-subject APS. It must not be carried forward to 2027 without a current source confirming the same subject slots, bonus rules, and programme-specific exceptions.
+The 2026 prospectus does publish a weighted points table:
+- NSC score: 90–100% = 8; 80–89% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
+- The same table has a separate additional-points column headed **Mathematics and Language (HL)**: +2 for 60–100%, +1 for 40–59%, and 0 below 40%.
+- Life Orientation has its own separate points column: 4 at 90–100%, 3 at 80–89%, 2 at 70–79%, 1 at 60–69%, and 0 below 60%.
+- The prospectus states English Home Language at NSC Level 4 or English First Additional Language at Level 5 as the language minimum, and says the language bonus applies to any official Home Language.
 
-**Implementation decision:** keep SPU pending. The 2026 conversion is retained as historical research only; no 2027 score is calculated and no live application availability is implied.
+This evidence is not enough to configure a reusable calculator for 2027. The official 2026 table is historical for the 2027 intake; the published table does not, by itself, fully define the number and selection of subjects to sum, the treatment/cap of the additional points, or all programme-specific exceptions. The PDF was checked for an explicit “six best” / “best six” rule and none was found in the prospectus text. Programme minima from the 2026 PDF (for example, BSc APS 30 and Higher Certificate in Court Interpreting APS 25) are not promoted as verified 2027 thresholds.
 
-Sources (official SPU pages, reviewed 14 December 2026):
-- 2027 application page and deadline: https://www.spu.ac.za/index.php/how-to-apply/
-- Prospectus index showing the latest undergraduate prospectus as 2026: https://www.spu.ac.za/index.php/prospectus-2026/
-- 2026 Undergraduate Prospectus, admission scoring table: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
+An indexed copy described as a 2027 SPU prospectus is hosted on a third-party site rather than the official SPU domain or the official prospectus index. It is not used as evidence to activate a calculator. The official application page confirms the 2027 cycle dates, not that the 2026 scoring table is unchanged for 2027.
+
+**Implementation decision:** keep SPU pending, with maximum 0 and no calculated learner score. Do not copy the 2026 score table into a 2027 method or infer subject-selection and weighting rules from programme APS thresholds. Recheck when SPU publishes a verifiable 2027 prospectus or a complete official admissions calculator specification.
+
+Sources (official SPU pages; reviewed 15 December 2026):
+- 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
+- Official prospectus index (latest undergraduate prospectus link): https://www.spu.ac.za/index.php/prospectus-2026/
+- Official 2026 Undergraduate Prospectus, admission scoring table (PDF page 2): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
+- Official SPU admission-requirements page (currently labels the requirements as 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
 
 ### University of Zululand (UNIZULU)
 **Status: pending — additional 2026 evidence confirms faculty-level APS differences; no unified 2027 calculator can be safely inferred.**

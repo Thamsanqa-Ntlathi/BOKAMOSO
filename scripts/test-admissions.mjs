@@ -29,6 +29,39 @@ try {
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
 
+  // Safety invariant: institutions with unresolved official APS methods must never
+  // turn high learner marks into a provisional score or eligibility outcome.
+  const expectedPendingUniversityIds = ['dut', 'mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
+  const pendingUniversities = Object.values(UNIVERSITY_MAP).filter((university) => university.method === 'pending')
+  assert.deepEqual(
+    pendingUniversities.map((university) => university.id).sort(),
+    expectedPendingUniversityIds,
+    'All seven institutions with unresolved official methods must remain explicitly pending',
+  )
+  const highMarksPendingProfile = profile([
+    ['english-fal', 96], ['sepedi-hl', 96], ['maths', 96], ['maths-lit', 96],
+    ['tech-maths', 96], ['physical-sciences', 96], ['life-sciences', 96],
+    ['agricultural-sciences', 96], ['accounting', 96], ['geography', 96],
+    ['business-studies', 96], ['economics', 96], ['it', 96], ['life-orientation', 96],
+  ])
+  for (const university of pendingUniversities) {
+    const pendingScore = computeAps(university, highMarksPendingProfile)
+    assert.equal(pendingScore.total, 0, `${university.short} must not calculate a score while its method is pending`)
+    assert.equal(pendingScore.max, 0, `${university.short} must not advertise a provisional score maximum`)
+    assert.equal(pendingScore.counted.length, 0, `${university.short} must not silently count learner subjects`)
+    assert.ok(pendingScore.notes.some((note) => note.includes('has not yet been verified')),
+      `${university.short} must explain why its score is unavailable`)
+
+    const pendingCourses = COURSES.filter((course) => course.uni === university.id)
+    assert.ok(pendingCourses.every((course) => {
+      const match = evaluateCourse(course, university, highMarksPendingProfile)
+      return match.status === 'review' &&
+        match.aps.total === 0 &&
+        match.apsShort === 0 &&
+        match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated'))
+    }), `${university.short} programme leads must remain review-only even with high marks`)
+  }
+
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
