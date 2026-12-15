@@ -137,7 +137,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Bloemfontein',
     province: 'Free State',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote: 'CUT’s official Admission Points page (uploaded 30 October 2026) publishes the NSC scale: 30–39% = 2 points, rising to 8 for 90–100%; Life Orientation contributes at most 1 point; the general benchmark is 27 points; English at 50% is generally expected; and applicants on 22–26 may face selection assessment. The page does not state the academic-subject selection basket, so the exact total cannot yet be calculated reliably. Programme-specific subject gates and thresholds still apply; no guessed score is shown.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.cut.ac.za',
