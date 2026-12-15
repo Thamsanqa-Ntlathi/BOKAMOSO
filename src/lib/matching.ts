@@ -95,9 +95,13 @@ export function evaluateCourse(
 
   // Programme-specific requirements may affect which subjects count toward
   // the APS at some institutions, so calculate the gap only after scoring.
-  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
+  const apsRequired =
+    requiredApsSubjects
+      .map((subject) => course.minApsBySubject?.[subject])
+      .find((minimum): minimum is number => minimum !== undefined) ?? course.minAps
+  const apsShort = Math.max(0, Math.ceil(apsRequired - result.total))
   if (apsShort > 0) {
-    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+    gaps.push(`${uni.short} APS ${result.total} vs ${apsRequired} needed (${apsShort} points short)`)
   }
 
   const scoreIncomplete =
@@ -118,7 +122,7 @@ export function evaluateCourse(
     status = 'miss'
   }
 
-  return { course, aps: result, status, gaps, apsShort }
+  return { course, aps: result, status, gaps, apsShort, apsRequired }
 }
 
 /** All matches for one university, best first: qualify → close → miss */
