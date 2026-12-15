@@ -50,7 +50,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'Minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Academic minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
@@ -178,7 +178,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: pass.type === "Bachelor's Degree access" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
