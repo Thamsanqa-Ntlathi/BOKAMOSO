@@ -72,6 +72,18 @@ for (const [id, expected] of Object.entries(requiredMethods)) {
   assert(record.body.includes('website:'), `${id} has no official university website`)
 }
 
+const generatedUnivenBachelorRoutes = (coursesText.match(/\\bunivenBachelor\\(/g) ?? []).length
+const generatedUnivenDiplomaRoutes = (coursesText.match(/\\bunivenDiploma\\(/g) ?? []).length
+courseCounts.set(
+  'univen',
+  (courseCounts.get('univen') ?? 0) + generatedUnivenBachelorRoutes + generatedUnivenDiplomaRoutes,
+)
+
+const sharedUnivenSource = coursesText.match(/const UNIVEN_2027_PROSPECTUS\\s*=\\s*'(https?:[^']+)'/)?.[1]
+assert(
+  sharedUnivenSource === 'https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf',
+  'UNIVEN shared source constant must point to the official 2027 prospectus',
+)
 const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4, univen: 48 }
 for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   const actual = courseCounts.get(id) ?? 0
@@ -84,9 +96,9 @@ assert(
   'WSU shared source constant must point to the official 2027 admission brochure',
 )
 
-for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa|wsu)'/.test(body))) {
+for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa|wsu|univen)'/.test(body))) {
   const literalSource = course.body.match(/sourceUrl: '(https?:[^']+)'/)?.[1]
-  const sharedSource = /sourceUrl: WSU_2027_PROSPECTUS/.test(course.body) ? sharedWsuSource : undefined
+  const sharedSource = /sourceUrl: WSU_2027_PROSPECTUS/.test(course.body) ? sharedWsuSource : /sourceUrl: UNIVEN_2027_PROSPECTUS/.test(course.body) ? sharedUnivenSource : undefined
   assert(Boolean(literalSource || sharedSource), `${course.id} has no direct official source URL`)
 }
 
