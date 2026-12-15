@@ -120,6 +120,34 @@ export function computeAps(
       return res
     }
 
+    case 'univen': {
+      // UNIVEN 2027: seven highest eligible subjects; LO and marks below 40%
+      // are excluded. Each eligible percentage contributes percentage / 10,
+      // preserving one decimal place (e.g. 65% = 6.5 points).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const chosen = pool.slice(0, 7)
+      for (const m of chosen) {
+        const points = Math.round((m.mark / 10) * 10) / 10
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      res.complete = chosen.length === 7
+      if (chosen.length < 7) {
+        res.notes.push(`Only ${chosen.length} eligible subjects are entered; UNIVEN needs seven eligible NSC subjects for a complete APS estimate.`)
+      }
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+        const reason = isLO(m.subject)
+          ? 'Life Orientation is excluded from UNIVEN APS'
+          : m.mark < 40
+            ? 'UNIVEN excludes subjects below 40%'
+            : 'Outside the seven highest eligible subjects'
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason })
+      }
+      res.notes.push('UNIVEN 2027 uses the seven highest eligible NSC subjects, excludes Life Orientation and marks below 40%, and converts each counted percentage to points by dividing by 10.')
+      res.notes.push('The general bachelor minimum is 26 points plus four recognised subjects at 50% or higher; programme-specific subject rules and selection still apply.')
+      return res
+    }
+
     case 'rhodes': {
       // Rhodes: the six best eligible NSC subjects, including English and
       // programme-prescribed subjects. A percentage is converted to points
