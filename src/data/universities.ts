@@ -230,7 +230,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Pretoria',
     province: 'Gauteng',
     method: 'tut',
-    methodNote: 'TUT excludes Life Orientation and any subject at NSC achievement level 1. The six highest remaining academic subjects are scored on the NSC level scale (level 2 = 2 points through level 7 = 7 points), for a maximum of 42. Each programme also has its own compulsory subject levels and minimum APS.',
+    methodNote: 'TUT excludes Life Orientation and any subject at NSC achievement level 1. Bokamoso currently adds the six highest remaining academic subject levels (level 2 = 2 points through level 7 = 7 points), for a maximum of 42. TUT’s 2027 guide confirms the exclusions and minimum six-subject requirement but does not spell out the selection rule for applicants with more than six eligible subjects; confirm that edge case with TUT.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.tut.ac.za',
