@@ -25,6 +25,7 @@ The app uses React, TypeScript and Vite.
 ```bash
 npm install
 npm run dev
+node scripts/verify-admissions-data.mjs
 npm run build
 npm run lint
 ```
