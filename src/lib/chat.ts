@@ -1,5 +1,6 @@
 import type { ChatMessage, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
+import { coursesFor } from '@/data/courses'
 import { allMatches, findAlternatives } from './matching'
 
 interface ChatContext {
@@ -25,6 +26,13 @@ function uniMentioned(input: string): University | undefined {
     nwu: 'nwu', 'north-west': 'nwu', 'north west': 'nwu', 'potchefstroom': 'nwu',
     uwc: 'uwc', 'western cape': 'uwc',
     stellenbosch: 'maties', 'maties': 'maties', 'sun ': 'maties',
+    cput: 'cput', 'cape peninsula': 'cput',
+    tut: 'tut', 'tshwane university of technology': 'tut',
+    ul: 'ul', 'university of limpopo': 'ul',
+    unisa: 'unisa', 'south africa university': 'unisa',
+    ufs: 'ufs', 'free state university': 'ufs',
+    vut: 'vut', 'vaal university': 'vut',
+    wsu: 'wsu', 'walter sisulu': 'wsu',
   }
   for (const [alias, id] of Object.entries(aliases)) {
     if (input.includes(alias)) return UNIVERSITY_MAP[id]
@@ -36,8 +44,12 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   const matches = allMatches(ctx.profile, ctx.selectedUnis)
   if (matches.length === 0) {
     const pending = ctx.selectedUnis.filter((u) => u.method === 'pending')
-    if (pending.length) {
-      return `I cannot safely confirm course eligibility for ${pending.map((u) => u.short).join(', ')} yet because their current APS and course rules have not been verified in this app. That does not mean you do not qualify. Open the official prospectus and check the exact programme requirements. I can still calculate your score for institutions whose method is currently configured.`
+    const noCatalogue = ctx.selectedUnis.filter((u) => u.method !== 'pending' && coursesFor(u.id).length === 0)
+    const notes: string[] = []
+    if (pending.length) notes.push(`APS and course matching are not enabled yet for ${pending.map((u) => u.short).join(', ')}.`)
+    if (noCatalogue.length) notes.push(`A general APS can be calculated for ${noCatalogue.map((u) => u.short).join(', ')}, but its qualification catalogue has not yet been added.`)
+    if (notes.length) {
+      return `I cannot confirm course eligibility for every selected institution yet. ${notes.join(' ')} This does not mean you do not qualify. Check each institution's latest official prospectus; I can still explain the APS methods and match courses from catalogues currently in Bokamoso.`
     }
     return (
       'Based on the course requirements currently in the app, I could not find a programme where all listed minimums are met. This is not a rejection or a final admission decision. Let’s check the exact subject gaps and compare other routes. Ask me "what are my alternatives" or "how do I improve my APS".'
@@ -45,8 +57,13 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   }
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
-    const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    const flag = m.status === 'qualify' ? '✓' : m.status === 'review' ? '!' : '~'
+    const status = m.status === 'qualify'
+      ? 'recorded minimums met'
+      : m.status === 'review'
+        ? 'check extra admission conditions'
+        : 'within reach'
+    return `${flag} ${m.course.name} — ${uni.short} (${status}; APS ${m.aps.total}/${m.aps.max}, needs ${m.apsRequired})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
@@ -70,6 +87,20 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
       case 'maties':
         return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+      case 'top6Standard7':
+        return `${uni.short} uses six recognised academic subjects on the standard 1–7 NSC scale, with Life Orientation excluded. A course may require specific subjects to be included in those six; check the course card as well as the total.`
+      case 'top6Standard8':
+        return `${uni.short} uses six recognised subjects on an 8-point scale, with 90%+ earning 8 points and Life Orientation excluded. Programme-required subjects can affect which six are counted.`
+      case 'wsu':
+        return 'WSU counts English plus one other language, then four remaining subjects. Programme-required subjects must be in that second group. Add both language results before relying on the total.'
+      case 'ufs':
+        return 'UFS counts six academic subjects; a result below 30% earns no points. Life Orientation can add one point from 60%. The qualification still has its own subject requirements.'
+      case 'tut':
+        return 'TUT excludes Life Orientation and NSC Level 1 results from its AP calculation. Bokamoso currently uses the six highest remaining subject levels, but TUT’s 2027 guide does not spell out that selection edge case for every profile; check the guide if you have more than six eligible subjects.'
+      case 'cputBest6':
+      case 'cputMathScience':
+      case 'cputMathAccounting':
+        return 'CPUT uses different APS formulas for different qualifications. The course card shows the method and score used for that programme. Method 2 weights Mathematics and Physical Sciences; Method 3 weights Mathematics and Accounting. Check that the required subjects are entered.'
     }
   }
   return (
@@ -203,7 +234,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on your best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), and Stellenbosch simply averages your best 6 subjects. Your results below show all of them side by side.',
+        'APS means Admission Point Score or Admission Point, depending on the institution. There is no single national formula. Bokamoso currently calculates configured methods for UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, CPUT, TUT, UL, Unisa, UFS, VUT and WSU. Some use weighted subject formulas, some use six-subject NSC scales, and CPUT changes method by qualification. Eleven other public universities remain listed while their current formula is checked. Your course card shows its own required APS and subject rules.',
     }
 
   return {
