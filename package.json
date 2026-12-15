@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:admissions": "node scripts/check-admissions-data.mjs"
+    "check:admissions": "node scripts/check-admissions-data.mjs",
+    "test:admissions-logic": "node scripts/test-admissions-logic.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
