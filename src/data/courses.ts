@@ -1087,16 +1087,16 @@ COURSES.push(
     faculty: 'Health Sciences — School of Nursing',
     minAps: 30,
     requirements: [eng(50)],
-    oneOfRequirements: [
-      { anyOf: ['maths'], min: 40, label: 'Mathematics' },
-      { anyOf: ['maths-lit'], min: 70, label: 'Mathematical Literacy' },
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['maths'], min: 40, label: 'Mathematics' },
+        { anyOf: ['maths-lit'], min: 70, label: 'Mathematical Literacy' },
+      ],
+      [
+        { anyOf: ['life-sciences'], min: 60, label: 'Life Sciences' },
+        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+      ],
     ],
-    minimumSubjectGroup: {
-      anyOf: ['life-sciences', 'physical-sciences'],
-      count: 1,
-      min: 50,
-      label: 'Either Life Sciences at 60% or Physical Sciences at 50%',
-    },
     careers: ['Professional nurse', 'Nurse educator', 'Community health nurse'],
     note: 'Subject to selection. Either Mathematics or Mathematical Literacy is required; either Life Sciences or Physical Sciences is required.',
   },
