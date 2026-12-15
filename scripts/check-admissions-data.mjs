@@ -47,6 +47,7 @@ const requiredMethods = {
   unisa: { method: 'unisa', max: 42 },
   ul: { method: 'ul', max: 42 },
   ufs: { method: 'ufs', max: 49 },
+  wsu: { method: 'wsu', max: 48 },
 }
 for (const [id, expected] of Object.entries(requiredMethods)) {
   const record = universityBlocks.find((block) => block.id === id)
@@ -63,7 +64,7 @@ for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
 }
 
-for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa)'/.test(body))) {
+for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa|wsu)'/.test(body))) {
   const sourceUrl = course.body.match(/sourceUrl: '(https?:[^']+)'/)?.[1]
   assert(Boolean(sourceUrl), `${course.id} has no direct official source URL`)
 }
