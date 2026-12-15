@@ -226,7 +226,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                       ? 'Programme-specific'
                       : !aps.complete
                         ? 'Incomplete'
-                        : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
+                        : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' || uni.method === 'univen' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
