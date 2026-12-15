@@ -3157,7 +3157,7 @@ COURSES.push(
   {
     id: 'nmu-bsc-computer-science',
     uni: 'nmu',
-    name: 'BSc in Computer Science, Mathematics & Statistics',
+    name: 'BSc (Applied Mathematics, Computer Science, Mathematical Statistics and Physics)',
     faculty: 'Science',
     minAps: 410,
     requirements: [{ anyOf: ['maths'], min: 65, label: 'Mathematics' }],
@@ -3178,6 +3178,97 @@ COURSES.push(
     sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
     careers: ['Software developer', 'Business systems analyst', 'Information systems specialist', 'Data analyst'],
   },
+  {
+    id: 'nmu-bengtech-civil',
+    uni: 'nmu',
+    name: 'Bachelor of Engineering Technology (Civil Engineering)',
+    faculty: 'Engineering, the Built Environment & Technology',
+    minAps: 370,
+    requirements: [],
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+        { anyOf: ['tech-maths'], min: 60, label: 'Technical Mathematics' },
+      ],
+      [
+        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+        { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
+      ],
+    ],
+    apsSubjectGroups: [['maths', 'tech-maths'], ['physical-sciences', 'tech-sciences']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Civil engineer', 'Structural engineering technologist', 'Construction project engineer', 'Infrastructure technologist'],
+  },
+  {
+    id: 'nmu-bengtech-industrial',
+    uni: 'nmu',
+    name: 'Bachelor of Engineering Technology (Industrial Engineering)',
+    faculty: 'Engineering, the Built Environment & Technology',
+    minAps: 370,
+    requirements: [],
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+        { anyOf: ['tech-maths'], min: 60, label: 'Technical Mathematics' },
+      ],
+      [
+        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+        { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
+      ],
+    ],
+    apsSubjectGroups: [['maths', 'tech-maths'], ['physical-sciences', 'tech-sciences']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Industrial engineer', 'Process improvement technologist', 'Operations analyst', 'Quality systems engineer'],
+  },
+  {
+    id: 'nmu-bengtech-marine',
+    uni: 'nmu',
+    name: 'Bachelor of Engineering Technology (Marine Engineering)',
+    faculty: 'Engineering, the Built Environment & Technology',
+    minAps: 370,
+    requirements: [],
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+        { anyOf: ['tech-maths'], min: 60, label: 'Technical Mathematics' },
+      ],
+      [
+        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+        { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
+      ],
+    ],
+    apsSubjectGroups: [['maths', 'tech-maths'], ['physical-sciences', 'tech-sciences']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Marine engineer', 'Ship systems technologist', 'Marine maintenance engineer', 'Power systems technologist'],
+  },
+  {
+    id: 'nmu-bsc-biological-sciences',
+    uni: 'nmu',
+    name: 'BSc (Biological Sciences)',
+    faculty: 'Science',
+    minAps: 410,
+    requirements: [{ anyOf: ['maths'], min: 60, label: 'Mathematics' }],
+    apsSubjectGroups: [['maths']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Biologist', 'Marine biologist', 'Ecologist', 'Conservation scientist'],
+  },
+  {
+    id: 'nmu-bsc-geosciences',
+    uni: 'nmu',
+    name: 'BSc (Geosciences)',
+    faculty: 'Science',
+    minAps: 410,
+    requirements: [{ anyOf: ['maths'], min: 60, label: 'Mathematics' }],
+    apsSubjectGroups: [['maths']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Geoscientist', 'Geologist', 'Exploration geologist', 'Environmental geoscientist'],
+  },
+
 
 )
 
