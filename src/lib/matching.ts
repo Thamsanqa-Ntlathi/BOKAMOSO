@@ -104,7 +104,7 @@ export function evaluateCourse(
     ((uni.method === 'top6Standard7' || uni.method === 'top6Standard8' || uni.method === 'wsu') && result.counted.length < 6) ||
     (uni.method.startsWith('cput') && result.notes.some((note) => note.startsWith('APS estimate incomplete')))
   if (scoreIncomplete) {
-    gaps.push(`APS estimate incomplete: ${result.counted.length} of 6 required subjects are currently counted.`)
+    gaps.push('APS estimate incomplete; see the formula notes for the missing components.')
   }
 
   let status: MatchStatus
