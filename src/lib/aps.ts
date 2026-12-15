@@ -126,17 +126,18 @@ export function computeAps(
       const bonusEligible = ['1', '2', '3'].includes(profile.schoolQuintile ?? '') && Boolean(lo && lo.mark >= 50)
       res.total = baseScore + (bonusEligible ? 7 : 0)
       const needsLoForBonusCheck = ['1', '2', '3'].includes(profile.schoolQuintile ?? '')
-      res.complete = chosen.length === 6 && missingGroups.length === 0 && totalNscSubjects >= 7 && quintileKnown && (!needsLoForBonusCheck || Boolean(lo))
+      res.complete = chosen.length === 6 && missingGroups.length === 0 && totalNscSubjects >= 7 && quintileKnown && Boolean(lo)
       if (chosen.length < 6 || totalNscSubjects < 7) {
         res.notes.push('NMU needs six 20-credit subject results, including Home Language, First Additional Language and Mathematics, Mathematical Literacy or Technical Mathematics.')
       }
       if (missingGroups.length > 0) {
         res.notes.push('A required fundamental or programme-specific subject is missing from the six-subject Applicant Score basket.')
       }
+      if (!lo) {
+        res.notes.push('Enter Life Orientation. It is excluded from the six-subject score, but its presence is needed to confirm whether you have seven or eight-or-more NSC subjects and whether a quintile bonus applies.')
+      }
       if (!quintileKnown) {
         res.notes.push('Select your public-school quintile to confirm whether the NMU 7-point bonus applies. The displayed score is the base score until this is known.')
-      } else if (['1', '2', '3'].includes(profile.schoolQuintile ?? '') && !lo) {
-        res.notes.push('Enter Life Orientation to confirm whether the quintile 1–3 bonus applies.')
       } else if (['1', '2', '3'].includes(profile.schoolQuintile ?? '') && lo && lo.mark < 50) {
         res.notes.push('The NMU quintile bonus does not apply because Life Orientation is below 50%.')
       }
