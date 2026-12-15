@@ -161,6 +161,25 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'univen': {
+      // UNIVEN 2027: seven highest subjects, excluding LO and every result below 40%.
+      // The prospectus converts percentages continuously to points (e.g. 65% = 6.5).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const chosen = pool.slice(0, 7)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: Math.round(m.mark) / 10 })
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (chosen.length < 7) res.notes.push(`UNIVEN needs seven eligible subjects at 40% or higher; the current estimate includes ${chosen.length}.`)
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded at UNIVEN' : m.mark < 40 ? 'UNIVEN excludes subjects below 40%' : 'Outside the seven highest eligible subjects',
+        })
+      }
+      res.notes.push('UNIVEN 2027 scores each of the seven highest subjects continuously (for example, 65% = 6.5 points). Life Orientation and results below 40% are excluded. If more than seven eligible subjects are entered, only the seven highest are used.')
+      return res
+    }
+
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
