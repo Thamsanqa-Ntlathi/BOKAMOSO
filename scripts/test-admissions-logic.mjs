@@ -87,6 +87,38 @@ assert.deepEqual([29, 30, 39, 40, 49, 50, 59, 60, 69, 70, 79, 80].map(band7), [1
 assert.equal(band8(89), 7)
 assert.equal(band8(90), 8)
 
+// UCT's 2027 NSC APS explicitly includes English and any programme-required subjects in the six.
+{
+  const uni = university('uct', 'uct', 600, 'UCT')
+  const learner = profile({
+    'english-fal': 80, maths: 45, 'physical-sciences': 45,
+    history: 99, geography: 98, accounting: 97, economics: 96,
+    'business-studies': 95, 'life-orientation': 100,
+  })
+  const result = computeAps(uni, learner, ['maths', 'physical-sciences'])
+  assert.equal(result.counted.length, 6)
+  assert(result.counted.some((item) => item.subject === 'maths'))
+  assert(result.counted.some((item) => item.subject === 'physical-sciences'))
+  assert(result.counted.some((item) => item.subject === 'english-fal'))
+  assert(!result.counted.some((item) => item.subject === 'life-orientation'))
+  assert.equal(result.total, 464)
+}
+
+// Stellenbosch uses English or Afrikaans as the language-of-learning result, not any other language.
+{
+  const uni = university('maties', 'maties', 100, 'SU')
+  const learner = profile({
+    'english-fal': 30, 'afrikaans-fal': 60, 'sepedi-hl': 99,
+    maths: 70, history: 75, geography: 68, 'business-studies': 65,
+    'life-sciences': 64, 'life-orientation': 100,
+  })
+  const result = computeAps(uni, learner)
+  assert.equal(result.counted.length, 6)
+  assert(result.counted.some((item) => item.subject === 'afrikaans-fal'))
+  assert(!result.counted.some((item) => item.subject === 'english-fal'))
+  assert.equal(result.total, 72.8)
+}
+
 // UL/Unisa: compulsory programme subjects must be included in the six.
 {
   const uni = university('ul', 'top6Standard7', 42, 'UL')
