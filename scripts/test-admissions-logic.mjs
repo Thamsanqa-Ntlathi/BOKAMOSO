@@ -140,6 +140,7 @@ check(Boolean(tutMechanical), 'TUT Mechanical Engineering route is present')
 const tutMechanicalMatch = evaluateCourse(tutMechanical, tutInstitution, tutEngineeringProfile)
 same(tutMechanicalMatch.status, 'pending', 'TUT route remains pending even when all encoded subject gates are met')
 check(tutMechanicalMatch.gaps.some((gap) => gap.includes('publishes an APS minimum of 28')), 'TUT route reports its published threshold without comparing an unverified score')
+check(!tutMechanicalMatch.gaps.some((gap) => gap.startsWith('Incomplete APS estimate')), 'TUT score-pending routes do not falsely tell learners to add marks to complete an unverified calculator')
 check(!tutMechanicalMatch.gaps.some((gap) => gap.includes('APS 0 vs 28')), 'TUT route never compares a fabricated zero score with the published threshold')
 const tutElectrical = tutRoutes.find((item) => item.id === 'tut-bengtech-electrical')
 check(Boolean(tutElectrical?.minimumSubjectGroup), 'TUT Electrical Engineering includes its three additional-subject gate')
@@ -269,7 +270,7 @@ for (const institution of UNIVERSITIES) {
   same(matches.length, institutionCourses.length, `${institution.id} evaluates every selected programme`)
   for (const match of matches) {
     check(Number.isFinite(match.aps.total), `${match.course.id} produces a finite programme APS/AP`)
-    check(['qualify', 'close', 'miss'].includes(match.status), `${match.course.id} returns a valid match status`)
+    check(['qualify', 'close', 'pending', 'miss'].includes(match.status), `${match.course.id} returns a valid match status`)
     check(match.gaps.every((gap) => typeof gap === 'string' && gap.length > 0), `${match.course.id} has valid gap messages`)
   }
 }

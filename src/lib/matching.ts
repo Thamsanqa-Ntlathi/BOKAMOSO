@@ -20,7 +20,7 @@ export function evaluateCourse(
   // A score based on fewer subjects than the institution requires is only provisional.
   let missedSubjects = 0
   let nearSubjectMisses = 0
-  if (!result.complete) {
+  if (!result.complete && !(uni.method === 'pending' && course.publishedApsMinimum !== undefined)) {
     missedSubjects += 1
     gaps.push(`Incomplete ${uni.scoreLabel ?? 'APS'} estimate: add the remaining subjects required by ${uni.short} before relying on this match.`)
   }
