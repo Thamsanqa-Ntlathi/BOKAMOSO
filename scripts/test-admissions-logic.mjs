@@ -265,7 +265,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 375, 'The selected programme catalogue contains 375 records, including 46 VUT, 48 UNIVEN and four TUT routes')
+same(COURSES.length, 413, 'The selected programme catalogue contains 413 records, including 38 UFH, 46 VUT, 48 UNIVEN and four TUT routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 18, 'Eighteen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 8, 'Eight universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
@@ -940,6 +940,38 @@ check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('English (Home Lan
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation')), 'UFH flags Life Orientation below level 4')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH does not count English as one of the four additional level-4 subjects')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth non-English subject at level 2')
+const ufhCourses = COURSES.filter((item) => item.uni === 'ufh')
+same(ufhCourses.length, 38, 'Thirty-eight selected 2027 UFH programme routes are present')
+check(ufhCourses.every((item) => item.requiredNscPassLevel === 'bachelor' && item.sourceUrl?.includes('Study-Guide-2027.pdf')), 'Every selected UFH route checks Bachelor endorsement and links to the official 2027 guide')
+const ufhSoil = ufhCourses.find((item) => item.id === 'ufh-bsc-agriculture-soil-science')
+same(ufhSoil?.minAps, 28, 'UFH Soil Science keeps its published 28-point minimum')
+const ufhScienceProfile = profile({
+  'english-hl': 70, maths: 60, 'physical-sciences': 60, 'life-sciences': 60,
+  accounting: 60, 'business-studies': 60, 'life-orientation': 60,
+})
+const ufhSoilMatch = evaluateCourse(ufhSoil, ufh, ufhScienceProfile)
+same(ufhSoilMatch.status, 'qualify', 'UFH Soil Science subject screen accepts a profile meeting the named science and two additional-subject gates')
+const ufhAgEconExtended = ufhCourses.find((item) => item.id === 'ufh-bsc-agriculture-agricultural-economics-extended')
+check(ufhAgEconExtended?.pathway, 'UFH Agricultural Economics extended route is marked as a separate pathway')
+check(ufhAgEconExtended?.requirements.some((item) => item.anyOf.includes('life-sciences') && item.min === 40), 'UFH Agricultural Economics extended route accepts Life Sciences at level 3')
+const ufhAgriLit = ufhCourses.find((item) => item.id === 'ufh-bachelor-agriculture-maths-lit')
+same(ufhAgriLit?.minAps, 29, 'UFH Bachelor of Agriculture uses the higher published APS for Mathematical Literacy')
+check(ufhAgriLit?.requirements.some((item) => item.anyOf.includes('maths-lit') && item.min === 60), 'UFH Bachelor of Agriculture Mathematical Literacy route requires level 5')
+const ufhBadminLit = ufhCourses.find((item) => item.id === 'ufh-badmin-public-administration-maths-lit')
+same(ufhBadminLit?.minAps, 28, 'UFH BAdmin applies the published 28-point Mathematical Literacy threshold')
+check(ufhBadminLit?.requirements.some((item) => item.anyOf.includes('maths-lit') && item.min === 30), 'UFH BAdmin Mathematical Literacy requirement is level 2')
+const ufhLlb = ufhCourses.find((item) => item.id === 'ufh-llb')
+check(ufhLlb?.oneOfRequirements?.[0]?.anyOf.includes('tech-maths'), 'UFH LLB accepts the published Technical Mathematics option')
+same(ufhLlb?.minAps, 30, 'UFH LLB uses its 30-point published minimum')
+const ufhNursingLit = ufhCourses.find((item) => item.id === 'ufh-bachelor-nursing-maths-lit')
+same(ufhNursingLit?.minAps, 29, 'UFH Nursing applies the higher published Mathematical Literacy threshold')
+check(ufhNursingLit?.requirements.some((item) => item.anyOf.includes('physical-sciences') && item.min === 60), 'UFH Nursing requires Physical Sciences at level 5')
+const ufhNursingProfile = profile({
+  'english-hl': 70, 'maths-lit': 50, 'physical-sciences': 60, 'life-sciences': 60,
+  accounting: 60, 'business-studies': 60, 'life-orientation': 60,
+})
+const ufhNursingMatch = evaluateCourse(ufhNursingLit, ufh, ufhNursingProfile)
+same(ufhNursingMatch.status, 'qualify', 'UFH Nursing Mathematical Literacy route passes the subject screen when every programme gate is met')
 const ufhBaselineAps = computeAps(ufh, profile({
   'english-hl': 50, maths: 50, 'physical-sciences': 50, 'life-sciences': 50,
   geography: 50, history: 30, 'life-orientation': 70,

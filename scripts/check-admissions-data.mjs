@@ -88,6 +88,9 @@ assert(
   'UNIVEN shared source constant must point to the official 2027 prospectus',
 )
 
+const sharedUfhSource = coursesText.match(/const UFH_2027_STUDY_GUIDE = '(https?:[^']+)'/)?.[1]
+assert(sharedUfhSource === 'https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf', 'UFH shared source must point to the official 2027 Study Guide')
+
 const generatedVutEngineeringRoutes = (coursesText.match(/\['(?:chemical|civil|industrial|mechanical|metallurgical|electronic|power|process-control|computer-systems)',/g) ?? []).length
 assert(generatedVutEngineeringRoutes === 18, 'expected 18 generated VUT mainstream and extended Engineering records; found ' + generatedVutEngineeringRoutes)
 courseCounts.set('vut', (courseCounts.get('vut') ?? 0) + generatedVutEngineeringRoutes)
@@ -95,7 +98,7 @@ const sharedVutRequirements = coursesText.match(/const VUT_2027_REQUIREMENTS = '
 const sharedVutFms = coursesText.match(/const VUT_FMS_2027 = '(https?:[^']+)'/)?.[1]
 assert(sharedVutRequirements === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf', 'VUT shared undergraduate source must point to the official 2027 leaflet')
 assert(sharedVutFms === 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf', 'VUT shared FMS source must point to the approved 2027 prospectus')
-const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4, univen: 48, vut: 46 }
+const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4, univen: 48, vut: 46, ufh: 38 }
 for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   const actual = courseCounts.get(id) ?? 0
   assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
@@ -107,9 +110,9 @@ assert(
   'WSU shared source constant must point to the official 2027 admission brochure',
 )
 
-for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa|wsu|univen|vut)'/.test(body))) {
+for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa|wsu|univen|vut|ufh)'/.test(body))) {
   const literalSource = course.body.match(/sourceUrl: '(https?:[^']+)'/)?.[1]
-  const sharedSource = /sourceUrl: WSU_2027_PROSPECTUS/.test(course.body) ? sharedWsuSource : /sourceUrl: UNIVEN_2027_PROSPECTUS/.test(course.body) ? sharedUnivenSource : /sourceUrl: VUT_2027_REQUIREMENTS/.test(course.body) ? sharedVutRequirements : /sourceUrl: VUT_FMS_2027/.test(course.body) ? sharedVutFms : undefined
+  const sharedSource = /sourceUrl: WSU_2027_PROSPECTUS/.test(course.body) ? sharedWsuSource : /sourceUrl: UNIVEN_2027_PROSPECTUS/.test(course.body) ? sharedUnivenSource : /sourceUrl: VUT_2027_REQUIREMENTS/.test(course.body) ? sharedVutRequirements : /sourceUrl: VUT_FMS_2027/.test(course.body) ? sharedVutFms : /sourceUrl: UFH_2027_STUDY_GUIDE/.test(course.body) ? sharedUfhSource : undefined
   assert(Boolean(literalSource || sharedSource), `${course.id} has no direct official source URL`)
 }
 
@@ -127,7 +130,7 @@ assert(wsuWithLoInAps[0]?.body.includes("apsScaleLabel: 'out of 56 (includes LO)
 if (process.exitCode) {
   console.error('Admissions catalogue validation failed.')
 } else {
-  const selected = ['ul', 'ufs', 'unisa', 'wsu', 'tut', 'univen', 'vut']
+  const selected = ['ul', 'ufs', 'unisa', 'wsu', 'tut', 'univen', 'vut', 'ufh']
     .map((id) => `${id.toUpperCase()}: ${courseCounts.get(id) ?? 0}`)
     .join(' | ')
   console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${courseBlocks.length + generatedUnivenRouteCount + generatedVutEngineeringRoutes} programmes; ${selected}.`)
