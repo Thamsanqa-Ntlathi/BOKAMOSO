@@ -3090,6 +3090,95 @@ COURSES.push(
     sourceUrl: WSU_2027_PROSPECTUS,
     careers: ['Physicist', 'Research scientist', 'Materials scientist', 'Scientific programmer'],
   },
+
+  // ─── Nelson Mandela University (2027 Applicant Score) ────────────────────
+  {
+    id: 'nmu-bengtech-electrical',
+    uni: 'nmu',
+    name: 'Bachelor of Engineering Technology in Electrical Engineering',
+    faculty: 'Engineering, the Built Environment & Technology',
+    minAps: 370,
+    requirements: [],
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+        { anyOf: ['tech-maths'], min: 60, label: 'Technical Mathematics' },
+      ],
+      [
+        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+        { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
+      ],
+    ],
+    apsSubjectGroups: [['maths', 'tech-maths'], ['physical-sciences', 'tech-sciences']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Electrical engineer', 'Power systems engineer', 'Control systems engineer', 'Electronics engineer'],
+    note: '2027 school-leaver route: Applicant Score 370 with Mathematics or Technical Mathematics 60%, plus Physical Sciences or Technical Sciences 50%. Alternative Higher Certificate progression is not modelled here.',
+  },
+  {
+    id: 'nmu-bengtech-mechanical',
+    uni: 'nmu',
+    name: 'Bachelor of Engineering Technology in Mechanical Engineering',
+    faculty: 'Engineering, the Built Environment & Technology',
+    minAps: 370,
+    requirements: [],
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+        { anyOf: ['tech-maths'], min: 60, label: 'Technical Mathematics' },
+      ],
+      [
+        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+        { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
+      ],
+    ],
+    apsSubjectGroups: [['maths', 'tech-maths'], ['physical-sciences', 'tech-sciences']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Mechanical engineer', 'Manufacturing engineer', 'Mechatronics technician', 'Maintenance engineer'],
+    note: '2027 school-leaver route: Applicant Score 370 with Mathematics or Technical Mathematics 60%, plus Physical Sciences or Technical Sciences 50%. Alternative Higher Certificate progression is not modelled here.',
+  },
+  {
+    id: 'nmu-beng-mechatronics',
+    uni: 'nmu',
+    name: 'Bachelor of Engineering in Mechatronics',
+    faculty: 'Engineering, the Built Environment & Technology',
+    minAps: 410,
+    requirements: [
+      { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+      { anyOf: ['physical-sciences'], min: 65, label: 'Physical Sciences' },
+    ],
+    apsSubjectGroups: [['maths'], ['physical-sciences']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Mechatronics engineer', 'Automation engineer', 'Robotics engineer', 'Control systems engineer'],
+    note: 'Direct school-leaver route shown. The separate Higher Certificate progression route has additional module-average requirements and is not modelled in this entry.',
+  },
+  {
+    id: 'nmu-bsc-computer-science',
+    uni: 'nmu',
+    name: 'BSc in Computer Science, Mathematics & Statistics',
+    faculty: 'Science',
+    minAps: 410,
+    requirements: [{ anyOf: ['maths'], min: 65, label: 'Mathematics' }],
+    apsSubjectGroups: [['maths']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Computer scientist', 'Software developer', 'Data scientist', 'Mathematical modeller'],
+  },
+  {
+    id: 'nmu-bcom-computer-science-information-systems',
+    uni: 'nmu',
+    name: 'BCom in Computer Science & Information Systems',
+    faculty: 'Business & Economic Sciences',
+    minAps: 390,
+    requirements: [{ anyOf: ['maths'], min: 60, label: 'Mathematics' }],
+    apsSubjectGroups: [['maths']],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
+    careers: ['Software developer', 'Business systems analyst', 'Information systems specialist', 'Data analyst'],
+  },
+
 )
 
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)
