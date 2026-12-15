@@ -212,7 +212,7 @@ assert.equal(band8(90), 8)
   const uni = university('ul', 'top6Standard7', 42, 'UL')
   const learner = profile({
     'english-fal': 80, maths: 80, 'sepedi-hl': 99,
-    'physical-sciences': 70, geography: 45, history: 40, accounting: 40,
+    'physical-sciences': 45, geography: 45, history: 40, accounting: 40,
   })
   const match = evaluateCourse(course({
     minAps: 0,
@@ -231,8 +231,8 @@ assert.equal(band8(90), 8)
 // National NSC pass estimates are deliberately kept separate from university APS.
 {
   const learner = profile({
-    'sepedi-hl': 45, 'english-fal': 35, maths: 40,
-    geography: 40, history: 30, accounting: 30, 'life-orientation': 80,
+    'sepedi-hl': 45, 'english-fal': 60, maths: 55,
+    geography: 55, history: 55, accounting: 35, 'life-orientation': 80,
   })
   const pass = matricPassType(learner)
   assert.equal(pass.type, 'Bachelor\'s Degree access')
