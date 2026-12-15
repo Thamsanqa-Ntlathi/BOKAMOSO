@@ -44,7 +44,7 @@ assert(results.includes('Meets recorded marks — check extra admission conditio
 const courseEntries = [...courses.matchAll(/id: '([^']+)',\s*\n\s*uni: '([^']+)',([\s\S]*?)(?=\n  \},)/g)]
 const courseIds = courseEntries.map((match) => match[1])
 unique(courseIds, 'course IDs')
-assert.equal(courseEntries.length, 160, 'The current programme catalogue should contain 160 explicit course records')
+assert.equal(courseEntries.length, 169, 'The current programme catalogue should contain 169 explicit course records')
 for (const match of courseEntries) {
   assert(methodsByUniversity.has(match[2]), `Course ${match[1]} references an unknown university: ${match[2]}`)
 }
@@ -58,7 +58,7 @@ for (const id of newlyVerifiedUniversities) {
   assert(block.includes('apsSourceUrl:'), `Missing official APS source link for ${id}`)
   assert(block.includes('apsVerifiedOn:'), `Missing APS verification date for ${id}`)
 }
-for (const entry of courseEntries.filter((match) => ['cput', 'tut', 'ul', 'ufs', 'vut', 'wsu'].includes(match[2]))) {
+for (const entry of courseEntries.filter((match) => ['cput', 'tut', 'ul', 'unisa', 'ufs', 'vut', 'wsu'].includes(match[2]))) {
   assert(entry[3].includes('sourceUrl:'), `Missing official programme source for ${entry[1]}`)
 }
 
