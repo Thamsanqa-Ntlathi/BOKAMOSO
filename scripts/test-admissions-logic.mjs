@@ -224,6 +224,35 @@ assert.equal(band8(90), 8)
   assert.equal(match.status, 'qualify')
 }
 
+// Incomplete university-wide formulas cannot create a false qualification.
+{
+  const learner = profile({
+    maths: 80, 'physical-sciences': 80, geography: 90,
+    history: 90, accounting: 90, economics: 90,
+  })
+  const uct = evaluateCourse(course({ minAps: 0 }), university('uct', 'uct', 600, 'UCT'), learner)
+  assert.equal(uct.status, 'miss')
+  assert(uct.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+
+  const up = evaluateCourse(course({ minAps: 0 }), university('up', 'standard7', 42, 'UP'), learner)
+  assert.equal(up.status, 'miss')
+  assert(up.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+
+  const maties = evaluateCourse(course({ minAps: 0 }), university('maties', 'maties', 100, 'SU'), profile({
+    'sepedi-hl': 90, maths: 80, 'physical-sciences': 80,
+    geography: 90, history: 90, accounting: 90,
+  }))
+  assert.equal(maties.status, 'miss')
+  assert(maties.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+
+  const wits = evaluateCourse(course({ minAps: 0 }), university('wits', 'wits', 54, 'Wits'), profile({
+    'english-fal': 90, maths: 90, 'physical-sciences': 90,
+    geography: 90, history: 90, accounting: 90,
+  }))
+  assert.equal(wits.status, 'miss')
+  assert(wits.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+}
+
 // An explicit manual condition must never be represented as a guaranteed qualification.
 {
   const uni = university('ul', 'top6Standard7', 42, 'UL')
