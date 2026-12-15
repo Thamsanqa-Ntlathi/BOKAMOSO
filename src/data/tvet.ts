@@ -328,6 +328,9 @@ const MOPANI_ENGINEERING_NATED_LEVEL =
 const MOPANI_ENGINEERING_NATED_NOTE =
   'Mopani’s 2026/2027 prospectus lists the Engineering N4 final national examination in Trimester 3, 2026, followed by N5 first opportunity in Trimester 1, 2027 and N6 first opportunity in Trimester 3, 2027. N5/N6 progression requires the preceding N-level. This is a published transition schedule, not confirmation that a particular 2027 campus intake is open.'
 
+const COLLEGE_OFFERING_SOURCE_CHECK_DATE = '2026-12-14'
+const EEC_SOURCE_CHECK_DATE = '2026-12-15'
+
 const collegeOffering = (
   id: string,
   college: string,
@@ -338,7 +341,7 @@ const collegeOffering = (
   campus?: string,
   statusNote?: string,
   statusSourceUrl?: string,
-  sourceCheckedAt = '2026-12-14',
+  sourceCheckedAt = COLLEGE_OFFERING_SOURCE_CHECK_DATE,
 ): TvetCollegeOffering => ({
   id, college, programme, system, levelLabel, sourceUrl, campus,
   ...(statusNote ? { statusNote } : {}),
@@ -356,7 +359,7 @@ const eecOffering = (
   campus?: string,
 ): TvetCollegeOffering => collegeOffering(
   id, college, programme, system, levelLabel, sourceUrl, campus,
-  undefined, undefined, '2026-12-15',
+  undefined, undefined, EEC_SOURCE_CHECK_DATE,
 )
 
 /**
