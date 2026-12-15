@@ -163,7 +163,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Umlazi, Durban',
     province: 'KwaZulu-Natal',
     method: 'pending',
-    methodNote: 'MUT’s official admissions page describes faculty aggregates based on the best five subjects and publishes an NSC points table up to 8 points per subject. However, the accessible table does not fully define marks below 40% or Life Orientation treatment, and faculty-specific requirements remain separate. The official general rules also require six recognised NSC 20-credit subjects for registration, which is not proof of the APS basket. The complete 2027 scoring and exclusion rules remain under verification, so Bokamoso does not calculate a guessed total.',
+    methodNote: 'MUT’s current official Admission Requirements page says faculty aggregates are calculated from the best five subjects and publishes NSC bands of 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4 and 40–49% = 3. It requires a Diploma pass (or N3 equivalent), five subjects at level 4 for diploma study or level 3 for Access courses, and English at level 4. The page does not define the universal Life Orientation treatment or the 0–39% scoring rule. The official 2026 First-Year Prospectus separately gives a best-six, Life-Orientation-excluded rule for selected Information Technology routes, demonstrating programme-specific exceptions. The current common formula therefore remains pending; Bokamoso will not guess an LO rule or apply one faculty’s basket to every course.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.mut.ac.za',
