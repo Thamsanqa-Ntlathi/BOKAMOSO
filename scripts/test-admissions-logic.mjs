@@ -193,9 +193,9 @@ for (const institution of UNIVERSITIES) {
   check(result.total >= 0 && result.total <= institution.max, `${institution.id} score stays within its published scale`)
   const institutionCourses = COURSES.filter((item) => item.uni === institution.id)
   const matches = institution.id === 'cput'
-    ? institutionCourses.slice(0, 5).map((item) => matching.evaluateCourse(item, institution, fullProfile))
+    ? institutionCourses.slice(5).map((item) => matching.evaluateCourse(item, institution, fullProfile))
     : matchesForUniversity(institution, fullProfile)
-  same(matches.length, institution.id === 'cput' ? 5 : institutionCourses.length, `${institution.id} evaluates every selected programme (five CPUT routes under focused validation)`)
+  same(matches.length, institution.id === 'cput' ? institutionCourses.length - 5 : institutionCourses.length, `${institution.id} evaluates every selected programme (second five CPUT routes under focused validation)`)
   for (const match of matches) {
     check(Number.isFinite(match.aps.total), `${match.course.id} produces a finite programme APS/AP`)
     check(['qualify', 'close', 'miss'].includes(match.status), `${match.course.id} returns a valid match status`)
