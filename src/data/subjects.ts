@@ -35,6 +35,7 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'egd', label: 'Engineering Graphics & Design' },
   { key: 'life-orientation', label: 'Life Orientation' },
   { key: 'dramatic-arts', label: 'Dramatic Arts' },
+  { key: 'dance-studies', label: 'Dance Studies' },
   { key: 'visual-arts', label: 'Visual Arts' },
   { key: 'music', label: 'Music' },
   { key: 'consumer-studies', label: 'Consumer Studies' },
