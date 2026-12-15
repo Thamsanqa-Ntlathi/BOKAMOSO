@@ -30,6 +30,9 @@ jobs:
       - name: Verify admissions data coverage and source metadata
         run: node scripts/verify-admissions-data.mjs
 
+      - name: Test APS and course matching logic
+        run: node scripts/test-admissions-logic.mjs
+
       - name: TypeScript and production build
         run: npm run build
 
