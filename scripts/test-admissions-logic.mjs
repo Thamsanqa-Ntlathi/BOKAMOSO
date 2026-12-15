@@ -212,7 +212,7 @@ assert.equal(band8(90), 8)
   const uni = university('ul', 'top6Standard7', 42, 'UL')
   const learner = profile({
     'english-fal': 80, maths: 80, 'sepedi-hl': 99,
-    'physical-sciences': 45, geography: 45, history: 40, accounting: 40,
+    'physical-sciences': 39, geography: 35, history: 30, accounting: 30,
   })
   const match = evaluateCourse(course({
     minAps: 0,
