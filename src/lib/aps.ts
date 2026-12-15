@@ -3,10 +3,17 @@ import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
-const validMarks = (profile: LearnerProfile): Mark[] =>
-  profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+const validMarks = (profile: LearnerProfile): Mark[] => {
+  const bestBySubject = new Map<string, Mark>()
+  for (const item of profile.subjects) {
+    const mark = Number(item.mark)
+    if (!Number.isFinite(mark) || mark < 0) continue
+    const candidate = { subject: item.subject, mark: Math.min(100, mark) }
+    const previous = bestBySubject.get(item.subject)
+    if (!previous || candidate.mark > previous.mark) bestBySubject.set(item.subject, candidate)
+  }
+  return [...bestBySubject.values()]
+}
 
 /** Standard NSC 7-point band */
 export const band7 = (pct: number): number =>
