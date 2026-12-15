@@ -155,7 +155,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 245, 'The selected programme catalogue contains 245 records')
+same(COURSES.length, 250, 'The selected programme catalogue contains 250 records')
 
 // Smoke-test every published programme against a complete, valid profile.
 // This catches bad subject references, unhandled requirement combinations,
