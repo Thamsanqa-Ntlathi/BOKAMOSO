@@ -35,6 +35,9 @@ jobs:
       - name: Validate university and programme data
         run: npm run check:admissions
 
+      - name: Test admissions scoring and matching logic
+        run: npm run test:admissions-logic
+
       - name: Lint admissions and matching modules
         run: >-
           npx eslint
