@@ -238,7 +238,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'ul' ? 'programme-specific' : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
