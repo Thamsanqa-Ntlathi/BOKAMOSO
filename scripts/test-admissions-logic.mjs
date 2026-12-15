@@ -168,7 +168,7 @@ const ulCourse = course(ul, {
   ],
 })
 same(evaluateCourse(ulCourse, ul, profile(ulMarks)).status, 'qualify', 'UL match passes when APS and general/programme gates are met')
-same(evaluateCourse(ulCourse, ul, profile({ ...ulMarks, 'life-orientation': 35 })).status, 'miss', 'UL match fails when its general Life Orientation gate is missed')
+same(evaluateCourse(ulCourse, ul, profile({ ...ulMarks, 'life-orientation': 35 })).status, 'close', 'UL match cannot be labelled as meeting minimums when its general Life Orientation gate is missed by five points')
 const ulWithoutMaths = computeAps(ul, profile(Object.fromEntries(Object.entries(ulMarks).filter(([key]) => key !== 'maths'))), [
   subjects.ENGLISH,
   ['maths'],
