@@ -50,6 +50,7 @@ export function evaluateCourse(
     const eligible = profile.subjects.filter((s) =>
       typeof s.mark === 'number' &&
       s.mark >= rule.min &&
+      (!rule.anyOf || rule.anyOf.includes(s.subject)) &&
       s.subject !== 'life-orientation' &&
       !s.subject.startsWith('ap-')
     )
