@@ -27,11 +27,11 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 281,
-    'The current college-page NC(V)/NATED catalogue must contain 281 source-linked listings across twelve colleges')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 289,
+    'The current college-page NC(V)/NATED catalogue must contain 289 source-linked listings across thirteen colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') &&
-    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
+    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town', 'False Bay TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
   ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
@@ -59,8 +59,8 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 12,
-    'The source-backed college-page tranche must span twelve public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 13,
+    'The source-backed college-page tranche must span thirteen public TVET colleges')
 
 
   const cjc = offeringsForCollege('Central Johannesburg TVET College')
@@ -120,6 +120,35 @@ try {
     'The existing Gauteng Primary Health offering must remain discoverable')
   assert.ok(gautengPrimaryHealth.every((offering) => offering.college !== 'College of Cape Town'),
     'College of Cape Town results must not leak outside the selected province')
+
+
+  const falseBay = offeringsForCollege('False Bay TVET College')
+  assert.equal(falseBay.length, 8,
+    'False Bay must expose the eight current NC(V) course-matrix routes transcribed')
+  assert.ok(falseBay.every((offering) =>
+    offering.system === 'NC(V)' &&
+    offering.levelLabel === 'NC(V) Levels 2–4' &&
+    offering.sourceCheckedAt === '2026-12-15' &&
+    offering.statusNote?.includes('August 2027') &&
+    offering.statusNote.includes('January 2028') &&
+    offering.statusSourceUrl === 'https://falsebaycollege.co.za/study-here/modes-of-study/full-time/',
+  ), 'False Bay records must preserve NC(V) levels, source review date and the official next-intake timetable caveat')
+  assert.ok(falseBay.some((offering) =>
+    offering.programme === 'Engineering & Related Design: Fitting & Turning' &&
+    offering.campus === 'Westlake Campus',
+  ), 'False Bay Fitting and Turning must retain its dedicated-page Westlake campus evidence')
+  assert.ok(falseBay.some((offering) =>
+    offering.programme === 'Safety in Society' && offering.campus === 'Westlake Campus',
+  ), 'False Bay Safety in Society must retain its dedicated-page Westlake campus evidence')
+  assert.ok(falseBay.some((offering) =>
+    offering.programme === 'Programming and Robotics' && offering.campus === 'Fish Hoek Campus',
+  ), 'False Bay Programming and Robotics must retain the course-matrix Fish Hoek allocation')
+  assert.ok(searchCollegeOfferings('January 2028', 'Western Cape')
+    .some((offering) => offering.college === 'False Bay TVET College'),
+    'False Bay next-intake notices must be discoverable in Western Cape search')
+  assert.equal(searchCollegeOfferings('January 2028', 'Gauteng')
+    .some((offering) => offering.college === 'False Bay TVET College'), false,
+    'False Bay programme notices must not leak outside Western Cape province filtering')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -309,7 +338,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 public college destinations; 281 college-page NC(V)/NATED listings across twelve colleges including Central Johannesburg, College of Cape Town and Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 public college destinations; 289 college-page NC(V)/NATED listings across thirteen colleges including Central Johannesburg, College of Cape Town, False Bay and Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
