@@ -79,6 +79,7 @@ export function computeAps(
   uni: University,
   profile: LearnerProfile,
   requiredSubjectGroups: string[][] = [],
+  includeLifeOrientation = false,
 ): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
@@ -115,6 +116,72 @@ export function computeAps(
         res.notes.push('UL faculty rules specify the subjects that must be included in the six. Programme subject minimums and Life Orientation minimums are checked separately.')
       } else {
         res.notes.push('UNISA excludes Life Orientation from its six recognised 20-credit subjects. Meeting the APS alone does not guarantee a place for 2027.')
+      }
+      return res
+    }
+
+    case 'wsu': {
+      // WSU 2027 Category 1: the best Home Language and the best First Additional Language.
+      // Category 2: the best four other subjects, excluding LO and the two languages,
+      // with programme-required subjects forced into this group.
+      const homeLanguage = sortedByMark
+        .filter((m) => m.subject.endsWith('-hl'))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const firstAdditionalLanguage = sortedByMark
+        .filter((m) => m.subject.endsWith('-fal'))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const chosen: Mark[] = []
+      const missingGroups: number[] = []
+      if (homeLanguage) chosen.push(homeLanguage)
+      if (firstAdditionalLanguage) chosen.push(firstAdditionalLanguage)
+
+      const categoryTwoPool = sortedByMark.filter(
+        (m) => !isLO(m.subject) && !isAP(m.subject) && !chosen.includes(m),
+      )
+      for (const [index, group] of requiredSubjectGroups.entries()) {
+        // If a programme rule is already satisfied by a Category 1 language, it
+        // does not need to consume a second Category 2 subject slot.
+        if (chosen.some((m) => group.includes(m.subject))) continue
+        const required = categoryTwoPool
+          .filter((m) => group.includes(m.subject) && !chosen.includes(m))
+          .sort((a, b) => b.mark - a.mark)[0]
+        if (required && chosen.length < 6) {
+          chosen.push(required)
+        } else {
+          missingGroups.push(index)
+        }
+      }
+      for (const mark of categoryTwoPool) {
+        if (chosen.length >= 6) break
+        if (!chosen.includes(mark)) chosen.push(mark)
+      }
+
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      }
+      if (includeLifeOrientation) {
+        const lo = marks.find((m) => isLO(m.subject))
+        if (lo) {
+          res.counted.push({ subject: lo.subject, mark: lo.mark, points: band8(lo.mark) })
+        } else {
+          res.notes.push('This WSU Education qualification includes Life Orientation in the additional APS category; enter the LO mark.')
+        }
+        res.max = uni.max + 8
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete =
+        chosen.length === 6 &&
+        Boolean(homeLanguage) &&
+        Boolean(firstAdditionalLanguage) &&
+        missingGroups.length === 0 &&
+        (!includeLifeOrientation || marks.some((m) => isLO(m.subject))
+      if (!homeLanguage) res.notes.push('WSU requires a Home Language result in Category 1.')
+      if (!firstAdditionalLanguage) res.notes.push('WSU requires a First Additional Language result in Category 1.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU APS subjects are entered; add both languages and four additional eligible subjects.`)
+      if (missingGroups.length > 0) res.notes.push('One or more qualification-required subjects have not been entered for WSU Category 2; the subject basket is provisional.')
+      if (includeLifeOrientation) res.notes.push('This Education route adds Life Orientation as a separate seventh APS subject.')
+      for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside WSU Category 1 and the four Category 2 subjects' })
       }
       return res
     }
