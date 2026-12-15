@@ -3342,7 +3342,8 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method2',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Chemical engineering technician', 'Process technician', 'Plant operations technologist', 'Quality control technician'],
     note: '2027 mainstream minimum. CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and the next-best eligible subject. The Technical Mathematics alternative in the prospectus subject table is not substituted into the published Method 2 weighting formula.'
   },
@@ -3355,8 +3356,9 @@ COURSES.push(
     requirements: [eng(60), pureMaths(60), { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method2',
+    apsScaleLabel: 'out of 60',
     requiredNscPassLevel: 'bachelor',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Chemical engineer', 'Process engineer', 'Production engineer', 'Materials engineer'],
     note: '2027 mainstream minimum. Programme-specific subject minimums apply in addition to CPUT Method 2.'
   },
@@ -3369,7 +3371,8 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method2',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Civil engineering technician', 'Construction technologist', 'Site supervisor', 'Infrastructure technician'],
     note: '2027 mainstream minimum. Technical Sciences may be accepted for the separate programme subject threshold, but the Method 2 APS formula specifically doubles Mathematics and Physical Sciences.'
   },
@@ -3382,8 +3385,9 @@ COURSES.push(
     requirements: [eng(60), pureMaths(60), { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method2',
+    apsScaleLabel: 'out of 60',
     requiredNscPassLevel: 'bachelor',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Civil engineer', 'Structural engineer', 'Transportation engineer', 'Water infrastructure engineer'],
     note: '2027 mainstream minimum. Programme-specific subject minimums apply in addition to CPUT Method 2.'
   },
@@ -3396,7 +3400,8 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method2',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Mechanical engineering technician', 'Maintenance technician', 'Manufacturing technologist', 'Design technician'],
     note: '2027 mainstream minimum. Electrical Technology or other technical subjects may be recommended for some pathways; the published Method 2 score still doubles Mathematics and Physical Sciences.'
   },
@@ -3409,7 +3414,8 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method2',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Electrical engineering technician', 'Electrical technologist', 'Power systems technician', 'Control systems technician'],
     note: '2027 mainstream minimum. The prospectus also lists an Electrical Technology subject route, but the published Method 2 calculation doubles Mathematics and Physical Sciences; this score estimate is for the Physical Sciences route.'
   },
@@ -3426,7 +3432,8 @@ COURSES.push(
     ],
     apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences', 'physical-sciences']],
     cputApsMethod: 'method1',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Agricultural technologist', 'Crop production manager', 'Farm operations manager', 'Agricultural research assistant'],
     note: '2027 mainstream Mathematics route. CPUT Method 1 includes the six highest eligible subjects, with the programme-required subjects represented in the six.'
   },
@@ -3443,7 +3450,8 @@ COURSES.push(
     ],
     apsSubjectGroups: [ENGLISH, ['tech-maths'], ['life-sciences', 'physical-sciences']],
     cputApsMethod: 'method1',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Agricultural technologist', 'Crop production manager', 'Farm operations manager', 'Agricultural research assistant'],
     note: '2027 mainstream Technical Mathematics route. The programme requires Technical Mathematics at 50% or higher and a minimum APS of 31.'
   },
@@ -3456,7 +3464,8 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     cputApsMethod: 'method1',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    apsScaleLabel: 'out of 60',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Analytical chemist', 'Laboratory analyst', 'Quality assurance analyst', 'Environmental laboratory technician'],
     note: '2027 mainstream minimum; the prospectus lists a 45% alternative threshold in Mathematics or Physical Sciences when the other is at least 50%. This entry models the standard 50%/50% route only.'
   },
@@ -3469,8 +3478,9 @@ COURSES.push(
     requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences'], ['physical-sciences']],
     cputApsMethod: 'method1',
+    apsScaleLabel: 'out of 60',
     requiredNscPassLevel: 'bachelor',
-    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    sourceUrl: 'https://cput.ac.za/study-at-cput/undergraduate/apply/step-1',
     careers: ['Environmental health practitioner', 'Public health inspector', 'Food safety officer', 'Occupational health practitioner'],
     note: '2027 mainstream Mathematics route; the Technical Mathematics route has a higher APS minimum and is not represented by this entry.'
   },
