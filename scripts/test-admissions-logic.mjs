@@ -50,11 +50,6 @@ const [subjects, aps, matching, courses, universities] = await Promise.all([
 ])
 
 const { band7, band8, computeAps, matricPassType, apsDisplayDecimals } = aps
-same(apsDisplayDecimals('univen'), 1, 'UNIVEN decimal APS remains visible in the results UI')
-same(apsDisplayDecimals('rhodes'), 1, 'Rhodes decimal APS remains visible in the results UI')
-same(apsDisplayDecimals('maties'), 1, 'Stellenbosch decimal APS remains visible in the results UI')
-same(apsDisplayDecimals('ufs'), 0, 'Integer-based UFS AP is displayed without unnecessary decimals')
-same(apsDisplayDecimals('pending'), 0, 'Pending score precision is irrelevant and remains integer default')
 const { evaluateCourse, matchesForUniversity } = matching
 const { COURSES } = courses
 const { UNIVERSITIES } = universities
@@ -69,6 +64,12 @@ function same(actual, expected, message) {
   assert.equal(actual, expected, message)
   assertions += 1
 }
+
+same(apsDisplayDecimals('univen'), 1, 'UNIVEN decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('rhodes'), 1, 'Rhodes decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('maties'), 1, 'Stellenbosch decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('ufs'), 0, 'Integer-based UFS AP is displayed without unnecessary decimals')
+same(apsDisplayDecimals('pending'), 0, 'Pending score precision is irrelevant and remains integer default')
 
 function profile(markEntries, grade = '12') {
   return {
