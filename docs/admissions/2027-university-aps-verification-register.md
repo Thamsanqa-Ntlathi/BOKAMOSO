@@ -8,7 +8,7 @@ This register separates three things that must not be confused: (1) the universi
 
 ## Verified scoring methods
 
-The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds five more verified methods:
+The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds six more verified methods: **UNISA, UL, UFS, WSU, Rhodes and UNIVEN**.
 
 ### University of South Africa (UNISA)
 
