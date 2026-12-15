@@ -125,7 +125,11 @@ export function computeAps(
       // programme-prescribed subjects. A percentage is converted to points
       // by dividing by ten; a subject below 40% contributes zero.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const { chosen, missingGroups } = chooseSix(pool, [ENGLISH, ...requiredSubjectGroups])
+      const englishGroupKey = [...ENGLISH].sort().join('|')
+      const additionalGroups = requiredSubjectGroups.filter(
+        (group) => [...group].sort().join('|') !== englishGroupKey,
+      )
+      const { chosen, missingGroups } = chooseSix(pool, [ENGLISH, ...additionalGroups])
       for (const m of chosen) {
         const points = m.mark >= 40 ? Math.round((m.mark / 10) * 10) / 10 : 0
         res.counted.push({ subject: m.subject, mark: m.mark, points })
