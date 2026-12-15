@@ -162,9 +162,9 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 273, 'The selected programme catalogue contains 273 records')
+same(COURSES.length, 277, 'The selected programme catalogue contains 277 records')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
-same(COURSES.filter((item) => item.uni === 'cput').length, 13, 'Thirteen selected CPUT 2027 programme routes are present')
+same(COURSES.filter((item) => item.uni === 'cput').length, 17, 'Seventeen selected CPUT 2027 programme routes are present')
 
 // Smoke-test every published programme against a complete, valid profile.
 // This catches bad subject references, unhandled requirement combinations,
@@ -495,6 +495,41 @@ same(
   'CPUT Diagnostic Radiography accepts Life Sciences as the standard science route without requiring Physical Sciences'
 )
 same(cputMedicalLab.minAps, 38, 'CPUT Medical Laboratory Sciences uses the published 38-point mainstream threshold')
+
+const cputNuclearMedicine = COURSES.find((item) => item.id === 'cput-bsc-nuclear-medicine-technology')
+const cputOpticianry = COURSES.find((item) => item.id === 'cput-bhsc-opticianry')
+check(Boolean(cputNuclearMedicine && cputOpticianry), 'CPUT Nuclear Medicine Technology and Opticianry routes are present')
+const cputNuclearMissingLifeScience = profile({
+  'sepedi-hl': 70,
+  'english-fal': 60,
+  maths: 60,
+  'physical-sciences': 70,
+  geography: 70,
+  accounting: 70,
+  'business-studies': 70,
+  'life-orientation': 70,
+})
+same(
+  matching.evaluateCourse(cputNuclearMedicine, cputUniversity, cputNuclearMissingLifeScience).status,
+  'miss',
+  'CPUT Nuclear Medicine Technology requires both Life Sciences and Physical Sciences'
+)
+const cputOpticianryMathsLit = profile({
+  'sepedi-hl': 70,
+  'english-fal': 60,
+  'maths-lit': 60,
+  'life-sciences': 50,
+  'physical-sciences': 50,
+  geography: 70,
+  accounting: 70,
+  'business-studies': 70,
+  'life-orientation': 70,
+})
+same(
+  matching.evaluateCourse(cputOpticianry, cputUniversity, cputOpticianryMathsLit).status,
+  'qualify',
+  'CPUT Opticianry accepts Mathematical Literacy at the published level-5 alternative'
+)
 check(!cputMethod1MissingMaths.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1 even when the LO mark is the highest')
 
 const unisa = university('unisa', 'unisa', 42)
