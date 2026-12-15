@@ -4100,4 +4100,290 @@ COURSES.push(
   ),
 )
 
+
+/**
+ * VUT 2027 selected first-year routes. The institution score remains pending:
+ * the sources publish subject gates, programme thresholds and some bonuses,
+ * but do not establish one common subject-basket rule across all faculties.
+ */
+const VUT_2027_REQUIREMENTS = 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf'
+const VUT_FMS_2027 = 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf'
+const VUT_MATHS_TECH = ['maths', 'tech-maths']
+const VUT_MATHS_TECH_LIT = ['maths', 'tech-maths', 'maths-lit']
+const VUT_OTHER_SUBJECTS = SUBJECTS.map((s) => s.key).filter((key) =>
+  !ENGLISH.includes(key) && !['maths', 'maths-lit', 'tech-maths', 'life-orientation'].includes(key) && !key.startsWith('ap-')
+)
+const VUT_ANALYTICAL_OTHERS = VUT_OTHER_SUBJECTS.filter((key) => !['physical-sciences', 'tech-sciences'].includes(key))
+const VUT_OTHER_LANGUAGES = SUBJECTS.filter((s) =>
+  (s.key.endsWith('-hl') || s.key.endsWith('-fal')) && !ENGLISH.includes(s.key)
+).map((s) => s.key)
+
+COURSES.push(
+  // Applied & Computer Sciences (8)
+  {
+    id: 'vut-dip-analytical-chemistry', uni: 'vut', name: 'Diploma in Analytical Chemistry', faculty: 'Applied & Computer Sciences',
+    publishedApsMinimum: 21, requirements: [eng(50), { anyOf: VUT_MATHS_TECH, min: 50, label: 'Mathematics or Technical Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    minimumSubjectGroup: { anyOf: VUT_ANALYTICAL_OTHERS, count: 3, min: 40, label: 'Three additional NSC subjects at level 3 or higher' },
+    combinedSubjectPoints: { subjectGroups: [VUT_ANALYTICAL_OTHERS, VUT_ANALYTICAL_OTHERS, VUT_ANALYTICAL_OTHERS], minTotalPoints: 9, label: 'Three additional subjects must total at least 9 VUT points' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 21 points excluding Life Orientation, English at level 4, Mathematics or Technical Mathematics at level 4, Physical Sciences at level 4, and three other subjects totalling at least 9 points with at least 3 points each. Bokamoso checks the visible subject conditions but does not calculate the VUT total. TVET N4 Engineering Mathematics / Engineering Sciences routes are not represented in this NSC-only screen.',
+    careers: ['Analytical chemist', 'Laboratory analyst', 'Quality-control analyst'],
+  },
+  {
+    id: 'vut-dip-biotechnology', uni: 'vut', name: 'Diploma in Biotechnology', faculty: 'Applied & Computer Sciences',
+    publishedApsMinimum: 23, requirements: [eng(50), { anyOf: VUT_MATHS_TECH, min: 50, label: 'Mathematics or Technical Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 23 points excluding Life Orientation, with English, Mathematics / Engineering Mathematics, Physical Science / Engineering Science and Life Sciences at level 4. This models the stated NSC route only; TVET N4 equivalents need separate assessment. Bokamoso does not calculate the VUT total.',
+    careers: ['Biotechnologist', 'Laboratory technologist', 'Bioprocess technician'],
+  },
+  {
+    id: 'vut-dip-agricultural-management', uni: 'vut', name: 'Diploma in Agricultural Management', faculty: 'Applied & Computer Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [
+      [{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy' }],
+      [{ anyOf: ['agricultural-sciences'], min: 40, label: 'Agricultural Sciences or Life Sciences' }, { anyOf: ['life-sciences'], min: 40, label: 'Agricultural Sciences or Life Sciences' }],
+    ],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 21 points excluding LO for Mathematics / Technical Mathematics and 22 for Mathematical Literacy. English is level 4, Mathematics / Technical Mathematics level 3 or Mathematical Literacy level 4, and Agricultural Sciences or Life Sciences level 3. Business Studies, Economics, Computer Studies and Geography are recommended, not compulsory.',
+    careers: ['Agricultural manager', 'Farm operations coordinator', 'Agribusiness supervisor'],
+  },
+  {
+    id: 'vut-dip-environmental-science', uni: 'vut', name: 'Diploma in Environmental Science', faculty: 'Applied & Computer Sciences',
+    publishedApsMinimum: 21, requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 21 points excluding Life Orientation, with English, Mathematics and Physical Sciences each at level 4. Subject checks are shown separately from the VUT score.',
+    careers: ['Environmental officer', 'Environmental scientist', 'Conservation technician'],
+  },
+  {
+    id: 'vut-dip-information-technology', uni: 'vut', name: 'Diploma in Information Technology', faculty: 'Applied & Computer Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 50, label: 'Mathematics or Technical Mathematics (level 4)' }, { anyOf: ['maths-lit'], min: 70, label: 'Mathematical Literacy (level 6)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 4, min: 0, label: 'Four further NSC subjects excluding English, the selected Mathematics route and LO' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 26 points excluding LO for Mathematics / Technical Mathematics and 28 for Mathematical Literacy. English is level 4 and four further NSC subjects are listed. The leaflet explicitly sets a maximum six-subject basket for this IT route. Bokamoso does not calculate the VUT total.',
+    careers: ['Software developer', 'Systems analyst', 'IT support specialist'],
+  },
+  {
+    id: 'vut-dip-information-technology-extended', uni: 'vut', name: 'Extended Diploma in Information Technology', faculty: 'Applied & Computer Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 50, label: 'Mathematics or Technical Mathematics (level 4)' }, { anyOf: ['maths-lit'], min: 70, label: 'Mathematical Literacy (level 6)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 4, min: 0, label: 'Four further NSC subjects excluding English, the selected Mathematics route and LO' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS, pathway: true,
+    selectionNote: 'VUT publishes 24 points excluding LO for Mathematics / Technical Mathematics and 26 for Mathematical Literacy. English is level 4 and four further NSC subjects are listed. The leaflet explicitly sets a maximum six-subject basket for this IT route. This is a separate extended route; progression is not guaranteed.',
+    careers: ['Software developer', 'IT technician', 'Systems support analyst'],
+  },
+  {
+    id: 'vut-dip-non-destructive-testing', uni: 'vut', name: 'Diploma in Non-Destructive Testing', faculty: 'Applied & Computer Sciences',
+    publishedApsMinimum: 19, requirements: [eng(40), { anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics' }, { anyOf: ['physical-sciences', 'tech-sciences'], min: 50, label: 'Physical Sciences or Technical Sciences' }],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 19 points excluding LO; English and Mathematics / Technical Mathematics at level 3, and Physical Sciences or Technical Sciences at level 4. The NSC subject screen does not calculate the VUT score.',
+    careers: ['Non-destructive testing technician', 'Materials inspection technician', 'Quality assurance inspector'],
+  },
+  {
+    id: 'vut-bhsc-medical-laboratory-science', uni: 'vut', name: 'Bachelor of Health Sciences in Medical Laboratory Science', faculty: 'Applied & Computer Sciences — Health Sciences',
+    publishedApsMinimum: 27, requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 60, label: 'Life Sciences' }],
+    requiredNscPassLevel: 'bachelor', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 27 points excluding LO; English, Mathematics and Physical Sciences at level 4, and Life Sciences at level 5. Job-shadowing and placement testing may also apply.',
+    careers: ['Medical laboratory scientist', 'Clinical laboratory technologist', 'Biomedical laboratory scientist'],
+  },
+
+  // Engineering & Technology (9 mainstream routes plus Operations Management)
+  ...[
+    ['chemical', 'Chemical', 'Chemical engineer'],
+    ['civil', 'Civil', 'Civil engineering technologist'],
+    ['industrial', 'Industrial', 'Industrial engineering technician'],
+    ['mechanical', 'Mechanical', 'Mechanical engineering technician'],
+    ['metallurgical', 'Metallurgical', 'Metallurgical technician'],
+    ['electronic', 'Electronic', 'Electronic engineering technician'],
+    ['power', 'Power', 'Power engineering technician'],
+    ['process-control', 'Process Control', 'Process control technician'],
+    ['computer-systems', 'Computer Systems', 'Computer systems technician'],
+  ].map(([slug, label, career]) => ({
+    id: `vut-dip-${slug}-engineering`,
+    uni: 'vut',
+    name: `Diploma in ${label} Engineering`,
+    faculty: 'Engineering & Technology',
+    publishedApsMinimum: 24,
+    requirements: [{ anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, eng(50)],
+    requiredNscPassLevel: 'diploma' as const,
+    sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'The VUT 2027 mainstream Engineering diploma table lists Mathematics, Physical Sciences and English at level 4, with a total minimum of 24 points excluding Life Orientation. The institutional score remains pending and is not calculated by Bokamoso.',
+    careers: [career, 'Engineering technician', 'Engineering technologist'],
+  })),
+  {
+    id: 'vut-dip-operations-management', uni: 'vut', name: 'Diploma in Operations Management', faculty: 'Engineering & Technology',
+    publishedApsMinimum: 23, requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 40, label: 'Physical Sciences' }],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 23 points excluding LO, English and Mathematics at level 4, and Physical Sciences at level 3. The VUT score is not calculated or compared by Bokamoso.',
+    careers: ['Operations manager', 'Production planner', 'Process analyst'],
+  },
+
+  // Management Sciences (8 selected routes)
+  {
+    id: 'vut-dip-cost-management-accounting', uni: 'vut', name: 'Diploma in Cost and Management Accounting', faculty: 'Management Sciences — Accountancy',
+    requirements: [eng(50), { anyOf: ['accounting'], min: 50, label: 'Accounting' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy (level 5)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English and Accounting at level 4. Mathematics / Technical Mathematics at level 3 has a 20-point minimum; Mathematical Literacy at level 5 has a 22-point minimum. Accounting and Mathematics attract bonus points. Bokamoso does not calculate the faculty score or bonus.',
+    careers: ['Cost accountant', 'Management accountant', 'Budget analyst'],
+  },
+  {
+    id: 'vut-dip-internal-auditing', uni: 'vut', name: 'Diploma in Internal Auditing', faculty: 'Management Sciences — Accountancy',
+    requirements: [eng(50), { anyOf: ['accounting'], min: 50, label: 'Accounting' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 70, label: 'Mathematical Literacy (level 6)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English and Accounting at level 4. Mathematics / Technical Mathematics at level 3 has a 20-point minimum; Mathematical Literacy at level 6 has a 23-point minimum. Accounting and Mathematics attract bonus points. Bokamoso does not calculate the faculty score or bonus.',
+    careers: ['Internal auditor', 'Risk analyst', 'Compliance officer'],
+  },
+  {
+    id: 'vut-dip-financial-information-systems', uni: 'vut', name: 'Diploma in Financial Information Systems', faculty: 'Management Sciences — Accountancy',
+    requirements: [eng(50), { anyOf: ['accounting'], min: 50, label: 'Accounting' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy (level 5)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English and Accounting at level 4. Mathematics / Technical Mathematics at level 3 has a 20-point minimum; Mathematical Literacy at level 5 has a 22-point minimum. Accounting and Mathematics attract bonus points. Bokamoso does not calculate the faculty score or bonus.',
+    careers: ['Financial systems analyst', 'Accounting systems support analyst', 'Business systems analyst'],
+  },
+  {
+    id: 'vut-dip-human-resource-management', uni: 'vut', name: 'Diploma in Human Resource Management', faculty: 'Management Sciences — Human Resource Management',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 1, min: 50, label: 'One additional subject at level 4 or higher' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English at level 4, Mathematics / Technical Mathematics at level 3 or Mathematical Literacy at level 4, and one other subject at level 4. It also describes three further subjects totalling at least 9 points with at least 3 each; that extra basket is not fully represented in this screen. Published score minimums are 20 or 21 depending on the Mathematics route, excluding LO. Bokamoso does not calculate the total or bonus.',
+    careers: ['Human resources officer', 'Talent acquisition specialist', 'Training coordinator'],
+  },
+  {
+    id: 'vut-dip-logistics', uni: 'vut', name: 'Diploma in Logistics', faculty: 'Management Sciences — Logistics and Supply Chain Management',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 1, min: 50, label: 'One additional subject at level 4 or higher' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English at level 4, Mathematics / Technical Mathematics at level 3 or Mathematical Literacy at level 4, and one other subject at level 4. Published score minimums are 20 or 21 depending on the Mathematics route, excluding LO. Bokamoso does not calculate the faculty score.',
+    careers: ['Logistics coordinator', 'Supply chain planner', 'Warehouse operations supervisor'],
+  },
+  {
+    id: 'vut-dip-marketing', uni: 'vut', name: 'Diploma in Marketing', faculty: 'Management Sciences — Marketing, Retail Business & Sport Management',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 1, min: 50, label: 'One additional subject at level 4 or higher' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English at level 4, Mathematics / Technical Mathematics at level 3 or Mathematical Literacy at level 4, and one other subject at level 4. Published score minimums are 20 or 21 depending on the Mathematics route, excluding LO. Bokamoso does not calculate the faculty score.',
+    careers: ['Marketing coordinator', 'Brand strategist', 'Market research assistant'],
+  },
+  {
+    id: 'vut-dip-retail-business-management', uni: 'vut', name: 'Diploma in Retail Business Management', faculty: 'Management Sciences — Marketing, Retail Business & Sport Management',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 1, min: 50, label: 'One additional subject at level 4 or higher' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English at level 4, Mathematics / Technical Mathematics at level 3 or Mathematical Literacy at level 4, and one other subject at level 4. Published score minimums are 20 or 21 depending on the Mathematics route, excluding LO. Bokamoso does not calculate the faculty score.',
+    careers: ['Retail manager', 'Store operations manager', 'Merchandising planner'],
+  },
+  {
+    id: 'vut-dip-sport-management', uni: 'vut', name: 'Diploma in Sport Management', faculty: 'Management Sciences — Marketing, Retail Business & Sport Management',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    minimumSubjectGroup: { anyOf: VUT_OTHER_SUBJECTS, count: 1, min: 50, label: 'One additional subject at level 4 or higher' },
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_FMS_2027,
+    selectionNote: 'The approved VUT 2027 FMS prospectus requires English at level 4, Mathematics / Technical Mathematics at level 3 or Mathematical Literacy at level 4, and one other subject at level 4. Published score minimums are 20 or 21 depending on the Mathematics route, excluding LO. Bokamoso does not calculate the faculty score.',
+    careers: ['Sport administrator', 'Sport programme coordinator', 'Events coordinator'],
+  },
+
+  // Human Sciences (11 selected routes)
+  {
+    id: 'vut-dip-fashion-photography-graphic-design-fine-art', uni: 'vut', name: 'Diploma in Fashion, Photography, Graphic Design and Fine Art', faculty: 'Human Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 30, label: 'Mathematics or Technical Mathematics (30% route)' }, { anyOf: ['maths-lit'], min: 40, label: 'Mathematical Literacy (40% route)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 21 points for Mathematics / Technical Mathematics or 22 for Mathematical Literacy, excluding LO. English is level 4; Mathematics / Technical Mathematics level 2 or Mathematical Literacy level 3 is accepted. A practical interview and portfolio submission are compulsory.',
+    careers: ['Fashion designer', 'Photographer', 'Graphic designer', 'Fine artist'],
+    note: 'Practical interview and portfolio submission are compulsory selection criteria.',
+  },
+  {
+    id: 'vut-dip-food-service-management', uni: 'vut', name: 'Diploma in Food Service Management', faculty: 'Human Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [
+      [{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }],
+      [{ anyOf: ['hospitality', 'tourism', 'accounting', 'business-studies', 'consumer-studies'], min: 50, label: 'One subject from the published Food Service list' }],
+    ],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 20 points for Mathematics / Technical Mathematics or 21 for Mathematical Literacy, excluding LO. English is level 4, one listed subject (Hospitality, Hotel, Tourism, Catering, Accounting, Business Studies or Consumer Studies) is level 4, and Mathematics is level 3 or Mathematical Literacy level 4. Hotel and Catering are not separate canonical NSC subject keys.',
+    careers: ['Food service manager', 'Catering operations manager', 'Hospitality supervisor'],
+  },
+  {
+    id: 'vut-dip-tourism-management', uni: 'vut', name: 'Diploma in Tourism Management', faculty: 'Human Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [
+      [{ anyOf: VUT_MATHS_TECH_LIT, min: 50, label: 'Mathematics, Technical Mathematics or Mathematical Literacy (level 4)' }],
+      [{ anyOf: ['tourism', 'geography', 'business-studies', 'history'], min: 50, label: 'One of Tourism, Geography, Business Studies or History' }],
+    ],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 20 points for Mathematics / Technical Mathematics or 21 for Mathematical Literacy, excluding LO. English, the Mathematics route and one of Tourism, Geography, Business Studies or History are required at level 4. The mature-applicant age exemption is not represented in this NSC screen.',
+    careers: ['Tourism manager', 'Travel consultant', 'Destination development officer'],
+  },
+  {
+    id: 'vut-dip-public-relations-management', uni: 'vut', name: 'Diploma in Public Relations Management', faculty: 'Human Sciences',
+    requirements: [eng(50), { anyOf: VUT_OTHER_LANGUAGES, min: 50, label: 'Other Language' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH_LIT, min: 40, label: 'Mathematics, Technical Mathematics or Mathematical Literacy (level 3)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 20 points for Mathematics / Technical Mathematics or 21 for Mathematical Literacy, excluding LO. English and another language are level 4, and the Mathematics / Mathematical Literacy route is shown at level 3 in the leaflet.',
+    careers: ['Public relations officer', 'Communications coordinator', 'Media relations assistant'],
+  },
+  {
+    id: 'vut-dip-ecotourism-management', uni: 'vut', name: 'Diploma in Ecotourism Management', faculty: 'Human Sciences',
+    requirements: [eng(50), { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 20 points for Mathematics / Technical Mathematics or 21 for Mathematical Literacy, excluding LO. English and Life Sciences are level 4; Mathematics / Technical Mathematics is level 3 or Mathematical Literacy level 4.',
+    careers: ['Ecotourism guide', 'Conservation tourism officer', 'Eco-lodge manager'],
+  },
+  {
+    id: 'vut-dip-legal-assistance', uni: 'vut', name: 'Diploma in Legal Assistance', faculty: 'Human Sciences',
+    requirements: [eng(60), { anyOf: VUT_OTHER_LANGUAGES, min: 40, label: 'Other Language' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 23 points for Mathematics / Technical Mathematics or 24 for Mathematical Literacy, excluding LO. English is level 5, another language level 3, and Mathematics / Technical Mathematics level 3 or Mathematical Literacy level 4.',
+    careers: ['Legal assistant', 'Paralegal', 'Legal secretary'],
+  },
+  {
+    id: 'vut-dip-labour-law', uni: 'vut', name: 'Diploma in Labour Law', faculty: 'Human Sciences',
+    requirements: [eng(60), { anyOf: VUT_OTHER_LANGUAGES, min: 40, label: 'Other Language' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 23 points for Mathematics / Technical Mathematics or 24 for Mathematical Literacy, excluding LO. English is level 5, another language level 3, and Mathematics / Technical Mathematics level 3 or Mathematical Literacy level 4.',
+    careers: ['Labour relations officer', 'Employee relations practitioner', 'Labour law assistant'],
+  },
+  {
+    id: 'vut-dip-safety-management', uni: 'vut', name: 'Diploma in Safety Management', faculty: 'Human Sciences',
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 21 points for Mathematics / Technical Mathematics or 22 for Mathematical Literacy, excluding LO. English is level 4 and the Mathematics / Mathematical Literacy subject levels are shown in the 2027 leaflet.',
+    careers: ['Safety officer', 'Occupational health and safety practitioner', 'Risk control officer'],
+  },
+  {
+    id: 'vut-dip-policing', uni: 'vut', name: 'Diploma in Policing', faculty: 'Human Sciences',
+    requirements: [eng(50), { anyOf: VUT_OTHER_LANGUAGES, min: 40, label: 'Other Language' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    requiredNscPassLevel: 'diploma', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 20 points for Mathematics / Technical Mathematics or 21 for Mathematical Literacy, excluding LO. English is level 4, another language level 3, and the Mathematics / Mathematical Literacy route is shown at level 3 in the leaflet.',
+    careers: ['Police administrator', 'Crime prevention officer', 'Community safety practitioner'],
+  },
+  {
+    id: 'vut-bed-senior-phase-fet', uni: 'vut', name: 'Bachelor of Education in Senior Phase and FET Teaching', faculty: 'Human Sciences — Education',
+    requirements: [{ anyOf: VUT_OTHER_LANGUAGES.concat(ENGLISH), min: 50, label: 'Language of Teaching and Learning' }, { anyOf: ['physical-sciences', 'tech-sciences'], min: 40, label: 'Physical Sciences or Technical Sciences' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 50, label: 'Mathematics or Technical Mathematics (level 4)' }, { anyOf: ['maths-lit'], min: 70, label: 'Mathematical Literacy (level 6)' }]],
+    requiredNscPassLevel: 'bachelor', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 22 points for Mathematics / Technical Mathematics or 24 for Mathematical Literacy, excluding LO. The leaflet lists Language of Teaching and Learning at level 4, the specified Mathematics route and Physical / Technical Sciences at level 3. A Bachelor NSC endorsement is required.',
+    careers: ['Senior Phase teacher', 'FET teacher', 'Subject educator'],
+  },
+  {
+    id: 'vut-bachelor-communication-studies', uni: 'vut', name: 'Bachelor of Communication Studies', faculty: 'Human Sciences',
+    requirements: [eng(60), { anyOf: VUT_OTHER_LANGUAGES, min: 50, label: 'Additional Language' }],
+    alternativeRequirementGroups: [[{ anyOf: VUT_MATHS_TECH, min: 40, label: 'Mathematics or Technical Mathematics (level 3)' }, { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy (level 4)' }]],
+    requiredNscPassLevel: 'bachelor', sourceUrl: VUT_2027_REQUIREMENTS,
+    selectionNote: 'VUT publishes 20 points for Mathematics / Technical Mathematics or 21 for Mathematical Literacy, excluding LO. English is level 5, an additional language level 4, and Mathematics / Technical Mathematics level 3 or Mathematical Literacy level 4. A Bachelor NSC endorsement is required.',
+    careers: ['Communications specialist', 'Journalist', 'Public affairs officer'],
+  },
+)
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)

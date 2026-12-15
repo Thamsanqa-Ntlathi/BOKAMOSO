@@ -265,7 +265,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 329, 'The selected programme catalogue contains 329 records, including 48 UNIVEN and four TUT routes')
+same(COURSES.length, 366, 'The selected programme catalogue contains 366 records, including VUT, UNIVEN and TUT routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 17, 'Seventeen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 9, 'Nine universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
@@ -822,6 +822,48 @@ same(scorelessDutMatch.status, 'qualify', 'A scoreless programme can pass its pu
 same(scorelessDutMatch.apsShort, 0, 'A programme without a published numeric threshold has no invented APS gap')
 check(!scorelessDutMatch.gaps.some((gap) => gap.includes('undefined needed')), 'Scoreless programme matching never prints an undefined threshold')
 
+const vut = UNIVERSITIES.find((institution) => institution.id === 'vut')
+check(Boolean(vut), 'VUT remains present in the 26-university directory')
+same(vut.method, 'pending', 'VUT remains score-pending until cross-faculty scoring and bonus rules are reconciled')
+check(vut.methodNote.includes('faculty-specific'), 'VUT pending explanation warns that programme rules differ by faculty')
+const vutCourses = COURSES.filter((item) => item.uni === 'vut')
+same(vutCourses.length, 37, 'Thirty-seven selected official VUT 2027 routes are present')
+check(vutCourses.every((item) => item.minAps === undefined && Boolean(item.selectionNote) && Boolean(item.sourceUrl)), 'VUT routes do not pretend published point thresholds were compared with a learner score')
+const vutMechanical = vutCourses.find((item) => item.id === 'vut-dip-mechanical-engineering')
+check(Boolean(vutMechanical), 'VUT Mechanical Engineering mainstream route is present')
+const vutProfile = profile({
+  'english-hl': 65, maths: 65, 'physical-sciences': 65, geography: 55,
+  accounting: 55, 'life-sciences': 55, 'sepedi-hl': 60, 'life-orientation': 80,
+})
+const vutEngineeringMatch = evaluateCourse(vutMechanical, vut, vutProfile)
+same(vutEngineeringMatch.status, 'pending', 'VUT Engineering remains score-pending even when the listed subject conditions are met')
+check(vutEngineeringMatch.gaps.some((gap) => gap.includes('published APS minimum of 24')), 'VUT Engineering shows its published 24-point minimum without comparing a guessed score')
+check(!vutEngineeringMatch.gaps.some((gap) => gap.includes('APS 0 vs 24')), 'VUT Engineering never compares a fabricated zero score with its published threshold')
+const vutAnalytical = vutCourses.find((item) => item.id === 'vut-dip-analytical-chemistry')
+const vutAnalyticalMatch = evaluateCourse(vutAnalytical, vut, profile({
+  'english-hl': 55, maths: 50, 'physical-sciences': 50,
+  geography: 40, history: 40, accounting: 40, 'life-orientation': 50,
+}))
+check(!vutAnalyticalMatch.gaps.some((gap) => gap.startsWith('Three additional NSC subjects')), 'VUT Analytical Chemistry checks three distinct other subjects at level 3')
+check(!vutAnalyticalMatch.gaps.some((gap) => gap.startsWith('Three additional subjects must total')), 'VUT Analytical Chemistry checks the three-subject 9-point subtotal')
+const vutAnalyticalMissing = evaluateCourse(vutAnalytical, vut, profile({
+  'english-hl': 55, maths: 50, 'physical-sciences': 50,
+  geography: 40, history: 40, 'life-orientation': 50,
+}))
+check(vutAnalyticalMissing.gaps.some((gap) => gap.startsWith('Three additional NSC subjects')), 'VUT Analytical Chemistry flags a missing third additional subject')
+const vutFood = vutCourses.find((item) => item.id === 'vut-dip-food-service-management')
+const vutFoodMathLit = evaluateCourse(vutFood, vut, profile({
+  'english-hl': 55, 'maths-lit': 55, hospitality: 55, geography: 50,
+  accounting: 50, 'life-orientation': 50,
+}))
+check(!vutFoodMathLit.gaps.some((gap) => gap.startsWith('One of these alternatives is required')), 'VUT Food Service accepts the published Mathematical Literacy level-4 route')
+const vutFoodWrongMathLit = evaluateCourse(vutFood, vut, profile({
+  'english-hl': 55, 'maths-lit': 45, hospitality: 55, geography: 50,
+  accounting: 50, 'life-orientation': 50,
+}))
+check(vutFoodWrongMathLit.gaps.some((gap) => gap.startsWith('One of these alternatives is required')), 'VUT Food Service rejects Mathematical Literacy below its level-4 threshold')
+same(allMatches(vutProfile, [vut]).length, 0, 'Unverified VUT routes are not presented as confirmed AI recommendations')
+same(findAlternatives('engineer', vutProfile, [vut]).length, 0, 'Unverified VUT routes are excluded from automated alternatives')
 const ufh = UNIVERSITIES.find((institution) => institution.id === 'ufh')
 check(Boolean(ufh), 'UFH remains present in the 26-university directory')
 same(ufh.method, 'pending', 'UFH score conversion remains pending until a common 2027 formula is verified')
