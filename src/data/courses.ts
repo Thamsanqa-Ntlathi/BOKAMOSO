@@ -2107,7 +2107,6 @@ const wsuOtherSubjects = SUBJECTS
   .filter((subject) => !subject.key.endsWith('-hl') && !subject.key.endsWith('-fal') && subject.key !== 'life-orientation')
   .map((subject) => subject.key)
 const wsuOtherSubjectsExceptMaths = wsuOtherSubjects.filter((subject) => !['maths', 'maths-lit'].includes(subject))
-const wsuArtsSubjects = ['music', 'dance-studies', 'dramatic-arts', 'visual-arts']
 const wsuBusinessSubjects = ['accounting', 'business-studies', 'economics']
 const wsuTechnicalSubjects = [
   'tech-maths', 'tech-sciences', 'egd', 'civil-tech', 'electrical-tech',
@@ -2119,10 +2118,7 @@ const wsuBachelor = { requiredNscPassLevel: 'bachelor' as const, minimumSubjects
 const wsuDiploma = { requiredNscPassLevel: 'diploma' as const, minimumSubjectsAtLevel: wsuDiplomaSubjects }
 const wsuEng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English (Home or First Additional Language)' })
 const wsuMaths = (min: number) => ({ anyOf: ['maths'], min, label: 'Mathematics' })
-const wsuMathsOrTech = (min: number) => ({ anyOf: ['maths', 'tech-maths'], min, label: 'Mathematics or Technical Mathematics' })
-const wsuMathsLit = (min: number) => ({ anyOf: ['maths-lit'], min, label: 'Mathematical Literacy' })
 const wsuPhysical = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
-const wsuPhysicalOrTechnical = (min: number) => ({ anyOf: ['physical-sciences', 'tech-sciences'], min, label: 'Physical Sciences or Technical Sciences' })
 const wsuLife = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
 const wsuAfrican = (min: number) => ({ anyOf: wsuAfricanLanguages, min, label: 'Another African language' })
 
@@ -2397,16 +2393,10 @@ COURSES.push(
     name: 'Diploma in Mechanical Engineering',
     faculty: 'Engineering, Built Environment & Information Technology',
     minAps: 24,
-    requirements: [wsuEng(50)],
+    requirements: [wsuEng(50), { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' }],
     oneOfRequirements: [
-      { anyOf: ['maths'], min: 50, label: 'Mathematics' },
-      { anyOf: ['tech-maths'], min: 50, label: 'Technical Mathematics' },
-    ],
-    alternativeRequirementGroups: [
-      [
-        { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
-        { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
-      ],
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+      { anyOf: ['tech-sciences'], min: 50, label: 'Technical Sciences' },
     ],
     apsSubjectGroups: [['maths', 'tech-maths'], ['physical-sciences', 'tech-sciences']],
     ...wsuDiploma,
@@ -2426,6 +2416,19 @@ COURSES.push(
     sourceUrl: WSU_2027_PROSPECTUS,
     careers: ['Application developer', 'Software developer', 'Web developer', 'Systems analyst'],
     note: 'Mainstream Mathematics route. The prospectus publishes a separate 24-point route for Mathematical Literacy and lower entry options for the extended curriculum.',
+  },
+  {
+    id: 'wsu-diploma-ict-applications-development-maths-lit',
+    uni: 'wsu',
+    name: 'Diploma in Information and Communications Technology — Applications Development (Mathematical Literacy route)',
+    faculty: 'Engineering, Built Environment & Information Technology',
+    minAps: 24,
+    requirements: [wsuEng(50), wsuMathsLit(60)],
+    apsSubjectGroups: [['maths-lit']],
+    ...wsuDiploma,
+    sourceUrl: WSU_2027_PROSPECTUS,
+    careers: ['Application developer', 'Software developer', 'Web developer', 'Systems analyst'],
+    note: 'Mainstream Mathematical Literacy route. The prospectus lists a separate minimum APS of 24 for applicants using Mathematical Literacy.',
   },
 
   // ─── WSU Law, Humanities and Social Sciences ──────────────────────────────
