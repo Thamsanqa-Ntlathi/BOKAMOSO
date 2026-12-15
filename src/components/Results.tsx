@@ -105,6 +105,17 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
+          {match.course.sourceUrl && (
+            <a
+              href={match.course.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-block text-xs font-semibold underline underline-offset-4"
+              style={{ color: 'var(--ok-indigo)' }}
+            >
+              Official {match.course.sourceYear ?? ''} requirements · checked {match.course.verifiedOn ?? 'date not recorded'} →
+            </a>
+          )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {match.course.careers.map((c) => (
@@ -206,6 +217,17 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {uni.apsSourceUrl && (
+                    <a
+                      href={uni.apsSourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-block text-xs font-semibold underline underline-offset-4"
+                      style={{ color: 'var(--ok-indigo)' }}
+                    >
+                      {uni.apsSourceLabel ?? 'Official APS source'} · verified {uni.apsVerifiedOn ?? 'date not recorded'} →
+                    </a>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
@@ -251,6 +273,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
                 </div>
+              ) : matches.length === 0 ? (
+                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  The general APS calculation is available, but this university's programme catalogue has not yet been verified in Bokamoso. Use the official site above to check the exact qualification requirements.
+                </div>
               ) : qualifying.length > 0 && (
                 <>
                   <p className="label-caps mt-6">You meet the published minimum for</p>
@@ -275,7 +301,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              {uni.method !== 'pending' && matches.length > 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
