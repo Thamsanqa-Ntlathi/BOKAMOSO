@@ -3,7 +3,7 @@ import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 /** Number of decimal places needed to display an institution's official score. */
 export function apsDisplayDecimals(method: University['method']): number {
-  return method === 'maties' || method === 'rhodes' || method === 'univen' ? 1 : 0
+  return method === 'maties' || method === 'rhodes' || method === 'univen' || method === 'cput' ? 1 : 0
 }
 
 type Mark = { subject: string; mark: number }
@@ -89,6 +89,7 @@ export function computeAps(
   profile: LearnerProfile,
   requiredSubjectGroups: string[][] = [],
   includeLifeOrientation = false,
+  cputApsMethod: 'method1' | 'method2' | 'method3' = 'method1',
 ): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
@@ -104,6 +105,56 @@ export function computeAps(
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
+    }
+    case 'cput': {
+      // CPUT 2027 uses three programme-specific formulas. LO is excluded
+      // from all three. The course record selects the published method.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const method = cputApsMethod
+      const requiredGroups = method === 'method2'
+        ? [MATHS_PURE, ['physical-sciences'], ENGLISH]
+        : method === 'method3'
+          ? [MATHS_PURE, ['accounting'], ENGLISH]
+          : requiredSubjectGroups
+      const { chosen: six, missingGroups } = chooseSix(pool, requiredGroups)
+      const subjectCount = method === 'method1' ? 6 : method === 'method2' ? 4 : 6
+      const chosen = six.slice(0, subjectCount)
+      const weights = method === 'method2'
+        ? new Map([['maths', 2], ['physical-sciences', 2]])
+        : method === 'method3'
+          ? new Map([['maths', 2], ['accounting', 2]])
+          : new Map<string, number>()
+      let weightedTotal = 0
+      for (const m of chosen) {
+        const weight = weights.get(m.subject) ?? 1
+        const contribution = m.mark * weight
+        weightedTotal += contribution
+        res.counted.push({ subject: m.subject, mark: m.mark, points: contribution / 10 })
+      }
+      res.max = method === 'method3' ? 80 : 60
+      res.total = Math.round((weightedTotal / 10) * 10) / 10
+      res.complete = chosen.length === subjectCount && missingGroups.length === 0
+      if (missingGroups.length > 0 || chosen.length < subjectCount) {
+        res.notes.push(method === 'method1'
+          ? 'CPUT Method 1 needs six eligible NSC subjects, with programme-required subjects included in the six.'
+          : method === 'method2'
+            ? 'CPUT Method 2 needs Mathematics, Physical Sciences, English and one further eligible subject.'
+            : 'CPUT Method 3 needs Mathematics, Accounting, English and three further eligible subjects.')
+      }
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded from every CPUT APS method' : 'Outside the subject basket for this CPUT programme method',
+        })
+      }
+      res.notes.push(method === 'method1'
+        ? 'CPUT 2027 Method 1: add the six highest eligible subject percentages, including required subjects, then divide by 10. Maximum 60.'
+        : method === 'method2'
+          ? 'CPUT 2027 Method 2: double Mathematics and Physical Sciences, add English and the next-highest eligible subject, then divide by 10. Maximum 60.'
+          : 'CPUT 2027 Method 3: double Mathematics and Accounting, add English and the next three highest eligible subjects, then divide by 10. Maximum 80.')
+      res.notes.push('Life Orientation is excluded. Programme subject minimums and selection requirements are checked separately; meeting minimums does not guarantee admission.')
+      return res
     }
     case 'nmu': {
       // NMU 2027 Applicant Score: six actual percentages, not banded APS points.
