@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { matricPassType, computeAps } from '@/lib/aps'
+import { matricPassType, computeAps, apsDisplayDecimals } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 
@@ -226,7 +226,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                       ? 'Programme-specific'
                       : !aps.complete
                         ? 'Incomplete'
-                        : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' || uni.method === 'univen' ? 1 : 0} />}
+                        : <CountUp target={aps.total} decimals={apsDisplayDecimals(uni.method)} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
