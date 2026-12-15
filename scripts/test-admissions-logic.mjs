@@ -115,6 +115,13 @@ function course(uni, overrides = {}) {
 // Validate every subject reference in the live course and university data.
 const knownSubjectKeys = new Set(subjects.SUBJECTS.map((subject) => subject.key))
 const knownUniversityIds = new Set(UNIVERSITIES.map((institution) => institution.id))
+const umpInstitution = UNIVERSITIES.find((institution) => institution.id === 'ump')
+const unizuluInstitution = UNIVERSITIES.find((institution) => institution.id === 'uzulu')
+same(umpInstitution?.method, 'pending', 'UMP remains unscored until the institution-wide APS basket is verified beyond the BEd-specific rule')
+same(unizuluInstitution?.method, 'pending', 'UNIZULU remains unscored until current faculty-specific APS baskets are reconciled')
+const pendingUmpAps = computeAps(umpInstitution, profile({ 'english-hl': 90, maths: 90, 'life-orientation': 90, geography: 80, history: 80, 'physical-sciences': 80, 'life-sciences': 80 }))
+same(pendingUmpAps.complete, false, 'UMP must not display a provisional score from a faculty-specific formula')
+same(pendingUmpAps.total, 0, 'UMP pending method must not fabricate a numeric APS')
 const courseIds = new Set()
 const ulProgrammeRecords = COURSES.filter((item) => item.uni === 'ul')
 same(ulProgrammeRecords.length, 48, 'UL selected programme catalogue retains its 48 reviewed routes')
