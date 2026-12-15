@@ -262,6 +262,19 @@ const nmuTechnicalMaths = {
 const nmuTechnicalMathsResult = computeAps(nmu, nmuTechnicalMaths)
 same(nmuTechnicalMathsResult.total, 420, 'NMU recognises Technical Mathematics as the compulsory third fundamental subject')
 same(nmuTechnicalMathsResult.complete, true, 'NMU Technical Mathematics route can produce a complete score')
+const nmuNoLoKnownQuintile = computeAps(nmu, {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    maths: 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+  }),
+  schoolQuintile: '4',
+})
+same(nmuNoLoKnownQuintile.total, 420, 'NMU does not fabricate a quintile bonus when LO is missing')
+same(nmuNoLoKnownQuintile.complete, false, 'NMU keeps the subject-count route provisional until LO is entered')
 const nmuOverlappingRequirements = computeAps(nmu, nmuEight, [['maths'], ['physical-sciences']])
 same(nmuOverlappingRequirements.total, 445, 'NMU programme-required Mathematics already counted as a fundamental is not counted twice')
 same(nmuOverlappingRequirements.complete, true, 'Overlapping fundamental and programme subject groups do not falsely mark NMU incomplete')
