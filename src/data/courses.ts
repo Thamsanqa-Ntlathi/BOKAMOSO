@@ -3332,6 +3332,150 @@ COURSES.push(
     note: 'Admission is subject to departmental selection. The official 2027 guide lists an earlier application closing date for this programme.'
   },
 
+  // ─── CPUT (2027 prospectus; each qualification selects its published APS method) ──
+  {
+    id: 'cput-diploma-chemical-engineering',
+    uni: 'cput',
+    name: 'Diploma in Chemical Engineering',
+    faculty: 'Engineering & the Built Environment',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method2',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Chemical engineering technician', 'Process technician', 'Plant operations technologist', 'Quality control technician'],
+    note: '2027 mainstream minimum. CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and the next-best eligible subject. The Technical Mathematics alternative in the prospectus subject table is not substituted into the published Method 2 weighting formula.'
+  },
+  {
+    id: 'cput-bengtech-chemical-engineering',
+    uni: 'cput',
+    name: 'Bachelor of Engineering Technology in Chemical Engineering',
+    faculty: 'Engineering & the Built Environment',
+    minAps: 36,
+    requirements: [eng(60), pureMaths(60), { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method2',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Chemical engineer', 'Process engineer', 'Production engineer', 'Materials engineer'],
+    note: '2027 mainstream minimum. Programme-specific subject minimums apply in addition to CPUT Method 2.'
+  },
+  {
+    id: 'cput-diploma-civil-engineering',
+    uni: 'cput',
+    name: 'Diploma in Civil Engineering',
+    faculty: 'Engineering & the Built Environment',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method2',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Civil engineering technician', 'Construction technologist', 'Site supervisor', 'Infrastructure technician'],
+    note: '2027 mainstream minimum. Technical Sciences may be accepted for the separate programme subject threshold, but the Method 2 APS formula specifically doubles Mathematics and Physical Sciences.'
+  },
+  {
+    id: 'cput-bengtech-civil-engineering',
+    uni: 'cput',
+    name: 'Bachelor of Engineering Technology in Civil Engineering',
+    faculty: 'Engineering & the Built Environment',
+    minAps: 36,
+    requirements: [eng(60), pureMaths(60), { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method2',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Civil engineer', 'Structural engineer', 'Transportation engineer', 'Water infrastructure engineer'],
+    note: '2027 mainstream minimum. Programme-specific subject minimums apply in addition to CPUT Method 2.'
+  },
+  {
+    id: 'cput-diploma-mechanical-engineering',
+    uni: 'cput',
+    name: 'Diploma in Mechanical Engineering',
+    faculty: 'Engineering & the Built Environment',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method2',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Mechanical engineering technician', 'Maintenance technician', 'Manufacturing technologist', 'Design technician'],
+    note: '2027 mainstream minimum. Electrical Technology or other technical subjects may be recommended for some pathways; the published Method 2 score still doubles Mathematics and Physical Sciences.'
+  },
+  {
+    id: 'cput-diploma-electrical-engineering',
+    uni: 'cput',
+    name: 'Diploma in Engineering Technology in Electrical Engineering',
+    faculty: 'Engineering & the Built Environment',
+    minAps: 30,
+    requirements: [eng(50), pureMaths(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method2',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Electrical engineering technician', 'Electrical technologist', 'Power systems technician', 'Control systems technician'],
+    note: '2027 mainstream minimum. The prospectus also lists an Electrical Technology subject route, but the published Method 2 calculation doubles Mathematics and Physical Sciences; this score estimate is for the Physical Sciences route.'
+  },
+  {
+    id: 'cput-diploma-agriculture-mathematics',
+    uni: 'cput',
+    name: 'Diploma in Agriculture (Mathematics route)',
+    faculty: 'Applied Sciences',
+    minAps: 30,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
+    oneOfRequirements: [
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+    ],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences', 'physical-sciences']],
+    cputApsMethod: 'method1',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Agricultural technologist', 'Crop production manager', 'Farm operations manager', 'Agricultural research assistant'],
+    note: '2027 mainstream Mathematics route. CPUT Method 1 includes the six highest eligible subjects, with the programme-required subjects represented in the six.'
+  },
+  {
+    id: 'cput-diploma-agriculture-technical-mathematics',
+    uni: 'cput',
+    name: 'Diploma in Agriculture (Technical Mathematics route)',
+    faculty: 'Applied Sciences',
+    minAps: 31,
+    requirements: [eng(50), { anyOf: ['tech-maths'], min: 50, label: 'Technical Mathematics' }],
+    oneOfRequirements: [
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+    ],
+    apsSubjectGroups: [ENGLISH, ['tech-maths'], ['life-sciences', 'physical-sciences']],
+    cputApsMethod: 'method1',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Agricultural technologist', 'Crop production manager', 'Farm operations manager', 'Agricultural research assistant'],
+    note: '2027 mainstream Technical Mathematics route. The programme requires Technical Mathematics at 50% or higher and a minimum APS of 31.'
+  },
+  {
+    id: 'cput-diploma-analytical-chemistry',
+    uni: 'cput',
+    name: 'Diploma in Analytical Chemistry',
+    faculty: 'Applied Sciences',
+    minAps: 30,
+    requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
+    cputApsMethod: 'method1',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Analytical chemist', 'Laboratory analyst', 'Quality assurance analyst', 'Environmental laboratory technician'],
+    note: '2027 mainstream minimum; the prospectus lists a 45% alternative threshold in Mathematics or Physical Sciences when the other is at least 50%. This entry models the standard 50%/50% route only.'
+  },
+  {
+    id: 'cput-bachelor-environmental-health',
+    uni: 'cput',
+    name: 'Bachelor of Environmental Health',
+    faculty: 'Applied Sciences',
+    minAps: 32,
+    requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['life-sciences'], ['physical-sciences']],
+    cputApsMethod: 'method1',
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf',
+    careers: ['Environmental health practitioner', 'Public health inspector', 'Food safety officer', 'Occupational health practitioner'],
+    note: '2027 mainstream Mathematics route; the Technical Mathematics route has a higher APS minimum and is not represented by this entry.'
+  },
+
+
 )
 
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)
