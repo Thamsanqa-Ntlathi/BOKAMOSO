@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'pending'
 
 export interface University {
   id: string
@@ -58,6 +58,8 @@ export interface Course {
   apsSubjectGroups?: string[][]
   /** Extra distinct subjects from a permitted pool that must meet a level threshold. */
   minimumSubjectGroup?: { anyOf: string[]; count: number; min: number; label: string }
+  /** Programme-level NSC certificate pattern, separate from APS. */
+  minimumSubjectsAtLevel?: { count: number; min: number; label: string }
   /** At least one of these alternative subject thresholds must be met. */
   oneOfRequirements?: SubjectRequirement[]
   /** Each group represents a separate either/or requirement; one item in every group must be met. */
@@ -65,7 +67,11 @@ export interface Course {
   /** Extra summed institutional point threshold across named subject groups. */
   combinedSubjectPoints?: { subjectGroups: string[][]; minTotalPoints: number; label: string }
   /** NSC certificate endorsement required in addition to the programme AP/APS minimum. */
-  requiredNscPassLevel?: 'bachelor'
+  requiredNscPassLevel?: 'diploma' | 'bachelor'
+  /** Include the additional Life Orientation category when the prospectus says it is part of this qualification's APS. */
+  includeLifeOrientationInAps?: boolean
+  /** Optional course-specific score label, e.g. a special WSU Education score out of 56. */
+  apsScaleLabel?: string
   /** Direct official prospectus or qualification page used to verify this route. */
   sourceUrl?: string
   careers: string[]
