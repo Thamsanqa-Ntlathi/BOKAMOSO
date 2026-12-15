@@ -142,6 +142,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
               </div>
             </div>
             <div>
+              <div className="mt-6">
+                <label htmlFor="w-school-quintile" className="label-caps">
+                  Public school quintile (optional)
+                </label>
+                <select
+                  id="w-school-quintile"
+                  value={profile.schoolQuintile ?? ''}
+                  onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
+                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  <option value="">Not sure / prefer not to say</option>
+                  {(['1', '2', '3', '4', '5'] as const).map((q) => (
+                    <option key={q} value={q}>Quintile {q}</option>
+                  ))}
+                </select>
+                <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Only used for university calculations that publish a school-quintile adjustment. You can leave this blank.
+                </p>
+              </div>
               <span className="label-caps">What excites you? (pick any)</span>
               <div className="mt-3 flex flex-wrap gap-2">
                 {INTERESTS.map((interest) => {
