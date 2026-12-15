@@ -243,7 +243,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, pending: 2, miss: 3 }
   return out
     .filter((m) => m.status === 'qualify' || m.status === 'close')
     .sort((a, b) => order[a.status] - order[b.status] || (a.course.minAps ?? Number.POSITIVE_INFINITY) - (b.course.minAps ?? Number.POSITIVE_INFINITY))
@@ -277,7 +277,7 @@ export function findAlternatives(
   const pool = unis.flatMap((uni) => matchesForUniversity(uni, profile))
   return pool
     .filter((m) => keys.some((k) => m.course.name.toLowerCase().includes(k)))
-    .filter((m) => m.status !== 'miss')
+    .filter((m) => m.status === 'qualify' || m.status === 'close')
     .sort((a, b) => (a.course.minAps ?? Number.POSITIVE_INFINITY) - (b.course.minAps ?? Number.POSITIVE_INFINITY))
     .slice(0, limit)
 }
