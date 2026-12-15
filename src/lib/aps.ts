@@ -50,21 +50,29 @@ function baseResult(uni: University): ApsResult {
  * Compute the APS for one university from the learner's marks,
  * following that university's published method.
  */
-function chooseSix(pool: Mark[], requiredGroups: string[][] = []): Mark[] {
+function chooseSix(
+  pool: Mark[],
+  requiredGroups: string[][] = [],
+): { chosen: Mark[]; missingGroups: number[] } {
   const chosen: Mark[] = []
+  const missingGroups: number[] = []
   // Faculty-required subjects must remain in the six-subject total when the
   // institution's prospectus specifies the APS subject basket.
-  for (const group of requiredGroups) {
+  for (const [index, group] of requiredGroups.entries()) {
     const required = pool
       .filter((m) => group.includes(m.subject) && !chosen.includes(m))
       .sort((a, b) => b.mark - a.mark)[0]
-    if (required && chosen.length < 6) chosen.push(required)
+    if (required && chosen.length < 6) {
+      chosen.push(required)
+    } else {
+      missingGroups.push(index)
+    }
   }
   for (const mark of pool) {
     if (chosen.length >= 6) break
     if (!chosen.includes(mark)) chosen.push(mark)
   }
-  return chosen
+  return { chosen, missingGroups }
 }
 
 export function computeAps(
@@ -92,12 +100,13 @@ export function computeAps(
       // UNISA and UL both use six recognised 20-credit NSC subjects and
       // exclude LO. UL faculty rules can require particular subjects in that six.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const chosen = chooseSix(pool, requiredSubjectGroups)
+      const { chosen, missingGroups } = chooseSix(pool, requiredSubjectGroups)
       for (const m of chosen) {
         res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      res.complete = chosen.length === 6
+      res.complete = chosen.length === 6 && missingGroups.length === 0
+      if (missingGroups.length > 0) res.notes.push('One or more faculty-required subjects for this programme have not been entered; the displayed subject basket is provisional.')
       for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the six recognised 20-credit subjects' })
       }
@@ -173,8 +182,8 @@ export function computeAps(
         total += pts
       }
       res.total = total
-      res.complete = sortedByMark.length >= 7
-      if (!res.complete) res.notes.push('A complete Wits estimate needs all seven NSC subjects, including Life Orientation.')
+      res.complete = marks.some((m) => isLO(m.subject)) && marks.filter((m) => !isLO(m.subject) && !isAP(m.subject)).length >= 6
+      if (!res.complete) res.notes.push('A complete Wits estimate needs Life Orientation and six academic NSC subjects.')
       res.notes.push('English and Mathematics get bonus points from 60% up at Wits — a 59%→60% jump is worth 3 points.')
       res.notes.push('Life Orientation counts for up to 4 points at Wits (unlike most universities).')
       return res
@@ -189,8 +198,8 @@ export function computeAps(
         total += pts
       }
       res.total = total
-      res.complete = sortedByMark.length >= 7
-      if (!res.complete) res.notes.push('A complete UWC estimate needs all seven NSC subjects, including Life Orientation.')
+      res.complete = marks.some((m) => isLO(m.subject)) && marks.filter((m) => !isLO(m.subject) && !isAP(m.subject)).length >= 6
+      if (!res.complete) res.notes.push('A complete UWC estimate needs Life Orientation and six academic NSC subjects.')
       res.notes.push('English and Mathematics are weighted up to 15 points each at UWC.')
       return res
     }
