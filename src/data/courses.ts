@@ -3311,7 +3311,7 @@ COURSES.push(
     name: 'Bachelor of Pharmacy (BPharm)',
     faculty: 'Health Sciences',
     minAps: 410,
-    requirements: [{"anyOf":["maths"],"min":60,"label":"Mathematics"},{"anyOf":["physical-sciences"],"min":60,"label":"Physical Sciences"},{"anyOf":["english-hl","english-fal"],"min":50,"label":"Home Language or language of instruction"}],
+    requirements: [{"anyOf":["maths"],"min":60,"label":"Mathematics"},{"anyOf":["physical-sciences"],"min":60,"label":"Physical Sciences"},{"anyOf":["english-hl","afrikaans-hl","isizulu-hl","isixhosa-hl","sepedi-hl","tshivenda-hl","itsonga-hl","sesotho-hl","english-fal"],"min":50,"label":"Home Language or language of instruction"}],
     apsSubjectGroups: [['maths']],
     requiredNscPassLevel: 'bachelor',
     sourceUrl: 'https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment',
