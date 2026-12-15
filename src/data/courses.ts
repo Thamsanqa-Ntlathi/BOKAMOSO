@@ -3894,12 +3894,12 @@ COURSES.push(
   // ─── UNIVEN: Health Sciences ────────────────────────────────────────────
   univenBachelor(
     'univen-bachelor-nursing', 'Bachelor of Nursing — SHBBN', 'Health Sciences', 38,
-    [eng(60), { anyOf: LIFE_SCIENCE, min: 60, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    [eng(60), { anyOf: ['life-sciences'], min: 60, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
     ['Professional nurse', 'Midwife', 'Clinical nurse specialist', 'Community health nurse'],
   ),
   univenBachelor(
     'univen-bsc-nutrition', 'BSc in Nutrition — SHBBSN', 'Health Sciences', 34,
-    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    [eng(50), { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
     ['Nutritionist', 'Food systems researcher', 'Public health nutrition practitioner'],
     { oneOfRequirements: [
       { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences or Agricultural Sciences' },
@@ -3908,12 +3908,12 @@ COURSES.push(
   ),
   univenBachelor(
     'univen-bsc-sports-exercise-science', 'BSc in Sports and Exercise Science — SHBSES', 'Health Sciences', 34,
-    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    [eng(50), { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     ['Exercise scientist', 'Sports performance analyst', 'Physical activity programme specialist'],
   ),
   univenBachelor(
     'univen-bsc-biokinetics', 'BSc in Biokinetics — SHBBSK', 'Health Sciences', 34,
-    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    [eng(50), { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     ['Biokineticist (with required professional registration)', 'Exercise rehabilitation specialist', 'Wellness practitioner'],
   ),
   univenBachelor(
@@ -3927,7 +3927,7 @@ COURSES.push(
   ),
   univenDiploma(
     'univen-diploma-nursing', 'Diploma in Nursing — SHDPN', 28,
-    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
+    [eng(50), { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
     ['Staff nurse', 'Enrolled nurse', 'Community health nurse'],
   ),
   // ─── UNIVEN: Management, Commerce and Law ───────────────────────────────
@@ -4017,19 +4017,19 @@ COURSES.push(
   // ─── UNIVEN: Science, Engineering and Agriculture ──────────────────────
   univenBachelor(
     'univen-bsc-biochemistry-microbiology', 'BSc (Biochemistry and Microbiology) — MNBBSA', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Biochemist', 'Microbiologist', 'Laboratory scientist'],
     { note: 'Faculty selection procedures may also apply.' },
   ),
   univenBachelor(
     'univen-bsc-computer-science', 'BSc (Computer Science) — MNB BSP', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Software developer', 'Data analyst', 'Systems developer'],
     { note: 'Faculty selection procedures may also apply.' },
   ),
   univenBachelor(
     'univen-bsc-botany-zoology', 'BSc (Botany and Zoology) — MNBBSO', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Botanist', 'Zoologist', 'Ecologist', 'Conservation scientist'],
   ),
   univenBachelor(
@@ -4046,7 +4046,7 @@ COURSES.push(
   ),
   univenBachelor(
     'univen-bachelor-environmental-sciences-disaster-risk', 'Bachelor of Environmental Sciences in Disaster Risk Reduction — ESBBDR', 'Science, Engineering and Agriculture', 35,
-    [{ anyOf: ['geography'], min: 60, label: 'Geography' }, { anyOf: ['maths'], min: 60, label: 'Mathematics' }, { anyOf: LIFE_SCIENCE, min: 60, label: 'Life Sciences' }, eng(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['economics'], min: 50, label: 'Economics' }],
+    [{ anyOf: ['geography'], min: 60, label: 'Geography' }, { anyOf: ['maths'], min: 60, label: 'Mathematics' }, { anyOf: ['life-sciences'], min: 60, label: 'Life Sciences' }, eng(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['economics'], min: 50, label: 'Economics' }],
     ['Disaster risk analyst', 'Environmental risk officer', 'Disaster management practitioner'],
   ),
   // Agricultural degrees share the four published level-4 prerequisites.
@@ -4055,38 +4055,38 @@ COURSES.push(
     [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     ['Agricultural economist', 'Agribusiness analyst', 'Rural development practitioner'],
     { oneOfRequirements: [
-      { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences or Agricultural Sciences' },
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences or Agricultural Sciences' },
       { anyOf: ['agricultural-sciences'], min: 50, label: 'Life Sciences or Agricultural Sciences' },
     ] },
   ),
   univenBachelor(
     'univen-bsc-agribusiness-management', 'BSc in Agriculture (Agribusiness Management) — AGBAAM', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Agribusiness manager', 'Agricultural finance analyst', 'Farm enterprise manager'],
   ),
   univenBachelor(
     'univen-bsc-animal-science', 'BSc in Agriculture (Animal Science) — AGBAAS', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Animal scientist', 'Livestock production specialist', 'Animal nutrition researcher'],
   ),
   univenBachelor(
     'univen-bsc-horticultural-sciences', 'BSc in Agriculture (Horticultural Sciences) — AGBAHS', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Horticultural scientist', 'Crop production specialist', 'Nursery manager'],
   ),
   univenBachelor(
     'univen-bsc-plant-production', 'BSc in Agriculture (Plant Production) — AGBAPP', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Plant production specialist', 'Agronomist', 'Crop research assistant'],
   ),
   univenBachelor(
     'univen-bsc-soil-science', 'BSc in Soil Science — AGBASS', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Soil scientist', 'Land rehabilitation specialist', 'Soil conservation officer'],
   ),
   univenBachelor(
     'univen-bsc-forestry', 'BSc in Forestry — AGBBFR', 'Science, Engineering and Agriculture', 26,
-    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
     ['Forestry scientist', 'Forest manager', 'Conservation officer'],
   ),
   univenBachelor(
@@ -4094,7 +4094,7 @@ COURSES.push(
     [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     ['Food technologist', 'Food quality analyst', 'Food safety specialist'],
     { oneOfRequirements: [
-      { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences or Agricultural Sciences' },
+      { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences or Agricultural Sciences' },
       { anyOf: ['agricultural-sciences'], min: 50, label: 'Life Sciences or Agricultural Sciences' },
     ] },
   ),

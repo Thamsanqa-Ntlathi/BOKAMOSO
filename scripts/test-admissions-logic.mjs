@@ -166,6 +166,11 @@ const univenNursingMatch = evaluateCourse(univenNursing, UNIVERSITIES.find((item
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
 }))
 same(univenNursingMatch.status, 'qualify', 'UNIVEN Nursing requires its published 38-point score and all four subject thresholds')
+const univenNursingAgricultureOnly = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
+  'english-hl': 65, 'maths': 55, 'physical-sciences': 65, 'agricultural-sciences': 65,
+  'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
+}))
+check(univenNursingAgricultureOnly.gaps.some((gap) => gap.startsWith('Life Sciences')), 'UNIVEN Nursing does not substitute Agricultural Sciences for its explicitly required Life Sciences')
 const univenNursingWrongScience = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
   'english-hl': 65, 'maths': 55, 'physical-sciences': 55, 'life-sciences': 65,
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
