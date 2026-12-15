@@ -265,6 +265,25 @@ same(nmuTechnicalMathsResult.complete, true, 'NMU Technical Mathematics route ca
 const nmuOverlappingRequirements = computeAps(nmu, nmuEight, [['maths'], ['physical-sciences']])
 same(nmuOverlappingRequirements.total, 445, 'NMU programme-required Mathematics already counted as a fundamental is not counted twice')
 same(nmuOverlappingRequirements.complete, true, 'Overlapping fundamental and programme subject groups do not falsely mark NMU incomplete')
+const nmuElectricalCourse = courses.COURSES.find((item) => item.id === 'nmu-bengtech-electrical')
+const nmuElectricalMatch = matching.evaluateCourse(
+  nmuElectricalCourse,
+  nmu,
+  {
+    ...profile({
+      'sepedi-hl': 80,
+      'english-fal': 70,
+      maths: 60,
+      'physical-sciences': 70,
+      'life-sciences': 65,
+      geography: 75,
+      'life-orientation': 80,
+    }),
+    schoolQuintile: '4',
+  },
+)
+same(nmuElectricalMatch.aps.complete, true, 'NMU engineering programme basket remains complete when Mathematics is both fundamental and programme-required')
+same(nmuElectricalMatch.status, 'qualify', 'NMU electrical engineering route qualifies when the verified score and subject minimums are met')
 
 const wits = UNIVERSITIES.find((item) => item.id === 'wits')
 const witsResult = computeAps(wits, profile({
