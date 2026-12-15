@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { band8, bestIn, computeAps, matricPassType } from './aps'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -107,6 +107,41 @@ export function evaluateCourse(
           : `${req.label}: not entered (needs ${req.min}%)`
       })
       gaps.push(`One of these alternatives is required: ${options.join(' OR ')}`)
+    }
+  }
+
+  // NSC degree-endorsed qualifications need a bachelor certificate pass,
+  // not just enough institutional APS/AP points.
+  if (course.requiredNscPassLevel === 'bachelor') {
+    const pass = matricPassType(profile)
+    const endorsed = profile.grade !== '11' && pass.type === "Bachelor's Degree access"
+    if (!endorsed) {
+      missedSubjects += 1
+      gaps.push(
+        profile.grade === '11'
+          ? 'Grade 11 marks are provisional; a final NSC Bachelor pass endorsement must be confirmed in Grade 12.'
+          : `NSC Bachelor pass endorsement not established: ${pass.type}. ${pass.detail}`
+      )
+    }
+  }
+
+  // Some programmes require a combined AP threshold across named subjects.
+  if (course.combinedSubjectPoints) {
+    const rule = course.combinedSubjectPoints
+    const selected = rule.subjectGroups.map((group) => bestIn(profile, group))
+    const missing = selected.some((subject) => !subject)
+    const total = selected.reduce((sum, subject) => {
+      if (!subject) return sum
+      return sum + (subject.mark >= 30 ? band8(subject.mark) : 0)
+    }, 0)
+    if (missing || total < rule.minTotalPoints) {
+      missedSubjects += 1
+      const present = selected.filter(Boolean).length
+      gaps.push(
+        missing
+          ? `${rule.label}: enter all ${rule.subjectGroups.length} required subjects (currently ${present} of ${rule.subjectGroups.length}).`
+          : `${rule.label}: combined score ${total}; needs at least ${rule.minTotalPoints}.`
+      )
     }
   }
 
