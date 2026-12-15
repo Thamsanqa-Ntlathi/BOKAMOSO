@@ -105,6 +105,17 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
+          {match.course.sourceUrl && (
+            <a
+              href={match.course.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-xs font-semibold underline underline-offset-4"
+              style={{ color: 'var(--ok-indigo)' }}
+            >
+              Open official programme requirements ↗
+            </a>
+          )}
           {match.aps.counted.length > 0 && (
             <div className="mt-4 rounded-xl p-3" style={{ background: 'rgba(0,0,0,0.035)' }}>
               <p className="label-caps">Subjects used in this score</p>
