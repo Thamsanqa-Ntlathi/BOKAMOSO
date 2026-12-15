@@ -103,6 +103,11 @@ function MatchCard({ match }: { match: CourseMatch }) {
               ))}
             </ul>
           )}
+          {match.course.selectionNote && (
+            <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              Selection information: {match.course.selectionNote}
+            </p>
+          )}
           {match.course.note && (
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}

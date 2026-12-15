@@ -47,7 +47,7 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
     const uni = UNIVERSITY_MAP[m.course.uni]
     const flag = m.status === 'qualify' ? '✓' : '~'
     const scoreText = m.course.minAps === undefined
-      ? 'no numeric score minimum published; subject requirements shown'
+      ? `no numeric score minimum published; ${m.course.selectionNote ?? 'subject requirements shown'}`
       : `${uni.scoreLabel ?? 'APS'} ${m.course.minAps} ${uni.scaleLabel}`
     return `${flag} ${m.course.name} — ${uni.short} (${scoreText})`
   })
