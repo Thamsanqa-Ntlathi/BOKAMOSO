@@ -193,7 +193,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       if (!english) res.notes.push('WSU Category 1 requires English; add an English Home Language or First Additional Language mark.')
       if (!otherLanguage) res.notes.push('WSU Category 1 also requires a second language subject; the current total is incomplete until it is entered.')
       if (category2.length < 4) res.notes.push(`Your WSU Category 2 currently contains ${category2.length} of 4 subjects.`)
-      if (requiredSubjects.some((subject) => !category2.some((m) => m.subject === subject))) {
+      if (requiredSubjects.some((subject) => !isLanguage(subject) && !category2.some((m) => m.subject === subject))) {
         res.notes.push('A programme-required subject is missing from your entered marks and could not be included in Category 2.')
       }
       for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 4)) {
