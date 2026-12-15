@@ -351,18 +351,6 @@ const collegeOffering = (
 })
 
 
-const cjcOffering = (
-  id: string,
-  programme: string,
-  system: 'NC(V)' | 'NATED / Report 191',
-  levelLabel: string,
-  campus: string,
-  sourceUrl = 'https://cjc.edu.za/courses/',
-): TvetCollegeOffering => collegeOffering(
-  id, 'Central Johannesburg TVET College', programme, system, levelLabel,
-  sourceUrl, campus, undefined, undefined, CJC_SOURCE_CHECK_DATE,
-)
-
 const eecOffering = (
   id: string,
   college: string,
@@ -635,33 +623,33 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
 
   // Central Johannesburg TVET College: current public course index, checked 15 Dec 2026.
   // Stage labels are deliberately omitted where the index does not name a level.
-  cjcOffering("cjc-nated-art-design", "Art & Design", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
-  cjcOffering("cjc-nated-building-civil", "Building & Civil Engineering", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Ellis Park Campus"),
-  cjcOffering("cjc-nated-business-management", "Business Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
-  cjcOffering("cjc-nated-mechanical-engineering", "Mechanical Engineering", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus, Ellis Park Campus, Riverlea Campus"),
-  cjcOffering("cjc-nated-clothing-production", "Clothing Production", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus"),
-  cjcOffering("cjc-nated-cosmetology", "Cosmetology", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus"),
-  cjcOffering("cjc-nated-electrical-heavy-current", "Electrical Engineering (Heavy Current)", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus, Ellis Park Campus, Riverlea Campus"),
-  cjcOffering("cjc-nated-electrical-light-current", "Electrical Engineering (Light Current)", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus, Ellis Park Campus, Riverlea Campus"),
-  cjcOffering("cjc-nated-financial-management", "Financial Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
-  cjcOffering("cjc-nated-haircare", "Haircare", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus"),
-  cjcOffering("cjc-nated-hospitality", "Hospitality", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
-  cjcOffering("cjc-nated-human-resource-management", "Human Resource Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
-  cjcOffering("cjc-nated-studio-work", "Studio Work", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
-  cjcOffering("cjc-nated-travel-tourism", "Travel & Tourism", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Riverlea Campus"),
-  cjcOffering("cjc-nated-music-performance", "Music Performance", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
-  cjcOffering("cjc-nated-marketing-management", "Marketing Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
-  cjcOffering("cjc-ncv-cosmetology", "Cosmetology", "NC(V)", "NC(V) (level not specified on the course index)", "Alexandra Campus"),
-  cjcOffering("cjc-ncv-civil-engineering", "Civil Engineering & Building Construction", "NC(V)", "NC(V) (level not specified on the course index)", "Ellis Park Campus"),
-  cjcOffering("cjc-ncv-electrical-design", "Engineering & Related Design – Electrical", "NC(V)", "NC(V) (level not specified on the course index)", "Ellis Park Campus"),
-  cjcOffering("cjc-ncv-fitting-turning", "Engineering & Related Design – Fitting & Turning", "NC(V)", "NC(V) (level not specified on the course index)", "Ellis Park Campus"),
-  cjcOffering("cjc-ncv-motor-welding", "Engineering & Related Design – Motor or Welding", "NC(V)", "NC(V) (level not specified on the course index)", "Alexandra Campus"),
-  cjcOffering("cjc-ncv-fea", "Finance, Economics & Accounting", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
-  cjcOffering("cjc-ncv-hospitality", "Hospitality", "NC(V)", "NC(V) (level not specified on the course index)", "Smit Street Campus"),
-  cjcOffering("cjc-ncv-ict", "Information & Communication Technology", "NC(V)", "NC(V) Levels 2–4", "Troyeville Campus", "https://cjc.edu.za/top-courses-3/"),
-  cjcOffering("cjc-ncv-business-management", "Business Management", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
-  cjcOffering("cjc-ncv-marketing-management", "Marketing Management", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
-  cjcOffering("cjc-ncv-office-administration", "Office Administration", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
+  collegeOffering("cjc-nated-art-design", "Central Johannesburg TVET College", "Art & Design", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Smit Street Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-building-civil", "Central Johannesburg TVET College", "Building & Civil Engineering", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Ellis Park Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-business-management", "Central Johannesburg TVET College", "Business Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Parktown Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-mechanical-engineering", "Central Johannesburg TVET College", "Mechanical Engineering", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus, Ellis Park Campus, Riverlea Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-clothing-production", "Central Johannesburg TVET College", "Clothing Production", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-cosmetology", "Central Johannesburg TVET College", "Cosmetology", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-electrical-heavy-current", "Central Johannesburg TVET College", "Electrical Engineering (Heavy Current)", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus, Ellis Park Campus, Riverlea Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-electrical-light-current", "Central Johannesburg TVET College", "Electrical Engineering (Light Current)", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus, Ellis Park Campus, Riverlea Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-financial-management", "Central Johannesburg TVET College", "Financial Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Parktown Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-haircare", "Central Johannesburg TVET College", "Haircare", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-hospitality", "Central Johannesburg TVET College", "Hospitality", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Smit Street Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-human-resource-management", "Central Johannesburg TVET College", "Human Resource Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Parktown Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-studio-work", "Central Johannesburg TVET College", "Studio Work", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Smit Street Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-travel-tourism", "Central Johannesburg TVET College", "Travel & Tourism", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Riverlea Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-music-performance", "Central Johannesburg TVET College", "Music Performance", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Smit Street Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-nated-marketing-management", "Central Johannesburg TVET College", "Marketing Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "https://cjc.edu.za/courses/", "Parktown Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-cosmetology", "Central Johannesburg TVET College", "Cosmetology", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-civil-engineering", "Central Johannesburg TVET College", "Civil Engineering & Building Construction", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Ellis Park Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-electrical-design", "Central Johannesburg TVET College", "Engineering & Related Design – Electrical", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Ellis Park Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-fitting-turning", "Central Johannesburg TVET College", "Engineering & Related Design – Fitting & Turning", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Ellis Park Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-motor-welding", "Central Johannesburg TVET College", "Engineering & Related Design – Motor or Welding", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Alexandra Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-fea", "Central Johannesburg TVET College", "Finance, Economics & Accounting", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-hospitality", "Central Johannesburg TVET College", "Hospitality", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Smit Street Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-ict", "Central Johannesburg TVET College", "Information & Communication Technology", "NC(V)", "NC(V) Levels 2–4", "https://cjc.edu.za/top-courses-3/", "Troyeville Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-business-management", "Central Johannesburg TVET College", "Business Management", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-marketing-management", "Central Johannesburg TVET College", "Marketing Management", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+  collegeOffering("cjc-ncv-office-administration", "Central Johannesburg TVET College", "Office Administration", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
 ]
 
 function canonicalCollegeName(collegeName: string): string {
