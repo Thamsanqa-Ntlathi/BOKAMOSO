@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'top6Standard7' | 'top6Standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'wsu' | 'pending'
 
 export interface University {
   id: string
@@ -30,6 +30,11 @@ export interface University {
   website: string
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
+  /** Official source supporting the APS formula; only set when the exact formula is documented. */
+  apsSourceUrl?: string
+  apsSourceLabel?: string
+  /** Date the current formula was checked (YYYY-MM-DD). */
+  apsVerifiedOn?: string
 }
 
 export interface SubjectRequirement {
@@ -38,6 +43,8 @@ export interface SubjectRequirement {
   /** Minimum percentage required */
   min: number
   label: string
+  /** Optional per-subject thresholds when alternatives have different minimums. */
+  minBySubject?: Record<string, number>
 }
 
 export interface Course {
@@ -52,6 +59,10 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** Official institution source for this qualification's listed requirements. */
+  sourceUrl?: string
+  sourceYear?: string
+  verifiedOn?: string
 }
 
 export interface CountedSubject {
