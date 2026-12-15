@@ -4453,7 +4453,7 @@ const UFH_HEALTH_OTHER_SUBJECTS = SUBJECTS.map((subject) => subject.key).filter(
 )
 const UFH_2027_COURSES: Course[] = [
   {
-    id: "ufh-bsc-general-streams",
+    id: 'ufh-bsc-general-streams',
     uni: 'ufh',
     name: "Bachelor of Science — listed science streams",
     faculty: "Science and Agriculture",
@@ -4467,7 +4467,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Scientist","Research assistant","Data or laboratory analyst","GIS specialist"],
   },
   {
-    id: "ufh-bsc-extended-maths-route",
+    id: 'ufh-bsc-extended-maths-route',
     uni: 'ufh',
     name: "BSc — Extended Programme (Mathematics 40%, Physical Sciences 50% route)",
     faculty: "Science and Agriculture",
@@ -4482,7 +4482,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Scientist","Laboratory technician","GIS technician","Research assistant"],
   },
   {
-    id: "ufh-bsc-extended-physics-route",
+    id: 'ufh-bsc-extended-physics-route',
     uni: 'ufh',
     name: "BSc — Extended Programme (Mathematics 50%, Physical Sciences 40% route)",
     faculty: "Science and Agriculture",
@@ -4497,7 +4497,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Scientist","Laboratory technician","GIS technician","Research assistant"],
   },
   {
-    id: "ufh-bsc-agriculture-soil-science",
+    id: 'ufh-bsc-agriculture-soil-science',
     uni: 'ufh',
     name: "Bachelor of Science in Agriculture — Soil Science",
     faculty: "Science and Agriculture",
@@ -4512,7 +4512,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural scientist","Production specialist","Research or extension officer"],
   },
   {
-    id: "ufh-bsc-agriculture-horticulture",
+    id: 'ufh-bsc-agriculture-horticulture',
     uni: 'ufh',
     name: "Bachelor of Science in Agriculture — Horticulture",
     faculty: "Science and Agriculture",
@@ -4527,7 +4527,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural scientist","Production specialist","Research or extension officer"],
   },
   {
-    id: "ufh-bsc-agriculture-crops",
+    id: 'ufh-bsc-agriculture-crops',
     uni: 'ufh',
     name: "Bachelor of Science in Agriculture — Crops",
     faculty: "Science and Agriculture",
@@ -4542,7 +4542,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural scientist","Production specialist","Research or extension officer"],
   },
   {
-    id: "ufh-bsc-agriculture-animal-production",
+    id: 'ufh-bsc-agriculture-animal-production',
     uni: 'ufh',
     name: "Bachelor of Science in Agriculture — Animal Production",
     faculty: "Science and Agriculture",
@@ -4557,7 +4557,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural scientist","Production specialist","Research or extension officer"],
   },
   {
-    id: "ufh-bsc-agriculture-pasture-science",
+    id: 'ufh-bsc-agriculture-pasture-science',
     uni: 'ufh',
     name: "Bachelor of Science in Agriculture — Pasture Science",
     faculty: "Science and Agriculture",
@@ -4572,7 +4572,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural scientist","Production specialist","Research or extension officer"],
   },
   {
-    id: "ufh-bsc-agriculture-agricultural-economics",
+    id: 'ufh-bsc-agriculture-agricultural-economics',
     uni: 'ufh',
     name: "Bachelor of Science in Agriculture — Agricultural Economics",
     faculty: "Science and Agriculture",
@@ -4587,7 +4587,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural economist","Agribusiness analyst","Agricultural policy researcher"],
   },
   {
-    id: "ufh-bsc-agriculture-agricultural-economics-extended",
+    id: 'ufh-bsc-agriculture-agricultural-economics-extended',
     uni: 'ufh',
     name: "BSc Agriculture — Agricultural Economics (Extended Programme)",
     faculty: "Science and Agriculture",
@@ -4603,7 +4603,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural economist","Agribusiness analyst","Agricultural policy researcher"],
   },
   {
-    id: "ufh-bachelor-agriculture-maths",
+    id: 'ufh-bachelor-agriculture-maths',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Mathematics route",
     faculty: "Science and Agriculture",
@@ -4617,7 +4617,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural manager","Farm enterprise manager","Agricultural production specialist"],
   },
   {
-    id: "ufh-bachelor-agriculture-maths-lit",
+    id: 'ufh-bachelor-agriculture-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Mathematical Literacy route",
     faculty: "Science and Agriculture",
@@ -4631,7 +4631,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural manager","Farm enterprise manager","Agricultural production specialist"],
   },
   {
-    id: "ufh-bachelor-agriculture-extended-maths",
+    id: 'ufh-bachelor-agriculture-extended-maths',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Extended Programme (Mathematics route)",
     faculty: "Science and Agriculture",
@@ -4646,7 +4646,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural manager","Farm enterprise manager","Agricultural production specialist"],
   },
   {
-    id: "ufh-bachelor-agriculture-extended-maths-lit",
+    id: 'ufh-bachelor-agriculture-extended-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Extended Programme (Mathematical Literacy route)",
     faculty: "Science and Agriculture",
@@ -4661,7 +4661,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural manager","Farm enterprise manager","Agricultural production specialist"],
   },
   {
-    id: "ufh-bachelor-agricultural-extension-maths",
+    id: 'ufh-bachelor-agricultural-extension-maths',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Agricultural Extension (Mathematics route)",
     faculty: "Science and Agriculture",
@@ -4675,7 +4675,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural extension officer","Rural development practitioner","Agricultural advisor"],
   },
   {
-    id: "ufh-bachelor-agricultural-extension-maths-lit",
+    id: 'ufh-bachelor-agricultural-extension-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Agricultural Extension (Mathematical Literacy route)",
     faculty: "Science and Agriculture",
@@ -4689,7 +4689,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural extension officer","Rural development practitioner","Agricultural advisor"],
   },
   {
-    id: "ufh-bachelor-agricultural-extension-extended-maths",
+    id: 'ufh-bachelor-agricultural-extension-extended-maths',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Agricultural Extension (Extended, Mathematics route)",
     faculty: "Science and Agriculture",
@@ -4704,7 +4704,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural extension officer","Rural development practitioner","Agricultural advisor"],
   },
   {
-    id: "ufh-bachelor-agricultural-extension-extended-maths-lit",
+    id: 'ufh-bachelor-agricultural-extension-extended-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Agriculture — Agricultural Extension (Extended, Mathematical Literacy route)",
     faculty: "Science and Agriculture",
@@ -4719,7 +4719,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Agricultural extension officer","Rural development practitioner","Agricultural advisor"],
   },
   {
-    id: "ufh-badmin-public-administration-maths",
+    id: 'ufh-badmin-public-administration-maths',
     uni: 'ufh',
     name: "Bachelor of Administration in Public Administration — Mathematics route",
     faculty: "Management and Commerce",
@@ -4733,7 +4733,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Public administrator","Municipal officer","Policy analyst"],
   },
   {
-    id: "ufh-badmin-public-administration-maths-lit",
+    id: 'ufh-badmin-public-administration-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Administration in Public Administration — Mathematical Literacy route",
     faculty: "Management and Commerce",
@@ -4747,7 +4747,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Public administrator","Municipal officer","Policy analyst"],
   },
   {
-    id: "ufh-bcom-general",
+    id: 'ufh-bcom-general',
     uni: 'ufh',
     name: "Bachelor of Commerce",
     faculty: "Management and Commerce",
@@ -4761,7 +4761,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Commerce graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-economics",
+    id: 'ufh-bcom-economics',
     uni: 'ufh',
     name: "Bachelor of Commerce — Economics",
     faculty: "Management and Commerce",
@@ -4775,7 +4775,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Economics graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-industrial-psychology",
+    id: 'ufh-bcom-industrial-psychology',
     uni: 'ufh',
     name: "Bachelor of Commerce — Industrial Psychology",
     faculty: "Management and Commerce",
@@ -4789,7 +4789,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Human resources or organisational development graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-information-systems",
+    id: 'ufh-bcom-information-systems',
     uni: 'ufh',
     name: "Bachelor of Commerce — Information Systems",
     faculty: "Management and Commerce",
@@ -4803,7 +4803,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Business systems graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-general-extended",
+    id: 'ufh-bcom-general-extended',
     uni: 'ufh',
     name: "Bachelor of Commerce — Extended Curriculum Programme",
     faculty: "Management and Commerce",
@@ -4818,7 +4818,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Commerce graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-economics-extended",
+    id: 'ufh-bcom-economics-extended',
     uni: 'ufh',
     name: "Bachelor of Commerce — Economics (Extended Curriculum Programme)",
     faculty: "Management and Commerce",
@@ -4833,7 +4833,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Economics graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-industrial-psychology-extended",
+    id: 'ufh-bcom-industrial-psychology-extended',
     uni: 'ufh',
     name: "Bachelor of Commerce — Industrial Psychology (Extended Curriculum Programme)",
     faculty: "Management and Commerce",
@@ -4848,7 +4848,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Human resources or organisational development graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-bcom-information-systems-extended",
+    id: 'ufh-bcom-information-systems-extended',
     uni: 'ufh',
     name: "Bachelor of Commerce in Information Systems (Extended Curriculum Programme)",
     faculty: "Management and Commerce",
@@ -4863,7 +4863,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Business systems graduate","Business analyst","Management or administration practitioner"],
   },
   {
-    id: "ufh-llb",
+    id: 'ufh-llb',
     uni: 'ufh',
     name: "Bachelor of Laws (LLB)",
     faculty: "Law",
@@ -4877,7 +4877,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Legal practitioner (after required professional steps)","Legal advisor","Public-sector legal officer"],
   },
   {
-    id: "ufh-bcom-law-maths",
+    id: 'ufh-bcom-law-maths',
     uni: 'ufh',
     name: "Bachelor of Commerce in Law — Mathematics route",
     faculty: "Law",
@@ -4891,7 +4891,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Legal advisor","Compliance officer","Commercial law graduate"],
   },
   {
-    id: "ufh-bcom-law-maths-lit",
+    id: 'ufh-bcom-law-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Commerce in Law — Mathematical Literacy route",
     faculty: "Law",
@@ -4905,7 +4905,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Legal advisor","Compliance officer","Commercial law graduate"],
   },
   {
-    id: "ufh-bcom-law-tech-maths",
+    id: 'ufh-bcom-law-tech-maths',
     uni: 'ufh',
     name: "Bachelor of Commerce in Law — Technical Mathematics route",
     faculty: "Law",
@@ -4919,7 +4919,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Legal advisor","Compliance officer","Commercial law graduate"],
   },
   {
-    id: "ufh-bachelor-health-human-movement-maths",
+    id: 'ufh-bachelor-health-human-movement-maths',
     uni: 'ufh',
     name: "Bachelor of Health Sciences in Human Movement Science — Mathematics route",
     faculty: "Health Sciences",
@@ -4933,7 +4933,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Exercise scientist","Human movement practitioner","Sports performance analyst"],
   },
   {
-    id: "ufh-bachelor-health-human-movement-maths-lit",
+    id: 'ufh-bachelor-health-human-movement-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Health Sciences in Human Movement Science — Mathematical Literacy route",
     faculty: "Health Sciences",
@@ -4947,7 +4947,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Exercise scientist","Human movement practitioner","Sports performance analyst"],
   },
   {
-    id: "ufh-bsc-speech-language-pathology-maths",
+    id: 'ufh-bsc-speech-language-pathology-maths',
     uni: 'ufh',
     name: "Bachelor of Science in Speech Language Pathology — Mathematics route",
     faculty: "Health Sciences",
@@ -4961,7 +4961,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Speech-language therapist (after required professional registration)","Communication support practitioner"],
   },
   {
-    id: "ufh-bsc-speech-language-pathology-maths-lit",
+    id: 'ufh-bsc-speech-language-pathology-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Science in Speech Language Pathology — Mathematical Literacy route",
     faculty: "Health Sciences",
@@ -4975,7 +4975,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Speech-language therapist (after required professional registration)","Communication support practitioner"],
   },
   {
-    id: "ufh-bachelor-nursing-maths",
+    id: 'ufh-bachelor-nursing-maths',
     uni: 'ufh',
     name: "Bachelor of Nursing — Mathematics route",
     faculty: "Health Sciences",
@@ -4989,7 +4989,7 @@ const UFH_2027_COURSES: Course[] = [
     careers: ["Professional nurse (after required registration)","Midwife","Community health nurse"],
   },
   {
-    id: "ufh-bachelor-nursing-maths-lit",
+    id: 'ufh-bachelor-nursing-maths-lit',
     uni: 'ufh',
     name: "Bachelor of Nursing — Mathematical Literacy route",
     faculty: "Health Sciences",
