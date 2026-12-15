@@ -33,6 +33,20 @@ const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
+const isLanguage = (s: string) => LANGUAGES.includes(s)
+
+function chooseRequiredFirst(pool: Mark[], requiredSubjects: string[], limit: number): Mark[] {
+  const chosen: Mark[] = []
+  for (const subject of requiredSubjects) {
+    const mark = pool.find((item) => item.subject === subject)
+    if (mark && !chosen.includes(mark) && chosen.length < limit) chosen.push(mark)
+  }
+  for (const mark of pool) {
+    if (chosen.length >= limit) break
+    if (!chosen.includes(mark)) chosen.push(mark)
+  }
+  return chosen
+}
 
 function baseResult(uni: University): ApsResult {
   return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
@@ -42,7 +56,7 @@ function baseResult(uni: University): ApsResult {
  * Compute the APS for one university from the learner's marks,
  * following that university's published method.
  */
-export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
+export function computeAps(uni: University, profile: LearnerProfile, requiredSubjects: string[] = []): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
 
@@ -131,6 +145,65 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at Stellenbosch' : 'Outside the best 6' })
       }
+      return res
+    }
+
+
+    case 'top6Standard7':
+    case 'top6Standard8': {
+      // Used only where the institution documents a six-subject formula without
+      // a universal English/Maths requirement. Programme-required subjects are
+      // pulled into the six when the official rules say they form part of APS.
+      const band = uni.method === 'top6Standard8' ? band8 : band7
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseRequiredFirst(pool, requiredSubjects, 6)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded' : 'Outside the six recognised subjects',
+        })
+      }
+      if (chosen.length < 6) res.notes.push(`Your score currently uses ${chosen.length} of the 6 subjects required for a complete APS estimate.`)
+      if (uni.method === 'top6Standard7') {
+        res.notes.push('The standard NSC 1–7 bands are used; programme-specific subject minimums are checked separately.')
+      } else {
+        res.notes.push('The institution uses an 8-point band: 90%+ earns 8 points. Programme-specific subject minimums are checked separately.')
+      }
+      return res
+    }
+
+    case 'wsu': {
+      // WSU Category 1 is English plus one other language. Category 2 is the
+      // four highest remaining subjects, excluding Life Orientation and both
+      // Category 1 languages; programme-required subjects must be in Category 2.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const otherLanguage = pool
+        .filter((m) => isLanguage(m.subject) && !isEnglish(m.subject))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const languages = [english, otherLanguage].filter((m): m is Mark => Boolean(m))
+      const category2Pool = pool.filter((m) => !isLanguage(m.subject))
+      const category2 = chooseRequiredFirst(category2Pool, requiredSubjects, 4)
+      const chosen = [...languages, ...category2]
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (!english) res.notes.push('WSU Category 1 requires English; add an English Home Language or First Additional Language mark.')
+      if (!otherLanguage) res.notes.push('WSU Category 1 also requires a second language subject; the current total is incomplete until it is entered.')
+      if (category2.length < 4) res.notes.push(`Your WSU Category 2 currently contains ${category2.length} of 4 subjects.`)
+      if (requiredSubjects.some((subject) => !category2.some((m) => m.subject === subject))) {
+        res.notes.push('A programme-required subject is missing from your entered marks and could not be included in Category 2.')
+      }
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded' : isLanguage(m.subject) ? 'Only English and one other language count in Category 1' : 'Outside the four Category 2 subjects',
+        })
+      }
+      res.notes.push('WSU uses English plus one other language, then the four highest remaining subjects; required programme subjects must be among those four.')
       return res
     }
 
