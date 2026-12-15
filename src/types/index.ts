@@ -6,6 +6,8 @@ export interface SubjectMark {
 }
 
 export interface LearnerProfile {
+  /** Optional school quintile, used only where an institution explicitly awards a quintile bonus. */
+  schoolQuintile?: '1' | '2' | '3' | '4' | '5' | ''
   name: string
   grade: '11' | '12' | 'matriculated'
   province: string
@@ -13,7 +15,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'rhodes' | 'univen' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'rhodes' | 'univen' | 'nmu' | 'pending'
 
 export interface University {
   id: string
