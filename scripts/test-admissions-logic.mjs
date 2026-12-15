@@ -961,7 +961,7 @@ const ufhBadminLit = ufhCourses.find((item) => item.id === 'ufh-badmin-public-ad
 same(ufhBadminLit?.minAps, 28, 'UFH BAdmin applies the published 28-point Mathematical Literacy threshold')
 check(ufhBadminLit?.requirements.some((item) => item.anyOf.includes('maths-lit') && item.min === 30), 'UFH BAdmin Mathematical Literacy requirement is level 2')
 const ufhLlb = ufhCourses.find((item) => item.id === 'ufh-llb')
-check(ufhLlb?.oneOfRequirements?.[0]?.anyOf.includes('tech-maths'), 'UFH LLB accepts the published Technical Mathematics option')
+check(ufhLlb?.requirements.some((item) => item.anyOf.includes('tech-maths')), 'UFH LLB accepts the published Technical Mathematics option')
 same(ufhLlb?.minAps, 30, 'UFH LLB uses its 30-point published minimum')
 const ufhNursingLit = ufhCourses.find((item) => item.id === 'ufh-bachelor-nursing-maths-lit')
 same(ufhNursingLit?.minAps, 29, 'UFH Nursing applies the higher published Mathematical Literacy threshold')
