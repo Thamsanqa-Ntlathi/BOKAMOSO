@@ -50,7 +50,7 @@ const [subjects, aps, matching, courses, universities] = await Promise.all([
 ])
 
 const { band7, band8, computeAps, matricPassType } = aps
-const { evaluateCourse } = matching
+const { evaluateCourse, matchesForUniversity } = matching
 const { COURSES } = courses
 const { UNIVERSITIES } = universities
 
@@ -150,6 +150,31 @@ for (const item of COURSES) {
 }
 
 same(COURSES.length, 245, 'The selected programme catalogue contains 245 records')
+
+// Smoke-test every published programme against a complete, valid profile.
+// This catches bad subject references, unhandled requirement combinations,
+// NaN scores, and status regressions that a few hand-picked fixtures miss.
+const fullProfile = profile(Object.fromEntries(
+  subjects.SUBJECTS.map((subject) => [subject.key, 70]),
+))
+for (const institution of UNIVERSITIES) {
+  const result = aps.computeAps(institution, fullProfile)
+  check(Number.isFinite(result.total), `${institution.id} produces a finite score`)
+  check(result.total >= 0 && result.total <= institution.max, `${institution.id} score stays within its published scale`)
+  const institutionCourses = COURSES.filter((item) => item.uni === institution.id)
+  const matches = matchesForUniversity(institution, fullProfile)
+  same(matches.length, institutionCourses.length, `${institution.id} evaluates every selected programme`)
+  for (const match of matches) {
+    check(Number.isFinite(match.aps.total), `${match.course.id} produces a finite programme APS/AP`)
+    check(['qualify', 'close', 'miss'].includes(match.status), `${match.course.id} returns a valid match status`)
+    check(match.gaps.every((gap) => typeof gap === 'string' && gap.length > 0), `${match.course.id} has valid gap messages`)
+  }
+}
+same(
+  matchesForUniversity(UNIVERSITIES.find((item) => item.id === 'unisa'), fullProfile).length,
+  COURSES.filter((item) => item.uni === 'unisa').length,
+  'UNISA programme routes are all evaluated by the institution matcher',
+)
 
 same(band7(0), 1, 'The NSC 1–7 band maps 0–29% to one point')
 same(band7(80), 7, 'The NSC 1–7 band maps 80–100% to seven points')
@@ -298,4 +323,4 @@ const diplomaPass = matricPassType(profile({
 }))
 same(diplomaPass.type, 'Diploma access', 'NSC Diploma endorsement recognises the three-subject 40% pattern')
 
-console.log(`Admissions logic checks passed: ${assertions} assertions, including subject-key validation across ${UNIVERSITIES.length} universities and ${COURSES.length} programmes.`)
+console.log(`Admissions logic checks passed: ${assertions} assertions, including subject-key validation and full-profile smoke tests across ${UNIVERSITIES.length} universities and ${COURSES.length} programmes.`)
