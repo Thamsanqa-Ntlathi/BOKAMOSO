@@ -283,6 +283,35 @@ const ulWithoutMaths = computeAps(ul, profile(Object.fromEntries(Object.entries(
 ])
 same(ulWithoutMaths.complete, false, 'UL programme APS is incomplete when a required subject is absent')
 
+const univen = university('univen', 'univen', 70)
+const univenResult = computeAps(univen, profile({
+  'english-hl': 65,
+  maths: 95,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 60,
+  accounting: 50,
+  'sepedi-hl': 90,
+  'business-studies': 39,
+  'life-orientation': 100,
+}))
+same(univenResult.total, 51.5, 'UNIVEN sums seven eligible percentage/10 values, retaining one decimal')
+same(univenResult.counted.length, 7, 'UNIVEN counts exactly seven eligible subjects')
+same(univenResult.complete, true, 'UNIVEN score is complete with seven eligible subjects')
+check(!univenResult.counted.some((item) => item.subject === 'life-orientation'), 'UNIVEN excludes Life Orientation even when its mark is high')
+check(!univenResult.counted.some((item) => item.subject === 'business-studies'), 'UNIVEN excludes subjects below 40% from its APS basket')
+same(univenResult.max, 70, 'UNIVEN uses a seven-subject maximum of 70 points')
+const univenIncomplete = computeAps(univen, profile({
+  'english-hl': 65,
+  maths: 95,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 60,
+  accounting: 50,
+  'life-orientation': 100,
+}))
+same(univenIncomplete.complete, false, 'UNIVEN score stays incomplete with fewer than seven eligible subjects')
+
 const rhodes = university('ru', 'rhodes', 60)
 const rhodesResult = computeAps(rhodes, profile({
   'english-hl': 78,
