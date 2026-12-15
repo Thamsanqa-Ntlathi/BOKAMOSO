@@ -2,13 +2,13 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 13 scoring methods enabled; 13 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA and 64 WSU records (175 selected programme records across four institutions). Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source.
+**Current implementation status:** 14 scoring methods enabled; 12 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA and 64 WSU records (175 selected programme records across four institutions). Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also now been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
 ## Verified scoring methods
 
-The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds four more verified methods:
+The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds five more verified methods:
 
 ### University of South Africa (UNISA)
 
@@ -107,7 +107,21 @@ Official sources:
 - [Rhodes University — Undergraduate Information Booklet 2026](https://www.ru.ac.za/media/rhodesuniversity/content/facultyofcommerce/documents/Undergraduate_information_booklet_2026.pdf)
 - [Rhodes University — Student Admissions Policy 2024](https://www.ru.ac.za/media/rhodesuniversity/content/institutionalplanning/documents/Student_Admissions_Policy___Approved__2024.pdf)
 
-## Remaining 13 institutions — still pending
+### University of Venda (UNIVEN)
+
+**Status: 2027 university-wide APS formula verified and implemented; programme catalogue still pending.**
+
+The official UNIVEN Undergraduate Prospectus 2027 publishes a decimal-point APS. It uses the seven highest eligible NSC subjects when a learner has more than seven results, excludes Life Orientation, and excludes all subject marks below 40%. Each eligible percentage contributes percentage divided by ten (for example, 65% = 6.5 points and 95% = 9.5 points). The maximum is 70 points across seven subjects. The prospectus states a general bachelor's minimum of 26 points; its general admission information also describes four recognised 20-credit subjects at 50% or higher for degree entry. Programme-specific subject combinations and minimums still apply, and meeting the minimum does not guarantee selection.
+
+Implementation:
+- Dedicated `univen` scoring method; it does not incorrectly force Mathematics or English into the seven-subject basket.
+- Counts the seven highest marks at 40% or above, excludes Life Orientation and sub-40 results, and retains one decimal place.
+- Requires seven eligible subjects before the score is marked complete.
+- The score method is enabled independently of the programme catalogue; no UNIVEN course match is claimed until official 2027 programme requirements are transcribed and checked.
+
+Official source: [UNIVEN — Undergraduate Prospectus 2027 (PDF)](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
+
+## Remaining 12 institutions — still pending
 
 No calculator score is fabricated for these institutions. Their entries remain `method: 'pending'` until the official 2027 source establishes the complete formula and all material exceptions.
 
@@ -123,7 +137,7 @@ No calculator score is fabricated for these institutions. Their entries remain `
 | Sol Plaatje University (SPU) | Current programme minimums are surfaced, but the common 2027 score conversion needs a complete official source. |
 | Tshwane University of Technology (TUT) | Programme-level thresholds and some Life Orientation exclusions are evident; audit the full 2027 band table and exceptions first. |
 | University of Mpumalanga (UMP) | Verify 2027 general score formula and faculty-specific programme rules. |
-| University of Venda (UNIVEN) | Verify the 2027 formula, required subject groupings and faculty exceptions. |
+
 | University of Zululand (UNIZULU) | Reconcile the 2026 faculty handbook with a current 2027 institution-wide source before enabling a calculator. |
 | Vaal University of Technology (VUT) | 2027 minimum-requirements tables provide programme data, but the full common method and special subject routes need validation. |
 
