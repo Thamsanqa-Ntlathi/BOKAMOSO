@@ -715,7 +715,7 @@ const ulTwoAdditionalAt50 = {
 COURSES.push(
   {
     id: 'ul-mbchb',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'MBChB (Medicine)',
     faculty: 'Health Sciences — School of Medicine',
@@ -728,7 +728,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-medical-sciences',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Medical Sciences)',
     faculty: 'Health Sciences — School of Medicine',
@@ -741,7 +741,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-dietetics',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Dietetics)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -754,7 +754,7 @@ COURSES.push(
   },
   {
     id: 'ul-boptom',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BOptom (Optometry)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -767,7 +767,7 @@ COURSES.push(
   },
   {
     id: 'ul-bnurs',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BNurs (Bachelor of Nursing)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -780,7 +780,7 @@ COURSES.push(
   },
   {
     id: 'ul-bpharm',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BPharm (Pharmacy)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -795,7 +795,7 @@ COURSES.push(
 
   {
     id: 'ul-llb-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'LLB (Bachelor of Laws) — Extended Curriculum',
     faculty: 'Management & Law — School of Law',
@@ -812,7 +812,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-political-studies',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Political Studies)',
     faculty: 'Humanities — Social Sciences',
@@ -823,7 +823,7 @@ COURSES.push(
   },
   {
     id: 'ul-binfst',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BInfSt (Bachelor of Information Studies)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -838,7 +838,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-languages',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Languages stream)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -852,7 +852,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-translation-linguistics',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Translation and Linguistics)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -866,7 +866,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-performing-arts',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Performing Arts)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -880,7 +880,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-communication-studies',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Communication Studies)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -894,7 +894,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-media-studies',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Media Studies)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -908,7 +908,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-media-studies-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Media Studies) — Extended Curriculum',
     faculty: 'Humanities — Language and Communication Studies',
@@ -924,7 +924,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-languages-lo',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Languages and Life Orientation',
     faculty: 'Humanities — Education',
@@ -939,7 +939,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-social-sciences',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Languages and Social Sciences',
     faculty: 'Humanities — Education',
@@ -951,7 +951,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-economics-management',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Economics and Management Studies',
     faculty: 'Humanities — Education',
@@ -963,7 +963,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-maths-science-tech',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Mathematics, Science and Technology',
     faculty: 'Humanities — Education',
@@ -978,7 +978,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-foundation-phase',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Foundation Phase Teaching)',
     faculty: 'Humanities — Education',
@@ -992,7 +992,7 @@ COURSES.push(
   },
   {
     id: 'ul-bagricman',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAgricMan (Agricultural Management)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1003,7 +1003,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-agricultural-economics',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agricultural Economics)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1014,7 +1014,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-plant-production',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agriculture: Plant Production)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1025,7 +1025,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-animal-production',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agriculture: Animal Production)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1036,7 +1036,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-soil-science',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agriculture: Soil Science)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1047,7 +1047,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-environmental-resource-studies',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Environmental and Resource Studies)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1058,7 +1058,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-mathematical',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Mathematical Sciences stream)',
     faculty: 'Science & Agriculture — Mathematical and Computer Sciences',
@@ -1070,7 +1070,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-mathematical-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Mathematical Sciences stream) — Extended Curriculum',
     faculty: 'Science & Agriculture — Mathematical and Computer Sciences',
@@ -1083,7 +1083,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-life',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Life Sciences stream)',
     faculty: 'Science & Agriculture — Molecular & Life Sciences',
@@ -1095,7 +1095,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-life-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Life Sciences stream) — Extended Curriculum',
     faculty: 'Science & Agriculture — Molecular & Life Sciences',
@@ -1108,7 +1108,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-physical',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Physical Sciences stream)',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1120,7 +1120,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-physical-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Physical Sciences stream) — Extended Curriculum',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1133,7 +1133,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-geology',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Geology)',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1145,7 +1145,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-water-sanitation',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Water & Sanitation Sciences)',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1157,7 +1157,7 @@ COURSES.push(
   },
   {
     id: 'ul-bacc',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAcc (Accountancy)',
     faculty: 'Management & Law — School of Accountancy',
@@ -1169,7 +1169,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-accountancy',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Accountancy)',
     faculty: 'Management & Law — School of Accountancy',
@@ -1180,7 +1180,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-accountancy-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Accountancy) — Extended Curriculum',
     faculty: 'Management & Law — School of Accountancy',
@@ -1193,7 +1193,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-hrm',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Human Resource Management)',
     faculty: 'Management & Law — Economics and Management',
@@ -1204,7 +1204,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-hrm-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Human Resource Management) — Extended Curriculum',
     faculty: 'Management & Law — Economics and Management',
@@ -1216,7 +1216,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-business-management',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Business Management)',
     faculty: 'Management & Law — Economics and Management',
@@ -1227,7 +1227,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-business-management-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Business Management) — Extended Curriculum',
     faculty: 'Management & Law — Economics and Management',
@@ -1239,7 +1239,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-economics',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Economics)',
     faculty: 'Management & Law — Economics and Management',
@@ -1250,7 +1250,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-economics-extended',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Economics) — Extended Curriculum',
     faculty: 'Management & Law — Economics and Management',
@@ -1262,7 +1262,7 @@ COURSES.push(
   },
   {
     id: 'ul-badmin',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAdmin (Administration)',
     faculty: 'Management & Law — Economics and Management',
@@ -1273,7 +1273,7 @@ COURSES.push(
   },
   {
     id: 'ul-badmin-local-government',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAdmin (Local Government)',
     faculty: 'Management & Law — Economics and Management',
@@ -1284,7 +1284,7 @@ COURSES.push(
   },
   {
     id: 'ul-bdev-planning-management',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BDev (Planning and Management)',
     faculty: 'Management & Law — Economics and Management',
@@ -1300,7 +1300,7 @@ COURSES.push(
   },
   {
     id: 'ul-llb',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'LLB (Bachelor of Laws)',
     faculty: 'Management & Law — School of Law',
@@ -1312,7 +1312,7 @@ COURSES.push(
   },
   {
     id: 'ul-llb-hl',
-    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
+    sourceUrl: 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'LLB (Bachelor of Laws) — English Home Language route',
     faculty: 'Management & Law — School of Law',

@@ -116,6 +116,12 @@ function course(uni, overrides = {}) {
 const knownSubjectKeys = new Set(subjects.SUBJECTS.map((subject) => subject.key))
 const knownUniversityIds = new Set(UNIVERSITIES.map((institution) => institution.id))
 const courseIds = new Set()
+const ulProgrammeRecords = COURSES.filter((item) => item.uni === 'ul')
+same(ulProgrammeRecords.length, 48, 'UL selected programme catalogue retains its 48 reviewed routes')
+check(
+  ulProgrammeRecords.every((item) => item.sourceUrl === 'https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf'),
+  'Every selected UL programme links to the public University of Limpopo 2027 prospectus, not its staging host',
+)
 function validateGroup(group, label) {
   check(Array.isArray(group) && group.length > 0, `${label} has a non-empty subject group`)
   for (const key of group) {
