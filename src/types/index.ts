@@ -76,6 +76,8 @@ export interface CountedSubject {
 
 export interface ApsResult {
   uni: University
+  /** True only when all subjects needed by the institution's scoring method are present. */
+  complete: boolean
   total: number
   max: number
   counted: CountedSubject[]
