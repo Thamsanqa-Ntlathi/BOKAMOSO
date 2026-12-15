@@ -116,6 +116,10 @@ function course(uni, overrides = {}) {
 // Validate every subject reference in the live course and university data.
 const knownSubjectKeys = new Set(subjects.SUBJECTS.map((subject) => subject.key))
 const knownUniversityIds = new Set(UNIVERSITIES.map((institution) => institution.id))
+const tutInstitution = UNIVERSITIES.find((institution) => institution.id === 'tut')
+same(tutInstitution?.method, 'pending', 'TUT remains unscored until its programme-specific APS rules are reconciled')
+check(tutInstitution?.methodNote.includes('programme-specific weighting of required and critical subjects'), 'TUT pending card explains its official programme-specific scoring policy')
+check(tutInstitution?.methodNote.includes('exact common six-subject score basket is not established'), 'TUT pending card does not imply that a generic six-best formula is verified')
 const umpInstitution = UNIVERSITIES.find((institution) => institution.id === 'ump')
 const unizuluInstitution = UNIVERSITIES.find((institution) => institution.id === 'uzulu')
 same(umpInstitution?.method, 'pending', 'UMP remains unscored until the institution-wide APS basket is verified beyond the BEd-specific rule')

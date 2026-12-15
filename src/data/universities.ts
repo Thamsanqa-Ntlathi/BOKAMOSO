@@ -213,7 +213,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Ga-Rankuwa, Pretoria',
     province: 'Gauteng',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote: 'TUT excludes Life Orientation and NSC achievement level 1 from APS and requires at least six NSC subjects, including English and the programme-required Mathematics route. Its official rules allow programme-specific weighting of required and critical subjects, and 2027 programme entries use differing subject combinations and selection procedures. The exact common six-subject score basket is not established, so Bokamoso keeps the institutional score pending rather than guessing a total. Programme-specific APS thresholds and assessments must be checked separately.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.smu.ac.za',
