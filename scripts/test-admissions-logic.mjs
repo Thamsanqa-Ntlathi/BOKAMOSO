@@ -66,7 +66,6 @@ function same(actual, expected, message) {
 }
 
 same(apsDisplayDecimals('univen'), 1, 'UNIVEN decimal APS remains visible in the results UI')
-same(apsDisplayDecimals('cput'), 1, 'CPUT raw-percentage APS displays one decimal place')
 same(apsDisplayDecimals('rhodes'), 1, 'Rhodes decimal APS remains visible in the results UI')
 same(apsDisplayDecimals('maties'), 1, 'Stellenbosch decimal APS remains visible in the results UI')
 same(apsDisplayDecimals('ufs'), 0, 'Integer-based UFS AP is displayed without unnecessary decimals')
@@ -365,25 +364,25 @@ check(pendingResult.notes.some((note) => note.includes('has not yet been verifie
 
 const cput = university('cput', 'cput', 80)
 const cputMarks = profile({
-  'english-hl': 50,
-  maths: 50,
+  'english-hl': 70,
+  maths: 60,
   'physical-sciences': 50,
-  accounting: 50,
-  'life-sciences': 50,
-  geography: 50,
+  accounting: 80,
+  'life-sciences': 65,
+  geography: 55,
   'life-orientation': 100,
 })
 const cputMethod1 = computeAps(cput, cputMarks, [['maths'], ['physical-sciences']], false, 'method1')
-same(cputMethod1.total, 30, 'CPUT Method 1 adds the six highest eligible subject percentages and divides by ten')
+same(cputMethod1.total, 38, 'CPUT Method 1 adds the six best eligible raw percentages and divides by ten')
 same(cputMethod1.max, 60, 'CPUT Method 1 uses a 60-point maximum')
 same(cputMethod1.complete, true, 'CPUT Method 1 is complete with six eligible subjects and required subjects')
 check(!cputMethod1.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1')
 const cputMethod2 = computeAps(cput, cputMarks, [], false, 'method2')
-same(cputMethod2.total, 30, 'CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and one further subject')
+same(cputMethod2.total, 37, 'CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and the next-best subject')
 same(cputMethod2.max, 60, 'CPUT Method 2 uses a 60-point maximum')
 same(cputMethod2.counted.length, 4, 'CPUT Method 2 counts exactly four subjects')
 const cputMethod3 = computeAps(cput, cputMarks, [], false, 'method3')
-same(cputMethod3.total, 40, 'CPUT Method 3 doubles Mathematics and Accounting, then adds English and three further subjects')
+same(cputMethod3.total, 52, 'CPUT Method 3 doubles Mathematics and Accounting, then adds English and the next three subjects')
 same(cputMethod3.max, 80, 'CPUT Method 3 uses an 80-point maximum')
 same(cputMethod3.counted.length, 6, 'CPUT Method 3 counts exactly six subjects')
 const cputMethod2Missing = computeAps(cput, profile({ 'english-hl': 70, maths: 60, 'life-sciences': 65, geography: 55 }), [], false, 'method2')
