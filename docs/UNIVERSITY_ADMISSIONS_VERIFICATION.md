@@ -50,11 +50,17 @@ Source: [UL 2027 Undergraduate Prospectus](https://www.ul.ac.za/wp-content/uploa
 
 ### University of South Africa (Unisa) — general six-subject NSC 1–7 score
 
-Unisa's general admissions information uses six recognised 20-credit subjects and excludes 10-credit Life Orientation. The general score uses the standard NSC 1–7 scale, maximum 42.
+Unisa's general admissions information uses six recognised 20-credit subjects and excludes Life Orientation. The general score uses the standard NSC 1–7 scale, maximum 42. Qualification pages separately state an APS/AS and qualification-specific subject thresholds.
 
-Implementation: `top6Standard7`, maximum 42. Only the general APS is enabled. Unisa qualification-specific programme requirements have not yet been added to the catalogue, so Bokamoso explicitly explains that no Unisa course matches are available.
+Implementation: `top6Standard7`, maximum 42. Nine qualification records have been added:
+- Diploma in Chemical Engineering (90130), Civil Engineering (90137), Electrical Engineering (90138), Industrial Engineering (90136), Mechanical Engineering (90132) and Mining Engineering (90140): APS/AS 18. The NSC Diploma endorsement route requires English, Mathematics or Technical Mathematics (not Mathematical Literacy), and Physical Science or Technical Science at rating 4 (50%).
+- Diploma in Accounting Sciences (98200): APS/AS 18; 50% in the language of teaching and learning and 40% Mathematics or 50% Mathematical Literacy.
+- Diploma in Information Technology (98806): APS/AS 18; 50% in the language of teaching and learning and 50% Mathematics.
+- Bachelor of Science in Computing (98906): APS/AS 20; Degree endorsement, 50% in language of teaching and learning and Mathematics, plus CAT or IT at rating 4. Physical or Technical Science is additionally needed where the selected curriculum includes Physics or Chemistry.
 
-Source: [Unisa General Admission Requirements](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/?P_XSLFile=unisa/lms.xsl).
+English is used as a proxy for the language of teaching and learning; this must be confirmed against the learner's intended route. Records are flagged for manual review when the statutory NSC endorsement or an alternative N4, NC(V), Higher Certificate or curriculum-specific route must be checked. The numeric result is therefore not an admission guarantee.
+
+Sources: [Unisa General Admission Requirements](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/?P_XSLFile=unisa/lms.xsl); [Unisa official qualification catalogue](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications); [Chemical Engineering](https://w2.unisa.ac.za/CW/SITES/CORPORAT/DEFAULT/APPLY_FO/UNDERGRA/QUALIFIC/ALL_QUAL/DIPLO-23.HTM); [Civil Engineering](https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Civil-Engineering-(90137)); [Electrical Engineering](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Electrical-Engineering-(90138)); [Industrial Engineering](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Industrial-Engineering-(90136)); [Mechanical Engineering](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Mechanical-Engineering-(90132)); [Mining Engineering](https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Mining-Engineering-(90140)); [Accounting Sciences](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Accounting-Sciences-(98200)); [Information Technology](https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Diploma-in-Information-Technology-(98806-%E2%80%93-ITE)); [BSc Computing](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Science-in-Computing-(98906-%E2%80%93-COM)).
 
 ### Vaal University of Technology (VUT) — six-subject NSC 1–8 score
 
@@ -131,6 +137,6 @@ The pending state is intentional. In several cases the sources reviewed describe
 | APS methods active | 15 |
 | APS methods pending | 11 |
 | Universities with programme records | 14 |
-| Programme records in the catalogue | 160 |
+| Programme records in the catalogue | 169 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
