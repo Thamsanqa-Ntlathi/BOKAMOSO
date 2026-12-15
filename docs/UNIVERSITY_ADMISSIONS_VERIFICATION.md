@@ -5,6 +5,19 @@
 
 This register separates a university-wide APS formula from qualification-specific subject conditions. A calculator score is not an admission offer. Places may be limited, and universities may apply selection, assessment, portfolio, medical, campus or other conditions.
 
+## National Senior Certificate and higher-education pass estimates
+
+The results page also estimates the learner's national pass/access pattern separately from any university APS. This follows the Department of Basic Education's 2025 NSC pass-requirements summary:
+
+- NSC: 40% in Home Language, two other subjects at 40%, three other subjects at 30%, and at least six of seven subjects passed.
+- Higher Certificate access: 40% in Home Language, 30% in the institution's language of learning and teaching (LOLT), two other subjects at 40%, three other subjects at 30%, and at least six of seven passed.
+- Diploma access: 40% in Home Language, three other subjects at 40% (excluding Life Orientation), 30% in the institution's LOLT, one other subject at 30%, and at least six of seven passed.
+- Bachelor's Degree access: 40% in Home Language, four other subjects at 50% (excluding Life Orientation), 30% in the institution's LOLT, one other subject at 30%, and at least six of seven passed.
+
+Implementation note: the app can identify Home Language from the learner's entered subject key, but it currently uses the learner's English mark as a proxy for the institution's LOLT. Institutions may teach in another language, so learners should verify the LOLT requirement for their intended institution. The pass estimate is informational and does not replace an official NSC result or the university's qualification-specific rules. The Bachelor's check requires four other subjects at 50% and all five remaining academic subjects (excluding Home Language and Life Orientation) at 30% or higher, which represents the separate 30% subject condition as well as the 6-of-7 pass count.
+
+Official source: [Department of Basic Education, 2025 Director-General Technical Briefing — NSC Pass Requirements, page 44](https://www.education.gov.za/Portals/0/Documents/Reports/2025%20DG%20Technical%20Briefing%20NSC.pdf?ver=2026-01-12-191524-000#page=44).
+
 ## Current APS coverage
 
 The directory lists all 26 public universities. Fifteen APS methods are active and eleven remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The seven additional methods below were added or substantially updated using 2027 institutional material.
