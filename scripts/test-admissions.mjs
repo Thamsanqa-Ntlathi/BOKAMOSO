@@ -1392,16 +1392,23 @@ try {
 
 
   const uzuluCourses = COURSES.filter((course) => course.uni === 'uzulu')
-  assert.equal(uzuluCourses.length, 9,
-    'UNIZULU should expose nine 2027 CAO programme routes without enabling its institutional calculator')
-  assert.ok(uzuluCourses.every((course) =>
+  const uzuluHandbookCourses = uzuluCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+  )
+  const uzuluAdditionalCaoLeads = uzuluCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/download/New_Programmes.html',
+  )
+  assert.equal(uzuluCourses.length, 19,
+    'UNIZULU should expose nine detailed CAO Handbook routes and ten additional 2027 CAO Education listings while its institutional calculator remains disabled')
+  assert.equal(uzuluHandbookCourses.length, 9,
+    'Nine UNIZULU CAO Handbook routes must retain their detailed published minimums')
+  assert.ok(uzuluHandbookCourses.every((course) =>
     course.sourceYear === 2027 &&
-    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf' &&
     Boolean(course.programmeCode) &&
     Boolean(course.admissionReview),
-  ), 'Every UNIZULU CAO 2027 programme lead must carry its official source, programme code, year and pending-method review warning')
+  ), 'Every detailed UNIZULU CAO Handbook route must carry a source year, programme code and pending-method review warning')
   assert.deepEqual(
-    Object.fromEntries(uzuluCourses.map((course) => [course.programmeCode, course.minAps])),
+    Object.fromEntries(uzuluHandbookCourses.map((course) => [course.programmeCode, course.minAps])),
     {
       'ZU-M-BCN': 28,
       'ZU-A-AB2': 26,
@@ -1415,6 +1422,18 @@ try {
     },
     'UNIZULU programme minimums must match the explicit 2027 CAO Handbook values'
   )
+  assert.equal(uzuluAdditionalCaoLeads.length, 10,
+    'Ten additional UNIZULU BEd specialisation leads must be recorded from the CAO additional-programmes page')
+  assert.ok(uzuluAdditionalCaoLeads.every((course) =>
+    course.sourceYear === 2027 &&
+    course.minAps === 0 &&
+    course.applicationDeadline === '2026-11-30' &&
+    course.thresholdDescription?.includes('does not display the detailed minimum entry requirements') &&
+    Boolean(course.admissionReview) &&
+    course.requirements.length === 0,
+  ), 'UNIZULU additional CAO leads must record only visible index facts and leave detailed admission rules unmodelled')
+  assert.equal(new Set(uzuluAdditionalCaoLeads.map((course) => course.programmeCode)).size, 10,
+    'Every additional UNIZULU CAO programme lead must keep its distinct official code')
   assert.equal(COURSES.find((course) => course.id === 'uzulu-hcert-accountancy')?.nscEndorsement, undefined,
     'UNIZULU Higher Certificate must not be mislabeled as a bachelor or diploma endorsement')
 

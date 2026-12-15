@@ -126,6 +126,8 @@ Official 2027 programme source: https://www.cao.ac.za/Download/CAO%20HANDBOOK%20
 
 Official 2027 source: https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 
+**Additional CAO 2027 Education catalogue notice:** the CAO “New Programmes Not Listed in the Handbook” page lists ten four-year UNIZULU BEd Senior/FET subject-specialisation routes (codes ZU-M-IEO, IEP, IEQ, ILK, ILV, ILX, ILQ, ILF, ILI and ILZ) with a 30 November 2026 closing date. The index does not show their detailed minimum entry requirements, so these remain catalogue-only leads: no numeric points minimum, NSC endorsement or subject thresholds are inferred. Source: https://www.cao.ac.za/download/New_Programmes.html
+
 ### University of Fort Hare (UFH)
 **Status: pending — the official 2027 guide and live admissions calculator clarify programme requirements and score inputs, but do not publish one consistent 2027 conversion rule. Rechecked 15 December 2026.**
 

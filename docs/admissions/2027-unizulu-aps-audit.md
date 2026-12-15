@@ -117,3 +117,7 @@ https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 - Current Computer Science and Mathematics (SBSC21): https://www.science.unizulu.ac.za/cs/computer-science-and-mathematics-sbsc21/
 - Current Computer Science and Physics (SBSC22): https://www.science.unizulu.ac.za/cs/computer-science-and-physics-sbsc22/
 - Current Computer Science and Statistics (SBSC23): https://www.science.unizulu.ac.za/cs/computer-science-and-statistics-sbsc23/
+
+## Additional CAO 2027 Education listings
+
+The separate CAO page **New Programmes Not Listed in the Handbook** lists ten more UNIZULU BEd Senior Phase/FET subject-specialisation routes for 2027 entry. It displays each programme code, title, 30 November 2026 closing date and four-year duration, and provides a “View Minimum Entry Requirements” action. The index itself does not show the actual subject rules or points values. BOKAMOSO has therefore added these as catalogue-only leads with no numeric minimum, NSC endorsement or subject threshold. See `docs/admissions/2027-unizulu-additional-cao-programmes-audit.md` for the ten codes and source limitations. Source: https://www.cao.ac.za/download/New_Programmes.html
