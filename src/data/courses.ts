@@ -1315,4 +1315,34 @@ COURSES.push(
   },
 )
 
+
+// ─── University of South Africa (2027 qualification pages; APS /42) ────────
+// UNISA's general APS uses six recognised 20-credit subjects and excludes LO.
+// Qualification-specific prerequisites remain separate from the general APS.
+COURSES.push(
+  {
+    id: 'unisa-llb',
+    uni: 'unisa',
+    name: 'LLB (Bachelor of Laws)',
+    faculty: 'College of Law',
+    minAps: 20,
+    requirements: [eng(50)],
+    careers: ['Attorney (after required vocational training)', 'Advocate (after required training)', 'Legal adviser', 'Prosecutor'],
+    note: 'Qualification code 98680. The official page requires an NSC degree endorsement and at least 50% in the language of teaching and learning. Applicants may be directed to a Diploma or Higher Certificate route if they do not meet these requirements. Admission is subject to space and selection.',
+  },
+  {
+    id: 'unisa-bsc-computing',
+    uni: 'unisa',
+    name: 'BSc (Computing)',
+    faculty: 'College of Science, Engineering and Technology',
+    minAps: 20,
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' },
+    ],
+    careers: ['Software developer', 'Systems analyst', 'Application developer', 'Computing specialist'],
+    note: 'Qualification code 98906. The official 2027 requirement is at least 50% in the language of teaching and learning and 50% in Mathematics or Technical Mathematics. If a chosen curriculum includes Physics or Chemistry modules, 50% in Physical Sciences or Technical Sciences is also required. The registration rules also describe CAT/IT (or Computer Studies / ICDL) preparation; complete the current official qualification check before applying.',
+  },
+)
+
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)
