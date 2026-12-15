@@ -29,6 +29,10 @@ export interface University {
   max: number
   /** Label for the institution's score: APS or AP */
   scoreLabel?: string
+  /** General non-programme admission gates that apply across this institution. */
+  generalRequirements?: SubjectRequirement[]
+  /** Minimum number of distinct academic subjects at or above a percentage threshold. */
+  minimumSubjectsAtLevel?: { count: number; min: number; label: string }
   website: string
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
@@ -52,6 +56,8 @@ export interface Course {
   requirements: SubjectRequirement[]
   /** Required subject groups that must be included in the six-subject score for this programme. */
   apsSubjectGroups?: string[][]
+  /** Extra distinct subjects from a permitted pool that must meet a level threshold. */
+  minimumSubjectGroup?: { anyOf: string[]; count: number; min: number; label: string }
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
