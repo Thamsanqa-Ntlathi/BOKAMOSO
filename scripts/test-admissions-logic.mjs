@@ -942,7 +942,8 @@ check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Four academic sub
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth non-English subject at level 2')
 const ufhCourses = COURSES.filter((item) => item.uni === 'ufh')
 same(ufhCourses.length, 49, 'Forty-nine selected 2027 UFH programme routes are present')
-check(ufhCourses.every((item) => item.requiredNscPassLevel === 'bachelor' && item.sourceUrl?.includes('Study-Guide-2027.pdf')), 'Every selected UFH route checks Bachelor endorsement and links to the official 2027 guide')
+check(ufhCourses.every((item) => Boolean(item.requiredNscPassLevel) && item.sourceUrl?.includes('Study-Guide-2027.pdf')), 'Every selected UFH route checks its applicable NSC endorsement and links to the official 2027 guide')
+same(ufhCourses.find((item) => item.id === 'ufh-diploma-fine-art')?.requiredNscPassLevel, 'diploma', 'UFH Diploma in Fine Art correctly checks Diploma rather than Bachelor endorsement')
 const ufhSoil = ufhCourses.find((item) => item.id === 'ufh-bsc-agriculture-soil-science')
 same(ufhSoil?.minAps, 28, 'UFH Soil Science keeps its published 28-point minimum')
 const ufhScienceProfile = profile({
