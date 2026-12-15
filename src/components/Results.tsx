@@ -185,7 +185,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              National Senior Certificate pass level
+              NSC result and higher-education access estimate
             </p>
             <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
               {pass.type}
