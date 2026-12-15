@@ -86,6 +86,24 @@ export function evaluateCourse(
     }
   }
 
+  // A programme may have multiple independent either/or rules (e.g. UFS Nursing).
+  for (const alternatives of course.alternativeRequirementGroups ?? []) {
+    const met = alternatives.some((req) => {
+      const best = bestIn(profile, req.anyOf)
+      return Boolean(best && best.mark >= req.min)
+    })
+    if (!met) {
+      missedSubjects += 1
+      const options = alternatives.map((req) => {
+        const best = bestIn(profile, req.anyOf)
+        return best
+          ? `${req.label}: ${best.mark}% (needs ${req.min}%)`
+          : `${req.label}: not entered (needs ${req.min}%)`
+      })
+      gaps.push(`One of these alternatives is required: ${options.join(' OR ')}`)
+    }
+  }
+
   // A programme may require two or more distinct subjects from a broader pool.
   if (course.minimumSubjectGroup) {
     const rule = course.minimumSubjectGroup
