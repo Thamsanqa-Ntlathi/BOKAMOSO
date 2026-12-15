@@ -48,9 +48,9 @@ function chooseSix(pool: Mark[], requiredGroups: string[][] = []): Mark[] {
   // institution's prospectus specifies the APS subject basket.
   for (const group of requiredGroups) {
     const required = pool
-      .filter((m) => group.includes(m.subject))
+      .filter((m) => group.includes(m.subject) && !chosen.includes(m))
       .sort((a, b) => b.mark - a.mark)[0]
-    if (required && !chosen.includes(required) && chosen.length < 6) chosen.push(required)
+    if (required && chosen.length < 6) chosen.push(required)
   }
   for (const mark of pool) {
     if (chosen.length >= 6) break
