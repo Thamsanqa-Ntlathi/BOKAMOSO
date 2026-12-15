@@ -68,17 +68,10 @@ Official campus references:
 - [Daveyton Campus](https://eec.edu.za/daveyton-campus/)
 - [Kwa-Thema Campus](https://eec.edu.za/kwa-thema-campus/)
 - [Springs Campus](https://eec.edu.za/springs-campus/)
-- [Artisan & Skills Development Centre](https://eec.edu.za/artisan-skills-development-centre/)
 
-## Separate occupational, artisan and short-course routes
+## Additional programme categories outside this tranche
 
-The Courses page lists these separately from NC(V) and NATED:
-
-- Occupational programmes: Centre of Specialisation — Boilermaking; Dual System Pilot Project — Electrical; Dual System Pilot Project — Plumbing; Aircon and Refrigeration; Foundry — Pattern Maker, Molder and Melter; Tool Making; Automotive.
-- Learnership programmes: Furniture Making, Welding, Boilermaking and Community House Building.
-- Short courses: Basic Boilermaking; Basic Air Conditioning and Refrigeration Maintainer; Arc and Gas Welding Assistant; Automotive Servicing Skills; Community House Building (ceiling installation, glazing, flooring and tiling, and basic plumbing); Plumbing and Solar Water Heating installation/repair/maintenance; Basic Electrical.
-
-The ASDC page describes skills training ranging from short courses to longer training leading to a trade test, and identifies a three-year Dual System Pilot Project in Electrical and Plumbing. These routes should be modelled separately from the 24 NC(V)/NATED rows; the course pages do not provide a complete current intake, entry-requirement or campus-capacity feed for them.
+The college site presents additional occupational, artisan and short-course categories separately from NC(V) and NATED. They are not transcribed into the current 24-row catalogue because they require a separate qualification model and their own verified source year, entry rules, duration, delivery location and intake checks. The general course index does not establish one consolidated, current campus/intake list for those categories. Keep them out of the NC(V)/NATED count until a dedicated source audit is complete.
 
 ## Intake and learner-facing limitations
 
@@ -93,7 +86,7 @@ The course pages are evergreen and undated. A listing does not guarantee that a 
 - The course page shows NC(V) Levels 2–4 and NATED N4–N6 subject structures, with separate N1–N3 engineering routes where stated.
 - Individual campus fields are left blank because the Courses page does not allocate every row to a campus.
 - The EEC rows in `src/data/tvet.ts` record this official-page recheck as **2026-12-15**. Other college-page rows retain their earlier review date; this audit does not imply that all other colleges were rechecked on this date.
-- EEC's occupational, artisan, learnership and short-course listings are documented here but are not included in the 24-row NC(V)/NATED count.
+- Additional occupational/artisan and short-course categories are excluded from this dataset and require separate review.
 
 ## Official sources checked on 15 December 2026
 
@@ -102,5 +95,4 @@ The course pages are evergreen and undated. A listing does not guarantee that a 
 - [Daveyton Campus](https://eec.edu.za/daveyton-campus/) (undated current page).
 - [Kwa-Thema Campus](https://eec.edu.za/kwa-thema-campus/) (undated current page).
 - [Springs Campus](https://eec.edu.za/springs-campus/) (undated current page).
-- [Artisan & Skills Development Centre](https://eec.edu.za/artisan-skills-development-centre/) (undated current page).
 - [College homepage](https://eec.edu.za/) (the visible application banner refers to 15 March–15 April 2026; it is not evidence of a 2027 intake).
