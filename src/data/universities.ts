@@ -1,4 +1,5 @@
 import type { University } from '@/types'
+import { ENGLISH, RHODES_RECOMMENDED_SUBJECTS } from './subjects'
 
 // Public university directory cross-checked against Universities South Africa and CHE listings.
 // APS methods for newly added institutions remain pending until prospectus rules are verified.
@@ -187,11 +188,23 @@ export const UNIVERSITIES: University[] = [
     short: 'Rhodes',
     city: 'Makhanda',
     province: 'Eastern Cape',
-    method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
-    scaleLabel: 'official method pending',
-    max: 0,
+    method: 'rhodes',
+    methodNote: 'Rhodes calculates the APS from six NSC subject results, excluding Life Orientation but including English and any programme-required subjects. Each subject contributes its percentage divided by 10; results below 40% score 0. Maximum 60 points. The current entry page also requires an NSC Bachelor pass, English at 50%+, Life Orientation at 40%+, and four recommended subjects at 50%+. Programme-specific 2027 thresholds have not yet been transcribed into Bokamoso.',
+    scaleLabel: 'out of 60',
+    max: 60,
+    generalRequirements: [
+      { anyOf: ENGLISH, min: 50, label: 'English (Home Language or First Additional Language)' },
+      { anyOf: ['life-orientation'], min: 40, label: 'Life Orientation' },
+    ],
+    minimumSubjectsAtLevel: {
+      count: 4,
+      min: 50,
+      label: 'Four subjects from Rhodes’ recommended list at 50% or higher',
+      anyOf: RHODES_RECOMMENDED_SUBJECTS,
+    },
     website: 'https://www.ru.ac.za',
+    vibe: 'Makhanda-based university; faculty and programme prerequisites remain separate from the six-subject APS',
+
     vibe: 'Official university prospectus and programme requirements should be checked before applying',
   },
   {
