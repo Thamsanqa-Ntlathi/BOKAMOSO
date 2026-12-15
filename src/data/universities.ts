@@ -124,7 +124,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Cape Town',
     province: 'Western Cape',
     method: 'pending',
-    methodNote: 'CPUT's official 2027 prospectus publishes faculty- and programme-specific admission requirements. Its admissions policy confirms that CPUT uses an Application Point Score (APS), but the point values and minimums are determined by the relevant Faculty Board and published in each faculty prospectus. The complete 2027 faculty score tables and programme subject rules have not yet been transcribed and reconciled, so this calculator deliberately does not guess a score.',
+    methodNote: 'The official 2027 CPUT prospectus publishes faculty- and programme-specific admission requirements. Its admissions policy confirms that CPUT uses an Application Point Score (APS), but the point values and minimums are determined by the relevant Faculty Board and published in each faculty prospectus. The complete 2027 faculty score tables and programme subject rules have not yet been transcribed and reconciled, so this calculator deliberately does not guess a score.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.cput.ac.za',
