@@ -129,6 +129,26 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'ufs': {
+      // UFS 2027: six academic subjects + one LO point at 60% or higher.
+      // The prospectus awards no points for an academic subject below 30%.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseRequiredFirst(pool, requiredSubjects, 6)
+      for (const m of chosen) {
+        const points = m.mark >= 30 ? band8(m.mark) : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+      }
+      const lifeOrientation = marks.find((m) => isLO(m.subject))
+      if (lifeOrientation && lifeOrientation.mark >= 60) {
+        res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: 1 })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Your UFS AP currently uses ${chosen.length} of the 6 academic subjects required for a complete estimate.`)
+      if (lifeOrientation && lifeOrientation.mark < 60) res.notes.push('Life Orientation adds 1 point only from 60% (UFS Level 5) upwards.')
+      res.notes.push('UFS awards points for six academic subjects; a mark below 30% earns 0 points. Life Orientation adds one point from 60% onwards.')
+      return res
+    }
+
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
