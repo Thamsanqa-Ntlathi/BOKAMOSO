@@ -689,6 +689,13 @@ same(wsuFoundation.total, 41, 'WSU Foundation Phase exception adds Life Orientat
 same(wsuFoundation.max, 56, 'WSU Foundation Phase exception uses a 56-point maximum')
 same(wsuFoundation.complete, true, 'WSU Foundation Phase exception requires and accepts the LO mark')
 
+const cut = UNIVERSITIES.find((institution) => institution.id === 'cut')
+check(Boolean(cut), 'CUT remains present in the 26-university directory')
+same(cut.method, 'pending', 'CUT remains unscored until its academic-subject basket is verified')
+check(cut.methodNote.includes('30–39% = 2 points'), 'CUT pending card reports the current official lower NSC points band')
+check(cut.methodNote.includes('Life Orientation contributes at most 1 point'), 'CUT pending card reports the official LO cap')
+check(cut.methodNote.includes('does not state the academic-subject selection basket'), 'CUT pending card explains why no total is calculated')
+
 const ufh = UNIVERSITIES.find((institution) => institution.id === 'ufh')
 check(Boolean(ufh), 'UFH remains present in the 26-university directory')
 same(ufh.method, 'pending', 'UFH score conversion remains pending until a common 2027 formula is verified')
