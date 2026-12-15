@@ -19,29 +19,29 @@ function unique(values, label) {
   assert.equal(new Set(values).size, values.length, `Duplicate ${label}: ${values.join(', ')}`)
 }
 
-const universityEntries = [...universities.matchAll(/id: '([^']+)'[\\s\\S]*?method: '([^']+)'/g)]
+const universityEntries = [...universities.matchAll(/id: '([^']+)'[\s\S]*?method: '([^']+)'/g)]
 const universityIds = universityEntries.map((match) => match[1])
 const methodsByUniversity = new Map(universityEntries.map((match) => [match[1], match[2]]))
 unique(universityIds, 'university IDs')
 assert.equal(universityIds.length, 26, 'The public university directory should contain 26 institutions')
 
-const apsMethodLine = types.match(/export type ApsMethod = ([^\\n]+)/)?.[1] ?? ''
+const apsMethodLine = types.match(/export type ApsMethod = ([^\n]+)/)?.[1] ?? ''
 const declaredApsMethods = [...apsMethodLine.matchAll(/'([^']+)'/g)].map((match) => match[1])
 const implementedApsMethods = new Set([...aps.matchAll(/case '([^']+)'/g)].map((match) => match[1]))
 for (const method of declaredApsMethods) {
   assert(implementedApsMethods.has(method), `APS method type has no computeAps case: ${method}`)
 }
 
-const statusLine = types.match(/export type MatchStatus = ([^\\n]+)/)?.[1] ?? ''
+const statusLine = types.match(/export type MatchStatus = ([^\n]+)/)?.[1] ?? ''
 const statuses = [...statusLine.matchAll(/'([^']+)'/g)].map((match) => match[1])
 const statusStyles = results.slice(results.indexOf('const STATUS_STYLE'), results.indexOf('function MatchCard'))
 for (const status of statuses) {
-  assert(new RegExp(`^\\\\s*${status}:`, 'm').test(statusStyles), `Missing result style for match status: ${status}`)
+  assert(new RegExp(`^\\s*${status}:`, 'm').test(statusStyles), `Missing result style for match status: ${status}`)
 }
 assert(matching.includes("status = 'review'"), 'Manual-review match state must be produced')
 assert(results.includes('Meets recorded marks — check extra admission conditions'), 'Manual-review matches need their own result section')
 
-const courseEntries = [...courses.matchAll(/id: '([^']+)',\\s*\\n\\s*uni: '([^']+)',([\\s\\S]*?)(?=\\n  \\},)/g)]
+const courseEntries = [...courses.matchAll(/id: '([^']+)',\s*\n\s*uni: '([^']+)',([\s\S]*?)(?=\n  \},)/g)]
 const courseIds = courseEntries.map((match) => match[1])
 unique(courseIds, 'course IDs')
 assert.equal(courseEntries.length, 160, 'The current programme catalogue should contain 160 explicit course records')
@@ -53,7 +53,7 @@ const newlyVerifiedUniversities = ['cput', 'tut', 'ul', 'unisa', 'ufs', 'vut', '
 for (const id of newlyVerifiedUniversities) {
   const start = universities.indexOf(`id: '${id}'`)
   assert(start >= 0, `Missing university record: ${id}`)
-  const end = universities.indexOf('\\n  },', start)
+  const end = universities.indexOf('\n  },', start)
   const block = universities.slice(start, end < 0 ? universities.length : end)
   assert(block.includes('apsSourceUrl:'), `Missing official APS source link for ${id}`)
   assert(block.includes('apsVerifiedOn:'), `Missing APS verification date for ${id}`)
@@ -84,4 +84,4 @@ console.log([
   `Programmes: ${courseEntries.length}`,
   `TVET colleges: ${tvetCount}`,
   `Official languages with HL/FAL: ${languages.size}`,
-].join('\\n'))
+].join('\n'))
