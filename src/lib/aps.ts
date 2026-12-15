@@ -94,7 +94,9 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const physicalSciences = pool.find((m) => m.subject === 'physical-sciences')
       const core = [english, mathematics, physicalSciences].filter((m): m is Mark => Boolean(m))
       const remainder = pool.filter((m) => !core.includes(m)).sort((a, b) => b.mark - a.mark)
-      const nextBest = remainder[0]
+      const requiredRemainder = requiredSubjects.filter((subject) => !core.some((m) => m.subject === subject))
+      const selectedRemainder = chooseRequiredFirst(remainder, requiredRemainder, 1)
+      const nextBest = selectedRemainder[0]
       const chosen = [...core, ...(nextBest ? [nextBest] : [])]
       for (const m of chosen) {
         const weight = m === mathematics || m === physicalSciences ? 2 : 1
@@ -114,7 +116,8 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const accounting = pool.find((m) => m.subject === 'accounting')
       const core = [english, mathematics, accounting].filter((m): m is Mark => Boolean(m))
       const remainder = pool.filter((m) => !core.includes(m)).sort((a, b) => b.mark - a.mark)
-      const nextThree = remainder.slice(0, 3)
+      const requiredRemainder = requiredSubjects.filter((subject) => !core.some((m) => m.subject === subject))
+      const nextThree = chooseRequiredFirst(remainder, requiredRemainder, 3)
       const chosen = [...core, ...nextThree]
       for (const m of chosen) {
         const weight = m === mathematics || m === accounting ? 2 : 1
