@@ -149,6 +149,18 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'tut': {
+      // TUT 2027 excludes Life Orientation and NSC Level 1 (0–29%).
+      // The six highest remaining subjects score from 2 to 7 points.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
+      const chosen = chooseRequiredFirst(pool, requiredSubjects, 6)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`TUT requires six recognised subjects; the current estimate includes ${chosen.length} subjects at NSC Level 2 or higher.`)
+      res.notes.push('Life Orientation and subjects below 30% (NSC Level 1) are excluded. The six highest remaining subjects are scored on the TUT APS conversion table.')
+      return res
+    }
+
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
