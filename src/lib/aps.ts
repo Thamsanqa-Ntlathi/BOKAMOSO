@@ -386,9 +386,9 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
     qualifies = true
   }
 
-  if (homeLanguageOk && loltOk && otherAt50 >= 4 && otherAt30 >= 5 && atLeastSix) {
+  if (homeLanguageOk && loltOk && otherAt50 >= 4 && atLeastSix) {
     type = "Bachelor's Degree access"
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 50% in four other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
+    detail = 'Estimated minimum pattern: 40% in a Home Language, 50% in four other subjects (excluding Life Orientation), at least 30% in the language of learning and teaching (English is used here as a proxy), and at least 6 of 7 subjects passed.'
     qualifies = true
   }
 
