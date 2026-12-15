@@ -72,7 +72,7 @@ for (const [id, expected] of Object.entries(requiredMethods)) {
   assert(record.body.includes('website:'), `${id} has no official university website`)
 }
 
-const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4 }
+const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64, tut: 4, univen: 48 }
 for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   const actual = courseCounts.get(id) ?? 0
   assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
@@ -104,7 +104,7 @@ assert(wsuWithLoInAps[0]?.body.includes("apsScaleLabel: 'out of 56 (includes LO)
 if (process.exitCode) {
   console.error('Admissions catalogue validation failed.')
 } else {
-  const selected = ['ul', 'ufs', 'unisa', 'wsu', 'tut']
+  const selected = ['ul', 'ufs', 'unisa', 'wsu', 'tut', 'univen']
     .map((id) => `${id.toUpperCase()}: ${courseCounts.get(id) ?? 0}`)
     .join(' | ')
   console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${courseBlocks.length} programmes; ${selected}.`)

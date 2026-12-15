@@ -3729,4 +3729,375 @@ COURSES.push(
   },
 )
 
+
+/**
+ * UNIVEN's official 2027 Undergraduate Prospectus:
+ * seven highest NSC subjects, each percentage / 10, LO and marks below 40%
+ * excluded. Programme minimums below are the prospectus's published NSC
+ * point thresholds; subject gates and selection notes remain separate.
+ */
+const UNIVEN_2027_PROSPECTUS =
+  'https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf'
+
+const UNIVEN_AFRICAN_LANGUAGES = [
+  'isizulu-hl', 'isizulu-fal', 'isixhosa-hl', 'isixhosa-fal',
+  'sepedi-hl', 'sepedi-fal', 'tshivenda-hl', 'tshivenda-fal',
+  'itsonga-hl', 'itsonga-fal', 'sesotho-hl', 'sesotho-fal',
+  'setswana-hl', 'setswana-fal', 'isindebele-hl', 'isindebele-fal',
+  'siswati-hl', 'siswati-fal',
+]
+
+const UNIVEN_ADDITIONAL_SUBJECTS = SUBJECTS
+  .map((subject) => subject.key)
+  .filter((key) => !ENGLISH.includes(key) && key !== 'life-orientation' && !key.startsWith('ap-'))
+
+const univenBachelor = (
+  id: string,
+  name: string,
+  faculty: string,
+  minAps: number,
+  requirements: Course['requirements'],
+  careers: string[],
+  extra: Partial<Course> = {},
+): Course => ({
+  id,
+  uni: 'univen',
+  name,
+  faculty,
+  minAps,
+  requirements,
+  minimumSubjectsAtLevel: {
+    count: 4,
+    min: 50,
+    label: 'Four recognised 20-credit NSC subjects at 50% or higher',
+  },
+  requiredNscPassLevel: 'bachelor',
+  sourceUrl: UNIVEN_2027_PROSPECTUS,
+  careers,
+  ...extra,
+})
+
+const univenDiploma = (
+  id: string,
+  name: string,
+  minAps: number,
+  requirements: Course['requirements'],
+  careers: string[],
+  extra: Partial<Course> = {},
+): Course => ({
+  id,
+  uni: 'univen',
+  name,
+  faculty: 'Health Sciences',
+  minAps,
+  requirements,
+  minimumSubjectsAtLevel: {
+    count: 4,
+    min: 40,
+    label: 'Four recognised 20-credit NSC subjects at 40% or higher',
+  },
+  requiredNscPassLevel: 'diploma',
+  sourceUrl: UNIVEN_2027_PROSPECTUS,
+  careers,
+  ...extra,
+})
+
+COURSES.push(
+  // ─── UNIVEN: Humanities, Social Sciences and Education ─────────────────
+  univenBachelor(
+    'univen-ba-media-studies', 'BA (Media Studies) — HSBAMS', 'Humanities, Social Sciences and Education', 30,
+    [], ['Media practitioner', 'Public relations officer', 'Digital content producer'],
+    { oneOfRequirements: [
+      { anyOf: ENGLISH, min: 50, label: 'English or African Languages' },
+      { anyOf: UNIVEN_AFRICAN_LANGUAGES, min: 50, label: 'English or African Languages' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-ba-general', 'Bachelor of Arts — HSBBA', 'Humanities, Social Sciences and Education', 30,
+    [eng(50)], ['Communications officer', 'Policy researcher', 'Community development practitioner'],
+  ),
+  univenBachelor(
+    'univen-ba-development-studies', 'BA (Development Studies) — HSBADS', 'Humanities, Social Sciences and Education', 30,
+    [eng(50)], ['Development practitioner', 'Policy analyst', 'Community programme manager'],
+    { oneOfRequirements: [
+      { anyOf: ['history'], min: 50, label: 'History or Economics' },
+      { anyOf: ['economics'], min: 50, label: 'History or Economics' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-bachelor-indigenous-knowledge', 'Bachelor of Indigenous Knowledge Systems — HSBIKS', 'Humanities, Social Sciences and Education', 30,
+    [eng(50)], ['Indigenous knowledge researcher', 'Heritage practitioner', 'Community development officer'],
+  ),
+  univenBachelor(
+    'univen-ba-language-practice', 'BA (Language Practice) — HSBALP', 'Humanities, Social Sciences and Education', 30,
+    [eng(50), { anyOf: UNIVEN_AFRICAN_LANGUAGES, min: 50, label: 'African Language' }],
+    ['Language practitioner', 'Translator', 'Interpreter', 'Terminology specialist'],
+  ),
+  univenBachelor(
+    'univen-ba-english-literature', 'BA (English Language and Literature) — HSBAEL', 'Humanities, Social Sciences and Education', 30,
+    [eng(50)], ['Language practitioner', 'Editor', 'Writer', 'Communications specialist'],
+  ),
+  univenBachelor(
+    'univen-ba-international-relations', 'BA (International Relations) — HSBAIR', 'Humanities, Social Sciences and Education', 30,
+    [eng(50)], ['Diplomatic services officer', 'International relations analyst', 'Policy researcher'],
+    { oneOfRequirements: [
+      { anyOf: ['history'], min: 50, label: 'History or Economics' },
+      { anyOf: ['economics'], min: 50, label: 'History or Economics' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-ba-youth-development', 'BA (Youth Development) — HSBAYD', 'Humanities, Social Sciences and Education', 30,
+    [eng(50)], ['Youth development practitioner', 'Community project coordinator', 'Programme officer'],
+  ),
+  univenBachelor(
+    'univen-ba-history', 'BA (History) — HSBBAH', 'Humanities, Social Sciences and Education', 30,
+    [eng(50), { anyOf: ['history'], min: 50, label: 'History' }],
+    ['Historian', 'Heritage officer', 'Researcher', 'Museum educator'],
+  ),
+  univenBachelor(
+    'univen-bachelor-theology', 'Bachelor of Theology — HSBBT', 'Humanities, Social Sciences and Education', 30,
+    [], ['Theology educator', 'Community and faith-based organisation leader'],
+    { note: 'The prospectus also lists a Recognition of Prior Learning (RPL) route; this mark-based screen covers the NSC 30-point route only.' },
+  ),
+  univenBachelor(
+    'univen-bachelor-social-work', 'Bachelor of Social Work — HSBBSW', 'Humanities, Social Sciences and Education', 35,
+    [eng(50)], ['Social worker', 'Community development specialist', 'Social services practitioner'],
+  ),
+  {
+    id: 'univen-higher-certificate-music',
+    uni: 'univen',
+    name: 'Higher Certificate in Music',
+    faculty: 'Humanities, Social Sciences and Education',
+    requirements: [eng(50)],
+    selectionNote: 'The 2027 prospectus does not publish a numeric APS threshold for this certificate route. It requires an NSC certificate and an adequate achievement in English; confirm any additional music assessment or faculty selection directly with UNIVEN.',
+    sourceUrl: UNIVEN_2027_PROSPECTUS,
+    careers: ['Music performer', 'Music educator assistant', 'Music production assistant'],
+    pathway: true,
+  },
+  // Three distinct BEd subject streams: the learner must satisfy two subjects
+  // within one stream; subjects from different streams are not mixed.
+  univenBachelor(
+    'univen-bed-senior-fet-science', 'BEd Senior Phase & FET — Science stream (SEBESP)', 'Humanities, Social Sciences and Education', 36,
+    [eng(50)], ['Senior phase teacher', 'FET science teacher', 'Subject head'],
+    { minimumSubjectGroup: { anyOf: ['maths', 'physical-sciences', 'life-sciences'], count: 2, min: 50, label: 'Two subjects from Mathematics, Physical Sciences and Life Sciences' } },
+  ),
+  univenBachelor(
+    'univen-bed-senior-fet-commerce', 'BEd Senior Phase & FET — Commerce stream (SEBECP)', 'Humanities, Social Sciences and Education', 36,
+    [eng(50)], ['Commerce teacher', 'Business studies educator', 'Accounting educator'],
+    { minimumSubjectGroup: { anyOf: ['accounting', 'business-studies', 'economics'], count: 2, min: 50, label: 'Two subjects from Accounting, Business Studies and Economics' } },
+  ),
+  univenBachelor(
+    'univen-bed-senior-fet-humanities', 'BEd Senior Phase & FET — Humanities stream (SEBELP)', 'Humanities, Social Sciences and Education', 36,
+    [eng(50)], ['Humanities teacher', 'Languages educator', 'Geography teacher'],
+    { minimumSubjectGroup: { anyOf: ['history', 'geography', 'sepedi-hl', 'sepedi-fal', 'tshivenda-hl', 'tshivenda-fal', 'itsonga-hl', 'itsonga-fal'], count: 2, min: 50, label: 'Two subjects from History, Geography, Sepedi, Tshivenda and Xitsonga' } },
+  ),
+  // ─── UNIVEN: Health Sciences ────────────────────────────────────────────
+  univenBachelor(
+    'univen-bachelor-nursing', 'Bachelor of Nursing — SHBBN', 'Health Sciences', 38,
+    [eng(60), { anyOf: LIFE_SCIENCE, min: 60, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    ['Professional nurse', 'Midwife', 'Clinical nurse specialist', 'Community health nurse'],
+  ),
+  univenBachelor(
+    'univen-bsc-nutrition', 'BSc in Nutrition — SHBBSN', 'Health Sciences', 34,
+    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    ['Nutritionist', 'Food systems researcher', 'Public health nutrition practitioner'],
+    { oneOfRequirements: [
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences or Agricultural Sciences' },
+      { anyOf: ['agricultural-sciences'], min: 50, label: 'Physical Sciences or Agricultural Sciences' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-bsc-sports-exercise-science', 'BSc in Sports and Exercise Science — SHBSES', 'Health Sciences', 34,
+    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    ['Exercise scientist', 'Sports performance analyst', 'Physical activity programme specialist'],
+  ),
+  univenBachelor(
+    'univen-bsc-biokinetics', 'BSc in Biokinetics — SHBBSK', 'Health Sciences', 34,
+    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    ['Biokineticist (with required professional registration)', 'Exercise rehabilitation specialist', 'Wellness practitioner'],
+  ),
+  univenBachelor(
+    'univen-bsc-recreation-leisure', 'BSc in Recreation and Leisure Studies — SHBRLS', 'Health Sciences', 34,
+    [eng(50)], ['Recreation programme manager', 'Leisure services practitioner', 'Community wellness coordinator'],
+  ),
+  univenBachelor(
+    'univen-bachelor-psychology', 'Bachelor of Psychology — SHBBP', 'Health Sciences', 36,
+    [eng(50)], ['Psychology graduate', 'Behavioural research assistant', 'Community support practitioner'],
+    { note: 'The prospectus lists a selection test in addition to the score and English requirement. The test is not simulated by Bokamoso; contact the faculty for the current process.' },
+  ),
+  univenDiploma(
+    'univen-diploma-nursing', 'Diploma in Nursing — SHDPN', 28,
+    [eng(50), { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
+    ['Staff nurse', 'Enrolled nurse', 'Community health nurse'],
+  ),
+  // ─── UNIVEN: Management, Commerce and Law ───────────────────────────────
+  univenBachelor(
+    'univen-badmin-public-administration', 'Bachelor of Administration in Public Administration — MSBBAD', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Public administrator', 'Policy officer', 'Municipal administration officer'],
+    { minimumSubjectGroup: { anyOf: UNIVEN_ADDITIONAL_SUBJECTS, count: 3, min: 40, label: 'Three additional subjects at 40% or higher' } },
+  ),
+  univenBachelor(
+    'univen-bcom-accounting-sciences', 'BCom in Accounting Sciences — MSBCAS', 'Management, Commerce and Law', 35,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    ['Accountant', 'Auditor', 'Tax practitioner', 'Financial analyst'],
+  ),
+  univenBachelor(
+    'univen-bcom-tourism-management', 'BCom in Tourism Management — MSBTRM', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Tourism manager', 'Travel consultant', 'Destination development officer'],
+    {
+      oneOfRequirements: [
+        { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy or Mathematics' },
+        { anyOf: ['maths'], min: 40, label: 'Mathematical Literacy or Mathematics' },
+      ],
+      minimumSubjectGroup: { anyOf: ['accounting', 'business-studies', 'economics', 'it', 'geography', 'tourism'], count: 2, min: 40, label: 'Two subjects from Accounting, Business Studies, Economics, IT, Geography and Tourism' },
+    },
+  ),
+  univenBachelor(
+    'univen-bcom-accounting', 'BCom in Accounting — MSBBCA', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Accountant', 'Bookkeeper', 'Tax practitioner', 'Financial administrator'],
+    { oneOfRequirements: [
+      { anyOf: ['accounting'], min: 50, label: 'Accounting or Mathematics' },
+      { anyOf: ['maths'], min: 50, label: 'Accounting or Mathematics' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-bcom-business-information-systems', 'BCom in Business Information Systems — MSBIS', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Business systems analyst', 'IT business analyst', 'Systems support specialist'],
+    {
+      oneOfRequirements: [
+        { anyOf: ['maths'], min: 40, label: 'Mathematics or Mathematical Literacy at 75%' },
+        { anyOf: ['maths-lit'], min: 75, label: 'Mathematics or Mathematical Literacy at 75%' },
+      ],
+      minimumSubjectGroup: { anyOf: ['accounting', 'business-studies', 'economics', 'it', 'cat'], count: 2, min: 40, label: 'Two subjects from Accounting, Business Studies, Economics, IT or Computer Applications Technology' },
+    },
+  ),
+  univenBachelor(
+    'univen-bcom-business-management', 'BCom in Business Management — MSBCBM', 'Management, Commerce and Law', 32,
+    [eng(50), { anyOf: ['business-studies'], min: 50, label: 'Business Studies' }],
+    ['Business manager', 'Operations coordinator', 'Entrepreneur'],
+    { minimumSubjectGroup: { anyOf: ['accounting', 'economics', 'it', 'maths'], count: 2, min: 40, label: 'Two subjects from Accounting, Economics, IT and Mathematics' } },
+  ),
+  univenBachelor(
+    'univen-bcom-cost-management-accounting', 'BCom in Cost and Management Accounting — MSBCMA', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Cost accountant', 'Management accountant', 'Financial analyst'],
+    { oneOfRequirements: [
+      { anyOf: ['accounting'], min: 50, label: 'Accounting or Mathematics' },
+      { anyOf: ['maths'], min: 50, label: 'Accounting or Mathematics' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-bcom-economics', 'BCom in Economics — MSBBCE', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Economist', 'Economic analyst', 'Financial researcher'],
+    {
+      oneOfRequirements: [
+        { anyOf: ['economics'], min: 50, label: 'Economics or Mathematics' },
+        { anyOf: ['maths'], min: 50, label: 'Economics or Mathematics' },
+      ],
+      minimumSubjectGroup: { anyOf: ['accounting', 'business-studies', 'it'], count: 2, min: 40, label: 'Two subjects from Accounting, Business Studies and IT' },
+    },
+  ),
+  univenBachelor(
+    'univen-bcom-human-resource-management', 'BCom in Human Resource Management — MSBHR', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Human resources practitioner', 'Talent acquisition specialist', 'HR officer'],
+    { minimumSubjectGroup: { anyOf: ['accounting', 'business-studies', 'economics', 'it', 'maths'], count: 2, min: 40, label: 'Two subjects from Accounting, Business Studies, Economics, IT and Mathematics' } },
+  ),
+  univenBachelor(
+    'univen-bcom-industrial-psychology', 'BCom in Industrial Psychology — MSBIP', 'Management, Commerce and Law', 32,
+    [eng(50)], ['Industrial psychologist (with further accredited study)', 'HR practitioner', 'Organisational development officer'],
+    { minimumSubjectGroup: { anyOf: ['accounting', 'business-studies', 'economics', 'it', 'maths'], count: 2, min: 40, label: 'Two subjects from Accounting, Business Studies, Economics, IT and Mathematics' } },
+  ),
+  univenBachelor(
+    'univen-llb', 'Bachelor of Laws — LWBBL', 'Management, Commerce and Law', 38,
+    [eng(60)], ['Attorney (after required professional steps)', 'Advocate (after required professional steps)', 'Legal advisor'],
+  ),
+  univenBachelor(
+    'univen-ba-criminal-justice', 'BA in Criminal Justice — LWBACJ', 'Management, Commerce and Law', 34,
+    [eng(50)], ['Criminal justice researcher', 'Policy officer', 'Justice services practitioner'],
+  ),
+  // ─── UNIVEN: Science, Engineering and Agriculture ──────────────────────
+  univenBachelor(
+    'univen-bsc-biochemistry-microbiology', 'BSc (Biochemistry and Microbiology) — MNBBSA', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Biochemist', 'Microbiologist', 'Laboratory scientist'],
+    { note: 'Faculty selection procedures may also apply.' },
+  ),
+  univenBachelor(
+    'univen-bsc-computer-science', 'BSc (Computer Science) — MNB BSP', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Software developer', 'Data analyst', 'Systems developer'],
+    { note: 'Faculty selection procedures may also apply.' },
+  ),
+  univenBachelor(
+    'univen-bsc-botany-zoology', 'BSc (Botany and Zoology) — MNBBSO', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Botanist', 'Zoologist', 'Ecologist', 'Conservation scientist'],
+  ),
+  univenBachelor(
+    'univen-bachelor-earth-sciences-mining-geology', 'Bachelor of Earth Sciences in Mining and Environmental Geology — ESBMEG', 'Science, Engineering and Agriculture', 35,
+    [eng(50), { anyOf: ['maths'], min: 60, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
+    ['Geologist', 'Mining geologist', 'Environmental geoscientist'],
+    { minimumSubjectGroup: { anyOf: ['agricultural-sciences', 'accounting', 'life-sciences', 'economics', 'geography'], count: 3, min: 50, label: 'At least three subjects from Agricultural Sciences, Accounting, Life Sciences, Economics and Geography' } },
+  ),
+  univenBachelor(
+    'univen-bachelor-earth-sciences-hydrology', 'Bachelor of Earth Sciences in Hydrology and Water Resources — ESBHWR', 'Science, Engineering and Agriculture', 35,
+    [eng(60), { anyOf: ['maths'], min: 60, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' }],
+    ['Hydrologist', 'Water resources scientist', 'Catchment management specialist'],
+    { minimumSubjectGroup: { anyOf: ['agricultural-sciences', 'accounting', 'life-sciences', 'economics', 'geography'], count: 3, min: 50, label: 'At least three subjects from Agricultural Sciences, Accounting, Life Sciences, Economics and Geography' } },
+  ),
+  univenBachelor(
+    'univen-bachelor-environmental-sciences-disaster-risk', 'Bachelor of Environmental Sciences in Disaster Risk Reduction — ESBBDR', 'Science, Engineering and Agriculture', 35,
+    [{ anyOf: ['geography'], min: 60, label: 'Geography' }, { anyOf: ['maths'], min: 60, label: 'Mathematics' }, { anyOf: LIFE_SCIENCE, min: 60, label: 'Life Sciences' }, eng(50), { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: ['economics'], min: 50, label: 'Economics' }],
+    ['Disaster risk analyst', 'Environmental risk officer', 'Disaster management practitioner'],
+  ),
+  // Agricultural degrees share the four published level-4 prerequisites.
+  univenBachelor(
+    'univen-bsc-agricultural-economics', 'BSc in Agriculture (Agricultural Economics) — AGBAAE', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    ['Agricultural economist', 'Agribusiness analyst', 'Rural development practitioner'],
+    { oneOfRequirements: [
+      { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences or Agricultural Sciences' },
+      { anyOf: ['agricultural-sciences'], min: 50, label: 'Life Sciences or Agricultural Sciences' },
+    ] },
+  ),
+  univenBachelor(
+    'univen-bsc-agribusiness-management', 'BSc in Agriculture (Agribusiness Management) — AGBAAM', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Agribusiness manager', 'Agricultural finance analyst', 'Farm enterprise manager'],
+  ),
+  univenBachelor(
+    'univen-bsc-animal-science', 'BSc in Agriculture (Animal Science) — AGBAAS', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Animal scientist', 'Livestock production specialist', 'Animal nutrition researcher'],
+  ),
+  univenBachelor(
+    'univen-bsc-horticultural-sciences', 'BSc in Agriculture (Horticultural Sciences) — AGBAHS', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Horticultural scientist', 'Crop production specialist', 'Nursery manager'],
+  ),
+  univenBachelor(
+    'univen-bsc-plant-production', 'BSc in Agriculture (Plant Production) — AGBAPP', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Plant production specialist', 'Agronomist', 'Crop research assistant'],
+  ),
+  univenBachelor(
+    'univen-bsc-soil-science', 'BSc in Soil Science — AGBASS', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Soil scientist', 'Land rehabilitation specialist', 'Soil conservation officer'],
+  ),
+  univenBachelor(
+    'univen-bsc-forestry', 'BSc in Forestry — AGBBFR', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }, { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences' }],
+    ['Forestry scientist', 'Forest manager', 'Conservation officer'],
+  ),
+  univenBachelor(
+    'univen-bsc-food-science-technology', 'BSc in Food Science and Technology — AGBFST', 'Science, Engineering and Agriculture', 26,
+    [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
+    ['Food technologist', 'Food quality analyst', 'Food safety specialist'],
+    { oneOfRequirements: [
+      { anyOf: LIFE_SCIENCE, min: 50, label: 'Life Sciences or Agricultural Sciences' },
+      { anyOf: ['agricultural-sciences'], min: 50, label: 'Life Sciences or Agricultural Sciences' },
+    ] },
+  ),
+)
+
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)

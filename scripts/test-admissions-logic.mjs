@@ -156,6 +156,32 @@ const tutElectricalMissingExtras = evaluateCourse(tutElectrical, tutInstitution,
 check(tutElectricalMissingExtras.gaps.some((gap) => gap.includes('Three additional subjects')), 'TUT Electrical flags missing additional subjects separately from its score check')
 same(allMatches(tutEngineeringProfile, [tutInstitution]).length, 0, 'Pending-score TUT routes are never presented as confirmed recommendations to the AI guide')
 same(findAlternatives('engineer', tutEngineeringProfile, [tutInstitution]).length, 0, 'Unverified TUT score routes are excluded from automated alternatives')
+const univenCourses = COURSES.filter((item) => item.uni === 'univen')
+same(univenCourses.length, 48, 'Forty-eight selected UNIVEN 2027 programme routes are included')
+check(univenCourses.every((item) => item.sourceUrl === 'https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf'), 'Every selected UNIVEN route links to the official 2027 prospectus')
+const univenNursing = univenCourses.find((item) => item.id === 'univen-bachelor-nursing')
+check(Boolean(univenNursing), 'UNIVEN Bachelor of Nursing route is present')
+const univenNursingMatch = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
+  'english-hl': 65, 'maths': 55, 'physical-sciences': 65, 'life-sciences': 65,
+  'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
+}))
+same(univenNursingMatch.status, 'qualify', 'UNIVEN Nursing requires its published 38-point score and all four subject thresholds')
+const univenNursingWrongScience = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
+  'english-hl': 65, 'maths': 55, 'physical-sciences': 55, 'life-sciences': 65,
+  'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
+}))
+check(univenNursingWrongScience.gaps.some((gap) => gap.startsWith('Physical Sciences')), 'UNIVEN Nursing flags Physical Sciences below its 60% programme minimum')
+const univenElectricalSubjectPool = univenCourses.find((item) => item.id === 'univen-bed-senior-fet-humanities')
+const univenBedProfile = profile({
+  'english-hl': 60, 'sepedi-hl': 55, 'tshivenda-hl': 55, 'maths': 40,
+  'physical-sciences': 40, 'life-sciences': 40, 'geography': 40, 'history': 40,
+  'accounting': 40, 'life-orientation': 50,
+})
+check(Boolean(univenElectricalSubjectPool), 'UNIVEN BEd Humanities stream is present')
+const univenBedMatch = evaluateCourse(univenElectricalSubjectPool, UNIVERSITIES.find((item) => item.id === 'univen'), univenBedProfile)
+check(!univenBedMatch.gaps.some((gap) => gap.includes('Two subjects from History, Geography')), 'UNIVEN BEd Humanities accepts two qualifying subjects in the same named stream')
+const univenScienceBsc = univenCourses.find((item) => item.id === 'univen-bsc-computer-science')
+check(Boolean(univenScienceBsc?.minimumSubjectsAtLevel), 'UNIVEN BSc routes enforce the general four-subject 50% rule')
 const umpInstitution = UNIVERSITIES.find((institution) => institution.id === 'ump')
 const unizuluInstitution = UNIVERSITIES.find((institution) => institution.id === 'uzulu')
 same(umpInstitution?.method, 'pending', 'UMP remains unscored until the institution-wide APS basket is verified beyond the BEd-specific rule')
