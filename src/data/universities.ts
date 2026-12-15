@@ -16,6 +16,9 @@ export const UNIVERSITIES: University[] = [
     scaleLabel: 'out of 600',
     max: 600,
     website: 'https://www.uct.ac.za',
+    apsSourceUrl: 'https://tutor.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf',
+    apsSourceLabel: 'UCT 2027 NSC Admissions Guidelines · APS calculation',
+    apsVerifiedOn: '2026-12-16',
     vibe: 'Africa’s top-ranked university — highly competitive, portfolio-based selection for some programmes',
   },
   {
@@ -114,6 +117,9 @@ export const UNIVERSITIES: University[] = [
     scaleLabel: 'out of 100 (average %)',
     max: 100,
     website: 'https://www.sun.ac.za',
+    apsSourceUrl: 'https://www.su.ac.za/xh/apply/undergrad/aansoeke/toelatings-en-keuringsvereistes',
+    apsSourceLabel: 'Stellenbosch University · How to calculate the NSC average',
+    apsVerifiedOn: '2026-12-16',
     vibe: 'No band boundaries — steady improvement everywhere pays off; some programmes need Maths at 70–80%',
   },
   {
