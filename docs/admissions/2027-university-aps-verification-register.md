@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 12 scoring methods enabled; 14 institutions remain deliberately marked `pending`. The selected catalogues contain 48 UL, 61 UFS, 2 UNISA and 64 WSU programme records (175 selected programme records across four institutions).
+**Current implementation status:** 13 scoring methods enabled; 13 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA and 64 WSU records (175 selected programme records across four institutions). Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -88,7 +88,26 @@ Implementation:
 
 Official source: [WSU — 2027 Information Brochure and Admission Requirements (PDF)](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf)
 
-## Remaining 14 institutions — still pending
+### Rhodes University
+
+**Status: current university-wide APS method implemented; no 2027 programme records enabled yet.**
+
+Rhodes' current official Admission Gateway explains a six-subject APS. The six subjects must include English and any additional subjects required by the relevant programme. Life Orientation is excluded, and a subject result below 40% contributes zero points. Each counted percentage is converted to a score by dividing by ten, so the theoretical maximum is 60 points. The official example assigns 7.8 points for 78%, 6.9 for 69%, and 0 for Life Orientation. The 2026 Faculty of Commerce undergraduate booklet repeats this calculation.
+
+The current Admission Gateway also states the general degree-entry conditions: an NSC Bachelor pass, English at 50% or higher, Life Orientation at 40% or higher, and at least four subjects from the recommended list at 50% or higher. Faculty and programme requirements are separate. The current general Entry Requirements page still describes its faculty table as the 2024 minimums, so these programme thresholds have not been copied into Bokamoso as 2027 rules. Programme records will remain empty until current 2027 requirements are verifiable.
+
+Implementation:
+- Added a dedicated `rhodes` method using six eligible NSC subjects, English included, Life Orientation excluded, and zero points below 40%.
+- Rhodes' recommended-subject list is separately used for its general four-subject-at-50% admission gate.
+- The result is displayed to one decimal place on a 60-point scale.
+- No Rhodes course is marked as a match yet; Bokamoso shows that the APS method is available while the programme catalogue awaits a current official 2027 source.
+
+Official sources:
+- [Rhodes University — Entry Requirements and APS calculation](https://www.ru.ac.za/admissiongateway/application/entryrequirements/)
+- [Rhodes University — Undergraduate Information Booklet 2026](https://www.ru.ac.za/media/rhodesuniversity/content/facultyofcommerce/documents/Undergraduate_information_booklet_2026.pdf)
+- [Rhodes University — Student Admissions Policy 2024](https://www.ru.ac.za/media/rhodesuniversity/content/institutionalplanning/documents/Student_Admissions_Policy___Approved__2024.pdf)
+
+## Remaining 13 institutions — still pending
 
 No calculator score is fabricated for these institutions. Their entries remain `method: 'pending'` until the official 2027 source establishes the complete formula and all material exceptions.
 
@@ -99,7 +118,6 @@ No calculator score is fabricated for these institutions. Their entries remain `
 | Durban University of Technology (DUT) | Confirm the complete scoring algorithm from the 2027 prospectus/CAO programme entries. |
 | Mangosuthu University of Technology (MUT) | Official page shows faculty aggregates but the accessible scoring table is incomplete below 40% and does not fully resolve exclusions. |
 | Nelson Mandela University (NMU) | Verify current 2027 score rules, admission point calculation and programme-specific subject combinations. |
-| Rhodes University (RU) | Verify the official 2027 points conversion and faculty/degree subject prerequisites. |
 | University of Fort Hare (UFH) | Reviewed the 2027 Study Guide and current admissions page. Programme subject rules and the 26-point bachelor baseline are visible, but the exact current 2027 conversion (especially treatment of 90%+ and the 7-subject / capped-Life-Orientation basket) still needs reconciliation with the prior general prospectus before enabling a calculator. |
 | Sefako Makgatho Health Sciences University (SMU) | Faculty-specific subject baskets and selection differ; do not assume one universal best-six formula. |
 | Sol Plaatje University (SPU) | Current programme minimums are surfaced, but the common 2027 score conversion needs a complete official source. |
@@ -130,7 +148,7 @@ Programme matching distinguishes:
 - alternative subject routes,
 - subject groups that must form part of the APS/AP basket.
 
-Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional, and results distinguish academic minimums from guaranteed admission. Programme-level subject baskets, NSC Diploma/Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. WSU's two-language Category 1 and four-subject Category 2 method is calculated separately, with the Foundation Phase LO exception applied only to that specific course. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
+Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional, and results distinguish academic minimums from guaranteed admission. Programme-level subject baskets, NSC Diploma/Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. WSU's two-language Category 1 and four-subject Category 2 method is calculated separately, with the Foundation Phase LO exception applied only to that specific course. Rhodes' point scores are displayed to one decimal place and only count subject marks of 40% or higher; the 2027 programme catalogue remains disabled while the available official faculty table is still dated 2024. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
 
 The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. GitHub Actions now checks catalogue integrity (26 universities, unique IDs, valid course-to-university references, source links and minimum record counts), lints the changed admissions modules, then type-checks and builds the full application. The latest push and pull-request checks passed on 15 December 2026.
 
