@@ -95,7 +95,9 @@ function alternatives(input: string, ctx: ChatContext): string {
   if (alts.length > 0) {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
-      const flag = m.status === 'qualify' ? '✓ you already qualify' : '~ within reach'
+      const flag = m.status === 'qualify'
+        ? m.course.minAps === undefined ? '✓ published subject requirements met' : '✓ published minimums met'
+        : '~ within reach'
       return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (

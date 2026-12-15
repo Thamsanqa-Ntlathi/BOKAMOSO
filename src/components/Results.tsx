@@ -171,7 +171,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
   if (unis.length === 0) return null
 
   const totalQualifying = unis.reduce(
-    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify').length,
+    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify' && m.course.minAps !== undefined).length,
+    0,
+  )
+  const totalSubjectOnly = unis.reduce(
+    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify' && m.course.minAps === undefined).length,
     0,
   )
 
@@ -210,8 +214,13 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
             {pass.detail}
             {totalQualifying > 0
-              ? ` You meet the indicative minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' Course requirements remain separate from the national pass level — check the routes below.'}
+              ? ` You meet the published numeric score and subject minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+              : totalSubjectOnly > 0
+                ? ' The published subject requirements are met for the route(s) below; those programmes do not publish a numeric score cut-off.'
+                : ' Course requirements remain separate from the national pass level — check the routes below.'}
+            {totalQualifying > 0 && totalSubjectOnly > 0
+              ? ` An additional ${totalSubjectOnly} route${totalSubjectOnly === 1 ? '' : 's'} meets its published subject requirements but has no numeric score cut-off; selection may still apply.`
+              : ''}
           </p>
         </div>
 
@@ -267,7 +276,8 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {unis.map((uni) => {
           const matches = matchesByUni.get(uni.id) ?? []
           const aps = apsByUni.get(uni.id)!
-          const qualifying = matches.filter((m) => m.status === 'qualify')
+          const qualifying = matches.filter((m) => m.status === 'qualify' && m.course.minAps !== undefined)
+          const subjectOnly = matches.filter((m) => m.status === 'qualify' && m.course.minAps === undefined)
           const close = matches.filter((m) => m.status === 'close')
           return (
             <div key={uni.id} className="mt-12">
