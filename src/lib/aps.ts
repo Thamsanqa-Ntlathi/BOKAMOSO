@@ -125,10 +125,10 @@ export function computeAps(
       // Category 2: the best four other subjects, excluding LO and the two languages,
       // with programme-required subjects forced into this group.
       const homeLanguage = sortedByMark
-        .filter((m) => m.subject.endsWith('-hl'))
+        .filter((m) => m.subject.endsWith('-hl') && !isAP(m.subject))
         .sort((a, b) => b.mark - a.mark)[0]
       const firstAdditionalLanguage = sortedByMark
-        .filter((m) => m.subject.endsWith('-fal'))
+        .filter((m) => m.subject.endsWith('-fal') && !isAP(m.subject))
         .sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
       const missingGroups: number[] = []
