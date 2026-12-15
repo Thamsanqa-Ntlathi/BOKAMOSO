@@ -309,9 +309,20 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </div>
               ) : qualifying.length > 0 && (
                 <>
-                  <p className="label-caps mt-6">You meet the published minimum for</p>
+                  <p className="label-caps mt-6">You meet the published numeric score and subject minimums for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {subjectOnly.length > 0 && (
+                <>
+                  <p className="label-caps mt-6">Published subject requirements met — no numeric score cut-off</p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {subjectOnly.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>
