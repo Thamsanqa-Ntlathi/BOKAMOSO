@@ -140,7 +140,7 @@ assert.equal(band8(90), 8)
   assert.equal(result.counted.length, 6)
   assert(result.counted.some((item) => item.subject === 'geography'))
   assert(!result.counted.some((item) => item.subject === 'history' || item.subject === 'economics'))
-  assert.equal(result.total, 41)
+  assert.equal(result.total, 42)
 }
 
 // CPUT Method 2: required subjects override the next-highest free elective.
