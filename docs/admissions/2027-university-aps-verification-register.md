@@ -10,6 +10,21 @@ This register separates three things that must not be confused: (1) the universi
 
 The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds eight more verified methods: **UNISA, UL, UFS, WSU, Rhodes, UNIVEN, Nelson Mandela University (NMU) and Cape Peninsula University of Technology (CPUT)**.
 
+### Vaal University of Technology (VUT)
+
+**2027 scoring status: pending; programme-level evidence has been expanded.** VUT now has a current official 2027 Undergraduate Minimum Admission Requirements document with substantial programme-specific data. It confirms that minimums do not guarantee acceptance and gives separate faculty/course prerequisites, including alternatives for Mathematics, Technical Mathematics and Mathematical Literacy.
+
+Verified examples from the 2027 document:
+- Analytical Chemistry: English level 4, Mathematics/Technical Mathematics level 4, Physical Sciences level 5 (or specified TVET engineering-science alternatives), plus three other subjects; published total 21 excluding LO.
+- Information Technology: English level 4; Mathematics or Technical Mathematics level 4, or Mathematical Literacy level 6; four other subjects; APS 26 for Mathematics/Technical Mathematics or 28 for Mathematical Literacy. The document explicitly says a maximum of six subjects is considered and LO is excluded for this route.
+- Medical Laboratory Science: English level 4, Mathematics level 4, Physical Sciences level 4, Life Sciences level 5; published total 27 excluding LO.
+- Mainstream Engineering diplomas: English, Mathematics and Physical Sciences at level 4, with total 24 excluding LO; extended Engineering routes use level 3 minimums and total 22.
+- Faculty of Management Sciences and Human Sciences contain distinct course-specific combinations and different point thresholds; portfolio/interview requirements also appear for selected creative programmes.
+
+**Implementation decision:** VUT remains `pending` for the institution-wide calculator until the exact common APS subject-selection and point-conversion rules are confirmed across faculties. The IT page's explicit six-subject rule must not automatically be generalized to every qualification. The 2027 brochure is now a strong source for a future selected VUT programme transcription pass; subject alternatives and extra selection conditions must be retained per programme rather than flattened into a generic minimum.
+
+Official source: [VUT — 2027 Undergraduate Minimum Admission Requirements (PDF)](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf)
+
 ### Central University of Technology, Free State (CUT)
 
 **2027 scoring status: pending — the current public admissions pages establish the point bands and general thresholds, but the precise subject-selection basket still needs confirmation against a 2027 academic source.**
