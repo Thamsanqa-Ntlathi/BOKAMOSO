@@ -14,8 +14,8 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile)
   const gaps: string[] = []
+  const requiredApsSubjects: string[] = []
 
   // APS gap
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
@@ -26,16 +26,31 @@ export function evaluateCourse(
   // Subject requirements
   let missedSubjects = 0
   for (const req of course.requirements) {
-    const best = bestIn(profile, req.anyOf)
+    const candidates = req.anyOf.flatMap((subject) => {
+      const best = bestIn(profile, [subject])
+      return best ? [{ subject, best, minimum: req.minBySubject?.[subject] ?? req.min }] : []
+    })
+    const meeting = candidates.filter((candidate) => candidate.best.mark >= candidate.minimum)
+    const selected = (meeting.length ? meeting : candidates)
+      .sort((a, b) => meeting.length
+        ? b.best.mark - a.best.mark
+        : (a.minimum - a.best.mark) - (b.minimum - b.best.mark))[0]
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
-    if (!best) {
+
+    if (!selected) {
       missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
-    } else if (best.mark < req.min) {
+      gaps.push(`${label}: subject not entered (needs ${req.min}% or the listed alternative)`)
+      continue
+    }
+
+    if (!requiredApsSubjects.includes(selected.subject)) requiredApsSubjects.push(selected.subject)
+    if (selected.best.mark < selected.minimum) {
       missedSubjects += 1
-      gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
+      gaps.push(`${subjectLabel(selected.subject)}: ${selected.best.mark}% vs ${selected.minimum}% needed`)
     }
   }
+
+  const result = aps ?? computeAps(uni, profile, requiredApsSubjects)
 
   let status: MatchStatus
   if (apsShort === 0 && missedSubjects === 0) {
@@ -52,10 +67,9 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const aps = computeAps(uni, profile)
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((c) => evaluateCourse(c, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
