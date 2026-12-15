@@ -14,13 +14,13 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile)
+  const result = aps ?? computeAps(uni, profile, course.apsSubjectGroups ?? [])
   const gaps: string[] = []
 
   // APS gap
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
   if (apsShort > 0) {
-    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+    gaps.push(`${uni.short} ${uni.scoreLabel ?? 'APS'} ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
   // Subject requirements
@@ -52,10 +52,9 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const aps = computeAps(uni, profile)
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((c) => evaluateCourse(c, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
