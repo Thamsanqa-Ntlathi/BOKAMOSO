@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'top6Standard7' | 'top6Standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'wsu' | 'ufs' | 'tut' | 'cputBest6' | 'cputMathScience' | 'cputMathAccounting' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'top6Standard7' | 'top6Standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'wsu' | 'ufs' | 'tut' | 'univen' | 'cputBest6' | 'cputMathScience' | 'cputMathAccounting' | 'pending'
 
 export interface University {
   id: string
@@ -58,7 +58,7 @@ export interface Course {
   minApsBySubject?: Record<string, number>
   requirements: SubjectRequirement[]
   /** Extra distinct subjects required when a prospectus says 'one other subject' or gives a group total. */
-  additionalSubjectRequirements?: { count: number; min?: number; minTotalPoints?: number; excludeSubjects?: string[]; label: string }[]
+  additionalSubjectRequirements?: { count: number; min?: number; minTotalPoints?: number; includeSubjects?: string[]; excludeSubjects?: string[]; label: string }[]
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
