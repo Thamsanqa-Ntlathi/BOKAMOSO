@@ -838,7 +838,7 @@ const vutProfile = profile({
 })
 const vutEngineeringMatch = evaluateCourse(vutMechanical, vut, vutProfile)
 same(vutEngineeringMatch.status, 'pending', 'VUT Engineering remains score-pending even when the listed subject conditions are met')
-check(vutEngineeringMatch.gaps.some((gap) => gap.includes('published APS minimum of 24')), 'VUT Engineering shows its published 24-point minimum without comparing a guessed score')
+check(vutEngineeringMatch.gaps.some((gap) => gap.includes('publishes an APS minimum of 24')), 'VUT Engineering shows its published 24-point minimum without comparing a guessed score')
 check(!vutEngineeringMatch.gaps.some((gap) => gap.includes('APS 0 vs 24')), 'VUT Engineering never compares a fabricated zero score with its published threshold')
 const vutAnalytical = vutCourses.find((item) => item.id === 'vut-dip-analytical-chemistry')
 const vutAnalyticalMatch = evaluateCourse(vutAnalytical, vut, profile({
