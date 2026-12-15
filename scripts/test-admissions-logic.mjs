@@ -156,6 +156,7 @@ for (const item of COURSES) {
 }
 
 same(COURSES.length, 260, 'The selected programme catalogue contains 260 records')
+same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
 
 // Smoke-test every published programme against a complete, valid profile.
 // This catches bad subject references, unhandled requirement combinations,
@@ -297,6 +298,12 @@ const nmuElectricalMatch = matching.evaluateCourse(
 )
 same(nmuElectricalMatch.aps.complete, true, 'NMU engineering programme basket remains complete when Mathematics is both fundamental and programme-required')
 same(nmuElectricalMatch.status, 'qualify', 'NMU electrical engineering route qualifies when the verified score and subject minimums are met')
+const nmuTechnicalEngineeringMatch = matching.evaluateCourse(
+  nmuElectricalCourse,
+  nmu,
+  nmuTechnicalMaths,
+)
+same(nmuTechnicalEngineeringMatch.status, 'qualify', 'NMU electrical engineering route accepts the published Technical Mathematics pathway')
 
 const wits = UNIVERSITIES.find((item) => item.id === 'wits')
 const witsResult = computeAps(wits, profile({
