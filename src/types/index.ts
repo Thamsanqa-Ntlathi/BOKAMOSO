@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'top6Standard7' | 'top6Standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'wsu' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'top6Standard7' | 'top6Standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'wsu' | 'cputBest6' | 'cputMathScience' | 'cputMathAccounting' | 'pending'
 
 export interface University {
   id: string
@@ -61,6 +61,8 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** Some universities use different APS formulas for different programmes. */
+  apsMethodOverride?: ApsMethod
   /** Official institution source for this qualification's listed requirements. */
   sourceUrl?: string
   sourceYear?: string
