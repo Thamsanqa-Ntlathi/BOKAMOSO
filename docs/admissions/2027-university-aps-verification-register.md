@@ -75,7 +75,7 @@ No calculator score is fabricated for these institutions. Their entries remain `
 | Mangosuthu University of Technology (MUT) | Official page shows faculty aggregates but the accessible scoring table is incomplete below 40% and does not fully resolve exclusions. |
 | Nelson Mandela University (NMU) | Verify current 2027 score rules, admission point calculation and programme-specific subject combinations. |
 | Rhodes University (RU) | Verify the official 2027 points conversion and faculty/degree subject prerequisites. |
-| University of Fort Hare (UFH) | General entry requirements and APS minimum are visible, but full calculation and subject-count details need a source-backed implementation pass. |
+| University of Fort Hare (UFH) | Reviewed the 2027 Study Guide and current admissions page. Programme subject rules and the 26-point bachelor baseline are visible, but the exact current 2027 conversion (especially treatment of 90%+ and the 7-subject / capped-Life-Orientation basket) still needs reconciliation with the prior general prospectus before enabling a calculator. |
 | Sefako Makgatho Health Sciences University (SMU) | Faculty-specific subject baskets and selection differ; do not assume one universal best-six formula. |
 | Sol Plaatje University (SPU) | Current programme minimums are surfaced, but the common 2027 score conversion needs a complete official source. |
 | Tshwane University of Technology (TUT) | Programme-level thresholds and some Life Orientation exclusions are evident; audit the full 2027 band table and exceptions first. |
@@ -109,3 +109,10 @@ Programme matching distinguishes:
 Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
 
 The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. A GitHub Actions CI workflow now runs lint and production build on pull requests and admissions-branch pushes; the results still need to be checked after opening the review PR.
+
+
+### Additional UFH verification note (15 December 2026)
+
+The current UFH admissions page advertises 2027 applications, says its calculator uses the NSC seven-point scale, and lists the bachelor-level baseline: English at 50%+, four other subjects at 50%+, one at 30%+, and Life Orientation at 50%+. The 2027 Study Guide contains faculty-specific programme thresholds and repeatedly caps Life Orientation at level 4. However, the prior General Prospectus 2026 publishes a separate University APS conversion that awards 8 points for 90–100% and 0 for 0–29%. The 2027 Study Guide does not clearly restate this full point conversion in the accessible pages. UFH therefore remains pending until the current 2027 score conversion and counting rules are confirmed; programme minima alone are not enough to safely enable a calculator.
+
+Sources: [UFH 2027 admissions page](https://www.ufh.ac.za/admission), [UFH Study Guide 2027](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf), [UFH General Prospectus 2026](https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf).
