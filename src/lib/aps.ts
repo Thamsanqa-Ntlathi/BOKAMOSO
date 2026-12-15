@@ -174,7 +174,7 @@ export function computeAps(
         Boolean(homeLanguage) &&
         Boolean(firstAdditionalLanguage) &&
         missingGroups.length === 0 &&
-        (!includeLifeOrientation || marks.some((m) => isLO(m.subject))
+        (!includeLifeOrientation || marks.some((m) => isLO(m.subject)))
       if (!homeLanguage) res.notes.push('WSU requires a Home Language result in Category 1.')
       if (!firstAdditionalLanguage) res.notes.push('WSU requires a First Additional Language result in Category 1.')
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU APS subjects are entered; add both languages and four additional eligible subjects.`)
