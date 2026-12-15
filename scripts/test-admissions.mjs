@@ -1351,8 +1351,8 @@ try {
   const mutCourses = COURSES.filter((course) => course.uni === 'mut')
   assert.equal(mut.method, 'pending',
     'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
-  assert.equal(mutCourses.length, 16,
-    'MUT should expose 16 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
+  assert.equal(mutCourses.length, 19,
+    'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
   assert.ok(mutCourses.every((course) =>
     course.sourceYear === 2027 &&
     course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
@@ -1370,6 +1370,9 @@ try {
       'MN-M-DCX': 22,
       'MN-M-DCN': 28,
       'MN-M-BNT': 34,
+      'MN-M-DAT': 25,
+      'MN-M-DFP': 25,
+      'MN-M-DFY': 25,
     },
     'MUT numeric programme minima must match the explicit 2027 CAO Handbook values only'
   )
@@ -1386,6 +1389,34 @@ try {
   assert.ok(COURSES.find((course) => course.id === 'mut-diploma-agriculture-animal-production')?.requirements.some((requirement) =>
     requirement.minimumBySubject?.['maths-lit'] === 50,
   ), 'MUT Agriculture must preserve the higher Mathematical Literacy Level 4 threshold separately from Mathematics/Technical Mathematics Level 3')
+
+
+  const uzuluCourses = COURSES.filter((course) => course.uni === 'uzulu')
+  assert.equal(uzuluCourses.length, 9,
+    'UNIZULU should expose nine 2027 CAO programme routes without enabling its institutional calculator')
+  assert.ok(uzuluCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf' &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.admissionReview),
+  ), 'Every UNIZULU CAO 2027 programme lead must carry its official source, programme code, year and pending-method review warning')
+  assert.deepEqual(
+    Object.fromEntries(uzuluCourses.map((course) => [course.programmeCode, course.minAps])),
+    {
+      'ZU-M-BCN': 28,
+      'ZU-A-AB2': 26,
+      'ZU-A-AES': 26,
+      'ZU-A-AAA': 26,
+      'ZU-A-AHU': 26,
+      'ZU-M-HMP': 28,
+      'ZU-M-HYM': 28,
+      'ZU-M-HYP': 28,
+      'ZU-R-AC2': 22,
+    },
+    'UNIZULU programme minimums must match the explicit 2027 CAO Handbook values'
+  )
+  assert.equal(COURSES.find((course) => course.id === 'uzulu-hcert-accountancy')?.nscEndorsement, undefined,
+    'UNIZULU Higher Certificate must not be mislabeled as a bachelor or diploma endorsement')
 
   const vut = UNIVERSITY_MAP.vut
   const vutCourses = COURSES.filter((course) => course.uni === 'vut')

@@ -80,6 +80,31 @@ UNIZULU should provide one current 2027 rule set or written confirmation coverin
 5. which faculty handbook takes precedence where departmental pages disagree; and
 6. the applicable 2027 programme thresholds and route availability.
 
+## New 2027 programme evidence — official CAO Handbook
+
+The official CAO Handbook Entry 2027 adds nine UNIZULU NSC-facing programme routes to the catalogue. These programme minima and subject requirements are separate from the unresolved institution-wide scoring method. All routes remain unscored programme reference leads.
+
+| 2027 programme | CAO code | Published minimum points | Key NSC conditions |
+| --- | --- | ---: | --- |
+| BCom Accounting | ZU-M-BCN | 28 | Bachelor endorsement; English and Mathematics Level 4 |
+| BCom Augmented (Banking and Business Management) | ZU-A-AB2 | 26 | Bachelor endorsement; English Level 3; Mathematics Level 3 or Mathematical Literacy Level 4 |
+| BCom Augmented (Accounting & Economics) | ZU-A-AES | 26 | Bachelor endorsement; English Level 3; Mathematics Level 3 or Mathematical Literacy Level 4 |
+| BCom Augmented (Accounting and Auditing) | ZU-A-AAA | 26 | Bachelor endorsement; English Level 3; Mathematics Level 3 or Mathematical Literacy Level 4 |
+| BCom Augmented (Economics and Human Resources Management) | ZU-A-AHU | 26 | Bachelor endorsement; English Level 3; Mathematics Level 3 or Mathematical Literacy Level 4 |
+| BSc Human Movement Science with Physics as Major 2 | ZU-M-HMP | 28 | English Level 4, Mathematics Level 5, Physical Sciences Level 4, Life Sciences or Agricultural Sciences Level 4 |
+| BSc Hydrology with Microbiology as Major 2 | ZU-M-HYM | 28 | English, Mathematics and Physical Sciences Level 4; Life Sciences or Agricultural Sciences Level 4 |
+| BSc Hydrology with Physics as Major 2 | ZU-M-HYP | 28 | English and Physical Sciences Level 4; Mathematics Level 5 |
+| Higher Certificate in Accountancy | ZU-R-AC2 | 22 | NSC Certificate endorsement; English Level 3; Mathematics Level 3 or Mathematical Literacy Level 4 |
+
+The CAO handbook lists the augmented BCom routes as four-year streams and says applicants should select only one augmented stream. The science routes above are three years. The Higher Certificate route is one year and has a Certificate endorsement, not a bachelor or diploma endorsement. Mainstream BCom Accounting is three years. Some routes give first preference to applicants who have not previously studied at another university; this is selection guidance, not an extra subject threshold.
+
+The first-term closing date for the listed BCom and BSc routes is generally **31 October 2026**, which had passed by the audit review date of 15 December 2026. These catalogue records are a dated requirements snapshot, not proof that applications remain open or places are available.
+
+All nine entries in `src/data/courses.ts` carry source year 2027, the official CAO Handbook source and an admission-review warning. The shared pending-university regression test ensures that no APS total, points deficit or eligibility decision is produced while UNIZULU's general method remains pending.
+
+Official 2027 source:
+https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+
 ## 5. Official source register
 
 - Faculty of Education 2026 Undergraduate Handbook: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf

@@ -36,7 +36,7 @@ The 2026 First-Year Prospectus repeats the 40–100% conversion but is not a 202
 
 ## New 2027 programme evidence — official CAO Handbook
 
-The official **CAO Handbook Entry 2027** now provides programme-level data that was missing from the previous MUT audit. It identifies individual programme codes, entry requirements, durations and, for some routes, numeric minimum points. Sixteen NSC-facing MUT routes have been transcribed into `src/data/courses.ts` as review-only records. The published numeric minima are:
+The official **CAO Handbook Entry 2027** now provides programme-level data that was missing from the previous MUT audit. It identifies individual programme codes, entry requirements, durations and, for some routes, numeric minimum points. Nineteen NSC-facing MUT routes have been transcribed into `src/data/courses.ts` as review-only records. The published numeric minima are:
 
 | 2027 programme | CAO code | Published minimum points |
 | --- | --- | ---: |
@@ -48,6 +48,9 @@ The official **CAO Handbook Entry 2027** now provides programme-level data that 
 | Diploma in Community Extension | MN-M-DCX | 22 |
 | Diploma in Nature Conservation | MN-M-DCN | 28 |
 | Bachelor of Applied Science in Nature Conservation | MN-M-BNT | 34 |
+| Diploma in Accounting | MN-M-DAT | 25 |
+| Diploma in Public Finance & Accounting | MN-M-DFP | 25 |
+| Diploma in Public Finance & Accounting (ECP) | MN-M-DFY | 25 |
 
 The same handbook lists no numeric CAO points total in the relevant column for the following NSC engineering routes; the published entry-level requirements are recorded as text rather than turned into an invented points figure:
 
