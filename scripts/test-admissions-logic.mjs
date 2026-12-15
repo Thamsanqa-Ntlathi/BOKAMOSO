@@ -54,6 +54,7 @@ function loadTypeScriptModule(filePath) {
 
 const { computeAps, band7, band8, matricPassType } = loadTypeScriptModule(resolve(root, 'src/lib/aps.ts'))
 const { evaluateCourse } = loadTypeScriptModule(resolve(root, 'src/lib/matching.ts'))
+const { coursesFor } = loadTypeScriptModule(resolve(root, 'src/data/courses.ts'))
 
 function profile(values) {
   return {
@@ -112,7 +113,7 @@ assert.equal(band8(90), 8)
   assert.equal(result.max, 49)
   assert.equal(result.counted.find((item) => item.subject === 'life-sciences')?.points, 0)
   assert.equal(result.counted.find((item) => item.subject === 'life-orientation')?.points, 1)
-  assert.equal(result.total, 31)
+  assert.equal(result.total, 33)
 }
 
 // TUT: LO and Level 1 results are excluded from this provisional six-subject estimate.
@@ -226,6 +227,49 @@ assert.equal(band8(90), 8)
   }), uni, learner)
   assert.equal(match.status, 'miss')
   assert(match.gaps.some((gap) => gap.includes('One non-language subject')))
+}
+
+// Unisa 2027 programmes use the general APS plus qualification-specific gates.
+// The app returns a review state when the numerical conditions pass but endorsement still needs checking.
+{
+  const uni = university('unisa', 'top6Standard7', 42, 'UNISA')
+  const learner = profile({
+    'english-fal': 80, maths: 80, 'physical-sciences': 70,
+    'sepedi-hl': 70, geography: 65, history: 60, accounting: 55,
+  })
+  const chemical = coursesFor('unisa').find((item) => item.id === 'unisa-diploma-chemical-engineering')
+  assert(chemical, 'Unisa Chemical Engineering record should exist')
+  const match = evaluateCourse(chemical, uni, learner)
+  assert.equal(match.apsRequired, 18)
+  assert.equal(match.status, 'review')
+}
+
+// Unisa engineering NSC routes do not accept Mathematical Literacy instead of Mathematics.
+{
+  const uni = university('unisa', 'top6Standard7', 42, 'UNISA')
+  const learner = profile({
+    'english-fal': 80, 'maths-lit': 80, 'physical-sciences': 70,
+    'sepedi-hl': 70, geography: 65, history: 60, accounting: 55,
+  })
+  const chemical = coursesFor('unisa').find((item) => item.id === 'unisa-diploma-chemical-engineering')
+  assert(chemical)
+  const match = evaluateCourse(chemical, uni, learner)
+  assert.equal(match.status, 'miss')
+  assert(match.gaps.some((gap) => gap.includes('Mathematics or Technical Mathematics')))
+}
+
+// Unisa's Accounting diploma explicitly accepts Mathematical Literacy at its higher 50% threshold.
+{
+  const uni = university('unisa', 'top6Standard7', 42, 'UNISA')
+  const learner = profile({
+    'english-fal': 60, 'maths-lit': 55, accounting: 80,
+    'sepedi-hl': 70, geography: 65, history: 60, economics: 55,
+  })
+  const accounting = coursesFor('unisa').find((item) => item.id === 'unisa-diploma-accounting-sciences')
+  assert(accounting)
+  const match = evaluateCourse(accounting, uni, learner)
+  assert.equal(match.status, 'review')
+  assert.equal(match.apsRequired, 18)
 }
 
 // National NSC pass estimates are deliberately kept separate from university APS.
