@@ -105,6 +105,18 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
+          {match.aps.counted.length > 0 && (
+            <div className="mt-4 rounded-xl p-3" style={{ background: 'rgba(0,0,0,0.035)' }}>
+              <p className="label-caps">Subjects used in this score</p>
+              <ul className="mt-2 grid gap-1 sm:grid-cols-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                {match.aps.counted.map((item) => (
+                  <li key={item.subject}>
+                    {subjectLabel(item.subject)}: {item.mark}% → {item.points} {uni.scoreLabel ?? 'pts'}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {match.course.careers.map((c) => (
@@ -213,11 +225,15 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                     {uni.methodNote}
                     {uni.method === 'ul' ? ' The APS shown on each programme card below is recalculated using that faculty’s required six-subject basket; this summary card does not substitute one universal UL APS.' : ''}
                   </p>
-                  {aps.counted.length > 0 && (
+                  {uni.method === 'ul' ? (
+                    <p className="mt-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                      UL's six-subject score is specific to each faculty programme. Open a programme card to see its required subject basket and your calculated score.
+                    </p>
+                  ) : aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                      {aps.counted.map((c) => (
-                        <li key={c.subject}>
-                          {subjectLabel(c.subject)}: {c.mark}% → {c.points} pts
+                      {aps.counted.map((item) => (
+                        <li key={item.subject}>
+                          {subjectLabel(item.subject)}: {item.mark}% → {item.points} pts
                         </li>
                       ))}
                     </ul>
