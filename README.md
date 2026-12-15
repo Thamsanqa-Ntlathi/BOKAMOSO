@@ -7,8 +7,8 @@ Bokamoso helps South African learners explore post-school study routes by compar
 - The institution directory lists all 26 South African public universities.
 - APS calculators with current-source records are active for 15 universities: CPUT, UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, TUT, University of Limpopo, Unisa, UFS, VUT and WSU.
 - The other 11 universities remain visible, but their APS calculators stay disabled until the exact current formula can be verified. Bokamoso does not guess missing scoring rules.
-- The programme explorer includes 160 indicative programme records across 14 universities. New 2027 entries for CPUT, TUT, UFS, the University of Limpopo, VUT and WSU link to the relevant prospectus or official admission guide. Some programme-specific conditions still require a manual check and are flagged in results.
-- Unisa's general APS formula is active, but its qualification catalogue has not yet been added. The app therefore shows the score and explains that programme matching is not yet available for Unisa.
+- The programme explorer includes 169 indicative programme records across 14 universities. New 2027 entries for CPUT, TUT, UFS, Unisa, the University of Limpopo, VUT and WSU link to the relevant prospectus or official admission guide. Some programme-specific conditions still require a manual check and are flagged in results.
+- Unisa's general APS formula is active, with nine qualification records covering engineering, accounting, IT and computing. Some statutory endorsement and curriculum conditions are flagged for manual review.
 - The TVET directory lists 50 public colleges with province filters.
 - Subject selection includes Home Language and First Additional Language entries for all 11 official South African languages.
 
