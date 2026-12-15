@@ -52,6 +52,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
   qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  review: { label: 'Check additional requirements', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -257,6 +258,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const review = matches.filter((m) => m.status === 'review')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -303,6 +305,19 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {review.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
+                    Meets recorded marks — check extra admission conditions
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {review.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>
