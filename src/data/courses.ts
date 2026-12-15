@@ -1504,8 +1504,14 @@ COURSES.push(
       eng(50),
       { anyOf: ['maths', 'tech-maths'], min: 50, label: 'Mathematics or Technical Mathematics' },
     ],
+    alternativeRequirementGroups: [
+      [
+        { anyOf: ['cat'], min: 50, label: 'Computer Applications Technology' },
+        { anyOf: ['it'], min: 50, label: 'Information Technology' },
+      ],
+    ],
     careers: ['Software developer', 'Systems analyst', 'Application developer', 'Computing specialist'],
-    note: 'Qualification code 98906. The official 2027 requirement is at least 50% in the language of teaching and learning and 50% in Mathematics or Technical Mathematics. If a chosen curriculum includes Physics or Chemistry modules, 50% in Physical Sciences or Technical Sciences is also required. The registration rules also describe CAT/IT (or Computer Studies / ICDL) preparation; complete the current official qualification check before applying.',
+    note: 'Qualification code 98906. The official 2027 requirement is at least 50% in the language of teaching and learning and 50% in Mathematics or Technical Mathematics. If a chosen curriculum includes Physics or Chemistry modules, 50% in Physical Sciences or Technical Sciences is also required. The current qualification rules also require CAT or IT at NSC level 4, or an accepted Computer Studies / ICDL alternative. This mark checker recognises CAT or IT only; verify alternative evidence with UNISA.',
   },
 )
 
