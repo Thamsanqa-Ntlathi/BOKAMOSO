@@ -71,13 +71,15 @@ export default function App() {
       <TvetSection />
       <Footer onChat={() => setChatOpen(true)} />
 
-      <ChatDrawer
-        open={chatOpen}
-        onClose={() => setChatOpen(false)}
-        profile={profile}
-        selected={selected}
-        unis={selectedUnis}
-      />
+      {chatOpen && (
+        <ChatDrawer
+          open={chatOpen}
+          onClose={() => setChatOpen(false)}
+          profile={profile}
+          selected={selected}
+          unis={selectedUnis}
+        />
+      )}
     </div>
   )
 }
