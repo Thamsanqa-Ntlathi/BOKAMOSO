@@ -3870,7 +3870,7 @@ COURSES.push(
     faculty: 'Humanities, Social Sciences and Education',
     requirements: [eng(50)],
     selectionNote: 'The 2027 prospectus does not publish a numeric APS threshold for this certificate route. It requires an NSC certificate and an adequate achievement in English; confirm any additional music assessment or faculty selection directly with UNIVEN.',
-    sourceUrl: UNIVEN_2027_PROSPECTUS,
+    sourceUrl: 'https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf',
     careers: ['Music performer', 'Music educator assistant', 'Music production assistant'],
     pathway: true,
   },
