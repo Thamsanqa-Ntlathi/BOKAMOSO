@@ -19,6 +19,8 @@ export function evaluateCourse(
 
   // Subject requirements
   let missedSubjects = 0
+  let missingSubjectInput = false
+  let closeSubjectGap = false
   for (const req of course.requirements) {
     const candidates = req.anyOf.flatMap((subject) => {
       const best = bestIn(profile, [subject])
@@ -33,6 +35,7 @@ export function evaluateCourse(
 
     if (!selected) {
       missedSubjects += 1
+      missingSubjectInput = true
       gaps.push(`${label}: subject not entered (needs ${req.min}% or the listed alternative)`)
       continue
     }
@@ -40,6 +43,7 @@ export function evaluateCourse(
     if (!requiredApsSubjects.includes(selected.subject)) requiredApsSubjects.push(selected.subject)
     if (selected.best.mark < selected.minimum) {
       missedSubjects += 1
+      if (selected.minimum - selected.best.mark <= 10) closeSubjectGap = true
       gaps.push(`${subjectLabel(selected.subject)}: ${selected.best.mark}% vs ${selected.minimum}% needed`)
     }
   }
@@ -63,8 +67,8 @@ export function evaluateCourse(
   let status: MatchStatus
   if (!scoreIncomplete && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if (!scoreIncomplete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1))) {
-    // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
+  } else if (!scoreIncomplete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1 && closeSubjectGap && !missingSubjectInput))) {
+    // Near miss: at most 2 APS points short, or one entered subject mark is within 10 points of its minimum.
     status = 'close'
   } else {
     status = 'miss'
