@@ -355,9 +355,13 @@ assert(collegeOfferingRows.length >= 70,
 assert(duplicates(collegeOfferingRows.map((row) => row.id).filter(Boolean)).length === 0,
   'College-page TVET offering IDs must be unique.')
 const collegeOfferingColleges = new Set()
-const sourceCheckedAt = tvetSource.getText().match(/sourceCheckedAt:\s*'([^']+)'/)?.[1]
-assert(Boolean(sourceCheckedAt && /^\d{4}-\d{2}-\d{2}$/.test(sourceCheckedAt)),
-  'College-page TVET entries need a valid shared source-check date.')
+// College-page source tranches can be rechecked independently. Validate every
+// explicitly configured date rather than requiring one shared date for all rows.
+const sourceCheckedAtDates = [...tvetSource.getText().matchAll(
+  /const\s+[A-Z0-9_]*SOURCE_CHECK_DATE\s*=\s*'([^']+)'/g,
+)].map((match) => match[1])
+assert(sourceCheckedAtDates.length > 0 && sourceCheckedAtDates.every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date)),
+  'College-page TVET entries need valid source-check dates for every source tranche.')
 for (const row of collegeOfferingRows) {
   assert(Boolean(row.id && row.college && row.programme),
     'A college-page TVET offering is missing its ID, college or programme name.')
