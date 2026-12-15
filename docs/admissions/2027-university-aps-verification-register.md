@@ -102,7 +102,7 @@ An institution stays pending until the current official source confirms:
 5. Faculty-specific and alternative subject routes, including different minima for Mathematics and Mathematical Literacy.
 6. Selection processes, capacity limits and any first-choice or application conditions that are material to the course.
 
-When a university-specific formula is verified but its course catalogue is incomplete, Bokamoso displays the score method separately from the missing programme catalogue. It does not imply that a university's full set of programmes has been added.
+When a university-specific formula is verified but its course catalogue is incomplete, Bokamoso displays the score method separately from the missing programme catalogue. It does not imply that a university's full set of programmes has been added. The 111 selected UL, UFS and UNISA course records carry direct links to their official 2027 prospectus or qualification page.
 
 ## Engineering note
 
@@ -113,9 +113,9 @@ Programme matching distinguishes:
 - alternative subject routes,
 - subject groups that must form part of the APS/AP basket.
 
-Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional. Programme-level subject baskets, NSC Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
+Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Grade 11 certificate-pass estimates are explicitly provisional, and results distinguish academic minimums from guaranteed admission. Programme-level subject baskets, NSC Bachelor-pass endorsement and combined subject AP rules are handled separately from general APS/AP totals. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
 
-The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. A GitHub Actions CI workflow now runs lint and production build on pull requests and admissions-branch pushes; the results still need to be checked after opening the review PR.
+The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. GitHub Actions now checks catalogue integrity (26 universities, unique IDs, valid course-to-university references, source links and minimum record counts), lints the changed admissions modules, then type-checks and builds the full application. The latest push and pull-request checks passed on 15 December 2026.
 
 
 ### Additional UFH verification note (15 December 2026)
