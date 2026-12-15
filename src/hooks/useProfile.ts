@@ -7,6 +7,7 @@ export const emptyProfile: LearnerProfile = {
   name: '',
   grade: '12',
   province: '',
+  schoolQuintile: '',
   interests: [],
   subjects: [
     { subject: 'english-hl', mark: '' },
