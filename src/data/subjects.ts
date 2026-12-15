@@ -56,6 +56,26 @@ export const SCIENCE_ANY = ['physical-sciences', 'tech-sciences']
 export const LIFE_SCIENCE = ['life-sciences', 'agricultural-sciences']
 export const LANGUAGES = SUBJECTS.filter((s) => s.key.endsWith('-hl') || s.key.endsWith('-fal')).map((s) => s.key)
 
+/** NSC subjects named in Rhodes University's current recommended-subject list. */
+export const RHODES_RECOMMENDED_SUBJECTS = [
+  'accounting',
+  'agricultural-sciences',
+  'business-studies',
+  'consumer-studies',
+  'dramatic-arts',
+  'egd',
+  'economics',
+  'geography',
+  'history',
+  'it',
+  ...LANGUAGES,
+  ...MATHS_ANY,
+  'music',
+  'physical-sciences',
+  'religion-studies',
+  'visual-arts',
+]
+
 export const PROVINCES = [
   'Eastern Cape',
   'Free State',
