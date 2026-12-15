@@ -42,7 +42,28 @@ function baseResult(uni: University): ApsResult {
  * Compute the APS for one university from the learner's marks,
  * following that university's published method.
  */
-export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
+function chooseSix(pool: Mark[], requiredGroups: string[][] = []): Mark[] {
+  const chosen: Mark[] = []
+  // Faculty-required subjects must remain in the six-subject total when the
+  // institution's prospectus specifies the APS subject basket.
+  for (const group of requiredGroups) {
+    const required = pool
+      .filter((m) => group.includes(m.subject))
+      .sort((a, b) => b.mark - a.mark)[0]
+    if (required && !chosen.includes(required) && chosen.length < 6) chosen.push(required)
+  }
+  for (const mark of pool) {
+    if (chosen.length >= 6) break
+    if (!chosen.includes(mark)) chosen.push(mark)
+  }
+  return chosen
+}
+
+export function computeAps(
+  uni: University,
+  profile: LearnerProfile,
+  requiredSubjectGroups: string[][] = [],
+): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
 
@@ -58,6 +79,52 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
     }
+    case 'unisa':
+    case 'ul': {
+      // UNISA and UL both use six recognised 20-credit NSC subjects and
+      // exclude LO. UL faculty rules can require particular subjects in that six.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSix(pool, requiredSubjectGroups)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the six recognised 20-credit subjects' })
+      }
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} eligible subject(s) are entered; add all six recognised 20-credit subjects for a complete score.`)
+      if (uni.method === 'ul') {
+        res.notes.push('UL faculty rules specify the subjects that must be included in the six. Programme subject minimums and Life Orientation minimums are checked separately.')
+      } else {
+        res.notes.push('UNISA excludes Life Orientation from its six recognised 20-credit subjects. Meeting the APS alone does not guarantee a place for 2027.')
+      }
+      return res
+    }
+
+    case 'ufs': {
+      // UFS 2027: best six academic subjects; sub-30 results score zero.
+      // LO is an additional +1 from 60%, not one of the six academic subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = pool.slice(0, 6)
+      for (const m of chosen) {
+        const pts = m.mark >= 30 ? band8(m.mark) : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
+      }
+      const lo = marks.find((m) => isLO(m.subject))
+      if (lo) {
+        res.counted.push({ subject: lo.subject, mark: lo.mark, points: lo.mark >= 60 ? 1 : 0 })
+      } else {
+        res.notes.push('Add Life Orientation to see whether the additional 1 AP point applies (60% or higher).')
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the best six academic subjects' })
+      }
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} academic subject(s) are entered; add all six for a complete AP score.`)
+      res.notes.push('UFS awards no AP points for an academic subject below 30%; Life Orientation is handled separately.')
+      return res
+    }
+
     case 'uct': {
       // 6 best excluding LO and AP subjects; <40% counts as 0; English must be included
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
