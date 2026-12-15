@@ -267,6 +267,14 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
   const enteredMarks = validMarks(profile)
+  if (profile.grade === '11') {
+    return {
+      type: 'Provisional Grade 11 estimate',
+      aps: 0,
+      qualifies: false,
+      detail: 'Grade 11 marks can help you plan, but they cannot confirm a National Senior Certificate pass level. Complete Grade 12 results are needed to estimate certificate endorsement.',
+    }
+  }
   const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
