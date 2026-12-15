@@ -899,7 +899,8 @@ same(allMatches(vutProfile, [vut]).length, 0, 'Unverified VUT routes are not pre
 same(findAlternatives('engineer', vutProfile, [vut]).length, 0, 'Unverified VUT routes are excluded from automated alternatives')
 const ufh = UNIVERSITIES.find((institution) => institution.id === 'ufh')
 check(Boolean(ufh), 'UFH remains present in the 26-university directory')
-same(ufh.method, 'pending', 'UFH score conversion remains pending until a common 2027 formula is verified')
+same(ufh.method, 'ufh', 'UFH seven-subject score method is enabled from the published general rule')
+same(ufh.max, 52, 'UFH maximum APS is 52 with six academic subjects and capped LO')
 const ufhCourse = course(ufh, { id: 'ufh-general-entry-test', minAps: 26 })
 const ufhMeetsGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
   'english-hl': 55,
@@ -915,7 +916,7 @@ check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation'
 check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH four-subject level-4 gate passes with four non-English subjects')
 check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH fifth non-English subject meets the level-2 gate')
 
-check(ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Incomplete APS estimate')), 'UFH remains provisional because the common APS method is still pending')
+same(ufhMeetsGeneralGates.status, 'qualify', 'UFH learner with the 26-point general baseline and subject gates meets the test route')
 const ufhEnglishCannotReplaceFourSubjects = evaluateCourse(ufhCourse, ufh, profile({
   'english-hl': 100,
   maths: 52,
@@ -939,6 +940,27 @@ check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('English (Home Lan
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation')), 'UFH flags Life Orientation below level 4')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH does not count English as one of the four additional level-4 subjects')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth non-English subject at level 2')
+const ufhBaselineAps = computeAps(ufh, profile({
+  'english-hl': 50, maths: 50, 'physical-sciences': 50, 'life-sciences': 50,
+  geography: 50, history: 30, 'life-orientation': 70,
+}))
+same(ufhBaselineAps.total, 26, 'UFH official Bachelor baseline produces 26 APS points')
+same(ufhBaselineAps.complete, true, 'UFH APS is complete with six academic NSC subjects plus Life Orientation')
+same(ufhBaselineAps.counted.find((item) => item.subject === 'life-orientation')?.points, 4, 'UFH caps a 70% Life Orientation result at four APS points')
+const ufhLowBand = computeAps(ufh, profile({
+  'english-hl': 29, maths: 39, 'physical-sciences': 49, 'life-sciences': 59,
+  geography: 69, history: 79, 'life-orientation': 90,
+}))
+same(ufhLowBand.counted.find((item) => item.subject === 'english-hl')?.points, 0, 'UFH awards zero points for a subject below 30%')
+same(ufhLowBand.counted.find((item) => item.subject === 'maths')?.points, 2, 'UFH awards two points at 30–39%')
+same(ufhLowBand.counted.find((item) => item.subject === 'physical-sciences')?.points, 3, 'UFH awards three points at 40–49%')
+same(ufhLowBand.counted.find((item) => item.subject === 'life-orientation')?.points, 4, 'UFH Life Orientation remains capped at four even for a high percentage')
+const ufhTooManySubjects = computeAps(ufh, profile({
+  'english-hl': 50, maths: 50, 'physical-sciences': 50, 'life-sciences': 50,
+  geography: 50, history: 50, accounting: 50, 'life-orientation': 50,
+}))
+same(ufhTooManySubjects.complete, false, 'UFH does not guess how to select the APS basket when more than seven NSC results are entered')
+same(ufhTooManySubjects.total, 0, 'UFH hides an ambiguous over-seven-subject score instead of displaying an invented total')
 
 const incompleteUfs = evaluateCourse(
   course(ufs, { id: 'ufs-incomplete-test', minAps: 1 }),

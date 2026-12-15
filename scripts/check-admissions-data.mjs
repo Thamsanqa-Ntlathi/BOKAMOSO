@@ -32,8 +32,8 @@ const courseIdsDuplicates = courseBlocks
 assert(universityBlocks.length === 26, `expected 26 public-university records; found ${universityBlocks.length}`)
 const enabledMethodCount = universityBlocks.filter(({ body }) => !/method: 'pending'/.test(body)).length
 const pendingMethodCount = universityBlocks.length - enabledMethodCount
-assert(enabledMethodCount === 17, `expected 17 verified university scoring methods; found ${enabledMethodCount}`)
-assert(pendingMethodCount === 9, `expected 9 deliberately pending university scoring methods; found ${pendingMethodCount}`)
+assert(enabledMethodCount === 18, `expected 18 verified university scoring methods; found ${enabledMethodCount}`)
+assert(pendingMethodCount === 8, `expected 8 deliberately pending university scoring methods; found ${pendingMethodCount}`)
 assert(universityIdsDuplicates.length === 0, `duplicate university IDs: ${universityIdsDuplicates.join(', ')}`)
 assert(courseIdsDuplicates.length === 0, `duplicate course IDs: ${courseIdsDuplicates.join(', ')}`)
 

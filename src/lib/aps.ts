@@ -468,6 +468,66 @@ export function computeAps(
       return res
     }
 
+    case 'ufh': {
+      // UFH General Prospectus 2026 describes seven NSC subject results,
+      // with Life Orientation capped at four APS points. The current 2027
+      // admission page confirms the 26-point Bachelor baseline and the 2027
+      // Study Guide supplies the current faculty/programme subject gates.
+      const nscResults = marks.filter((m) => !isAP(m.subject))
+      const lifeOrientation = nscResults.find((m) => isLO(m.subject))
+      const academicPool = nscResults.filter((m) => !isLO(m.subject))
+
+      // UFH describes a seven-subject calculation but does not specify how
+      // additional subjects beyond the normal six academic subjects + LO are
+      // selected. Do not invent a best-six rule when a learner enters extras.
+      if (academicPool.length > 6 || nscResults.length > 7) {
+        res.notes.push('UFH publishes a seven-subject APS (six academic subjects plus Life Orientation), but the available official rule does not state how additional NSC subjects beyond that set are selected. No score is displayed until the seven-subject basket is unambiguous.')
+        return res
+      }
+
+      const { chosen, missingGroups } = chooseSix(academicPool, requiredSubjectGroups)
+      const ufhPoints = (pct: number): number =>
+        pct >= 90 ? 8 :
+        pct >= 80 ? 7 :
+        pct >= 70 ? 6 :
+        pct >= 60 ? 5 :
+        pct >= 50 ? 4 :
+        pct >= 40 ? 3 :
+        pct >= 30 ? 2 : 0
+
+      for (const subject of chosen) {
+        res.counted.push({ subject: subject.subject, mark: subject.mark, points: ufhPoints(subject.mark) })
+      }
+      if (lifeOrientation) {
+        const loPoints = Math.min(4, ufhPoints(lifeOrientation.mark))
+        res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: loPoints })
+        if (lifeOrientation.mark >= 50 && loPoints !== 4) {
+          res.notes.push('UFH caps Life Orientation at four APS points.')
+        }
+      } else {
+        res.notes.push('Life Orientation is part of UFH’s seven-subject APS; add the LO mark to complete the estimate.')
+      }
+
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length === 6 && Boolean(lifeOrientation) && nscResults.length === 7 && missingGroups.length === 0
+      if (chosen.length < 6) {
+        res.notes.push(`Only ${chosen.length} of six academic NSC subjects are entered; UFH APS uses six academic results plus Life Orientation.`)
+      }
+      if (missingGroups.length > 0) {
+        res.notes.push('One or more programme-required subjects are not present in the six academic subjects used for the UFH APS.')
+      }
+      for (const subject of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 5)) {
+        res.excluded.push({
+          subject: subject.subject,
+          mark: subject.mark,
+          reason: isAP(subject.subject) ? 'Advanced Programme subject is not an NSC subject' : 'Outside the six academic subjects used with Life Orientation',
+        })
+      }
+      res.notes.push('UFH APS points: 90–100%=8, 80–89%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and 0–29%=0. Life Orientation is worth up to four points.')
+      res.notes.push('The 2027 general Bachelor baseline is 26 points, with English level 4, four other 20-credit subjects level 4, one other 20-credit subject level 2 and Life Orientation level 4. Faculty and programme requirements may be higher.')
+      return res
+    }
+
     case 'dut': {
       // DUT 2027 Study Opportunities, printed page 1 / PDF page 7:
       // sum the NSC achievement levels for the six highest 20-credit subjects.
