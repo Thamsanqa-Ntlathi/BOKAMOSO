@@ -60,6 +60,8 @@ export interface Course {
   minimumSubjectGroup?: { anyOf: string[]; count: number; min: number; label: string }
   /** At least one of these alternative subject thresholds must be met. */
   oneOfRequirements?: SubjectRequirement[]
+  /** Each group represents a separate either/or requirement; one item in every group must be met. */
+  alternativeRequirementGroups?: SubjectRequirement[][]
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
