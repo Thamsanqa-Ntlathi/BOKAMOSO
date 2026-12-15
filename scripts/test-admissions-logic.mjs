@@ -155,7 +155,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 250, 'The selected programme catalogue contains 250 records')
+same(COURSES.length, 255, 'The selected programme catalogue contains 255 records')
 
 // Smoke-test every published programme against a complete, valid profile.
 // This catches bad subject references, unhandled requirement combinations,
@@ -247,6 +247,24 @@ const nmuUnknownQuintile = computeAps(nmu, profile({
 }))
 same(nmuUnknownQuintile.total, 420, 'NMU shows the base Applicant Score when school quintile is unknown')
 same(nmuUnknownQuintile.complete, false, 'NMU score remains provisional until the school quintile is confirmed')
+const nmuTechnicalMaths = {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    'tech-maths': 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+    'life-orientation': 80,
+  }),
+  schoolQuintile: '4',
+}
+const nmuTechnicalMathsResult = computeAps(nmu, nmuTechnicalMaths)
+same(nmuTechnicalMathsResult.total, 420, 'NMU recognises Technical Mathematics as the compulsory third fundamental subject')
+same(nmuTechnicalMathsResult.complete, true, 'NMU Technical Mathematics route can produce a complete score')
+const nmuOverlappingRequirements = computeAps(nmu, nmuEight, [['maths'], ['physical-sciences']])
+same(nmuOverlappingRequirements.total, 445, 'NMU programme-required Mathematics already counted as a fundamental is not counted twice')
+same(nmuOverlappingRequirements.complete, true, 'Overlapping fundamental and programme subject groups do not falsely mark NMU incomplete')
 
 const wits = UNIVERSITIES.find((item) => item.id === 'wits')
 const witsResult = computeAps(wits, profile({
