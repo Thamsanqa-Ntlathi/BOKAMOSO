@@ -64,26 +64,31 @@ Source:
 ## Remaining seven institutions — evidence review
 
 ### Mangosuthu University of Technology (MUT)
-**Status: pending — official general scoring table is incomplete and programme-level sources show different subject baskets.**
+**Status: pending — rechecked against the current official general admissions and application pages on 15 December 2026; important calculator inputs remain unspecified.**
 
-The current official general admissions page (checked 14 December 2026; the page does not identify a specific intake year) says faculty aggregates use the best five subjects. Its NSC matrix publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It does not publish a value for 0–39%, and it does not state a general Life Orientation rule. The page says faculty minimums are programme-specific and points applicants to the CAO handbook.
+The official general admissions page says faculty aggregates use the best five subjects. Its NSC matrix publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It still publishes no value for 0–39%, and it does not state a general Life Orientation rule. The page says faculty minimums are programme-specific and points applicants to the CAO handbook.
 
-The official department pages do not establish one uniform five-subject method:
-- Information and Communication Technology states a minimum of 23 points from the **best six subjects excluding Life Orientation**, including English and Mathematics or Mathematical Literacy. It also warns that final placement can use ranking and/or an entrance test.
+A fresh check of MUT's official **Apply** page adds faculty-specific requirements but does not close those gaps:
+- **Management Sciences:** the page states a minimum of 25 points for all programmes and lists English, Mathematics and Accounting at 50% or above, with further departmental screening. It does not define how these named requirements interact with the general best-five aggregate or publish a complete 2027 scoring table.
+- **Engineering:** English, Mathematics and Physics are listed at 50% or above, with further departmental screening; the page does not publish a faculty-wide numeric points floor or a complete subject-counting formula.
+- **Applied and Health Sciences:** English, Mathematics, Physical Science, Agricultural Science and Life Sciences are listed at 50% or above, with further departmental screening; no complete faculty-wide points formula is supplied on this page.
+
+The official department pages also demonstrate programme-level differences:
+- Information and Communication Technology states a minimum of 23 points from the **best six subjects excluding Life Orientation**, including English and Mathematics or Mathematical Literacy. It warns that final placement can use ranking and/or an entrance test.
 - Accounting and Law lists a 25-point minimum and specific English, Accounting, Mathematics/Mathematical Literacy and three-additional-subject requirements; the additional subjects are explicitly excluding Life Orientation.
 - Marketing lists a 25-point total, requires English plus Mathematics, Mathematical Literacy or Accounting and four other subjects, and explicitly excludes Life Orientation and subjects at achievement levels 1 or 2 from selection.
 
-The official 2026 First-Year Prospectus repeats the 40–100% points bands and a general 25-point minimum, but it is a **2026** publication and does not fill the missing 0–39% bands or establish a universal Life Orientation rule for 2027. The 2026 prospectus therefore cannot be silently treated as a complete 2027 scoring specification.
+The official 2026 First-Year Prospectus repeats the 40–100% points bands and a general 25-point minimum, but it is a **2026** publication and does not fill the missing 0–39% bands or establish a universal Life Orientation rule for 2027. The current Apply page does not identify a complete replacement 2027 scoring specification. These programme/faculty requirements must not be combined into a fabricated university-wide calculator.
 
-**Implementation decision:** retain `pending`. Do not encode a generic five-subject calculator: the general page leaves the lower bands and LO treatment unresolved, while official programme pages show different subject counts and explicit programme-specific exclusions. Programme-specific admission requirements may be recorded separately only with their own source year and pathway; they do not resolve the institution-wide calculator.
+**Implementation decision:** retain `pending`. Do not encode a generic five-subject calculator: the general page leaves the lower bands and LO treatment unresolved, while official faculty and programme pages publish different subject baskets and exclusions. Programme-specific admission requirements may be recorded separately only with their own source year and pathway; they do not resolve the institution-wide calculator.
 
-Sources (official MUT pages checked 14 December 2026; source year stated where published):
+Sources (official MUT pages; rechecked 15 December 2026, with source year stated where published):
 - General admissions requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- Official application page and faculty minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
 - Official 2026 First-Year Prospectus (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
 - ICT department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
 - Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
 - Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
-- Official application and faculty requirement information: https://www.mut.ac.za/prospective-students/apply/
 
 ### University of Fort Hare (UFH)
 **Status: pending — 2027 programme requirements are transcribed, but the 2027 institution-wide score conversion is not sufficiently specified.**
