@@ -146,6 +146,12 @@ for (const item of COURSES) {
   for (const [index, alternatives] of (item.alternativeRequirementGroups ?? []).entries()) {
     for (const requirement of alternatives) validateRequirement(requirement, `${item.id} alternative group ${index + 1}`)
   }
+  if (item.uni === 'cput') {
+    check(['method1', 'method2', 'method3'].includes(item.cputApsMethod), `CPUT course "${item.id}" selects a published APS formula`)
+    check(item.apsScaleLabel === 'out of 60' || item.apsScaleLabel === 'out of 80', `CPUT course "${item.id}" has the correct method-specific score scale`)
+  } else {
+    check(!item.cputApsMethod, `Non-CPUT course "${item.id}" does not carry a CPUT-only score formula`)
+  }
   if (item.apsSubjectGroups) {
     for (const [index, group] of item.apsSubjectGroups.entries()) validateGroup(group, `${item.id} APS basket ${index + 1}`)
   }
