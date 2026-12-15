@@ -10,6 +10,23 @@ This register separates three things that must not be confused: (1) the universi
 
 The following eight methods were already in the calculator before this work: **UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch**. This branch adds eight more verified methods: **UNISA, UL, UFS, WSU, Rhodes, UNIVEN, Nelson Mandela University (NMU) and Cape Peninsula University of Technology (CPUT)**.
 
+### Central University of Technology, Free State (CUT)
+
+**2027 scoring status: pending — the current public admissions pages establish the point bands and general thresholds, but the precise subject-selection basket still needs confirmation against a 2027 academic source.**
+
+Evidence checked on 15 December 2026:
+
+- The current official **Admission Points** page publishes an NSC scale of 2 points for 30–39%, rising to 8 for 90–100%; Life Orientation contributes at most 1 point; the general admission benchmark is 27 points; and English at 50% is generally expected. It also describes applicants scoring 22–26 as potentially subject to a selection/potential assessment, subject to programme vacancies, and says programme-specific subject minimums apply.
+- The current official **Course Calculator** lists 45 programmes and displays programme-specific point thresholds. It confirms that programme matching is not determined by the general 27-point benchmark alone.
+- CUT's official **2026 Calendar** explicitly describes the NSC calculation as the best six subjects plus the separate Life Orientation point. This is useful corroborating evidence, but it is not sufficient by itself to certify that the same subject-selection basket is the definitive 2027 rule.
+
+**Implementation decision:** keep CUT marked `pending`. Do not treat the 2026 Calendar as proof of the 2027 basket, and do not infer that every programme shares one set of subject prerequisites. Before enabling CUT, verify the six-subject basket in a current 2027 prospectus/calendar or obtain clear confirmation from CUT's admissions office; then transcribe each course's own prerequisites and minimum points. This avoids presenting an apparently precise score that could be wrong.
+
+Official sources:
+- [CUT — Admission Points](https://www.cut.ac.za/admission-points-ap)
+- [CUT — Course Calculator](https://www.cut.ac.za/Course-calculator)
+- [CUT — Academic and Institutional Calendars](https://www.cut.ac.za/calendar/) (2026 Calendar currently published)
+
 ### Cape Peninsula University of Technology (CPUT)
 
 **2027 method status: enabled as a programme-specific APS family with three distinct formulas.** The official 2027 prospectus explicitly excludes Life Orientation from all three methods and says each qualification must meet both its own subject thresholds and the APS formula specified for that qualification.
