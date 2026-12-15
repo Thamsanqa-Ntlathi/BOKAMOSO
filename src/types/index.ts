@@ -58,6 +58,8 @@ export interface Course {
   apsSubjectGroups?: string[][]
   /** Extra distinct subjects from a permitted pool that must meet a level threshold. */
   minimumSubjectGroup?: { anyOf: string[]; count: number; min: number; label: string }
+  /** At least one of these alternative subject thresholds must be met. */
+  oneOfRequirements?: SubjectRequirement[]
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
