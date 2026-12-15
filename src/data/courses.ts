@@ -2118,6 +2118,7 @@ const wsuBachelor = { requiredNscPassLevel: 'bachelor' as const, minimumSubjects
 const wsuDiploma = { requiredNscPassLevel: 'diploma' as const, minimumSubjectsAtLevel: wsuDiplomaSubjects }
 const wsuEng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English (Home or First Additional Language)' })
 const wsuMaths = (min: number) => ({ anyOf: ['maths'], min, label: 'Mathematics' })
+const wsuMathsLit = (min: number) => ({ anyOf: ['maths-lit'], min, label: 'Mathematical Literacy' })
 const wsuPhysical = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
 const wsuLife = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
 const wsuAfrican = (min: number) => ({ anyOf: wsuAfricanLanguages, min, label: 'Another African language' })
@@ -2583,7 +2584,6 @@ COURSES.push(
     faculty: 'Law, Humanities & Social Sciences',
     minAps: 25,
     requirements: [wsuEng(50)],
-    minimumSubjectsAtLevel: { count: 4, min: 50, label: 'Four additional subjects at 50% or higher' },
     ...wsuBachelor,
     sourceUrl: WSU_2027_PROSPECTUS,
     careers: ['Social researcher', 'Community-development practitioner', 'Policy analyst', 'Social-science researcher'],
