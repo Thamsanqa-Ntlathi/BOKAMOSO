@@ -87,7 +87,7 @@ assert(
 )
 
 const generatedVutEngineeringRoutes = (coursesText.match(/\['(?:chemical|civil|industrial|mechanical|metallurgical|electronic|power|process-control|computer-systems)',/g) ?? []).length
-assert(generatedVutEngineeringRoutes === 9, \`expected 9 generated VUT mainstream Engineering records; found \${generatedVutEngineeringRoutes}\`)
+assert(generatedVutEngineeringRoutes === 9, 'expected 9 generated VUT mainstream Engineering records; found ' + generatedVutEngineeringRoutes)
 courseCounts.set('vut', (courseCounts.get('vut') ?? 0) + generatedVutEngineeringRoutes)
 const sharedVutRequirements = coursesText.match(/const VUT_2027_REQUIREMENTS = '(https?:[^']+)'/)?.[1]
 const sharedVutFms = coursesText.match(/const VUT_FMS_2027 = '(https?:[^']+)'/)?.[1]
