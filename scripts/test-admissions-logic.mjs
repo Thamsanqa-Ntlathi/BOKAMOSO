@@ -155,8 +155,9 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 260, 'The selected programme catalogue contains 260 records')
+same(COURSES.length, 270, 'The selected programme catalogue contains 270 records')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
+same(COURSES.filter((item) => item.uni === 'cput').length, 10, 'Ten selected CPUT 2027 programme routes are present')
 
 // Smoke-test every published programme against a complete, valid profile.
 // This catches bad subject references, unhandled requirement combinations,
@@ -354,6 +355,32 @@ same(pendingResult.max, 0, 'An unverified university method must not imply a sco
 same(pendingResult.counted.length, 0, 'An unverified university method must not select a subject basket')
 same(pendingResult.complete, false, 'An unverified university method must remain incomplete')
 check(pendingResult.notes.some((note) => note.includes('has not yet been verified')), 'Pending method explains why no score is displayed')
+
+const cput = university('cput', 'cput', 80)
+const cputMarks = profile({
+  'english-hl': 70,
+  maths: 60,
+  'physical-sciences': 50,
+  accounting: 80,
+  'life-sciences': 65,
+  geography: 55,
+  'life-orientation': 100,
+})
+const cputMethod1 = computeAps(cput, cputMarks, [['maths'], ['physical-sciences']], false, 'method1')
+same(cputMethod1.total, 33, 'CPUT Method 1 adds the six best eligible raw percentages and divides by ten')
+same(cputMethod1.max, 60, 'CPUT Method 1 uses a 60-point maximum')
+same(cputMethod1.complete, true, 'CPUT Method 1 is complete with six eligible subjects and required subjects')
+check(!cputMethod1.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1')
+const cputMethod2 = computeAps(cput, cputMarks, [], false, 'method2')
+same(cputMethod2.total, 35, 'CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and the next-best subject')
+same(cputMethod2.max, 60, 'CPUT Method 2 uses a 60-point maximum')
+same(cputMethod2.counted.length, 4, 'CPUT Method 2 counts exactly four subjects')
+const cputMethod3 = computeAps(cput, cputMarks, [], false, 'method3')
+same(cputMethod3.total, 46, 'CPUT Method 3 doubles Mathematics and Accounting, then adds English and the next three subjects')
+same(cputMethod3.max, 80, 'CPUT Method 3 uses an 80-point maximum')
+same(cputMethod3.counted.length, 6, 'CPUT Method 3 counts exactly six subjects')
+const cputMethod2Missing = computeAps(cput, profile({ 'english-hl': 70, maths: 60, 'life-sciences': 65, geography: 55 }), [], false, 'method2')
+same(cputMethod2Missing.complete, false, 'CPUT Method 2 stays incomplete when Physical Sciences is missing')
 
 const unisa = university('unisa', 'unisa', 42)
 const unisaResult = computeAps(unisa, profile({
