@@ -62,6 +62,10 @@ export interface Course {
   oneOfRequirements?: SubjectRequirement[]
   /** Each group represents a separate either/or requirement; one item in every group must be met. */
   alternativeRequirementGroups?: SubjectRequirement[][]
+  /** Extra summed institutional point threshold across named subject groups. */
+  combinedSubjectPoints?: { subjectGroups: string[][]; minTotalPoints: number; label: string }
+  /** NSC certificate endorsement required in addition to the programme AP/APS minimum. */
+  requiredNscPassLevel?: 'bachelor'
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
