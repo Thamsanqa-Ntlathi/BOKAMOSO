@@ -72,14 +72,14 @@ for (const [id, expected] of Object.entries(requiredMethods)) {
   assert(record.body.includes('website:'), `${id} has no official university website`)
 }
 
-const generatedUnivenBachelorRoutes = (coursesText.match(/\\bunivenBachelor\\(/g) ?? []).length
-const generatedUnivenDiplomaRoutes = (coursesText.match(/\\bunivenDiploma\\(/g) ?? []).length
+const generatedUnivenBachelorRoutes = (coursesText.match(/\bunivenBachelor\(/g) ?? []).length
+const generatedUnivenDiplomaRoutes = (coursesText.match(/\bunivenDiploma\(/g) ?? []).length
 courseCounts.set(
   'univen',
   (courseCounts.get('univen') ?? 0) + generatedUnivenBachelorRoutes + generatedUnivenDiplomaRoutes,
 )
 
-const sharedUnivenSource = coursesText.match(/const UNIVEN_2027_PROSPECTUS\\s*=\\s*'(https?:[^']+)'/)?.[1]
+const sharedUnivenSource = coursesText.match(/const UNIVEN_2027_PROSPECTUS\s*=\s*'(https?:[^']+)'/)?.[1]
 assert(
   sharedUnivenSource === 'https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf',
   'UNIVEN shared source constant must point to the official 2027 prospectus',
