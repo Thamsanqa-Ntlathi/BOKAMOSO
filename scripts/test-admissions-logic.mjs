@@ -941,7 +941,7 @@ check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation'
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH does not count English as one of the four additional level-4 subjects')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth non-English subject at level 2')
 const ufhCourses = COURSES.filter((item) => item.uni === 'ufh')
-same(ufhCourses.length, 38, 'Thirty-eight selected 2027 UFH programme routes are present')
+same(ufhCourses.length, 49, 'Forty-nine selected 2027 UFH programme routes are present')
 check(ufhCourses.every((item) => item.requiredNscPassLevel === 'bachelor' && item.sourceUrl?.includes('Study-Guide-2027.pdf')), 'Every selected UFH route checks Bachelor endorsement and links to the official 2027 guide')
 const ufhSoil = ufhCourses.find((item) => item.id === 'ufh-bsc-agriculture-soil-science')
 same(ufhSoil?.minAps, 28, 'UFH Soil Science keeps its published 28-point minimum')
