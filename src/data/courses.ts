@@ -5216,4 +5216,279 @@ const UFH_SOCIAL_2027_COURSES: Course[] = [
 ]
 COURSES.push(...UFH_SOCIAL_2027_COURSES)
 
+
+/**
+ * Selected 2027 UFH Faculty of Education routes and extended BSc Agriculture
+ * variants. Programme score thresholds and subject gates are transcribed
+ * separately; UFH APS is computed by the shared seven-subject scoring method.
+ */
+const UFH_EDU_AGRICULTURE_OTHER = SUBJECTS.map((subject) => subject.key).filter((key) =>
+  !ENGLISH.includes(key) &&
+  !['maths', 'maths-lit', 'tech-maths', 'agricultural-sciences', 'life-sciences', 'life-orientation'].includes(key) &&
+  !key.startsWith('ap-')
+)
+const UFH_EDU_COMMERCE_OTHER = SUBJECTS.map((subject) => subject.key).filter((key) =>
+  !ENGLISH.includes(key) &&
+  !['maths', 'maths-lit', 'tech-maths', 'accounting', 'economics', 'business-studies', 'life-orientation'].includes(key) &&
+  !key.startsWith('ap-')
+)
+const UFH_EDU_SCIENCE_OTHER = SUBJECTS.map((subject) => subject.key).filter((key) =>
+  !ENGLISH.includes(key) &&
+  !['maths', 'maths-lit', 'tech-maths', 'physical-sciences', 'tech-sciences', 'life-sciences', 'geography', 'it', 'life-orientation'].includes(key) &&
+  !key.startsWith('ap-')
+)
+const UFH_EDU_SOCIAL_OTHER = SUBJECTS.map((subject) => subject.key).filter((key) =>
+  !ENGLISH.includes(key) &&
+  !['isixhosa-hl', 'isixhosa-fal', 'afrikaans-hl', 'afrikaans-fal', 'history', 'geography', 'life-orientation'].includes(key) &&
+  !key.startsWith('ap-')
+)
+const UFH_EDU_ISIXHOSA_OR_AFRIKAANS = [
+  'isixhosa-hl', 'isixhosa-fal', 'afrikaans-hl', 'afrikaans-fal',
+]
+
+const UFH_EDUCATION_2027_COURSES: Course[] = [
+  // BEd Senior Phase and FET — Agriculture specialisation.
+  {
+    id: 'ufh-bed-senior-fet-agriculture-maths',
+    uni: 'ufh',
+    name: 'BEd Senior Phase & FET — Agriculture specialisation (Mathematics route)',
+    faculty: 'Education',
+    minAps: 28,
+    requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }, { anyOf: ['agricultural-sciences'], min: 50, label: 'Agricultural Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
+    minimumSubjectGroup: { anyOf: UFH_EDU_AGRICULTURE_OTHER, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 500491. English, Mathematics, Agricultural Sciences and Life Sciences at level 4, plus two other subjects at level 4. APS minimum 28.',
+    careers: ['Agriculture teacher', 'Agricultural education specialist', 'Education curriculum developer'],
+  },
+  {
+    id: 'ufh-bed-senior-fet-agriculture-maths-lit',
+    uni: 'ufh',
+    name: 'BEd Senior Phase & FET — Agriculture specialisation (Mathematical Literacy route)',
+    faculty: 'Education',
+    minAps: 29,
+    requirements: [eng(50), { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy' }, { anyOf: ['agricultural-sciences'], min: 50, label: 'Agricultural Sciences' }, { anyOf: ['life-sciences'], min: 50, label: 'Life Sciences' }],
+    minimumSubjectGroup: { anyOf: UFH_EDU_AGRICULTURE_OTHER, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 500491. English and Mathematical Literacy at level 5, Agricultural Sciences and Life Sciences at level 4, plus two other subjects at level 4. APS minimum 29.',
+    careers: ['Agriculture teacher', 'Agricultural education specialist', 'Education curriculum developer'],
+  },
+
+  // BEd Senior Phase and FET — Commerce specialisation.
+  {
+    id: 'ufh-bed-senior-fet-commerce-maths',
+    uni: 'ufh',
+    name: 'BEd Senior Phase & FET — Commerce specialisation (Mathematics route)',
+    faculty: 'Education',
+    minAps: 27,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }],
+    minimumSubjectGroup: { anyOf: ['accounting', 'economics', 'business-studies'], count: 2, min: 50, label: 'Any two of Accounting, Economics and Business Studies at 50% or higher' },
+    minimumSubjectGroups: [{ anyOf: UFH_EDU_COMMERCE_OTHER, count: 2, min: 50, label: 'Two additional subjects at 50% or higher' }],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 500492. Mathematics at level 3, plus any two of Accounting, Economics and Business Studies and two other subjects at level 4. APS minimum 27 for the Mathematics route.',
+    careers: ['Commerce teacher', 'Accounting educator', 'Business education specialist'],
+  },
+  {
+    id: 'ufh-bed-senior-fet-commerce-maths-lit',
+    uni: 'ufh',
+    name: 'BEd Senior Phase & FET — Commerce specialisation (Mathematical Literacy route)',
+    faculty: 'Education',
+    minAps: 28,
+    requirements: [eng(50), { anyOf: ['maths-lit'], min: 50, label: 'Mathematical Literacy' }],
+    minimumSubjectGroup: { anyOf: ['accounting', 'economics', 'business-studies'], count: 2, min: 50, label: 'Any two of Accounting, Economics and Business Studies at 50% or higher' },
+    minimumSubjectGroups: [{ anyOf: UFH_EDU_COMMERCE_OTHER, count: 2, min: 50, label: 'Two additional subjects at 50% or higher' }],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 500492. Mathematical Literacy at level 4, plus any two of Accounting, Economics and Business Studies and two other subjects at level 4. APS minimum 28 for the Mathematical Literacy route.',
+    careers: ['Commerce teacher', 'Accounting educator', 'Business education specialist'],
+  },
+
+  // BEd Senior Phase and FET — Science and Social Science specialisations.
+  {
+    id: 'ufh-bed-senior-fet-science',
+    uni: 'ufh',
+    name: 'BEd Senior Phase & FET — Science specialisation',
+    faculty: 'Education',
+    minAps: 28,
+    requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    oneOfRequirements: [{ anyOf: ['physical-sciences', 'life-sciences', 'geography', 'it'], min: 50, label: 'Physical Sciences, Life Sciences, Geography or Computer Science / IT' }],
+    minimumSubjectGroup: { anyOf: UFH_EDU_SCIENCE_OTHER, count: 3, min: 50, label: 'Three additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 500493. English and Mathematics at level 4, one of Physical Sciences, Life Sciences, Geography or Computer Science at level 4, and three other subjects at level 4. APS minimum 28.',
+    careers: ['Science teacher', 'Mathematics educator', 'Science curriculum specialist'],
+  },
+  {
+    id: 'ufh-bed-senior-fet-social-science',
+    uni: 'ufh',
+    name: 'BEd Senior Phase & FET — Social Science specialisation',
+    faculty: 'Education',
+    minAps: 28,
+    requirements: [eng(50)],
+    alternativeRequirementGroups: [
+      [{ anyOf: UFH_EDU_ISIXHOSA_OR_AFRIKAANS, min: 50, label: 'isiXhosa or Afrikaans Home / First Additional Language' }],
+      [{ anyOf: ['history', 'geography'], min: 50, label: 'History or Geography' }],
+    ],
+    minimumSubjectGroup: { anyOf: UFH_EDU_SOCIAL_OTHER, count: 3, min: 50, label: 'Three additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 500494. English and isiXhosa or Afrikaans at level 4, History or Geography at level 4, and three other subjects at level 4. APS minimum 28.',
+    careers: ['Social Science teacher', 'Humanities educator', 'Education curriculum specialist'],
+  },
+
+  // Foundation Phase and Intermediate Phase — Maths / MathLit alternatives.
+  {
+    id: 'ufh-bed-foundation-phase-maths',
+    uni: 'ufh',
+    name: 'BEd Foundation Phase Teaching (Mathematics route)',
+    faculty: 'Education',
+    minAps: 28,
+    requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    alternativeRequirementGroups: [[{ anyOf: UFH_EDU_ISIXHOSA_OR_AFRIKAANS, min: 50, label: 'isiXhosa or Afrikaans Home / First Additional Language' }]],
+    minimumSubjectGroup: { anyOf: UFH_EDU_SOCIAL_OTHER, count: 3, min: 50, label: 'Three additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 50045. English and Mathematics at level 4, isiXhosa or Afrikaans at level 4, and three other subjects at level 4. APS minimum 28.',
+    careers: ['Foundation Phase teacher', 'Early learning educator', 'Literacy and numeracy specialist'],
+  },
+  {
+    id: 'ufh-bed-foundation-phase-maths-lit',
+    uni: 'ufh',
+    name: 'BEd Foundation Phase Teaching (Mathematical Literacy route)',
+    faculty: 'Education',
+    minAps: 29,
+    requirements: [eng(50), { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy' }],
+    alternativeRequirementGroups: [[{ anyOf: UFH_EDU_ISIXHOSA_OR_AFRIKAANS, min: 50, label: 'isiXhosa or Afrikaans Home / First Additional Language' }]],
+    minimumSubjectGroup: { anyOf: UFH_EDU_SOCIAL_OTHER, count: 3, min: 50, label: 'Three additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 50045. English and Mathematical Literacy at level 5, isiXhosa or Afrikaans at level 4, and three other subjects at level 4. APS minimum 29.',
+    careers: ['Foundation Phase teacher', 'Early learning educator', 'Literacy and numeracy specialist'],
+  },
+  {
+    id: 'ufh-bed-intermediate-phase-maths',
+    uni: 'ufh',
+    name: 'BEd Intermediate Phase Teaching (Mathematics route)',
+    faculty: 'Education',
+    minAps: 28,
+    requirements: [eng(50), { anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    alternativeRequirementGroups: [[{ anyOf: UFH_EDU_ISIXHOSA_OR_AFRIKAANS, min: 50, label: 'isiXhosa or Afrikaans Home / First Additional Language' }]],
+    minimumSubjectGroup: { anyOf: UFH_EDU_SOCIAL_OTHER, count: 3, min: 50, label: 'Three additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 50046. English and Mathematics at level 4, isiXhosa or Afrikaans at level 4, and three other subjects at level 4. APS minimum 28.',
+    careers: ['Intermediate Phase teacher', 'Primary educator', 'Education curriculum specialist'],
+  },
+  {
+    id: 'ufh-bed-intermediate-phase-maths-lit',
+    uni: 'ufh',
+    name: 'BEd Intermediate Phase Teaching (Mathematical Literacy route)',
+    faculty: 'Education',
+    minAps: 29,
+    requirements: [eng(50), { anyOf: ['maths-lit'], min: 60, label: 'Mathematical Literacy' }],
+    alternativeRequirementGroups: [[{ anyOf: UFH_EDU_ISIXHOSA_OR_AFRIKAANS, min: 50, label: 'isiXhosa or Afrikaans Home / First Additional Language' }]],
+    minimumSubjectGroup: { anyOf: UFH_EDU_SOCIAL_OTHER, count: 3, min: 50, label: 'Three additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    selectionNote: '2027 Study Guide code 50046. English and Mathematical Literacy at level 5, isiXhosa or Afrikaans at level 4, and three other subjects at level 4. APS minimum 29.',
+    careers: ['Intermediate Phase teacher', 'Primary educator', 'Education curriculum specialist'],
+  },
+]
+
+const UFH_AGRICULTURE_EXTENDED_2027_COURSES: Course[] = [
+  {
+    id: 'ufh-bsc-agriculture-soil-science-extended',
+    uni: 'ufh',
+    name: 'BSc Agriculture — Soil Science (Extended Programme)',
+    faculty: 'Science and Agriculture',
+    minAps: 27,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 40, label: 'Physical Sciences' }],
+    alternativeRequirementGroups: [
+      [{ anyOf: ['maths', 'physical-sciences'], min: 50, label: 'At least one of Mathematics or Physical Sciences at level 4' }],
+      [{ anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agricultural Sciences or Information Technology' }],
+    ],
+    minimumSubjectGroup: { anyOf: UFH_AGRICULTURE_OTHER_SUBJECTS, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 71422. Extended route: Mathematics and Physical Sciences must both be at least level 3, with one at level 4; one of Life Sciences, Geography, Agricultural Sciences or IT plus two other subjects must be at level 4. APS minimum 27.',
+    careers: ['Agricultural scientist', 'Production specialist', 'Research or extension officer'],
+  },
+  {
+    id: 'ufh-bsc-agriculture-horticulture-extended',
+    uni: 'ufh',
+    name: 'BSc Agriculture — Horticulture (Extended Programme)',
+    faculty: 'Science and Agriculture',
+    minAps: 27,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 40, label: 'Physical Sciences' }],
+    alternativeRequirementGroups: [
+      [{ anyOf: ['maths', 'physical-sciences'], min: 50, label: 'At least one of Mathematics or Physical Sciences at level 4' }],
+      [{ anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agricultural Sciences or Information Technology' }],
+    ],
+    minimumSubjectGroup: { anyOf: UFH_AGRICULTURE_OTHER_SUBJECTS, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 71423. Extended route: Mathematics and Physical Sciences must both be at least level 3, with one at level 4; one of Life Sciences, Geography, Agricultural Sciences or IT plus two other subjects must be at level 4. APS minimum 27.',
+    careers: ['Agricultural scientist', 'Production specialist', 'Research or extension officer'],
+  },
+  {
+    id: 'ufh-bsc-agriculture-crops-extended',
+    uni: 'ufh',
+    name: 'BSc Agriculture — Crops (Extended Programme)',
+    faculty: 'Science and Agriculture',
+    minAps: 27,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 40, label: 'Physical Sciences' }],
+    alternativeRequirementGroups: [
+      [{ anyOf: ['maths', 'physical-sciences'], min: 50, label: 'At least one of Mathematics or Physical Sciences at level 4' }],
+      [{ anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agricultural Sciences or Information Technology' }],
+    ],
+    minimumSubjectGroup: { anyOf: UFH_AGRICULTURE_OTHER_SUBJECTS, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 71424. Extended route: Mathematics and Physical Sciences must both be at least level 3, with one at level 4; one of Life Sciences, Geography, Agricultural Sciences or IT plus two other subjects must be at level 4. APS minimum 27.',
+    careers: ['Agricultural scientist', 'Production specialist', 'Research or extension officer'],
+  },
+  {
+    id: 'ufh-bsc-agriculture-animal-production-extended',
+    uni: 'ufh',
+    name: 'BSc Agriculture — Animal Production (Extended Programme)',
+    faculty: 'Science and Agriculture',
+    minAps: 27,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 40, label: 'Physical Sciences' }],
+    alternativeRequirementGroups: [
+      [{ anyOf: ['maths', 'physical-sciences'], min: 50, label: 'At least one of Mathematics or Physical Sciences at level 4' }],
+      [{ anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agricultural Sciences or Information Technology' }],
+    ],
+    minimumSubjectGroup: { anyOf: UFH_AGRICULTURE_OTHER_SUBJECTS, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 71425. Extended route: Mathematics and Physical Sciences must both be at least level 3, with one at level 4; one of Life Sciences, Geography, Agricultural Sciences or IT plus two other subjects must be at level 4. APS minimum 27.',
+    careers: ['Agricultural scientist', 'Production specialist', 'Research or extension officer'],
+  },
+  {
+    id: 'ufh-bsc-agriculture-pasture-science-extended',
+    uni: 'ufh',
+    name: 'BSc Agriculture — Pasture Science (Extended Programme)',
+    faculty: 'Science and Agriculture',
+    minAps: 27,
+    requirements: [eng(50), { anyOf: ['maths'], min: 40, label: 'Mathematics' }, { anyOf: ['physical-sciences'], min: 40, label: 'Physical Sciences' }],
+    alternativeRequirementGroups: [
+      [{ anyOf: ['maths', 'physical-sciences'], min: 50, label: 'At least one of Mathematics or Physical Sciences at level 4' }],
+      [{ anyOf: ['life-sciences', 'geography', 'agricultural-sciences', 'it'], min: 50, label: 'Life Sciences, Geography, Agricultural Sciences or IT' }],
+    ],
+    minimumSubjectGroup: { anyOf: UFH_AGRICULTURE_OTHER_SUBJECTS, count: 2, min: 50, label: 'Two additional 20-credit subjects at 50% or higher' },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: UFH_2027_STUDY_GUIDE,
+    pathway: true,
+    selectionNote: '2027 Study Guide code 71426. Extended route: Mathematics and Physical Sciences must both be at least level 3, with one at level 4; one of Life Sciences, Geography, Agricultural Sciences or IT plus two other subjects must be at level 4. APS minimum 27.',
+    careers: ['Agricultural scientist', 'Production specialist', 'Research or extension officer'],
+  },
+]
+COURSES.push(...UFH_EDUCATION_2027_COURSES, ...UFH_AGRICULTURE_EXTENDED_2027_COURSES)
+
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)

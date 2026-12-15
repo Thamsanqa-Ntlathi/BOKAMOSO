@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 18 scoring methods enabled; 8 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU, 15 Nelson Mandela University, 17 CPUT, 4 TUT, 48 UNIVEN, 46 VUT and 49 UFH records (354 selected programme records across ten institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
+**Current implementation status:** 18 scoring methods enabled; 8 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU, 15 Nelson Mandela University, 17 CPUT, 4 TUT, 48 UNIVEN, 46 VUT and 64 UFH records (369 selected programme records across ten institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -372,7 +372,7 @@ Official sources: [UFH General Prospectus 2026, section 3.5](https://dev.ufh.ac.
 
 ### UFH 2027 selected programme catalogue added (16 December 2026)
 
-The official UFH 2027 Undergraduate Study Guide has been transcribed into **49 selected route records** across Science & Agriculture, Management & Commerce, Law, Health Sciences and Social Sciences & Humanities. Routes include the named BSc Agriculture majors (Soil Science, Horticulture, Crops, Animal Production and Pasture Science), Agricultural Economics, Bachelor of Agriculture and Agricultural Extension; mainstream and Extended Curriculum Programme Commerce routes; LLB and BCom in Law subject routes; Human Movement Science, Speech Language Pathology and Nursing.
+The official UFH 2027 Undergraduate Study Guide has been transcribed into **64 selected route records** across Science & Agriculture, Management & Commerce, Law, Health Sciences, Social Sciences & Humanities and Education. Routes include the named BSc Agriculture majors (Soil Science, Horticulture, Crops, Animal Production and Pasture Science), Agricultural Economics, Bachelor of Agriculture and Agricultural Extension; mainstream and Extended Curriculum Programme Commerce routes; LLB and BCom in Law subject routes; Human Movement Science, Speech Language Pathology and Nursing.
 
 The records preserve the 2027 guide's programme thresholds and alternative subject-level routes rather than applying one generic subject rule across a faculty. Examples: UFH BSc Agriculture majors require English, Mathematics, Physical Sciences, one of Life Sciences / Geography / Agricultural Sciences / IT, and two further subjects; the listed route minimum is 28 APS. The Bachelor of Agriculture Mathematical Literacy route carries a 29-point threshold and requires Mathematical Literacy level 5, while the Mathematics route carries 28. BAdmin has a 26-point Mathematics route and a 28-point Mathematical Literacy route. Law and Health records similarly split programme variants where the guide publishes a different APS threshold for Mathematical Literacy or Technical Mathematics.
 
@@ -390,5 +390,16 @@ Eleven additional selected routes have been transcribed: BA, BA Extended, Fine A
 The programme matcher now supports several independent thresholds over the same subject pool. This is needed for patterns such as four subjects at level 3 (40%) or higher, of which at least three must be at level 4 (50%) or higher. Tests verify that these tiered requirements do not collapse into one minimum or allow fewer distinct subject results.
 
 Caution: the current Social Sciences screen requires one other language separately and counts the four further subjects from the non-language pool to avoid double-counting the second language. The official guide's table does not list every possible basket in exhaustive prose, so unusual language combinations should be confirmed with the Faculty.
+
+Official source: [UFH 2027 Undergraduate Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf).
+
+
+### UFH Education and extended Agriculture routes added (16 December 2026)
+
+Ten selected Faculty of Education entries have been added: BEd Senior Phase & FET specialisations in Agriculture (Mathematics and Mathematical Literacy variants), Commerce (Mathematics and Mathematical Literacy variants), Science and Social Science; plus Foundation Phase and Intermediate Phase (Mathematics and Mathematical Literacy variants). The routes preserve the programme-specific APS alternatives in the 2027 guide, including 28/29 for Agriculture, 27/28 for Commerce and 28/29 for Foundation and Intermediate Phase. Subject-count checks distinguish named specialisation subjects from the additional "Other Subjects" category.
+
+Five discipline-specific Extended BSc Agriculture routes have also been added for Soil Science, Horticulture, Crops, Animal Production and Pasture Science. The guide publishes a 27-point minimum and requires Mathematics and Physical Sciences at level 3 or higher, with one of the two at level 4, plus one of the listed science-related options and two other subjects. These are separate extended pathways, not conflated with mainstream programme entries.
+
+The subject pools deliberately exclude the named programme prerequisites so the same NSC result is not counted twice. The new routes are a selected subset of the full UFH prospectus.
 
 Official source: [UFH 2027 Undergraduate Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf).

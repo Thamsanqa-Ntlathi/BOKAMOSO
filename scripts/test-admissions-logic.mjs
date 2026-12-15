@@ -265,7 +265,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 424, 'The selected programme catalogue contains 424 records, including 49 UFH, 46 VUT, 48 UNIVEN and four TUT routes')
+same(COURSES.length, 439, 'The selected programme catalogue contains 439 records, including 64 UFH, 46 VUT, 48 UNIVEN and four TUT routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 18, 'Eighteen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 8, 'Eight universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
@@ -941,7 +941,7 @@ check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation'
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH does not count English as one of the four additional level-4 subjects')
 check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth non-English subject at level 2')
 const ufhCourses = COURSES.filter((item) => item.uni === 'ufh')
-same(ufhCourses.length, 49, 'Forty-nine selected 2027 UFH programme routes are present')
+same(ufhCourses.length, 64, 'Sixty-four selected 2027 UFH programme routes are present')
 check(ufhCourses.every((item) => Boolean(item.requiredNscPassLevel) && item.sourceUrl?.includes('Study-Guide-2027.pdf')), 'Every selected UFH route checks its applicable NSC endorsement and links to the official 2027 guide')
 same(ufhCourses.find((item) => item.id === 'ufh-diploma-fine-art')?.requiredNscPassLevel, 'diploma', 'UFH Diploma in Fine Art correctly checks Diploma rather than Bachelor endorsement')
 const ufhSoil = ufhCourses.find((item) => item.id === 'ufh-bsc-agriculture-soil-science')
@@ -993,6 +993,28 @@ same(ufhBaExtended?.minAps, 26, 'UFH BA Extended route uses the published 26-poi
 const ufhDiplomaFineArt = ufhSocialCourses.find((item) => item.id === 'ufh-diploma-fine-art')
 same(ufhDiplomaFineArt?.minAps, 22, 'UFH Diploma in Fine Art uses the published 22-point threshold')
 check(ufhDiplomaFineArt?.minimumSubjectGroups?.some((rule) => rule.count === 5 && rule.min === 30), 'UFH Diploma Fine Art checks a fifth distinct subject at level 2 as well as four at level 3')
+const ufhEducationCourses = ufhCourses.filter((item) => item.faculty === 'Education')
+same(ufhEducationCourses.length, 10, 'Ten selected official UFH 2027 Education routes are included')
+const ufhBedAgricultureLit = ufhEducationCourses.find((item) => item.id === 'ufh-bed-senior-fet-agriculture-maths-lit')
+same(ufhBedAgricultureLit?.minAps, 29, 'UFH BEd Agriculture publishes a 29-point Mathematical Literacy route')
+check(ufhBedAgricultureLit?.requirements.some((item) => item.anyOf.includes('maths-lit') && item.min === 60), 'UFH BEd Agriculture Mathematical Literacy route requires level 5')
+const ufhBedCommerceMaths = ufhEducationCourses.find((item) => item.id === 'ufh-bed-senior-fet-commerce-maths')
+same(ufhBedCommerceMaths?.minAps, 27, 'UFH BEd Commerce Mathematics route uses 27 APS')
+check(ufhBedCommerceMaths?.minimumSubjectGroup?.count === 2, 'UFH BEd Commerce requires any two named commerce subjects')
+check(ufhBedCommerceMaths?.minimumSubjectGroups?.some((item) => item.count === 2), 'UFH BEd Commerce separately checks its two other subjects')
+const ufhBedSocialScience = ufhEducationCourses.find((item) => item.id === 'ufh-bed-senior-fet-social-science')
+check(ufhBedSocialScience?.alternativeRequirementGroups?.length === 2, 'UFH BEd Social Science separately checks language and History/Geography alternatives')
+const ufhBedScience = ufhEducationCourses.find((item) => item.id === 'ufh-bed-senior-fet-science')
+check(ufhBedScience?.oneOfRequirements?.[0]?.anyOf.includes('it'), 'UFH BEd Science includes the published Computer Science / IT choice')
+const ufhExtendedAgriculture = ufhCourses.filter((item) => [
+  'ufh-bsc-agriculture-soil-science-extended',
+  'ufh-bsc-agriculture-horticulture-extended',
+  'ufh-bsc-agriculture-crops-extended',
+  'ufh-bsc-agriculture-animal-production-extended',
+  'ufh-bsc-agriculture-pasture-science-extended',
+].includes(item.id))
+same(ufhExtendedAgriculture.length, 5, 'Five discipline-specific UFH extended BSc Agriculture routes are included')
+check(ufhExtendedAgriculture.every((item) => item.pathway && item.minAps === 27 && item.requiredNscPassLevel === 'bachelor'), 'UFH extended BSc Agriculture routes preserve the 27-point threshold and Bachelor endorsement')
 const ufhBaselineAps = computeAps(ufh, profile({
   'english-hl': 50, maths: 50, 'physical-sciences': 50, 'life-sciences': 50,
   geography: 50, history: 30, 'life-orientation': 70,
