@@ -31,7 +31,7 @@ try {
     'The current college-page NC(V)/NATED catalogue must contain 295 source-linked listings across fourteen colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') &&
-    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town', 'False Bay TVET College', 'Northlink College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
+    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town', 'False Bay TVET College', 'Northlink TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
   ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
@@ -151,7 +151,7 @@ try {
     'False Bay programme notices must not leak outside Western Cape province filtering')
 
 
-  const northlink = offeringsForCollege('Northlink College')
+  const northlink = offeringsForCollege('Northlink TVET College')
   assert.equal(northlink.length, 6,
     'Northlink must expose the six routes on its current NC(V) index page')
   assert.ok(northlink.every((offering) =>
@@ -167,10 +167,10 @@ try {
     offering.programme === 'Engineering & Related Design' || offering.campus === undefined,
   ), 'Northlink listings must not infer campus assignments where the course page does not name one')
   assert.ok(searchCollegeOfferings('primary health', 'Western Cape')
-    .some((offering) => offering.college === 'Northlink College'),
+    .some((offering) => offering.college === 'Northlink TVET College'),
     'Northlink Primary Health must be discoverable in Western Cape search')
   assert.ok(searchCollegeOfferings('primary health', 'Gauteng')
-    .every((offering) => offering.college !== 'Northlink College'),
+    .every((offering) => offering.college !== 'Northlink TVET College'),
     'Northlink offerings must respect the selected province')
 
   const letaba = offeringsForCollege('Letaba TVET College')
