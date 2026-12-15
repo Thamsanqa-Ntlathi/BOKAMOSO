@@ -1,4 +1,4 @@
-import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
+import type { ApsResult, LearnerProfile, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
