@@ -283,6 +283,8 @@ export const UNIVERSITIES: University[] = [
     methodNote: 'The 2027 prospectus uses six recognised 20-credit subjects specified by each faculty and excludes Life Orientation from the APS. English and Life Orientation have separate general minimums; programme subject thresholds and the faculty APS are both required.',
     scaleLabel: 'out of 42',
     max: 42,
+    generalRequirements: [{ anyOf: ['life-orientation'], min: 40, label: 'Life Orientation' }],
+    minimumSubjectsAtLevel: { count: 4, min: 50, label: 'Four recognised 20-credit subjects at 50% or higher' },
     website: 'https://www.ul.ac.za',
     vibe: 'Limpopo-based university with health, science, agriculture, humanities, management and law programmes',
   },
