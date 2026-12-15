@@ -116,7 +116,7 @@ The official UNIVEN Undergraduate Prospectus 2027 publishes a decimal-point APS.
 Implementation:
 - Dedicated `univen` scoring method; it does not incorrectly force Mathematics or English into the seven-subject basket.
 - Counts the seven highest marks at 40% or above, excludes Life Orientation and sub-40 results, and retains one decimal place.
-- Requires seven eligible subjects before the score is marked complete.
+- Requires seven NSC subject results to be entered before the score is marked complete; a result below 40% is present but excluded from the points total.
 - The score method is enabled independently of the programme catalogue; no UNIVEN course match is claimed until official 2027 programme requirements are transcribed and checked.
 
 Official source: [UNIVEN — Undergraduate Prospectus 2027 (PDF)](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf)
