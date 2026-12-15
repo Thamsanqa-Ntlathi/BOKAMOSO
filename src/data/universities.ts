@@ -356,7 +356,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Vanderbijlpark',
     province: 'Gauteng',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote: 'VUT 2027 materials show programme- and faculty-specific entry rules. The Faculty of Management Sciences prospectus excludes Life Orientation and awards subject-category bonus points, while the general undergraduate leaflet explicitly sets a six-subject APS basket only for Information Technology. The available sources do not establish one universal subject basket and bonus method across all faculties. Bokamoso therefore does not calculate a VUT total; selected programme subject checks and published thresholds are shown separately.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.vut.ac.za',
