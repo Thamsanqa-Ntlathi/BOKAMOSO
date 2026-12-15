@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 11 scoring methods enabled; 15 institutions remain deliberately marked `pending`.
+**Current implementation status:** 11 scoring methods enabled; 15 institutions remain deliberately marked `pending`. The selected catalogues contain 34 UL, 21 UFS and 2 UNISA programme records.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -12,7 +12,7 @@ The following eight methods were already in the calculator before this work: **U
 
 ### University of South Africa (UNISA)
 
-**Status: scoring formula implemented; programme catalogue not yet transcribed into Bokamoso.**
+**Status: scoring formula implemented; two selected 2027 programme records added; catalogue remains incomplete.**
 
 The official UNISA general-admission page states that the APS uses six recognised 20-credit subjects on the NSC 1–7 scale. Life Orientation is a 10-credit subject and is excluded. The bands are 80–100 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; and 0–29 = 1. Maximum score: 42.
 
@@ -20,7 +20,7 @@ Implementation:
 - Dedicated `unisa` scoring method.
 - Selects the best six eligible subjects and excludes Life Orientation.
 - Supports a programme-prescribed subject basket through `apsSubjectGroups` when course data is added.
-- The programme catalogue remains empty pending a qualification-by-qualification verification pass.
+- Added the Bachelor of Laws (LLB, code 98680; APS/AS 20) and Bachelor of Science in Computing (code 98906; APS/AS 20) from current official qualification pages. These are selected entries, not a complete UNISA catalogue.
 
 Important caveat: UNISA explicitly warns that meeting general and specific requirements does not guarantee a space for the 2027 academic year.
 
@@ -106,6 +106,6 @@ Programme matching distinguishes:
 - alternative subject routes,
 - subject groups that must form part of the APS/AP basket.
 
-Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
+Duplicate subject entries are collapsed to the highest recorded mark before scoring, and empty marks are not treated as zeroes. A score is marked incomplete until the number of subjects required by that institution's method is present; an incomplete score cannot be presented as having met a programme minimum. Near-miss labels are limited to an APS/AP gap of at most two points or one subject threshold missed by no more than ten percentage points.
 
-The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. Build and lint verification still need to run in the repository's GitHub Actions or a local environment with dependencies installed.
+The implementation is being prepared on the `admissions/2027-aps-ul-unisa-ufs` feature branch. It has not been merged into `main`. A GitHub Actions CI workflow now runs lint and production build on pull requests and admissions-branch pushes; the results still need to be checked after opening the review PR.
