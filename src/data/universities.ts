@@ -257,6 +257,7 @@ export const UNIVERSITIES: University[] = [
     scaleLabel: 'out of 49 (AP)',
     max: 49,
     scoreLabel: 'AP',
+    generalRequirements: [{ anyOf: ['english-hl', 'english-fal'], min: 50, label: 'English (HL or FAL)' }],
     website: 'https://www.ufs.ac.za',
     vibe: 'Multi-campus university with a broad range of undergraduate programmes',
   },
