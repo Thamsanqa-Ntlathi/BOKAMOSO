@@ -66,6 +66,8 @@ export interface Course {
   combinedSubjectPoints?: { subjectGroups: string[][]; minTotalPoints: number; label: string }
   /** NSC certificate endorsement required in addition to the programme AP/APS minimum. */
   requiredNscPassLevel?: 'bachelor'
+  /** Direct official prospectus or qualification page used to verify this route. */
+  sourceUrl?: string
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
