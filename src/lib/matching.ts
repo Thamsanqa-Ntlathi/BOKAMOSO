@@ -55,6 +55,7 @@ export function evaluateCourse(
         row.subject !== 'life-orientation' &&
         !row.subject.startsWith('ap-') &&
         !extra.excludeSubjects?.includes(row.subject) &&
+        (!extra.includeSubjects || extra.includeSubjects.includes(row.subject)) &&
         !requiredApsSubjects.includes(row.subject),
       )
       .map((row) => ({ subject: row.subject, mark: row.mark as number }))
