@@ -1,87 +1,30 @@
-# React + TypeScript + Vite
+# Bokamoso
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bokamoso helps South African learners explore post-school study routes by comparing university admission-point calculations, checking indicative subject requirements, and discovering career pathways.
 
-Currently, two official plugins are available:
+## Directory and verification coverage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- The institution directory lists all 26 South African public universities.
+- Source-verified APS calculators are active for 12 universities: UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, University of Limpopo, Unisa, Vaal University of Technology and Walter Sisulu University.
+- The other 14 universities remain visible, but their APS calculators stay disabled until the exact current formula can be verified. Bokamoso does not guess missing scoring rules.
+- The programme explorer now includes 89 indicative programme records across 11 universities. New 2027 entries for the University of Limpopo, VUT and WSU link directly to the relevant official prospectus or admission brochure.
+- Unisa's general APS formula is active, but its qualification catalogue has not yet been added. The app therefore shows the score and explicitly explains that programme matching is not yet available for Unisa.
+- The TVET directory lists 50 public colleges with province filters.
+- Subject selection includes Home Language and First Additional Language entries for all 11 official South African languages.
 
-## React Compiler
+## Verification principles
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A displayed APS formula must be supported by a current official institutional source. Programme matching is separate from general eligibility: each listed course has its own minimum APS and subject gates where those were available in the source. A “You qualify” label means only that the entered marks meet the recorded indicative minimums; it is not an admission offer or guarantee of space. Selection tests, portfolios, NBTs, campus availability, qualification-specific rules and annual updates may still apply.
 
-## Expanding the ESLint configuration
+The source register, formula notes and known gaps are maintained in [docs/UNIVERSITY_ADMISSIONS_VERIFICATION.md](docs/UNIVERSITY_ADMISSIONS_VERIFICATION.md).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The app uses React, TypeScript and Vite.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-
-## Directory and data coverage
-
-- The institution picker includes all 26 South African public universities.
-- APS calculations remain active for the eight institutions that were configured in the original prototype.
-- The other 18 universities are listed with direct official-site links, but their APS methods are marked as pending until their current prospectus rules are verified. The app intentionally does not invent APS scores.
-- The TVET directory includes 50 public colleges with province filters.
-- The course explorer contains broad fields of study and related career examples. These are discovery prompts, not confirmed programme offerings or entry requirements at a particular institution.
-- University programme matching currently uses the course data already present in `src/data/courses.ts`. Verify all entry requirements with the institution's latest prospectus before making application decisions.
-
-## Build
-
-Run `npm install`, then `npm run dev` for local development or `npm run build` for a production build.
