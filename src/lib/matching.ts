@@ -105,6 +105,9 @@ export function evaluateCourse(
     gaps.push(`${uni.short} APS ${result.total} vs ${apsRequired} needed (${apsShort} points short)`)
   }
 
+  const manualChecks = course.manualVerificationRequired ?? []
+  for (const check of manualChecks) gaps.push(`Manual check: ${check}`)
+
   const scoreIncomplete =
     ((uni.method === 'top6Standard7' || uni.method === 'top6Standard8' || uni.method === 'wsu') && result.counted.length < 6) ||
     (uni.method === 'ufs' && result.counted.filter((item) => item.subject !== 'life-orientation').length < 6) ||
@@ -115,7 +118,9 @@ export function evaluateCourse(
   }
 
   let status: MatchStatus
-  if (!scoreIncomplete && apsShort === 0 && missedSubjects === 0) {
+  if (!scoreIncomplete && apsShort === 0 && missedSubjects === 0 && manualChecks.length > 0) {
+    status = 'review'
+  } else if (!scoreIncomplete && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
   } else if (!scoreIncomplete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1 && closeSubjectGap && !missingSubjectInput))) {
     // Near miss: at most 2 APS points short, or one entered subject mark is within 10 points of its minimum.
