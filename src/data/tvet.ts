@@ -331,6 +331,7 @@ const MOPANI_ENGINEERING_NATED_NOTE =
 const COLLEGE_OFFERING_SOURCE_CHECK_DATE = '2026-12-14'
 const EEC_SOURCE_CHECK_DATE = '2026-12-15'
 const CJC_SOURCE_CHECK_DATE = '2026-12-15'
+const CCT_SOURCE_CHECK_DATE = '2026-12-15'
 
 const collegeOffering = (
   id: string,
@@ -650,6 +651,15 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("cjc-ncv-business-management", "Central Johannesburg TVET College", "Business Management", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
   collegeOffering("cjc-ncv-marketing-management", "Central Johannesburg TVET College", "Marketing Management", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
   collegeOffering("cjc-ncv-office-administration", "Central Johannesburg TVET College", "Office Administration", "NC(V)", "NC(V) (level not specified on the course index)", "https://cjc.edu.za/courses/", "Langlaagte Campus", undefined, undefined, CJC_SOURCE_CHECK_DATE),
+
+  // College of Cape Town: current NC(V) qualification catalogue and programme pages, checked 15 Dec 2026.
+  collegeOffering("cct-ncv-travel-tourism", "College of Cape Town", "Travel & Tourism", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/62-nc-v-travel-tourism", "City Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
+  collegeOffering("cct-ncv-hospitality-services", "College of Cape Town", "Hospitality Services", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/64-ncv-hospitality-services", "City Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
+  collegeOffering("cct-ncv-electrical-infrastructure", "College of Cape Town", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/113-nc-v-electrical-infrastructure", "Pinelands Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
+  collegeOffering("cct-ncv-ict", "College of Cape Town", "Information Technology & Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/114-nc-v-ict-and-computer-science-l2-4", "Crawford Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
+  collegeOffering("cct-ncv-primary-health", "College of Cape Town", "Primary Health", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/115-ncv-primary-health-l2-4", "Crawford Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
+  collegeOffering("cct-ncv-programming-robotics", "College of Cape Town", "Programming and Robotics", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/116-ncv-robotics-l2-4", "Pinelands Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
+  collegeOffering("cct-ncv-transport-logistics", "College of Cape Town", "Transport and Logistics", "NC(V)", "NC(V) Levels 2–4", "https://cct.edu.za/qualifications/vocational-studies/117-ncv-transport-and-logistics", "City Campus", undefined, undefined, CCT_SOURCE_CHECK_DATE),
 ]
 
 function canonicalCollegeName(collegeName: string): string {

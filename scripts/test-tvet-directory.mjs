@@ -27,11 +27,11 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 274,
-    'The current college-page NC(V)/NATED catalogue must contain 274 source-linked listings across eleven colleges')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 281,
+    'The current college-page NC(V)/NATED catalogue must contain 281 source-linked listings across twelve colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') &&
-    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
+    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
   ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
@@ -59,8 +59,8 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 11,
-    'The source-backed college-page tranche must span eleven public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 12,
+    'The source-backed college-page tranche must span twelve public TVET colleges')
 
 
   const cjc = offeringsForCollege('Central Johannesburg TVET College')
@@ -90,6 +90,29 @@ try {
     'CJC programme search must respect Gauteng while finding CJC course-index listings')
   assert.equal(searchCollegeOfferings('music performance', 'Limpopo').length, 0,
     'CJC listings must not leak into another province')
+
+
+  const cct = offeringsForCollege('College of Cape Town')
+  assert.equal(cct.length, 7,
+    'College of Cape Town must expose its seven currently listed NC(V) qualifications')
+  assert.ok(cct.every((offering) =>
+    offering.system === 'NC(V)' &&
+    offering.levelLabel === 'NC(V) Levels 2–4' &&
+    offering.sourceCheckedAt === '2026-12-15' &&
+    offering.sourceUrl.startsWith('https://cct.edu.za/qualifications/vocational-studies/'),
+  ), 'College of Cape Town entries must preserve the currently listed NC(V) level range and direct official qualification pages')
+  assert.deepEqual(
+    cct.map((offering) => offering.campus).sort(),
+    ['City Campus', 'City Campus', 'City Campus', 'Crawford Campus', 'Crawford Campus', 'Pinelands Campus', 'Pinelands Campus'].sort(),
+    'College of Cape Town must preserve the published delivery-site allocation for all seven NC(V) routes',
+  )
+  assert.ok(cct.some((offering) => offering.programme === 'Programming and Robotics' && offering.campus === 'Pinelands Campus'),
+    'College of Cape Town Programming and Robotics must remain distinct and mapped to Pinelands')
+  assert.ok(searchCollegeOfferings('primary health', 'Western Cape')
+    .some((offering) => offering.college === 'College of Cape Town'),
+    'College of Cape Town Primary Health must be discoverable in Western Cape search')
+  assert.equal(searchCollegeOfferings('primary health', 'Gauteng').length, 0,
+    'College of Cape Town results must not leak outside the selected province')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -279,7 +302,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 public college destinations; 274 college-page NC(V)/NATED listings across eleven colleges including Central Johannesburg and Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 public college destinations; 281 college-page NC(V)/NATED listings across twelve colleges including Central Johannesburg, College of Cape Town and Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
