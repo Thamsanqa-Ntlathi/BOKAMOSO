@@ -696,6 +696,12 @@ const ulLife = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life S
 const ulPureMaths = (min: number) => ({ anyOf: ['maths'], min, label: 'Mathematics' })
 const ulMathsAny = (min: number) => ({ anyOf: ['maths', 'maths-lit'], min, label: 'Mathematics or Mathematical Literacy' })
 const ulEnglish = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
+const ulRegionalLanguages = [
+  'sepedi-hl', 'sepedi-fal', 'tshivenda-hl', 'tshivenda-fal', 'itsonga-hl', 'itsonga-fal',
+]
+const ulFirstLanguages = ['english-hl', 'sepedi-hl', 'tshivenda-hl', 'itsonga-hl']
+const ulSocialStudies = ['geography', 'history', 'tourism', 'hospitality', 'economics', 'business-studies']
+const ulBusinessSubjects = ['accounting', 'business-studies', 'economics']
 const ulAdditionalSubjects = SUBJECTS
   .filter((s) => !['life-orientation', 'english-hl', 'english-fal', 'maths', 'physical-sciences', 'life-sciences'].includes(s.key))
   .map((s) => s.key)
@@ -780,6 +786,190 @@ COURSES.push(
     note: 'Two additional subjects at 50% or higher are required.',
   },
 
+
+  {
+    id: 'ul-llb-extended',
+    uni: 'ul',
+    name: 'LLB (Bachelor of Laws) — Extended Curriculum',
+    faculty: 'Management & Law — School of Law',
+    minAps: 26,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ['english-hl'], min: 50, label: 'English Home Language' },
+      { anyOf: ['english-fal'], min: 60, label: 'English First Additional Language' },
+    ],
+    apsSubjectGroups: [ENGLISH],
+    careers: ['Attorney', 'Advocate', 'Legal adviser', 'Prosecutor'],
+    pathway: true,
+    note: 'Five-year extended route. The prospectus accepts English Home Language at 50% or English First Additional Language at 60%.',
+  },
+  {
+    id: 'ul-ba-political-studies',
+    uni: 'ul',
+    name: 'BA (Political Studies)',
+    faculty: 'Humanities — Social Sciences',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    apsSubjectGroups: [ENGLISH],
+    careers: ['Political analyst', 'Policy researcher', 'Public affairs practitioner', 'Diplomatic service'],
+  },
+  {
+    id: 'ul-binfst',
+    uni: 'ul',
+    name: 'BInfSt (Bachelor of Information Studies)',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 60, label: 'Sepedi, Tshivenda or Xitsonga' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Information specialist', 'Librarian', 'Information analyst', 'Knowledge manager'],
+    note: 'The prospectus lists English at 50% and another regional language (Northern Sotho, Tshivenda or Xitsonga) at 60%.',
+  },
+  {
+    id: 'ul-ba-languages',
+    uni: 'ul',
+    name: 'BA (Languages stream)',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 60, label: 'Another language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Language practitioner', 'Editor', 'Translator', 'Language researcher'],
+  },
+  {
+    id: 'ul-ba-translation-linguistics',
+    uni: 'ul',
+    name: 'BA (Translation and Linguistics)',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 60, label: 'Another language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Translator', 'Interpreter', 'Language practitioner', 'Linguistics researcher'],
+  },
+  {
+    id: 'ul-ba-performing-arts',
+    uni: 'ul',
+    name: 'BA (Performing Arts)',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 60, label: 'Another language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Performing artist', 'Dramatist', 'Scriptwriter', 'Arts practitioner'],
+  },
+  {
+    id: 'ul-ba-communication-studies',
+    uni: 'ul',
+    name: 'BA (Communication Studies)',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 60, label: 'Another language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Public relations officer', 'Communications practitioner', 'Marketing communications specialist'],
+  },
+  {
+    id: 'ul-ba-media-studies',
+    uni: 'ul',
+    name: 'BA (Media Studies)',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 25,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 60, label: 'Another language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Journalist', 'Radio producer', 'Media researcher', 'Public relations practitioner'],
+  },
+  {
+    id: 'ul-ba-media-studies-extended',
+    uni: 'ul',
+    name: 'BA (Media Studies) — Extended Curriculum',
+    faculty: 'Humanities — Language and Communication Studies',
+    minAps: 23,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 50, label: 'Another language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Journalist', 'Radio producer', 'Media researcher', 'Public relations practitioner'],
+    pathway: true,
+    note: 'Four-year extended route; the prospectus lists English and another language at 50% or higher.',
+  },
+  {
+    id: 'ul-bed-sp-fet-languages-lo',
+    uni: 'ul',
+    name: 'BEd (Senior Phase & FET) — Languages and Life Orientation',
+    faculty: 'Humanities — Education',
+    minAps: 24,
+    requirements: [
+      { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation' },
+      { anyOf: ulFirstLanguages, min: 50, label: 'First language (English, Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ulFirstLanguages],
+    careers: ['Senior Phase and FET language teacher', 'Life Orientation teacher', 'Curriculum specialist'],
+    note: 'Four-year BEd specialisation. Life Orientation is an entry requirement but is excluded from the UL APS calculation.',
+  },
+  {
+    id: 'ul-bed-sp-fet-social-sciences',
+    uni: 'ul',
+    name: 'BEd (Senior Phase & FET) — Languages and Social Sciences',
+    faculty: 'Humanities — Education',
+    minAps: 24,
+    requirements: [ulEnglish(40)],
+    minimumSubjectGroup: { anyOf: ulSocialStudies, count: 2, min: 50, label: 'Two subjects from Geography, History, Tourism, Hospitality, Economics or Business Studies at 50%+' },
+    apsSubjectGroups: [ENGLISH, ulSocialStudies, ulSocialStudies],
+    careers: ['Social sciences teacher', 'Language teacher', 'Curriculum specialist'],
+  },
+  {
+    id: 'ul-bed-sp-fet-economics-management',
+    uni: 'ul',
+    name: 'BEd (Senior Phase & FET) — Economics and Management Studies',
+    faculty: 'Humanities — Education',
+    minAps: 24,
+    requirements: [ulEnglish(40)],
+    minimumSubjectGroup: { anyOf: ulBusinessSubjects, count: 2, min: 50, label: 'Two subjects from Accounting, Business Studies or Economics at 50%+' },
+    apsSubjectGroups: [ENGLISH, ulBusinessSubjects, ulBusinessSubjects],
+    careers: ['Economics teacher', 'Business Studies teacher', 'Accounting teacher'],
+  },
+  {
+    id: 'ul-bed-sp-fet-maths-science-tech',
+    uni: 'ul',
+    name: 'BEd (Senior Phase & FET) — Mathematics, Science and Technology',
+    faculty: 'Humanities — Education',
+    minAps: 24,
+    requirements: [
+      ulEnglish(40),
+      ulMathsAny(50),
+      { anyOf: ['physical-sciences', 'life-sciences'], min: 50, label: 'Physical Sciences or Life Sciences' },
+    ],
+    apsSubjectGroups: [ENGLISH, ['maths', 'maths-lit'], ['physical-sciences', 'life-sciences']],
+    careers: ['Mathematics teacher', 'Life Sciences teacher', 'Technology teacher', 'Physical Sciences teacher'],
+  },
+  {
+    id: 'ul-bed-foundation-phase',
+    uni: 'ul',
+    name: 'BEd (Foundation Phase Teaching)',
+    faculty: 'Humanities — Education',
+    minAps: 24,
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ulRegionalLanguages, min: 40, label: 'A regional language (Sepedi, Tshivenda or Xitsonga)' },
+    ],
+    apsSubjectGroups: [ENGLISH, ulRegionalLanguages],
+    careers: ['Foundation Phase teacher', 'Curriculum adviser', 'Education specialist'],
+  },
   {
     id: 'ul-bagricman',
     uni: 'ul',
