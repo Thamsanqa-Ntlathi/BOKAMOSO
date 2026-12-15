@@ -58,7 +58,7 @@ for (const [id, expected] of Object.entries(requiredMethods)) {
   assert(record.body.includes('website:'), `${id} has no official university website`)
 }
 
-const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 58 }
+const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2, wsu: 64 }
 for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
   const actual = courseCounts.get(id) ?? 0
   assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
