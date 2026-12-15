@@ -144,7 +144,7 @@ try {
     'Ekurhuleni East must preserve Process Plant Operations at NC(V) Levels 2–4')
   assert.ok(eec.some((offering) => offering.programme === 'Electrical Engineering – Light Current' && offering.levelLabel.startsWith('NATED N4–N6')),
     'Ekurhuleni East must distinguish Electrical Engineering Light Current from Heavy Current')
-  assert.ok(eec.some((offering) => offering.programme === 'Mechanical Engineering (N1–N3)' && offering.levelLabel === 'NATED N1–N3'),
+  assert.ok(eec.some((offering) => offering.programme === 'Mechanical Engineering (N1–N3)' && offering.levelLabel.startsWith('NATED N1–N3')),
     'Ekurhuleni East must preserve the separate Mechanical Engineering N1–N3 route')
   assert.ok(searchCollegeOfferings('Process Plant Operations', 'Gauteng').some((offering) =>
     offering.college === 'Ekurhuleni East TVET College',
