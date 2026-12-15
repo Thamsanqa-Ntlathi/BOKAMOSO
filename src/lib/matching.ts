@@ -23,8 +23,38 @@ export function evaluateCourse(
     gaps.push(`${uni.short} ${uni.scoreLabel ?? 'APS'} ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
-  // Subject requirements
+  // Institution-wide gates (for example, UL's Life Orientation minimum).
   let missedSubjects = 0
+  let nearSubjectMisses = 0
+  for (const req of uni.generalRequirements ?? []) {
+    const best = bestIn(profile, req.anyOf)
+    if (!best) {
+      missedSubjects += 1
+      gaps.push(`${req.label}: subject not entered (needs ${req.min}%)`)
+    } else if (best.mark < req.min) {
+      missedSubjects += 1
+      if (req.min - best.mark <= 10) nearSubjectMisses += 1
+      gaps.push(`${req.label}: ${best.mark}% vs ${req.min}% needed`)
+    }
+  }
+
+  // Some institutions impose an additional certificate-level subject pattern.
+  if (uni.minimumSubjectsAtLevel) {
+    const rule = uni.minimumSubjectsAtLevel
+    const eligible = profile.subjects.filter((s) =>
+      typeof s.mark === 'number' &&
+      s.mark >= rule.min &&
+      s.subject !== 'life-orientation' &&
+      !s.subject.startsWith('ap-')
+    )
+    const count = new Set(eligible.map((s) => s.subject)).size
+    if (count < rule.count) {
+      missedSubjects += 1
+      gaps.push(`${rule.label}: ${count} of ${rule.count} subjects meet the threshold`)
+    }
+  }
+
+  // Course-specific required subject thresholds.
   for (const req of course.requirements) {
     const best = bestIn(profile, req.anyOf)
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
@@ -33,15 +63,32 @@ export function evaluateCourse(
       gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
     } else if (best.mark < req.min) {
       missedSubjects += 1
+      if (req.min - best.mark <= 10) nearSubjectMisses += 1
       gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
+    }
+  }
+
+  // A programme may require two or more distinct subjects from a broader pool.
+  if (course.minimumSubjectGroup) {
+    const rule = course.minimumSubjectGroup
+    const qualifying = profile.subjects.filter((s) =>
+      rule.anyOf.includes(s.subject) &&
+      typeof s.mark === 'number' &&
+      s.mark >= rule.min &&
+      !s.subject.startsWith('ap-')
+    )
+    const count = new Set(qualifying.map((s) => s.subject)).size
+    if (count < rule.count) {
+      missedSubjects += 1
+      gaps.push(`${rule.label}: ${count} of ${rule.count} subjects meet the threshold`)
     }
   }
 
   let status: MatchStatus
   if (apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
-    // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
+  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1 && nearSubjectMisses === 1)) {
+    // Near miss: APS within 2 points, or one subject requirement within 10 percentage points.
     status = 'close'
   } else {
     status = 'miss'
