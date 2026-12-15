@@ -109,7 +109,11 @@ function improveTips(ctx: ChatContext, input: string): string {
     '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
     '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
     '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
-    '• Stellenbosch: no boundaries — raise your average; LO never counts.'
+    '• Stellenbosch: no boundaries — raise your average; LO never counts.\n' +
+    '• CPUT: check the course-specific method; some methods double-weight Maths and Physical Sciences or Maths and Accounting.\n' +
+    '• UFS: six academic subjects are counted, with an extra LO point from 60%.\n' +
+    '• WSU: English and another language are counted separately from four other subjects.\n' +
+    '• TUT: LO and Level 1 subjects are excluded; confirm the selection of six with TUT when you have more than six eligible subjects.'
   )
 }
 
@@ -123,8 +127,12 @@ function alternatives(input: string, ctx: ChatContext): string {
   if (alts.length > 0) {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
-      const flag = m.status === 'qualify' ? '✓ you already qualify' : '~ within reach'
-      return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
+      const flag = m.status === 'qualify'
+        ? '✓ recorded minimums met'
+        : m.status === 'review'
+          ? '! check additional admission conditions'
+          : '~ within reach'
+      return `• ${m.course.name} — ${uni.short} (${flag}; APS ${m.aps.total}, needs ${m.apsRequired})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (
       encouragement +
@@ -212,7 +220,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
   if (has(input, ['electrical engineering', 'mechanical engineering', 'civil engineering'])) {
     const matches = findAlternatives('engineer', ctx.profile, ctx.selectedUnis, 6)
     const lines = matches.length
-      ? matches.map((m) => `• ${m.course.name} — ${UNIVERSITY_MAP[m.course.uni].short}: ${m.status === 'qualify' ? 'published minimums currently met' : 'close to the published minimum'}`)
+      ? matches.map((m) => `• ${m.course.name} — ${UNIVERSITY_MAP[m.course.uni].short}: ${m.status === 'qualify' ? 'recorded minimums met' : m.status === 'review' ? 'check extra admission conditions' : 'close to the published minimum'} (APS ${m.aps.total}; needs ${m.apsRequired})`)
       : ['• Compare university engineering degrees with engineering diplomas and TVET engineering studies. The entry requirements and qualification outcomes are different, so check the exact route before deciding.']
     return {
       role: 'assistant',
