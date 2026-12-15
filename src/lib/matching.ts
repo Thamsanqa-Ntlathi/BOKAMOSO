@@ -75,7 +75,7 @@ export function evaluateCourse(
       if (belowMinimum.length > 0) {
         missedSubjects += 1
         const closest = belowMinimum[0]
-        if (extra.min - closest.mark <= 10) closeSubjectGap = true
+        if (belowMinimum.every((item) => extra.min! - item.mark <= 10)) closeSubjectGap = true
         gaps.push(`${extra.label}: highest available mark is ${closest.mark}% vs ${extra.min}% needed.`)
       }
     }
@@ -85,6 +85,7 @@ export function evaluateCourse(
       const totalPoints = selected.reduce((sum, item) => sum + band(item.mark), 0)
       if (totalPoints < extra.minTotalPoints) {
         missedSubjects += 1
+        if (extra.minTotalPoints - totalPoints <= 1) closeSubjectGap = true
         gaps.push(`${extra.label}: combined score is ${totalPoints} points vs ${extra.minTotalPoints} needed.`)
       }
     }
