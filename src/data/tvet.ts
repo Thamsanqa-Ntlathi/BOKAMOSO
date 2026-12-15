@@ -330,6 +330,7 @@ const MOPANI_ENGINEERING_NATED_NOTE =
 
 const COLLEGE_OFFERING_SOURCE_CHECK_DATE = '2026-12-14'
 const EEC_SOURCE_CHECK_DATE = '2026-12-15'
+const CJC_SOURCE_CHECK_DATE = '2026-12-15'
 
 const collegeOffering = (
   id: string,
@@ -348,6 +349,19 @@ const collegeOffering = (
   ...(statusSourceUrl ? { statusSourceUrl } : {}),
   sourceCheckedAt,
 })
+
+
+const cjcOffering = (
+  id: string,
+  programme: string,
+  system: 'NC(V)' | 'NATED / Report 191',
+  levelLabel: string,
+  campus: string,
+  sourceUrl = 'https://cjc.edu.za/courses/',
+): TvetCollegeOffering => collegeOffering(
+  id, 'Central Johannesburg TVET College', programme, system, levelLabel,
+  sourceUrl, campus, undefined, undefined, CJC_SOURCE_CHECK_DATE,
+)
 
 const eecOffering = (
   id: string,
@@ -618,6 +632,36 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   eecOffering("eec-nated-10", "Ekurhuleni East TVET College", "Mechanical Engineering (N1–N3)", "NATED / Report 191", "NATED N1–N3 (campus not assigned by the college courses page)", "https://eec.edu.za/courses/"),
   eecOffering("eec-nated-11", "Ekurhuleni East TVET College", "Mechanical Engineering (N4–N6)", "NATED / Report 191", "NATED N4–N6 (campus not assigned by the college courses page)", "https://eec.edu.za/courses/"),
   eecOffering("eec-nated-12", "Ekurhuleni East TVET College", "Civil Engineering", "NATED / Report 191", "NATED N4–N6 (campus not assigned by the college courses page)", "https://eec.edu.za/courses/"),
+
+  // Central Johannesburg TVET College: current public course index, checked 15 Dec 2026.
+  // Stage labels are deliberately omitted where the index does not name a level.
+  cjcOffering("cjc-nated-art-design", "Art & Design", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
+  cjcOffering("cjc-nated-building-civil", "Building & Civil Engineering", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Ellis Park Campus"),
+  cjcOffering("cjc-nated-business-management", "Business Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
+  cjcOffering("cjc-nated-mechanical-engineering", "Mechanical Engineering", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus, Ellis Park Campus, Riverlea Campus"),
+  cjcOffering("cjc-nated-clothing-production", "Clothing Production", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus"),
+  cjcOffering("cjc-nated-cosmetology", "Cosmetology", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus"),
+  cjcOffering("cjc-nated-electrical-heavy-current", "Electrical Engineering (Heavy Current)", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus, Ellis Park Campus, Riverlea Campus"),
+  cjcOffering("cjc-nated-electrical-light-current", "Electrical Engineering (Light Current)", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus, Ellis Park Campus, Riverlea Campus"),
+  cjcOffering("cjc-nated-financial-management", "Financial Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
+  cjcOffering("cjc-nated-haircare", "Haircare", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Alexandra Campus"),
+  cjcOffering("cjc-nated-hospitality", "Hospitality", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
+  cjcOffering("cjc-nated-human-resource-management", "Human Resource Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
+  cjcOffering("cjc-nated-studio-work", "Studio Work", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
+  cjcOffering("cjc-nated-travel-tourism", "Travel & Tourism", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Riverlea Campus"),
+  cjcOffering("cjc-nated-music-performance", "Music Performance", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Smit Street Campus"),
+  cjcOffering("cjc-nated-marketing-management", "Marketing Management", "NATED / Report 191", "NATED / Report 191 (stage not specified on the course index)", "Parktown Campus"),
+  cjcOffering("cjc-ncv-cosmetology", "Cosmetology", "NC(V)", "NC(V) (level not specified on the course index)", "Alexandra Campus"),
+  cjcOffering("cjc-ncv-civil-engineering", "Civil Engineering & Building Construction", "NC(V)", "NC(V) (level not specified on the course index)", "Ellis Park Campus"),
+  cjcOffering("cjc-ncv-electrical-design", "Engineering & Related Design – Electrical", "NC(V)", "NC(V) (level not specified on the course index)", "Ellis Park Campus"),
+  cjcOffering("cjc-ncv-fitting-turning", "Engineering & Related Design – Fitting & Turning", "NC(V)", "NC(V) (level not specified on the course index)", "Ellis Park Campus"),
+  cjcOffering("cjc-ncv-motor-welding", "Engineering & Related Design – Motor or Welding", "NC(V)", "NC(V) (level not specified on the course index)", "Alexandra Campus"),
+  cjcOffering("cjc-ncv-fea", "Finance, Economics & Accounting", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
+  cjcOffering("cjc-ncv-hospitality", "Hospitality", "NC(V)", "NC(V) (level not specified on the course index)", "Smit Street Campus"),
+  cjcOffering("cjc-ncv-ict", "Information & Communication Technology", "NC(V)", "NC(V) Levels 2–4", "Troyeville Campus", "https://cjc.edu.za/top-courses-3/"),
+  cjcOffering("cjc-ncv-business-management", "Business Management", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
+  cjcOffering("cjc-ncv-marketing-management", "Marketing Management", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
+  cjcOffering("cjc-ncv-office-administration", "Office Administration", "NC(V)", "NC(V) (level not specified on the course index)", "Langlaagte Campus"),
 ]
 
 function canonicalCollegeName(collegeName: string): string {

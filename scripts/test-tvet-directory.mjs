@@ -27,11 +27,11 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 247,
-    'The current college-page NC(V)/NATED catalogue must contain 247 source-linked listings across ten colleges')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 274,
+    'The current college-page NC(V)/NATED catalogue must contain 274 source-linked listings across eleven colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') &&
-    offering.sourceCheckedAt === (offering.college === 'Ekurhuleni East TVET College' ? '2026-12-15' : '2026-12-14'),
+    offering.sourceCheckedAt === (['Ekurhuleni East TVET College', 'Central Johannesburg TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'),
   ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
@@ -59,8 +59,37 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 10,
-    'The source-backed college-page tranche must span ten public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 11,
+    'The source-backed college-page tranche must span eleven public TVET colleges')
+
+
+  const cjc = offeringsForCollege('Central Johannesburg TVET College')
+  assert.equal(cjc.length, 27,
+    'Central Johannesburg must expose the 16 NATED and 11 NC(V) headings on its current course index')
+  assert.equal(cjc.filter((offering) => offering.system === 'NATED / Report 191').length, 16,
+    'CJC NATED course-index headings must remain separate from NC(V) routes')
+  assert.equal(cjc.filter((offering) => offering.system === 'NC(V)').length, 11,
+    'CJC NC(V) course-index headings must retain the eleven routes shown')
+  assert.ok(cjc.every((offering) => offering.sourceCheckedAt === '2026-12-15' &&
+    offering.sourceUrl.startsWith('https://cjc.edu.za/')),
+    'CJC listings must link to official pages and carry the 15 December 2026 review date')
+  assert.ok(cjc.some((offering) => offering.programme === 'Mechanical Engineering' &&
+    offering.campus === 'Alexandra Campus, Ellis Park Campus, Riverlea Campus'),
+    'CJC Mechanical Engineering must preserve all campuses named on its course index')
+  assert.ok(cjc.some((offering) => offering.programme === 'Information & Communication Technology' &&
+    offering.levelLabel === 'NC(V) Levels 2–4' && offering.campus === 'Troyeville Campus'),
+    'CJC ICT must preserve the separately verified NC(V) level range and Troyeville location')
+  assert.ok(cjc.filter((offering) => offering.system === 'NATED / Report 191')
+    .every((offering) => offering.levelLabel.includes('stage not specified')),
+    'CJC course index does not establish NATED stages for every route; do not infer N4–N6')
+  assert.ok(cjc.filter((offering) => offering.system === 'NC(V)' && offering.programme !== 'Information & Communication Technology')
+    .every((offering) => offering.levelLabel.includes('level not specified')),
+    'CJC course index does not state levels for the other NC(V) headings; do not assume them')
+  assert.ok(searchCollegeOfferings('music performance', 'Gauteng')
+    .some((offering) => offering.college === 'Central Johannesburg TVET College'),
+    'CJC programme search must respect Gauteng while finding CJC course-index listings')
+  assert.equal(searchCollegeOfferings('music performance', 'Limpopo').length, 0,
+    'CJC listings must not leak into another province')
 
   const letaba = offeringsForCollege('Letaba TVET College')
   assert.ok(letaba.some((offering) =>
@@ -250,7 +279,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 public college destinations; 247 college-page NC(V)/NATED listings across ten colleges including Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 public college destinations; 274 college-page NC(V)/NATED listings across eleven colleges including Central Johannesburg and Ekurhuleni East; 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
