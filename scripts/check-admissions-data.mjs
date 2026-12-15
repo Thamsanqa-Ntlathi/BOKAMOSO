@@ -1,0 +1,83 @@
+import { readFileSync } from 'node:fs'
+
+const universitiesText = readFileSync('src/data/universities.ts', 'utf8')
+const coursesText = readFileSync('src/data/courses.ts', 'utf8')
+
+function blocksById(source) {
+  const starts = [...source.matchAll(/^\s*id: '([^']+)',/gm)]
+  return starts.map((match, index) => {
+    const start = match.index
+    const end = starts[index + 1]?.index ?? source.length
+    return { id: match[1], body: source.slice(start, end) }
+  })
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    console.error(`FAIL: ${message}`)
+    process.exitCode = 1
+  }
+}
+
+const universityBlocks = blocksById(universitiesText)
+const courseBlocks = blocksById(coursesText)
+const universityIds = new Set(universityBlocks.map(({ id }) => id))
+const universityIdsDuplicates = universityBlocks
+  .map(({ id }) => id)
+  .filter((id, index, all) => all.indexOf(id) !== index)
+const courseIdsDuplicates = courseBlocks
+  .map(({ id }) => id)
+  .filter((id, index, all) => all.indexOf(id) !== index)
+
+assert(universityBlocks.length === 26, `expected 26 public-university records; found ${universityBlocks.length}`)
+assert(universityIdsDuplicates.length === 0, `duplicate university IDs: ${universityIdsDuplicates.join(', ')}`)
+assert(courseIdsDuplicates.length === 0, `duplicate course IDs: ${courseIdsDuplicates.join(', ')}`)
+
+const courseCounts = new Map()
+for (const course of courseBlocks) {
+  const institution = course.body.match(/\buni: '([^']+)'/)?.[1]
+  const minimum = Number(course.body.match(/\bminAps: (\d+)/)?.[1])
+  assert(Boolean(institution), `${course.id} has no university ID`)
+  assert(universityIds.has(institution), `${course.id} refers to unknown university ${institution}`)
+  assert(Number.isInteger(minimum) && minimum > 0, `${course.id} has invalid minimum APS/AP`)
+  if (institution) courseCounts.set(institution, (courseCounts.get(institution) ?? 0) + 1)
+}
+
+const requiredMethods = {
+  unisa: { method: 'unisa', max: 42 },
+  ul: { method: 'ul', max: 42 },
+  ufs: { method: 'ufs', max: 49 },
+}
+for (const [id, expected] of Object.entries(requiredMethods)) {
+  const record = universityBlocks.find((block) => block.id === id)
+  assert(Boolean(record), `missing university record ${id}`)
+  if (!record) continue
+  assert(record.body.includes(`method: '${expected.method}'`), `${id} has not been configured with its dedicated scoring method`)
+  assert(record.body.includes(`max: ${expected.max}`), `${id} has an unexpected score maximum`)
+  assert(record.body.includes('website:'), `${id} has no official university website`)
+}
+
+const minimumCourseCounts = { ul: 48, ufs: 61, unisa: 2 }
+for (const [id, minimum] of Object.entries(minimumCourseCounts)) {
+  const actual = courseCounts.get(id) ?? 0
+  assert(actual >= minimum, `${id} catalogue regressed below ${minimum} selected records (found ${actual})`)
+}
+
+for (const course of courseBlocks.filter(({ body }) => /uni: '(ul|ufs|unisa)'/.test(body))) {
+  const sourceUrl = course.body.match(/sourceUrl: '(https?:[^']+)'/)?.[1]
+  assert(Boolean(sourceUrl), `${course.id} has no direct official source URL`)
+}
+
+for (const id of ['unisa-llb', 'unisa-bsc-computing']) {
+  const course = courseBlocks.find((block) => block.id === id)
+  assert(Boolean(course?.body.includes("requiredNscPassLevel: 'bachelor'")), `${id} must check the NSC Bachelor endorsement`)
+}
+
+if (process.exitCode) {
+  console.error('Admissions catalogue validation failed.')
+} else {
+  const selected = ['ul', 'ufs', 'unisa']
+    .map((id) => `${id.toUpperCase()}: ${courseCounts.get(id) ?? 0}`)
+    .join(' | ')
+  console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${courseBlocks.length} programmes; ${selected}.`)
+}
