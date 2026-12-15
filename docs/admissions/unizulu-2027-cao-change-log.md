@@ -51,6 +51,14 @@ A current official Faculty of Science, Agriculture and Engineering undergraduate
 
 Source: [Official UNIZULU Faculty of Science, Agriculture and Engineering — Undergraduate Studies](https://www.science.unizulu.ac.za/undergraduate-studies/).
 
+## Review of the university-published 2027 undergraduate booklet
+
+UNIZULU's official publisher account on FlipHTML5 lists a booklet titled **2027 Undergraduate Programmes**, published on 4 March 2026. Its admission-points table uses an eight-point percentage scale (90–100%=8 down to 10–29%=1). However, the worked example shows five academic subjects plus Life Orientation, with LO contributing zero, and does not explicitly state whether the five academic subjects are the complete basket or merely an illustration. Several faculty programme tables still display closing dates of **31 October 2025** despite the 2027 cover label. The document therefore provides useful evidence of a published 8-point table, but it is not sufficient to establish a definitive 2027 subject-selection basket or to override the conflicting Science faculty seven-point page.
+
+**Implementation decision:** retain UNIZULU as pending. Ask the university to confirm the 2027 academic-subject count, faculty-specific designated-subject baskets, and whether the seven-point Science conversion is still current for 2027. Do not infer six best subjects or a common eight-point method from the booklet's example alone.
+
+Source: [UNIZULU Official — 2027 Undergraduate Programmes booklet](https://fliphtml5.com/prrgi/jzqr/), published 4 March 2026; admission-points explanation and example on pages 2–3; faculty programme tables include 2025 closing-date text.
+
 ## Implementation decisions
 
 1. Preserve the **26-point** values as CAO-published programme thresholds, not as proof of UNIZULU's institution-wide scoring conversion.
