@@ -43,7 +43,7 @@ const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 
 function baseResult(uni: University): ApsResult {
-  return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
+  return { uni, complete: false, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
 }
 
 /**
@@ -97,6 +97,7 @@ export function computeAps(
         res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length === 6
       for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the six recognised 20-credit subjects' })
       }
@@ -125,6 +126,7 @@ export function computeAps(
         res.notes.push('Add Life Orientation to see whether the additional 1 AP point applies (60% or higher).')
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.complete = chosen.length === 6 && Boolean(lo)
       for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the best six academic subjects' })
       }
@@ -154,6 +156,8 @@ export function computeAps(
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at UCT' : 'Outside your best 6' })
       }
       res.total = res.counted.reduce((s, c) => s + c.points, 0)
+      res.complete = chosen.length === 6 && Boolean(english)
+      if (!res.complete) res.notes.push('A complete UCT score needs six eligible subjects, including English.')
       if (!english) res.notes.push('UCT requires English — add your English mark.')
       res.notes.push('At UCT every percentage point counts; some faculties double-count Maths & Physical Sciences or add NBTs.')
       return res
@@ -169,6 +173,8 @@ export function computeAps(
         total += pts
       }
       res.total = total
+      res.complete = sortedByMark.length >= 7
+      if (!res.complete) res.notes.push('A complete Wits estimate needs all seven NSC subjects, including Life Orientation.')
       res.notes.push('English and Mathematics get bonus points from 60% up at Wits — a 59%→60% jump is worth 3 points.')
       res.notes.push('Life Orientation counts for up to 4 points at Wits (unlike most universities).')
       return res
@@ -183,6 +189,8 @@ export function computeAps(
         total += pts
       }
       res.total = total
+      res.complete = sortedByMark.length >= 7
+      if (!res.complete) res.notes.push('A complete UWC estimate needs all seven NSC subjects, including Life Orientation.')
       res.notes.push('English and Mathematics are weighted up to 15 points each at UWC.')
       return res
     }
@@ -201,6 +209,8 @@ export function computeAps(
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
       const sum = chosen.reduce((s, c) => s + c.mark, 0)
       res.total = chosen.length ? Math.round((sum / chosen.length) * 10) / 10 : 0
+      res.complete = chosen.length === 6 && Boolean(language)
+      if (!res.complete) res.notes.push('A complete Stellenbosch estimate needs six subjects, including an eligible language subject.')
       if (!language) res.notes.push('Stellenbosch requires your best language mark (English or Afrikaans HL).')
       res.notes.push('Stellenbosch uses your average percentage — there are no band boundaries, so steady improvement everywhere pays.')
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
@@ -226,6 +236,8 @@ export function computeAps(
       }
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
       res.total = res.counted.reduce((s, c) => s + c.points, 0)
+      res.complete = chosen.length === 6 && Boolean(english) && Boolean(mathsAny)
+      if (!res.complete) res.notes.push(`A complete ${uni.short} estimate needs six subjects, including English and Mathematics or Mathematical Literacy.`)
       if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in your APS — add it.`)
       if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in your APS — add it.`)
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
