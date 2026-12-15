@@ -139,7 +139,7 @@ const tutMechanical = tutRoutes.find((item) => item.id === 'tut-bengtech-mechani
 check(Boolean(tutMechanical), 'TUT Mechanical Engineering route is present')
 const tutMechanicalMatch = evaluateCourse(tutMechanical, tutInstitution, tutEngineeringProfile)
 same(tutMechanicalMatch.status, 'pending', 'TUT route remains pending even when all encoded subject gates are met')
-check(tutMechanicalMatch.gaps.some((gap) => gap.includes('published APS minimum of 28')), 'TUT route reports its published threshold without comparing an unverified score')
+check(tutMechanicalMatch.gaps.some((gap) => gap.includes('publishes an APS minimum of 28')), 'TUT route reports its published threshold without comparing an unverified score')
 check(!tutMechanicalMatch.gaps.some((gap) => gap.includes('APS 0 vs 28')), 'TUT route never compares a fabricated zero score with the published threshold')
 const tutElectrical = tutRoutes.find((item) => item.id === 'tut-bengtech-electrical')
 check(Boolean(tutElectrical?.minimumSubjectGroup), 'TUT Electrical Engineering includes its three additional-subject gate')
