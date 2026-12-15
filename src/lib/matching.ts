@@ -68,6 +68,24 @@ export function evaluateCourse(
     }
   }
 
+  // A programme may accept one of several subject/threshold combinations.
+  if (course.oneOfRequirements?.length) {
+    const met = course.oneOfRequirements.some((req) => {
+      const best = bestIn(profile, req.anyOf)
+      return Boolean(best && best.mark >= req.min)
+    })
+    if (!met) {
+      missedSubjects += 1
+      const alternatives = course.oneOfRequirements.map((req) => {
+        const best = bestIn(profile, req.anyOf)
+        return best
+          ? `${req.label}: ${best.mark}% (needs ${req.min}%)`
+          : `${req.label}: not entered (needs ${req.min}%)`
+      })
+      gaps.push(`One of these alternatives is required: ${alternatives.join(' OR ')}`)
+    }
+  }
+
   // A programme may require two or more distinct subjects from a broader pool.
   if (course.minimumSubjectGroup) {
     const rule = course.minimumSubjectGroup
