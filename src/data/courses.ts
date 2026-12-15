@@ -5507,6 +5507,23 @@ const MUT_SOURCE_YEAR = 2027
 const MUT_CAO_SOURCE = 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf'
 const MUT_ADMISSION_REVIEW =
   'MUT’s official CAO 2027 Handbook publishes this programme-specific minimum and/or NSC entry requirements, but MUT’s general best-five point matrix still omits 0–39% and does not state a university-wide Life Orientation rule. Some faculties publish different subject baskets. This is an unscored 2027 reference lead only; Bokamoso does not calculate a MUT APS or determine eligibility.'
+
+const MUT_ACCOUNTING_OTHER_SUBJECTS = [
+  'afrikaans-hl', 'afrikaans-fal',
+  'isizulu-hl', 'isizulu-fal',
+  'isixhosa-hl', 'isixhosa-fal',
+  'sesotho-hl', 'sesotho-fal',
+  'sepedi-hl', 'sepedi-fal',
+  'setswana-hl', 'setswana-fal',
+  'siswati-hl', 'siswati-fal',
+  'tshivenda-hl', 'tshivenda-fal',
+  'isindebele-hl', 'isindebele-fal',
+  'xitsonga-hl', 'xitsonga-fal',
+  'physical-sciences', 'tech-sciences', 'life-sciences', 'agricultural-sciences',
+  'business-studies', 'economics', 'geography', 'history', 'tourism', 'cat', 'it',
+  'egd', 'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
+  'civil-tech', 'mechanical-tech', 'electrical-tech',
+]
 const MUT_NON_ENGLISH_SUBJECTS = SUBJECTS
   .filter((subject) => !ENGLISH.includes(subject.key) && subject.key !== 'life-orientation')
   .map((subject) => subject.key)
@@ -5832,9 +5849,7 @@ COURSES.push(
         minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 60 },
       },
       {
-        anyOf: MUT_NON_ENGLISH_SUBJECTS.filter((subject) =>
-          !['accounting', 'maths', 'tech-maths', 'maths-lit'].includes(subject),
-        ),
+        anyOf: MUT_ACCOUNTING_OTHER_SUBJECTS,
         min: 30,
         minSubjects: 3,
         distinctFromPrevious: true,
@@ -5865,9 +5880,7 @@ COURSES.push(
         minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 60 },
       },
       {
-        anyOf: MUT_NON_ENGLISH_SUBJECTS.filter((subject) =>
-          !['accounting', 'maths', 'tech-maths', 'maths-lit'].includes(subject),
-        ),
+        anyOf: MUT_ACCOUNTING_OTHER_SUBJECTS,
         min: 30,
         minSubjects: 3,
         distinctFromPrevious: true,
@@ -5899,9 +5912,7 @@ COURSES.push(
         minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 60 },
       },
       {
-        anyOf: MUT_NON_ENGLISH_SUBJECTS.filter((subject) =>
-          !['accounting', 'maths', 'tech-maths', 'maths-lit'].includes(subject),
-        ),
+        anyOf: MUT_ACCOUNTING_OTHER_SUBJECTS,
         min: 30,
         minSubjects: 3,
         distinctFromPrevious: true,
