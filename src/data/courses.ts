@@ -715,6 +715,7 @@ const ulTwoAdditionalAt50 = {
 COURSES.push(
   {
     id: 'ul-mbchb',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'MBChB (Medicine)',
     faculty: 'Health Sciences — School of Medicine',
@@ -727,6 +728,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-medical-sciences',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Medical Sciences)',
     faculty: 'Health Sciences — School of Medicine',
@@ -739,6 +741,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-dietetics',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Dietetics)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -751,6 +754,7 @@ COURSES.push(
   },
   {
     id: 'ul-boptom',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BOptom (Optometry)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -763,6 +767,7 @@ COURSES.push(
   },
   {
     id: 'ul-bnurs',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BNurs (Bachelor of Nursing)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -775,6 +780,7 @@ COURSES.push(
   },
   {
     id: 'ul-bpharm',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BPharm (Pharmacy)',
     faculty: 'Health Sciences — School of Health Care Sciences',
@@ -789,6 +795,7 @@ COURSES.push(
 
   {
     id: 'ul-llb-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'LLB (Bachelor of Laws) — Extended Curriculum',
     faculty: 'Management & Law — School of Law',
@@ -805,6 +812,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-political-studies',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Political Studies)',
     faculty: 'Humanities — Social Sciences',
@@ -815,6 +823,7 @@ COURSES.push(
   },
   {
     id: 'ul-binfst',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BInfSt (Bachelor of Information Studies)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -829,6 +838,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-languages',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Languages stream)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -842,6 +852,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-translation-linguistics',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Translation and Linguistics)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -855,6 +866,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-performing-arts',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Performing Arts)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -868,6 +880,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-communication-studies',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Communication Studies)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -881,6 +894,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-media-studies',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Media Studies)',
     faculty: 'Humanities — Language and Communication Studies',
@@ -894,6 +908,7 @@ COURSES.push(
   },
   {
     id: 'ul-ba-media-studies-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BA (Media Studies) — Extended Curriculum',
     faculty: 'Humanities — Language and Communication Studies',
@@ -909,6 +924,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-languages-lo',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Languages and Life Orientation',
     faculty: 'Humanities — Education',
@@ -923,6 +939,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-social-sciences',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Languages and Social Sciences',
     faculty: 'Humanities — Education',
@@ -934,6 +951,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-economics-management',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Economics and Management Studies',
     faculty: 'Humanities — Education',
@@ -945,6 +963,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-sp-fet-maths-science-tech',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Senior Phase & FET) — Mathematics, Science and Technology',
     faculty: 'Humanities — Education',
@@ -959,6 +978,7 @@ COURSES.push(
   },
   {
     id: 'ul-bed-foundation-phase',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BEd (Foundation Phase Teaching)',
     faculty: 'Humanities — Education',
@@ -972,6 +992,7 @@ COURSES.push(
   },
   {
     id: 'ul-bagricman',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAgricMan (Agricultural Management)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -982,6 +1003,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-agricultural-economics',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agricultural Economics)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -992,6 +1014,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-plant-production',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agriculture: Plant Production)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1002,6 +1025,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-animal-production',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agriculture: Animal Production)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1012,6 +1036,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-soil-science',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Agriculture: Soil Science)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1022,6 +1047,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-environmental-resource-studies',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Environmental and Resource Studies)',
     faculty: 'Science & Agriculture — Agricultural and Environmental Sciences',
@@ -1032,6 +1058,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-mathematical',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Mathematical Sciences stream)',
     faculty: 'Science & Agriculture — Mathematical and Computer Sciences',
@@ -1043,6 +1070,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-mathematical-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Mathematical Sciences stream) — Extended Curriculum',
     faculty: 'Science & Agriculture — Mathematical and Computer Sciences',
@@ -1055,6 +1083,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-life',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Life Sciences stream)',
     faculty: 'Science & Agriculture — Molecular & Life Sciences',
@@ -1066,6 +1095,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-life-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Life Sciences stream) — Extended Curriculum',
     faculty: 'Science & Agriculture — Molecular & Life Sciences',
@@ -1078,6 +1108,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-physical',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Physical Sciences stream)',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1089,6 +1120,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-physical-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Physical Sciences stream) — Extended Curriculum',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1101,6 +1133,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-geology',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Geology)',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1112,6 +1145,7 @@ COURSES.push(
   },
   {
     id: 'ul-bsc-water-sanitation',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BSc (Water & Sanitation Sciences)',
     faculty: 'Science & Agriculture — Physical Sciences',
@@ -1123,6 +1157,7 @@ COURSES.push(
   },
   {
     id: 'ul-bacc',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAcc (Accountancy)',
     faculty: 'Management & Law — School of Accountancy',
@@ -1134,6 +1169,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-accountancy',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Accountancy)',
     faculty: 'Management & Law — School of Accountancy',
@@ -1144,6 +1180,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-accountancy-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Accountancy) — Extended Curriculum',
     faculty: 'Management & Law — School of Accountancy',
@@ -1156,6 +1193,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-hrm',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Human Resource Management)',
     faculty: 'Management & Law — Economics and Management',
@@ -1166,6 +1204,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-hrm-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Human Resource Management) — Extended Curriculum',
     faculty: 'Management & Law — Economics and Management',
@@ -1177,6 +1216,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-business-management',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Business Management)',
     faculty: 'Management & Law — Economics and Management',
@@ -1187,6 +1227,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-business-management-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Business Management) — Extended Curriculum',
     faculty: 'Management & Law — Economics and Management',
@@ -1198,6 +1239,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-economics',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Economics)',
     faculty: 'Management & Law — Economics and Management',
@@ -1208,6 +1250,7 @@ COURSES.push(
   },
   {
     id: 'ul-bcom-economics-extended',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BCom (Economics) — Extended Curriculum',
     faculty: 'Management & Law — Economics and Management',
@@ -1219,6 +1262,7 @@ COURSES.push(
   },
   {
     id: 'ul-badmin',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAdmin (Administration)',
     faculty: 'Management & Law — Economics and Management',
@@ -1229,6 +1273,7 @@ COURSES.push(
   },
   {
     id: 'ul-badmin-local-government',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BAdmin (Local Government)',
     faculty: 'Management & Law — Economics and Management',
@@ -1239,6 +1284,7 @@ COURSES.push(
   },
   {
     id: 'ul-bdev-planning-management',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'BDev (Planning and Management)',
     faculty: 'Management & Law — Economics and Management',
@@ -1254,6 +1300,7 @@ COURSES.push(
   },
   {
     id: 'ul-llb',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'LLB (Bachelor of Laws)',
     faculty: 'Management & Law — School of Law',
@@ -1265,6 +1312,7 @@ COURSES.push(
   },
   {
     id: 'ul-llb-hl',
+    sourceUrl: 'https://staging.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf',
     uni: 'ul',
     name: 'LLB (Bachelor of Laws) — English Home Language route',
     faculty: 'Management & Law — School of Law',
@@ -1285,6 +1333,7 @@ const ufsPhysical = (min: number) => ({ anyOf: ['physical-sciences'], min, label
 COURSES.push(
   {
     id: 'ufs-mbchb',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'MBChB (Medicine)',
     faculty: 'Health Sciences — School of Clinical Medicine',
@@ -1295,6 +1344,7 @@ COURSES.push(
   },
   {
     id: 'ufs-radiation-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BMedSc (Radiation Science)',
     faculty: 'Health Sciences — School of Pathology / Biomedical Sciences',
@@ -1305,6 +1355,7 @@ COURSES.push(
   },
   {
     id: 'ufs-optometry',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BOptom (Optometry)',
     faculty: 'Health Sciences — Health and Rehabilitation Sciences',
@@ -1319,6 +1370,7 @@ COURSES.push(
   },
   {
     id: 'ufs-physiotherapy',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Physiotherapy)',
     faculty: 'Health Sciences — Health and Rehabilitation Sciences',
@@ -1333,6 +1385,7 @@ COURSES.push(
   },
   {
     id: 'ufs-dietetics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Dietetics)',
     faculty: 'Health Sciences — Health and Rehabilitation Sciences',
@@ -1348,6 +1401,7 @@ COURSES.push(
 
   {
     id: 'ufs-occupational-therapy',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BOccTher (Occupational Therapy)',
     faculty: 'Health Sciences — Health and Rehabilitation Sciences',
@@ -1362,6 +1416,7 @@ COURSES.push(
   },
   {
     id: 'ufs-biokinetics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BBiok (Biokinetics)',
     faculty: 'Health Sciences — Health and Rehabilitation Sciences',
@@ -1376,6 +1431,7 @@ COURSES.push(
   },
   {
     id: 'ufs-geography-environmental-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Geography and Environmental Science)',
     faculty: 'Natural & Agricultural Sciences — Geography',
@@ -1385,6 +1441,7 @@ COURSES.push(
   },
   {
     id: 'ufs-geography-specialisation',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Geography Specialisation)',
     faculty: 'Natural & Agricultural Sciences — Geography',
@@ -1394,6 +1451,7 @@ COURSES.push(
   },
   {
     id: 'ufs-environmental-soil-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Environmental Soil Science)',
     faculty: 'Natural & Agricultural Sciences — Soil Science',
@@ -1403,6 +1461,7 @@ COURSES.push(
   },
   {
     id: 'ufs-physics-agrometeorology',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Physics and Agrometeorology)',
     faculty: 'Natural & Agricultural Sciences — Physical Sciences',
@@ -1412,6 +1471,7 @@ COURSES.push(
   },
   {
     id: 'ufs-physics-astrophysics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Physics and Astrophysics)',
     faculty: 'Natural & Agricultural Sciences — Physical Sciences',
@@ -1421,6 +1481,7 @@ COURSES.push(
   },
   {
     id: 'ufs-nursing',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'Bachelor of Nursing',
     faculty: 'Health Sciences — School of Nursing',
@@ -1441,6 +1502,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-cs-chemistry',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (IT): Computer Science and Chemistry',
     faculty: 'Natural & Agricultural Sciences — Computer Science and Informatics',
@@ -1451,6 +1513,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-cs-mathematical-statistics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (IT): Computer Science and Mathematical Statistics',
     faculty: 'Natural & Agricultural Sciences — Computer Science and Informatics',
@@ -1461,6 +1524,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-cs-mathematics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (IT): Computer Science and Mathematics',
     faculty: 'Natural & Agricultural Sciences — Computer Science and Informatics',
@@ -1471,6 +1535,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-cs-physics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (IT): Computer Science and Physics',
     faculty: 'Natural & Agricultural Sciences — Computer Science and Informatics',
@@ -1481,6 +1546,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-data-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (IT): Data Science',
     faculty: 'Natural & Agricultural Sciences — Computer Science and Informatics',
@@ -1491,6 +1557,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-cs-business',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (IT): Computer Science and Business Management',
     faculty: 'Natural & Agricultural Sciences — Computer Science and Informatics',
@@ -1501,6 +1568,7 @@ COURSES.push(
   },
   {
     id: 'ufs-computer-information-systems',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'Bachelor of Computer Information Systems',
     faculty: 'Natural & Agricultural Sciences',
@@ -1510,6 +1578,7 @@ COURSES.push(
   },
   {
     id: 'ufs-sustainable-food-systems',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'Bachelor of Sustainable Food Systems',
     faculty: 'Natural & Agricultural Sciences',
@@ -1523,6 +1592,7 @@ COURSES.push(
   },
   {
     id: 'ufs-agricultural-economics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agricultural Economics)',
     faculty: 'Natural & Agricultural Sciences',
@@ -1532,6 +1602,7 @@ COURSES.push(
   },
   {
     id: 'ufs-geology',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Geology)',
     faculty: 'Natural & Agricultural Sciences — Geosciences',
@@ -1541,6 +1612,7 @@ COURSES.push(
   },
   {
     id: 'ufs-ba-general',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BA (General)',
     faculty: 'Humanities',
@@ -1550,6 +1622,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsocsci',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSocSci (Bachelor of Social Sciences)',
     faculty: 'Humanities',
@@ -1560,6 +1633,7 @@ COURSES.push(
   },
   {
     id: 'ufs-social-work',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'Bachelor of Social Work',
     faculty: 'Humanities',
@@ -1570,6 +1644,7 @@ COURSES.push(
   },
   {
     id: 'ufs-community-development',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'Bachelor of Community Development',
     faculty: 'Humanities — Qwaqwa Campus',
@@ -1581,6 +1656,7 @@ COURSES.push(
 
   {
     id: 'ufs-actuarial-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Actuarial Science)',
     faculty: 'Natural & Agricultural Sciences — Mathematical Sciences',
@@ -1591,6 +1667,7 @@ COURSES.push(
   },
   {
     id: 'ufs-climate-sciences',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Climate Sciences)',
     faculty: 'Natural & Agricultural Sciences — Mathematical Statistics and Applied Statistics',
@@ -1600,6 +1677,7 @@ COURSES.push(
   },
   {
     id: 'ufs-econometrics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Econometrics)',
     faculty: 'Natural & Agricultural Sciences — Mathematical Statistics and Applied Statistics',
@@ -1609,6 +1687,7 @@ COURSES.push(
   },
   {
     id: 'ufs-mathematical-statistics-psychometrics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Mathematical Statistics and Psychometrics)',
     faculty: 'Natural & Agricultural Sciences — Mathematical Statistics and Applied Statistics',
@@ -1618,6 +1697,7 @@ COURSES.push(
   },
   {
     id: 'ufs-statistics-economics',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Statistics and Economics)',
     faculty: 'Natural & Agricultural Sciences — Mathematical Statistics and Applied Statistics',
@@ -1627,6 +1707,7 @@ COURSES.push(
   },
   {
     id: 'ufs-statistics-psychology',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Statistics and Psychology)',
     faculty: 'Natural & Agricultural Sciences — Mathematical Statistics and Applied Statistics',
@@ -1636,6 +1717,7 @@ COURSES.push(
   },
   {
     id: 'ufs-physics-engineering-subjects',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Physics and Engineering Subjects)',
     faculty: 'Natural & Agricultural Sciences — Physical Sciences',
@@ -1646,6 +1728,7 @@ COURSES.push(
   },
   {
     id: 'ufs-agricultural-biosystems-engineering',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEng (Agricultural and Biosystems Engineering)',
     faculty: 'Natural & Agricultural Sciences — Engineering Sciences',
@@ -1657,6 +1740,7 @@ COURSES.push(
 
   {
     id: 'ufs-forensic-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Forensic Science)',
     faculty: 'Natural & Agricultural Sciences — Biological Sciences',
@@ -1672,6 +1756,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-biological-sciences',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Biological Sciences)',
     faculty: 'Natural & Agricultural Sciences — Biological Sciences',
@@ -1682,6 +1767,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-agriculture-animal-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agriculture: Animal Science)',
     faculty: 'Natural & Agricultural Sciences — Agricultural Sciences',
@@ -1696,6 +1782,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-agriculture-agrometeorology',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agriculture: Agrometeorology)',
     faculty: 'Natural & Agricultural Sciences — Agricultural Sciences',
@@ -1709,6 +1796,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-agriculture-agronomy',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agriculture: Agronomy)',
     faculty: 'Natural & Agricultural Sciences — Agricultural Sciences',
@@ -1722,6 +1810,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-agriculture-plant-breeding',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agriculture: Plant Breeding)',
     faculty: 'Natural & Agricultural Sciences — Agricultural Sciences',
@@ -1735,6 +1824,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-agriculture-plant-pathology',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agriculture: Plant Pathology)',
     faculty: 'Natural & Agricultural Sciences — Agricultural Sciences',
@@ -1748,6 +1838,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bsc-agriculture-soil-science',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Agriculture: Soil Science)',
     faculty: 'Natural & Agricultural Sciences — Agricultural Sciences',
@@ -1761,6 +1852,7 @@ COURSES.push(
   },
   {
     id: 'ufs-barch',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BArch (Architecture)',
     faculty: 'Natural & Agricultural Sciences — Building Sciences',
@@ -1771,6 +1863,7 @@ COURSES.push(
   },
   {
     id: 'ufs-construction-economics-management',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc (Construction Economics and Management)',
     faculty: 'Natural & Agricultural Sciences — Building Sciences',
@@ -1787,6 +1880,7 @@ COURSES.push(
   },
   {
     id: 'ufs-building-sciences-compact',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BSc Building Sciences — Construction Management or Quantity Surveying (Compact Learning)',
     faculty: 'Natural & Agricultural Sciences — Building Sciences',
@@ -1803,6 +1897,7 @@ COURSES.push(
   },
   {
     id: 'ufs-sport-coaching',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'Bachelor of Sport Coaching',
     faculty: 'Health Sciences — Health and Rehabilitation Sciences',
@@ -1813,6 +1908,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-accounting-business',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Accounting and Business Studies',
     faculty: 'Education',
@@ -1822,6 +1918,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-ems-accounting',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — EMS and Accounting',
     faculty: 'Education',
@@ -1835,6 +1932,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-egd',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Technology and Engineering Graphics and Design',
     faculty: 'Education',
@@ -1844,6 +1942,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-life-sciences-maths',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Life Sciences and Mathematics',
     faculty: 'Education',
@@ -1853,6 +1952,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-technology-life-sciences',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Technology and Life Sciences',
     faculty: 'Education',
@@ -1862,6 +1962,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-maths-physical-sciences',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Mathematics and Physical Sciences',
     faculty: 'Education',
@@ -1871,6 +1972,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-sesotho-english',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Sesotho Home Language and English First Additional Language',
     faculty: 'Education',
@@ -1880,6 +1982,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-isizulu-english',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — isiZulu Home Language and English First Additional Language',
     faculty: 'Education',
@@ -1889,6 +1992,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-sesotho-history',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Sesotho Home Language and History',
     faculty: 'Education',
@@ -1898,6 +2002,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-isizulu-history',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — isiZulu Home Language and History',
     faculty: 'Education',
@@ -1907,6 +2012,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-english-history',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — English and History',
     faculty: 'Education',
@@ -1916,6 +2022,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-afrikaans-english',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Afrikaans Home Language and English',
     faculty: 'Education',
@@ -1925,6 +2032,7 @@ COURSES.push(
   },
   {
     id: 'ufs-bed-fet-geography-life-sciences',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'BEd (Senior Phase & FET) — Geography and Life Sciences',
     faculty: 'Education',
@@ -1934,6 +2042,7 @@ COURSES.push(
   },
   {
     id: 'ufs-llb',
+    sourceUrl: 'https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf',
     uni: 'ufs',
     name: 'LLB (four years)',
     faculty: 'Law',
@@ -1954,6 +2063,7 @@ COURSES.push(
 COURSES.push(
   {
     id: 'unisa-llb',
+    sourceUrl: 'https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Laws-%2898680-%E2%80%93-NEW%29',
     uni: 'unisa',
     name: 'LLB (Bachelor of Laws)',
     faculty: 'College of Law',
@@ -1965,6 +2075,7 @@ COURSES.push(
   },
   {
     id: 'unisa-bsc-computing',
+    sourceUrl: 'https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Bachelor-of-Science-in-Computing-%2898906-%E2%80%93-COM%29',
     uni: 'unisa',
     name: 'BSc (Computing)',
     faculty: 'College of Science, Engineering and Technology',
