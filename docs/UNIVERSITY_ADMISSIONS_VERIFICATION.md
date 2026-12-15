@@ -1,63 +1,90 @@
 # University admissions verification register
 
-**Last checked:** 16 December 2026  
-**Admissions cycle used for new programme records:** 2027  
-**Rule:** An institution's calculator is enabled only when its published scoring formula can be reconstructed from an official source. Programme requirements are recorded separately from the general APS rule.
+**Last reviewed:** 16 December 2026  
+**New prospectus cycle reviewed:** 2027
 
-## Newly enabled APS formulas
+This register separates a university-wide APS formula from qualification-specific subject conditions. A calculator score is not an admission offer. Places may be limited, and universities may apply selection, assessment, portfolio, medical, campus or other conditions.
+
+## Current APS coverage
+
+The directory lists all 26 public universities. Fifteen APS methods are active and eleven remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The seven additional methods below were added or substantially updated using 2027 institutional material.
+
+### Cape Peninsula University of Technology (CPUT) — three APS methods
+
+The CPUT 2027 prospectus expressly excludes Life Orientation and defines three calculations:
+
+- Method 1: add the six highest percentages, including programme-required subjects, then divide by 10. Maximum 60.
+- Method 2: add English, Mathematics multiplied by two, Physical Sciences multiplied by two, and the next-highest subject; divide by 10. Maximum 60.
+- Method 3: add English, Mathematics multiplied by two, Accounting multiplied by two, and the next three subjects; divide by 10. Maximum 80.
+
+Implementation: `cputBest6`, `cputMathScience` and `cputMathAccounting`. Method 1 is the default general CPUT calculation. Individual courses select Method 2 when the prospectus specifies it. The Method 3 calculation is present in the scorer, but the current programme catalogue does not yet assign an accountancy record to it: the different Mathematics, Mathematical Literacy and Accounting admission routes need further formula-by-route verification before that course is enabled.
+
+Programme records added from the prospectus include Applied Sciences, Environmental Health, Engineering, Agriculture, Environmental Management, Horticulture, Nature Conservation, Mathematical Sciences, Food Science and Maritime Studies. APS thresholds can differ by Mathematics route. Where a weighted method requires a specific subject that the learner has not entered, the score is marked incomplete rather than substituting a different subject or inventing a weighting.
+
+Some requirements cannot yet be fully tested from the CAPS subject selector. For example, CPUT lists certain technical engineering subject combinations that are not all represented as separate CAPS fields. Those courses display a manual-review status rather than a qualification claim.
+
+Source: [CPUT 2027 Prospectus](https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf), APS calculation on the opening programme-information pages and the faculty admission tables. CPUT states that meeting minimum requirements does not guarantee admission.
 
 ### University of Limpopo (UL) — six-subject NSC 1–7 score
 
-The 2027 undergraduate prospectus says the APS is the total of six recognised 20-credit subjects, selected according to the specific faculty requirements. Life Orientation is excluded. The published conversion gives 7 for 80–99%, 6 for 70–79%, 5 for 60–69%, 4 for 50–59%, 3 for 40–49%, 2 for 30–39% and 1 for 0–29%.
+The 2027 undergraduate prospectus describes a six-subject score using recognised 20-credit subjects, with Life Orientation excluded. The bands are 7 for 80–100%, 6 for 70–79%, 5 for 60–69%, 4 for 50–59%, 3 for 40–49%, 2 for 30–39% and 1 for 0–29%.
 
-Implementation: `top6Standard7`, maximum 42. For programme records, the subjects tied to the programme's published subminimums are brought into the six before filling the remaining places with the highest entered marks. UL states that meeting the APS does not guarantee admission.
+Implementation: `top6Standard7`, maximum 42. For programme matches, listed compulsory subjects are brought into the six before the remaining highest marks are selected.
 
-Official source: [UL 2027 Undergraduate Prospectus](https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf), APS explanation on the opening admission pages and programme tables in the Management & Law section.
+Programme records entered include Accountancy, Human Resource Management, Business Management, Economics, BAdmin and LLB, including listed extended routes. The LLB language alternative is represented with separate English Home Language and First Additional Language thresholds.
 
-Programme records entered: BAcc; BCom Accountancy (standard and extended); BCom Human Resource Management (standard and extended); BCom Business Management; BCom Economics; BAdmin; LLB (standard and extended). Subject thresholds were captured from the listed programme tables. For LLB, the prospectus gives 60% English and notes that 50% English Home Language is accepted; the app stores these as different subject-specific thresholds.
+Source: [UL 2027 Undergraduate Prospectus](https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf), APS explanation and Management & Law admission tables.
 
 ### University of South Africa (Unisa) — general six-subject NSC 1–7 score
 
-Unisa's general admission page explains that the APS uses six recognised 20-credit subjects, excludes 10-credit Life Orientation, and has a maximum of 42 using the standard NSC 1–7 score bands. Unisa also warns that meeting general and qualification-specific minimums does not guarantee a place where spaces are limited.
+Unisa's general admissions information uses six recognised 20-credit subjects and excludes 10-credit Life Orientation. The general score uses the standard NSC 1–7 scale, maximum 42.
 
-Implementation: `top6Standard7`, maximum 42. The current app calculates the general APS only. It deliberately does not present course matches until the qualification-specific catalogue and entry rules have been entered and verified.
+Implementation: `top6Standard7`, maximum 42. Only the general APS is enabled. Unisa qualification-specific programme requirements have not yet been added to the catalogue, so Bokamoso explicitly explains that no Unisa course matches are available.
 
-Official source: [Unisa General Admission Requirements](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/?P_XSLFile=unisa/lms.xsl).
+Source: [Unisa General Admission Requirements](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/?P_XSLFile=unisa/lms.xsl).
 
 ### Vaal University of Technology (VUT) — six-subject NSC 1–8 score
 
-The 2027 minimum admission requirements document lists programme totals excluding Life Orientation and uses an eight-point scale. The conversion table gives the eighth point for 90%+; the 2027 programme tables separately specify compulsory subjects and programme-level subminimums.
+The VUT 2027 minimum-admission document uses a six-subject score excluding Life Orientation and includes an 8-point top band for results of 90% or higher. Qualification-specific compulsory subjects and thresholds are checked separately.
 
-Implementation: `top6Standard8`, maximum 48. Course matching pulls the programme's compulsory subject marks into the six-subject calculation where those subjects are specified in the recorded requirements.
+Implementation: `top6Standard8`, maximum 48. Programme-required subjects are included in the six before the remaining highest entered subjects are selected.
 
-Official source: [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf).
+Programme records entered include Mechanical Engineering, Information Technology and related extended routes. Subject alternatives such as Mathematics/Technical Mathematics and Mathematics Literacy have distinct minimum thresholds where published.
 
-Programme records entered:
-- Three-year Diploma in Engineering (Mechanical Engineering): APS 24; at least 50% in English, Mathematics and Physical Sciences.
-- Four-year extended Mechanical Engineering diploma: APS 22; at least 40% in each of those three subjects.
-- Diploma in Information Technology: APS 26 with Mathematics or Technical Mathematics at 50%, or APS 28 with Mathematical Literacy at 70%.
-- Extended Diploma in Information Technology: APS 24 on the Mathematics/Technical Mathematics route, or APS 26 on the Mathematical Literacy route; the relevant subject minimum remains in place.
+Source: [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf).
 
-The engineering section groups Mechanical Engineering under the mainstream and extended diploma tables. The current records therefore do not infer separate NSC mainstream rules for every other engineering specialisation from the NC(V) table.
+### Walter Sisulu University (WSU) — Category 1 + Category 2 score
 
-### Walter Sisulu University (WSU) — six-subject Category 1 + Category 2 score
+The WSU 2027 information brochure describes six subjects, excluding Life Orientation. Category 1 comprises English and one other language. Category 2 comprises four remaining subjects; programme-required subjects must be included in these four. The NSC conversion uses an 8-point scale.
 
-The 2027 WSU brochure states that six subjects count, excluding Life Orientation. Category 1 is English plus one other language subject. Category 2 is the four highest remaining subjects, excluding Life Orientation and the Category 1 languages; programme-required subjects must be included in those four. The NSC conversion runs from 8 points at 90–100% down to 1 point at 0–29%.
+Implementation: `wsu`, maximum 48. The scorer selects English and the strongest entered second language, then the four highest remaining subjects, prioritising programme-required subjects. Missing language inputs or compulsory subjects leave the estimate incomplete.
 
-Implementation: `wsu`, maximum 48. The app chooses the strongest entered English result, then the strongest other language result, then the four highest eligible non-language subjects. Programme requirement subjects are selected first within Category 2. Where a learner has not entered English, a second language, or a required programme subject, the result includes a warning rather than silently pretending the six-subject formula is complete.
+Programme records entered include Diplomas in Electrical and Mechanical Engineering and the LLB. The engineering extended-route conditions are described in the course notes rather than simplified into invented percentage cut-offs.
 
-Official source: [WSU 2027 Undergraduate Information Brochure & Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf), APS conversion table and qualification pages.
+Source: [WSU 2027 Undergraduate Information Brochure and Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf), APS and qualification tables.
 
-Programme records entered:
-- Diploma in Electrical Engineering: APS 24; English, Mathematics and Physical Sciences at 50%. The brochure lists an APS 22 extended route where one of these three subjects may be one NSC achievement level lower; this flexibility is described in the note rather than incorrectly represented as three independent 40% minimums.
-- Diploma in Mechanical Engineering: APS 24; English 50%; Mathematics or Technical Mathematics 50%; Physical Sciences or Technical Sciences 50%. The brochure lists an APS 22 extended route with one of those three subject groups allowed one NSC level lower; the note explains this exception.
-- Bachelor of Laws: APS 26; English 60%; Mathematics 40% or Mathematical Literacy 50%.
+### University of the Free State (UFS) — six academic subjects plus a Life Orientation point
 
-## Remaining institutions kept pending
+The UFS 2027 undergraduate prospectus assigns points to six academic subjects. A subject below 30% receives no points. Life Orientation contributes one point from 60% upwards; the maximum is 49.
 
-Fourteen universities remain in the directory but do not yet have an enabled APS calculator:
+Implementation: `ufs`, maximum 49. The six academic subjects are selected with programme-required subjects prioritised, and Life Orientation is scored separately. The current catalogue includes science, engineering, IT, agriculture and humanities programmes. Some are explicitly subject to selection; those conditions remain in the course notes and should be checked with UFS.
 
-- Cape Peninsula University of Technology (CPUT)
+Source: [UFS 2027 Undergraduate Prospectus](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf), admission-point explanation and qualification tables.
+
+### Tshwane University of Technology (TUT) — NSC level-point score
+
+The TUT 2027 publications explicitly exclude Life Orientation and any subject at NSC achievement level 1 from APS calculation. The published conversion maps levels 2–7 to 2–7 points. The 2027 guide requires at least six subjects, including English and programme-specific subjects.
+
+Implementation: `tut`, maximum 42. Bokamoso currently sums the six highest eligible subjects after excluding Life Orientation and results below 30%. Important caveat: TUT's official guide confirms the exclusions and the minimum six-subject rule, but does not state the best-six selection rule in one explicit sentence for applicants who have more than six eligible subjects. For profiles with extra subjects, confirm the selection rule with TUT before relying on the estimate.
+
+The 22 TUT programme entries currently cover Engineering & the Built Environment and Science options. They are matched against each programme's published minimum subject levels and APS.
+
+Sources: [TUT 2027 General Information for First-Year Enrolment](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf) and [TUT 2027 Prospectus](https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf).
+
+## Institutions still pending an APS calculator
+
+These eleven universities remain visible in the picker, but their APS methods are not enabled:
+
 - Central University of Technology (CUT)
 - Durban University of Technology (DUT)
 - Mangosuthu University of Technology (MUT)
@@ -65,32 +92,32 @@ Fourteen universities remain in the directory but do not yet have an enabled APS
 - Rhodes University
 - Sefako Makgatho Health Sciences University (SMU)
 - Sol Plaatje University (SPU)
-- Tshwane University of Technology (TUT)
-- University of the Free State (UFS)
 - University of Fort Hare (UFH)
 - University of Mpumalanga (UMP)
 - University of Venda (UNIVEN)
 - University of Zululand (UNIZULU)
 
-Reasons vary: some official pages state programme-specific thresholds without a sufficiently precise overall APS subject-selection rule; some available scoring descriptions are from an earlier admissions cycle; and some formula details (such as the role of Life Orientation or required-subject selection) remain unclear. CUT publishes an APS scale and says Life Orientation contributes a limited amount, but the accessible public page does not fully describe which subjects are used in every case. MUT publishes a best-five score and scale, but the source reviewed did not resolve the exact Life Orientation handling. These have therefore not been guessed into a general calculator.
+The pending state is intentional. In several cases the sources reviewed describe programme-specific subject levels without enough information to reconstruct the university-wide APS subject selection and weighting rules. Bokamoso should not invent a total in those cases.
 
-## Data and matching safeguards
+## Matching and data-quality safeguards
 
-- The app stores the official source URL and the date checked with each newly verified formula and programme.
-- Subject alternatives can have different thresholds. For example, a course may accept Mathematics at one percentage or Mathematical Literacy at a higher percentage; the matcher evaluates each alternative against its own threshold.
-- For UL, VUT and WSU programme records, the matcher passes required subject keys into the APS calculation where the documented method makes those subjects part of the score.
-- A general APS score is not a university offer. Programmes may also have capacity limits, additional selection methods, portfolios, tests, NBTs, campus-specific requirements or later-year changes.
-- The subject list now includes Home Language and First Additional Language keys for all 11 official South African languages so WSU language-category selection and general profile entry are not restricted to only a subset of languages.
-- The sourceYear and verifiedOn fields are intended to make the cycle and last review visible in the product. Recheck every source before publishing the next admissions cycle.
+- Subject alternatives can have separate minimum marks. For example, a programme may accept Mathematics at one threshold or Mathematical Literacy at a higher threshold; the matcher evaluates each alternative against its own value.
+- For UL, VUT and WSU, programme-required subjects can be included in the APS selection where the published method calls for them.
+- CPUT programmes can specify the APS method they use. A weighted calculation is marked incomplete if a subject explicitly needed by that formula is missing; the app does not silently substitute Technical Mathematics or Technical Sciences into a weighted Mathematics/Physical Sciences calculation.
+- Additional subject-count rules can require distinct extra subjects, and exclude subject groups such as languages where a prospectus says so.
+- Some non-automatable conditions are represented as a “Check additional requirements” result. This is used where the entered marks meet the recorded numerical conditions but the prospectus includes a portfolio, medical assessment, selection step or named subject group that the current input model cannot safely check.
+- A “You qualify” label means only that the entered marks meet the requirements recorded in Bokamoso. It is not an offer of admission or a guarantee of space.
+- The subject selector now includes Home Language and First Additional Language fields for all 11 official South African languages.
+- The source links and review dates are stored alongside the institution and course data. Recheck each source before the next admissions cycle.
 
 ## Current coverage snapshot
 
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS formulas enabled | 12 |
-| APS formulas still pending | 14 |
-| Universities with programme records | 11 |
-| Programme records in the catalogue | 89 |
+| APS methods active | 15 |
+| APS methods pending | 11 |
+| Universities with programme records | 14 |
+| Programme records in the catalogue | 160 |
 | Public TVET colleges listed | 50 |
-| Official South African languages represented with HL/FAL subject keys | 11 |
+| Official South African languages with HL/FAL subject keys | 11 |
