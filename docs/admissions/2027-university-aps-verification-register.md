@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 12 scoring methods enabled; 14 institutions remain deliberately marked `pending`. The selected catalogues contain 48 UL, 61 UFS, 2 UNISA and 58 WSU programme records (169 selected programme records across four institutions).
+**Current implementation status:** 12 scoring methods enabled; 14 institutions remain deliberately marked `pending`. The selected catalogues contain 48 UL, 61 UFS, 2 UNISA and 64 WSU programme records (175 selected programme records across four institutions).
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -72,7 +72,7 @@ Official source: [UFS — Undergraduate Prospectus 2027 (PDF)](https://www.ufs.a
 
 ### Walter Sisulu University (WSU)
 
-**Status: dedicated 2027 APS method and 58 selected programme records implemented; catalogue is not yet exhaustive.**
+**Status: dedicated 2027 APS method and 64 selected programme records implemented; catalogue is not yet exhaustive.**
 
 The official 2027 WSU Information Brochure describes a two-category six-subject calculation: the best Home Language and First Additional Language are counted in Category 1, together with the four best other eligible subjects in Category 2. The Category 2 basket must include the programme-required subjects. Life Orientation is normally excluded. The published NSC conversion is an eight-point scale: 90–100 = 8; 80–89 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; and 0–29 = 1. The standard six-subject maximum is 48.
 
@@ -82,7 +82,7 @@ Implementation:
 - Added a dedicated `wsu` method rather than mapping WSU to a generic university scale.
 - The calculation explicitly separates Home Language, First Additional Language and the four Category 2 subjects.
 - Programme-required subjects are forced into Category 2; repeated broad subject groups require distinct subjects rather than counting the same subject twice.
-- Added 58 selected programme records across Economic and Financial Sciences, Education, Engineering and ICT, Law/Humanities, Management and Public Administration, Medicine and Health Sciences, and Natural Sciences. The Information and Communications Technology Applications Development route is separated into Mathematics and Mathematical Literacy score pathways because the published AP/APS minimum differs.
+- Added 64 selected programme records across Economic and Financial Sciences, Education, Engineering and ICT, Law/Humanities, Management and Public Administration, Medicine and Health Sciences, and Natural Sciences. ICT Applications Development, Business Analysis, Communication Networks and Support Services now distinguish Mathematics and Mathematical Literacy routes where the published score minima differ. The Information and Communications Technology Applications Development route is separated into Mathematics and Mathematical Literacy score pathways because the published AP/APS minimum differs.
 - Added Diploma and Bachelor certificate-endorsement checks separately from the APS calculation, plus programme-specific subject thresholds and combinations.
 - Each WSU course record links to the official 2027 brochure. Several programmes have selection, portfolio or additional faculty checks; the catalogue is selected rather than exhaustive.
 
@@ -119,7 +119,7 @@ An institution stays pending until the current official source confirms:
 5. Faculty-specific and alternative subject routes, including different minima for Mathematics and Mathematical Literacy.
 6. Selection processes, capacity limits and any first-choice or application conditions that are material to the course.
 
-When a university-specific formula is verified but its course catalogue is incomplete, Bokamoso displays the score method separately from the missing programme catalogue. It does not imply that a university's full set of programmes has been added. The 169 selected UL, UFS, UNISA and WSU course records carry direct links to their official 2027 prospectus or qualification source.
+When a university-specific formula is verified but its course catalogue is incomplete, Bokamoso displays the score method separately from the missing programme catalogue. It does not imply that a university's full set of programmes has been added. The 175 selected UL, UFS, UNISA and WSU course records carry direct links to their official 2027 prospectus or qualification source.
 
 ## Engineering note
 
