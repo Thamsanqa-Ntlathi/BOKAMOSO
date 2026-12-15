@@ -61,6 +61,22 @@ export function evaluateCourse(
     }
   }
 
+  if (uni.additionalMinimumSubjectsAtLevel) {
+    const rule = uni.additionalMinimumSubjectsAtLevel
+    const eligible = profile.subjects.filter((subject) =>
+      typeof subject.mark === 'number' &&
+      subject.mark >= rule.min &&
+      (!rule.anyOf || rule.anyOf.includes(subject.subject)) &&
+      subject.subject !== 'life-orientation' &&
+      !subject.subject.startsWith('ap-')
+    )
+    const count = new Set(eligible.map((subject) => subject.subject)).size
+    if (count < rule.count) {
+      missedSubjects += 1
+      gaps.push(`${rule.label}: ${count} of ${rule.count} subjects meet the threshold`)
+    }
+  }
+
   // Course-specific required subject thresholds.
   for (const req of course.requirements) {
     const best = bestIn(profile, req.anyOf)
