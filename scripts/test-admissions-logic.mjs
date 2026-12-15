@@ -158,7 +158,22 @@ const fullProfile = profile(Object.fromEntries(
   subjects.SUBJECTS.map((subject) => [subject.key, 70]),
 ))
 for (const institution of UNIVERSITIES) {
-  const result = aps.computeAps(institution, fullProfile)
+  // Wits uses the learner's seven NSC results (six academic subjects plus LO).
+  // The all-subject synthetic profile below intentionally contains every
+  // selectable subject key, so use a realistic seven-subject fixture for its
+  // institution-level score while retaining the broad profile for course smoke tests.
+  const scoringProfile = institution.id === 'wits'
+    ? profile({
+        'english-hl': 70,
+        maths: 70,
+        'physical-sciences': 70,
+        'life-sciences': 70,
+        geography: 70,
+        accounting: 70,
+        'life-orientation': 70,
+      })
+    : fullProfile
+  const result = aps.computeAps(institution, scoringProfile)
   check(Number.isFinite(result.total), `${institution.id} produces a finite score`)
   check(result.total >= 0 && result.total <= institution.max, `${institution.id} score stays within its published scale`)
   const institutionCourses = COURSES.filter((item) => item.uni === institution.id)
@@ -179,6 +194,20 @@ same(
 same(band7(0), 1, 'The NSC 1–7 band maps 0–29% to one point')
 same(band7(80), 7, 'The NSC 1–7 band maps 80–100% to seven points')
 same(band8(90), 8, 'The extended band maps 90–100% to eight points')
+
+const wits = UNIVERSITIES.find((item) => item.id === 'wits')
+const witsResult = computeAps(wits, profile({
+  'english-hl': 70,
+  maths: 70,
+  'physical-sciences': 70,
+  'life-sciences': 70,
+  geography: 70,
+  accounting: 70,
+  'life-orientation': 70,
+}))
+same(witsResult.counted.length, 7, 'Wits score uses six academic subjects plus Life Orientation')
+same(witsResult.total, 42, 'Wits seven-subject fixture stays within its published 56-point scale')
+same(witsResult.max, 56, 'Wits retains its published maximum')
 
 const ufs = university('ufs', 'ufs', 49, { scoreLabel: 'AP' })
 const ufsMarks = {
