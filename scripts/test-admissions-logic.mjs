@@ -162,9 +162,9 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 270, 'The selected programme catalogue contains 270 records')
+same(COURSES.length, 273, 'The selected programme catalogue contains 273 records')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
-same(COURSES.filter((item) => item.uni === 'cput').length, 10, 'Ten selected CPUT 2027 programme routes are present')
+same(COURSES.filter((item) => item.uni === 'cput').length, 13, 'Thirteen selected CPUT 2027 programme routes are present')
 
 // Smoke-test every published programme against a complete, valid profile.
 // This catches bad subject references, unhandled requirement combinations,
@@ -443,6 +443,58 @@ const cputMethod1MissingMaths = computeAps(cput, profile({
   'life-orientation': 100,
 }), [['maths'], ['accounting']], false, 'method1')
 same(cputMethod1MissingMaths.complete, false, 'CPUT Method 1 remains incomplete when a programme-required subject group is missing')
+
+const cputUniversity = UNIVERSITIES.find((item) => item.id === 'cput')
+const cputNursing = COURSES.find((item) => item.id === 'cput-bachelor-nursing')
+const cputRadiography = COURSES.find((item) => item.id === 'cput-bsc-diagnostic-radiography')
+const cputMedicalLab = COURSES.find((item) => item.id === 'cput-bhsc-medical-laboratory-sciences')
+check(Boolean(cputUniversity && cputNursing && cputRadiography && cputMedicalLab), 'Three additional CPUT 2027 health programmes are present')
+const cputMathsLitProfile = profile({
+  'sepedi-hl': 70,
+  'english-fal': 60,
+  'maths-lit': 60,
+  'physical-sciences': 50,
+  geography: 70,
+  accounting: 70,
+  'business-studies': 70,
+  'life-orientation': 70,
+})
+same(
+  matching.evaluateCourse(cputNursing, cputUniversity, cputMathsLitProfile).status,
+  'qualify',
+  'CPUT Nursing accepts the published Mathematical Literacy level-5 alternative and Physical Sciences alternative'
+)
+const cputMathsLitBelowThreshold = profile({
+  'sepedi-hl': 70,
+  'english-fal': 60,
+  'maths-lit': 59,
+  'physical-sciences': 50,
+  geography: 70,
+  accounting: 70,
+  'business-studies': 70,
+  'life-orientation': 70,
+})
+same(
+  matching.evaluateCourse(cputNursing, cputUniversity, cputMathsLitBelowThreshold).status,
+  'miss',
+  'CPUT Nursing does not accept Mathematical Literacy below its published level-5 threshold'
+)
+const cputRadiographyLifeSciencesRoute = profile({
+  'sepedi-hl': 70,
+  'english-fal': 60,
+  maths: 60,
+  'life-sciences': 50,
+  geography: 70,
+  accounting: 70,
+  'business-studies': 70,
+  'life-orientation': 70,
+})
+same(
+  matching.evaluateCourse(cputRadiography, cputUniversity, cputRadiographyLifeSciencesRoute).status,
+  'qualify',
+  'CPUT Diagnostic Radiography accepts Life Sciences as the standard science route without requiring Physical Sciences'
+)
+same(cputMedicalLab.minAps, 38, 'CPUT Medical Laboratory Sciences uses the published 38-point mainstream threshold')
 check(!cputMethod1MissingMaths.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1 even when the LO mark is the highest')
 
 const unisa = university('unisa', 'unisa', 42)
