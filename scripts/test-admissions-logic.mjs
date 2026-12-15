@@ -32,20 +32,27 @@ const coursesModule = compileModule('src/data/courses.ts', [
 const apsModule = compileModule('src/lib/aps.ts', [
   ['@/data/subjects', subjectsModule],
 ])
+const universitiesModule = compileModule('src/data/universities.ts', [
+  ['./subjects', subjectsModule],
+])
 const matchingModule = compileModule('src/lib/matching.ts', [
   ['@/data/courses', coursesModule],
   ['@/data/subjects', subjectsModule],
   ['./aps', apsModule],
 ])
 
-const [subjects, aps, matching] = await Promise.all([
+const [subjects, aps, matching, courses, universities] = await Promise.all([
   import(subjectsModule),
   import(apsModule),
   import(matchingModule),
+  import(coursesModule),
+  import(universitiesModule),
 ])
 
 const { band7, band8, computeAps, matricPassType } = aps
 const { evaluateCourse } = matching
+const { COURSES } = courses
+const { UNIVERSITIES } = universities
 
 let assertions = 0
 function check(condition, message) {
@@ -97,6 +104,52 @@ function course(uni, overrides = {}) {
     ...overrides,
   }
 }
+
+// Validate every subject reference in the live course and university data.
+const knownSubjectKeys = new Set(subjects.SUBJECTS.map((subject) => subject.key))
+const knownUniversityIds = new Set(UNIVERSITIES.map((institution) => institution.id))
+const courseIds = new Set()
+function validateGroup(group, label) {
+  check(Array.isArray(group) && group.length > 0, `${label} has a non-empty subject group`)
+  for (const key of group) {
+    check(knownSubjectKeys.has(key), `${label} uses known NSC subject key "${key}"`)
+  }
+}
+function validateRequirement(requirement, label) {
+  validateGroup(requirement.anyOf, label)
+  check(Number.isFinite(requirement.min) && requirement.min >= 0 && requirement.min <= 100, `${label} has a valid percentage threshold`)
+}
+for (const institution of UNIVERSITIES) {
+  for (const requirement of institution.generalRequirements ?? []) {
+    validateRequirement(requirement, `${institution.id} general requirement`)
+  }
+  if (institution.minimumSubjectsAtLevel?.anyOf) {
+    validateGroup(institution.minimumSubjectsAtLevel.anyOf, `${institution.id} minimum-subject rule`)
+  }
+}
+for (const item of COURSES) {
+  check(!courseIds.has(item.id), `course ID "${item.id}" is unique`)
+  courseIds.add(item.id)
+  check(knownUniversityIds.has(item.uni), `course "${item.id}" maps to a public university`)
+  for (const [index, requirement] of (item.requirements ?? []).entries()) {
+    validateRequirement(requirement, `${item.id} requirement ${index + 1}`)
+  }
+  for (const [index, requirement] of (item.oneOfRequirements ?? []).entries()) {
+    validateRequirement(requirement, `${item.id} alternative ${index + 1}`)
+  }
+  for (const [index, alternatives] of (item.alternativeRequirementGroups ?? []).entries()) {
+    for (const requirement of alternatives) validateRequirement(requirement, `${item.id} alternative group ${index + 1}`)
+  }
+  if (item.apsSubjectGroups) {
+    for (const [index, group] of item.apsSubjectGroups.entries()) validateGroup(group, `${item.id} APS basket ${index + 1}`)
+  }
+  if (item.minimumSubjectGroup) validateGroup(item.minimumSubjectGroup.anyOf, `${item.id} minimum-subject group`)
+  for (const [index, group] of (item.combinedSubjectPoints?.subjectGroups ?? []).entries()) {
+    validateGroup(group, `${item.id} combined AP group ${index + 1}`)
+  }
+}
+
+same(COURSES.length, 245, 'The selected programme catalogue contains 245 records')
 
 same(band7(0), 1, 'The NSC 1–7 band maps 0–29% to one point')
 same(band7(80), 7, 'The NSC 1–7 band maps 80–100% to seven points')
@@ -245,4 +298,4 @@ const diplomaPass = matricPassType(profile({
 }))
 same(diplomaPass.type, 'Diploma access', 'NSC Diploma endorsement recognises the three-subject 40% pattern')
 
-console.log(`Admissions logic checks passed: ${assertions} assertions across UFS, UNISA, UL, Rhodes, WSU and NSC pass-level matching.`)
+console.log(`Admissions logic checks passed: ${assertions} assertions, including subject-key validation across ${UNIVERSITIES.length} universities and ${COURSES.length} programmes.`)
