@@ -163,7 +163,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Umlazi, Durban',
     province: 'KwaZulu-Natal',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote: 'MUT’s official admissions page describes faculty aggregates based on the best five subjects and publishes an NSC points table up to 8 points per subject. However, the accessible table does not fully define marks below 40% or Life Orientation treatment, and faculty-specific requirements remain separate. The official general rules also require six recognised NSC 20-credit subjects for registration, which is not proof of the APS basket. The complete 2027 scoring and exclusion rules remain under verification, so Bokamoso does not calculate a guessed total.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.mut.ac.za',
