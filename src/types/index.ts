@@ -54,6 +54,8 @@ export interface Course {
   faculty: string
   /** Minimum APS in that university's own scale */
   minAps: number
+  /** Optional APS threshold differences for alternative subject routes (keyed by canonical subject). */
+  minApsBySubject?: Record<string, number>
   requirements: SubjectRequirement[]
   /** Extra distinct subjects required when a prospectus says 'one other subject' or gives a group total. */
   additionalSubjectRequirements?: { count: number; min?: number; minTotalPoints?: number; label: string }[]
@@ -94,6 +96,8 @@ export interface CourseMatch {
   gaps: string[]
   /** How many APS points short (in that uni's scale), 0 if met */
   apsShort: number
+  /** APS threshold applied after selecting a programme's subject route. */
+  apsRequired: number
 }
 
 export interface ChatMessage {
