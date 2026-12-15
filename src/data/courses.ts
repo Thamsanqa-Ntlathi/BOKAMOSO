@@ -1,5 +1,5 @@
 import type { Course } from '@/types'
-import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './subjects'
+import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY, SUBJECTS } from './subjects'
 
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
@@ -696,15 +696,96 @@ const ulLife = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life S
 const ulPureMaths = (min: number) => ({ anyOf: ['maths'], min, label: 'Mathematics' })
 const ulMathsAny = (min: number) => ({ anyOf: ['maths', 'maths-lit'], min, label: 'Mathematics or Mathematical Literacy' })
 const ulEnglish = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
+const ulAdditionalSubjects = SUBJECTS
+  .filter((s) => !['life-orientation', 'english-hl', 'english-fal', 'maths', 'physical-sciences', 'life-sciences'].includes(s.key))
+  .map((s) => s.key)
+const ulTwoAdditionalAt50 = {
+  anyOf: ulAdditionalSubjects,
+  count: 2,
+  min: 50,
+  label: 'Two additional academic subjects at 50% or higher',
+}
 
 COURSES.push(
+  {
+    id: 'ul-mbchb',
+    uni: 'ul',
+    name: 'MBChB (Medicine)',
+    faculty: 'Health Sciences — School of Medicine',
+    minAps: 27,
+    requirements: [ulEnglish(50), ulPureMaths(60), ulPhysical(60), ulLife(60)],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences'], ['life-sciences'], ulAdditionalSubjects, ulAdditionalSubjects],
+    minimumSubjectGroup: ulTwoAdditionalAt50,
+    careers: ['Medical doctor', 'Medical researcher', 'Clinical specialist (after further training)'],
+    note: 'The prospectus also requires two additional subjects at 50% or higher. Medicine has additional selection requirements; meeting the minimums does not guarantee a place.',
+  },
+  {
+    id: 'ul-bsc-medical-sciences',
+    uni: 'ul',
+    name: 'BSc (Medical Sciences)',
+    faculty: 'Health Sciences — School of Medicine',
+    minAps: 26,
+    requirements: [ulEnglish(50), ulPureMaths(50), ulPhysical(60), ulLife(60)],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences'], ['life-sciences'], ulAdditionalSubjects, ulAdditionalSubjects],
+    minimumSubjectGroup: ulTwoAdditionalAt50,
+    careers: ['Medical scientist', 'Biomedical laboratory researcher', 'Clinical research assistant'],
+    note: 'Two additional subjects at 50% or higher are required and contribute to the six-subject APS.',
+  },
+  {
+    id: 'ul-bsc-dietetics',
+    uni: 'ul',
+    name: 'BSc (Dietetics)',
+    faculty: 'Health Sciences — School of Health Care Sciences',
+    minAps: 26,
+    requirements: [ulEnglish(50), ulPureMaths(50), ulPhysical(60), ulLife(60)],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences'], ['life-sciences'], ulAdditionalSubjects, ulAdditionalSubjects],
+    minimumSubjectGroup: ulTwoAdditionalAt50,
+    careers: ['Dietitian', 'Community dietitian', 'Food-service manager'],
+    note: 'Two additional subjects at 50% or higher are required. Check the current selection process and available places.',
+  },
+  {
+    id: 'ul-boptom',
+    uni: 'ul',
+    name: 'BOptom (Optometry)',
+    faculty: 'Health Sciences — School of Health Care Sciences',
+    minAps: 27,
+    requirements: [ulEnglish(50), ulPureMaths(60), ulPhysical(60), ulLife(60)],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences'], ['life-sciences'], ulAdditionalSubjects, ulAdditionalSubjects],
+    minimumSubjectGroup: ulTwoAdditionalAt50,
+    careers: ['Optometrist', 'Vision-care practitioner', 'Ocular health researcher'],
+    note: 'Two additional subjects at 50% or higher are required. Competitive selection may apply.',
+  },
+  {
+    id: 'ul-bnurs',
+    uni: 'ul',
+    name: 'BNurs (Bachelor of Nursing)',
+    faculty: 'Health Sciences — School of Health Care Sciences',
+    minAps: 26,
+    requirements: [ulEnglish(50), ulPureMaths(50), ulPhysical(60), ulLife(60)],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences'], ['life-sciences'], ulAdditionalSubjects, ulAdditionalSubjects],
+    minimumSubjectGroup: ulTwoAdditionalAt50,
+    careers: ['Professional nurse', 'Midwife', 'Community health nurse'],
+    note: 'Two additional subjects at 50% or higher are required.',
+  },
+  {
+    id: 'ul-bpharm',
+    uni: 'ul',
+    name: 'BPharm (Pharmacy)',
+    faculty: 'Health Sciences — School of Health Care Sciences',
+    minAps: 27,
+    requirements: [ulEnglish(50), ulPureMaths(60), ulPhysical(60), ulLife(60)],
+    apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences'], ['life-sciences'], ulAdditionalSubjects, ulAdditionalSubjects],
+    minimumSubjectGroup: ulTwoAdditionalAt50,
+    careers: ['Pharmacist', 'Hospital pharmacist', 'Pharmaceutical researcher'],
+    note: 'Two additional subjects at 50% or higher are required.',
+  },
   {
     id: 'ul-bsc-mathematical',
     uni: 'ul',
     name: 'BSc (Mathematical Sciences stream)',
     faculty: 'Science & Agriculture — Mathematical and Computer Sciences',
     minAps: 24,
-    requirements: [ulEnglish(50), ulPureMaths(60), ulPhysical(50)],
+    requirements: [ulEnglish(50), ulPureMaths(60), ulPhysical(60)],
     apsSubjectGroups: [ENGLISH, ['maths'], ['physical-sciences']],
     careers: ['Systems analyst', 'Computer programmer', 'Network specialist', 'Mathematician', 'Financial analyst'],
     note: '2027 prospectus minimum. The faculty-required English, Mathematics and Physical Sciences results are included in the six-subject APS basket.',
@@ -911,9 +992,14 @@ COURSES.push(
     name: 'BDev (Planning and Management)',
     faculty: 'Management & Law — Economics and Management',
     minAps: 26,
-    requirements: [ulEnglish(50), ulMathsAny(40)],
+    requirements: [ulEnglish(50)],
+    oneOfRequirements: [
+      { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+      { anyOf: ['maths-lit'], min: 40, label: 'Mathematical Literacy' },
+    ],
     apsSubjectGroups: [ENGLISH, ['maths', 'maths-lit']],
     careers: ['Development planner', 'Environmental manager', 'Project coordinator'],
+    note: 'The 2027 prospectus gives separate alternatives: Mathematics at 60% or Mathematical Literacy at 40%.',
   },
   {
     id: 'ul-llb',
