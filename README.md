@@ -6,7 +6,7 @@ BOKAMOSO is a South African post-school planning tool. It helps learners explore
 
 - **26 public universities** are listed in the institution directory.
 - **50 public TVET colleges** are listed in the TVET directory.
-- **14 university admission-scoring methods** are enabled; **12 remain pending** while their current rules are verified. Pending methods deliberately do not generate guessed scores.
+- **15 university admission-scoring methods** are enabled; **11 remain pending** while their current rules are verified. Pending methods deliberately do not generate guessed scores.
 - **245 selected university programme records** are currently in the programme dataset. This is a selected dataset, not a complete catalogue of all qualifications.
 - Selected 2027 programme records include **48 University of Limpopo**, **61 University of the Free State**, **64 Walter Sisulu University**, and **2 UNISA** qualifications.
 - University programme requirements are modelled separately from institution-wide scores: required subjects, subject thresholds, alternative routes, NSC pass endorsements, and programme-specific score baskets are not treated as interchangeable.
