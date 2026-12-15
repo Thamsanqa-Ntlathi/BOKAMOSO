@@ -1929,7 +1929,7 @@ COURSES.push(
     name: 'BEd (Senior Phase & FET) — Geography and Life Sciences',
     faculty: 'Education',
     minAps: 30,
-    requirements: [eng(50), { anyOf: ['maths', 'maths-lit'], min: 40, label: 'Mathematics or Mathematical Literacy' }, { anyOf: ['geography'], min: 60, label: 'Geography' }, ufsLife(60)],
+    requirements: [eng(50), pureMaths(40), { anyOf: ['geography'], min: 60, label: 'Geography' }, ufsLife(60)],
     careers: ['Geography teacher', 'Life Sciences teacher'],
   },
   {
