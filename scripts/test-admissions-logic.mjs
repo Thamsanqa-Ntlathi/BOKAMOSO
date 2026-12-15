@@ -423,6 +423,16 @@ const cputMethod3MissingAccounting = computeAps(cput, profile({
 same(cputMethod3MissingAccounting.complete, false, 'CPUT Method 3 remains incomplete without Accounting')
 check(cputMethod3MissingAccounting.notes.some((note) => note.includes('Mathematics, Accounting, English')), 'CPUT Method 3 explains its compulsory weighted subject basket')
 
+const cputMethod3MissingMaths = computeAps(cput, profile({
+  'english-hl': 80,
+  accounting: 80,
+  'physical-sciences': 75,
+  'life-sciences': 70,
+  geography: 65,
+  'business-studies': 60,
+}), [], false, 'method3')
+same(cputMethod3MissingMaths.complete, false, 'CPUT Method 3 remains incomplete without Mathematics even when Accounting and other marks are high')
+
 const cputMethod1MissingMaths = computeAps(cput, profile({
   'english-hl': 80,
   'physical-sciences': 75,
