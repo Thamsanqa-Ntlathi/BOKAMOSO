@@ -127,7 +127,7 @@ No calculator score is fabricated for these institutions. Their entries remain `
 
 | Institution | Status / next verification target |
 |---|---|
-| Cape Peninsula University of Technology (CPUT) | Reconcile the current 2027 prospectus, programme-specific score baskets and any faculty differences. |
+| Cape Peninsula University of Technology (CPUT) | The official 2027 Undergraduate Prospectus is published. The official application page confirms APS requirements vary by programme/faculty and final offers depend on final Grade 12 results and available space. Transcribe the faculty-specific course minima and verify the common score basket before enabling a university-wide method. [Official 2027 prospectus and admissions page](https://cput.ac.za/study-at-cput/undergraduate/apply/step-1). |
 | Central University of Technology (CUT) | Verify complete 2027 subject conversion, counted-subject rules and programme-specific thresholds. |
 | Durban University of Technology (DUT) | Confirm the complete scoring algorithm from the 2027 prospectus/CAO programme entries. |
 | Mangosuthu University of Technology (MUT) | Official page shows faculty aggregates but the accessible scoring table is incomplete below 40% and does not fully resolve exclusions. |
@@ -135,7 +135,7 @@ No calculator score is fabricated for these institutions. Their entries remain `
 | University of Fort Hare (UFH) | Reviewed the 2027 Study Guide and current admissions page. Programme subject rules and the 26-point bachelor baseline are visible, but the exact current 2027 conversion (especially treatment of 90%+ and the 7-subject / capped-Life-Orientation basket) still needs reconciliation with the prior general prospectus before enabling a calculator. |
 | Sefako Makgatho Health Sciences University (SMU) | Faculty-specific subject baskets and selection differ; do not assume one universal best-six formula. |
 | Sol Plaatje University (SPU) | Current programme minimums are surfaced, but the common 2027 score conversion needs a complete official source. |
-| Tshwane University of Technology (TUT) | Programme-level thresholds and some Life Orientation exclusions are evident; audit the full 2027 band table and exceptions first. |
+| Tshwane University of Technology (TUT) | The official 2027 General Information for First Year Enrolment confirms the NSC 1–7 conversion table, a minimum of six subjects, exclusion of Life Orientation and level-1 subjects, and programme-specific requirements. It does not explicitly define the six-subject selection/basket rule (e.g. whether it is the best six), so do not enable a calculator by assuming the common best-six method. [Official 2027 enrolment guide (PDF)](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf). |
 | University of Mpumalanga (UMP) | Verify 2027 general score formula and faculty-specific programme rules. |
 
 | University of Zululand (UNIZULU) | Reconcile the 2026 faculty handbook with a current 2027 institution-wide source before enabling a calculator. |
