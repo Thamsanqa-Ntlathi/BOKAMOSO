@@ -32,6 +32,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Validate university and programme data
+        run: npm run check:admissions
+
       - name: Lint admissions and matching modules
         run: >-
           npx eslint
