@@ -149,7 +149,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Durban',
     province: 'KwaZulu-Natal',
     method: 'pending',
-    methodNote: "DUT’s 2027 faculty notices show different admission routes and subject rules, but no complete university-wide APS conversion and subject-counting formula has been verified. The Applied Sciences extension closed on 31 October 2026; the Engineering and Built Environment ECP notice lists 31 December 2026. The 15 source-linked programme leads are unscored research references, not eligibility decisions. Confirm the exact programme and CAO status directly with DUT.",
+    methodNote: "DUT's official 2027 FAQ gives 30 September 2026 as the general CAO closing date, but named faculty notices publish route-specific extensions: Applied Sciences to 31 October and new Engineering/Built Environment ECP routes to 31 December 2026. Current career leaflets show an NSC points table with an 8-point top band, but different programmes state different subject baskets and exclusions; no common counted-subject formula is verified. The 15 source-linked programme leads remain unscored research references, not eligibility decisions. Verify the exact programme and CAO status directly with DUT.",
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.dut.ac.za',

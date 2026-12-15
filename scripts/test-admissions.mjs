@@ -1447,6 +1447,10 @@ try {
   const dutCourses = COURSES.filter((course) => course.uni === 'dut')
   assert.equal(dut.method, 'pending',
     'DUT must stay pending until a complete university-wide APS and subject-counting method is verified')
+  assert.ok(dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('31 October') && dut.methodNote.includes('31 December'),
+    'DUT card must distinguish the general 2027 close date from the two named faculty extensions')
+  assert.ok(dut.methodNote.includes('8-point top band') && dut.methodNote.includes('subject baskets'),
+    'DUT card must explain why a points conversion table alone does not establish the general APS formula')
   assert.equal(dutCourses.length, 15,
     'DUT should expose the seven Applied Sciences and eight Engineering and Built Environment programme leads')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 3,

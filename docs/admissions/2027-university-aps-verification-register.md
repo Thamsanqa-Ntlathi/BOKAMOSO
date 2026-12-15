@@ -63,6 +63,32 @@ Source:
 
 ## Remaining seven institutions — evidence review
 
+### Durban University of Technology (DUT)
+**Status: pending — official 2027 programme routes and points bands have been located, but one university-wide counted-subject method has not been verified. Rechecked 15 December 2026.**
+
+The official DUT 2027 Application and Registration FAQ says undergraduate applications go through the Central Applications Office (CAO) and gives **30 September 2026** as the general 2027 closing date. It says some programmes have earlier closing dates and directs applicants to the official Study Opportunities and Career Leaflets pages to check compulsory subjects and points. The FAQ does not publish a common APS subject-counting formula.
+
+Two named official faculty notices publish later, route-specific dates:
+- **Faculty of Applied Sciences:** the official extension flyer gives **31 October 2026** and lists seven programmes. Three publish 28 points; four state subject levels without a numeric points total. The extension date has passed.
+- **Faculty of Engineering and the Built Environment:** the official “New Programmes for 2027 Entry” flyer gives **31 December 2026** for eight ECP routes. It publishes NSC Degree entry and named subject levels, but no numeric APS total. This date remains future on 15 December 2026 and applies only to those eight routes.
+
+The current Career Leaflets index links programme-specific documents. The inspected Analytical Chemistry and Food Science and Technology leaflets use an NSC points table with 90–100%=8, 80–89%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and 20–29%=1. The table alone does not define the number or categories of subjects counted for every DUT qualification:
+- **Diploma in Analytical Chemistry:** NSC Diploma entry, English Level 4, Mathematics Level 4, Physical Sciences Level 3 and two further recognised 20-credit subjects at Level 3; no numeric APS total is stated in the leaflet.
+- **Bachelor of Applied Science in Food Science and Technology:** 28 points excluding Life Orientation, English/Mathematics/Physical Sciences/Life Sciences Level 4, and one additional recognised 20-credit subject at Level 4.
+
+The 2027 faculty flyers and career leaflets should be treated as programme-specific evidence. A common points conversion does not establish a universal subject-counting or Life Orientation rule.
+
+**Implementation decision:** retain DUT as `pending`, maximum 0. Keep all 15 programme leads review / not assessed; preserve the three 28-point Applied Sciences minima and the twelve descriptive NSC-entry routes without inventing scores. Retain route-specific deadlines without applying them to all DUT programmes. Do not implement the leaflet points table as a university-wide calculator until DUT confirms subject count, subject categories, Life Orientation handling and faculty/programme selection rules.
+
+Official sources (checked 15 December 2026):
+- 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
+- 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
+- 2027 Faculty of Applied Sciences extension flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
+- 2027 Faculty of Engineering and the Built Environment ECP flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
+- Career Leaflets index: https://www.dut.ac.za/student_services/career_leaflets/
+- Analytical Chemistry leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Chemistry.pdf
+- Food Science and Technology leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Food%20Tech.pdf
+
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — rechecked against the current official general admissions and application pages on 15 December 2026; important calculator inputs remain unspecified.**
 
