@@ -100,6 +100,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
               ))}
             </ul>
           )}
+          <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
+            APS used for this programme check: {match.aps.total} / {match.aps.max}
+          </p>
           {match.course.note && (
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
