@@ -187,11 +187,11 @@ export function TvetSection() {
                   </p>
                   {offering.statusNote && (
                     <div role="note" className="mt-2 rounded-lg border p-3 text-xs leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}>
-                      <p className="font-semibold">Qualification transition note</p>
+                      <p className="font-semibold">Important programme note</p>
                       <p className="mt-1">{offering.statusNote}</p>
                       {offering.statusSourceUrl && (
                         <a href={offering.statusSourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
-                          Official transition schedule ↗
+                          Official supporting source ↗
                         </a>
                       )}
                     </div>
@@ -203,7 +203,7 @@ export function TvetSection() {
               ))}
             </div>
             <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-              These are entries transcribed from college programme pages, checked 14 December 2026. They are not confirmation of a current intake or a particular campus opening.
+              The source-check date is recorded on each listing. These entries are not confirmation of a current intake or a particular campus opening.
             </p>
           </div>
         )}
@@ -298,11 +298,11 @@ export function TvetSection() {
                               </p>
                               {offering.statusNote && (
                                 <div role="note" className="mt-2 rounded-lg border p-3 leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}>
-                                  <p className="font-semibold">Qualification transition note</p>
+                                  <p className="font-semibold">Important programme note</p>
                                   <p className="mt-1">{offering.statusNote}</p>
                                   {offering.statusSourceUrl && (
                                     <a href={offering.statusSourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
-                                      Official transition schedule ↗
+                                      Official supporting source ↗
                                     </a>
                                   )}
                                 </div>

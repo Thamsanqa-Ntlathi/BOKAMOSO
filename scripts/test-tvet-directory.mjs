@@ -106,12 +106,19 @@ try {
     ['City Campus', 'City Campus', 'City Campus', 'Crawford Campus', 'Crawford Campus', 'Pinelands Campus', 'Pinelands Campus'].sort(),
     'College of Cape Town must preserve the published delivery-site allocation for all seven NC(V) routes',
   )
+  const cctPrimaryHealth = cct.find((offering) => offering.programme === 'Primary Health')
+  assert.ok(cctPrimaryHealth?.statusNote?.includes('not a professional nursing qualification') &&
+    cctPrimaryHealth.statusSourceUrl === 'https://cct.edu.za/qualifications/vocational-studies/115-ncv-primary-health-l2-4',
+    'CCT Primary Health must clearly state that the NC(V) route is not a professional nursing qualification and link the official caution')
   assert.ok(cct.some((offering) => offering.programme === 'Programming and Robotics' && offering.campus === 'Pinelands Campus'),
     'College of Cape Town Programming and Robotics must remain distinct and mapped to Pinelands')
   assert.ok(searchCollegeOfferings('primary health', 'Western Cape')
     .some((offering) => offering.college === 'College of Cape Town'),
     'College of Cape Town Primary Health must be discoverable in Western Cape search')
-  assert.equal(searchCollegeOfferings('primary health', 'Gauteng').length, 0,
+  const gautengPrimaryHealth = searchCollegeOfferings('primary health', 'Gauteng')
+  assert.ok(gautengPrimaryHealth.some((offering) => offering.college === 'South West Gauteng TVET College'),
+    'The existing Gauteng Primary Health offering must remain discoverable')
+  assert.ok(gautengPrimaryHealth.every((offering) => offering.college !== 'College of Cape Town'),
     'College of Cape Town results must not leak outside the selected province')
 
   const letaba = offeringsForCollege('Letaba TVET College')

@@ -19,6 +19,8 @@ The official [Vocational Studies page](https://cct.edu.za/qualifications/vocatio
 
 The programme index describes the NC(V) route as three years and full time; programme details confirm the route-specific campus and level range. Delivery sites are not interchangeable: the catalogue preserves City, Crawford and Pinelands separately.
 
+**Primary Health scope warning:** the official [Primary Health programme page](https://cct.edu.za/qualifications/vocational-studies/115-ncv-primary-health-l2-4) explicitly says this NC(V) is not a professional nursing qualification and does not by itself authorise a graduate to practise as a registered nurse or other regulated professional. The app surfaces that warning on the Primary Health listing; learners must check separate study and professional-registration requirements.
+
 ## Report 191 transition — separate from the NC(V) listings
 
 The college's [homepage](https://www.cct.edu.za/) states that Report 191 qualifications are phasing out and links to transition information. The [qualification guidance page](https://www.cct.edu.za/qualifications) distinguishes Report 191 as a legacy route. A college news item dated 1 September 2026 addresses students already enrolled in Report 191, including the warning not to assume that their qualifications become invalid or that they must immediately change programmes.
