@@ -42,6 +42,15 @@ The notice says applicants must still satisfy subject-selection requirements and
 
 Source: [CAO — Entry Requirement Changes for 2027 Entry, 3 December 2026](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2003.12.2026.pdf), UNIZULU row for ZU-M-ILZ.
 
+
+## Additional cross-faculty scoring discrepancy — Science faculty
+
+A current official Faculty of Science, Agriculture and Engineering undergraduate-studies page describes the faculty's NSC calculation as the **six best subjects excluding Life Orientation**, with the standard seven-point NSC-level conversion: level 7 = 7 points, level 6 = 6, continuing down to level 1 = 1. This is not the same conversion published in the 2026 Faculty of Education handbook, which uses an eight-point percentage scale (90–100%=8; 80–89%=7; 70–79%=6; 60–69%=5; 50–59%=4; 40–49%=3; 30–39%=2; 0–29%=1), although both use six relevant subjects and exclude LO.
+
+**Implementation consequence:** do not infer that the Science faculty's seven-point conversion is the institution-wide rule, and do not use the Education faculty's eight-point conversion outside Education. The faculty-specific score conversion is a material conflict requiring clarification from UNIZULU before an institution-wide calculator can be enabled.
+
+Source: [Official UNIZULU Faculty of Science, Agriculture and Engineering — Undergraduate Studies](https://www.science.unizulu.ac.za/undergraduate-studies/).
+
 ## Implementation decisions
 
 1. Preserve the **26-point** values as CAO-published programme thresholds, not as proof of UNIZULU's institution-wide scoring conversion.
