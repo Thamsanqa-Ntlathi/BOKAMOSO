@@ -310,7 +310,19 @@ const univenIncomplete = computeAps(univen, profile({
   accounting: 50,
   'life-orientation': 100,
 }))
-same(univenIncomplete.complete, false, 'UNIVEN score stays incomplete with fewer than seven eligible subjects')
+same(univenIncomplete.complete, false, 'UNIVEN score stays incomplete with fewer than seven NSC results')
+const univenWithSub40 = computeAps(univen, profile({
+  'english-hl': 65,
+  maths: 95,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 60,
+  accounting: 50,
+  'business-studies': 39,
+  'life-orientation': 100,
+}))
+same(univenWithSub40.complete, true, 'UNIVEN can complete the seven-result APS when one entered subject is below 40%')
+same(univenWithSub40.counted.length, 6, 'UNIVEN excludes the sub-40 result without treating it as a missing result')
 
 const rhodes = university('ru', 'rhodes', 60)
 const rhodesResult = computeAps(rhodes, profile({
