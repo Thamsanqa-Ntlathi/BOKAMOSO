@@ -1,6 +1,11 @@
 import type { ApsResult, LearnerProfile, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
+/** Number of decimal places needed to display an institution's official score. */
+export function apsDisplayDecimals(method: University['method']): number {
+  return method === 'maties' || method === 'rhodes' || method === 'univen' ? 1 : 0
+}
+
 type Mark = { subject: string; mark: number }
 
 const validMarks = (profile: LearnerProfile): Mark[] => {
