@@ -2056,7 +2056,6 @@ COURSES.push(
 )
 
 
-const unisa2027Base = 'https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications'
 const unisaDiplomaManualCheck = [
   'The qualification requires an NSC Diploma endorsement or an approved alternative such as N4, NC(V) or a relevant Higher Certificate. Bokamoso checks the recorded NSC APS and subject marks, but cannot verify those statutory endorsements or alternative certificates.',
   'English is used as the proxy for Unisa’s language of teaching and learning. Confirm the language requirement against the official qualification page and the applicant’s intended route.',
