@@ -333,6 +333,7 @@ const EEC_SOURCE_CHECK_DATE = '2026-12-15'
 const CJC_SOURCE_CHECK_DATE = '2026-12-15'
 const CCT_SOURCE_CHECK_DATE = '2026-12-15'
 const FALSE_BAY_SOURCE_CHECK_DATE = '2026-12-15'
+const NORTHLINK_SOURCE_CHECK_DATE = '2026-12-15'
 
 const collegeOffering = (
   id: string,
@@ -671,6 +672,14 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("falsebay-ncv-ict", "False Bay TVET College", "Information Technology and Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://falsebaycollege.co.za/ict/ncv-information-technology-and-computer-science-level-2-4/", "Fish Hoek Campus", "False Bay's published Full-Time page says the next NC(V) intake opens in August 2027 for January 2028. This is a general college timetable, not confirmation that this particular programme or campus has places; confirm the current programme and campus before applying.", "https://falsebaycollege.co.za/study-here/modes-of-study/full-time/", FALSE_BAY_SOURCE_CHECK_DATE),
   collegeOffering("falsebay-ncv-programming-robotics", "False Bay TVET College", "Programming and Robotics", "NC(V)", "NC(V) Levels 2–4", "https://falsebaycollege.co.za/ict/ncv-programming-and-robotics-nqf-level-2-4/", "Fish Hoek Campus", "False Bay's published Full-Time page says the next NC(V) intake opens in August 2027 for January 2028. This is a general college timetable, not confirmation that this particular programme or campus has places; confirm the current programme and campus before applying.", "https://falsebaycollege.co.za/study-here/modes-of-study/full-time/", FALSE_BAY_SOURCE_CHECK_DATE),
   collegeOffering("falsebay-ncv-safety-society", "False Bay TVET College", "Safety in Society", "NC(V)", "NC(V) Levels 2–4", "https://falsebaycollege.co.za/ncv-safety-in-society-nqf-level-2-4/", "Westlake Campus", "False Bay's published Full-Time page says the next NC(V) intake opens in August 2027 for January 2028. This is a general college timetable, not confirmation that this particular programme or campus has places; confirm the current programme and campus before applying.", "https://falsebaycollege.co.za/study-here/modes-of-study/full-time/", FALSE_BAY_SOURCE_CHECK_DATE),
+
+  // Northlink College: current college-owned NC(V) index and linked course pages, checked 15 Dec 2026.
+  collegeOffering("northlink-ncv-civil-construction", "Northlink College", "Civil Engineering and Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/civil-engineering-and-building-construction-level-2-4-national-certficate/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
+  collegeOffering("northlink-ncv-tourism", "Northlink College", "Tourism", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/tourism-level-2-4/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
+  collegeOffering("northlink-ncv-safety-society", "Northlink College", "Safety in Society", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/safety-in-society-level-2-4/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
+  collegeOffering("northlink-ncv-primary-health", "Northlink College", "Primary Health", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/primary-health-level-2-4/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
+  collegeOffering("northlink-ncv-hospitality", "Northlink College", "Hospitality", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/hospitality-level-2-4/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
+  collegeOffering("northlink-ncv-engineering-related-design", "Northlink College", "Engineering & Related Design", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/engineering-related-design-level-2-4-wingfield/", "Wingfield Campus", undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
 ]
 
 function canonicalCollegeName(collegeName: string): string {
