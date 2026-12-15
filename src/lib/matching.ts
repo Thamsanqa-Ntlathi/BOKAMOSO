@@ -14,7 +14,7 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile, course.apsSubjectGroups ?? [])
+  const result = aps ?? computeAps(uni, profile, course.apsSubjectGroups ?? [], Boolean(course.includeLifeOrientationInAps))
   const gaps: string[] = []
 
   // A score based on fewer subjects than the institution requires is only provisional.
@@ -74,6 +74,22 @@ export function evaluateCourse(
     }
   }
 
+  // Some programmes publish a minimum number of 20-credit subjects at a set NSC level.
+  if (course.minimumSubjectsAtLevel) {
+    const rule = course.minimumSubjectsAtLevel
+    const eligible = profile.subjects.filter((subject) =>
+      typeof subject.mark === 'number' &&
+      subject.mark >= rule.min &&
+      subject.subject !== 'life-orientation' &&
+      !subject.subject.startsWith('ap-')
+    )
+    const count = new Set(eligible.map((subject) => subject.subject)).size
+    if (count < rule.count) {
+      missedSubjects += 1
+      gaps.push(`${rule.label}: ${count} of ${rule.count} subjects meet the threshold`)
+    }
+  }
+
   // A programme may accept one of several subject/threshold combinations.
   if (course.oneOfRequirements?.length) {
     const met = course.oneOfRequirements.some((req) => {
@@ -112,15 +128,17 @@ export function evaluateCourse(
 
   // NSC degree-endorsed qualifications need a bachelor certificate pass,
   // not just enough institutional APS/AP points.
-  if (course.requiredNscPassLevel === 'bachelor') {
+  if (course.requiredNscPassLevel) {
     const pass = matricPassType(profile)
-    const endorsed = profile.grade !== '11' && pass.type === "Bachelor's Degree access"
+    const bachelorEndorsed = pass.type === "Bachelor's Degree access"
+    const diplomaEndorsed = bachelorEndorsed || pass.type === 'Diploma access'
+    const endorsed = profile.grade !== '11' && (course.requiredNscPassLevel === 'bachelor' ? bachelorEndorsed : diplomaEndorsed)
     if (!endorsed) {
       missedSubjects += 1
       gaps.push(
         profile.grade === '11'
           ? 'Grade 11 marks are provisional; a final NSC Bachelor pass endorsement must be confirmed in Grade 12.'
-          : `NSC Bachelor pass endorsement not established: ${pass.type}. ${pass.detail}`
+          : `NSC ${course.requiredNscPassLevel === 'bachelor' ? 'Bachelor' : 'Diploma'} pass endorsement not established: ${pass.type}. ${pass.detail}`
       )
     }
   }
@@ -128,10 +146,22 @@ export function evaluateCourse(
   // Some programmes require a combined AP threshold across named subjects.
   if (course.combinedSubjectPoints) {
     const rule = course.combinedSubjectPoints
-    const selected = rule.subjectGroups.map((group) => bestIn(profile, group))
+    const usedSubjects = new Set<string>()
+    const selected = rule.subjectGroups.map((group) => {
+      const subject = profile.subjects
+        .filter((entry) =>
+          group.includes(entry.subject) &&
+          !usedSubjects.has(entry.subject) &&
+          typeof entry.mark === 'number' &&
+          entry.mark >= 0
+        )
+        .sort((a, b) => Number(b.mark) - Number(a.mark))[0]
+      if (subject) usedSubjects.add(subject.subject)
+      return subject
+    })
     const missing = selected.some((subject) => !subject)
     const total = selected.reduce((sum, subject) => {
-      if (!subject) return sum
+      if (!subject || typeof subject.mark !== 'number') return sum
       return sum + (subject.mark >= 30 ? band8(subject.mark) : 0)
     }, 0)
     if (missing || total < rule.minTotalPoints) {
