@@ -29,6 +29,7 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'geography', label: 'Geography' },
   { key: 'history', label: 'History' },
   { key: 'tourism', label: 'Tourism' },
+  { key: 'hospitality', label: 'Hospitality Studies' },
   { key: 'cat', label: 'Computer Applications Technology' },
   { key: 'it', label: 'Information Technology' },
   { key: 'egd', label: 'Engineering Graphics & Design' },
