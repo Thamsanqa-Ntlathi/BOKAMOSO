@@ -116,6 +116,8 @@ function course(uni, overrides = {}) {
 // Validate every subject reference in the live course and university data.
 const knownSubjectKeys = new Set(subjects.SUBJECTS.map((subject) => subject.key))
 const knownUniversityIds = new Set(UNIVERSITIES.map((institution) => institution.id))
+const smuInstitution = UNIVERSITIES.find((institution) => institution.id === 'smu')
+check(smuInstitution?.methodNote.includes('current APS or selection formula has not yet been verified'), 'SMU keeps its own pending-method explanation')
 const tutInstitution = UNIVERSITIES.find((institution) => institution.id === 'tut')
 same(tutInstitution?.method, 'pending', 'TUT remains unscored until its programme-specific APS rules are reconciled')
 check(tutInstitution?.methodNote.includes('programme-specific weighting of required and critical subjects'), 'TUT pending card explains its official programme-specific scoring policy')
