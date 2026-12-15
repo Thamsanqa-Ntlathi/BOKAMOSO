@@ -728,6 +728,25 @@ const dutIncomplete = computeAps(dut, profile({
 }))
 same(dutIncomplete.complete, false, 'DUT does not label fewer than six eligible subjects as a complete APS')
 
+const scorelessDutCourse = course(dut, {
+  id: 'dut-scoreless-selection-test',
+  minAps: undefined,
+  selectionNote: 'DUT does not publish a numeric APS threshold for this test route; selection is based on the stated subject rules and ranking.',
+  requirements: [{ anyOf: subjects.ENGLISH, min: 40, label: 'English' }],
+})
+const scorelessDutMatch = evaluateCourse(scorelessDutCourse, dut, profile({
+  'english-fal': 65,
+  maths: 60,
+  'physical-sciences': 70,
+  'life-sciences': 75,
+  geography: 55,
+  accounting: 50,
+  'life-orientation': 100,
+}))
+same(scorelessDutMatch.status, 'qualify', 'A scoreless programme can pass its published subject gates when the institutional score is complete')
+same(scorelessDutMatch.apsShort, 0, 'A programme without a published numeric threshold has no invented APS gap')
+check(!scorelessDutMatch.gaps.some((gap) => gap.includes('undefined needed')), 'Scoreless programme matching never prints an undefined threshold')
+
 const ufh = UNIVERSITIES.find((institution) => institution.id === 'ufh')
 check(Boolean(ufh), 'UFH remains present in the 26-university directory')
 same(ufh.method, 'pending', 'UFH score conversion remains pending until a common 2027 formula is verified')

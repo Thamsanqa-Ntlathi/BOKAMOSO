@@ -26,8 +26,10 @@ export function evaluateCourse(
   }
 
   // APS gap
-  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
-  if (apsShort > 0) {
+  const apsShort = course.minAps === undefined
+    ? 0
+    : Math.max(0, Math.ceil(course.minAps - result.total))
+  if (course.minAps !== undefined && apsShort > 0) {
     gaps.push(`${uni.short} ${uni.scoreLabel ?? 'APS'} ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
@@ -238,7 +240,7 @@ export function allMatches(profile: LearnerProfile, unis: University[]): CourseM
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return out
     .filter((m) => m.status !== 'miss')
-    .sort((a, b) => order[a.status] - order[b.status] || a.course.minAps - b.course.minAps)
+    .sort((a, b) => order[a.status] - order[b.status] || (a.course.minAps ?? Number.POSITIVE_INFINITY) - (b.course.minAps ?? Number.POSITIVE_INFINITY))
 }
 
 /** Courses in the same career family with lower bars — used for alternatives */
@@ -270,6 +272,6 @@ export function findAlternatives(
   return pool
     .filter((m) => keys.some((k) => m.course.name.toLowerCase().includes(k)))
     .filter((m) => m.status !== 'miss')
-    .sort((a, b) => a.course.minAps - b.course.minAps)
+    .sort((a, b) => (a.course.minAps ?? Number.POSITIVE_INFINITY) - (b.course.minAps ?? Number.POSITIVE_INFINITY))
     .slice(0, limit)
 }

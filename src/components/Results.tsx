@@ -59,6 +59,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
+  const statusLabel = match.course.minAps === undefined && match.status === 'qualify'
+    ? 'Published subject requirements met'
+    : st.label
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
@@ -73,11 +76,11 @@ function MatchCard({ match }: { match: CourseMatch }) {
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-display text-lg leading-snug font-semibold">{match.course.name}</h4>
             <span className="rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>
-              {st.label}
+              {statusLabel}
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · {match.aps.complete ? 'your' : 'partial'} {uni.scoreLabel ?? 'APS'} {match.aps.total} {match.course.apsScaleLabel ?? uni.scaleLabel} · minimum {match.course.minAps}
+            {match.course.faculty} · {match.aps.complete ? 'your' : 'partial'} {uni.scoreLabel ?? 'APS'} {match.aps.total} {match.course.apsScaleLabel ?? uni.scaleLabel} · {match.course.minAps === undefined ? 'no numeric minimum published' : `minimum ${match.course.minAps}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (

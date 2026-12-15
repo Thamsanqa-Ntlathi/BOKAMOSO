@@ -36,10 +36,17 @@ assert(courseIdsDuplicates.length === 0, `duplicate course IDs: ${courseIdsDupli
 const courseCounts = new Map()
 for (const course of courseBlocks) {
   const institution = course.body.match(/\buni: '([^']+)'/)?.[1]
-  const minimum = Number(course.body.match(/\bminAps: (\d+)/)?.[1])
+  const minimumText = course.body.match(/\bminAps: (\d+)/)?.[1]
+  const hasPublishedMinimum = minimumText !== undefined
+  const minimum = hasPublishedMinimum ? Number(minimumText) : undefined
   assert(Boolean(institution), `${course.id} has no university ID`)
   assert(universityIds.has(institution), `${course.id} refers to unknown university ${institution}`)
-  assert(Number.isInteger(minimum) && minimum > 0, `${course.id} has invalid minimum APS/AP`)
+  if (hasPublishedMinimum) {
+    assert(Number.isInteger(minimum) && minimum > 0, `${course.id} has invalid minimum APS/AP`)
+  } else {
+    assert(/selectionNote: '[^']+'/.test(course.body), `${course.id} has no numeric minimum and must explain the published selection basis`)
+    assert(/sourceUrl: 'https?:\/\//.test(course.body), `${course.id} has no numeric minimum and must link to an official source`)
+  }
   if (institution) courseCounts.set(institution, (courseCounts.get(institution) ?? 0) + 1)
 }
 

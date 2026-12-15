@@ -55,8 +55,10 @@ export interface Course {
   uni: string
   name: string
   faculty: string
-  /** Minimum APS in that university's own scale */
-  minAps: number
+  /** Published minimum APS/AP in that university's own scale; absent when the institution does not publish a numeric score threshold. */
+  minAps?: number
+  /** Required explanation when a programme has no published numeric score threshold. */
+  selectionNote?: string
   requirements: SubjectRequirement[]
   /** Required subject groups that must be included in the six-subject score for this programme. */
   apsSubjectGroups?: string[][]

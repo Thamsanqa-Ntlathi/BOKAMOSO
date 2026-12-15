@@ -46,7 +46,10 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
     const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    const scoreText = m.course.minAps === undefined
+      ? 'no numeric score minimum published; subject requirements shown'
+      : `${uni.scoreLabel ?? 'APS'} ${m.course.minAps} ${uni.scaleLabel}`
+    return `${flag} ${m.course.name} — ${uni.short} (${scoreText})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
