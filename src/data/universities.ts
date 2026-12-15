@@ -162,7 +162,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Umlazi, Durban',
     province: 'KwaZulu-Natal',
     method: 'pending',
-    methodNote: "MUT’s current general page says faculty aggregates use the best five subjects, but its NSC points table starts at 40% and does not state a general Life Orientation rule. Faculty pages use different subject baskets, including a best-six, Life Orientation-excluded ICT route. The incomplete general rules are not used to calculate a score.",
+    methodNote: "MUT’s current general page says faculty aggregates use the best five subjects, but its NSC points table starts at 40% and does not state a general Life Orientation rule. The official 2027 CAO Handbook adds programme-level point minima and subject rules, including a single programme-specific LO exclusion for Office Management & Technology; these do not resolve the institution-wide formula. The faculty-specific ICT best-six route also differs from the general best-five statement. MUT remains unscored.",
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.mut.ac.za',

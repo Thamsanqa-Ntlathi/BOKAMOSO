@@ -1346,6 +1346,47 @@ try {
     'SMU MBChB ECP must not be presented with an inferred entry threshold that the current admissions page does not publish')
 
 
+
+  const mut = UNIVERSITY_MAP.mut
+  const mutCourses = COURSES.filter((course) => course.uni === 'mut')
+  assert.equal(mut.method, 'pending',
+    'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
+  assert.equal(mutCourses.length, 16,
+    'MUT should expose 16 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
+  assert.ok(mutCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.admissionReview),
+  ), 'Every MUT 2027 route must carry an official CAO source, programme code, source year and pending-method review warning')
+  assert.deepEqual(
+    Object.fromEntries(mutCourses.filter((course) => course.minAps > 0).map((course) => [course.programmeCode, course.minAps])),
+    {
+      'MN-M-DOT': 25,
+      'MN-M-DPN': 25,
+      'MN-M-DP5': 25,
+      'MN-M-DCP': 25,
+      'MN-M-DC4': 25,
+      'MN-M-DCX': 22,
+      'MN-M-DCN': 28,
+      'MN-M-BNT': 34,
+    },
+    'MUT numeric programme minima must match the explicit 2027 CAO Handbook values only'
+  )
+  assert.ok(mutCourses.filter((course) => course.minAps === 0).every((course) =>
+    Boolean(course.thresholdDescription?.includes('no numeric points total')) &&
+    course.admissionReview,
+  ), 'MUT routes with no numeric CAO points total must keep descriptive thresholds rather than invented scores')
+  assert.equal(COURSES.find((course) => course.id === 'mut-diploma-mechanical-engineering')?.requirements.some((requirement) =>
+    requirement.anyOf.includes('mechanical-tech'),
+  ), false, 'MUT Mechanical Technology Level 4 is recommended in the source and must not be enforced as compulsory')
+  assert.equal(COURSES.find((course) => course.id === 'mut-diploma-office-management-technology')?.requirements.some((requirement) =>
+    requirement.anyOf.includes('life-orientation'),
+  ), false, 'MUT Office Management’s course-specific LO exclusion must not be converted into a university-wide score formula')
+  assert.ok(COURSES.find((course) => course.id === 'mut-diploma-agriculture-animal-production')?.requirements.some((requirement) =>
+    requirement.minimumBySubject?.['maths-lit'] === 50,
+  ), 'MUT Agriculture must preserve the higher Mathematical Literacy Level 4 threshold separately from Mathematics/Technical Mathematics Level 3')
+
   const vut = UNIVERSITY_MAP.vut
   const vutCourses = COURSES.filter((course) => course.uni === 'vut')
   assert.equal(vut.method, 'pending',

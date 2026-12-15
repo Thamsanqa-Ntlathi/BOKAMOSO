@@ -116,6 +116,10 @@ Sources (official MUT pages; rechecked 15 December 2026, with source year stated
 - Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
 - Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
 
+**New programme coverage from the official CAO Handbook Entry 2027:** 16 MUT NSC-facing route records are now included in the programme registry. Eight routes have explicit CAO points minima (22–34); eight engineering routes publish subject-level entry requirements without a numeric point total. The source includes the programme-specific Office Management & Technology note excluding LO and achievement levels 1 and 2 from selection, but that note is not a general MUT scoring rule. All routes remain review-only because the general points conversion is still incomplete and faculty-specific subject baskets are not interchangeable.
+
+Official 2027 programme source: https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+
 ### University of Fort Hare (UFH)
 **Status: pending — the official 2027 guide and live admissions calculator clarify programme requirements and score inputs, but do not publish one consistent 2027 conversion rule. Rechecked 15 December 2026.**
 
