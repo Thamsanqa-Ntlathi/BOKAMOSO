@@ -107,7 +107,27 @@ Official sources:
 - [Rhodes University — Undergraduate Information Booklet 2026](https://www.ru.ac.za/media/rhodesuniversity/content/facultyofcommerce/documents/Undergraduate_information_booklet_2026.pdf)
 - [Rhodes University — Student Admissions Policy 2024](https://www.ru.ac.za/media/rhodesuniversity/content/institutionalplanning/documents/Student_Admissions_Policy___Approved__2024.pdf)
 
-### University of Venda (UNIVEN)
+### Nelson Mandela University (NMU)
+
+**2027 method status: enabled as Applicant Score (AS), not APS.**
+
+- The official 2027 Undergraduate Programmes Z-card describes a six-subject percentage total, excluding Life Orientation.
+- The three fundamental subjects must be represented: Home Language, First Additional Language, and one of Mathematics, Mathematical Literacy or Technical Mathematics.
+- For applicants with seven NSC subjects, the six 20-credit subjects are added directly (maximum 600).
+- For applicants with eight or more NSC subjects, the three fundamental subjects and programme-required subjects are prioritised, then the next-highest eligible results are selected up to six.
+- Applicants from quintile 1–3 schools with at least 50% in Life Orientation receive 7 additional points. The calculator asks for the school quintile and does not award the bonus when it is unknown.
+- Programme minimum AS and subject thresholds remain separate from the score calculation. A qualifying score is not a guarantee of admission.
+
+Official evidence:
+- 2027 Undergraduate Programmes Z-card: https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment
+- Official undergraduate guide (method explanation and worked examples): https://publications.mandela.ac.za/publications/media/Store/documents/Prospective%20students/2026-MandelaUni-Undergraduate-Guide.pdf
+
+Implementation notes:
+- Score is the sum of actual percentages, not converted bands.
+- The quintile input is optional globally and is only used where a verified institution rule requires it.
+- If the quintile is not supplied, the base score is shown but the NMU result is marked provisional.
+
+## University of Venda (UNIVEN)
 
 **Status: 2027 university-wide APS formula verified and implemented; programme catalogue still pending.**
 
