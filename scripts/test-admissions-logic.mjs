@@ -366,6 +366,33 @@ same(pendingResult.complete, false, 'An unverified university method must remain
 check(pendingResult.notes.some((note) => note.includes('has not yet been verified')), 'Pending method explains why no score is displayed')
 
 
+
+const cput = university('cput', 'cput', 80)
+const cputMarks = profile({
+  'english-hl': 50,
+  maths: 50,
+  'physical-sciences': 50,
+  accounting: 50,
+  'life-sciences': 50,
+  geography: 50,
+  'life-orientation': 100,
+})
+const cputMethod1 = computeAps(cput, cputMarks, [['maths'], ['physical-sciences']], false, 'method1')
+same(cputMethod1.total, 30, 'CPUT Method 1 adds six eligible subject percentages and divides by ten')
+same(cputMethod1.max, 60, 'CPUT Method 1 uses a 60-point maximum')
+same(cputMethod1.complete, true, 'CPUT Method 1 is complete with six subjects and required subjects')
+check(!cputMethod1.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1')
+const cputMethod2 = computeAps(cput, cputMarks, [], false, 'method2')
+same(cputMethod2.total, 30, 'CPUT Method 2 doubles Mathematics and Physical Sciences')
+same(cputMethod2.max, 60, 'CPUT Method 2 uses a 60-point maximum')
+same(cputMethod2.counted.length, 4, 'CPUT Method 2 counts Mathematics, Physical Sciences, English and one further subject')
+const cputMethod3 = computeAps(cput, cputMarks, [], false, 'method3')
+same(cputMethod3.total, 40, 'CPUT Method 3 doubles Mathematics and Accounting')
+same(cputMethod3.max, 80, 'CPUT Method 3 uses an 80-point maximum')
+same(cputMethod3.counted.length, 6, 'CPUT Method 3 counts six subjects')
+const cputMethod2Missing = computeAps(cput, profile({ 'english-hl': 70, maths: 60, 'life-sciences': 65, geography: 55 }), [], false, 'method2')
+same(cputMethod2Missing.complete, false, 'CPUT Method 2 remains incomplete without Physical Sciences')
+
 const unisa = university('unisa', 'unisa', 42)
 const unisaResult = computeAps(unisa, profile({
   'english-hl': 95,
