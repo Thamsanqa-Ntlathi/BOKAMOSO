@@ -660,6 +660,36 @@ same(wsuFoundation.total, 41, 'WSU Foundation Phase exception adds Life Orientat
 same(wsuFoundation.max, 56, 'WSU Foundation Phase exception uses a 56-point maximum')
 same(wsuFoundation.complete, true, 'WSU Foundation Phase exception requires and accepts the LO mark')
 
+const ufh = UNIVERSITIES.find((institution) => institution.id === 'ufh')
+check(Boolean(ufh), 'UFH remains present in the 26-university directory')
+same(ufh.method, 'pending', 'UFH score conversion remains pending until a common 2027 formula is verified')
+const ufhCourse = course(ufh, { id: 'ufh-general-entry-test', minAps: 26 })
+const ufhMeetsGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
+  'english-hl': 55,
+  maths: 52,
+  'physical-sciences': 51,
+  'life-sciences': 50,
+  geography: 35,
+  accounting: 25,
+  'life-orientation': 55,
+}))
+check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('English (Home Language')), 'UFH English level-4 gate passes at 50%+')
+check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation')), 'UFH Life Orientation level-4 gate passes at 50%+')
+check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Four academic subjects')), 'UFH four-subject level-4 gate passes')
+check(!ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH additional level-2 subject gate passes')
+check(ufhMeetsGeneralGates.gaps.some((gap) => gap.startsWith('Incomplete APS estimate')), 'UFH remains provisional because the common APS method is still pending')
+const ufhMissesGeneralGates = evaluateCourse(ufhCourse, ufh, profile({
+  'english-hl': 45,
+  maths: 52,
+  'physical-sciences': 51,
+  'life-sciences': 50,
+  geography: 25,
+  'life-orientation': 45,
+}))
+check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('English (Home Language')), 'UFH flags English below level 4')
+check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Life Orientation')), 'UFH flags Life Orientation below level 4')
+check(ufhMissesGeneralGates.gaps.some((gap) => gap.startsWith('Five distinct academic subjects')), 'UFH flags a missing fifth subject at level 2')
+
 const incompleteUfs = evaluateCourse(
   course(ufs, { id: 'ufs-incomplete-test', minAps: 1 }),
   ufs,
