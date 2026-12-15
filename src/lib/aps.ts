@@ -101,6 +101,55 @@ export function computeAps(
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
     }
+    case 'nmu': {
+      // NMU 2027 Applicant Score: six actual percentages, not banded APS points.
+      // Home Language, First Additional Language and one maths route are compulsory.
+      const homeGroup = marks.filter((m) => m.subject.endsWith('-hl')).map((m) => m.subject)
+      const additionalGroup = marks.filter((m) => m.subject.endsWith('-fal')).map((m) => m.subject)
+      const mathsGroup = [...MATHS_ANY]
+      const fundamentalGroups = [homeGroup, additionalGroup, mathsGroup]
+      const academicPool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const totalNscSubjects = marks.filter((m) => !isAP(m.subject)).length
+      const isEightOrMore = totalNscSubjects >= 8
+      const requiredGroups = isEightOrMore
+        ? [...fundamentalGroups, ...requiredSubjectGroups]
+        : fundamentalGroups
+      const { chosen, missingGroups } = chooseSix(academicPool, requiredGroups)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
+      const baseScore = res.counted.reduce((sum, item) => sum + item.points, 0)
+      const lo = marks.find((m) => isLO(m.subject))
+      const quintileKnown = Boolean(profile.schoolQuintile)
+      const bonusEligible = ['1', '2', '3'].includes(profile.schoolQuintile ?? '') && Boolean(lo && lo.mark >= 50)
+      res.total = baseScore + (bonusEligible ? 7 : 0)
+      res.complete = chosen.length === 6 && missingGroups.length === 0 && totalNscSubjects >= 7 && quintileKnown
+      if (chosen.length < 6 || totalNscSubjects < 7) {
+        res.notes.push('NMU needs six 20-credit subject results, including Home Language, First Additional Language and Mathematics, Mathematical Literacy or Technical Mathematics.')
+      }
+      if (missingGroups.length > 0) {
+        res.notes.push('A required fundamental or programme-specific subject is missing from the six-subject Applicant Score basket.')
+      }
+      if (!quintileKnown) {
+        res.notes.push('Select your public-school quintile to confirm whether the NMU 7-point bonus applies. The displayed score is the base score until this is known.')
+      } else if (['1', '2', '3'].includes(profile.schoolQuintile ?? '') && !lo) {
+        res.notes.push('Enter Life Orientation to confirm whether the quintile 1–3 bonus applies.')
+      } else if (['1', '2', '3'].includes(profile.schoolQuintile ?? '') && lo && lo.mark < 50) {
+        res.notes.push('The NMU quintile bonus does not apply because Life Orientation is below 50%.')
+      }
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject)
+            ? 'Life Orientation is excluded from the six subjects; it can qualify for a quintile bonus'
+            : 'Outside the six-subject NMU Applicant Score basket',
+        })
+      }
+      res.notes.push(isEightOrMore
+        ? 'Eight or more NSC subjects entered: the score basket prioritises the three fundamental subjects and programme-required subjects, then the next-highest eligible results.'
+        : 'Seven NSC subjects or fewer entered: the six eligible 20-credit subjects are used, with the fundamental subjects required in the basket.')
+      res.notes.push('NMU calls this an Applicant Score (AS), not a conventional APS. Meeting the minimum does not guarantee admission.')
+      return res
+    }
     case 'unisa':
     case 'ul': {
       // UNISA and UL both use six recognised 20-credit NSC subjects and
