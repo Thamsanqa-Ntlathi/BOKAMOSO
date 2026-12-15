@@ -2,7 +2,7 @@
 
 **Research reviewed:** 15 December 2026  
 **Scope:** NSC scoring methods and programme-level subject rules for South Africa's 26 public universities.  
-**Current implementation status:** 17 scoring methods enabled; 9 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU, 15 Nelson Mandela University, 17 CPUT, 4 TUT, 48 UNIVEN and 37 VUT records (296 selected programme records across nine institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
+**Current implementation status:** 17 scoring methods enabled; 9 institutions remain deliberately marked `pending`. The selected programme catalogues contain 48 UL, 61 UFS, 2 UNISA, 64 WSU, 15 Nelson Mandela University, 17 CPUT, 4 TUT, 48 UNIVEN and 46 VUT records (305 selected programme records across nine institutions). This is a selected dataset, not a complete catalogue. Rhodes' score method is enabled separately, but its 2027 programme catalogue remains unconfigured pending a current official programme-requirements source. UNIVEN's 2027 seven-subject decimal APS method has also been enabled; its programme catalogue remains unconfigured pending a programme-by-programme transcription and verification pass.
 
 This register separates three things that must not be confused: (1) the university-wide score formula, (2) programme-specific subject minimums and score baskets, and (3) selection/capacity decisions. A score match is an estimate against published minimums, not an offer of admission.
 
@@ -325,20 +325,35 @@ Official evidence: [MUT Admission Requirements](https://www.mut.ac.za/prospectiv
 
 ### VUT 2027 selected programme routes added — score calculation remains pending (16 December 2026)
 
-The official 2027 VUT Undergraduate Minimum Admission Requirements leaflet and the approved 2027 Faculty of Management Sciences prospectus have been transcribed into 37 selected routes across Applied & Computer Sciences, Engineering & Technology, Management Sciences and Human Sciences.
+The official 2027 VUT Undergraduate Minimum Admission Requirements leaflet and the approved 2027 Faculty of Management Sciences prospectus have been transcribed into 46 selected routes across Applied & Computer Sciences, Engineering & Technology, Management Sciences and Human Sciences, including nine four-year Extended Engineering routes.
 
 Applied & Computer Sciences routes: Analytical Chemistry, Biotechnology, Agricultural Management, Environmental Science, mainstream and extended Information Technology, Non-Destructive Testing, and Bachelor of Health Sciences in Medical Laboratory Science.
 
-Engineering & Technology routes: mainstream diplomas in Chemical, Civil, Industrial, Mechanical, Metallurgical, Electronic, Power, Process Control and Computer Systems Engineering, plus Operations Management.
+Engineering & Technology routes: mainstream diplomas in Chemical, Civil, Industrial, Mechanical, Metallurgical, Electronic, Power, Process Control and Computer Systems Engineering; nine corresponding four-year Extended Engineering routes; and Operations Management.
 
 Management Sciences routes: Cost and Management Accounting, Internal Auditing, Financial Information Systems, Human Resource Management, Logistics, Marketing, Retail Business Management and Sport Management.
 
 Human Sciences routes: Fashion / Photography / Graphic Design / Fine Art, Food Service Management, Tourism Management, Public Relations Management, Ecotourism Management, Legal Assistance, Labour Law, Safety Management, Policing, BEd Senior Phase & FET Teaching, and Bachelor of Communication Studies.
 
-The records preserve conditional Mathematics / Technical Mathematics / Mathematical Literacy paths. They also keep separate Bachelor and Diploma NSC endorsement checks, subject thresholds, portfolio / interview requirements, and additional-language marks where the prospectus names another language. For Analytical Chemistry, the three additional subjects are checked as distinct results at level 3 or higher, with a separate 9-point subtotal. For IT, four additional subjects are checked separately from English and the selected Mathematics route; the leaflet explicitly limits the IT score basket to six subjects excluding Life Orientation.
+The records preserve conditional Mathematics / Technical Mathematics / Mathematical Literacy paths. The extended Engineering routes are separate four-year pathways with a 22-point threshold and level-3 (40%) subject minimums, rather than being presented as the three-year mainstream route. They also keep separate Bachelor and Diploma NSC endorsement checks, subject thresholds, portfolio / interview requirements, and additional-language marks where the prospectus names another language. For Analytical Chemistry, the three additional subjects are checked as distinct results at level 3 or higher, with a separate 9-point subtotal. For IT, four additional subjects are checked separately from English and the selected Mathematics route; the leaflet explicitly limits the IT score basket to six subjects excluding Life Orientation.
 
 **Why VUT remains pending:** the 2027 FMS prospectus publishes NSC score bands, excludes LO and awards subject-category bonus points, but the available sources do not establish one common subject-basket calculation and bonus implementation across all faculties. The general leaflet explicitly sets a six-subject maximum for IT, but that programme-specific rule is not generalised to all courses. Bokamoso therefore stores published programme minimums, checks the visible subject gates, and labels the result score-pending. It does not calculate a VUT score, compare a learner against the published threshold, or present these routes as confirmed eligibility recommendations.
 
-Known limits: selected TVET N3–N6 equivalency pathways are not represented in this NSC-only screen; the Human Sciences subjects named “Hotel” and “Catering” are not separate canonical NSC subject keys and are only partially represented by related-subject options; and the HR prospectus separately requires three further subjects totalling 9 points with at least 3 each, which is described in the selection note but not fully modelled beside the additional-subject gate. These 37 records are a selected subset, not the full VUT programme catalogue.
+Known limits: selected TVET N3–N6 equivalency pathways are not represented in this NSC-only screen; the Human Sciences subjects named “Hotel” and “Catering” are not separate canonical NSC subject keys and are only partially represented by related-subject options; and the HR prospectus separately requires three further subjects totalling 9 points with at least 3 each, which is described in the selection note but not fully modelled beside the additional-subject gate. These 46 records are a selected subset, not the full VUT programme catalogue.
 
 Official sources: [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf); [VUT Faculty of Management Sciences 2027 Prospectus](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf).
+
+
+### VUT programme-rule corrections and Extended Engineering pathways (16 December 2026)
+
+A second line-by-line check against the two-page official 2027 Undergraduate Minimum Admission Requirements flyer corrected three programme gates that were too strict or too broad in the first transcription:
+
+- Agricultural Management accepts Mathematical Literacy at NSC achievement level 3 (40–49%), not level 4. Bokamoso's minimum is now 40%.
+- Biotechnology's NSC row specifies Mathematics, Physical Science and Life Sciences at level 4; Engineering Mathematics / Engineering Science are alternative TVET pathways. Technical Mathematics is no longer substituted into the NSC Mathematics requirement.
+- Public Relations Management requires Mathematics / Technical Mathematics or Mathematical Literacy at level 4. The Mathematical Literacy route is now 50%, not 40%.
+
+Nine four-year Extended Engineering pathways have also been added separately from the nine three-year mainstream diplomas. The official flyer specifies Mathematics, Physical Sciences and English at level 3 or higher and a total minimum of 22 points excluding Life Orientation. The separate routes are marked as pathways and retain the Diploma NSC endorsement check.
+
+The VUT Faculty of Management Sciences 2027 prospectus confirms the NSC point conversion (90–100=8, 80–89=7, 70–79=6, 60–69=5, 50–59=4, 40–49=3, 30–39=2, 0–29=1), excludes Life Orientation from scores and bonus points, and publishes category-based bonus points. The learner-facing VUT score therefore remains pending until the precise subject basket and bonus treatment are reconciled per programme. However, programme-level APS thresholds are now visible on Accountancy, HR, Logistics, Marketing, Retail and Sport routes, including the higher Mathematical Literacy alternative where specified.
+
+The VUT results card has also been tightened: when a university score method is pending, it no longer shows a computed subject breakdown under the misleading heading “Subjects used in this score.” Where two programme thresholds are published for separate subject routes, both are now shown on the card.

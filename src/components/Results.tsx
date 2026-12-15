@@ -60,6 +60,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
+  const publishedMinimumText = match.course.publishedApsMinimum === undefined
+    ? 'institutional score not verified; subject checks only'
+    : `published ${uni.scoreLabel ?? 'APS'} minimum ${match.course.publishedApsMinimum}${match.course.publishedApsAlternativeMinimum ? `; ${match.course.publishedApsAlternativeMinimum.label}: ${match.course.publishedApsAlternativeMinimum.minimum}` : ''}; your score not calculated`
   const statusLabel = match.course.minAps === undefined && match.status === 'qualify'
     ? 'Published subject requirements met'
     : st.label
@@ -81,7 +84,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · {match.status === 'pending' ? (match.course.publishedApsMinimum === undefined ? 'institutional score not verified; subject checks only' : `published APS minimum ${match.course.publishedApsMinimum}; your score not calculated`) : `${match.aps.complete ? 'your' : 'partial'} ${uni.scoreLabel ?? 'APS'} ${match.aps.total} ${match.course.apsScaleLabel ?? uni.scaleLabel} · ${match.course.minAps === undefined ? 'no numeric minimum published' : `minimum ${match.course.minAps}`}`}
+            {match.course.faculty} · {match.status === 'pending' ? publishedMinimumText : `${match.aps.complete ? 'your' : 'partial'} ${uni.scoreLabel ?? 'APS'} ${match.aps.total} ${match.course.apsScaleLabel ?? uni.scaleLabel} · ${match.course.minAps === undefined ? 'no numeric minimum published' : `minimum ${match.course.minAps}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -125,7 +128,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
               Open official programme requirements ↗
             </a>
           )}
-          {match.aps.counted.length > 0 && (
+          {match.status !== 'pending' && match.aps.counted.length > 0 && (
             <div className="mt-4 rounded-xl p-3" style={{ background: 'rgba(0,0,0,0.035)' }}>
               <p className="label-caps">Subjects used in this score</p>
               <ul className="mt-2 grid gap-1 sm:grid-cols-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>

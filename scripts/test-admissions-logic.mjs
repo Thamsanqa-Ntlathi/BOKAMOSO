@@ -265,7 +265,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 366, 'The selected programme catalogue contains 366 records, including VUT, UNIVEN and TUT routes')
+same(COURSES.length, 375, 'The selected programme catalogue contains 375 records, including 46 VUT, 48 UNIVEN and four TUT routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 17, 'Seventeen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 9, 'Nine universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
@@ -828,8 +828,12 @@ same(vut.method, 'pending', 'VUT remains score-pending until cross-faculty scori
 check(vut.methodNote.includes('programme- and faculty-specific'), 'VUT pending explanation warns that programme rules differ by faculty')
 check(vut.methodNote.includes('six-subject APS basket only for Information Technology'), 'VUT pending explanation does not generalise the IT six-subject basket to every faculty')
 const vutCourses = COURSES.filter((item) => item.uni === 'vut')
-same(vutCourses.length, 37, 'Thirty-seven selected official VUT 2027 routes are present')
+same(vutCourses.length, 46, 'Forty-six selected official VUT 2027 routes are present, including nine extended Engineering routes')
 check(vutCourses.every((item) => item.minAps === undefined && Boolean(item.selectionNote) && Boolean(item.sourceUrl)), 'VUT routes do not pretend published point thresholds were compared with a learner score')
+const vutExtendedRoutes = vutCourses.filter((item) => item.id.endsWith('-engineering-extended'))
+same(vutExtendedRoutes.length, 9, 'Nine four-year VUT Extended Engineering routes are included')
+check(vutExtendedRoutes.every((item) => item.pathway && item.publishedApsMinimum === 22 && item.requiredNscPassLevel === 'diploma'), 'VUT Extended Engineering routes retain their 22-point published threshold and Diploma endorsement')
+check(vutExtendedRoutes.every((item) => item.requirements.length === 3 && item.requirements.every((rule) => rule.min === 40)), 'VUT Extended Engineering routes apply level-3 (40%) subject gates for Mathematics, Physical Sciences and English')
 const vutMechanical = vutCourses.find((item) => item.id === 'vut-dip-mechanical-engineering')
 check(Boolean(vutMechanical), 'VUT Mechanical Engineering mainstream route is present')
 const vutProfile = profile({
@@ -837,6 +841,34 @@ const vutProfile = profile({
   accounting: 55, 'life-sciences': 55, 'sepedi-hl': 60, 'life-orientation': 80,
 })
 const vutEngineeringMatch = evaluateCourse(vutMechanical, vut, vutProfile)
+const vutAgriculture = vutCourses.find((item) => item.id === 'vut-dip-agricultural-management')
+const vutAgricultureMathLit40 = evaluateCourse(vutAgriculture, vut, profile({
+  'english-hl': 50, 'maths-lit': 40, 'agricultural-sciences': 40,
+  geography: 50, history: 50, accounting: 50, 'life-orientation': 50,
+}))
+check(!vutAgricultureMathLit40.gaps.some((gap) => gap.startsWith('Mathematical Literacy')), 'VUT Agricultural Management accepts Mathematical Literacy at level 3 (40%)')
+const vutBiotechnology = vutCourses.find((item) => item.id === 'vut-dip-biotechnology')
+const vutBiotechnologyTechnicalMathOnly = evaluateCourse(vutBiotechnology, vut, profile({
+  'english-hl': 50, 'tech-maths': 60, 'physical-sciences': 50, 'life-sciences': 50,
+  geography: 50, history: 50, accounting: 50,
+}))
+check(vutBiotechnologyTechnicalMathOnly.gaps.some((gap) => gap.startsWith('Mathematics (NSC route)')), 'VUT Biotechnology NSC check does not incorrectly substitute Technical Mathematics for the leaflet’s Mathematics route')
+const vutPublicRelations = vutCourses.find((item) => item.id === 'vut-dip-public-relations-management')
+const vutPrMathLit50 = evaluateCourse(vutPublicRelations, vut, profile({
+  'english-hl': 60, 'maths-lit': 50, 'sepedi-hl': 50, geography: 50,
+  accounting: 50, 'life-orientation': 50,
+}))
+check(!vutPrMathLit50.gaps.some((gap) => gap.includes('Mathematics, Technical Mathematics or Mathematical Literacy')), 'VUT Public Relations accepts Mathematical Literacy at level 4 (50%)')
+const vutPrMathLit49 = evaluateCourse(vutPublicRelations, vut, profile({
+  'english-hl': 60, 'maths-lit': 49, 'sepedi-hl': 50, geography: 50,
+  accounting: 50, 'life-orientation': 50,
+}))
+check(vutPrMathLit49.gaps.some((gap) => gap.includes('Mathematics, Technical Mathematics or Mathematical Literacy')), 'VUT Public Relations rejects Mathematical Literacy below level 4')
+const vutCostAccounting = vutCourses.find((item) => item.id === 'vut-dip-cost-management-accounting')
+same(vutCostAccounting?.publishedApsMinimum, 20, 'VUT Accountancy faculty route records its Mathematics / Technical Mathematics APS minimum')
+same(vutCostAccounting?.publishedApsAlternativeMinimum?.minimum, 22, 'VUT Accountancy route records the higher Mathematical Literacy APS minimum')
+const vutInternalAudit = vutCourses.find((item) => item.id === 'vut-dip-internal-auditing')
+same(vutInternalAudit?.publishedApsAlternativeMinimum?.minimum, 23, 'VUT Internal Auditing records its distinct Mathematical Literacy APS minimum')
 same(vutEngineeringMatch.status, 'pending', 'VUT Engineering remains score-pending even when the listed subject conditions are met')
 check(vutEngineeringMatch.gaps.some((gap) => gap.includes('publishes an APS minimum of 24')), 'VUT Engineering shows its published 24-point minimum without comparing a guessed score')
 check(!vutEngineeringMatch.gaps.some((gap) => gap.includes('APS 0 vs 24')), 'VUT Engineering never compares a fabricated zero score with its published threshold')

@@ -59,6 +59,8 @@ export interface Course {
   minAps?: number
   /** Published programme threshold retained for display when the institution's formula is not yet computable. */
   publishedApsMinimum?: number
+  /** Additional threshold when the prospectus publishes a different minimum for an alternative subject route. */
+  publishedApsAlternativeMinimum?: { label: string; minimum: number }
   /** Required explanation when a programme's score cannot be safely compared in Bokamoso. */
   selectionNote?: string
   requirements: SubjectRequirement[]
