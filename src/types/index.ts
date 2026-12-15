@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'pending'
 
 export interface University {
   id: string
@@ -27,6 +27,8 @@ export interface University {
   /** Human-readable scale label, e.g. "out of 42" */
   scaleLabel: string
   max: number
+  /** Label for the institution's score: APS or AP */
+  scoreLabel?: string
   website: string
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
@@ -48,6 +50,8 @@ export interface Course {
   /** Minimum APS in that university's own scale */
   minAps: number
   requirements: SubjectRequirement[]
+  /** Required subject groups that must be included in the six-subject score for this programme. */
+  apsSubjectGroups?: string[][]
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
