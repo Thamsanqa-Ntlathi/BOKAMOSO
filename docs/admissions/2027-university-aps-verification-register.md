@@ -164,26 +164,37 @@ Sources (official SPU pages; reviewed 15 December 2026):
 - Official SPU admission-requirements page (currently labels the requirements as 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
 
 ### University of Zululand (UNIZULU)
-**Status: pending — additional 2026 evidence confirms faculty-level APS differences; no unified 2027 calculator can be safely inferred.**
+**Status: pending — four different 2026 faculty frameworks and inconsistent Computer Science pages prevent one safe 2027 calculator. Rechecked 15 December 2026.**
 
-The 2026 source review now covers four faculties and exposes material differences in the subject-counting and points rules:
+The current official source set still does not establish one common university-wide NSC score method. The 2026 documents are useful evidence for faculty-specific research, but are not a substitute for an official 2027-wide specification.
 
-- **Education (2026 Undergraduate Handbook):** six relevant NSC subjects — four prescribed/designated plus two recognised subjects — with Life Orientation excluded. Its table awards 8 points at 90–100%, 7 at 80–89%, 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. It also requires Level 4 in two languages, including the language of teaching and learning at Home or First Additional Language level.
-- **Commerce, Administration and Law (2026 Handbook):** six NSC subjects — four designated and two recognised — excluding Life Orientation. Its table also uses an 8-point top band (90–100%=8) and 1 point for 0–29%. The faculty stresses strict programme quotas and states that meeting minimum requirements does not guarantee admission. Its programme table includes Accountancy Higher Certificate (APS22), Logistics/Co-operative Management/Transport diplomas (APS24), BCom Augmented (26), BCom routes (28), BAdmin (28) and LLB (30), with programme-specific English and Mathematics/Mathematical Literacy levels. The National Higher Certificate in Marketing entry is a teach-out qualification with no new intake in 2026 and is deliberately not represented as an available route.
-- **Science, Agriculture and Engineering (2026 Undergraduate Prospectus):** its NSC section describes the six best subjects, excluding Life Orientation, with 80%+ as 7 points, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and below 30%=1. This is a different published conversion from the 8-point top band in the 2026 Education and Commerce faculty documents. An example is BSc Geography and Zoology (UNIZULU code 4BSC27), with 28 points, NSC degree endorsement, English 50%, Mathematics 50% and Life Sciences 50%.
-- **Humanities and Social Sciences (2026 Undergraduate Handbook):** the bachelor entry section states five designated 20-credit NSC subjects at Level 4 or above, plus English at Level 4, and a minimum of 26 points. This is not interchangeable with the six-subject formula stated in the other faculties.
+**Faculty evidence (all documents explicitly identify themselves as 2026):**
 
-Current departmental webpages add further uncertainty: the Science Faculty's Computer Science pages publish more than one subject/points combination for different programme descriptions, while the Engineering page still includes legacy Higher/Standard Grade symbols. These pages do not establish a complete 2027-wide NSC calculation method.
+- **Education:** the 2026 Undergraduate Handbook describes six relevant NSC subjects (four prescribed/designated plus two recognised), excludes Life Orientation, and publishes an 8-point conversion. It also states language-level requirements. This method cannot be generalised to other faculties without a matching university-wide rule.
+- **Commerce, Administration and Law (FCAL):** the 2026 Handbook is unusually explicit: for Grade 12 learners since 2008, APS uses six relevant NSC subjects, comprising four prescribed/designated and two other NSC subjects; Life Orientation is excluded. Its table is 90–100%=8, 80–89%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and 0–29%=1. The handbook says programme minimums do not guarantee admission and strict quotas/additional selection may apply.
+- **Science, Agriculture and Engineering (FSAE):** the 2026 Undergraduate Prospectus describes the six best NSC subjects, excluding Life Orientation, and a different 1–7 scale: above 80%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and below 30%=1. It separately says more than seven subjects means only the best six are considered. The faculty has programme-specific thresholds; for example, BSc routes commonly publish 28 points with Mathematics 60%, English 50% and Physical Sciences 50%, while Engineering routes publish 30 points, Mathematics 65%, English 50% and Physical Sciences 60%. A Life Orientation mark can still be a subject prerequisite in some Consumer Sciences routes even though LO is excluded from the score; those are separate checks.
+- **Humanities and Social Sciences (FHSS):** its 2026 Handbook states that the faculty's rules supersede departmental rules. For bachelor/professional-degree entry it requires Level 4 or better in five selected 20-credit subjects from a named designated list, plus English Level 4, and a minimum of 26 points. Diploma entry has a different four-subject rule, English condition and 24-point floor. This is not the same six-subject construction as other faculties.
+- **General 2026 undergraduate brochure:** the overview table lists an NSC top band of 80–100%=7, while its worked example assigns 8 points to a 90% additional-language row and 0 points to 68% Life Orientation. The example's category handling is not explained sufficiently to be used as a universal bonus formula. This further reinforces the need to use faculty-specific rules rather than infer a single score from the brochure.
 
-**Implementation decision:** retain UNIZULU as pending. Do not generalise the Education/Commerce eight-point rule to Science/Agriculture/Engineering, or the Science 1–7 conversion to other faculties. The 2026 source material is a dated reference, not confirmation of 2027 admission. No institution-wide score or qualification eligibility result is calculated.
+**Additional current Computer Science page conflict (checked 15 December 2026):**
 
-Sources (official UNIZULU publications and current faculty pages):
+- The departmental **Apply Now** page says mainstream Computer Science requires at least 30 NSC points, Mathematics 50%, English 50%, and Information Technology or Physical Sciences 50%.
+- The departmental **Undergrad Programmes** page says at least 28 NSC points, Mathematics 60%, English 50%, and Physical Sciences 50%.
+- Individual programme pages for Computer Science and Mathematics (SBSC21), Computer Science and Physics (SBSC22), and Computer Science and Statistics (SBSC23) each state 30 NSC points and Mathematics 60%. The 2026 FSAE Prospectus gives 28 points and Mathematics 60% for several Computer Science BSc combinations. These pages do not agree on the minimum total or all subject alternatives. They are not presented as a confirmed 2027 rule.
+
+**Implementation decision:** retain `UNIZULU.method = 'pending'`, its maximum at zero, and no computed APS/eligibility result. No programme records have been added from the 2026 tables because they are not confirmed as 2027 routes. Keep programme prerequisites, endorsement, faculty quotas and selection criteria conceptually separate from the score formula. Do not copy the FCAL 8-point method across FSAE/FHSS or choose the lowest/most recent Computer Science threshold by assumption.
+
+Sources (official UNIZULU pages and publications; source year stated above):
 - 2026 Faculty of Education Undergraduate Handbook: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf
-- 2026 Faculty of Commerce, Administration and Law Handbook: https://www.fcal.unizulu.ac.za/wp-content/uploads/2026/01/FCAL-Handbook-2026.pdf
-- 2026 Faculty of Science, Agriculture and Engineering Undergraduate Prospectus: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FSAE-Undergraduate-Handbook-2026.cleaned.pdf
+- 2026 Faculty of Commerce, Administration and Law Handbook, APS method and table: https://www.fcal.unizulu.ac.za/wp-content/uploads/2026/01/FCAL-Handbook-2026.pdf
+- 2026 Faculty of Science, Agriculture and Engineering Undergraduate Prospectus: https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FSAE-Undergraduate-Handbook-2026.cleaned.pdf
 - 2026 Faculty of Humanities and Social Sciences Undergraduate Handbook: https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FHSS-Undergrad-Handbook-2026.pdf
-- Current Computer Science admissions page: https://www.science.unizulu.ac.za/cs/apply-now/
-- Current Engineering admissions page: https://www.science.unizulu.ac.za/engineering/apply-now/
+- 2026 General Undergraduate Programmes brochure: https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf
+- Current Computer Science Apply Now page: https://www.science.unizulu.ac.za/cs/apply-now/
+- Current Computer Science Undergrad Programmes page: https://www.science.unizulu.ac.za/cs/undergrad-programmes/
+- Current Computer Science and Mathematics (SBSC21) page: https://www.science.unizulu.ac.za/cs/computer-science-and-mathematics-sbsc21/
+- Current Computer Science and Physics (SBSC22) page: https://www.science.unizulu.ac.za/cs/computer-science-and-physics-sbsc22/
+- Current Computer Science and Statistics (SBSC23) page: https://www.science.unizulu.ac.za/cs/computer-science-and-statistics-sbsc23/
 
 ### Vaal University of Technology (VUT)
 **Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**

@@ -1429,6 +1429,8 @@ try {
     'UNIZULU must remain unscored while the 2026 faculty handbooks show differing NSC scoring methods')
   assert.ok(unizulu.methodNote.includes('8-point') && unizulu.methodNote.includes('1–7'),
     'UNIZULU directory warning must explain the cross-faculty conversion conflict')
+  assert.ok(unizulu.methodNote.includes('28 vs 30') && unizulu.methodNote.includes('50% vs 60%'),
+    'UNIZULU directory warning must surface the current Computer Science page discrepancies')
   assert.equal(COURSES.filter((course) => course.uni === 'uzulu').length, 0,
     '2026 UNIZULU faculty programme tables must not be presented as confirmed 2027 entry requirements')
   const unizuluAps = computeAps(unizulu, profile([
