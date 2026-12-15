@@ -52,6 +52,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
   qualify: { label: 'Academic minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  pending: { label: 'APS not verified', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -80,7 +81,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · {match.aps.complete ? 'your' : 'partial'} {uni.scoreLabel ?? 'APS'} {match.aps.total} {match.course.apsScaleLabel ?? uni.scaleLabel} · {match.course.minAps === undefined ? 'no numeric minimum published' : `minimum ${match.course.minAps}`}
+            {match.course.faculty} · {match.status === 'pending' ? (match.course.publishedApsMinimum === undefined ? 'institutional score not verified; subject checks only' : `published APS minimum ${match.course.publishedApsMinimum}; your score not calculated`) : `${match.aps.complete ? 'your' : 'partial'} ${uni.scoreLabel ?? 'APS'} ${match.aps.total} ${match.course.apsScaleLabel ?? uni.scaleLabel} · ${match.course.minAps === undefined ? 'no numeric minimum published' : `minimum ${match.course.minAps}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -178,6 +179,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
     (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify' && m.course.minAps === undefined).length,
     0,
   )
+  const totalPendingRoutes = unis.reduce(
+    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'pending').length,
+    0,
+  )
 
   return (
     <section id="results" className="scroll-mt-6">
@@ -220,6 +225,9 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 : ' Course requirements remain separate from the national pass level — check the routes below.'}
             {totalQualifying > 0 && totalSubjectOnly > 0
               ? ` An additional ${totalSubjectOnly} route${totalSubjectOnly === 1 ? '' : 's'} meets its published subject requirements but has no numeric score cut-off; selection may still apply.`
+              : ''}
+            {totalPendingRoutes > 0
+              ? ` ${totalPendingRoutes} selected route${totalPendingRoutes === 1 ? '' : 's'} have subject checks available, but the institution's score method is not verified; these are not qualification matches.`
               : ''}
           </p>
         </div>
@@ -279,6 +287,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const qualifying = matches.filter((m) => m.status === 'qualify' && m.course.minAps !== undefined)
           const subjectOnly = matches.filter((m) => m.status === 'qualify' && m.course.minAps === undefined)
           const close = matches.filter((m) => m.status === 'close')
+          const pendingScoreMatches = matches.filter((m) => m.status === 'pending')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -300,9 +309,23 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               </div>
 
               {uni.method === 'pending' ? (
-                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
-                  Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
-                </div>
+                <>
+                  <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                    {pendingScoreMatches.length > 0
+                      ? 'The selected routes below show published subject conditions and score thresholds where available. The institutional score calculation is not verified, so Bokamoso cannot confirm overall eligibility.'
+                      : 'Course-level checks for this university will appear as official programme requirements are verified. For now, use the official site above to confirm the latest prospectus.'}
+                  </div>
+                  {pendingScoreMatches.length > 0 && (
+                    <>
+                      <p className="label-caps mt-6">Selected programme routes — subject checks only; score not verified</p>
+                      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                        {pendingScoreMatches.map((m) => (
+                          <MatchCard key={m.course.id} match={m} />
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </>
               ) : matches.length === 0 ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   The scoring method is verified, but the current programme entry requirements have not yet been added to Bokamoso. Check the official prospectus before making an application decision.

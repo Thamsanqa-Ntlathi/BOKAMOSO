@@ -57,7 +57,9 @@ export interface Course {
   faculty: string
   /** Published minimum APS/AP in that university's own scale; absent when the institution does not publish a numeric score threshold. */
   minAps?: number
-  /** Required explanation when a programme has no published numeric score threshold. */
+  /** Published programme threshold retained for display when the institution's formula is not yet computable. */
+  publishedApsMinimum?: number
+  /** Required explanation when a programme's score cannot be safely compared in Bokamoso. */
   selectionNote?: string
   requirements: SubjectRequirement[]
   /** Required subject groups that must be included in the six-subject score for this programme. */
@@ -105,7 +107,7 @@ export interface ApsResult {
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'pending' | 'miss'
 
 export interface CourseMatch {
   course: Course

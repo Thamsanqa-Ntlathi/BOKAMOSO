@@ -3635,4 +3635,98 @@ COURSES.push(
 
 )
 
+
+/**
+ * TUT 2027 selected Engineering routes.
+ * TUT publishes programme APS thresholds and subject gates, but its current
+ * programme-specific weighting/subject-basket rules have not been transcribed
+ * sufficiently to calculate a comparable learner score. Keep the published
+ * thresholds for display only; never feed them into minAps until that rule is
+ * verified for each route.
+ */
+const TUT_ADDITIONAL_SUBJECTS = SUBJECTS
+  .map((subject) => subject.key)
+  .filter((key) =>
+    !ENGLISH.includes(key) &&
+    !['maths', 'maths-lit', 'tech-maths', 'physical-sciences', 'tech-sciences', 'life-orientation'].includes(key) &&
+    !key.startsWith('ap-')
+  )
+
+COURSES.push(
+  {
+    id: 'tut-bengtech-mechanical',
+    uni: 'tut',
+    name: 'BEngTech in Mechanical Engineering (BPME18)',
+    faculty: 'Engineering and the Built Environment',
+    publishedApsMinimum: 28,
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' },
+      { anyOf: SCIENCE_ANY, min: 60, label: 'Physical Sciences or Technical Sciences' },
+    ],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/General-Information-First-Year-Enrolment.pdf',
+    selectionNote: 'TUT publishes an APS minimum of 28 (excluding Life Orientation) for this 2027 route. Bokamoso has not verified the complete programme-specific score basket/weighting, so your TUT APS is not calculated or compared with 28. The subject checks shown are only a partial screen; confirm the full prospectus and capacity-based selection with TUT.',
+    careers: ['Mechanical engineer', 'Mechanical technologist', 'Design engineer', 'Maintenance engineer'],
+    note: 'Recommended subjects include Engineering Graphics and Design and Mechanical Technology. Pretoria Campus; three-year day programme.',
+  },
+  {
+    id: 'tut-bengtech-civil',
+    uni: 'tut',
+    name: 'BEngTech in Civil Engineering (BPCE18)',
+    faculty: 'Engineering and the Built Environment',
+    publishedApsMinimum: 30,
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' },
+      { anyOf: SCIENCE_ANY, min: 60, label: 'Physical Sciences or Technical Sciences' },
+    ],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/General-Information-First-Year-Enrolment.pdf',
+    selectionNote: 'TUT publishes an APS minimum of 30 (excluding Life Orientation) for this 2027 route. Bokamoso has not verified the complete programme-specific score basket/weighting, so your TUT APS is not calculated or compared with 30. The subject checks shown are only a partial screen; confirm the full prospectus and capacity-based selection with TUT.',
+    careers: ['Civil engineer', 'Structural technologist', 'Construction project manager', 'Transportation engineer'],
+    note: 'Recommended subjects include Engineering Graphics and Design and Civil Technology. Pretoria Campus; three-year day programme.',
+  },
+  {
+    id: 'tut-bengtech-electrical',
+    uni: 'tut',
+    name: 'BEngTech in Electrical Engineering (BPEE19)',
+    faculty: 'Engineering and the Built Environment',
+    publishedApsMinimum: 30,
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' },
+      { anyOf: SCIENCE_ANY, min: 60, label: 'Physical Sciences or Technical Sciences' },
+    ],
+    minimumSubjectGroup: {
+      anyOf: TUT_ADDITIONAL_SUBJECTS,
+      count: 3,
+      min: 50,
+      label: 'Three additional subjects at 50% or higher',
+    },
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/General-Information-First-Year-Enrolment.pdf',
+    selectionNote: 'TUT publishes an APS minimum of 30 (excluding Life Orientation) and separately requires at least 50% in three additional subjects for this 2027 NSC route. Bokamoso checks the subject conditions but has not verified the complete programme-specific score basket/weighting; your TUT APS is not calculated or compared with 30.',
+    careers: ['Electrical engineer', 'Power systems technologist', 'Control systems engineer', 'Electrical design engineer'],
+    note: 'Recommended subjects include Engineering Graphics and Design and Electrical Technology. Pretoria and eMalahleni Campuses; three-year day programme.',
+  },
+  {
+    id: 'tut-bengtech-industrial',
+    uni: 'tut',
+    name: 'BEngTech in Industrial Engineering (BPIE19)',
+    faculty: 'Engineering and the Built Environment',
+    publishedApsMinimum: 28,
+    requirements: [
+      eng(50),
+      { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' },
+      { anyOf: SCIENCE_ANY, min: 60, label: 'Physical Sciences or Technical Sciences' },
+    ],
+    requiredNscPassLevel: 'bachelor',
+    sourceUrl: 'https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/General-Information-First-Year-Enrolment.pdf',
+    selectionNote: 'TUT publishes an APS minimum of 28 (excluding Life Orientation) for this 2027 route. Bokamoso has not verified the complete programme-specific score basket/weighting, so your TUT APS is not calculated or compared with 28. The subject checks shown are only a partial screen; confirm the full prospectus and capacity-based selection with TUT.',
+    careers: ['Industrial engineer', 'Process improvement analyst', 'Operations manager', 'Quality systems specialist'],
+    note: 'Recommended subjects include Engineering Graphics and Design and Mechanical Technology. Pretoria Campus; three-year day programme.',
+  },
+)
+
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)

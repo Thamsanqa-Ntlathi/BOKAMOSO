@@ -50,7 +50,7 @@ const [subjects, aps, matching, courses, universities] = await Promise.all([
 ])
 
 const { band7, band8, computeAps, matricPassType, apsDisplayDecimals } = aps
-const { evaluateCourse, matchesForUniversity } = matching
+const { evaluateCourse, matchesForUniversity, allMatches, findAlternatives } = matching
 const { COURSES } = courses
 const { UNIVERSITIES } = universities
 
@@ -122,6 +122,39 @@ const tutInstitution = UNIVERSITIES.find((institution) => institution.id === 'tu
 same(tutInstitution?.method, 'pending', 'TUT remains unscored until its programme-specific APS rules are reconciled')
 check(tutInstitution?.methodNote.includes('programme-specific weighting of required and critical subjects'), 'TUT pending card explains its official programme-specific scoring policy')
 check(tutInstitution?.methodNote.includes('exact common six-subject score basket is not established'), 'TUT pending card does not imply that a generic six-best formula is verified')
+const tutRoutes = COURSES.filter((item) => item.uni === 'tut')
+same(tutRoutes.length, 4, 'Four selected 2027 TUT engineering routes are included')
+check(tutRoutes.every((item) => item.minAps === undefined && typeof item.publishedApsMinimum === 'number' && Boolean(item.selectionNote) && Boolean(item.sourceUrl)), 'TUT routes retain published APS minimums without pretending the learner score is calculable')
+const tutEngineeringProfile = profile({
+  'sepedi-hl': 65,
+  'english-fal': 65,
+  maths: 70,
+  'physical-sciences': 65,
+  'life-sciences': 60,
+  geography: 60,
+  accounting: 60,
+  'life-orientation': 60,
+})
+const tutMechanical = tutRoutes.find((item) => item.id === 'tut-bengtech-mechanical')
+check(Boolean(tutMechanical), 'TUT Mechanical Engineering route is present')
+const tutMechanicalMatch = evaluateCourse(tutMechanical, tutInstitution, tutEngineeringProfile)
+same(tutMechanicalMatch.status, 'pending', 'TUT route remains pending even when all encoded subject gates are met')
+check(tutMechanicalMatch.gaps.some((gap) => gap.includes('published APS minimum of 28')), 'TUT route reports its published threshold without comparing an unverified score')
+check(!tutMechanicalMatch.gaps.some((gap) => gap.includes('APS 0 vs 28')), 'TUT route never compares a fabricated zero score with the published threshold')
+const tutElectrical = tutRoutes.find((item) => item.id === 'tut-bengtech-electrical')
+check(Boolean(tutElectrical?.minimumSubjectGroup), 'TUT Electrical Engineering includes its three additional-subject gate')
+const tutElectricalMatch = evaluateCourse(tutElectrical, tutInstitution, tutEngineeringProfile)
+check(!tutElectricalMatch.gaps.some((gap) => gap.includes('Three additional subjects')), 'TUT Electrical passes the three additional-subject gate with three further subjects at 50%+')
+const tutElectricalMissingExtras = evaluateCourse(tutElectrical, tutInstitution, profile({
+  'sepedi-hl': 65,
+  'english-fal': 65,
+  maths: 70,
+  'physical-sciences': 65,
+  'life-orientation': 60,
+}))
+check(tutElectricalMissingExtras.gaps.some((gap) => gap.includes('Three additional subjects')), 'TUT Electrical flags missing additional subjects separately from its score check')
+same(allMatches(tutEngineeringProfile, [tutInstitution]).length, 0, 'Pending-score TUT routes are never presented as confirmed recommendations to the AI guide')
+same(findAlternatives('engineer', tutEngineeringProfile, [tutInstitution]).length, 0, 'Unverified TUT score routes are excluded from automated alternatives')
 const umpInstitution = UNIVERSITIES.find((institution) => institution.id === 'ump')
 const unizuluInstitution = UNIVERSITIES.find((institution) => institution.id === 'uzulu')
 same(umpInstitution?.method, 'pending', 'UMP remains unscored until the institution-wide APS basket is verified beyond the BEd-specific rule')
@@ -198,7 +231,7 @@ for (const item of COURSES) {
   }
 }
 
-same(COURSES.length, 277, 'The selected programme catalogue contains 277 records')
+same(COURSES.length, 281, 'The selected programme catalogue contains 281 records, including four TUT engineering routes')
 same(UNIVERSITIES.filter((institution) => institution.method !== 'pending').length, 17, 'Seventeen of 26 university scoring methods are enabled')
 same(UNIVERSITIES.filter((institution) => institution.method === 'pending').length, 9, 'Nine universities remain pending until their complete method is verified')
 same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')

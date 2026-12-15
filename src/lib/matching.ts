@@ -213,7 +213,13 @@ export function evaluateCourse(
   }
 
   let status: MatchStatus
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (uni.method === 'pending') {
+    status = 'pending'
+    const publishedMinimum = course.publishedApsMinimum
+    gaps.push(publishedMinimum === undefined
+      ? `${uni.short} score is not verified in Bokamoso; subject checks cannot establish overall eligibility.`
+      : `${uni.short} publishes an APS minimum of ${publishedMinimum} for this route, but the complete programme score method is not verified; your score has not been compared.`)
+  } else if (apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
   } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1 && nearSubjectMisses === 1)) {
     // Near miss: APS within 2 points, or one subject requirement within 10 percentage points.
@@ -227,7 +233,7 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, pending: 2, miss: 3 }
   return coursesFor(uni.id)
     .map((c) => evaluateCourse(c, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
@@ -239,7 +245,7 @@ export function allMatches(profile: LearnerProfile, unis: University[]): CourseM
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return out
-    .filter((m) => m.status !== 'miss')
+    .filter((m) => m.status === 'qualify' || m.status === 'close')
     .sort((a, b) => order[a.status] - order[b.status] || (a.course.minAps ?? Number.POSITIVE_INFINITY) - (b.course.minAps ?? Number.POSITIVE_INFINITY))
 }
 
