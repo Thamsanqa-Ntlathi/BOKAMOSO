@@ -15,7 +15,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'rhodes' | 'univen' | 'nmu' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'rhodes' | 'univen' | 'nmu' | 'cput' | 'pending'
 
 export interface University {
   id: string
@@ -72,6 +72,8 @@ export interface Course {
   requiredNscPassLevel?: 'diploma' | 'bachelor'
   /** Include the additional Life Orientation category when the prospectus says it is part of this qualification's APS. */
   includeLifeOrientationInAps?: boolean
+  /** CPUT 2027 prospectus formula selected for this qualification. */
+  cputApsMethod?: 'method1' | 'method2' | 'method3'
   /** Optional course-specific score label, e.g. a special WSU Education score out of 56. */
   apsScaleLabel?: string
   /** Direct official prospectus or qualification page used to verify this route. */
