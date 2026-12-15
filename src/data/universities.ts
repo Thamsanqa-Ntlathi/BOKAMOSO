@@ -204,8 +204,6 @@ export const UNIVERSITIES: University[] = [
     },
     website: 'https://www.ru.ac.za',
     vibe: 'Makhanda-based university; faculty and programme prerequisites remain separate from the six-subject APS',
-
-    vibe: 'Official university prospectus and programme requirements should be checked before applying',
   },
   {
     id: 'smu',
