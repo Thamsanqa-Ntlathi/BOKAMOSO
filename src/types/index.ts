@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ul' | 'ufs' | 'wsu' | 'rhodes' | 'pending'
 
 export interface University {
   id: string
@@ -32,7 +32,7 @@ export interface University {
   /** General non-programme admission gates that apply across this institution. */
   generalRequirements?: SubjectRequirement[]
   /** Minimum number of distinct academic subjects at or above a percentage threshold. */
-  minimumSubjectsAtLevel?: { count: number; min: number; label: string }
+  minimumSubjectsAtLevel?: { count: number; min: number; label: string; anyOf?: string[] }
   website: string
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
