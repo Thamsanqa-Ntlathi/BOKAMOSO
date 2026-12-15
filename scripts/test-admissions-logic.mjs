@@ -1,0 +1,556 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import ts from 'typescript'
+
+const tsApi = ts.default ?? ts
+
+function compileModule(path, replacements = []) {
+  const source = readFileSync(resolve(process.cwd(), path), 'utf8')
+  let javascript = tsApi.transpileModule(source, {
+    compilerOptions: {
+      module: tsApi.ModuleKind.ESNext,
+      target: tsApi.ScriptTarget.ES2022,
+      jsx: tsApi.JsxEmit.ReactJSX,
+    },
+    fileName: path,
+  }).outputText
+
+  for (const [specifier, replacement] of replacements) {
+    javascript = javascript
+      .replaceAll(`from '${specifier}'`, `from '${replacement}'`)
+      .replaceAll(`from "${specifier}"`, `from "${replacement}"`)
+  }
+
+  return `data:text/javascript;base64,${Buffer.from(javascript).toString('base64')}`
+}
+
+const subjectsModule = compileModule('src/data/subjects.ts')
+const coursesModule = compileModule('src/data/courses.ts', [
+  ['./subjects', subjectsModule],
+])
+const apsModule = compileModule('src/lib/aps.ts', [
+  ['@/data/subjects', subjectsModule],
+])
+const universitiesModule = compileModule('src/data/universities.ts', [
+  ['./subjects', subjectsModule],
+])
+const matchingModule = compileModule('src/lib/matching.ts', [
+  ['@/data/courses', coursesModule],
+  ['@/data/subjects', subjectsModule],
+  ['./aps', apsModule],
+])
+
+const [subjects, aps, matching, courses, universities] = await Promise.all([
+  import(subjectsModule),
+  import(apsModule),
+  import(matchingModule),
+  import(coursesModule),
+  import(universitiesModule),
+])
+
+const { band7, band8, computeAps, matricPassType, apsDisplayDecimals } = aps
+const { evaluateCourse, matchesForUniversity } = matching
+const { COURSES } = courses
+const { UNIVERSITIES } = universities
+
+let assertions = 0
+function check(condition, message) {
+  assert.ok(condition, message)
+  assertions += 1
+}
+
+function same(actual, expected, message) {
+  assert.equal(actual, expected, message)
+  assertions += 1
+}
+
+same(apsDisplayDecimals('univen'), 1, 'UNIVEN decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('cput'), 1, 'CPUT raw-percentage APS displays one decimal place')
+same(apsDisplayDecimals('rhodes'), 1, 'Rhodes decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('maties'), 1, 'Stellenbosch decimal APS remains visible in the results UI')
+same(apsDisplayDecimals('ufs'), 0, 'Integer-based UFS AP is displayed without unnecessary decimals')
+same(apsDisplayDecimals('pending'), 0, 'Pending score precision is irrelevant and remains integer default')
+
+function profile(markEntries, grade = '12') {
+  return {
+    name: 'Test learner',
+    grade,
+    province: 'Limpopo',
+    interests: [],
+    subjects: Object.entries(markEntries).map(([subject, mark]) => ({ subject, mark })),
+  }
+}
+
+function university(id, method, max, extra = {}) {
+  return {
+    id,
+    name: id.toUpperCase(),
+    short: id.toUpperCase(),
+    city: '',
+    province: '',
+    method,
+    methodNote: 'Test fixture',
+    scaleLabel: `out of ${max}`,
+    max,
+    website: 'https://example.org',
+    vibe: 'Test fixture',
+    ...extra,
+  }
+}
+
+function course(uni, overrides = {}) {
+  return {
+    id: 'test-course',
+    uni: uni.id,
+    name: 'Test programme',
+    faculty: 'Test faculty',
+    minAps: 1,
+    requirements: [],
+    careers: [],
+    ...overrides,
+  }
+}
+
+// Validate every subject reference in the live course and university data.
+const knownSubjectKeys = new Set(subjects.SUBJECTS.map((subject) => subject.key))
+const knownUniversityIds = new Set(UNIVERSITIES.map((institution) => institution.id))
+const courseIds = new Set()
+function validateGroup(group, label) {
+  check(Array.isArray(group) && group.length > 0, `${label} has a non-empty subject group`)
+  for (const key of group) {
+    check(knownSubjectKeys.has(key), `${label} uses known NSC subject key "${key}"`)
+  }
+}
+function validateRequirement(requirement, label) {
+  validateGroup(requirement.anyOf, label)
+  check(Number.isFinite(requirement.min) && requirement.min >= 0 && requirement.min <= 100, `${label} has a valid percentage threshold`)
+}
+for (const institution of UNIVERSITIES) {
+  for (const requirement of institution.generalRequirements ?? []) {
+    validateRequirement(requirement, `${institution.id} general requirement`)
+  }
+  if (institution.minimumSubjectsAtLevel?.anyOf) {
+    validateGroup(institution.minimumSubjectsAtLevel.anyOf, `${institution.id} minimum-subject rule`)
+  }
+}
+for (const item of COURSES) {
+  check(!courseIds.has(item.id), `course ID "${item.id}" is unique`)
+  courseIds.add(item.id)
+  check(knownUniversityIds.has(item.uni), `course "${item.id}" maps to a public university`)
+  for (const [index, requirement] of (item.requirements ?? []).entries()) {
+    validateRequirement(requirement, `${item.id} requirement ${index + 1}`)
+  }
+  for (const [index, requirement] of (item.oneOfRequirements ?? []).entries()) {
+    validateRequirement(requirement, `${item.id} alternative ${index + 1}`)
+  }
+  for (const [index, alternatives] of (item.alternativeRequirementGroups ?? []).entries()) {
+    for (const requirement of alternatives) validateRequirement(requirement, `${item.id} alternative group ${index + 1}`)
+  }
+  if (item.uni === 'cput') {
+    check(['method1', 'method2', 'method3'].includes(item.cputApsMethod), `CPUT course "${item.id}" selects a published APS formula`)
+    check(item.apsScaleLabel === 'out of 60' || item.apsScaleLabel === 'out of 80', `CPUT course "${item.id}" has the correct method-specific score scale`)
+  } else {
+    check(!item.cputApsMethod, `Non-CPUT course "${item.id}" does not carry a CPUT-only score formula`)
+  }
+  if (item.apsSubjectGroups) {
+    for (const [index, group] of item.apsSubjectGroups.entries()) validateGroup(group, `${item.id} APS basket ${index + 1}`)
+  }
+  if (item.minimumSubjectGroup) validateGroup(item.minimumSubjectGroup.anyOf, `${item.id} minimum-subject group`)
+  for (const [index, group] of (item.combinedSubjectPoints?.subjectGroups ?? []).entries()) {
+    validateGroup(group, `${item.id} combined AP group ${index + 1}`)
+  }
+}
+
+same(COURSES.length, 270, 'The selected programme catalogue contains 270 records')
+same(COURSES.filter((item) => item.uni === 'nmu').length, 15, 'Fifteen selected NMU 2027 programme records are present')
+same(COURSES.filter((item) => item.uni === 'cput').length, 10, 'Ten selected CPUT 2027 programme routes are present')
+
+// Smoke-test every published programme against a complete, valid profile.
+// This catches bad subject references, unhandled requirement combinations,
+// NaN scores, and status regressions that a few hand-picked fixtures miss.
+const fullProfile = profile(Object.fromEntries(
+  subjects.SUBJECTS.map((subject) => [subject.key, 70]),
+))
+for (const institution of UNIVERSITIES) {
+  // Wits uses the learner's seven NSC results (six academic subjects plus LO).
+  // The all-subject synthetic profile below intentionally contains every
+  // selectable subject key, so use a realistic seven-subject fixture for its
+  // institution-level score while retaining the broad profile for course smoke tests.
+  const scoringProfile = ['wits', 'uwc'].includes(institution.id)
+    ? profile({
+        'english-hl': 70,
+        maths: 70,
+        'physical-sciences': 70,
+        'life-sciences': 70,
+        geography: 70,
+        accounting: 70,
+        'life-orientation': 70,
+      })
+    : fullProfile
+  const result = aps.computeAps(institution, scoringProfile)
+  check(Number.isFinite(result.total), `${institution.id} produces a finite score`)
+  check(result.total >= 0 && result.total <= institution.max, `${institution.id} score stays within its published scale`)
+  const institutionCourses = COURSES.filter((item) => item.uni === institution.id)
+  const matches = matchesForUniversity(institution, fullProfile)
+  same(matches.length, institutionCourses.length, `${institution.id} evaluates every selected programme`)
+  for (const match of matches) {
+    check(Number.isFinite(match.aps.total), `${match.course.id} produces a finite programme APS/AP`)
+    check(['qualify', 'close', 'miss'].includes(match.status), `${match.course.id} returns a valid match status`)
+    check(match.gaps.every((gap) => typeof gap === 'string' && gap.length > 0), `${match.course.id} has valid gap messages`)
+  }
+}
+same(
+  matchesForUniversity(UNIVERSITIES.find((item) => item.id === 'unisa'), fullProfile).length,
+  COURSES.filter((item) => item.uni === 'unisa').length,
+  'UNISA programme routes are all evaluated by the institution matcher',
+)
+
+same(band7(0), 1, 'The NSC 1–7 band maps 0–29% to one point')
+same(band7(80), 7, 'The NSC 1–7 band maps 80–100% to seven points')
+same(band8(90), 8, 'The extended band maps 90–100% to eight points')
+
+const nmu = university('nmu', 'nmu', 607, { scoreLabel: 'Applicant Score (AS)' })
+const nmuSeven = {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    maths: 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+    'life-orientation': 80,
+  }),
+  schoolQuintile: '2',
+}
+const nmuSevenResult = computeAps(nmu, nmuSeven)
+same(nmuSevenResult.total, 427, 'NMU adds six percentages directly and awards the verified 7-point quintile bonus')
+same(nmuSevenResult.counted.length, 6, 'NMU Applicant Score uses six 20-credit subjects')
+same(nmuSevenResult.complete, true, 'NMU seven-subject calculation is complete when quintile and LO are known')
+check(!nmuSevenResult.counted.some((item) => item.subject === 'life-orientation'), 'NMU excludes LO from the six-subject score')
+const nmuEight = {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    maths: 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+    history: 90,
+    'life-orientation': 80,
+  }),
+  schoolQuintile: '4',
+}
+const nmuEightResult = computeAps(nmu, nmuEight, [['history']])
+same(nmuEightResult.total, 445, 'NMU eight-subject route prioritises a programme-required subject and does not award quintile bonus')
+check(nmuEightResult.counted.some((item) => item.subject === 'history'), 'NMU includes the programme-required subject in the six-subject basket')
+same(nmuEightResult.complete, true, 'NMU eight-subject calculation is complete with required subject and quintile known')
+const nmuUnknownQuintile = computeAps(nmu, profile({
+  'sepedi-hl': 80,
+  'english-fal': 70,
+  maths: 60,
+  'physical-sciences': 70,
+  'life-sciences': 65,
+  geography: 75,
+  'life-orientation': 80,
+}))
+same(nmuUnknownQuintile.total, 420, 'NMU shows the base Applicant Score when school quintile is unknown')
+same(nmuUnknownQuintile.complete, false, 'NMU score remains provisional until the school quintile is confirmed')
+const nmuTechnicalMaths = {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    'tech-maths': 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+    'life-orientation': 80,
+  }),
+  schoolQuintile: '4',
+}
+const nmuTechnicalMathsResult = computeAps(nmu, nmuTechnicalMaths)
+same(nmuTechnicalMathsResult.total, 420, 'NMU recognises Technical Mathematics as the compulsory third fundamental subject')
+same(nmuTechnicalMathsResult.complete, true, 'NMU Technical Mathematics route can produce a complete score')
+const nmuNoLoKnownQuintile = computeAps(nmu, {
+  ...profile({
+    'sepedi-hl': 80,
+    'english-fal': 70,
+    maths: 60,
+    'physical-sciences': 70,
+    'life-sciences': 65,
+    geography: 75,
+  }),
+  schoolQuintile: '4',
+})
+same(nmuNoLoKnownQuintile.total, 420, 'NMU does not fabricate a quintile bonus when LO is missing')
+same(nmuNoLoKnownQuintile.complete, false, 'NMU keeps the subject-count route provisional until LO is entered')
+const nmuOverlappingRequirements = computeAps(nmu, nmuEight, [['maths'], ['physical-sciences']])
+same(nmuOverlappingRequirements.total, 445, 'NMU programme-required Mathematics already counted as a fundamental is not counted twice')
+same(nmuOverlappingRequirements.complete, true, 'Overlapping fundamental and programme subject groups do not falsely mark NMU incomplete')
+const nmuElectricalCourse = courses.COURSES.find((item) => item.id === 'nmu-bengtech-electrical')
+const nmuElectricalMatch = matching.evaluateCourse(
+  nmuElectricalCourse,
+  nmu,
+  {
+    ...profile({
+      'sepedi-hl': 80,
+      'english-fal': 70,
+      maths: 60,
+      'physical-sciences': 70,
+      'life-sciences': 65,
+      geography: 75,
+      'life-orientation': 80,
+    }),
+    schoolQuintile: '4',
+  },
+)
+same(nmuElectricalMatch.aps.complete, true, 'NMU engineering programme basket remains complete when Mathematics is both fundamental and programme-required')
+same(nmuElectricalMatch.status, 'qualify', 'NMU electrical engineering route qualifies when the verified score and subject minimums are met')
+const nmuTechnicalEngineeringMatch = matching.evaluateCourse(
+  nmuElectricalCourse,
+  nmu,
+  nmuTechnicalMaths,
+)
+same(nmuTechnicalEngineeringMatch.status, 'qualify', 'NMU electrical engineering route accepts the published Technical Mathematics pathway')
+
+const wits = UNIVERSITIES.find((item) => item.id === 'wits')
+const witsResult = computeAps(wits, profile({
+  'english-hl': 70,
+  maths: 70,
+  'physical-sciences': 70,
+  'life-sciences': 70,
+  geography: 70,
+  accounting: 70,
+  'life-orientation': 70,
+}))
+same(witsResult.counted.length, 7, 'Wits score uses six academic subjects plus Life Orientation')
+same(witsResult.total, 42, 'Wits seven-subject fixture stays within its published 56-point scale')
+same(witsResult.max, 56, 'Wits retains its published maximum')
+
+const ufs = university('ufs', 'ufs', 49, { scoreLabel: 'AP' })
+const ufsMarks = {
+  'english-hl': 90,
+  maths: 80,
+  'physical-sciences': 70,
+  'life-sciences': 60,
+  geography: 50,
+  accounting: 25,
+  'life-orientation': 59,
+}
+const ufsResult = computeAps(ufs, profile(ufsMarks))
+same(ufsResult.total, 30, 'UFS gives zero for an academic mark below 30% and no LO point below 60%')
+same(ufsResult.complete, true, 'UFS score is complete with six academic subjects and LO')
+same(ufsResult.counted.find((item) => item.subject === 'accounting')?.points, 0, 'UFS sub-30 academic mark contributes zero')
+same(ufsResult.counted.find((item) => item.subject === 'life-orientation')?.points, 0, 'UFS LO at 59% contributes zero')
+const ufsLo60 = computeAps(ufs, profile({ ...ufsMarks, 'life-orientation': 60 }))
+same(ufsLo60.total, 31, 'UFS adds one AP point for LO at 60%')
+const ufsNoLo = computeAps(ufs, profile(Object.fromEntries(Object.entries(ufsMarks).filter(([key]) => key !== 'life-orientation'))))
+same(ufsNoLo.complete, false, 'UFS score remains incomplete without the LO result')
+
+const pending = university('cput', 'pending', 0)
+const pendingResult = computeAps(pending, profile({
+  'english-hl': 95,
+  maths: 90,
+  'physical-sciences': 85,
+  'life-sciences': 80,
+  geography: 75,
+  accounting: 70,
+  'life-orientation': 100,
+}))
+same(pendingResult.total, 0, 'An unverified university method must not fabricate an APS total')
+same(pendingResult.max, 0, 'An unverified university method must not imply a score maximum')
+same(pendingResult.counted.length, 0, 'An unverified university method must not select a subject basket')
+same(pendingResult.complete, false, 'An unverified university method must remain incomplete')
+check(pendingResult.notes.some((note) => note.includes('has not yet been verified')), 'Pending method explains why no score is displayed')
+
+const cput = university('cput', 'cput', 80)
+const cputMarks = profile({
+  'english-hl': 50,
+  maths: 50,
+  'physical-sciences': 50,
+  accounting: 50,
+  'life-sciences': 50,
+  geography: 50,
+  'life-orientation': 100,
+})
+const cputMethod1 = computeAps(cput, cputMarks, [['maths'], ['physical-sciences']], false, 'method1')
+same(cputMethod1.total, 30, 'CPUT Method 1 adds the six highest eligible subject percentages and divides by ten')
+same(cputMethod1.max, 60, 'CPUT Method 1 uses a 60-point maximum')
+same(cputMethod1.complete, true, 'CPUT Method 1 is complete with six eligible subjects and required subjects')
+check(!cputMethod1.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1')
+const cputMethod2 = computeAps(cput, cputMarks, [], false, 'method2')
+same(cputMethod2.total, 30, 'CPUT Method 2 doubles Mathematics and Physical Sciences, then adds English and one further subject')
+same(cputMethod2.max, 60, 'CPUT Method 2 uses a 60-point maximum')
+same(cputMethod2.counted.length, 4, 'CPUT Method 2 counts exactly four subjects')
+const cputMethod3 = computeAps(cput, cputMarks, [], false, 'method3')
+same(cputMethod3.total, 40, 'CPUT Method 3 doubles Mathematics and Accounting, then adds English and three further subjects')
+same(cputMethod3.max, 80, 'CPUT Method 3 uses an 80-point maximum')
+same(cputMethod3.counted.length, 6, 'CPUT Method 3 counts exactly six subjects')
+const cputMethod2Missing = computeAps(cput, profile({ 'english-hl': 70, maths: 60, 'life-sciences': 65, geography: 55 }), [], false, 'method2')
+same(cputMethod2Missing.complete, false, 'CPUT Method 2 stays incomplete when Physical Sciences is missing')
+
+const unisa = university('unisa', 'unisa', 42)
+const unisaResult = computeAps(unisa, profile({
+  'english-hl': 95,
+  maths: 85,
+  'physical-sciences': 75,
+  'life-sciences': 65,
+  geography: 55,
+  accounting: 25,
+  'life-orientation': 99,
+}))
+same(unisaResult.total, 30, 'UNISA uses six NSC 1–7 subject bands')
+same(unisaResult.counted.length, 6, 'UNISA counts exactly six academic subjects')
+check(!unisaResult.counted.some((item) => item.subject === 'life-orientation'), 'UNISA excludes Life Orientation even when its mark is high')
+same(unisaResult.complete, true, 'UNISA score is complete with six eligible subjects')
+
+const ul = university('ul', 'ul', 42, {
+  generalRequirements: [{ anyOf: ['life-orientation'], min: 40, label: 'Life Orientation' }],
+  minimumSubjectsAtLevel: { count: 4, min: 50, label: 'Four subjects at 50%' },
+})
+const ulMarks = {
+  'english-hl': 80,
+  maths: 75,
+  'physical-sciences': 70,
+  'life-sciences': 65,
+  geography: 60,
+  accounting: 55,
+  'life-orientation': 45,
+}
+const ulResult = computeAps(ul, profile(ulMarks), [
+  subjects.ENGLISH,
+  ['maths'],
+  ['physical-sciences'],
+])
+same(ulResult.complete, true, 'UL programme APS is complete when the required faculty subjects are in the six')
+check(ulResult.counted.some((item) => item.subject === 'maths'), 'UL keeps required Mathematics in the six-subject basket')
+check(ulResult.counted.some((item) => item.subject === 'physical-sciences'), 'UL keeps required Physical Sciences in the six-subject basket')
+const ulCourse = course(ul, {
+  id: 'ul-test-programme',
+  minAps: 24,
+  apsSubjectGroups: [subjects.ENGLISH, ['maths'], ['physical-sciences']],
+  requirements: [
+    { anyOf: subjects.ENGLISH, min: 50, label: 'English' },
+    { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+  ],
+})
+same(evaluateCourse(ulCourse, ul, profile(ulMarks)).status, 'qualify', 'UL match passes when APS and general/programme gates are met')
+same(evaluateCourse(ulCourse, ul, profile({ ...ulMarks, 'life-orientation': 35 })).status, 'close', 'UL match cannot be labelled as meeting minimums when its general Life Orientation gate is missed by five points')
+const ulWithoutMaths = computeAps(ul, profile(Object.fromEntries(Object.entries(ulMarks).filter(([key]) => key !== 'maths'))), [
+  subjects.ENGLISH,
+  ['maths'],
+  ['physical-sciences'],
+])
+same(ulWithoutMaths.complete, false, 'UL programme APS is incomplete when a required subject is absent')
+
+const univen = university('univen', 'univen', 70)
+const univenResult = computeAps(univen, profile({
+  'english-hl': 65,
+  maths: 95,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 60,
+  accounting: 50,
+  'sepedi-hl': 90,
+  'business-studies': 39,
+  'life-orientation': 100,
+}))
+same(univenResult.total, 51.5, 'UNIVEN sums seven eligible percentage/10 values, retaining one decimal')
+same(univenResult.counted.length, 7, 'UNIVEN counts exactly seven eligible subjects')
+same(univenResult.complete, true, 'UNIVEN score is complete with seven eligible subjects')
+check(!univenResult.counted.some((item) => item.subject === 'life-orientation'), 'UNIVEN excludes Life Orientation even when its mark is high')
+check(!univenResult.counted.some((item) => item.subject === 'business-studies'), 'UNIVEN excludes subjects below 40% from its APS basket')
+same(univenResult.max, 70, 'UNIVEN uses a seven-subject maximum of 70 points')
+const univenIncomplete = computeAps(univen, profile({
+  'english-hl': 65,
+  maths: 95,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 60,
+  accounting: 50,
+  'life-orientation': 100,
+}))
+same(univenIncomplete.complete, false, 'UNIVEN score stays incomplete with fewer than seven NSC results')
+const univenWithSub40 = computeAps(univen, profile({
+  'english-hl': 65,
+  maths: 95,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 60,
+  accounting: 50,
+  'business-studies': 39,
+  'life-orientation': 100,
+}))
+same(univenWithSub40.complete, true, 'UNIVEN can complete the seven-result APS when one entered subject is below 40%')
+same(univenWithSub40.counted.length, 6, 'UNIVEN excludes the sub-40 result without treating it as a missing result')
+
+const rhodes = university('ru', 'rhodes', 60)
+const rhodesResult = computeAps(rhodes, profile({
+  'english-hl': 78,
+  'afrikaans-fal': 73,
+  maths: 69,
+  'life-sciences': 70,
+  'dramatic-arts': 89,
+  accounting: 73,
+  'life-orientation': 90,
+}), [subjects.ENGLISH])
+same(rhodesResult.total, 45.2, 'Rhodes converts percentages to one-decimal points by dividing by ten')
+same(rhodesResult.complete, true, 'Rhodes APS includes English and six eligible subjects')
+check(!rhodesResult.counted.some((item) => item.subject === 'life-orientation'), 'Rhodes excludes Life Orientation')
+
+const wsu = university('wsu', 'wsu', 48)
+const wsuMarks = {
+  'sepedi-hl': 80,
+  'english-fal': 75,
+  maths: 70,
+  'physical-sciences': 65,
+  'life-sciences': 60,
+  geography: 55,
+  'life-orientation': 90,
+}
+const wsuResult = computeAps(wsu, profile(wsuMarks), [['maths'], ['physical-sciences']])
+same(wsuResult.total, 33, 'WSU standard APS uses the two language categories and four other subjects')
+same(wsuResult.complete, true, 'WSU standard APS is complete with both languages and four other subjects')
+check(!wsuResult.counted.some((item) => item.subject === 'life-orientation'), 'WSU excludes LO from the standard six-subject APS')
+const wsuFoundation = computeAps(wsu, profile(wsuMarks), [['maths'], ['physical-sciences']], true)
+same(wsuFoundation.total, 41, 'WSU Foundation Phase exception adds Life Orientation as a seventh subject')
+same(wsuFoundation.max, 56, 'WSU Foundation Phase exception uses a 56-point maximum')
+same(wsuFoundation.complete, true, 'WSU Foundation Phase exception requires and accepts the LO mark')
+
+const incompleteUfs = evaluateCourse(
+  course(ufs, { id: 'ufs-incomplete-test', minAps: 1 }),
+  ufs,
+  profile({
+    'english-hl': 90,
+    maths: 80,
+    'physical-sciences': 70,
+    'life-sciences': 60,
+    geography: 50,
+    'life-orientation': 60,
+  }),
+)
+same(incompleteUfs.status, 'miss', 'An incomplete institutional score cannot be labelled as meeting minimums')
+
+const bachelorPass = matricPassType(profile({
+  'sepedi-hl': 40,
+  'english-fal': 30,
+  maths: 50,
+  accounting: 50,
+  'physical-sciences': 50,
+  geography: 50,
+  'life-orientation': 20,
+}))
+same(bachelorPass.type, "Bachelor's Degree access", 'NSC Bachelor endorsement is checked against the published six-of-seven pattern')
+
+const diplomaPass = matricPassType(profile({
+  'sepedi-hl': 40,
+  'english-fal': 30,
+  maths: 40,
+  accounting: 40,
+  'physical-sciences': 40,
+  geography: 30,
+  'life-orientation': 20,
+}))
+same(diplomaPass.type, 'Diploma access', 'NSC Diploma endorsement recognises the three-subject 40% pattern')
+
+console.log(`Admissions logic checks passed: ${assertions} assertions, including subject-key validation and full-profile smoke tests across ${UNIVERSITIES.length} universities and ${COURSES.length} programmes.`)
