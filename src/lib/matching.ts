@@ -102,7 +102,7 @@ export function evaluateCourse(
 
   const scoreIncomplete =
     ((uni.method === 'top6Standard7' || uni.method === 'top6Standard8' || uni.method === 'wsu') && result.counted.length < 6) ||
-    (Boolean(course.apsMethodOverride?.startsWith('cput')) && result.notes.some((note) => note.startsWith('APS estimate incomplete')))
+    (uni.method.startsWith('cput') && result.notes.some((note) => note.startsWith('APS estimate incomplete')))
   if (scoreIncomplete) {
     gaps.push(`APS estimate incomplete: ${result.counted.length} of 6 required subjects are currently counted.`)
   }
