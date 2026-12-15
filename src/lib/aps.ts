@@ -124,16 +124,17 @@ export function computeAps(
       // UNIVEN 2027: seven highest eligible subjects; LO and marks below 40%
       // are excluded. Each eligible percentage contributes percentage / 10,
       // preserving one decimal place (e.g. 65% = 6.5 points).
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const academicResults = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const pool = academicResults.filter((m) => m.mark >= 40)
       const chosen = pool.slice(0, 7)
       for (const m of chosen) {
         const points = Math.round((m.mark / 10) * 10) / 10
         res.counted.push({ subject: m.subject, mark: m.mark, points })
       }
       res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
-      res.complete = chosen.length === 7
-      if (chosen.length < 7) {
-        res.notes.push(`Only ${chosen.length} eligible subjects are entered; UNIVEN needs seven eligible NSC subjects for a complete APS estimate.`)
+      res.complete = academicResults.length >= 7
+      if (academicResults.length < 7) {
+        res.notes.push(`Only ${academicResults.length} NSC subject result(s) are entered; UNIVEN needs seven NSC results to complete the APS estimate. Results below 40% are entered but contribute no points.`)
       }
       for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
         const reason = isLO(m.subject)
