@@ -54,6 +54,18 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (completedCount < expected) {
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
   }
+  if (uni.method === 'nwu') {
+    const languageSubjects = aps.counted
+      .filter((item) => LANGUAGES.includes(item.subject))
+      .map((item) => item.subject.replace(/-(hl|fal)$/, ''))
+    const distinctLanguages = new Set(languageSubjects)
+    if (distinctLanguages.size < 2) {
+      gaps.push('NWU requires two different official language subjects among the six APS subjects; enter two different official languages.')
+    }
+    if (!aps.counted.some((item) => MATHS_ANY.includes(item.subject))) {
+      gaps.push('NWU requires Mathematics or Mathematical Literacy among the six APS subjects; this compulsory subject is missing.')
+    }
+  }
   if (uni.method === 'nmu') {
     const homeLanguages = LANGUAGES.filter((key) => key.endsWith('-hl'))
     const firstAdditionalLanguages = LANGUAGES.filter((key) => key.endsWith('-fal'))
