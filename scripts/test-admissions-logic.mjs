@@ -262,6 +262,41 @@ assert.equal(band8(90), 8)
   assert(match.gaps.some((gap) => gap.includes('APS estimate incomplete')))
 }
 
+// Duplicate subject rows must never inflate an APS or occupy multiple slots.
+{
+  const uni = university('ul', 'top6Standard7', 42, 'UL')
+  const learner = profile({
+    'english-fal': 75,
+    maths: 50,
+    'physical-sciences': 60,
+    geography: 70,
+    history: 65,
+    accounting: 55,
+    'life-orientation': 99,
+  })
+  learner.subjects.push({ subject: 'maths', mark: 100 })
+  const result = computeAps(uni, learner)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.counted.filter((item) => item.subject === 'maths').length, 1)
+  assert.equal(result.counted.find((item) => item.subject === 'maths')?.mark, 100)
+}
+
+// Advanced Programme marks cannot replace one of the seven NSC subjects in a national pass estimate.
+{
+  const learner = profile({
+    'sepedi-hl': 50,
+    'english-fal': 60,
+    maths: 55,
+    geography: 55,
+    history: 55,
+    accounting: 35,
+    'ap-physics': 100,
+  })
+  const pass = matricPassType(learner)
+  assert.equal(pass.type, '7 subjects needed')
+  assert.equal(pass.qualifies, false)
+}
+
 // UL/Unisa: compulsory programme subjects must be included in the six.
 {
   const uni = university('ul', 'top6Standard7', 42, 'UL')
