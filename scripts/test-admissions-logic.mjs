@@ -160,6 +160,39 @@ assert.equal(band8(90), 8)
   assert.equal(result.total, 72.8)
 }
 
+// CUT: best six academic subjects on its current 8-point scale plus one LO point.
+{
+  const uni = university('cut', 'cut', 49, 'CUT')
+  const learner = profile({
+    'english-fal': 50,
+    maths: 70,
+    'physical-sciences': 60,
+    geography: 80,
+    history: 40,
+    accounting: 30,
+    economics: 90,
+    'life-orientation': 0,
+  })
+  const result = computeAps(uni, learner)
+  assert.equal(result.max, 49)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.counted.find((item) => item.subject === 'life-orientation')?.points, 1)
+  assert(!result.counted.some((item) => item.subject === 'accounting'))
+  assert.equal(result.total, 34)
+}
+
+// CUT course results stay incomplete until all six academic marks and Life Orientation are entered.
+{
+  const uni = university('cut', 'cut', 49, 'CUT')
+  const learner = profile({
+    'english-fal': 70, maths: 70, 'physical-sciences': 60,
+    geography: 60, history: 50, accounting: 50,
+  })
+  const match = evaluateCourse(course({ minAps: 0 }), uni, learner)
+  assert.equal(match.status, 'miss')
+  assert(match.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+}
+
 // UMP Foundation Phase BEd: four prescribed subjects plus three best electives; LO is halved.
 {
   const uni = university('ump', 'ump', 45.5, 'UMP')
@@ -522,4 +555,4 @@ assert.equal(band8(90), 8)
   assert(pass.qualifies)
 }
 
-console.log('Admissions logic tests passed: APS bands, UL, UFS, TUT, WSU, CPUT methods, alternate routes, review states, extra subjects and NSC access.')
+console.log('Admissions logic tests passed: APS bands, CUT, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, review states and NSC access.')
