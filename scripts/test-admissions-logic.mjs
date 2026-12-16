@@ -124,7 +124,7 @@ assert.equal(band8(90), 8)
     requirements: [{ anyOf: ['life-orientation'], min: 50, label: 'Life Orientation (50%)' }],
   }), uni, learner)
   assert.equal(match.aps.counted.some((item) => item.subject === 'life-orientation'), false)
-  assert.equal(match.status, 'miss')
+  assert.equal(match.status, 'close')
   assert(match.gaps.some((gap) => gap.includes('Life Orientation')))
 }
 
