@@ -1,61 +1,50 @@
 # Development branch and main-branch reconciliation
 
 **Reviewed:** 16 December 2026  
-**Purpose:** record the specific integration risks before updating the default branch or closing the active development pull request.
+**Status:** core branch reconciliation completed; pull request #3 is open and mergeable, awaiting review.
 
-## Current Git state
+## Integration result
 
-- Default branch `main`: `696aa745beb6a5ed40d8ab6a71670f2abd9b22e7`.
-- Development code head verified by CI run #862: `1d580e89a456ed59ec854ff100a411b621f36220`. Subsequent commits while writing this reconciliation record only edited documentation; the code tested by run #862 was not changed.
-- Shared merge base: `8bf0c9a0c432394a16de2c128122db395749b9a4`.
-- GitHub comparison: development is **583 commits ahead and 9 behind** `main`; the content diff reports 52 changed files.
-- Pull request #3 is open, not merged, and GitHub reports it as not mergeable.
+The development branch now contains a deliberate two-parent merge commit:
 
-The ahead/behind figures count commits in the branch histories; they are not a measure of lines or files changed. No force push, merge, default-branch update or production deployment has been performed.
+- Merge commit: `ab72a03132157f974a65e498beacd98c9c2a8f42`.
+- First parent (the then-current `main`): `696aa745beb6a5ed40d8ab6a71670f2abd9b22e7`.
+- Second parent (the reviewed development head): `98dd41fd147b5fa7f89e7af691f193c17eee77c2`.
+- Merge tree: `cb9c53f26efaff03cc2ea7074c4ada3c864e2729`, identical to the reviewed development tree.
 
-## The four overlapping files requiring a deliberate merge
+This is a deliberate tree-level reconciliation, not a blind file merge. It records the current main history as a parent while retaining the reviewed development file tree. GitHub now reports the branch as ahead of `main`, zero commits behind, and PR #3 as `mergeable: true`. The PR remains open and has not been merged into `main`; no production deployment was initiated.
 
-Both sides changed these paths after the shared base:
+**Exact merge-commit CI:** GitHub Actions run #866 passed on `ab72a03132157f974a65e498beacd98c9c2a8f42`. The successful checks included dependency installation and audit (zero vulnerabilities), institutional/TVET data validation, ESLint, APS/admissions tests, offline service-worker tests, TVET directory tests, TypeScript and the production build.
+
+The comparison currently reports 54 changed files. GitHub's ahead count includes the development branch history reachable through the second parent; it is not a count of files or lines changed.
+
+## Deliberate resolution of the four overlapping paths
+
+Both branches had independently changed:
 
 1. `src/lib/aps.ts`
 2. `src/components/Results.tsx`
 3. `src/components/Wizard.tsx`
 4. `docs/admissions/2027-university-aps-verification-register.md`
 
-These are not safe to resolve by blindly choosing all files from one side. The development branch contains the detailed institutional calculators, catalogue-specific matching and strict input safeguards. The default branch contains a separate NSC access estimator and its results-banner integration.
+The development versions were retained because they include the institutional APS models, fail-closed input validation, result review states and current verification register. The default-branch zero-mark behaviour was also retained: a genuine 0% is entered data, not a blank field.
 
-## What must be preserved from each side
+The default branch's separate `matricPassType` estimator and Results banner were not carried into the reconciled tree. That implementation used the first seven entered marks when more than seven existed, clamped invalid values to 0–100, and treated English as a proxy for the school's language of learning and teaching. Those assumptions could mislead learners. The redesign requirements are documented separately in `docs/admissions/nsc-pass-estimator-audit.md`.
 
-### Development branch
+## What the reconciled development tree preserves
 
-- `getProfileInputIssue` rejects non-finite/out-of-range marks, duplicate subjects and unknown subject identifiers. A zero is valid, while a value above 100 is rejected rather than silently clamped.
-- The Wizard blocks progression while marks are invalid, and the Results view pauses APS displays until the profile is corrected.
-- The APS engine contains the institution-specific scoring models, 19 configured methods and seven fail-closed pending institutions.
-- The programme matching layer preserves `review / confirm with institution` for incomplete, conflicting or non-APS admission rules.
-- The national verification register and audit files carry the source-level decisions for the 485 university programme records and the partial TVET programme catalogue.
+- `getProfileInputIssue` rejects non-finite/out-of-range marks, duplicates and unknown subject identifiers; zero remains valid.
+- Wizard progression is blocked while invalid marks remain.
+- Results pauses APS calculations and programme comparisons until inputs are corrected.
+- Nineteen university APS/AP methods are configured; seven institutions remain pending rather than being assigned invented formulas.
+- Programme matches preserve `review / confirm with institution` where official requirements are incomplete, non-APS or ambiguous.
+- The university catalogue contains 485 programme records across 26 universities.
+- The TVET directory contains 50 public colleges, 43 DHET occupational/provider records and 321 college-page listings across 15 colleges. The college-page tranche is explicitly partial.
 
-### Default branch
+## Remaining national NSC estimator work
 
-- The main-branch `matricPassType` function introduced a separate national certificate access estimate, and Results uses it in a learner-facing banner. That is a different concept from a university's APS and should not be conflated with one.
-- Main also changed zero marks to count as entered. That behaviour is correct and should be retained.
-- The main-branch estimator takes the first seven entered marks when more than seven are present, and main's `validMarks` clamps values to the 0–100 range. These choices conflict with the development branch's order-independent input model and fail-closed validation.
-- The estimator uses English as a proxy for the language of learning and teaching and identifies a Home Language from the entered subject keys. Those assumptions need to be checked against the applicable national NSC rules and represented explicitly before restoring the banner.
-- The main-branch Wizard's zero-mark check does not include the development branch's full finite-number, range, duplicate and subject-key validation.
+Any future estimator must distinguish an indicative NSC certificate-pattern check, national Higher Certificate/Diploma/Bachelor's access patterns, and each institution's own APS/AP/AS calculation. The LoLT must be selected explicitly rather than assumed to be English. The seven NSC subjects must be explicitly identified or validated as a distinct NSC package rather than silently taking the first seven marks in entry order. Grade 11 outputs must be provisional. Any output must remain guidance, not a claim of certification or an admission offer.
 
-## Safe integration sequence
+## Release position
 
-1. Create a new integration branch from the current `main`, leaving both existing branches intact.
-2. Port the development branch's APS and strict profile validation first. Preserve zero as a valid mark; reject invalid, duplicate and unrecognised entries instead of clamping or scoring them.
-3. Keep the national NSC access estimate separate from university APS. Before reintroducing it, validate the exact subject-count, Home Language, language-of-learning, endorsement and pass-pattern rules against the applicable official national source. Require seven distinct, recognised result entries and do not silently use the first seven in entry order.
-4. Merge the Results and Wizard behaviour so the profile-integrity guard always has priority. Only display the national pass estimate after its own input and rule checks pass.
-5. Use the development branch's detailed APS verification register as the starting point, then incorporate any still-relevant main-branch record without deleting the newer institutional audits.
-6. Run the full CI suite on the integration branch: data validation, dependency audit, lint, APS/admissions tests, offline service-worker tests, TVET-directory tests, TypeScript and production build.
-7. Review the integration diff and preview the built site before updating `main` or deploying.
-
-## Current APS safeguard added during this review
-
-TUT's accessible official 2027 text confirms the Life Orientation and Level 1 exclusions, the six-subject NSC minimum, and programme-specific requirements. It does not explicitly state how the six APS subjects are selected where an applicant has more than six eligible marks. Bokamoso therefore keeps the six-highest calculation provisional in that case, attaches a warning, and puts affected programme outcomes into review rather than confirmed qualify or miss. This safeguard and its regression test passed in CI run #862.
-
-## Release decision
-
-Do not merge PR #3 or deploy this branch until the four overlapping paths have been reconciled using the sequence above. The current state is a validated development branch, not a production release.
+PR #3 is now mergeable, but remains **open and unmerged**. Run #866 passed on the exact two-parent merge commit. The commit has not changed `main` and has not deployed the site. The NSC estimator is intentionally deferred pending its separate redesign and tests.
