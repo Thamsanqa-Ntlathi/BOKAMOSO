@@ -1488,6 +1488,21 @@ try {
   assert.equal(nwuLoLtReview.status, 'review',
     'A potential NWU match must remain under review until the language-of-education requirement is confirmed')
 
+  const nwuTechnicalMathsOnlyProfile = profile([
+    ['english-fal', 80], ['sepedi-hl', 70], ['tech-maths', 60],
+    ['physical-sciences', 60], ['life-sciences', 60], ['geography', 60],
+    ['accounting', 60],
+  ])
+  const nwuTechnicalMathsOnlyMatch = evaluateCourse(
+    COURSES.find((course) => course.id === 'nwu-bsc-it'),
+    nwu,
+    nwuTechnicalMathsOnlyProfile,
+  )
+  assert.ok(nwuTechnicalMathsOnlyMatch.gaps.some((gap) => gap.includes('Mathematics or Mathematical Literacy among the six APS subjects')),
+    'Technical Mathematics may meet a listed programme-specific minimum but must not silently replace the NWU APS core')
+  assert.equal(nwuTechnicalMathsOnlyMatch.status, 'miss',
+    'A Technical Mathematics-only profile must not be shown as meeting NWU general APS requirements')
+
   const nwuDuplicateLanguageProfile = profile([
     ['english-hl', 90], ['english-fal', 80], ['maths', 70],
     ['physical-sciences', 60], ['life-sciences', 50], ['geography', 40],
