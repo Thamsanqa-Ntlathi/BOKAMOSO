@@ -54,7 +54,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'standard7',
     methodNote:
-      'Standard 7-point scale on your six best subjects excluding Life Orientation, max 42. UJ also offers many diplomas and extended programmes that open doors at lower APS scores.',
+      'Standard 7-point NSC scale: add the six highest school-subject ratings and exclude Life Orientation (maximum 42). UJ requires programme-specific subjects to be included in the six counted subjects; those subjects' minimum percentages are checked separately. Maths Paper 3 is not counted. Meeting the APS is not an admission offer.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.uj.ac.za',
