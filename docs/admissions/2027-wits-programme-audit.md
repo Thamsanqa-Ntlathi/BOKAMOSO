@@ -27,6 +27,9 @@ Source: https://www.wits.ac.za/undergraduate/entry-requirements/
 | BSc Eng Electrical | APS 42+; English, Mathematics and Physical Sciences 60% | https://www.wits.ac.za/course-finder/undergraduate/ebe/electrical-engineering/ |
 | BSc Eng Mechanical | APS 42+; English, Mathematics and Physical Sciences 60% | https://www.wits.ac.za/course-finder/undergraduate/ebe/mechanical-engineering/ |
 | BSc Eng Industrial | APS 42+; English, Mathematics and Physical Sciences 60% | https://www.wits.ac.za/course-finder/undergraduate/ebe/industrial-engineering/ |
+| Bachelor of Accounting Science (BAccSc) | APS 44+; English 60%; Mathematics 70% | https://www.wits.ac.za/course-finder/undergraduate/clm/accounting-science-baccsc/ |
+| Bachelor of Economic Science (BEconSc) | APS 42+; English 60%; Mathematics 80% | https://www.wits.ac.za/course-finder/undergraduate/clm/economic-science/ |
+| BCom with Law | APS 43+; English 60%; Mathematics 60% | https://www.wits.ac.za/course-finder/undergraduate/clm/law/ |
 
 Wits' programme pages note that subject levels and APS minimums are threshold guidance, and selection depends on capacity. Science routes also require the National Benchmark Test. Bokamoso therefore retains explicit review warnings where the required NBT or field-specific conditions are not represented in the learner profile.
 
