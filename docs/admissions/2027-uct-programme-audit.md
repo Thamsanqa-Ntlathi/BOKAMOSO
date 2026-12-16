@@ -56,8 +56,19 @@ The generic former `uct-bsceng` umbrella entry was removed because it applied on
 | BSocSc | FPS 380; English HL 50% or FAL 60%; NBT Academic Literacy Intermediate | Same published bands as BA. |
 | BSocSc Philosophy, Politics & Economics (PPE) | FPS 450; Mathematics 60%; English HL 50% or FAL 60%; NBT AL and QL Upper Intermediate | Band A FPS 450 with Proficient NBT AL and QL Upper Intermediate. |
 | Bachelor of Social Work | FPS 380; English HL 50% or FAL 60%; NBT Academic Literacy Intermediate | Band A FPS 450 with Proficient NBT AL; Band B WPS 450; restricted Band C FPS 380. An interview and evidence of professional suitability may also be required. |
+| BA Fine Art | FPS 380; English HL 50% or FAL 60%; NBT Academic Literacy Intermediate | Satisfactory portfolio evaluation required; portfolio performance is the leading indicator and selection is merit-based. |
+| BA Theatre & Performance | FPS 380; English HL 50% or FAL 60%; NBT Academic Literacy Intermediate | Satisfactory audition required; audition performance is the leading indicator and selection is merit-based. |
+| Bachelor of Music (BMus) | FPS 380; English HL 50% or FAL 60%; NBT Academic Literacy Intermediate | Satisfactory audition; NSC Music 60% or equivalent; Unisa Music Theory Grade V or equivalent; Unisa Music Practical Grade VII or above. |
 
-The degree endorsement and programme-specific requirements are shown separately. NBT results, WPS and professional assessments are not estimated.
+The degree endorsement and programme-specific requirements are shown separately. NBT results, WPS and professional assessments are not estimated. Fine Art portfolios and Theatre/Music auditions are not converted into matric percentages. BMus's external theory/practical grade requirements are not represented as CAPS subject marks.
+
+### Law
+
+| Programme | Band A | Band B | Band C / international NSC |
+| --- | --- | --- | --- |
+| Four-year undergraduate LLB | FPS 500; NBT Academic Literacy Proficient and Quantitative Literacy Intermediate or above | WPS 500; same NBT levels; admission described as likely | Targeted redress applicants: FPS 470, NBT AL and QL Proficient or above. International NSC: probable admission at FPS 510, NBT AL Proficient and QL Intermediate or above. |
+
+All undergraduate LLB applicants must write the NBTs wherever they reside. The admission guide also warns that the Faculty cannot admit every applicant who meets minimum criteria because applications exceed places. Bokamoso records the Band A school-subject threshold but does not calculate WPS, determine eligibility for the separate Band C route, or predict an offer; the course remains review-only.
 
 ### Health Sciences
 
@@ -74,7 +85,7 @@ Band B WPS thresholds and NBT performance requirements differ by programme. The 
 ## Implementation and safeguards
 
 - Added / updated UCT routes carry `sourceYear: 2027`, a direct official programme/admissions source URL and a programme-specific `admissionReview` warning.
-- The catalogue now contains 24 UCT programme references. All 24 are kept in the review state because NBTs, WPS, portfolio or other faculty selection conditions can materially affect the actual decision.
+- The catalogue now contains 28 UCT programme references. All 24 are kept in the review state because NBTs, WPS, portfolio or other faculty selection conditions can materially affect the actual decision.
 - The UCT school-subject calculation counts six eligible subjects, includes English and course-required subjects, excludes Life Orientation and Advanced Programme subjects, and assigns zero to results below 40%.
 - Health Sciences' APS subminimum is shown separately from its full FPS. NBT scores are not fabricated or inferred.
 - WPS is not calculated, and the learner profile is not extended to collect personal or family-background information for an adjustment factor.
