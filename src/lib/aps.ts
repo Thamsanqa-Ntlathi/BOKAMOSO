@@ -546,7 +546,7 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
   const enteredMarks = validMarks(profile).filter((m) => !isAP(m.subject))
-  const marks = enteredMarks.slice(0, 7)
+  const marks = enteredMarks
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
   const homeLanguage = marks
@@ -557,12 +557,15 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
     .slice(0, 6)
     .reduce((s, m) => s + band7(m.mark), 0)
 
-  if (marks.length < 7) {
+  if (marks.length !== 7) {
+    const tooMany = marks.length > 7
     return {
-      type: '7 subjects needed',
+      type: tooMany ? 'Select your 7 NSC subjects' : '7 subjects needed',
       aps: aps6,
       qualifies: false,
-      detail: `Enter all 7 subject results to estimate your NSC pass level. You have entered ${marks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
+      detail: tooMany
+        ? `You have entered ${marks.length} recognised NSC subjects. Enter only the seven subjects recorded on your NSC certificate so the national pass estimate uses the correct results; Bokamoso will not guess which seven count. Advanced Programme results are excluded.`
+        : `Enter all 7 subject results to estimate your NSC pass level. You have entered ${marks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
     }
   }
 
@@ -606,7 +609,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
   if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
 
-  if (enteredMarks.length > 7) detail += ' The first 7 recognised NSC subject marks are used for this estimate; Advanced Programme subjects do not replace an NSC subject.'
+
   return { type, aps: aps6, qualifies, detail }
 }
 
