@@ -178,7 +178,37 @@ These five universities remain visible in the picker, but their APS methods are 
 - Sol Plaatje University (SPU)
 - University of Zululand (UNIZULU)
 
-The pending state is intentional. In several cases the sources reviewed describe programme-specific subject levels without enough information to reconstruct the university-wide APS subject selection and weighting rules. Bokamoso should not invent a total in those cases.
+The pending state is intentional. Current official sources are available for all five institutions, but they do not yet provide one sufficiently complete, current university-wide formula that can be implemented safely across the institution. The evidence and unresolved items are recorded below. Bokamoso does not infer missing subject-selection or weighting rules.
+
+### Durban University of Technology (DUT)
+
+The DUT 2027 application and registration information directs applicants to programme-specific career leaflets and instructs them to check both compulsory subjects and the points required for the chosen course. The material reviewed does not set out one central NSC subject-selection formula covering the full university catalogue. The formula therefore remains pending until the faculty leaflets can be cross-checked and a university-wide scoring rule, if one exists, can be established.
+
+Official source: [DUT Application and Registration Information 2027](https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/).
+
+### Mangosuthu University of Technology (MUT)
+
+MUT's current admission-requirements page says each faculty calculates a points aggregate from the applicant's best five subjects and shows a percentage-to-points matrix. It also sets a minimum of five subjects and English at NSC level 4, with additional programme-specific combinations. The current page's displayed matrix does not specify every lower percentage band or clearly state the current-cycle Life Orientation treatment. A 2026 handbook was reviewed as supporting evidence for earlier rules, but an older handbook is not enough to certify the 2027 behaviour. The calculator remains pending until the complete current-cycle band table and LO treatment are confirmed.
+
+Official source: [MUT Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/).
+
+### Sefako Makgatho Health Sciences University (SMU)
+
+SMU's current school pages show that admission is not governed by one simple university-wide APS calculation. For example, MBChB uses a minimum APS of 38 plus a separate pre-selection score built from four core subjects, two additional subjects and Life Orientation. BDS has a different minimum APS (37) and a distinct weighted pre-selection total (23). Pharmacy lists a minimum total of 32 with specified subject-grade requirements, including Life Orientation. These are school-specific ranking and pre-selection models; Bokamoso should model them as per-programme scoring rules rather than assign one generic university APS.
+
+Official sources: [SMU Medicine admission requirements](https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/); [SMU Dentistry admission requirements](https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/); [SMU Pharmacy admission requirements](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/).
+
+### Sol Plaatje University (SPU)
+
+SPU's current public admission page describes the 2026 intake and publishes an APS conversion table, but the page reviewed does not establish a complete 2027 rule for which subjects are counted in every applicant profile. The displayed table also includes subject-specific bonuses, so it should not be reduced to a generic NSC band total without confirming the 2027 subject-selection and bonus conditions. The university remains pending while the 2027 prospectus and programme tables are checked.
+
+Official source: [SPU Admission Requirements](https://www.spu.ac.za/index.php/admission-requirements-2/).
+
+### University of Zululand (UNIZULU)
+
+The official 2022 undergraduate application guide describes a best-six NSC points table excluding Life Orientation. The 2026 Faculty of Commerce, Administration and Law handbook separately describes six relevant subjects, including four designated subjects and two further NSC subjects. This supports a historical best-six approach but does not establish that all faculties use the same current 2027 subject-selection rule. The university remains pending until the 2027 prospectus and faculty handbooks confirm whether the formula is consistently applied.
+
+Official sources: [UNIZULU Applying to Undergraduate Study guide](https://www.unizulu.ac.za/wp-content/uploads/2022/10/ApplyingToStudy.pdf); [UNIZULU Faculty of Commerce, Administration and Law 2026 Handbook](https://www.fcal.unizulu.ac.za/wp-content/uploads/2026/01/FCAL-Handbook-2026.pdf).
 
 ## Matching and data-quality safeguards
 
