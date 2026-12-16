@@ -167,8 +167,7 @@ export function computeAps(
     case 'wits': {
       // Wits uses the best seven, including LO; English and faculty-specific
       // subjects must be included. Additional entered subjects do not all count.
-      const otherLanguageGroup = LANGUAGES.filter((subject) => !ENGLISH.includes(subject))
-      const chosen = chooseSubjects(sortedByMark, 7, [ENGLISH, otherLanguageGroup, ['life-orientation'], ...requiredSubjectGroups])
+      const chosen = chooseSubjects(sortedByMark, 7, [ENGLISH, ['life-orientation'], ...requiredSubjectGroups])
       for (const m of chosen) {
         const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
         res.counted.push({ subject: m.subject, mark: m.mark, points: witsScale(m.mark, kind) })
@@ -176,7 +175,6 @@ export function computeAps(
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of the seven Wits subjects are entered. Add your remaining subjects, including Life Orientation, for a complete estimate.`)
       if (!bestIn(marks, ENGLISH)) res.notes.push('Wits requires English Home Language or First Additional Language.')
-      if (!bestIn(marks.filter((mark) => !isEnglish(mark.subject)), LANGUAGES)) res.notes.push('Wits allocates a separate First Additional Language slot in its seven-subject APS; add another language result.')
       if (!bestIn(marks, ['life-orientation'])) res.notes.push('Wits includes Life Orientation among the best seven subjects; add your LO mark.')
       if (requiredSubjectGroups.some((group) => !bestIn(marks, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
       res.notes.push('Wits counts the best seven subjects including Life Orientation; faculty-specific subjects must be included. Further Studies subjects may also count.')
