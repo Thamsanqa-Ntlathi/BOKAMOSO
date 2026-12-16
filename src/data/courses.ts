@@ -46,11 +46,11 @@ const uctHealthScience = {
 const UCT_EBE_REVIEW =
   'UCT’s 2027 Engineering & the Built Environment guidance publishes separate Faculty Points Score (FPS) and Weighted Points Score (WPS) offer bands. Bokamoso calculates the six-subject FPS component only; it does not calculate WPS or request the background information used for that adjustment. The restricted Band C route is not assessed. NBTs in Mathematics, Academic Literacy and Quantitative Literacy must be written, but the faculty says they are not included in its admission score. Treat this result as a subject-and-FPS review, not an offer.'
 const UCT_COMMERCE_REVIEW =
-  'UCT’s 2027 Commerce selection also uses National Benchmark Test Academic and Quantitative Literacy results. The prospectus publishes different Mathematics thresholds for general Commerce, Computer Science / Statistics & Data Science, and Actuarial Science / Quantitative Finance. Band B uses a WPS adjustment. The guide also publishes a restricted Band C route for some programmes; Bokamoso does not calculate WPS or determine restricted-route eligibility. This is a subject-and-FPS screen, not an admission offer.'
+  'UCT’s 2027 Commerce selection also uses National Benchmark Test Academic and Quantitative Literacy results. The 2027 admission guide publishes different Mathematics thresholds for general Commerce, Computer Science / Statistics & Data Science, and Actuarial Science / Quantitative Finance. Band B uses a WPS adjustment. The guide also publishes a restricted Band C route for some programmes; Bokamoso does not calculate WPS or determine restricted-route eligibility. This is a subject-and-FPS screen, not an admission offer.'
 const UCT_HUMANITIES_REVIEW =
   'UCT’s 2027 Humanities selection also depends on the National Benchmark Test Academic Literacy result; some routes additionally require Quantitative Literacy, an interview, portfolio or audition. Band B uses a WPS adjustment and a restricted Band C route is published for some programmes. Bokamoso does not calculate WPS or assess restricted routes. Treat this as a subject-and-FPS review, not an offer.'
 const UCT_HEALTH_REVIEW =
-  'UCT’s 2027 Health Sciences APS is only the NSC subject component (out of 600). The full Health Sciences FPS adds the three NBT scores (out of 300), and the prospectus publishes separate NBT performance conditions and WPS bands. Bokamoso does not collect NBT scores or calculate WPS, so it cannot determine the full FPS or an admission outcome. Selection is competitive and places are limited.'
+  'UCT’s 2027 Health Sciences APS is only the NSC subject component (out of 600). The full Health Sciences FPS adds the three NBT scores (out of 300), and the 2027 admission guide publishes separate NBT performance conditions and WPS bands. Bokamoso does not collect NBT scores or calculate WPS, so it cannot determine the full FPS or an admission outcome. Selection is competitive and places are limited.'
 
 // TUT's "additional subjects" pool excludes the named core subjects above.
 // Keep this as an explicit array so the static registry validator can verify
@@ -1738,7 +1738,7 @@ export const COURSES: Course[] = [
     admissionReview: UCT_COMMERCE_REVIEW,
     requirements: [uctEnglish(50, 60), pureMaths(60)],
     careers: ['Management consultant', 'Investment banker', 'Data analyst', 'Entrepreneur', 'Business strategist'],
-    note: '2027 mainstream Commerce Band A: FPS 435+, Mathematics 60%, English HL 50% or FAL 60%, and NBT Academic & Quantitative Literacy at Upper Intermediate or above. Specialist streams have higher thresholds; see the separate course references.',
+    note: '2027 mainstream Commerce minimum for possible consideration: FPS 430, Mathematics 60%, English HL 50% or FAL 60%, and NBT Academic & Quantitative Literacy at Upper Intermediate or above. Band A guaranteed admission is published at FPS 435; Band B likely admission is WPS 470. Bokamoso does not calculate WPS or NBT results.',
   },
   {
     id: 'uct-bcom',
@@ -1751,7 +1751,7 @@ export const COURSES: Course[] = [
     admissionReview: UCT_COMMERCE_REVIEW,
     requirements: [uctEnglish(50, 60), pureMaths(60)],
     careers: ['Chartered accountant (via CTA)', 'Financial analyst', 'Auditor', 'Business manager', 'Business analyst'],
-    note: '2027 mainstream Commerce Band A: FPS 435+, Mathematics 60%, English HL 50% or FAL 60%, and NBT Academic & Quantitative Literacy at Upper Intermediate or above. Specialist streams have higher thresholds; see the separate course references.',
+    note: '2027 mainstream Commerce minimum for possible consideration: FPS 430, Mathematics 60%, English HL 50% or FAL 60%, and NBT Academic & Quantitative Literacy at Upper Intermediate or above. Band A guaranteed admission is published at FPS 435; Band B likely admission is WPS 470. Bokamoso does not calculate WPS or NBT results.',
   },
   {
     id: 'uct-geomatics',
@@ -8055,7 +8055,7 @@ COURSES.push(
     admissionReview: UCT_COMMERCE_REVIEW,
     requirements: [uctEnglish(50, 60), pureMaths(70)],
     careers: ['Data scientist', 'Statistician', 'Software developer', 'Business intelligence analyst'],
-    note: 'The 2027 Commerce specialist table sets Band A FPS 435+, Mathematics 70%, English HL 50% or FAL 60%, and NBT AL/QL Upper Intermediate or above. Band B WPS is 470+; a supported academic-development route is separately described.',
+    note: 'The 2027 Commerce specialist route has a minimum FPS 430 for possible consideration; Band A guarantees admission at FPS 435 and Band B is likely at WPS 470. Mathematics 70%, English HL 50% or FAL 60%, and NBT AL/QL Upper Intermediate or above are required. Bokamoso does not calculate NBT or WPS.',
   },
   {
     id: 'uct-commerce-actuarial-quantitative-finance',
@@ -8068,7 +8068,7 @@ COURSES.push(
     admissionReview: UCT_COMMERCE_REVIEW,
     requirements: [uctEnglish(60, 80), pureMaths(80)],
     careers: ['Actuary', 'Quantitative analyst', 'Risk analyst', 'Investment analyst'],
-    note: 'The 2027 specialist table sets Band A FPS 500+, Mathematics 80%, English HL 60% or FAL 80%, and NBT AL/QL Upper Intermediate or above (Proficient for the stated English FAL route). Band B WPS is 525+; a supported academic-development route is separately described.',
+    note: 'The 2027 guide sets Band A guaranteed admission at FPS 500 and Band B likely admission at WPS 525. The minimum subject profile is Mathematics 80%, English HL 60% or FAL 80%, and NBT AL/QL Upper Intermediate or above (Proficient for the stated English FAL route). A restricted Band C route is separately published; Bokamoso does not assess that route or calculate WPS.',
   },
   // Humanities qualification-level admissions. Major selection and some
   // professional or creative specialisations have further conditions.
