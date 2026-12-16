@@ -7734,9 +7734,9 @@ COURSES.push(
     programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=13`,
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
-    requirements: [SPU_ENGLISH, pureMaths(40)],
+    requirements: [SPU_ENGLISH, pureMaths(50)],
     careers: ['Economist', 'Economic analyst', 'Researcher', 'Financial risk analyst', 'Policy analyst'],
-    note: 'The 2026 prospectus specifies Mathematics Level 4 (40–49%) and an APS minimum of 30, alongside English HL Level 4 or English FAL Level 5.',
+    note: 'The 2026 prospectus specifies Mathematics Level 4 (50–59%) and an APS minimum of 30, alongside English HL Level 4 or English FAL Level 5.',
   },
   {
     id: 'spu-bed-foundation-phase-2026',
