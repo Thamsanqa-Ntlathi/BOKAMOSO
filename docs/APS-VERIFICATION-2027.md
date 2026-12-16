@@ -25,9 +25,13 @@
 
 ### Stellenbosch University
 
-The existing implementation calculates a general six-subject NSC average: the best English/Afrikaans language result plus five other eligible subjects, excluding LO. Official Stellenbosch programme material consistently uses NSC aggregates excluding LO and makes clear that selection is faculty-specific. However, the linked “2027 Undergraduate Prospectus” PDF currently resolves to a document whose internal cover identifies it as the **2026** prospectus. That PDF is therefore not sufficient evidence to certify the exact 2027 general six-subject selection formula or every faculty's selection score.
+The official Economic and Management Sciences faculty brochure for the 2026/2027 cycle explicitly defines its NSC average as the **six best subjects, excluding Life Orientation**. It lists English/Afrikaans language thresholds separately from that average. This directly supports a general six-best-subject average for that faculty and shows that forcing a language result into the six is not justified by that source.
 
-**Action:** keep the general average labelled as an estimate, not a definitive university-wide APS; verify the live 2027 faculty selection guidelines and the actual 2027 NSC/IEB prospectus before upgrading its status.
+**Implementation correction:** calculate the general estimate from the six best eligible NSC subjects, excluding LO; evaluate language and other subject thresholds separately at programme level. Do not imply that this one general average reproduces every faculty's selection score. The Engineering faculty, for example, publishes a distinct selection score formula (Mathematics + Physical Sciences + 6 × average of the six best subjects, with further exclusions), so that formula must remain a separate programme/faculty calculation.
+
+The page titled “2027 Undergraduate Prospectus” still links to a PDF whose internal cover identifies it as the **2026** prospectus. It is not used to certify the 2027 general formula. The 2026/2027 EMS faculty brochure is the current primary source for the six-best-subject rule documented here.
+
+**Status:** verified with scope limits. Continue checking each faculty's own current selection guide before describing any result as a complete selection score.
 
 ## Official primary sources
 
@@ -40,7 +44,7 @@ The existing implementation calculates a general six-subject NSC average: the be
 7. UCT — official APS calculator: https://publicaccess.uct.ac.za/psc/public/EMPLOYEE/SA/c/UCT_PUBLIC_MENU.UCT_SS_APS_CALC.GBL?FolderPath=PORTAL_ROOT_OBJECT.NUI_STRUCTURE_CONTENT.PORTAL_GROUPLETS.PUBLIC.UCT_SS_APS_CALC_GBL&IgnoreParamTempl=FolderPath%2CIsFolder&IsFolder=false&page=UCT_SS_APS_CALC
 8. UWC — official South African APS calculator and point table: https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
 9. UKZN — 2027 Undergraduate Prospectus: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
-10. Stellenbosch — prospectus download page (note the PDF cover-year mismatch described above): https://blogs.sun.ac.za/open-day/exhibitions/admissions/
+10. Stellenbosch — Economic and Management Sciences faculty brochure 2026/2027 (six best subjects excluding LO; language thresholds separate): https://files.su.ac.za/public/economic-and-management-sciences/documents/2026-04/suemsfacultybrochureenglish2026digitalawpdf.pdf\n11. Stellenbosch — prospectus download page (linked PDF cover-year mismatch described above): https://blogs.sun.ac.za/open-day/exhibitions/admissions/\n12. Stellenbosch — Chemical Engineering 2027 intake selection score formula (faculty-specific): https://www.su.ac.za/en/faculties/engineering/departments/chemical-engineering/undergraduate/about-beng-programme
 
 ## Engineering and QA follow-ups
 
