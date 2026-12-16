@@ -180,6 +180,31 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'rhodes': {
+      // Rhodes 2027: six counted subjects; percentages are divided by 10.
+      // English and programme-required subjects are included; LO and marks <40 are excluded.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 40)
+      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const chosen: Mark[] = []
+      if (english) chosen.push(english)
+      const requiredRemainder = requiredSubjects.filter((subject) => !chosen.some((m) => m.subject === subject))
+      const remainingPool = pool.filter((m) => !chosen.includes(m))
+      chosen.push(...chooseRequiredFirst(remainingPool, requiredRemainder, 6 - chosen.length))
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark / 10 })
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (chosen.length < 6) res.notes.push(`Rhodes needs six eligible subjects for a complete APS; this estimate includes ${chosen.length}.`)
+      if (!english) res.notes.push('Rhodes requires English as one of the counted subjects; enter English Home Language or First Additional Language.')
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded from Rhodes points (but 50% is required for acceptance)' : m.mark < 40 ? 'Rhodes does not award points below 40%' : 'Outside the six counted subjects',
+        })
+      }
+      res.notes.push('Rhodes scores each of six subjects as its percentage divided by 10. English and programme-required subjects are included; Life Orientation does not score, and results below 40% receive no points. Life Orientation must still be at least 50% for acceptance.')
+      return res
+    }
+
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
