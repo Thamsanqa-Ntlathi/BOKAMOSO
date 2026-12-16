@@ -798,6 +798,25 @@ try {
   const invalidWitsAps = computeAps(UNIVERSITY_MAP.wits, invalidMarkProfile)
   assert.equal(invalidWitsAps.total, 0, 'An invalid profile must not produce a partial Wits score')
   assert.equal(invalidWitsAps.max, 0, 'An invalid profile must not display a score maximum')
+  const invalidMarksChat = getReply('What do I qualify for?', {
+    profile: invalidMarkProfile,
+    selectedUnis: [UNIVERSITY_MAP.wits],
+  })
+  assert.ok(invalidMarksChat.text.includes('can’t safely interpret your APS') &&
+    invalidMarksChat.text.includes('0 to 100'),
+  'The Guide must pause mark-based advice and tell learners to correct invalid marks')
+  const invalidMarksImprovementChat = getReply('How do I improve my Wits APS?', {
+    profile: invalidMarkProfile,
+    selectedUnis: [UNIVERSITY_MAP.wits],
+  })
+  assert.ok(invalidMarksImprovementChat.text.includes('Correct that entry first'),
+    'The Guide must not give subject-improvement recommendations from an invalid profile')
+  const invalidMarksTvetChat = getReply('Tell me about TVET colleges', {
+    profile: invalidMarkProfile,
+    selectedUnis: [UNIVERSITY_MAP.wits],
+  })
+  assert.ok(invalidMarksTvetChat.text.includes('TVET is a practical post-school route'),
+    'Non-APS TVET guidance must remain available when APS inputs need correction')
 
   const duplicateMarkProfile = profile([
     ['english-hl', 80], ['sepedi-fal', 70], ['maths', 80], ['maths', 60],
