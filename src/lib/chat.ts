@@ -2,6 +2,7 @@ import type { ChatMessage, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { TVET_COLLEGES, TVET_PROGRAMMES } from '@/data/tvet'
 import { allMatches, findAlternatives } from './matching'
+import { getProfileInputIssue } from './aps'
 
 interface ChatContext {
   profile: LearnerProfile
@@ -219,6 +220,28 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
       text:
         'The National Benchmark Tests (NBTs) measure academic readiness — the AQL (language & quantitative literacy) and MAT (mathematics). Several universities fold NBT results into selection (Wits medicine, UCT health sciences, Stellenbosch law, UP health sciences). Book them early in the year at nbt.ac.za; you write them once and results go to the universities you choose.',
     }
+
+  // Mark-based guidance must not rely on an invalid learner profile. General
+  // funding, application, NBT and TVET information remains available above.
+  const profileInputIssue = getProfileInputIssue(ctx.profile)
+  const asksForMarkGuidance = has(input, [
+    'improve', 'boost', 'upgrade', 'increase', 'raise', 'better marks', 'push my',
+    'alternative', 'too low', 'out of reach', 'not enough', 'miss', 'cant make', "can't make",
+    'wont qualify', "won't qualify", 'fallback', 'instead', 'confused', "don't know",
+    'not sure what', 'no idea what', 'help me choose', 'choose a course', 'which career',
+    'electrical engineering', 'mechanical engineering', 'civil engineering',
+    'what do my marks suggest', 'strongest subjects', 'my strengths',
+    'qualify', 'options', 'what can i study', 'what can i do', 'matches', 'stand',
+    'eligible', 'courses for me', 'aps', 'how is it calculated', 'how does', 'points score',
+    'what is aps', 'explain',
+  ])
+  if (profileInputIssue && asksForMarkGuidance) {
+    return {
+      role: 'assistant',
+      text: `I can’t safely interpret your APS or course matches yet. ${profileInputIssue} Correct that entry first, then I can give you mark-based guidance. A genuine 0% is valid; leave a field blank only when you have not entered that result.`,
+      chips: ['Tell me about TVET routes', 'How do applications work?', 'How does funding work?'],
+    }
+  }
 
   if (has(input, ['improve', 'boost', 'upgrade', 'increase', 'raise', 'better marks', 'push my']))
     return { role: 'assistant', text: improveTips(ctx, input), chips: ['What do I qualify for?', 'What are my alternatives?'] }
