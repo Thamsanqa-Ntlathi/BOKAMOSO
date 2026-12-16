@@ -2236,18 +2236,18 @@ try {
     'DUT card must distinguish the route-specific best-six ranking and weighted Surveying formula')
   assert.ok(dut.methodNote.includes('doubles Mathematics and Physical Sciences') && dut.methodNote.includes('excludes LO'),
     'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
-  assert.equal(dutCourses.length, 23,
-    'DUT should expose fifteen faculty-flyer leads plus eight additional official 2027 CAO Handbook programme routes')
+  assert.equal(dutCourses.length, 27,
+    'DUT should expose its 15 original faculty-flyer leads, eight CAO Handbook routes and four additional CAO amendment routes')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
     'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should be the only 28-point DUT routes')
-  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 18,
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 21,
     'DUT routes without a single published numeric point total must use a descriptive NSC-entry label, never a made-up APS')
 
   const dutCaoRoutes = dutCourses.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
   )
-  assert.equal(dutCaoRoutes.length, 8,
-    'DUT should expose eight additional programme routes from the official CAO 2027 Handbook')
+  assert.equal(dutCaoRoutes.length, 7,
+    'DUT should retain the seven unchanged routes still sourced from the official CAO 2027 Handbook; the amended Pulp and Paper route must use the later CAO notice')
   assert.ok(dutCaoRoutes.every((course) =>
     course.sourceYear === 2027 && course.applicationDeadline === '2026-09-30' && Boolean(course.programmeCode) && Boolean(course.admissionReview),
   ), 'Every added DUT CAO route must preserve source year, published closing date, programme code and pending-method review warning')
@@ -2259,7 +2259,6 @@ try {
       'DU-D-DA4': 0,
       'DU-P-DA4': 0,
       'DU-D-CLM': 0,
-      'DU-D-DPP': 0,
       'DU-D-PD3': 25,
       'DU-I-ECT': 28,
     },
@@ -2275,12 +2274,56 @@ try {
   assert.equal(COURSES.find((course) => course.programmeCode === 'DU-I-ECT')?.campuses?.[0], 'Indumiso Campus',
     'DUT Civil Technology Education route must preserve the Indumiso campus')
 
-  assert.ok(dutCourses.filter((course) => course.faculty === 'Engineering and the Built Environment').every((course) =>
+  assert.ok(dutCourses.filter((course) => course.pathway === true && course.faculty === 'Engineering and the Built Environment').every((course) =>
     course.applicationDeadline === '2026-12-31' && course.thresholdDescription?.includes('no numeric APS total'),
   ), 'DUT 2027 Engineering ECP leads must preserve the stated 31 December deadline and the absence of a numeric APS')
   assert.ok(dutCourses.filter((course) => course.programmeSourceUrl === 'https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf').every((course) =>
     course.applicationDeadline === '2026-10-31',
   ), 'DUT Applied Sciences faculty-flyer leads must preserve the 31 October 2026 extension date')
+  const dutCaoAmendments = dutCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf',
+  )
+  assert.equal(dutCaoAmendments.length, 6,
+    'DUT Sport Science and Pulp and Paper amendments plus four additional routes must use the later 9 November CAO notice')
+  const dutSportScience = dutCourses.find((course) => course.programmeCode === 'DU-D-SSM')
+  assert.ok(dutSportScience && dutSportScience.minAps === 28 &&
+    dutSportScience.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 50),
+    'DUT Sport Science must use the amended 28-point route with two additional Level 4 20-credit subjects, not the old three')
+  const dutPulpPaper = dutCourses.find((course) => course.programmeCode === 'DU-D-DPP')
+  assert.ok(dutPulpPaper &&
+    dutPulpPaper.requirements.some((requirement) =>
+      requirement.label.includes('Technical Mathematics Level 5') &&
+      requirement.minimumBySubject?.['tech-maths'] === 60) &&
+    dutPulpPaper.requirements.some((requirement) =>
+      requirement.label.includes('Technical Sciences Level 5') &&
+      requirement.minimumBySubject?.['tech-sciences'] === 60) &&
+    dutPulpPaper.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 30),
+    'DUT Pulp and Paper must use the updated English 4, Mathematics/Technical Mathematics, Science/Technical Sciences and two extra Level 3 subjects')
+  const dutChemical = dutCourses.find((course) => course.programmeCode === 'DU-D-ECH')
+  assert.ok(dutChemical && dutChemical.minAps === 0 && dutChemical.nscEndorsement === 'bachelor' &&
+    dutChemical.requirements.some((requirement) => requirement.minimumBySubject?.['tech-maths'] === 60) &&
+    dutChemical.requirements.some((requirement) => requirement.minimumBySubject?.['tech-sciences'] === 60),
+    'DUT mainstream Chemical Engineering must preserve the current conditional technical-subject alternatives without inventing a points total')
+  const dutCivilDiploma = dutCourses.find((course) => course.programmeCode === 'DU-I-DNC')
+  assert.ok(dutCivilDiploma && dutCivilDiploma.nscEndorsement === 'diploma' &&
+    dutCivilDiploma.campuses?.includes('Indumiso Campus') &&
+    dutCivilDiploma.requirements.some((requirement) => requirement.minSubjects === 3 && requirement.min === 50) &&
+    !dutCivilDiploma.requirements.some((requirement) => requirement.anyOf.includes('tech-sciences')),
+    'DUT Civil Engineering Diploma must use the new three-subject requirement and must not preserve the removed Technical Sciences alternative')
+  const dutTourism = dutCourses.find((course) => course.programmeCode === 'DU-D-DTM')
+  assert.ok(dutTourism && dutTourism.minAps === 26 &&
+    dutTourism.requirements.some((requirement) =>
+      requirement.anyOf.includes('accounting') &&
+      requirement.minimumBySubject?.['maths-lit'] === 40) &&
+    dutTourism.requirements.some((requirement) => requirement.minSubjects === 3 && requirement.min === 30),
+    'DUT Tourism Management must retain the 26-point threshold and the latest Mathematics/Mathematical Literacy/Accounting alternative with three other Level 3 subjects')
+  const dutEcotourism = dutCourses.find((course) => course.programmeCode === 'DU-P-ET3')
+  assert.ok(dutEcotourism && dutEcotourism.minAps === 0 &&
+    dutEcotourism.thresholdDescription?.includes('score cell is blank') &&
+    dutEcotourism.campuses?.includes('Pietermaritzburg') &&
+    dutEcotourism.requirements.some((requirement) => requirement.anyOf.includes('geography') && requirement.min === 50) &&
+    dutEcotourism.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 30),
+    'DUT Ecotourism must not carry forward the superseded 25-point value when the updated CAO NSC score cell is blank')
   const dutLeads = matchesForUniversity(dut, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['maths-lit', 100],
     ['tech-maths', 100], ['physical-sciences', 100], ['tech-sciences', 100],
@@ -2288,7 +2331,7 @@ try {
     ['business-studies', 100], ['tourism', 100], ['it', 100],
     ['life-orientation', 100],
   ]))
-  assert.equal(dutLeads.length, 23, 'All DUT source-linked programme leads must appear in the results workflow')
+  assert.equal(dutLeads.length, 27, 'All DUT source-linked programme leads must appear in the results workflow')
   assert.ok(dutLeads.every((match) =>
     match.status === 'review' && match.aps.total === 0 && match.apsShort === 0 &&
     match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
@@ -2306,7 +2349,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 27 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
