@@ -1468,6 +1468,22 @@ try {
   assert.ok(tutRequired.counted.some((item) => item.subject === 'accounting'),
     'TUT programme-required subjects must be included in the six APS subjects when provided')
 
+  const tutSelectionReviewCourse = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
+    tut,
+    profile([
+      ['english-fal', 50], ['maths', 50], ['physical-sciences', 50],
+      ['life-sciences', 50], ['history', 50], ['geography', 50],
+      ['accounting', 50], ['life-orientation', 99],
+    ]),
+  )
+  assert.ok(tutSelectionReviewCourse.aps.reviewNotes?.some((note) => note.includes('does not explicitly say how the six APS subjects are selected')),
+    'TUT must disclose the unresolved official selection rule when more than six eligible marks are available')
+  assert.equal(tutSelectionReviewCourse.aps.counted.length, 6,
+    'TUT may show a provisional six-subject estimate while clearly flagging the source ambiguity')
+  assert.equal(tutSelectionReviewCourse.status, 'review',
+    'TUT must not label a potentially affected result as a confirmed miss or eligibility outcome')
+
   const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.equal(tutCourses.length, 47, 'TUT catalogue should include forty-seven source-linked 2027 programme routes')
   assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('First-Year-Course_Information.pdf')),
