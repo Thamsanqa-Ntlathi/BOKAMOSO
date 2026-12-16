@@ -139,7 +139,7 @@ Official sources (checked 16 December 2026):
 - Food Science and Technology leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Food%20Tech.pdf
 
 ### Mangosuthu University of Technology (MUT)
-**Status: pending — rechecked against the current official general admissions and application pages on 15 December 2026; important calculator inputs remain unspecified.**
+**Status: pending — rechecked against the current official general admissions and application pages on 16 December 2026; important calculator inputs remain unspecified.**
 
 The official general admissions page says faculty aggregates use the best five subjects. Its NSC matrix publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It still publishes no value for 0–39%, and it does not state a general Life Orientation rule. The page says faculty minimums are programme-specific and points applicants to the CAO handbook.
 
@@ -198,7 +198,7 @@ Sources (official UFH material rechecked 16 December 2026):
 - Official 2026 General Prospectus, APS conversion and LO cap (historical reference only): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
 
 ### Sefako Makgatho Health Sciences University (SMU)
-**Status: pending — rechecked against live official school pages and the university's 2026/2027 prospectus index on 15 December 2026. The evidence confirms school-specific scoring constructions rather than one common 2027 institutional calculator.**
+**Status: pending — rechecked against live official school pages and the university's 2026/2027 prospectus index on 16 December 2026. The evidence confirms school-specific scoring constructions rather than one common 2027 institutional calculator.**
 
 The official Undergraduate Students page links a **2026/2027 Undergraduate Prospectus** and lists 2026 school calendars for Medicine, Dentistry, Pharmacy and Science and Technology; the linked Health Care Sciences calendar is 2025. The live school admissions pages do not consistently state an intake year, and the university says school rules may be amended after publication. The 2027 application page confirms that 2027 undergraduate applications opened 1 April 2026 and closed 31 July 2026; this confirms the cycle, not that every current school-page rule is a verified 2027 rule.
 
@@ -302,7 +302,7 @@ Selected examples: Mechanical Engineering has a published minimum of 24 with Eng
 
 The live VUT how-to-apply page currently states that **2027 online applications are closed**. These source-year 2027 programme details must not be presented as proof that a current intake is open, nor should any closing date be inferred from an older PDF.
 
-Sources (official VUT material, checked 14 December 2026):
+Sources (official VUT material, rechecked 16 December 2026):
 - 2027 Undergraduate Minimum Admission Requirements: https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
 - Current how-to-apply / intake status: https://vut.ac.za/how-to-apply/
 
