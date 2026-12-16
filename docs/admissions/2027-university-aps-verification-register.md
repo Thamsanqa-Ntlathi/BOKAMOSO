@@ -83,6 +83,21 @@ Official sources (UNISA 2027 qualification pages):
 - Higher Certificate in Mathematics and Statistics: https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Mathematics-and-Statistics-%2890129%29
 - Higher Certificate in Physical Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Physical-Sciences-%2890101%29
 
+## Completed source review: University of Pretoria (UP) — 2027
+
+**Status: configured with a review safeguard when more than six recognised 20-credit marks are entered. Rechecked 16 December 2026.**
+
+UP's APS conversion uses the NSC 1–7 scale on six recognised 20-credit subjects, excludes Life Orientation (a 10-credit subject), and has a maximum of 42. The 2027 admission requirements tables supply current programme APS floors and subject-level conditions; these are separate checks from the general APS.
+
+The unresolved point is subject selection when more than six eligible 20-credit subjects are entered. UP's official materials describe six recognised subjects, and an older official guide uses the wording “any six”, but the accessible current sources do not explicitly confirm a highest-six selection rule. Bokamoso therefore calculates the six highest marks provisionally in this edge case, adds a review warning, and prevents the learner's result from being presented as a confirmed qualify/miss outcome. Profiles with exactly six eligible subjects are not affected by this ambiguity.
+
+Added `docs/admissions/2027-up-aps-audit.md` and regression tests for the ordinary six-subject profile and the additional-subject review safeguard. UP's programme-specific English, Mathematics, Physical Sciences and other minima remain separate unless a course rule explicitly states otherwise.
+
+Official sources:
+- 2027 admission requirements tables: https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf
+- 2026 NSC/IEB Undergraduate Prospectus: https://www.up.ac.za/media/shared/368/2025/up_ug-prospectus-2026_nsc-ieb_devv4_web.zp260601.pdf
+- UP student recruitment APS explainer: https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-tuks-student.zp70841.pdf
+
 ## Completed source review: University of Johannesburg (UJ) — 2027
 
 **Status: configured — six-subject 1–7 NSC method rechecked 16 December 2026.**
