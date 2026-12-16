@@ -3,10 +3,18 @@ import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
-const validMarks = (profile: LearnerProfile): Mark[] =>
-  profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+const validMarks = (profile: LearnerProfile): Mark[] => {
+  // A subject can contribute only once. Keep the strongest recorded mark if
+  // a legacy profile or an edited saved profile contains duplicate subject rows.
+  const bestBySubject = new Map<string, Mark>()
+  for (const subject of profile.subjects) {
+    if (typeof subject.mark !== 'number' || subject.mark < 0) continue
+    const mark = Math.min(100, Math.max(0, subject.mark))
+    const previous = bestBySubject.get(subject.subject)
+    if (!previous || mark > previous.mark) bestBySubject.set(subject.subject, { subject: subject.subject, mark })
+  }
+  return [...bestBySubject.values()]
+}
 
 /** Standard NSC 7-point band */
 export const band7 = (pct: number): number =>
@@ -413,11 +421,13 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
 
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
-  const enteredMarks = validMarks(profile)
+  const enteredMarks = validMarks(profile).filter((m) => !isAP(m.subject))
   const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-  const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
+  const homeLanguage = marks
+    .filter((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
+    .sort((a, b) => b.mark - a.mark)[0]
   const aps6 = pool
     .sort((a, b) => b.mark - a.mark)
     .slice(0, 6)
@@ -472,7 +482,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
   if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
 
-  if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
+  if (enteredMarks.length > 7) detail += ' The first 7 recognised NSC subject marks are used for this estimate; Advanced Programme subjects do not replace an NSC subject.'
   return { type, aps: aps6, qualifies, detail }
 }
 
