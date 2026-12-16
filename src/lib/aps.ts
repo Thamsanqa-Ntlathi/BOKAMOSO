@@ -714,6 +714,10 @@ export function computeAps(
       res.notes.push(uni.method === 'standard8'
         ? 'UKZN uses six subjects and awards 8 points for 90%+; Life Orientation is excluded.'
         : 'Six best subjects are counted, excluding Life Orientation. Check the selected programme for additional subject requirements.')
+      if (uni.id === 'ukzn' && chosen.some((mark) => mark.mark >= 90)) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('UKZN’s 2027 prospectus says 90–100% earns 8 points, but the printed conversion table still places 80–100% in the 7-point row. Bokamoso follows the explicit 8-point statement; confirm a score using any selected 90%+ mark with UKZN before relying on it.')
+      }
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({
           subject: m.subject,
