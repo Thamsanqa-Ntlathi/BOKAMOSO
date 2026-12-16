@@ -1,6 +1,6 @@
 # VUT 2027 programme requirements audit
 
-**Evidence checked:** 14 December 2026  
+**Evidence checked:** 16 December 2026  
 **Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
 **Implementation:** 46 programme research leads; institution APS remains pending.
 
