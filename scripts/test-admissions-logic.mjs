@@ -544,6 +544,56 @@ assert.equal(band8(90), 8)
   assert.equal(match.apsRequired, 18)
 }
 
+// UFH: all seven NSC subjects count; the Life Orientation contribution is capped at four.
+{
+  const uni = university('ufh', 'ufh', 52, 'UFH')
+  const learner = profile({
+    'english-fal': 50,
+    maths: 80,
+    'physical-sciences': 90,
+    'life-sciences': 70,
+    geography: 60,
+    history: 40,
+    'life-orientation': 90,
+  })
+  const result = computeAps(uni, learner)
+  assert.equal(result.max, 52)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.counted.find((item) => item.subject === 'life-orientation')?.points, 4)
+  assert.equal(result.total, 37)
+}
+
+// UFH gives zero APS points below 30%; Life Orientation under 30% also scores zero.
+{
+  const uni = university('ufh', 'ufh', 52, 'UFH')
+  const learner = profile({
+    'english-fal': 50,
+    maths: 80,
+    'physical-sciences': 90,
+    'life-sciences': 70,
+    geography: 29,
+    history: 40,
+    'life-orientation': 29,
+  })
+  const result = computeAps(uni, learner)
+  assert.equal(result.counted.find((item) => item.subject === 'geography')?.points, 0)
+  assert.equal(result.counted.find((item) => item.subject === 'life-orientation')?.points, 0)
+  assert.equal(result.total, 28)
+}
+
+// UFH match results stay incomplete when more than six academic subject marks make the seven certificate subjects ambiguous.
+{
+  const uni = university('ufh', 'ufh', 52, 'UFH')
+  const learner = profile({
+    'english-fal': 70, maths: 70, 'physical-sciences': 60,
+    'life-sciences': 60, geography: 60, history: 60,
+    accounting: 60, economics: 60, 'life-orientation': 70,
+  })
+  const match = evaluateCourse(course({ minAps: 0 }), uni, learner)
+  assert.equal(match.status, 'miss')
+  assert(match.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+}
+
 // National NSC pass estimates are deliberately kept separate from university APS.
 {
   const learner = profile({
@@ -555,4 +605,4 @@ assert.equal(band8(90), 8)
   assert(pass.qualifies)
 }
 
-console.log('Admissions logic tests passed: APS bands, CUT, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, review states and NSC access.')
+console.log('Admissions logic tests passed: APS bands, CUT, UFH, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, review states and NSC access.')
