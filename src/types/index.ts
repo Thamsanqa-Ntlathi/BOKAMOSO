@@ -76,6 +76,8 @@ export interface Course {
   applicationDeadline?: string
   /** Human-readable published entry route when a numeric APS floor is not stated. */
   thresholdDescription?: string
+  /** Set when the programme uses a non-APS assessment that this app does not calculate. */
+  scoreType?: 'aps' | 'not-calculated'
   /** Direct official programme page used for a current cross-check, where available. */
   programmeSourceUrl?: string
   /** Non-computational admission ambiguity that must be confirmed with the institution. */
