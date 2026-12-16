@@ -19,8 +19,8 @@ Source: https://www.wits.ac.za/undergraduate/entry-requirements/
 | --- | --- | --- |
 | BCom General | APS 38+; English 60%; Mathematics 60% | https://www.wits.ac.za/course-finder/undergraduate/clm/commerce/ |
 | BA | APS 36+; English 60% | https://www.wits.ac.za/course-finder/undergraduate/humanities/ba/ |
-| Four-year undergraduate LLB | APS 46+; English 70%; Mathematics 60% or Mathematical Literacy 70% | https://www.wits.ac.za/course-finder/undergraduate/clm/law/llb/ |
-| BSc General | APS 42+; English 60%; Mathematics 60%; NBT required; fields differ | https://www.wits.ac.za/course-finder/undergraduate/science/bachelor-of-science/ |
+| Four-year undergraduate LLB | APS 46+; English 70%; Mathematics 60% or Mathematical Literacy 70% | https://www.wits.ac.za/course-finder/undergraduate/clm/llb-law/ |
+| BSc General | APS 42+; English 60%; Mathematics 60%; NBT required; fields differ | https://www.wits.ac.za/course-finder/undergraduate/science/bsc/ |
 | BSc Computer Science | APS 44+; English 60%; Mathematics 70%; NBT required | https://www.wits.ac.za/course-finder/undergraduate/science/computer-science/ |
 | BSc Actuarial Science | APS 44+; English, Mathematics and Physical Sciences 80%; NBT required | https://www.wits.ac.za/course-finder/undergraduate/science/actuarial-science/ |
 | BSc Eng Civil | APS 42+; English, Mathematics and Physical Sciences 60% | https://www.wits.ac.za/course-finder/undergraduate/ebe/civil-engineering/ |
