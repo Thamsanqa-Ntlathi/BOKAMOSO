@@ -480,9 +480,24 @@ export function evaluateCourse(
  * describes whether the institutional scoring inputs are complete.
  */
 export function getApsCompletionWarning(matches: CourseMatch[]): string | undefined {
-  return matches
+  const institutionalGap = matches
     .flatMap((match) => match.gaps)
     .find((gap) => /^(?:APS|UFS AP) incomplete:/.test(gap))
+  if (institutionalGap) return institutionalGap
+
+  // TUT's six-NSC-subject admission baseline is distinct from the APS score:
+  // LO and Level 1 marks may count as NSC entries but are excluded from APS.
+  // Preserve the baseline check above, while separately disclosing a score
+  // that currently has fewer than six eligible scored subjects.
+  const tutPartial = matches.find(
+    (match) => match.aps.uni.method === 'tut' && match.aps.max > 0 && match.aps.counted.length < 6,
+  )
+  if (tutPartial) {
+    const scored = tutPartial.aps.counted.length
+    return `${scored} of 6 eligible subjects currently contribute to the TUT APS. Life Orientation and Level 1 marks (0–29%) are excluded from the score, even though they may still be NSC subject entries.`
+  }
+
+  return undefined
 }
 
 /** Each course is calculated independently because some institutions count required subjects in the APS. */
