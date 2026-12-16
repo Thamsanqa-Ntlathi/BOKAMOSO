@@ -45,13 +45,13 @@ const courseEntries = [...courses.matchAll(/id: '([^']+)',\s*\n\s*uni: '([^']+)'
 const courseIds = courseEntries.map((match) => match[1])
 unique(courseIds, 'course IDs')
 const courseUniversities = new Set(courseEntries.map((match) => match[2]))
-assert.equal(courseUniversities.size, 18, 'The current programme catalogue should cover 18 universities')
-assert.equal(courseEntries.length, 247, 'The current programme catalogue should contain 247 explicit course records')
+assert.equal(courseUniversities.size, 19, 'The current programme catalogue should cover 19 universities')
+assert.equal(courseEntries.length, 273, 'The current programme catalogue should contain 273 explicit course records')
 for (const match of courseEntries) {
   assert(methodsByUniversity.has(match[2]), `Course ${match[1]} references an unknown university: ${match[2]}`)
 }
 
-const newlyVerifiedUniversities = ['cut', 'cput', 'tut', 'ul', 'unisa', 'ufs', 'univen', 'ru', 'ump', 'vut', 'wsu']
+const newlyVerifiedUniversities = ['cut', 'cput', 'tut', 'ul', 'unisa', 'ufs', 'univen', 'ru', 'ump', 'ufh', 'vut', 'wsu']
 for (const id of newlyVerifiedUniversities) {
   const start = universities.indexOf(`id: '${id}'`)
   assert(start >= 0, `Missing university record: ${id}`)
@@ -77,8 +77,8 @@ for (const language of languages) {
 
 assert(aps.includes("otherAt50 >= 4 && otherAt30 >= 5"), 'Bachelor pass estimate must check four 50% subjects and the additional 30% subject')
 assert(results.includes('Department of Basic Education · NSC pass requirements'), 'NSC pass banner should link to the official DBE source')
-assert(readme.includes('APS calculators with current-source records are active for 19 universities') && readme.includes('247 indicative programme records across 18 universities'), 'README coverage totals are stale')
-assert(verification.includes('| APS methods active | 19 |') && verification.includes('| Programme records in the catalogue | 247 |') && verification.includes('| Universities with programme records | 18 |'), 'Verification register coverage totals are stale')
+assert(readme.includes('APS calculators with current-source records are active for 20 universities') && readme.includes('273 indicative programme records across 19 universities'), 'README coverage totals are stale')
+assert(verification.includes('| APS methods active | 20 |') && verification.includes('| Programme records in the catalogue | 273 |') && verification.includes('| Universities with programme records | 19 |'), 'Verification register coverage totals are stale')
 
 console.log([
   'Admissions data checks passed.',
