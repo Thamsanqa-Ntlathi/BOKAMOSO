@@ -114,6 +114,7 @@ export function evaluateCourse(
     (uni.method === 'ufs' && result.counted.filter((item) => item.subject !== 'life-orientation').length < 6) ||
     (uni.method === 'tut' && result.counted.length < 6) ||
     (uni.method === 'cut' && (result.counted.filter((item) => item.subject !== 'life-orientation').length < 6 || !result.counted.some((item) => item.subject === 'life-orientation'))) ||
+    (uni.method === 'ufh' && (result.counted.filter((item) => item.subject !== 'life-orientation').length !== 6 || !result.counted.some((item) => item.subject === 'life-orientation') || result.notes.some((note) => note.startsWith('APS estimate incomplete')))) ||
     (uni.method === 'univen' && result.counted.length < 7) ||
     (uni.method === 'ump' && (result.counted.length < 7 || result.notes.some((note) => note.includes('programme-prescribed elective subjects')))) ||
     (uni.method === 'rhodes' && (result.counted.length < 6 || result.notes.some((note) => note.includes('requires English')))) ||
