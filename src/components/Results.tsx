@@ -254,7 +254,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-xl font-semibold">{uni.short}</span>
                   <span className="text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {uni.method === 'uwc' ? `out of ${aps.max}` : uni.scaleLabel}
+                    {profileInputIssue ? 'score paused' : uni.method === 'uwc' ? `out of ${aps.max}` : uni.scaleLabel}
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
