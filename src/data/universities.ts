@@ -154,7 +154,6 @@ export const UNIVERSITIES: University[] = [
     apsVerifiedOn: '2026-12-16',
     vibe: 'Current admission-point calculator and 2026 calendar agree on six best subjects plus a one-point Life Orientation allowance; course catalogue still needs to be entered.',
   },
-  },
   {
     id: 'dut',
     name: 'Durban University of Technology',
