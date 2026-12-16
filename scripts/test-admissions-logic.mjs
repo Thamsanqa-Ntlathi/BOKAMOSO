@@ -119,6 +119,42 @@ assert.equal(band8(90), 8)
   assert.equal(result.total, 72.8)
 }
 
+// UNIVEN: seven highest marks at 40% or above, continuous decimal points; LO excluded.
+{
+  const uni = university('univen', 'univen', 70, 'UNIVEN')
+  const learner = profile({
+    'english-fal': 80,
+    maths: 79,
+    'physical-sciences': 70,
+    'life-sciences': 69,
+    geography: 60,
+    accounting: 59,
+    history: 45,
+    economics: 90,
+    tourism: 39,
+    'life-orientation': 100,
+  })
+  const result = computeAps(uni, learner)
+  assert.equal(result.max, 70)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.total, 50.7)
+  assert(!result.counted.some((item) => item.subject === 'life-orientation' || item.subject === 'tourism' || item.subject === 'history'))
+  assert(result.notes.some((note) => note.includes('seven highest subjects')))
+}
+
+// UNIVEN course matching must not qualify while fewer than seven eligible subjects are entered.
+{
+  const uni = university('univen', 'univen', 70, 'UNIVEN')
+  const learner = profile({
+    'english-fal': 80, maths: 79, 'physical-sciences': 70,
+    'life-sciences': 69, geography: 60, accounting: 59,
+    'life-orientation': 100, tourism: 38,
+  })
+  const match = evaluateCourse(course({ minAps: 0 }), uni, learner)
+  assert.equal(match.status, 'miss')
+  assert(match.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+}
+
 // UL/Unisa: compulsory programme subjects must be included in the six.
 {
   const uni = university('ul', 'top6Standard7', 42, 'UL')
