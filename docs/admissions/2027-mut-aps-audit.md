@@ -1,6 +1,6 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 15 December 2026  
+**Review date:** 16 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
