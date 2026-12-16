@@ -30,6 +30,57 @@ try {
   })
 
 
+  // Wits' public 2027 pages use materially different admission models:
+  // conventional faculties use the Wits seven-subject APS, while Health Sciences
+  // uses a five-subject Composite Index (75% matric + 25% NBT), not an APS.
+  const wits = UNIVERSITY_MAP.wits
+  const witsCourses = COURSES.filter((course) => course.uni === 'wits')
+  assert.equal(witsCourses.length, 13, 'Wits should contain distinct 2027 course references, not broad unverified faculty placeholders')
+  assert.ok(!witsCourses.some((course) => course.id === 'wits-eng'),
+    'The single umbrella engineering course must be replaced by programme-specific routes')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-bcom')?.minAps, 38,
+    'Wits BCom General should use the published 38-point minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-ba')?.minAps, 36,
+    'Wits BA should use the published 36-point minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-llb')?.minAps, 46,
+    'Wits four-year undergraduate LLB should use its 46-point minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-llb')?.requirements.find((req) => req.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 70,
+    'Wits LLB must preserve the higher Mathematical Literacy threshold')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-computer-science')?.minAps, 44,
+    'Wits Computer Science should use APS 44+')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-actuarial-science')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 80,
+    'Wits Actuarial Science requires Mathematics Level 7 (80%)')
+  for (const id of ['wits-civil-engineering','wits-electrical-engineering','wits-mechanical-engineering','wits-industrial-engineering']) {
+    const engineering = witsCourses.find((course) => course.id === id)
+    assert.equal(engineering?.minAps, 42, `${id} should preserve the published APS 42+ minimum`)
+    assert.equal(engineering?.requirements.find((req) => req.anyOf.includes('physical-sciences'))?.min, 60,
+      `${id} should preserve Physical Sciences Level 5 (60%)`)
+    assert.equal(engineering?.sourceYear, 2027, `${id} should carry the 2027 source year`)
+  }
+  const witsHealth = witsCourses.filter((course) => course.scoreType === 'not-calculated')
+  assert.equal(witsHealth.length, 4, 'Wits Health Sciences references must not be modelled as ordinary APS courses')
+  assert.ok(witsHealth.every((course) =>
+    course.minAps === 0 &&
+    course.programmeSourceUrl?.startsWith('https://www.wits.ac.za/') &&
+    course.sourceYear === 2027 &&
+    course.admissionReview &&
+    course.thresholdDescription?.includes('Composite Index'),
+  ), 'Wits Health Sciences records must state the non-APS Composite Index and keep official sources')
+  const perfectWitsProfile = profile([
+    ['english-hl', 95], ['maths', 95], ['physical-sciences', 95],
+    ['life-sciences', 95], ['geography', 90], ['sepedi-hl', 90],
+    ['life-orientation', 95],
+  ])
+  for (const course of witsHealth) {
+    const match = evaluateCourse(course, wits, perfectWitsProfile)
+    assert.equal(match.status, 'review', `${course.id} must remain review-only because CI/NBT are not modelled`)
+    assert.equal(match.aps.total, 0, `${course.id} must not expose a misleading university APS as a course score`)
+    assert.equal(match.aps.max, 0, `${course.id} must not show an APS scale`)
+    assert.equal(match.aps.counted.length, 0, `${course.id} must not show APS-counted subjects`)
+    assert.equal(match.requiredAps, 0, `${course.id} must not imply an APS minimum`)
+    assert.ok(match.gaps[0].includes('Composite Index'), `${course.id} must explain the actual faculty selection model`)
+  }
+
   // UCT's 2027 catalogue is split by official faculty/programme thresholds.
   // The school-subject score is calculable, but NBT/WPS or portfolio decisions
   // are not; therefore all new UCT routes must remain review-only.
