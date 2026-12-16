@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
-import { band8, computeAps } from './aps'
+import { band8, computeAps, getProfileInputIssue } from './aps'
 
 /**
  * Evaluate one course using its university's APS rules and the programme's
@@ -218,6 +218,7 @@ export function evaluateCourse(
   aps?: ApsResult,
 ): CourseMatch {
   const bonusSubjects = course.apsBonusSubjects ?? []
+  const profileInputIssue = getProfileInputIssue(profile)
   // UNISA publishes a six-recognised-subject score. Its programme subject
   // prerequisites are separate entry conditions and must not displace a
   // higher-scoring subject from the institution-wide APS total.
@@ -241,6 +242,17 @@ export function evaluateCourse(
       gaps: [`No APS or eligibility decision is calculated because ${uni.short}'s scoring method remains unverified. The published programme requirements below are reference information only.`],
       apsShort: 0,
       requiredAps: course.minAps,
+    }
+  }
+
+  if (profileInputIssue) {
+    return {
+      course,
+      aps: result,
+      status: 'review',
+      gaps: [profileInputIssue],
+      apsShort: 0,
+      requiredAps: 0,
     }
   }
 
