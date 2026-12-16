@@ -150,7 +150,7 @@ try {
   assert.equal(uctLaw?.minAps, 500, 'UCT undergraduate LLB Band A school-subject FPS threshold should be 500')
   assert.equal(uctLaw?.admissionReview?.includes('does not collect NBT'), true,
     'UCT LLB must remain review-only because NBT and WPS inputs are not collected')
-  assert.equal(uctLaw?.note?.includes('470 FPS'), true,
+  assert.equal(uctLaw?.note?.includes('FPS 470'), true,
     'UCT LLB must document the distinct restricted Band C threshold without applying it to every learner')
   assert.equal(uctOT?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 70,
     'UCT Occupational Therapy must preserve its 70% Mathematical Literacy route')
