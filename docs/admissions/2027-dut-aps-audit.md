@@ -88,7 +88,7 @@ These pages are current official route-level evidence, but neither page states t
 ## 5. Product decision
 
 - Keep `DUT.method = 'pending'` and its maximum at zero.
-- Retain the 15 source-linked programme leads as review / not assessed.
+- Retain the source-linked programme leads as review / not assessed; the catalogue now contains 27 DUT routes.
 - Preserve the three published 28-point Applied Sciences minima.
 - Keep the twelve non-numeric route descriptions as descriptive entry requirements, not APS zero.
 - Preserve route-specific deadlines without applying them to the whole institution.
@@ -111,18 +111,41 @@ The official **CAO Handbook Entry 2027** adds eight more DUT programme routes be
 
 The CAO source states a “not more than one language” restriction for several additional-subject groups. The current subject matcher can require distinct subjects but cannot enforce a maximum-language count, so that restriction is preserved in learner-facing notes and these courses remain review-only. Business and Information routes exclude Life Orientation. Pulp and Paper Technology explicitly does not accept Mathematical Literacy or Technical Mathematics instead of Mathematics, or Technical Sciences instead of Physical Sciences. The BEd Civil Technology route is listed at Indumiso Campus.
 
-The distinction between fixed numeric points and incomplete ranges is deliberate:
+The distinction between fixed numeric points and incomplete ranges is deliberate in the original handbook batch:
 - Operations (25) and BEd Civil Technology (28) each carry a single CAO-published points minimum.
 - Accounting Foundation says 24–25 points will be considered. This is not a single threshold, so Bokamoso does not assign 24 or 25.
 - The other five records do not publish one numeric points total.
 
 The general CAO first-term closing date for these entries is **30 September 2026**, which had passed by this audit date (15 December 2026). CAO late-application handling is programme-specific; the app does not treat a passed date as proof that late applications remain available.
 
-All eight records carry source year 2027, their exact CAO programme code, the official CAO Handbook source and a pending-method review warning. They expand course discovery only and do not calculate a DUT APS or determine eligibility.
+All eight original handbook records carry source year 2027, their exact CAO programme code, the official CAO Handbook source and a pending-method review warning. They expand course discovery only and do not calculate a DUT APS or determine eligibility.
 
 Official source: [CAO Handbook Entry 2027](https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf), Administration (printed page 61), Accounting/Financial Management (page 48), Education (page 83), Manufacturing (page 149) and Technology/Processing (page 188).
 
-## 6. Official sources
+## 6. Later CAO entry-requirement amendments — 9 November 2026
+
+A later document titled **Entry Requirement Changes for 2027 Entry**, dated **9 November 2026**, contains a two-column change log. The document explicitly labels the old requirements “No longer valid” and places the current requirements in the “NEW Entry Requirements” column. The 2027 DUT catalogue was rechecked against this notice rather than relying only on the earlier 2027 CAO Handbook or October faculty flyers.
+
+The notice identifies the following DUT changes and confirmations:
+
+| Programme | CAO code | Updated 2027 NSC position | Bokamoso action |
+|---|---|---|---|
+| Bachelor of Applied Science in Sport Science and Management | DU-D-SSM | Still 28 points and Bachelor endorsement; the additional Level 4 subjects are reduced from three to **two** (not more than one language). | Updated the subject count from three to two. The 31 October Applied Sciences extension date remains a separate dated programme notice. |
+| Diploma in Tourism Management | DU-D-DTM | Confirms 26 points, Diploma endorsement, English HL/FAL 4, Mathematics 2 / Mathematical Literacy 3 or Accounting 3, and three additional 20-credit subjects at Level 3 (not more than one language). | Added a separate source-linked route with the revised requirements and exact CAO code. |
+| Bachelor of Engineering Technology in Chemical Engineering | DU-D-ECH | Bachelor endorsement; English 4; Mathematics 4 or Technical Mathematics 5; Physical Sciences 4 or Technical Sciences 5; two further 20-credit subjects at Level 4 (not more than one language). Mathematical Literacy is not a substitute for Mathematics. | Added a separate mainstream route. No numeric points total is printed in the updated score cell, so no APS minimum is invented. |
+| Diploma in Engineering Technology in Civil Engineering | DU-I-DNC | Diploma endorsement; English 4; Mathematics 4 or Technical Mathematics 5; Physical Sciences 4; **three** further 20-credit subjects at Level 4 (not more than one language). The new NSC row no longer lists Technical Sciences as a Physical Sciences alternative. | Added the Indumiso route and changed the requirement to three additional subjects; did not retain the superseded Technical Sciences alternative. |
+| Diploma in Pulp and Paper Technology | DU-D-DPP | English 4; Mathematics 4 or Technical Mathematics 5; Physical Sciences 4 or Technical Sciences 5; two further 20-credit subjects at Level 3 (not more than one language). Mathematical Literacy is not a Mathematics substitute. | Updated the existing programme record. The later CAO notice replaces the earlier Handbook's English Level 3 and Mathematics/Science wording. |
+| Diploma in Ecotourism | DU-P-ET3 | Pietermaritzburg; English HL/FAL 4; Mathematics 3 or Mathematical Literacy 5; one of Agricultural Sciences/Life Sciences/Geography at Level 4; two more 20-credit subjects at Level 3. The new NSC score cell is blank. | Added as an unscored route with a descriptive subject threshold. The older 25-point figure appears only in the “OLD” column and is not carried forward. |
+
+The updated document's blank score cells are not zero-point APS thresholds. It also notes for the named routes that meeting minimum requirements does not guarantee selection, and that some programmes give first preference to applicants who have not previously studied at another university.
+
+The CAO 9 November notice is now linked as the direct source for the amended records. Bokamoso retains the separate October faculty flyers for their programme-specific extension dates; these dates do not replace the CAO change notice's subject requirements. The amended programme records remain research leads because DUT's institution-wide APS method, the general points conversion, and cross-faculty subject-counting/LO policy are still not established.
+
+The DUT catalogue now contains **27 programme leads**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, and four additional routes from the later CAO amendment notice. Two existing records (Sport Science and Pulp and Paper) were also revised using the later notice. All 27 remain unscored while `DUT.method` is `pending`.
+
+Source: [CAO Entry Requirement Changes for 2027 Entry — 9 November 2026](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf).
+
+## 7. Official sources
 
 - 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
 - 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
