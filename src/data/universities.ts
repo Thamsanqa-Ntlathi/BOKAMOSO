@@ -299,7 +299,6 @@ export const UNIVERSITIES: University[] = [
     apsVerifiedOn: '2026-12-16',
     vibe: '2027 faculty admission tables verified; general APS conversion cross-checked against the official General Prospectus 2026.',
   },
-  },
   {
     id: 'ul',
     name: 'University of Limpopo',
