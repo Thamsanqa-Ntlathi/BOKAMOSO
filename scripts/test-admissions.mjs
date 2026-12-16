@@ -79,6 +79,10 @@ try {
     ['life-sciences', 95], ['geography', 90], ['sepedi-hl', 90],
     ['life-orientation', 95],
   ])
+  const witsBcomMatch = evaluateCourse(witsCourses.find((course) => course.id === 'wits-bcom'), wits, perfectWitsProfile)
+  assert.equal(witsBcomMatch.aps.total, 56, 'Wits BCom should calculate the seven-subject score with English and Mathematics bonuses')
+  assert.equal(witsBcomMatch.aps.max, 56, 'Wits seven-subject APS maximum should be 56')
+  assert.equal(witsBcomMatch.status, 'qualify', 'A profile meeting the Wits BCom APS and subject minima should meet the listed minimums')
   for (const course of witsHealth) {
     const match = evaluateCourse(course, wits, perfectWitsProfile)
     assert.equal(match.status, 'review', `${course.id} must remain review-only because CI/NBT are not modelled`)
