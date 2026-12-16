@@ -1867,6 +1867,14 @@ try {
     'UFH directory note must accurately describe the seven fields shown on its live 2027 calculator')
   assert.ok(ufh.methodNote.includes('Management and Commerce') && ufh.methodNote.includes('Level 4'),
     'UFH directory note must scope the explicitly published 2027 LO cap to Management and Commerce')
+  assert.ok(
+    ufh.methodNote.includes('2026 General Prospectus') &&
+    ufh.methodNote.includes('0–29%') &&
+    ufh.methodNote.includes('90–100%') &&
+    ufh.methodNote.includes('2 for 30–39%') &&
+    ufh.methodNote.includes('not silently carried forward'),
+    'UFH directory note must preserve the exact older 2026 APS scale and explicitly prevent it being treated as verified for 2027',
+  )
   const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
   assert.equal(ufhCourses.length, 41,
     'UFH should expose 41 source-linked 2027 programme routes as research leads')
