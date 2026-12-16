@@ -762,6 +762,8 @@ export function computeAps(
           res.notes.push('NWU requires Mathematics or Mathematical Literacy among the three compulsory APS subjects; enter the result.')
         }
         res.notes.push('NWU’s 2025 Council-approved Admissions Policy uses an 8-point NSC scale: two different official languages plus Mathematics or Mathematical Literacy, followed by the next three best eligible 20-credit subjects. Life Orientation is excluded. Maximum 48.')
+        res.reviewNotes ??= []
+        res.reviewNotes.push('NWU’s general bachelor requirements also require at least 50% in the language of education at Home or First Additional Language level. Bokamoso does not ask which subject was the language of education, so confirm this separate requirement with NWU before treating a potential match as final.')
       } else {
         res.notes.push(uni.method === 'standard8'
           ? 'UKZN uses six subjects and awards 8 points for 90%+; Life Orientation is excluded.'
