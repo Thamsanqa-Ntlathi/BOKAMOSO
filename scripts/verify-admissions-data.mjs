@@ -58,7 +58,7 @@ for (const id of newlyVerifiedUniversities) {
   assert(block.includes('apsSourceUrl:'), `Missing official APS source link for ${id}`)
   assert(block.includes('apsVerifiedOn:'), `Missing APS verification date for ${id}`)
 }
-for (const entry of courseEntries.filter((match) => ['cput', 'tut', 'ul', 'unisa', 'ufs', 'vut', 'wsu'].includes(match[2]))) {
+for (const entry of courseEntries.filter((match) => ['cput', 'tut', 'ul', 'unisa', 'ufs', 'univen', 'ru', 'ump', 'vut', 'wsu'].includes(match[2]))) {
   assert(entry[3].includes('sourceUrl:'), `Missing official programme source for ${entry[1]}`)
 }
 
