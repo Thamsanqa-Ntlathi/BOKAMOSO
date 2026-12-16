@@ -130,6 +130,16 @@ Thirteen qualification records are included from the 2027 Z-card: Bachelor of En
 
 Official source: [Nelson Mandela University Undergraduate Programmes 2027 Z-card](https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment), Applicant Score calculation on page 1 and minimum admission requirement tables.
 
+### Nelson Mandela University (NMU) — six-subject Applicant Score
+
+NMU's 2027 Undergraduate Programmes Z-card states that the Applicant Score (AS) is the sum of six NSC 20-credit subject percentages, with Life Orientation excluded. The six must include Home Language, First Additional Language, and Mathematics, Mathematical Literacy or Technical Mathematics. For applicants with eight or more subjects, the three compulsory subjects, any subject required by the selected programme, and the next-highest results are included up to six. The maximum is 600. Applicants from quintile 1–3 schools who attain at least 50% in Life Orientation may receive an additional 7 points.
+
+Implementation: `nmu`, maximum 600. The calculator selects one Home Language, one First Additional Language and one Mathematics option, then includes programme-required subjects before filling remaining places with the highest marks. Life Orientation and Advanced Programme subjects are excluded. The optional 7-point quintile 1–3 bonus is documented but not automatically applied because Bokamoso does not collect school-quintile information.
+
+Thirteen 2027 qualification records have been added: four Bachelor of Engineering Technology routes (Mechanical, Civil, Electrical and Industrial); three Diploma in Information Technology routes; BSc (Applied Mathematics, Mathematics, Computer Science, Mathematical Statistics and Physics); BCom (Computer Science and Information Systems); BCom (Accounting); BCom: General (Accounting); MBChB; and BPharm. Subject-specific minimum Applicant Scores vary by Mathematics route where the Z-card publishes separate columns. MBChB and BPharm are flagged for departmental selection and earlier closing dates.
+
+Official source: [Nelson Mandela University Undergraduate Programmes 2027 Z-card](https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment), Applicant Score calculation and minimum admission requirement tables.
+
 ### University of Mpumalanga (UMP) — prescribed seven-subject APS
 
 UMP's official Foundation Phase BEd admission page states that the APS uses seven prescribed subjects: four compulsory subjects plus the three best electives. Life Orientation is included at half its normal NSC points. The published NSC scale runs from 7 points at 80–100%, then 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. The page sets a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
