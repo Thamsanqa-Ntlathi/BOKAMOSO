@@ -1428,6 +1428,42 @@ try {
   assert.ok(unisaBcomMatch.gaps.some((gap) => gap.includes('Mathematics') && gap.includes('50%')),
     'UNISA should separately check the BCom Mathematics threshold after computing the institution APS')
 
+  const up = UNIVERSITY_MAP.up
+  assert.ok(up && up.method === 'standard7' && up.max === 42,
+    'UP must use its verified six-subject, 42-point NSC APS scale')
+  const upSixSubjects = computeAps(up, profile([
+    ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 50], ['history', 40], ['geography', 30],
+    ['life-orientation', 99],
+  ]))
+  assert.equal(upSixSubjects.total, 27,
+    'UP must score six recognised subjects on the NSC 1–7 table and exclude LO')
+  assert.equal(upSixSubjects.reviewNotes?.length ?? 0, 0,
+    'The UP selection caveat should not be triggered when exactly six eligible subjects are entered')
+
+  const upMoreThanSix = profile([
+    ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 50], ['history', 40], ['geography', 30],
+    ['accounting', 29], ['life-orientation', 99],
+  ])
+  const upProvisionalAps = computeAps(up, upMoreThanSix)
+  assert.equal(upProvisionalAps.total, 27,
+    'UP may display a provisional highest-six estimate when extra eligible subjects are entered')
+  assert.ok(upProvisionalAps.reviewNotes?.some((note) => note.includes('does not explicitly confirm a highest-six selection rule')),
+    'UP must disclose that its official source does not confirm a highest-six rule for extra subjects')
+  const upProvisionalCourse = {
+    id: 'test-up-extra-subject-selection',
+    uni: 'up',
+    name: 'UP extra-subject selection review test',
+    faculty: 'Test',
+    minAps: 42,
+    requirements: [],
+    careers: [],
+  }
+  const upProvisionalMatch = evaluateCourse(upProvisionalCourse, up, upMoreThanSix)
+  assert.equal(upProvisionalMatch.status, 'review',
+    'A potentially affected UP result must remain under review even when the provisional score is below the APS floor')
+
   const uj = UNIVERSITY_MAP.uj
   assert.ok(uj && uj.method === 'standard7' && uj.max === 42,
     'UJ must use its published six-subject, 42-point NSC APS method')
