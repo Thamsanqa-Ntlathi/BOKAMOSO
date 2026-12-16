@@ -160,6 +160,49 @@ assert.equal(band8(90), 8)
   assert.equal(result.total, 72.8)
 }
 
+// UMP Foundation Phase BEd: four prescribed subjects plus three best electives; LO is halved.
+{
+  const uni = university('ump', 'ump', 45.5, 'UMP')
+  const learner = profile({
+    'english-fal': 60,
+    'sepedi-hl': 50,
+    maths: 45,
+    'life-orientation': 50,
+    accounting: 50,
+    geography: 60,
+    history: 70,
+    'physical-sciences': 90,
+  })
+  const result = computeAps(uni, learner, [
+    'english-fal', 'sepedi-hl', 'maths',
+    'accounting', 'geography', 'history', 'life-orientation',
+  ])
+  assert.equal(result.max, 45.5)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.counted.find((item) => item.subject === 'life-orientation')?.points, 2)
+  assert.equal(result.total, 29)
+}
+
+// UMP's Mathematical Literacy route uses the separate APS threshold and 50% subject gate.
+{
+  const uni = university('ump', 'ump', 45.5, 'UMP')
+  const learner = profile({
+    'english-fal': 60,
+    'sepedi-hl': 50,
+    'maths-lit': 50,
+    'life-orientation': 50,
+    accounting: 50,
+    geography: 50,
+    history: 50,
+  })
+  const bEd = coursesFor('ump').find((item) => item.id === 'ump-bed-foundation-phase')
+  assert(bEd)
+  const match = evaluateCourse(bEd, uni, learner)
+  assert.equal(match.apsRequired, 27)
+  assert.equal(match.aps.total, 27)
+  assert.equal(match.status, 'review')
+}
+
 // UNIVEN: seven highest marks at 40% or above, continuous decimal points; LO excluded.
 {
   const uni = university('univen', 'univen', 70, 'UNIVEN')
