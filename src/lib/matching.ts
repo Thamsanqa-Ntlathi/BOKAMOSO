@@ -436,7 +436,9 @@ export function evaluateCourse(
   // itself, so affected TUT results must be reviewed even below the floor.
   const tutSelectionUncertain = uni.method === 'tut' &&
     result.reviewNotes?.some((note) => note.includes('does not explicitly say how the six APS subjects are selected'))
-  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain) status = 'review'
+  const ukznTopBandUncertain = uni.id === 'ukzn' &&
+    result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
+  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain || ukznTopBandUncertain) status = 'review'
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
