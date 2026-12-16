@@ -319,6 +319,10 @@ Selected examples: Mechanical Engineering has a published minimum of 24 with Eng
 
 The live VUT how-to-apply page currently states that **2027 online applications are closed**. These source-year 2027 programme details must not be presented as proof that a current intake is open, nor should any closing date be inferred from an older PDF.
 
+
+**Application-date reconciliation (16 December 2026):** the 2027 requirements PDF cover lists 30 September for academic applications, while VUT's live How to apply page gives 30 October 2026 for national first-year applicants, 30 September 2026 for international applicants and 31 July 2026 early closures for named programmes. The live page labels 2027 online applications “Now Closed”. Do not assign the PDF's single cover date to every programme; preserve this source conflict and verify any reopening through VUT's live portal.
+
+
 Sources (official VUT material, rechecked 16 December 2026):
 - 2027 Undergraduate Minimum Admission Requirements: https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
 - Current how-to-apply / intake status: https://vut.ac.za/how-to-apply/
