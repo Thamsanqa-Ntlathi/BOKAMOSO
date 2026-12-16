@@ -1893,7 +1893,7 @@ export const COURSES: Course[] = [
     minAps: 38,
     programmeCode: 'CBA00',
     sourceYear: 2027,
-    programmeSourceUrl: 'https://www.wits.ac.za/course-finder/undergraduate/clm/commerce/',
+    programmeSourceUrl: 'https://www.wits.ac.za/course-finder/undergraduate/clm/bcom/',
     applicationDeadline: '2026-09-30',
     requirements: [eng(60), pureMaths(60)],
     careers: ['Accountant', 'Financial analyst', 'Economist', 'Management consultant'],
