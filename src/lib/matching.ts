@@ -431,8 +431,9 @@ export function evaluateCourse(
   }
 
   // Unresolved official-source conflicts or discretionary rules must never
-  // be presented as confirmed eligibility, even when the encoded baseline passes.
-  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length)) status = 'review'
+  // be presented as confirmed eligibility or ineligibility. A source ambiguity
+  // can affect a result that would otherwise be labelled "miss" as well.
+  if (course.admissionReview || result.reviewNotes?.length) status = 'review'
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
