@@ -1962,7 +1962,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     requirements: [eng(60), pureMaths(70)],
     careers: ['Software developer', 'Computer scientist', 'Cybersecurity analyst', 'AI engineer'],
-    admissionReview: 'Faculty of Science applicants must write the National Benchmark Test. Bokamoso does not collect NBT results or model the faculty's full selection process.',
+    admissionReview: 'Faculty of Science applicants must write the National Benchmark Test. Bokamoso does not collect NBT results or model the faculty\'s full selection process.',
     note: 'Published minimum APS is 44+, English Level 5 (60%) and Mathematics Level 6 (70%). Applicants with APS 41–43 may be wait-listed subject to place availability. NBT deadline on the 2027 page: 31 October 2026.',
   },
   {
@@ -1977,7 +1977,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     requirements: [eng(80), pureMaths(80), { anyOf: ['physical-sciences'], min: 80, label: 'Physical Sciences' }],
     careers: ['Actuary', 'Risk analyst', 'Quantitative analyst', 'Investment analyst'],
-    admissionReview: 'Faculty of Science applicants must write the National Benchmark Test. Bokamoso does not collect NBT results or model the faculty's full selection process.',
+    admissionReview: 'Faculty of Science applicants must write the National Benchmark Test. Bokamoso does not collect NBT results or model the faculty\'s full selection process.',
     note: 'The 2027 page lists APS 44+, English Level 7 (80%), Mathematics Level 7 (80%) and Physical Sciences Level 7 (80%). NBT results are an additional part of the application process.',
   },
   {
