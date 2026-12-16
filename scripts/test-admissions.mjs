@@ -1482,6 +1482,12 @@ try {
   assert.equal(nwuMathsLiteracyAps.total, 40,
     'NWU Maths Literacy route must retain the 8-point top band and then select the next three best subjects')
 
+  const nwuLoLtReview = evaluateCourse(nwuBaselineCourse, nwu, nwuMathsLiteracyProfile)
+  assert.ok(!nwuLoLtReview.gaps.some((gap) => gap.includes('four recognised 20-credit subjects at 50% or higher')),
+    'A profile with four or more 50% subjects must pass NWU’s separate bachelor-entry subject-count baseline')
+  assert.equal(nwuLoLtReview.status, 'review',
+    'A potential NWU match must remain under review until the language-of-education requirement is confirmed')
+
   const nwuDuplicateLanguageProfile = profile([
     ['english-hl', 90], ['english-fal', 80], ['maths', 70],
     ['physical-sciences', 60], ['life-sciences', 50], ['geography', 40],
