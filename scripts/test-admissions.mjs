@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }, { getReply }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning }, { COURSES }, { getReply }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -79,6 +79,14 @@ try {
     ['life-sciences', 95], ['geography', 90], ['sepedi-hl', 90],
     ['life-orientation', 95],
   ])
+  const incompleteWitsProfile = profile([
+    ['english-hl', 65], ['maths', 65], ['physical-sciences', 65],
+  ])
+  const incompleteWitsMatches = matchesForUniversity(wits, incompleteWitsProfile)
+  const completionWarning = getApsCompletionWarning(incompleteWitsMatches)
+  assert.match(completionWarning ?? '', /3 of 7 required academic subjects are entered/,
+    'The university summary must expose a partial Wits score instead of presenting it like a completed seven-subject APS')
+
   const witsBcomMatch = evaluateCourse(witsCourses.find((course) => course.id === 'wits-bcom'), wits, perfectWitsProfile)
   assert.equal(witsBcomMatch.aps.total, 56, 'Wits BCom should calculate the seven-subject score with English and Mathematics bonuses')
   assert.equal(witsBcomMatch.aps.max, 56, 'Wits seven-subject APS maximum should be 56')
