@@ -1559,6 +1559,14 @@ try {
   const smuCourses = COURSES.filter((course) => course.uni === 'smu')
   assert.equal(smu.method, 'pending',
     'SMU must remain pending while its current school pages do not establish one common APS conversion')
+  assert.ok(smu.methodNote.includes('APS minimums (38 and 37)') &&
+    smu.methodNote.includes('pre-selection scores (29 and 23)'),
+  'SMU card must distinguish the Medicine/Dentistry APS minima from their separate pre-selection scores')
+  assert.ok(smu.methodNote.includes('50–100%') && smu.methodNote.includes('BPRA01/BPHA01'),
+    'SMU card must preserve Pharmacy’s incomplete conversion table and programme-code conflict')
+  assert.ok(smu.methodNote.includes('combined first-four score 16') &&
+    smu.methodNote.includes('programme-specific constructions'),
+  'SMU card must preserve the Health Care Sciences route variation')
   assert.equal(smuCourses.length, 19,
     'SMU should expose 19 source-linked programme research leads while withholding the unverified Medicine ECP threshold')
   assert.ok(smuCourses.every((course) =>
