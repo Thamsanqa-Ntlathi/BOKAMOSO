@@ -83,6 +83,16 @@ Official sources (UNISA 2027 qualification pages):
 - Higher Certificate in Mathematics and Statistics: https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Mathematics-and-Statistics-%2890129%29
 - Higher Certificate in Physical Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Physical-Sciences-%2890101%29
 
+## Completed source review: University of KwaZulu-Natal (UKZN) — 2027
+
+**Status: configured with a score-review safeguard when a selected subject is 90% or higher. Rechecked 16 December 2026.**
+
+The official 2027 Undergraduate Prospectus states that the general NSC-Deg APS adds the performance ratings of six subjects and excludes Life Orientation. Mathematics Paper 3 is not a full subject and is excluded. For applicants with more than seven subjects, the prospectus specifies English (HL or FAL), Mathematics or Mathematical Literacy, and the four best remaining subjects, excluding LO and Mathematics Paper 3. All listed school subjects are treated equally.
+
+A source discrepancy remains at the top band: the prose on prospectus page 17 says that 90–100% receives eight points, but the printed table below shows 80–100% as a seven-point row. Bokamoso follows the explicit prose instruction and calculates 90–100% as eight points. Whenever a selected subject is at least 90%, the result is labelled **Confirm with institution**, including cases that would otherwise be shown as a miss. This avoids presenting a score affected by the conflicting table as definitive.
+
+The dedicated audit is `docs/admissions/2027-ukzn-aps-audit.md`. Primary source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
+
 ## Completed source review: Tshwane University of Technology (TUT) — 2027
 
 **Status: configured with a review safeguard for subject selection when more than six eligible marks are entered.**
