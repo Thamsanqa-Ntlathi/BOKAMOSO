@@ -1452,6 +1452,17 @@ try {
   assert.ok(!nwuCounted.has('life-orientation'),
     'NWU must exclude Life Orientation from its APS')
 
+  const nwuMathsLiteracyProfile = profile([
+    ['afrikaans-hl', 82], ['setswana-fal', 74], ['maths-lit', 68],
+    ['business-studies', 90], ['economics', 85], ['geography', 80],
+    ['history', 79], ['life-orientation', 100],
+  ])
+  const nwuMathsLiteracyAps = computeAps(nwu, nwuMathsLiteracyProfile)
+  assert.ok(nwuMathsLiteracyAps.counted.some((item) => item.subject === 'maths-lit'),
+    'NWU must accept Mathematical Literacy as the third compulsory APS subject')
+  assert.equal(nwuMathsLiteracyAps.total, 39,
+    'NWU Maths Literacy route must retain the 8-point top band and then select the next three best subjects')
+
   const nwuDuplicateLanguageProfile = profile([
     ['english-hl', 90], ['english-fal', 80], ['maths', 70],
     ['physical-sciences', 60], ['life-sciences', 50], ['geography', 40],
