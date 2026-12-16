@@ -5,10 +5,10 @@ Bokamoso helps South African learners explore post-school study routes by compar
 ## Directory and verification coverage
 
 - The institution directory lists all 26 South African public universities.
-- APS calculators with current-source records are active for 15 universities: CPUT, UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, TUT, University of Limpopo, Unisa, UFS, VUT and WSU.
-- The other 11 universities remain visible, but their APS calculators stay disabled until the exact current formula can be verified. Bokamoso does not guess missing scoring rules.
-- The programme explorer includes 169 indicative programme records across 14 universities. New 2027 entries for CPUT, TUT, UFS, Unisa, the University of Limpopo, VUT and WSU link to the relevant prospectus or official admission guide. Some programme-specific conditions still require a manual check and are flagged in results.
-- Unisa's general APS formula is active, with nine qualification records covering engineering, accounting, IT and computing. Some statutory endorsement and curriculum conditions are flagged for manual review.
+- APS calculators with current-source records are active for 16 universities: CPUT, UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, TUT, University of Limpopo, Unisa, University of Venda (UNIVEN), UFS, VUT and WSU.
+- The other 10 universities remain visible, but their APS calculators stay disabled until the exact current formula can be verified. Bokamoso does not guess missing scoring rules.
+- The programme explorer includes 231 indicative programme records across 15 universities. New 2027 entries for CPUT, TUT, UFS, Unisa, the University of Limpopo, UNIVEN, VUT and WSU link to the relevant prospectus or official admission guide. Some programme-specific conditions still require a manual check and are flagged in results.
+- Unisa's general APS formula is active, with nine qualification records covering engineering, accounting, IT and computing. UNIVEN's 2027 formula is also active, with 62 programme records spanning Humanities, Health Sciences, Management/Commerce/Law, and Science/Agriculture. Ambiguous course combinations and selection conditions are flagged for manual review.
 - The TVET directory lists 50 public colleges with province filters.
 - Subject selection includes Home Language and First Additional Language entries for all 11 official South African languages.
 
