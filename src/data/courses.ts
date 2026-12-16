@@ -2606,7 +2606,7 @@ COURSES.push(
   },
 )
 
-// ─── NWU (2027 prospectus: standard APS /42) ───────────────────────────────
+// ─── NWU (Council policy: 8-point APS /48; 3 compulsory + next best 3) ────
 COURSES.push(
   {
     id: 'nwu-beng',
