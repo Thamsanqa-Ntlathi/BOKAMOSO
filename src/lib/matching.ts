@@ -65,6 +65,23 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
     if (!aps.counted.some((item) => MATHS_ANY.includes(item.subject))) {
       gaps.push('NWU requires Mathematics or Mathematical Literacy among the six APS subjects; this compulsory subject is missing.')
     }
+    const eligibleMarks = new Map<string, number>()
+    for (const item of profile.subjects) {
+      if (
+        item.subject === 'life-orientation' ||
+        item.subject.startsWith('ap-') ||
+        typeof item.mark !== 'number' ||
+        !Number.isFinite(item.mark) ||
+        item.mark < 0 ||
+        item.mark > 100
+      ) continue
+      const previous = eligibleMarks.get(item.subject)
+      if (previous === undefined || item.mark > previous) eligibleMarks.set(item.subject, item.mark)
+    }
+    const subjectsAt50 = [...eligibleMarks.values()].filter((mark) => mark >= 50).length
+    if (subjectsAt50 < 4) {
+      gaps.push(`NWU bachelor entry requires at least four recognised 20-credit subjects at 50% or higher; ${subjectsAt50} currently meet that baseline.`)
+    }
   }
   if (uni.method === 'nmu') {
     const homeLanguages = LANGUAGES.filter((key) => key.endsWith('-hl'))
