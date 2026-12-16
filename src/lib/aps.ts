@@ -212,7 +212,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const best = (items: Mark[]) => items.sort((a, b) => b.mark - a.mark)[0]
       const english = best(pool.filter((m) => isEnglish(m.subject) && (!requiredSubjects.some((s) => isEnglish(s)) || requiredSubjects.includes(m.subject))))
       const otherLanguage = best(pool.filter((m) => isLanguage(m.subject) && !isEnglish(m.subject) && (!requiredSubjects.some((s) => isLanguage(s) && !isEnglish(s)) || requiredSubjects.includes(m.subject))))
-      const maths = best(pool.filter((m) => MATHS_ANY.includes(m.subject) && (!requiredSubjects.some((s) => MATHS_ANY.includes(s)) || requiredSubjects.includes(m.subject))))
+      const maths = best(pool.filter((m) => ['maths', 'maths-lit'].includes(m.subject) && (!requiredSubjects.some((s) => ['maths', 'maths-lit'].includes(s)) || requiredSubjects.includes(m.subject))))
       const core = [english, otherLanguage, maths].filter((m): m is Mark => Boolean(m))
       const coreSubjects = new Set(core.map((m) => m.subject))
       const requiredElectives = requiredSubjects.filter((subject) => !isLO(subject) && !coreSubjects.has(subject))
