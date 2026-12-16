@@ -5193,7 +5193,7 @@ COURSES.push(
  */
 const UFH_PROGRAMME_SOURCE = 'https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf'
 const UFH_ADMISSION_REVIEW =
-  'UFH publishes this programme threshold and subject requirements in its 2027 Study Guide, but its live 2027 APS calculator describes a seven-point scale while the 2026 General Prospectus publishes a different 0–8 table. Bokamoso lists this as an official-source research lead only: no UFH APS is calculated and no eligibility match is made until the university confirms the 2027 conversion and subject-counting rule.'
+  'UFH publishes this programme threshold and subject requirements in its 2027 Study Guide. Its live 2027 calculator confirms an NSC seven-point scale and seven named input fields, while the 2027 guide explicitly caps Life Orientation at Level 4 only for Management and Commerce degrees. Bokamoso lists this as an official-source research lead only because the selection of the three additional fields for learners with more subjects and a common LO rule across faculties are not verified; no UFH APS or eligibility decision is calculated.'
 const UFH_OTHER_SUBJECTS = SUBJECTS
   .filter((subject) => subject.key !== 'life-orientation')
   .map((subject) => subject.key)
