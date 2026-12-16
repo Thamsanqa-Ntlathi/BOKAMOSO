@@ -82,7 +82,7 @@ export const UNIVERSITIES: University[] = [
     province: 'North West',
     method: 'nwu',
     methodNote:
-      'NWU’s Council-approved 2025 Admissions Policy defines an 8-point NSC scale (90–100% = 8; 80–89% = 7). APS = two different official languages + Mathematics or Mathematical Literacy + the next three best eligible 20-credit subjects. Life Orientation is excluded. The 2027 online calculator also provides separate fields for both languages and Mathematics. Maximum 48.',
+      'NWU’s Council-approved 2025 Admissions Policy defines an 8-point NSC scale (90–100% = 8; 80–89% = 7). APS = two different official languages + Mathematics or Mathematical Literacy + the next three best eligible 20-credit subjects. Life Orientation is excluded. The 2027 online calculator also provides separate fields for both languages and Mathematics. Maximum 48. Bachelor entry separately requires four recognised 20-credit subjects at 50% or higher and 50% in the language of education; Bokamoso flags the latter for manual confirmation.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.nwu.ac.za',
