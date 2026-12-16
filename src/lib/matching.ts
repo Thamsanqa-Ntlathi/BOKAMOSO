@@ -474,6 +474,17 @@ export function evaluateCourse(
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
 
+/**
+ * Extract the shared APS-completion warning for the university summary card.
+ * Keep programme-specific subject gaps out of this message: this warning only
+ * describes whether the institutional scoring inputs are complete.
+ */
+export function getApsCompletionWarning(matches: CourseMatch[]): string | undefined {
+  return matches
+    .flatMap((match) => match.gaps)
+    .find((gap) => /^(?:APS|UFS AP) incomplete:/.test(gap))
+}
+
 /** Each course is calculated independently because some institutions count required subjects in the APS. */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, review: 2, miss: 3 }
