@@ -83,6 +83,29 @@ try {
   assert.equal(witsBcomMatch.aps.total, 56, 'Wits BCom should calculate the seven-subject score with English and Mathematics bonuses')
   assert.equal(witsBcomMatch.aps.max, 56, 'Wits seven-subject APS maximum should be 56')
   assert.equal(witsBcomMatch.status, 'qualify', 'A profile meeting the Wits BCom APS and subject minima should meet the listed minimums')
+
+  // Wits' 2027 prospectus worksheet allocates a separate First Additional Language
+  // slot as well as English, Mathematics/Maths Literacy and Life Orientation.
+  // A weak additional-language mark must not be silently replaced by a stronger
+  // seventh non-language subject.
+  const witsLanguageBasket = computeAps(wits, profile([
+    ['english-hl', 95], ['maths', 95], ['physical-sciences', 90],
+    ['life-sciences', 85], ['geography', 80], ['accounting', 75],
+    ['life-orientation', 80], ['sepedi-fal', 35],
+  ]))
+  assert.ok(witsLanguageBasket.counted.some((item) => item.subject === 'sepedi-fal'),
+    'Wits must reserve a counted slot for a language other than English')
+  assert.ok(!witsLanguageBasket.counted.some((item) => item.subject === 'accounting'),
+    'Wits must not replace the second-language slot with a higher-scoring non-language subject')
+  assert.equal(witsLanguageBasket.total, 46,
+    'Wits must apply the other-subject 0-point band to a 35% second-language result')
+  const witsMissingLanguage = computeAps(wits, profile([
+    ['english-hl', 90], ['maths', 90], ['physical-sciences', 85],
+    ['life-sciences', 80], ['geography', 75], ['accounting', 70],
+    ['life-orientation', 80],
+  ]))
+  assert.ok(witsMissingLanguage.notes.some((note) => note.includes('First Additional Language')),
+    'Wits must disclose that the separate additional-language result is missing')
   for (const course of witsHealth) {
     const match = evaluateCourse(course, wits, perfectWitsProfile)
     assert.equal(match.status, 'review', `${course.id} must remain review-only because CI/NBT are not modelled`)
