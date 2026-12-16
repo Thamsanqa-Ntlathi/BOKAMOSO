@@ -246,7 +246,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-xl font-semibold">{uni.short}</span>
                   <span className="text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {uni.scaleLabel}
+                    {uni.method === 'uwc' ? `out of ${aps.max}` : uni.scaleLabel}
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
@@ -302,7 +302,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'nmu' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'nmu' || uni.method === 'uwc' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
