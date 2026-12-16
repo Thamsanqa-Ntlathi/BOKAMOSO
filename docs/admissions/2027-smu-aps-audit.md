@@ -1,6 +1,6 @@
 # Sefako Makgatho Health Sciences University (SMU) — 2027 APS verification audit
 
-**Review date:** 15 December 2026  
+**Review date:** 16 December 2026  
 **Institution:** Sefako Makgatho Health Sciences University  
 **Calculator status:** Pending — do not calculate a university-wide SMU score.
 
