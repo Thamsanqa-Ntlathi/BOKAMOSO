@@ -1428,6 +1428,43 @@ try {
   assert.ok(unisaBcomMatch.gaps.some((gap) => gap.includes('Mathematics') && gap.includes('50%')),
     'UNISA should separately check the BCom Mathematics threshold after computing the institution APS')
 
+  const uj = UNIVERSITY_MAP.uj
+  assert.ok(uj && uj.method === 'standard7' && uj.max === 42,
+    'UJ must use its published six-subject, 42-point NSC APS method')
+  assert.deepEqual(
+    [0, 29, 30, 39, 40, 49, 50, 59, 60, 69, 70, 79, 80, 100].map((mark) => band7(mark)),
+    [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7],
+    'UJ must use the standard NSC 1–7 achievement bands at every boundary',
+  )
+  const ujBestSix = computeAps(uj, profile([
+    ['english-fal', 82], ['maths', 73], ['physical-sciences', 64],
+    ['life-sciences', 59], ['history', 45], ['geography', 35],
+    ['accounting', 25], ['life-orientation', 99],
+  ]))
+  assert.equal(ujBestSix.total, 27,
+    'UJ must add the six highest eligible NSC bands and exclude Life Orientation')
+  assert.equal(ujBestSix.counted.length, 6,
+    'UJ APS must contain exactly six counted school subjects')
+  assert.ok(!ujBestSix.counted.some((item) => item.subject === 'life-orientation'),
+    'UJ must never count Life Orientation in the APS')
+  assert.ok(ujBestSix.excluded.some((item) => item.subject === 'accounting'),
+    'A seventh eligible subject must stay outside the six-subject UJ APS')
+
+  const ujBeng = COURSES.find((course) => course.id === 'uj-beng')
+  assert.ok(ujBeng, 'The 2027 UJ BEng reference route must exist')
+  const ujRequiredSubjectMatch = evaluateCourse(ujBeng, uj, profile([
+    ['english-fal', 60], ['maths', 55], ['physical-sciences', 45],
+    ['life-sciences', 100], ['history', 99], ['geography', 98],
+    ['accounting', 97], ['business-studies', 96], ['life-orientation', 100],
+  ]))
+  const ujCounted = new Set(ujRequiredSubjectMatch.aps.counted.map((item) => item.subject))
+  assert.ok(['english-fal', 'maths', 'physical-sciences'].every((subject) => ujCounted.has(subject)),
+    'UJ APS must reserve counted-subject places for all programme-required subjects')
+  assert.equal(ujRequiredSubjectMatch.aps.counted.length, 6,
+    'UJ programme-specific required subjects must be included without expanding the six-subject APS')
+  assert.equal(ujRequiredSubjectMatch.status, 'miss',
+    'Meeting the UJ APS total must not override a missed programme-specific subject minimum')
+
   const tut = UNIVERSITY_MAP.tut
   assert.ok(tut && tut.method === 'tut' && tut.max === 42,
     'TUT must use its verified six-subject 2027 APS method')
