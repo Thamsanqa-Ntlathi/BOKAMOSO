@@ -100,11 +100,11 @@ Source:
 
 | Institution | What the current official evidence establishes | Why the universal calculator remains disabled |
 |---|---|---|
-| DUT | The 2027 admissions FAQ sends applicants to programme career leaflets for both compulsory subjects and points. Current leaflets publish route-specific tables and different counted-subject constructions. | The FAQ and individual leaflets do not establish one institution-wide subject basket, subject count and Life Orientation rule. A points table or programme threshold is not enough to infer the common formula. |
+| DUT | The 2027 FAQ directs applicants to programme leaflets. Current route pages vary: Financial Information Systems ranks the six best subjects excluding LO; Surveying doubles Mathematics and Physical Sciences and uses a 28-point conditional route; other leaflets publish an 8-point conversion table. | These are route-specific rules, and some current leaflets do not state an intake year. They do not establish one institution-wide subject basket, weighting, subject count and LO rule. |
 | MUT | The current admissions page explicitly says faculty aggregates use the best five subjects. Its NSC table defines 40–100% bands, including 90–100%=8. | The page gives no 0–39% points and does not specify general Life Orientation handling. Faculty and department pages also use different baskets and exclusions, including a department that says best six excluding LO. |
 | UFH | The live 2027 calculator explicitly says NSC seven-point scale and shows seven fields: Home Language, First Additional Language, Mathematics, LO and Subject 5–7. The 2027 guide explicitly caps LO at Level 4 for Management and Commerce degrees. | The 2027 material does not define selection of the final three fields for learners with more than seven subjects or a common LO rule across faculties. The historical 2026 0–8 table is not substituted for 2027. |
 | SMU | Current Medicine and Dentistry pages publish 1–7 NSC conversion tables and separate seven-subject baskets. Pharmacy publishes a different conversion table starting at 50%, and current Health Care Sciences pages contain conflicting routes. | Scoring is school/programme-specific and some source pages do not identify the 2027 intake. No one university-wide conversion and basket can be safely applied to all SMU courses. |
-| SPU | The official prospectus index still links the 2026 Undergraduate Prospectus. That prospectus separates base NSC points, Mathematics/Language (HL) additional points and Life Orientation points. | No verified official 2027 undergraduate scoring guide was located, and the 2026 table does not define a complete 2027 subject-selection and weighting rule. |
+| SPU | The official 2026 prospectus and calculator image publish base NSC bands, Mathematics/Home Language bonus points and a separate LO score. A document titled 2027 Undergraduate Prospectus has surfaced on a third-party host with the same table. | The 2027 copy is not on an SPU-controlled host and its official short-link could not be inspected. The official admission page still states 2026 requirements; the full 2027 subject-slot and bonus aggregation rule is not primary-source verified. |
 | UNIZULU | The current official handbooks located are 2026 faculty publications. Education and Commerce/Administration/Law describe six relevant subjects and an 8-point scale; Science/Agriculture/Engineering describes six best subjects on a 1–7 scale; Humanities publishes a different designated-subject route. | These are dated faculty rules, not one 2027 university-wide calculation. Current Computer Science pages also disagree on points and Mathematics thresholds. |
 | VUT | The official 2027 brochure publishes programme-specific minimums and conversion bands from 40–49% through 90–99%. The six-subject/LO-exclusion wording appears under Information Technology. | The brochure omits 0–39% and 100% conversion and does not prove that the IT subject-counting rule applies to every faculty. Programme-specific thresholds do not establish a universal formula. |
 
@@ -124,6 +124,12 @@ Two named official faculty notices publish later, route-specific dates:
 The current Career Leaflets index links programme-specific documents. The inspected Analytical Chemistry and Food Science and Technology leaflets use an NSC points table with 90–100%=8, 80–89%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and 20–29%=1. The table alone does not define the number or categories of subjects counted for every DUT qualification:
 - **Diploma in Analytical Chemistry:** NSC Diploma entry, English Level 4, Mathematics Level 4, Physical Sciences Level 3 and two further recognised 20-credit subjects at Level 3; no numeric APS total is stated in the leaflet.
 - **Bachelor of Applied Science in Food Science and Technology:** 28 points excluding Life Orientation, English/Mathematics/Physical Sciences/Life Sciences Level 4, and one additional recognised 20-credit subject at Level 4.
+
+A further check of current official route pages gives two distinct examples:
+- **ND: Financial Information Systems:** requires English HL Level 3 or FAL Level 4; Mathematics Level 3 or Mathematical Literacy Level 5; Accounting Level 3; and two additional 20-credit subjects at Level 3. The two additional subjects cannot include Life Orientation or more than one language. Applicants are ranked using their six best subjects excluding LO. No fixed APS total is published. Source: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
+- **ND: Surveying:** publishes a route-specific NSC score of 28 for conditional acceptance. It maps NSC levels 1–7 to points 1–7, doubles Mathematics and Physical Sciences, sums the scores and gives no points for LO; final selection remains at HOD discretion. It does not establish a formula for other DUT courses. Source: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
+
+These current pages do not all identify a 2027 intake year. They are retained as route-level evidence only, not as a common 2027 institutional APS method.
 
 The 2027 faculty flyers and career leaflets should be treated as programme-specific evidence. A common points conversion does not establish a universal subject-counting or Life Orientation rule.
 
@@ -228,7 +234,14 @@ Sources (official SMU pages checked 16 December 2026; page year is stated where 
 ### Sol Plaatje University (SPU)
 **Status: pending — the latest official undergraduate prospectus located remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 16 December 2026.**
 
-The official application page states that applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed as at this review. SPU's official undergraduate prospectus index links the latest undergraduate prospectus, and the linked official PDF is explicitly titled **2026 Undergraduate Prospectus**. The official page does not identify a university-hosted 2027 undergraduate prospectus.
+The official SPU application page states that applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed.
+
+The official undergraduate prospectus index says to download the “latest” undergraduate prospectus, but exposes only a short-link. The redirect destination was not readable during this recheck. SPU's separate official admission-requirements page explicitly states that its minimum academic requirements are for **2026**. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
+
+A document titled **Sol Plaatje University Undergraduate Prospectus 2027** has surfaced on a third-party host:
+https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
+
+Its cover identifies it as the 2027 edition, and its admission-requirements page reproduces the same points table as SPU's official 2026 prospectus and official calculator image. This is useful discovery evidence, but the third-party host does not establish the PDF's provenance or prove that it is the copy linked by SPU. The table is not enough to verify the full subject-slot selection or bonus aggregation rule. The 2027 copy therefore remains a research lead, not an authoritative source for enabling the calculator.
 
 The 2026 prospectus does publish a weighted points table:
 - NSC score: 90–100% = 8; 80–89% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
@@ -240,7 +253,7 @@ This evidence is not enough to configure a reusable calculator for 2027. The off
 
 **Historical programme-reference tranche added to the catalogue (16 December 2026):** eight programme rows have been transcribed from the official 2026 Undergraduate Prospectus: BA (APS 30), BCom Accounting (30), BCom Economics (30), BEd Foundation Phase / EDU720 (30), BEd Intermediate Phase / EDU723 (30), BEd Intermediate Phase / EDU724 (30), Diploma in ICT: Applications Development (25) and Diploma in Agriculture (25). All eight are tagged with source year 2026, linked to the official prospectus PDF page, and display an explicit historical-only warning. The source-backed subject conditions are represented where they can be modelled without flattening alternatives; BCom Accounting's Mathematics 5 OR Mathematics 4 plus Accounting 3 remains in the route note. These eight rows increase the registry to **459 university programme records across 26 programme-bearing institutions**. They do not establish 2027 requirements, a live intake or campus availability. SPU remains pending, and every route is review / not assessed with no learner APS, maximum or points deficit.
 
-An indexed copy described as a 2027 SPU prospectus is hosted on a third-party site rather than the official SPU domain or the official prospectus index. It is not used as evidence to activate a calculator. The official application page confirms the 2027 cycle dates, not that the 2026 scoring table is unchanged for 2027.
+The third-party-hosted 2027 prospectus copy is recorded above as a discovery lead. Its scoring table matches the official 2026 matrix, but the copy's provenance and its subject-slot/bonus aggregation rules are not confirmed through an SPU-controlled source. It is not used to activate the calculator.
 
 **Implementation decision:** keep SPU pending, with maximum 0 and no calculated learner score. Do not copy the 2026 score table into a 2027 method or infer subject-selection and weighting rules from programme APS thresholds. Recheck when SPU publishes a verifiable 2027 prospectus or a complete official admissions calculator specification.
 
@@ -248,7 +261,9 @@ Sources (official SPU pages; reviewed 16 December 2026):
 - 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
 - Official prospectus index (latest undergraduate prospectus link): https://www.spu.ac.za/index.php/prospectus-2026/
 - Official 2026 Undergraduate Prospectus, admission scoring table (PDF page 2): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
-- Official SPU admission-requirements page (currently labels the requirements as 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
+- Official SPU admission-requirements page (states its requirements are for 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
+- Official SPU APS scoring-table image: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
+- Third-party 2027 prospectus copy (discovery lead only; not used as a primary source): https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
 
 ### University of Zululand (UNIZULU)
 **Status: pending — four different 2026 faculty frameworks and inconsistent Computer Science pages prevent one safe 2027 calculator. Rechecked 16 December 2026.**
