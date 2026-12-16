@@ -62,6 +62,68 @@ try {
     }), `${university.short} programme leads must remain review-only even with high marks`)
   }
 
+
+  // SPU's eight added catalogue entries are strictly historical 2026 references.
+  // The institution-wide score remains disabled until SPU publishes a complete
+  // current formula, and the pending-method guard must keep every route unscored.
+  const spu = UNIVERSITY_MAP.spu
+  const spuCourses = COURSES.filter((course) => course.uni === 'spu')
+  assert.equal(spu.method, 'pending', 'SPU must remain pending until its full scoring method is verified')
+  assert.equal(spu.max, 0, 'SPU must not advertise a provisional APS maximum')
+  assert.deepEqual(
+    spuCourses.map((course) => course.id).sort(),
+    [
+      'spu-bachelor-of-arts-2026',
+      'spu-bcom-accounting-2026',
+      'spu-bcom-economics-2026',
+      'spu-bed-foundation-phase-2026',
+      'spu-bed-intermediate-edu723-2026',
+      'spu-bed-intermediate-edu724-2026',
+      'spu-diploma-agriculture-2026',
+      'spu-diploma-ict-applications-development-2026',
+    ].sort(),
+    'SPU catalogue should contain only the eight deliberately transcribed 2026 routes',
+  )
+  assert.ok(spuCourses.every((course) =>
+    course.sourceYear === 2026 &&
+    course.minAps > 0 &&
+    course.programmeSourceUrl?.startsWith('https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=') &&
+    course.admissionReview?.includes('Historical 2026 prospectus evidence only') &&
+    course.admissionReview?.includes('no learner APS'),
+  ), 'Every SPU row must preserve the 2026 source, direct official PDF page, published threshold and historical-only warning')
+  assert.deepEqual(
+    Object.fromEntries(spuCourses.map((course) => [course.id, course.minAps])),
+    {
+      'spu-bachelor-of-arts-2026': 30,
+      'spu-bcom-accounting-2026': 30,
+      'spu-bcom-economics-2026': 30,
+      'spu-bed-foundation-phase-2026': 30,
+      'spu-bed-intermediate-edu723-2026': 30,
+      'spu-bed-intermediate-edu724-2026': 30,
+      'spu-diploma-ict-applications-development-2026': 25,
+      'spu-diploma-agriculture-2026': 25,
+    },
+    'SPU historic minimums must match the 2026 prospectus routes',
+  )
+  const spuBaMathsRoute = spuCourses.find((course) => course.id === 'spu-bachelor-of-arts-2026')
+    ?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))
+  assert.deepEqual(spuBaMathsRoute?.minimumBySubject, { maths: 30, 'maths-lit': 40 },
+    'SPU BA must preserve the distinct Mathematics Level 2 and Mathematical Literacy Level 3 thresholds')
+  const spuIctMathsRoute = spuCourses.find((course) => course.id === 'spu-diploma-ict-applications-development-2026')
+    ?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))
+  assert.deepEqual(spuIctMathsRoute?.minimumBySubject, { maths: 40, 'maths-lit': 60 },
+    'SPU ICT diploma must preserve Mathematics Level 3 vs Mathematical Literacy Level 5')
+  const spuMatches = matchesForUniversity(spu, highMarksPendingProfile)
+  assert.equal(spuMatches.length, 8, 'All eight historical SPU routes must appear in learner results')
+  assert.ok(spuMatches.every((match) =>
+    match.status === 'review' &&
+    match.aps.total === 0 &&
+    match.aps.max === 0 &&
+    match.aps.counted.length === 0 &&
+    match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'Even uniformly high marks must not create an SPU score, points deficit or eligibility outcome')
+
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
