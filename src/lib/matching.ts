@@ -41,15 +41,7 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
           item.mark >= 0 &&
           item.mark <= 100,
         ).map((item) => item.subject)).size
-      : uni.method === 'tut'
-        ? new Set(profile.subjects.filter((item) =>
-            !item.subject.startsWith('ap-') &&
-            typeof item.mark === 'number' &&
-            Number.isFinite(item.mark) &&
-            item.mark >= 0 &&
-            item.mark <= 100,
-          ).map((item) => item.subject)).size
-        : aps.counted.length
+      : aps.counted.length
 
   if (completedCount < expected) {
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
