@@ -50,6 +50,8 @@ const UCT_COMMERCE_REVIEW =
   'UCT’s 2027 Commerce selection also uses National Benchmark Test Academic and Quantitative Literacy results. The 2027 admission guide publishes different Mathematics thresholds for general Commerce, Computer Science / Statistics & Data Science, and Actuarial Science / Quantitative Finance. Band B uses a WPS adjustment. The guide also publishes a restricted Band C route for some programmes; Bokamoso does not calculate WPS or determine restricted-route eligibility. This is a subject-and-FPS screen, not an admission offer.'
 const UCT_HUMANITIES_REVIEW =
   'UCT’s 2027 Humanities selection also depends on the National Benchmark Test Academic Literacy result; some routes additionally require Quantitative Literacy, an interview, portfolio or audition. Band B uses a WPS adjustment and a restricted Band C route is published for some programmes. Bokamoso does not calculate WPS or assess restricted routes. Treat this as a subject-and-FPS review, not an offer.'
+const UCT_LAW_REVIEW =
+  'UCT undergraduate Law selection requires National Benchmark Tests wherever the applicant resides. The four-year LLB 2027 bands use the subject FPS or adjusted WPS together with NBT Academic Literacy and Quantitative Literacy levels. Bokamoso does not collect NBT results or calculate WPS, so this card is a subject-score reference only, not an admission prediction. Places are limited and meeting the published band does not guarantee an offer.'
 const UCT_HEALTH_REVIEW =
   'UCT’s 2027 Health Sciences APS is only the NSC subject component (out of 600). The full Health Sciences FPS adds the three NBT scores (out of 300), and the 2027 admission guide publishes separate NBT performance conditions and WPS bands. Bokamoso does not collect NBT scores or calculate WPS, so it cannot determine the full FPS or an admission outcome. Selection is competitive and places are limited.'
 
@@ -8128,6 +8130,71 @@ COURSES.push(
     requirements: [uctEnglish(50, 60)],
     careers: ['Social worker', 'Community development practitioner', 'Child and family support professional'],
     note: '2027 minimum consideration criteria: FPS 380, NBT Academic Literacy at Intermediate level, and English HL 50% or FAL 60%. Band A guaranteed admission is published at FPS 450 with Proficient NBT AL; interviews and professional suitability may also be considered.',
+  },
+)
+
+
+
+
+COURSES.push(
+  {
+    id: 'uct-bachelor-of-arts-fine-art',
+    uni: 'uct',
+    name: 'Bachelor of Arts in Fine Art',
+    faculty: 'Humanities',
+    minAps: 380,
+    sourceYear: 2027,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    admissionReview: UCT_HUMANITIES_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [uctEnglish(50, 60)],
+    careers: ['Fine artist', 'Illustrator', 'Art director', 'Visual communications practitioner', 'Curator'],
+    note: '2027 possible-admission minimum: FPS 380, English HL 50% or FAL 60%, and NBT Academic Literacy at Intermediate or above. A satisfactory portfolio evaluation is required and is the leading selection indicator; places are awarded on merit.',
+  },
+  {
+    id: 'uct-bachelor-of-arts-theatre-performance',
+    uni: 'uct',
+    name: 'Bachelor of Arts in Theatre & Performance',
+    faculty: 'Humanities',
+    minAps: 380,
+    sourceYear: 2027,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    admissionReview: UCT_HUMANITIES_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [uctEnglish(50, 60)],
+    careers: ['Actor', 'Theatre-maker', 'Director', 'Dramaturg', 'Performance researcher'],
+    note: '2027 possible-admission minimum: FPS 380, English HL 50% or FAL 60%, and NBT Academic Literacy at Intermediate or above. A satisfactory audition is required and is the leading selection indicator; places are awarded on merit.',
+  },
+  {
+    id: 'uct-bachelor-of-music',
+    uni: 'uct',
+    name: 'Bachelor of Music (BMus)',
+    faculty: 'Humanities',
+    minAps: 380,
+    sourceYear: 2027,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    admissionReview: UCT_HUMANITIES_REVIEW + ' The music route also requires a satisfactory audition, NSC Music at 60% or an equivalent qualification, Unisa Music Theory Grade V (or equivalent) and Unisa Music Practical Grade VII or above. The app can check an NSC Music mark but not the external theory/practical grades or audition.',
+    nscEndorsement: 'bachelor',
+    requirements: [
+      uctEnglish(50, 60),
+      { anyOf: ['music'], min: 60, label: 'NSC Music (or equivalent)' },
+    ],
+    careers: ['Performer', 'Composer', 'Music educator', 'Music producer', 'Music researcher'],
+    note: '2027 possible-admission minimum: FPS 380, English HL 50% or FAL 60%, NBT Academic Literacy at Intermediate or above, and satisfactory audition. Also requires NSC Music 60% or equivalent, Unisa Music Theory Grade V or equivalent, and Music Practical Grade VII or above. Audition is the leading selection indicator.',
+  },
+  {
+    id: 'uct-undergraduate-llb',
+    uni: 'uct',
+    name: 'Bachelor of Laws (LLB) — four-year undergraduate curriculum',
+    faculty: 'Law',
+    minAps: 500,
+    sourceYear: 2027,
+    programmeSourceUrl: 'https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf',
+    admissionReview: UCT_LAW_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [],
+    careers: ['Attorney', 'Advocate', 'Legal adviser', 'Public-sector legal specialist', 'Policy adviser'],
+    note: '2027 Band A guaranteed-admission threshold: FPS 500, NBT Academic Literacy Proficient and Quantitative Literacy Intermediate or above. Band B likely admission: WPS 500 with the same NBT levels. A Band C possible-admission route at FPS 470 is limited to South African applicants in targeted redress categories and requires Proficient NBT AL and QL. International NSC applicants have a published probable-admission threshold of FPS 510 with Proficient AL and Intermediate QL. All applicants must write the NBTs; Bokamoso does not calculate WPS or assess NBT performance.',
   },
 )
 
