@@ -63,7 +63,29 @@ The official notice lists seven programmes and says the CAO deadline is 31 Octob
 
 The official flyer lists eight new 2027 ECP routes and a 31 December 2026 closing date. It publishes NSC Degree entry and programme subject-level requirements, including accepted Mathematics/Technical Mathematics and Physical Sciences/Technical Sciences alternatives. It does not publish numeric APS totals for those eight routes. The project keeps them as descriptive, unscored research leads rather than assigning zero points or fabricating thresholds.
 
-## 4. Product decision
+## 4. Current career-leaflet examples — route-specific scoring
+
+A further check of the live official Career Leaflets index found two additional route pages that show why individual DUT scoring rules must not be collapsed into one general APS:
+
+### ND: Financial Information Systems
+
+- The current official programme page requires English HL Level 3 or FAL Level 4; Mathematics Level 3 or Mathematical Literacy Level 5; Accounting Level 3; and two additional 20-credit subjects at Level 3.
+- The two additional subjects cannot include Life Orientation or more than one language.
+- Applicants are ranked using their six best subjects excluding Life Orientation.
+- The page does not publish one numeric NSC point total or a complete common point-conversion rule for every DUT programme.
+- Source: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
+
+### ND: Surveying
+
+- The current official programme page publishes a separate NSC conditional-acceptance score of **28**.
+- Its route-specific formula converts NSC achievement levels to 1–7 points, doubles the Mathematics and Physical Sciences scores, and adds the subject scores together.
+- It explicitly says that Life Orientation receives no points; final selection remains at the Head of Department's discretion.
+- The page does not say that this weighted formula applies to other DUT routes, and it does not establish a university-wide subject-count rule.
+- Source: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
+
+These pages are current official route-level evidence, but neither page states that its detailed requirements are a complete university-wide 2027 APS specification. They strengthen the case for keeping DUT pending rather than implementing the 8-point table from other leaflets as a universal method.
+
+## 5. Product decision
 
 - Keep `DUT.method = 'pending'` and its maximum at zero.
 - Retain the 15 source-linked programme leads as review / not assessed.
@@ -100,12 +122,14 @@ All eight records carry source year 2027, their exact CAO programme code, the of
 
 Official source: [CAO Handbook Entry 2027](https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf), Administration (printed page 61), Accounting/Financial Management (page 48), Education (page 83), Manufacturing (page 149) and Technology/Processing (page 188).
 
-## 5. Official sources
+## 6. Official sources
 
 - 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
 - 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
 - 2027 Faculty of Applied Sciences CAO extension advertisement: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
 - 2027 Faculty of Engineering and Built Environment ECP advertisement: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
 - Career Leaflets index: https://www.dut.ac.za/student_services/career_leaflets/
+- ND: Financial Information Systems route: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
+- ND: Surveying route and weighted NSC formula: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
 - Diploma in Analytical Chemistry leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Chemistry.pdf
 - Bachelor of Applied Science in Food Science and Technology leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Food%20Tech.pdf
