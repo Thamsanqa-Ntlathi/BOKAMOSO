@@ -68,7 +68,7 @@ export const UNIVERSITIES: University[] = [
     province: 'KwaZulu-Natal',
     method: 'standard8',
     methodNote:
-      'Six subjects excluding Life Orientation are scored on the extended 8-point scale (90%+ = 8). Where more than seven subjects were taken, English and Mathematics or Maths Literacy must be included in the six. Programme-specific subject rules also apply. Max 48.',
+      'Six subjects excluding Life Orientation are scored on the extended scale. The 2027 prospectus says 90–100% earns 8 points, but its printed table still shows 80–100% in the 7-point row; Bokamoso follows the 8-point statement and flags selected 90%+ marks for confirmation. Where more than seven subjects were taken, English and Mathematics or Maths Literacy must be included in the six. Programme-specific subject rules also apply. Max 48.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.ukzn.ac.za',
