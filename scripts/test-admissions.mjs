@@ -102,6 +102,15 @@ try {
   assert.ok(!uctCivilMatch.aps.counted.some((item) => item.subject === 'life-orientation'),
     'UCT APS excludes Life Orientation even when its mark is the learner profile maximum')
 
+  const uctWithoutEnglish = profile([
+    ['sepedi-hl', 90], ['maths', 90], ['physical-sciences', 85],
+    ['life-sciences', 80], ['accounting', 75], ['geography', 70],
+    ['life-orientation', 100],
+  ])
+  const uctMissingEnglishMatch = evaluateCourse(uctCivil, uct, uctWithoutEnglish)
+  assert.ok(uctMissingEnglishMatch.gaps.some((gap) => gap.includes('UCT requires English in the six-subject calculation')),
+    'A complete-looking six-subject total without English must still be marked incomplete at UCT')
+
   const uctHealthMatch = evaluateCourse(uctMBChB, uct, uctHighMarks)
   assert.equal(uctHealthMatch.status, 'review',
     'UCT Health Sciences cannot be reported as a full FPS/eligibility decision without the NBT components')
