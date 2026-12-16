@@ -1428,6 +1428,50 @@ try {
   assert.ok(unisaBcomMatch.gaps.some((gap) => gap.includes('Mathematics') && gap.includes('50%')),
     'UNISA should separately check the BCom Mathematics threshold after computing the institution APS')
 
+  const nwu = UNIVERSITY_MAP.nwu
+  assert.ok(nwu && nwu.method === 'nwu' && nwu.max === 48,
+    'NWU must use its own Council-approved 8-point, 48-point APS model')
+  assert.deepEqual([89, 90, 100].map((mark) => band8(mark)), [7, 8, 8],
+    'NWU 8-point NSC conversion must award 8 points from 90%')
+  const nwuCoreProfile = profile([
+    ['english-fal', 50], ['sepedi-hl', 40], ['maths', 30],
+    ['physical-sciences', 100], ['life-sciences', 99], ['geography', 98],
+    ['accounting', 97], ['business-studies', 96], ['life-orientation', 99],
+  ])
+  const nwuAps = computeAps(nwu, nwuCoreProfile)
+  assert.equal(nwuAps.total, 33,
+    'NWU APS must score two languages, Maths and the next three best subjects on the 8-point scale')
+  assert.equal(nwuAps.counted.length, 6,
+    'NWU APS must count exactly six 20-credit subjects')
+  const nwuCounted = new Set(nwuAps.counted.map((item) => item.subject))
+  assert.ok(['english-fal', 'sepedi-hl', 'maths', 'physical-sciences', 'life-sciences', 'geography'].every((subject) => nwuCounted.has(subject)),
+    'NWU must reserve both languages and Mathematics before selecting the next three best subjects')
+  assert.ok(nwuAps.excluded.some((item) => item.subject === 'accounting') &&
+    nwuAps.excluded.some((item) => item.subject === 'business-studies'),
+    'NWU must not let stronger extra subjects displace its three compulsory APS subjects')
+  assert.ok(!nwuCounted.has('life-orientation'),
+    'NWU must exclude Life Orientation from its APS')
+
+  const nwuDuplicateLanguageProfile = profile([
+    ['english-hl', 90], ['english-fal', 80], ['maths', 70],
+    ['physical-sciences', 60], ['life-sciences', 50], ['geography', 40],
+    ['accounting', 30],
+  ])
+  const nwuDuplicateLanguageCourse = {
+    id: 'test-nwu-distinct-language-core',
+    uni: 'nwu',
+    name: 'NWU distinct language core test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+  }
+  const nwuDuplicateLanguageMatch = evaluateCourse(nwuDuplicateLanguageCourse, nwu, nwuDuplicateLanguageProfile)
+  assert.ok(nwuDuplicateLanguageMatch.gaps.some((gap) => gap.includes('two different official language subjects')),
+    'Two levels of English cannot substitute for the two different official languages in NWU’s compulsory APS core')
+  assert.equal(nwuDuplicateLanguageMatch.status, 'miss',
+    'A learner missing a compulsory NWU language must not be shown as a qualifying match')
+
   const up = UNIVERSITY_MAP.up
   assert.ok(up && up.method === 'standard7' && up.max === 42,
     'UP must use its verified six-subject, 42-point NSC APS scale')
