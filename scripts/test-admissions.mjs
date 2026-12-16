@@ -35,7 +35,7 @@ try {
   // are not; therefore all new UCT routes must remain review-only.
   const uct = UNIVERSITY_MAP.uct
   const uctCourses = COURSES.filter((course) => course.uni === 'uct')
-  assert.equal(uctCourses.length, 24, 'UCT should have 24 distinct programme references after the 2027 faculty expansion')
+  assert.equal(uctCourses.length, 28, 'UCT should have 28 distinct programme references after the 2027 faculty expansion')
   assert.ok(!uctCourses.some((course) => course.id === 'uct-bsceng'),
     'The inaccurate one-size-fits-all BSc Engineering umbrella must be removed')
   assert.ok(uctCourses.every((course) =>
@@ -56,6 +56,10 @@ try {
   const uctOT = uctCourses.find((course) => course.id === 'uct-ot')
   const uctAudiology = uctCourses.find((course) => course.id === 'uct-audiology')
   const uctSLP = uctCourses.find((course) => course.id === 'uct-slp')
+  const uctFineArt = uctCourses.find((course) => course.id === 'uct-bachelor-of-arts-fine-art')
+  const uctTheatre = uctCourses.find((course) => course.id === 'uct-bachelor-of-arts-theatre-performance')
+  const uctBMus = uctCourses.find((course) => course.id === 'uct-bachelor-of-music')
+  const uctLaw = uctCourses.find((course) => course.id === 'uct-undergraduate-llb')
   assert.equal(uctCommerce?.minAps, 430,
     'UCT Commerce should preserve the 2027 minimum FPS for possible consideration; 435 is its Band A guaranteed-offer threshold')
   assert.equal(uctCommerceCS?.minAps, 430,
@@ -79,6 +83,22 @@ try {
   assert.equal(uctOT?.minAps, 340, 'UCT Occupational Therapy subject APS subminimum should be 340/600')
   assert.equal(uctAudiology?.minAps, 340, 'UCT Audiology subject APS subminimum should be 340/600')
   assert.equal(uctSLP?.minAps, 340, 'UCT Speech-Language Pathology subject APS subminimum should be 340/600')
+  assert.equal(uctFineArt?.minAps, 380, 'UCT Fine Art possible-admission FPS minimum should be 380')
+  assert.equal(uctTheatre?.minAps, 380, 'UCT Theatre & Performance possible-admission FPS minimum should be 380')
+  assert.equal(uctFineArt?.admissionReview?.includes('portfolio'), true,
+    'UCT Fine Art must remain portfolio-led review, not an APS-only decision')
+  assert.equal(uctTheatre?.admissionReview?.includes('NBT'), true,
+    'UCT Theatre & Performance must retain NBT and audition selection caveats')
+  assert.equal(uctBMus?.minAps, 380, 'UCT Bachelor of Music possible-admission FPS minimum should be 380')
+  assert.equal(uctBMus?.requirements.find((requirement) => requirement.anyOf.includes('music'))?.min, 60,
+    'UCT BMus must preserve the NSC Music 60% condition')
+  assert.equal(uctBMus?.admissionReview?.includes('Theory Grade V'), true,
+    'UCT BMus must retain its additional music theory/practical/audition conditions')
+  assert.equal(uctLaw?.minAps, 500, 'UCT undergraduate LLB Band A school-subject FPS threshold should be 500')
+  assert.equal(uctLaw?.admissionReview?.includes('does not collect NBT'), true,
+    'UCT LLB must remain review-only because NBT and WPS inputs are not collected')
+  assert.equal(uctLaw?.note?.includes('470 FPS'), true,
+    'UCT LLB must document the distinct restricted Band C threshold without applying it to every learner')
   assert.equal(uctOT?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 70,
     'UCT Occupational Therapy must preserve its 70% Mathematical Literacy route')
   assert.equal(uctMBChB?.requirements.find((requirement) => requirement.minSubjects === 3)?.min, 70,
