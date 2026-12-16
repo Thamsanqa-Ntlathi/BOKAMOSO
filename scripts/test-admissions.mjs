@@ -93,6 +93,52 @@ try {
     assert.ok(match.gaps[0].includes('Composite Index'), `${course.id} must explain the actual faculty selection model`)
   }
 
+  // UWC's live calculator and 2027 admission criteria use seven fixed components.
+  // Pure Mathematics receives its dedicated column; Mathematical Literacy is
+  // scored as an ordinary subject and therefore has a lower theoretical cap.
+  const uwc = UNIVERSITY_MAP.uwc
+  const uwcPureMath = computeAps(uwc, profile([
+    ['english-hl', 100], ['sepedi-hl', 90], ['maths', 100], ['life-orientation', 100],
+    ['life-sciences', 80], ['geography', 60], ['accounting', 40], ['history', 99],
+  ]))
+  assert.equal(uwcPureMath.counted.length, 7, 'UWC must count exactly its seven specified components')
+  assert.deepEqual(uwcPureMath.counted.map((item) => item.points), [15, 8, 15, 3, 7, 5, 3],
+    'UWC must apply the dedicated English, additional-language, Mathematics, LO and other-subject columns')
+  assert.equal(uwcPureMath.total, 56, 'UWC pure Mathematics example must total 56 weighted points')
+  assert.equal(uwcPureMath.max, 65, 'UWC pure Mathematics route has a theoretical maximum of 65')
+
+  const uwcMathLit = computeAps(uwc, profile([
+    ['english-hl', 100], ['sepedi-hl', 90], ['maths-lit', 100], ['life-orientation', 100],
+    ['life-sciences', 80], ['geography', 70], ['accounting', 60], ['history', 99],
+  ]))
+  assert.equal(uwcMathLit.counted.find((item) => item.subject === 'maths-lit')?.points, 8,
+    'UWC Mathematical Literacy must use the All Other Subjects column, not the Mathematics column')
+  assert.equal(uwcMathLit.total, 52, 'UWC Mathematical Literacy example must total 52 weighted points')
+  assert.equal(uwcMathLit.max, 58, 'UWC Mathematical Literacy route maximum must reflect the 8-point other-subject column')
+  assert.ok(uwcMathLit.notes.some((note) => note.includes('theoretical maximum for this route is 58')),
+    'UWC must explain why the Mathematical Literacy route has a lower theoretical ceiling')
+
+  const uwcBoundaries = [
+    [19, 0, 0, 0], [20, 1, 1, 1], [29, 1, 1, 1], [30, 3, 2, 1],
+    [39, 3, 2, 1], [40, 5, 3, 1], [49, 5, 3, 1], [50, 7, 4, 2],
+    [59, 7, 4, 2], [60, 9, 5, 2], [69, 9, 5, 2], [70, 11, 6, 2],
+    [79, 11, 6, 2], [80, 13, 7, 3], [89, 13, 7, 3], [90, 15, 8, 3],
+    [100, 15, 8, 3],
+  ]
+  for (const boundary of uwcBoundaries) {
+    const [mark, core, other, lo] = boundary
+    const result = computeAps(uwc, profile([
+      ['english-hl', mark], ['sepedi-hl', mark], ['maths', mark], ['life-orientation', mark],
+      ['life-sciences', mark], ['geography', mark], ['accounting', mark],
+    ]))
+    const points = Object.fromEntries(result.counted.map((item) => [item.subject, item.points]))
+    assert.equal(points['english-hl'], core, 'UWC English band boundary ' + mark + '%')
+    assert.equal(points['maths'], core, 'UWC Mathematics band boundary ' + mark + '%')
+    assert.equal(points['sepedi-hl'], other, 'UWC additional-language band boundary ' + mark + '%')
+    assert.equal(points['life-sciences'], other, 'UWC other-subject band boundary ' + mark + '%')
+    assert.equal(points['life-orientation'], lo, 'UWC LO band boundary ' + mark + '%')
+  }
+
   // UCT's 2027 catalogue is split by official faculty/programme thresholds.
   // The school-subject score is calculable, but NBT/WPS or portfolio decisions
   // are not; therefore all new UCT routes must remain review-only.
