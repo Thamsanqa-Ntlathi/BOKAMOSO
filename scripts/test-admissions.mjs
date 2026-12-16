@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }, { getReply }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }, { getReply }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -791,8 +791,32 @@ try {
     careers: [],
     nscEndorsement: 'bachelor',
   }
-  assert.equal(evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wsu, invalidMarkProfile).status, 'miss',
-    'An out-of-range mark must not satisfy a course prerequisite')
+  assert.equal(evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wsu, invalidMarkProfile).status, 'review',
+    'An out-of-range mark must pause course matching rather than produce an eligibility result')
+  assert.ok(getProfileInputIssue(invalidMarkProfile)?.includes('Mathematics must be entered as a percentage from 0 to 100'),
+    'Out-of-range marks must produce a clear correction instruction')
+  const invalidWitsAps = computeAps(UNIVERSITY_MAP.wits, invalidMarkProfile)
+  assert.equal(invalidWitsAps.total, 0, 'An invalid profile must not produce a partial Wits score')
+  assert.equal(invalidWitsAps.max, 0, 'An invalid profile must not display a score maximum')
+
+  const duplicateMarkProfile = profile([
+    ['english-hl', 80], ['sepedi-fal', 70], ['maths', 80], ['maths', 60],
+    ['physical-sciences', 70], ['life-sciences', 65], ['accounting', 60],
+    ['geography', 55], ['life-orientation', 70],
+  ])
+  assert.ok(getProfileInputIssue(duplicateMarkProfile)?.includes('Mathematics appears more than once'),
+    'Repeated subject rows must be identified before calculating an APS')
+  const duplicateWitsAps = computeAps(UNIVERSITY_MAP.wits, duplicateMarkProfile)
+  assert.equal(duplicateWitsAps.total, 0, 'Duplicate subjects must not inflate the Wits seven-subject APS')
+  assert.equal(duplicateWitsAps.max, 0, 'Duplicate subjects must pause the advertised Wits APS maximum')
+  const duplicateMatch = evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wits, duplicateMarkProfile)
+  assert.equal(duplicateMatch.status, 'review', 'Duplicate subjects must block a course eligibility outcome')
+  assert.equal(duplicateMatch.aps.total, 0, 'Duplicate-subject course matching must not retain an inflated APS')
+  assert.ok(duplicateMatch.gaps.some((gap) => gap.includes('Mathematics appears more than once')),
+    'Course results must tell learners which duplicated subject to correct')
+
+  assert.equal(getProfileInputIssue(profile([['english-hl', 0], ['maths', 0]])), null,
+    'A genuine 0% is a valid mark and must not be mistaken for an empty or invalid field')
 
   const ulProfile = profile([
     ['english-hl', 70], ['maths', 80], ['physical-sciences', 70],
