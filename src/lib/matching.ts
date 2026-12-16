@@ -431,9 +431,12 @@ export function evaluateCourse(
   }
 
   // Unresolved official-source conflicts or discretionary rules must never
-  // be presented as confirmed eligibility or ineligibility. A source ambiguity
-  // can affect a result that would otherwise be labelled "miss" as well.
-  if (course.admissionReview || result.reviewNotes?.length) status = 'review'
+  // be presented as confirmed eligibility. Most notes do not override a clear
+  // miss, but TUT's unresolved subject-selection rule can change the APS total
+  // itself, so affected TUT results must be reviewed even below the floor.
+  const tutSelectionUncertain = uni.method === 'tut' &&
+    result.reviewNotes?.some((note) => note.includes('does not explicitly say how the six APS subjects are selected'))
+  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain) status = 'review'
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
