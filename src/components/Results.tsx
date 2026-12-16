@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { computeAps, getProfileInputIssue } from '@/lib/aps'
-import { matchesForUniversity } from '@/lib/matching'
+import { getApsCompletionWarning, matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 
 interface Props {
@@ -249,6 +249,9 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {unis.map((uni) => {
             const aps = apsByUni.get(uni.id)!
+            const completionWarning = uni.method === 'cput' || uni.method === 'pending'
+              ? undefined
+              : getApsCompletionWarning(matchesByUni.get(uni.id) ?? [])
             return (
               <div key={uni.id} className="rounded-2xl bg-white/80 p-5 shadow-sm">
                 <div className="flex items-baseline justify-between gap-2">
@@ -260,6 +263,15 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
                   {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : aps.max === 0 ? 'Fix marks' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
                 </p>
+                {completionWarning && (
+                  <p
+                    role="note"
+                    className="mt-2 rounded-lg px-3 py-2 text-xs leading-relaxed"
+                    style={{ background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink-soft)' }}
+                  >
+                    {uni.method === 'ufs' ? 'Partial AP' : 'Partial APS'} — {completionWarning.replace(/^(?:APS|UFS AP) incomplete:\\s*/, '')}
+                  </p>
+                )}
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
                     How {uni.short} counts this
