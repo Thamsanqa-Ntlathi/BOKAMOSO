@@ -5,33 +5,36 @@ Scope: public-university NSC scoring methods only. This register distinguishes a
 
 ## Completed source review: University of Cape Town (UCT) — 2027 programme routes
 
-**Status: configured UCT six-subject NSC score; 24 2027 programme references, all flagged for faculty selection review. Rechecked 16 December 2026.**
+**Status: configured UCT six-subject NSC score; 28 2027 programme references, all flagged for faculty selection review. Rechecked 16 December 2026.**
 
 The official 2027 NSC admissions guide confirms the UCT six-subject formula: the six best NSC percentages, excluding Life Orientation and Advanced Programme subjects, including English and any programme-required subjects; marks below 40% score zero. For Commerce, EBE, Humanities and Law, the FPS equals this school-subject score out of 600. Health Sciences adds three NBT components to the subject APS for a full FPS out of 900. WPS is a separate adjusted score and is not calculated by Bokamoso.
 
-**The 2027 catalogue now has 24 UCT programme references:**
+**The 2027 catalogue now has 28 UCT programme references:**
 - Commerce: mainstream BCom/BBusSc, Computer Science/Statistics/Data Science specialisation, and Actuarial Science/Quantitative Finance.
 - Engineering and the Built Environment: Chemical, Civil, Mechanical, Mechanical & Mechatronic, Electrical, Electrical & Computer, Mechatronics, Geomatics, Construction Studies, Property Studies and Architectural Studies.
-- Humanities: BA, BSocSc, PPE and Social Work.
+- Humanities: BA, BSocSc, PPE, Social Work, Fine Art, Theatre & Performance and Music.
+- Law: four-year undergraduate LLB.
 - Health Sciences: MBChB, Physiotherapy, Occupational Therapy, Audiology and Speech-Language Pathology.
 
 The previous generic BSc Engineering row was removed. It used one threshold for all engineering disciplines even though UCT's 2027 table specifies different subject combinations and offer bands. Individual engineering records now preserve the actual Mathematics and Physical Sciences thresholds. Architecture also carries its separate portfolio requirement.
 
 Commerce's 2027 guide distinguishes **FPS 430 for possible consideration** from **Band A guaranteed admission at FPS 435** for mainstream and Computer Science/Statistics routes. It publishes WPS Band B thresholds and NBT AL/QL conditions. The Actuarial/Quantitative Finance route uses its separate Band A FPS 500, Mathematics 80%, English HL 60% / FAL 80% and NBT requirements.
 
-Humanities entries preserve the FPS, English and NBT Academic Literacy conditions; PPE also includes Mathematics and Quantitative Literacy. The BSW note retains the possible interview/professional-suitability requirement.
+Humanities entries preserve the FPS, English and NBT Academic Literacy conditions; PPE also includes Mathematics and Quantitative Literacy. The BSW note retains the possible interview/professional-suitability requirement. Fine Art requires a satisfactory portfolio evaluation, Theatre & Performance requires a satisfactory audition, and both state that portfolio/audition performance is the leading selection indicator. BMus adds an audition, NSC Music 60% or equivalent, Unisa Music Theory Grade V and Music Practical Grade VII or above. These non-matric assessments are not reduced to percentages by Bokamoso.
+
+The four-year undergraduate LLB publishes Band A FPS 500 with NBT AL Proficient and QL Intermediate or above, Band B WPS 500 with the same NBT levels, and a targeted Band C route at FPS 470 with both NBTs Proficient. International applicants with NSC have a separate probable-admission threshold of FPS 510 and NBT requirements. The app does not collect NBT results, calculate WPS or infer which Band C applicant category applies.
 
 Health Sciences programme records preserve school-subject APS subminimums (MBChB 450; Physiotherapy 360; Occupational Therapy, Audiology and Speech-Language Pathology 340), the required subject profiles, and the full-FPS/NBT caveat. These subminimums are not the full FPS. Bokamoso does not claim that a learner meets the complete Health Sciences offer profile without the NBT components.
 
-**Implementation safeguard:** all 24 UCT routes have `sourceYear: 2027`, official source links and programme-specific `admissionReview` text. Because NBT scores, WPS, portfolio outcomes or other faculty selection conditions are not captured, matches stay **review / not assessed** rather than "qualify" or "miss". The existing UCT score calculation is a school-subject score only; it is not a complete admission selection model.
+**Implementation safeguard:** all 28 UCT routes have `sourceYear: 2027`, official source links and programme-specific `admissionReview` text. Because NBT scores, WPS, portfolio/audition outcomes or other faculty selection conditions are not captured, matches stay **review / not assessed** rather than "qualify" or "miss". The existing UCT score calculation is a school-subject score only; it is not a complete admission selection model.
 
 Official sources:
-- 2027 NSC admissions guide (general UCT APS/FPS method, Commerce, Humanities and Health Sciences NBT conditions): https://www.video.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf
+- 2027 NSC admissions guide (general UCT APS/FPS method, Commerce, Humanities, Law and Health Sciences NBT conditions): https://www.video.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf
 - 2027 EBE NSC entrance requirements (programme subject baskets and EBE bands): https://ebe.uct.ac.za/sites/default/files/media/documents/ebe_uct_ac_za/53/ebe-2027-nsc-entry-requirements.pdf
-- 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, NBT/FPS construction and programme conditions): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
+- 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-These entries increase the university programme catalogue to **471 records across all 26 programme-bearing public universities**. They do not change the configured institutional-method count: 19 methods remain configured and seven remain pending.
+These entries increase the university programme catalogue to **475 records across all 26 programme-bearing public universities**. They do not change the configured institutional-method count: 19 methods remain configured and seven remain pending.
 
 ## Completed in this change: University of South Africa (UNISA)
 
