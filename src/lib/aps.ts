@@ -106,6 +106,36 @@ function chooseSubjects(pool: Mark[], limit: number, requiredGroups: string[][] 
   return chosen
 }
 
+/**
+ * NWU's Council-approved APS reserves three compulsory NSC subjects:
+ * two different official languages, and Mathematics or Mathematical Literacy.
+ * The next three highest eligible subjects complete the six-subject score.
+ */
+function chooseNwuSubjects(pool: Mark[], limit: number): Mark[] {
+  const sorted = [...pool].sort((a, b) => b.mark - a.mark)
+  const selected: Mark[] = []
+  const languageKey = (subject: string): string => subject.replace(/-(hl|fal)$/, '')
+  const languageMarks = sorted.filter((mark) => LANGUAGES.includes(mark.subject))
+  const firstLanguage = languageMarks[0]
+  const firstLanguageKey = firstLanguage ? languageKey(firstLanguage.subject) : undefined
+  const secondLanguage = languageMarks.find(
+    (mark) => languageKey(mark.subject) !== firstLanguageKey,
+  )
+  const mathematics = bestIn(pool, MATHS_ANY)
+
+  for (const core of [firstLanguage, secondLanguage, mathematics]) {
+    if (core && selected.length < limit && !selected.some((mark) => mark.subject === core.subject)) {
+      selected.push(core)
+    }
+  }
+
+  for (const mark of sorted) {
+    if (selected.length >= limit) break
+    if (!selected.some((item) => item.subject === mark.subject)) selected.push(mark)
+  }
+  return selected
+}
+
 function baseResult(uni: University): ApsResult {
   return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
 }
@@ -695,14 +725,18 @@ export function computeAps(
     }
 
     case 'standard7':
-    case 'standard8': {
-      const band = uni.method === 'standard8' ? band8 : band7
+    case 'standard8':
+    case 'nwu': {
+      const band = uni.method === 'standard8' || uni.method === 'nwu' ? band8 : band7
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       // UJ requires programme-specific subjects to be part of its APS. UKZN
       // requires English + Maths when more than seven subjects were taken.
+      // NWU reserves two different official languages and Maths/Maths Literacy.
       const required = uni.id === 'uj' ? requiredSubjectGroups : []
       const ukznCore = uni.method === 'standard8' && marks.length > 7 ? [ENGLISH, MATHS_ANY] : []
-      const chosen = chooseSubjects(pool, 6, [...ukznCore, ...required])
+      const chosen = uni.method === 'nwu'
+        ? chooseNwuSubjects(pool, 6)
+        : chooseSubjects(pool, 6, [...ukznCore, ...required])
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six APS subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
@@ -715,9 +749,24 @@ export function computeAps(
         if (!bestIn(pool, ENGLISH)) res.notes.push('When more than seven subjects are taken, UKZN requires English in the six-subject calculation.')
         if (!bestIn(pool, MATHS_ANY)) res.notes.push('When more than seven subjects are taken, UKZN requires Mathematics or Mathematical Literacy in the six-subject calculation.')
       }
-      res.notes.push(uni.method === 'standard8'
-        ? 'UKZN uses six subjects and awards 8 points for 90%+; Life Orientation is excluded.'
-        : 'Six best subjects are counted, excluding Life Orientation. Check the selected programme for additional subject requirements.')
+      if (uni.method === 'nwu') {
+        const selectedLanguages = new Set(
+          chosen
+            .filter((mark) => LANGUAGES.includes(mark.subject))
+            .map((mark) => mark.subject.replace(/-(hl|fal)$/, '')),
+        )
+        if (selectedLanguages.size < 2) {
+          res.notes.push('NWU requires two different official language subjects among the three compulsory APS subjects; enter both language results.')
+        }
+        if (!chosen.some((mark) => MATHS_ANY.includes(mark.subject))) {
+          res.notes.push('NWU requires Mathematics or Mathematical Literacy among the three compulsory APS subjects; enter the result.')
+        }
+        res.notes.push('NWU’s 2025 Council-approved Admissions Policy uses an 8-point NSC scale: two different official languages plus Mathematics or Mathematical Literacy, followed by the next three best eligible 20-credit subjects. Life Orientation is excluded. Maximum 48.')
+      } else {
+        res.notes.push(uni.method === 'standard8'
+          ? 'UKZN uses six subjects and awards 8 points for 90%+; Life Orientation is excluded.'
+          : 'Six best subjects are counted, excluding Life Orientation. Check the selected programme for additional subject requirements.')
+      }
       if (uni.id === 'ukzn' && chosen.some((mark) => mark.mark >= 90)) {
         res.reviewNotes ??= []
         res.reviewNotes.push('UKZN’s 2027 prospectus says 90–100% earns 8 points, but the printed conversion table still places 80–100% in the 7-point row. Bokamoso follows the explicit 8-point statement; confirm a score using any selected 90%+ mark with UKZN before relying on it.')
