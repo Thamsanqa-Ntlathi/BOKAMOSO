@@ -50,3 +50,16 @@ The three BSc records retain the explicit 2027 prospectus subject baseline, qual
 - Every WSU and UNIVEN course record is dated 2027; the institution records link directly to their official 2027 prospectuses.
 - Selection tests, interviews, portfolios, health/professional-body screening, capacity limits and final faculty discretion are not reducible to APS matching. Check the prospectus and relevant faculty before applying.
 - This is a focused audit of the APS methods and the programme requirements described above, not a declaration that all 18 WSU and 29 UNIVEN programme records, all delivery arrangements, or all future intakes are fully verified.
+
+## WSU APS boundary recheck — 16 December 2026
+
+A second check of WSU's current official [Admission Requirements page](https://wsu.ac.za/af/study-with-us/undergraduate-programmes/new-students/admission-requirement) corroborates the published six-subject structure: Category 1 is the English/language pair, Category 2 is the four highest remaining subjects with qualification-required subjects included, and Category 3 is Life Orientation only for Education qualifications. The page states that NSC APS is calculated from six subjects, or seven where Education includes Life Orientation.
+
+The live page independently retains the same exact-30% overlap as the 2027 brochure: its Level 1 row says 0–30%, while Level 2 begins at 30–39%. It does not publish a correction or a boundary convention. Bokamoso therefore continues to assign 2 points at exactly 30% using the Level 2 row, but now attaches an explicit reviewNotes warning whenever a counted subject is exactly 30%. This is not promoted as a confirmed WSU interpretation.
+
+Regression coverage added:
+- an exact 30% counted WSU language mark receives 2 points under the documented provisional convention;
+- the resulting APS includes a review warning about the overlapping published bands;
+- pending institutions explain that their methods are unavailable even when the learner has entered no marks, rather than displaying a prompt that implies marks will unlock a score.
+
+The pending-method change does not enable any institution. It improves the learner-facing explanation for all seven currently pending institutions. GitHub Actions run #824 passed the WSU boundary safeguard; the follow-up empty-profile test is being validated on the latest branch head.
