@@ -1,87 +1,31 @@
-# React + TypeScript + Vite
+# Bokamoso
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bokamoso helps South African learners explore post-school study routes by comparing university admission-point calculations, checking indicative subject requirements, and discovering career pathways.
 
-Currently, two official plugins are available:
+## Directory and verification coverage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- The institution directory lists all 26 South African public universities.
+- APS calculators with current-source records are active for 21 universities: CUT, CPUT, UFH, NMU, UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, TUT, University of Limpopo, Unisa, University of Venda (UNIVEN), Rhodes University, UMP, UFS, VUT and WSU.
+- The other 5 universities remain visible, but their APS calculators stay disabled until the exact current formula can be verified. Bokamoso does not guess missing scoring rules.
+- The programme explorer includes 286 indicative programme records across 20 universities. New 2027 entries for CPUT, TUT, UFS, Unisa, the University of Limpopo, UNIVEN, Rhodes University, UMP, VUT and WSU link to the relevant prospectus or official admission guide. Some programme-specific conditions still require a manual check and are flagged in results. CUT's general APS calculator is active, while its course catalogue still needs programme-by-programme entry. UFH's seven-subject APS is active and 26 2027 programme records have been added; merit-based selection conditions are flagged for manual review. NMU's 2027 Applicant Score uses six compulsory/required 20-credit subjects. The optional quintile 1–3 bonus is documented but not applied because school quintile is not collected.
+- Unisa's general APS formula is active, with nine qualification records covering engineering, accounting, IT and computing. UNIVEN's 2027 formula is also active, with 62 programme records spanning Humanities, Health Sciences, Management/Commerce/Law, and Science/Agriculture. Ambiguous course combinations and selection conditions are flagged for manual review. Rhodes University uses a continuous six-subject percentage score, with English and programme-required subjects included. UMP's prescribed-seven-subject formula is enabled for its Foundation Phase BEd route, including half-weight Life Orientation; other UMP programmes are not yet catalogued.
+- The TVET directory lists 50 public colleges with province filters.
+- Subject selection includes Home Language and First Additional Language entries for all 11 official South African languages.
 
-## React Compiler
+## Verification principles
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A displayed APS formula must be supported by a current institutional source. Programme matching is separate from general eligibility: each listed course has its own minimum APS and subject gates where those were available in the source. A “You qualify” label means only that the entered marks meet the recorded indicative minimums; it is not an admission offer or guarantee of space. Selection tests, portfolios, NBTs, campus availability, qualification-specific rules and annual updates may still apply.
 
-## Expanding the ESLint configuration
+The source register, formula notes and known gaps are maintained in [docs/UNIVERSITY_ADMISSIONS_VERIFICATION.md](docs/UNIVERSITY_ADMISSIONS_VERIFICATION.md).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The app uses React, TypeScript and Vite.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+node scripts/verify-admissions-data.mjs
+npm run build
+npm run lint
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-
-## Directory and data coverage
-
-- The institution picker includes all 26 South African public universities.
-- APS calculations remain active for the eight institutions that were configured in the original prototype.
-- The other 18 universities are listed with direct official-site links, but their APS methods are marked as pending until their current prospectus rules are verified. The app intentionally does not invent APS scores.
-- The TVET directory includes 50 public colleges with province filters.
-- The course explorer contains broad fields of study and related career examples. These are discovery prompts, not confirmed programme offerings or entry requirements at a particular institution.
-- University programme matching currently uses the course data already present in `src/data/courses.ts`. Verify all entry requirements with the institution's latest prospectus before making application decisions.
-
-## Build
-
-Run `npm install`, then `npm run dev` for local development or `npm run build` for a production build.

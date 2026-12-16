@@ -15,17 +15,15 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (open) {
-      // Re-open resets the conversation so it always reflects the latest marks
-      setMessages([OPENING_MESSAGE])
-    }
-  }, [open])
+  const replyTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
-  }, [messages, typing, open])
+  }, [messages, typing])
+
+  useEffect(() => () => {
+    if (replyTimerRef.current !== null) window.clearTimeout(replyTimerRef.current)
+  }, [])
 
   const send = (text: string) => {
     const trimmed = text.trim()
@@ -34,7 +32,9 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
     setInput('')
     setTyping(true)
     const reply = getReply(trimmed, { profile, selectedUnis: unis })
-    window.setTimeout(() => {
+    if (replyTimerRef.current !== null) window.clearTimeout(replyTimerRef.current)
+    replyTimerRef.current = window.setTimeout(() => {
+      replyTimerRef.current = null
       setTyping(false)
       setMessages((m) => [...m, reply])
     }, 550)
