@@ -35,7 +35,7 @@ try {
   // uses a five-subject Composite Index (75% matric + 25% NBT), not an APS.
   const wits = UNIVERSITY_MAP.wits
   const witsCourses = COURSES.filter((course) => course.uni === 'wits')
-  assert.equal(witsCourses.length, 14, 'Wits should contain distinct 2027 course references, not broad unverified faculty placeholders')
+  assert.equal(witsCourses.length, 17, 'Wits should contain distinct 2027 course references, not broad unverified faculty placeholders')
   assert.ok(!witsCourses.some((course) => course.id === 'wits-eng'),
     'The single umbrella engineering course must be replaced by programme-specific routes')
   assert.equal(witsCourses.find((course) => course.id === 'wits-bcom')?.minAps, 38,
@@ -50,6 +50,14 @@ try {
     'Wits Computer Science should use APS 44+')
   assert.equal(witsCourses.find((course) => course.id === 'wits-actuarial-science')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 80,
     'Wits Actuarial Science requires Mathematics Level 7 (80%)')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-baccsc')?.minAps, 44,
+    'Wits BAccSc should use its published APS 44+ minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-baccsc')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 70,
+    'Wits BAccSc requires Mathematics Level 6 (70%)')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-beconsc')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 80,
+    'Wits BEconSc requires Mathematics Level 7 (80%)')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-bcom-law')?.minAps, 43,
+    'Wits BCom Law should use its published APS 43+ minimum')
   for (const id of ['wits-civil-engineering','wits-electrical-engineering','wits-mechanical-engineering','wits-industrial-engineering']) {
     const engineering = witsCourses.find((course) => course.id === id)
     assert.equal(engineering?.minAps, 42, `${id} should preserve the published APS 42+ minimum`)
