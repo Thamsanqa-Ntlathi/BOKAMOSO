@@ -99,6 +99,14 @@ export function computeAps(
     return res
   }
 
+  // A pending method is unavailable regardless of whether the learner has
+  // entered marks. Check this before the empty-profile prompt so we never
+  // imply that adding marks will unlock an unverified institutional formula.
+  if (uni.method === 'pending') {
+    res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.')
+    return res
+  }
+
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
 
   switch (uni.method) {
