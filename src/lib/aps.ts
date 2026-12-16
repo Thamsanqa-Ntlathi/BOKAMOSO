@@ -206,29 +206,37 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     }
 
     case 'ump': {
-      // UMP Foundation Phase BEd: four prescribed subjects plus three best electives.
-      // Life Orientation is one of the prescribed four and contributes half its normal points.
+      // UMP: four compulsory subjects (English, another language, Mathematics/Maths Literacy, LO)
+      // plus the three best electives. Life Orientation contributes half its normal points.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const requiredAcademic = requiredSubjects.filter((subject) => !isLO(subject))
-      const chosen = chooseRequiredFirst(pool, requiredAcademic, 6)
+      const best = (items: Mark[]) => items.sort((a, b) => b.mark - a.mark)[0]
+      const english = best(pool.filter((m) => isEnglish(m.subject) && (!requiredSubjects.some((s) => isEnglish(s)) || requiredSubjects.includes(m.subject))))
+      const otherLanguage = best(pool.filter((m) => isLanguage(m.subject) && !isEnglish(m.subject) && (!requiredSubjects.some((s) => isLanguage(s) && !isEnglish(s)) || requiredSubjects.includes(m.subject))))
+      const maths = best(pool.filter((m) => MATHS_ANY.includes(m.subject) && (!requiredSubjects.some((s) => MATHS_ANY.includes(s)) || requiredSubjects.includes(m.subject))))
+      const core = [english, otherLanguage, maths].filter((m): m is Mark => Boolean(m))
+      const coreSubjects = new Set(core.map((m) => m.subject))
+      const requiredElectives = requiredSubjects.filter((subject) => !isLO(subject) && !coreSubjects.has(subject))
+      const electivePool = pool.filter((m) => !coreSubjects.has(m.subject))
+      const electives = chooseRequiredFirst(electivePool, requiredElectives, 3)
+      const chosen = [...core, ...electives]
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
       const lifeOrientation = marks.find((m) => isLO(m.subject))
       if (lifeOrientation) {
         res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: band7(lifeOrientation.mark) / 2 })
       } else {
-        res.notes.push('UMP includes Life Orientation as one of the prescribed seven subjects; add the Life Orientation mark to complete the estimate.')
+        res.notes.push('UMP includes Life Orientation as one of the prescribed seven subjects; enter its mark to complete the APS.')
       }
-      if (chosen.length < 6) {
-        res.notes.push(`UMP requires six academic subjects plus Life Orientation; the current estimate includes ${chosen.length} of the six academic subjects.`)
-      }
-      if (requiredAcademic.some((subject) => !chosen.some((m) => m.subject === subject))) {
-        res.notes.push('One or more programme-prescribed academic subjects are missing from the counted UMP subjects.')
+      if (!english) res.notes.push('UMP requires English as the language of learning and teaching; add an English Home Language or First Additional Language mark.')
+      if (!otherLanguage) res.notes.push('UMP requires a second recognised language as one of the prescribed subjects; add another language mark.')
+      if (!maths) res.notes.push('UMP requires Mathematics or Mathematical Literacy as one of the prescribed subjects.')
+      if (electives.length < 3) res.notes.push(`UMP needs three recognised elective subjects; the current estimate includes ${electives.length}.`)
+      if (requiredElectives.some((subject) => !electives.some((m) => m.subject === subject))) {
+        res.notes.push('One or more programme-prescribed elective subjects are missing from the counted UMP subjects.')
       }
       res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
-      res.notes.push('UMP uses four compulsory subjects and the three best electives. Life Orientation is included at half its normal 1–7 NSC points. This method has been verified for the Foundation Phase BEd route; confirm each other UMP programme’s prescribed subject set separately.')
+      res.notes.push('UMP uses four compulsory subjects (two languages, Mathematics or Mathematical Literacy, and Life Orientation) plus the three best electives. Life Orientation is scored at half its normal 1–7 NSC points. This formula is enabled only for UMP programmes whose prescribed subject pattern is verified in Bokamoso.')
       return res
     }
-
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
