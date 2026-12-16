@@ -179,7 +179,6 @@ const dutOtherSubjects = (min: number, count: number) => ({
 })
 
 
-const SPU_2026_SOURCE_URL = 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf'
 const SPU_2026_ADMISSION_REVIEW =
   'Historical 2026 prospectus evidence only. SPU’s official prospectus index linked the 2026 Undergraduate Prospectus when checked on 16 December 2026; it did not establish these as 2027 requirements. The 2027 application page listed 31 October 2026 as the closing date, which has passed. SPU’s university-wide APS method remains unverified, so this is a research lead only: no learner APS, points deficit or eligibility decision is calculated. Confirm current programme requirements and availability directly with SPU.'
 const SPU_ENGLISH = {
@@ -7698,7 +7697,7 @@ COURSES.push(
     minAps: 30,
     saqaId: '98922',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=18`,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=18',
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
@@ -7716,8 +7715,8 @@ COURSES.push(
     minAps: 30,
     saqaId: '118404',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=13`,
-    admissionReview: SPU_2026_ADMISSION_REVIEW + ' The 2026 prospectus states Mathematics Level 5, or Mathematics Level 4 together with Accounting Level 3. The two subject routes are recorded here as source notes rather than a simplified prerequisite rule.',
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=13',
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [SPU_ENGLISH],
     careers: ['Accountant', 'Management accountant', 'Auditor', 'Tax practitioner', 'Financial manager'],
@@ -7747,8 +7746,8 @@ COURSES.push(
     programmeCode: 'EDU720',
     saqaId: '119582',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=7`,
-    admissionReview: SPU_2026_ADMISSION_REVIEW + ' The prospectus also prints a separate certificate/diploma entry route with APS 25 plus a SAQA-accredited ECD Level 5 qualification; that pathway is not merged into the bachelor-entry route shown here.',
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7',
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
       SPU_ENGLISH,
@@ -7812,7 +7811,7 @@ COURSES.push(
     minAps: 25,
     saqaId: '93728',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=25`,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=25',
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -7830,7 +7829,7 @@ COURSES.push(
     minAps: 25,
     saqaId: '120923',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=27`,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=27',
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
