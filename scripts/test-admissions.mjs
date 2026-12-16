@@ -136,6 +136,24 @@ try {
   assert.ok(!nwu.counted.some((item) => item.subject === 'physical-sciences'),
     'NWU general APS remains the six best; programme subject thresholds are evaluated separately')
 
+  // Stellenbosch EMS's official 2026/2027 faculty brochure defines its NSC
+  // average as the six best subjects excluding LO; language minima are separate.
+  const maties = computeAps(UNIVERSITY_MAP.maties, profile([
+    ['english-hl', 40], ['maths', 100], ['physical-sciences', 99],
+    ['life-sciences', 98], ['geography', 97], ['history', 96],
+    ['accounting', 95], ['life-orientation', 100],
+  ]))
+  assert.equal(maties.counted.length, 6, 'Stellenbosch general average must use six subjects')
+  assert.ok(!maties.counted.some((item) => item.subject === 'english-hl'),
+    'A low language result must not be forced into the general six-best average')
+  assert.ok(maties.counted.some((item) => item.subject === 'accounting'),
+    'The sixth-best eligible academic subject must be counted even when it is not a language')
+  assert.ok(!maties.counted.some((item) => item.subject === 'life-orientation'),
+    'Stellenbosch general NSC average excludes Life Orientation')
+  assert.equal(maties.total, 97.5, 'Stellenbosch average must be the mean of the six best eligible subject percentages')
+  assert.ok(maties.notes.some((note) => note.includes('Language proficiency thresholds are programme-specific')),
+    'Stellenbosch must explain that language minima are separate from its general average')
+
   // UWC's live calculator and 2027 admission criteria use seven fixed components.
   // Pure Mathematics receives its dedicated column; Mathematical Literacy is
   // scored as an ordinary subject and therefore has a lower theoretical cap.
