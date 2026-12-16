@@ -11,7 +11,22 @@ This audit checks whether a complete official source supports a reusable SPU NSC
 
 SPU's official undergraduate application page says the 2027 application period was open until **31 October 2026**. The date had passed by this audit.
 
-The official prospectus index links the latest undergraduate prospectus. The linked document is explicitly the **2026 Undergraduate Prospectus**. The official index does not identify a university-hosted 2027 undergraduate prospectus.
+The official prospectus index says “download the latest” undergraduate prospectus but exposes only a short-link download; the destination did not resolve to a readable document during this recheck. The separate official admission-requirements page states that its minimum academic requirements are for **2026**. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
+
+## Additional 2027 prospectus lead — not yet primary-source verified
+
+A complete document titled **Sol Plaatje University Undergraduate Prospectus: General Information and Admission Requirements 2027** has surfaced on a third-party prospectus-hosting domain:
+
+- Third-party copy: https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
+- Its cover explicitly says Undergraduate Prospectus 2027.
+- Its admission-requirements page reproduces the same points table found in SPU's official 2026 prospectus and official calculator image: base bands 0–29%=1 through 90–100%=8; Mathematics and Home Language bonuses of +1 or +2 by band; and a separate Life Orientation scale from 0 to 4.
+- The official prospectus index on SPU's domain still exposes a short-link rather than a directly inspectable 2027 PDF, and the official admission-requirements page continues to describe its programme requirements as 2026.
+
+This is useful discovery evidence, but the third-party host does not establish the provenance or completeness of the document. Its scoring table matches the official 2026 table; it does not, on its own, verify the exact 2027 subject-slot selection rule, how the additional points are capped/combined, or that all 2027 programme thresholds are current. A secondary transcription describing six academic slots plus a separate LO score is not substituted for an SPU-published 2027 specification.
+
+The official 2026 calculator image also confirms the scoring columns, but not the complete subject-selection procedure: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
+
+Until the 2027 document can be obtained from an SPU-controlled destination or confirmed by the university, keep the 2027 copy as a research lead only. Do not retag the eight historical course rows as 2027 or activate a calculator.
 
 ## What the official 2026 prospectus says
 
@@ -63,7 +78,7 @@ Official programme references:
 
 ## Source handling
 
-An indexed 2027 prospectus copy appeared on a third-party hosting domain. It is not used to activate the method because it is not linked from SPU's official prospectus index or hosted on the university's official domain. The official 2027 application page verifies the cycle dates; it does not state that the older 2026 formula remains current.
+A third-party-hosted copy titled 2027 Undergraduate Prospectus is now recorded above as a discovery lead. It is not used to activate the method because the official SPU destination could not be inspected and the third-party source does not establish provenance. The official site continues to link to its latest prospectus through a short-link and its separate admission-requirements page still states 2026.
 
 ## Product decision
 
@@ -72,6 +87,6 @@ Keep SPU's directory method as pending, its score maximum at 0, and its learner-
 ## Official sources
 
 - 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
-- Official prospectus index: https://www.spu.ac.za/index.php/prospectus-2026/
+- Official prospectus index (latest prospectus is exposed through a short-link): https://www.spu.ac.za/index.php/prospectus-2026/
 - 2026 Undergraduate Prospectus, page 2: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
-- Current SPU admission-requirements page (labels requirements as 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
+- Current SPU admission-requirements page (states that programme requirements apply to 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
