@@ -1608,8 +1608,8 @@ try {
     ['life-sciences', 70], ['geography', 70], ['history', 70],
     ['accounting', 70], ['life-orientation', 80],
   ]))
-  assert.equal(tutElectricalBengMatch.status, 'qualify',
-    'TUT Electrical Engineering should qualify when three additional subjects meet Level 4 and the six-subject APS is met')
+  assert.equal(tutElectricalBengMatch.status, 'review',
+    'TUT Electrical Engineering should be held for confirmation when seven eligible marks make the six-subject selection rule relevant, even if the provisional minima are met')
   const tutElectricalBengMissingAdditional = evaluateCourse(tutElectricalBeng, tut, profile([
     ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
     ['life-sciences', 70], ['life-orientation', 80],
