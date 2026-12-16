@@ -87,8 +87,10 @@ try {
   assert.equal(uctTheatre?.minAps, 380, 'UCT Theatre & Performance possible-admission FPS minimum should be 380')
   assert.equal(uctFineArt?.admissionReview?.includes('portfolio'), true,
     'UCT Fine Art must remain portfolio-led review, not an APS-only decision')
-  assert.equal(uctTheatre?.admissionReview?.includes('NBT'), true,
-    'UCT Theatre & Performance must retain NBT and audition selection caveats')
+  assert.equal(uctTheatre?.admissionReview?.includes('National Benchmark Test'), true,
+    'UCT Theatre & Performance must retain its National Benchmark Test selection caveat')
+  assert.equal(uctTheatre?.note?.includes('audition'), true,
+    'UCT Theatre & Performance must retain the satisfactory-audition and audition-led selection rule')
   assert.equal(uctBMus?.minAps, 380, 'UCT Bachelor of Music possible-admission FPS minimum should be 380')
   assert.equal(uctBMus?.requirements.find((requirement) => requirement.anyOf.includes('music'))?.min, 60,
     'UCT BMus must preserve the NSC Music 60% condition')
