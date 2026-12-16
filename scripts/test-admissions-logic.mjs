@@ -585,6 +585,50 @@ assert.equal(band8(90), 8)
   assert.equal(match.apsRequired, 18)
 }
 
+// NMU: six Applicant Score subjects include Home Language, FAL, Maths route and programme requirements.
+{
+  const uni = university('nmu', 'nmu', 600, 'NMU')
+  const learner = profile({
+    'english-hl': 80,
+    'sepedi-fal': 70,
+    maths: 60,
+    'physical-sciences': 90,
+    geography: 50,
+    history: 40,
+    accounting: 99,
+    'life-orientation': 100,
+    'ap-physics': 100,
+  })
+  const result = computeAps(uni, learner, ['maths', 'physical-sciences'])
+  assert.equal(result.max, 600)
+  assert.equal(result.counted.length, 6)
+  assert(result.counted.some((item) => item.subject === 'english-hl'))
+  assert(result.counted.some((item) => item.subject === 'sepedi-fal'))
+  assert(result.counted.some((item) => item.subject === 'maths'))
+  assert(result.counted.some((item) => item.subject === 'physical-sciences'))
+  assert(result.counted.some((item) => item.subject === 'accounting'))
+  assert(!result.counted.some((item) => item.subject === 'life-orientation' || item.subject === 'ap-physics'))
+  assert.equal(result.total, 449)
+  assert(result.notes.some((note) => note.includes('quintile 1–3')))
+}
+
+// NMU course matching cannot qualify unless all three compulsory subject groups are present.
+{
+  const uni = university('nmu', 'nmu', 600, 'NMU')
+  const learner = profile({
+    'english-hl': 80,
+    maths: 70,
+    'physical-sciences': 70,
+    geography: 80,
+    history: 75,
+    accounting: 70,
+    'life-orientation': 80,
+  })
+  const match = evaluateCourse(course({ minAps: 0 }), uni, learner)
+  assert.equal(match.status, 'miss')
+  assert(match.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+}
+
 // UFH: all seven NSC subjects count; the Life Orientation contribution is capped at four.
 {
   const uni = university('ufh', 'ufh', 52, 'UFH')
@@ -646,4 +690,4 @@ assert.equal(band8(90), 8)
   assert(pass.qualifies)
 }
 
-console.log('Admissions logic tests passed: APS bands, CUT, UFH, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, AP exclusion from legacy APS formulas, review states and NSC access.')
+console.log('Admissions logic tests passed: APS bands, CUT, UFH, NMU, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, AP exclusion from legacy APS formulas, review states and NSC access.')
