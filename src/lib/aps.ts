@@ -300,6 +300,17 @@ export function computeAps(
       for (const m of categoryThree) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category3' })
       if (bonusSubjects.length > 0) res.max = uni.max + (bonusSubjects.length * 8)
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      // The official 2027 WSU conversion table prints overlapping ranges:
+      // Level 1 is 00–30 and Level 2 is 30–39. The calculator uses the
+      // Level 2 interpretation at 30%, but any counted 30% keeps the result
+      // visibly under review until WSU confirms the boundary.
+      const boundaryMarks = res.counted.filter((item) => item.mark === 30)
+      if (boundaryMarks.length > 0) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push(
+          `WSU's 2027 prospectus overlaps the Level 1 and Level 2 bands at exactly 30%. Bokamoso provisionally assigns 2 points using the Level 2 row, but this result needs WSU confirmation because the counted subject(s) at 30% affect the total.`,
+        )
+      }
       if (!english) res.notes.push('WSU Category 1 requires English as one of the two counted language subjects.')
       if (!secondLanguage) res.notes.push('WSU Category 1 requires one other language subject alongside English.')
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU Category 1 and 2 subjects are entered. Add the missing language or other subject marks for a complete estimate.`)
