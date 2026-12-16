@@ -40,7 +40,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'standard7',
     methodNote:
-      'Your six best recognised 20-credit subjects excluding Life Orientation are scored on the standard 7-point scale (80%+ = 7). English and Mathematics are programme prerequisites where stated, but are not forced into every general APS calculation. Max 42.',
+      'UP calculates APS from six recognised 20-credit subjects, excluding Life Orientation, on the standard 7-point scale (80%+ = 7). Its official material does not explicitly confirm that the six highest are selected when more than six eligible subjects are entered; Bokamoso shows a provisional highest-six estimate and flags it for confirmation. English, Mathematics and other programme subjects are checked separately unless the official programme rule says otherwise. Max 42.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.up.ac.za',
