@@ -1922,6 +1922,12 @@ try {
   })
   assert.ok(ulTips.text.startsWith('UL:'),
     'Short university acronyms must match as whole words and not inside another university name')
+  const southAfricaTips = getReply('How do I improve my APS in South Africa?', {
+    profile: profile([['english-fal', 70], ['sepedi-hl', 80], ['maths', 60]]),
+    selectedUnis: [UNIVERSITY_MAP.uct],
+  })
+  assert.ok(southAfricaTips.text.startsWith('At UCT every percentage point counts'),
+    'A country reference must not be mistaken for the UNISA acronym in university matching')
 
   const unizulu = UNIVERSITY_MAP.uzulu
   assert.equal(unizulu.method, 'pending',
