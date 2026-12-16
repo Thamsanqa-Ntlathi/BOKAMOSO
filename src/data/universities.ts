@@ -201,7 +201,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Ga-Rankuwa, Pretoria',
     province: 'Gauteng',
     method: 'pending',
-    methodNote: "SMU programme requirements use different faculty scoring scales and subject baskets. Medicine and Dentistry publish a 1–7 conversion, Pharmacy publishes a different 50–100% table, and Health Care Sciences pages conflict on Nursing and Midwifery. Course research leads are shown as not assessed; no common SMU APS is calculated.",
+    methodNote: "SMU does not publish one common calculator across its schools. Medicine and Dentistry share a 1–7 NSC conversion but have different APS minimums (38 and 37) and separate pre-selection scores (29 and 23). Pharmacy uses a different 8-point table that only defines 50–100%, and its BPharm code conflicts between BPRA01/BPHA01. Health Care Sciences uses programme-specific constructions (including Nursing APS 25 or combined first-four score 16), while Science and Technology lists separate BSc and ECP subject baskets. These live pages do not consistently identify the 2027 intake; all 19 programme leads remain unscored and review-only.",
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.smu.ac.za',
