@@ -401,6 +401,15 @@ try {
   assert.ok(wsuAps.counted.some((item) => item.subject === 'physical-sciences'), 'A course-required subject must be forced into WSU Category 2')
   assert.ok(!wsuAps.counted.some((item) => item.subject === 'life-orientation'), 'WSU general APS must exclude Life Orientation')
 
+  const wsuBoundaryAps = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['english-hl', 30], ['sepedi-fal', 60], ['maths', 70],
+    ['physical-sciences', 65], ['life-sciences', 55], ['geography', 50],
+  ]))
+  assert.ok(wsuBoundaryAps.counted.some((item) => item.subject === 'english-hl' && item.points === 2),
+    'WSU currently interprets a 30% counted mark using the Level 2 row')
+  assert.ok(wsuBoundaryAps.reviewNotes?.some((note) => note.includes('overlaps the Level 1 and Level 2 bands at exactly 30%')),
+    'A WSU APS containing an exactly 30% counted mark must be flagged for confirmation')
+
   const wsuLanguageProfile = profile([
     ['english-fal', 80],
     ['sepedi-hl', 90],
