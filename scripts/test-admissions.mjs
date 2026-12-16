@@ -93,6 +93,67 @@ try {
     assert.ok(match.gaps[0].includes('Composite Index'), `${course.id} must explain the actual faculty selection model`)
   }
 
+  // APS source-audit regression tests: Wits subject-specific boundaries,
+  // and the shared six-best 1–7 calculation used by UP, UJ and NWU.
+  const witsBoundary = (mark) => computeAps(wits, profile([
+    ['english-hl', mark], ['maths', mark], ['life-orientation', mark],
+    ['sepedi-hl', mark], ['life-sciences', mark], ['geography', mark], ['history', mark],
+  ]))
+  const wits59 = witsBoundary(59)
+  const wits60 = witsBoundary(60)
+  assert.deepEqual(
+    Object.fromEntries(wits59.counted.map((item) => [item.subject, item.points])),
+    { 'english-hl': 4, maths: 4, 'life-orientation': 0, 'sepedi-hl': 4, 'life-sciences': 4, geography: 4, history: 4 },
+    'Wits 59% must remain in the pre-bonus bands for core subjects, LO and other subjects',
+  )
+  assert.deepEqual(
+    Object.fromEntries(wits60.counted.map((item) => [item.subject, item.points])),
+    { 'english-hl': 7, maths: 7, 'life-orientation': 1, 'sepedi-hl': 5, 'life-sciences': 5, geography: 5, history: 5 },
+    'Wits 60% must trigger the +2 English/Maths uplift and the correct LO/other-subject bands',
+  )
+
+  const sixBestProfile = profile([
+    ['english-hl', 100], ['sepedi-hl', 99], ['maths', 30], ['physical-sciences', 29],
+    ['geography', 98], ['history', 90], ['accounting', 89], ['life-orientation', 100],
+  ])
+  const up = computeAps(UNIVERSITY_MAP.up, sixBestProfile)
+  assert.equal(up.counted.length, 6, 'UP must count exactly six recognised academic subjects')
+  assert.ok(!up.counted.some((item) => item.subject === 'life-orientation'), 'UP must exclude Life Orientation')
+  assert.equal(up.total, 37, 'UP must apply the NSC 1–7 conversion to its six highest subjects')
+  assert.ok(up.counted.some((item) => item.subject === 'physical-sciences' && item.points === 1),
+    'UP standard NSC scoring assigns 1 point to a 29% subject; programme eligibility is a separate check')
+
+  const ujRequired = computeAps(UNIVERSITY_MAP.uj, sixBestProfile, [['maths'], ['physical-sciences']])
+  assert.equal(ujRequired.counted.length, 6, 'UJ must count exactly six subjects')
+  assert.ok(ujRequired.counted.some((item) => item.subject === 'maths'), 'UJ course APS must include required Mathematics')
+  assert.ok(ujRequired.counted.some((item) => item.subject === 'physical-sciences'),
+    'UJ course APS must include a required subject even when it is not among the six highest marks')
+  assert.ok(!ujRequired.counted.some((item) => item.subject === 'life-orientation'), 'UJ must exclude Life Orientation')
+
+  const nwu = computeAps(UNIVERSITY_MAP.nwu, sixBestProfile)
+  assert.equal(nwu.counted.length, 6, 'NWU must count the six best subjects')
+  assert.ok(!nwu.counted.some((item) => item.subject === 'life-orientation'), 'NWU must exclude Life Orientation')
+  assert.ok(!nwu.counted.some((item) => item.subject === 'physical-sciences'),
+    'NWU general APS remains the six best; programme subject thresholds are evaluated separately')
+
+  // Stellenbosch EMS's official 2026/2027 faculty brochure defines its NSC
+  // average as the six best subjects excluding LO; language minima are separate.
+  const maties = computeAps(UNIVERSITY_MAP.maties, profile([
+    ['english-hl', 40], ['maths', 100], ['physical-sciences', 99],
+    ['life-sciences', 98], ['geography', 97], ['history', 96],
+    ['accounting', 95], ['life-orientation', 100],
+  ]))
+  assert.equal(maties.counted.length, 6, 'Stellenbosch general average must use six subjects')
+  assert.ok(!maties.counted.some((item) => item.subject === 'english-hl'),
+    'A low language result must not be forced into the general six-best average')
+  assert.ok(maties.counted.some((item) => item.subject === 'accounting'),
+    'The sixth-best eligible academic subject must be counted even when it is not a language')
+  assert.ok(!maties.counted.some((item) => item.subject === 'life-orientation'),
+    'Stellenbosch general NSC average excludes Life Orientation')
+  assert.equal(maties.total, 97.5, 'Stellenbosch average must be the mean of the six best eligible subject percentages')
+  assert.ok(maties.notes.some((note) => note.includes('Language proficiency thresholds are programme-specific')),
+    'Stellenbosch must explain that language minima are separate from its general average')
+
   // UWC's live calculator and 2027 admission criteria use seven fixed components.
   // Pure Mathematics receives its dedicated column; Mathematical Literacy is
   // scored as an ordinary subject and therefore has a lower theoretical cap.

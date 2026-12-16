@@ -50,7 +50,6 @@ const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
-const LANGUAGE_OF_INSTRUCTION = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
 const HOME_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-hl'))
 const FIRST_ADDITIONAL_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-fal'))
 
@@ -232,12 +231,11 @@ export function computeAps(
       // General NSC average: best language of instruction plus five best
       // other eligible subjects, excluding LO and AP subjects.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const language = bestIn(pool, LANGUAGE_OF_INSTRUCTION)
-      const chosen = chooseSubjects(pool, 6, [LANGUAGE_OF_INSTRUCTION])
+      const chosen = chooseSubjects(pool, 6)
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
       const sum = chosen.reduce((total, item) => total + item.mark, 0)
       res.total = chosen.length ? Math.round((sum / chosen.length) * 10) / 10 : 0
-      if (!language) res.notes.push('Stellenbosch uses the best English or Afrikaans Home/First Additional Language mark in its general NSC average.')
+      res.notes.push('Language proficiency thresholds are programme-specific and must be checked separately; a language result is not automatically forced into the six-subject average.')
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six Stellenbosch subjects are entered. Add the remaining eligible subject marks for a complete general average.`)
       res.notes.push('This is a general six-subject average. Some faculties use a different selection mark or additional weighting, so check the programme-specific selection formula.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
