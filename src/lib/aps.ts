@@ -94,15 +94,10 @@ export function computeAps(
   const marks = validMarks(profile)
   const res = baseResult(uni)
 
-  // A pending method is unavailable regardless of whether the learner has
-  // entered marks. Check this before the empty-profile prompt so we never
-  // imply that adding marks will unlock an unverified institutional formula.
-  if (uni.method === 'pending') {
-    res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.')
-    return res
-  }
-
-  if (marks.length === 0) {
+  // A pending method must reach its dedicated switch branch even when
+  // there are no marks; otherwise the empty-profile prompt would imply that
+  // entering marks can unlock an unverified institutional formula.
+  if (marks.length === 0 && uni.method !== 'pending') {
     res.notes.push('Add your subject marks to see a score.')
     return res
   }
