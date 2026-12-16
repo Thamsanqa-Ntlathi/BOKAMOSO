@@ -12,7 +12,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'uct',
     methodNote:
-      'Every mark counts, literally: your six best subjects (excluding Life Orientation and AP subjects) are added as percentages. A subject below 40% scores 0. English always counts, plus any subjects your programme requires. Max 600.',
+            'For most UCT programmes, the NSC APS/FPS is the six best percentages, excluding Life Orientation and Advanced Programme subjects, with English and programme-required subjects included; marks below 40% score zero. UCT then applies faculty and programme-specific thresholds. Health Sciences adds NBT scores to the subject APS for its full FPS, which Bokamoso does not calculate. Max school-subject APS: 600.',
     scaleLabel: 'out of 600',
     max: 600,
     website: 'https://www.uct.ac.za',
