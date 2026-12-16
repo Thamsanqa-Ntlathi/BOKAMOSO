@@ -244,6 +244,29 @@ export function evaluateCourse(
     }
   }
 
+  // Some faculties (notably Wits Health Sciences) do not use an APS at all.
+  // Never expose the university-wide score as a course score in this case.
+  if (course.scoreType === 'not-calculated') {
+    const explanation = course.thresholdDescription ??
+      'This programme uses a separate selection method that Bokamoso does not calculate.'
+    return {
+      course,
+      aps: {
+        ...result,
+        total: 0,
+        max: 0,
+        counted: [],
+        excluded: [],
+        notes: [],
+        reviewNotes: [explanation],
+      },
+      status: 'review',
+      gaps: [explanation],
+      apsShort: 0,
+      requiredAps: 0,
+    }
+  }
+
   const requiredAps = requiredApsForCourse(course, profile)
   const gaps: string[] = apsCompletionGaps(uni, profile, result)
   if (uni.method === 'cut' && course.requirements.some((requirement) => requirement.anyOf.includes('it'))) {
