@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-These entries increase the university programme catalogue to **475 records across all 26 programme-bearing public universities**. They do not change the configured institutional-method count: 19 methods remain configured and seven remain pending.
+These entries increase the university programme catalogue to **485 records across all 26 public universities**. They do not change the configured institutional-method count: 19 methods remain configured and seven remain pending.
 
 ## Completed in this change: University of South Africa (UNISA)
 
