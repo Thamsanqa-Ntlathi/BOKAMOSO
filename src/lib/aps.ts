@@ -205,6 +205,30 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
+    case 'ump': {
+      // UMP Foundation Phase BEd: four prescribed subjects plus three best electives.
+      // Life Orientation is one of the prescribed four and contributes half its normal points.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const requiredAcademic = requiredSubjects.filter((subject) => !isLO(subject))
+      const chosen = chooseRequiredFirst(pool, requiredAcademic, 6)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      const lifeOrientation = marks.find((m) => isLO(m.subject))
+      if (lifeOrientation) {
+        res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: band7(lifeOrientation.mark) / 2 })
+      } else {
+        res.notes.push('UMP includes Life Orientation as one of the prescribed seven subjects; add the Life Orientation mark to complete the estimate.')
+      }
+      if (chosen.length < 6) {
+        res.notes.push(`UMP requires six academic subjects plus Life Orientation; the current estimate includes ${chosen.length} of the six academic subjects.`)
+      }
+      if (requiredAcademic.some((subject) => !chosen.some((m) => m.subject === subject))) {
+        res.notes.push('One or more programme-prescribed academic subjects are missing from the counted UMP subjects.')
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      res.notes.push('UMP uses four compulsory subjects and the three best electives. Life Orientation is included at half its normal 1–7 NSC points. This method has been verified for the Foundation Phase BEd route; confirm each other UMP programme’s prescribed subject set separately.')
+      return res
+    }
+
     case 'pending': {
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
