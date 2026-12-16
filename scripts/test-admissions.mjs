@@ -143,6 +143,21 @@ try {
   assert.ok(uctHealthMatch.course.admissionReview?.includes('three NBT scores'),
     'UCT MBChB result must explain why the full Health Sciences FPS is not calculated')
 
+  const uctAllRouteMatches = uctCourses.map((course) => evaluateCourse(course, uct, uctHighMarks))
+  assert.equal(uctAllRouteMatches.length, 28, 'All 28 UCT routes must be evaluated')
+  assert.ok(uctAllRouteMatches.every((match) => match.status === 'review'),
+    'No UCT course may be reported as confirmed qualify/close/miss without the non-APS faculty selection inputs')
+  const uctBMusMatch = uctAllRouteMatches.find((match) => match.course.id === 'uct-bachelor-of-music')
+  assert.ok(uctBMusMatch?.gaps.some((gap) => gap.includes('NSC Music') && gap.includes('60%')),
+    'BMus must flag a missing NSC Music mark rather than implying the subject requirement is met')
+  assert.ok(uctBMusMatch?.course.note?.includes('Practical Grade VII'),
+    'BMus must preserve the separately published external music practical-grade requirement')
+  const uctLawMatch = uctAllRouteMatches.find((match) => match.course.id === 'uct-undergraduate-llb')
+  assert.equal(uctLawMatch?.requiredAps, 500, 'LLB review should display the Band A FPS 500 threshold')
+  assert.ok(uctLawMatch?.course.note?.includes('NBT Academic Literacy Proficient'),
+    'LLB selection warning must retain its NBT Academic Literacy requirement')
+
+
   // Safety invariant: institutions with unresolved official APS methods must never
   // turn high learner marks into a provisional score or eligibility outcome.
   const expectedPendingUniversityIds = ['dut', 'mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
@@ -1810,7 +1825,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
