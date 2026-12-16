@@ -212,6 +212,10 @@ export function computeAps(
         res.counted.push({ subject: m.subject, mark: m.mark, points: uwcScale(m.mark, kind) })
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (maths?.subject === 'maths-lit') {
+        res.max = 58
+        res.notes.push('UWC scores Mathematical Literacy in the All Other Subjects column (maximum 8), not the dedicated Mathematics column. The theoretical maximum for this route is 58; the pure Mathematics route can reach 65.')
+      }
       if (!english) res.notes.push('UWC requires English Home Language or First Additional Language.')
       if (!additionalLanguage) res.notes.push('UWC counts an additional language as a core subject in its South African APS calculator.')
       if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy to complete the UWC APS components.')
