@@ -20,7 +20,7 @@ Official source: [Department of Basic Education, 2025 Director-General Technical
 
 ## Current APS coverage
 
-The directory lists all 26 public universities. Fifteen APS methods are active and eleven remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The seven additional methods below were added or substantially updated using 2027 institutional material.
+The directory lists all 26 public universities. Sixteen APS methods are active and ten remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The eight additional methods below were added or substantially updated using 2027 institutional material.
 
 ### Cape Peninsula University of Technology (CPUT) — three APS methods
 
@@ -100,9 +100,19 @@ The 22 TUT programme entries currently cover Engineering & the Built Environment
 
 Sources: [TUT 2027 General Information for First-Year Enrolment](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf) and [TUT 2027 Prospectus](https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf).
 
+### University of Venda (UNIVEN) — seven-subject decimal APS
+
+The 2027 undergraduate prospectus defines UNIVEN's APS as the sum of the seven highest eligible subject results, excluding Life Orientation and every subject result below 40%. Percentages convert continuously to points: 90% = 9.0, 80% = 8.0, 70% = 7.0, 60% = 6.0, 50% = 5.0 and 40% = 4.0. The maximum is 70. If more than seven eligible subjects are entered, only the seven highest count. UNIVEN states that meeting the published minimums does not guarantee admission.
+
+Implementation: `univen`, maximum 70. The app excludes Life Orientation, AP subjects and results under 40%, then adds the seven highest remaining marks divided by ten. A programme match is held incomplete until seven eligible subjects have been entered.
+
+The catalogue now has 62 qualification records drawn from the 2027 tables: Arts and Humanities; Education; Health Sciences; Management, Commerce and Law; Science; Environmental Sciences; Earth Sciences; and Agriculture. The course matcher stores the specific APS threshold and subject minima for each course. Where the prospectus uses ambiguous subject-group wording or states that faculty selection may apply, the course is marked “Check additional requirements” rather than promising admission. Examples include the two BEd subject-group routes, Foundation Phase subject combinations, the Environmental Sciences grouping, Urban and Regional Planning's duplicated level wording, and possible selection procedures for BSc programmes. The Diploma in Freshwater Technology is also flagged for confirmation of the Diploma NSC endorsement and the listed four-subject rule.
+
+Official source: [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf), admission category and APS calculation on printed pages 5–6, and faculty admission tables on printed pages 11–23.
+
 ## Institutions still pending an APS calculator
 
-These eleven universities remain visible in the picker, but their APS methods are not enabled:
+These ten universities remain visible in the picker, but their APS methods are not enabled:
 
 - Central University of Technology (CUT)
 - Durban University of Technology (DUT)
@@ -134,9 +144,9 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS methods active | 15 |
-| APS methods pending | 11 |
-| Universities with programme records | 14 |
-| Programme records in the catalogue | 169 |
+| APS methods active | 16 |
+| APS methods pending | 10 |
+| Universities with programme records | 15 |
+| Programme records in the catalogue | 231 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
