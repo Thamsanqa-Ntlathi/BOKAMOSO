@@ -10,6 +10,34 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
     )
     .map((s) => ({ subject: s.subject, mark: s.mark }))
 
+/**
+ * Return a learner-facing reason when the entered profile cannot be scored.
+ * Blank fields are allowed; zero is a valid mark. Duplicate entered subjects
+ * and out-of-range/non-numeric values fail closed instead of inflating an APS.
+ */
+export function getProfileInputIssue(profile: LearnerProfile): string | null {
+  const entered = profile.subjects.filter((item) => item.mark !== '')
+  for (const item of entered) {
+    if (
+      typeof item.mark !== 'number' ||
+      !Number.isFinite(item.mark) ||
+      item.mark < 0 ||
+      item.mark > 100
+    ) {
+      return `${subjectLabel(item.subject)} must be entered as a percentage from 0 to 100. Correct this mark before calculating an APS.`
+    }
+  }
+
+  const seen = new Set<string>()
+  for (const item of entered) {
+    if (seen.has(item.subject)) {
+      return `${subjectLabel(item.subject)} appears more than once. Keep one correct mark for this subject before calculating an APS.`
+    }
+    seen.add(item.subject)
+  }
+  return null
+}
+
 /** Standard NSC 7-point band. A mark of 0–29 receives 1 point. */
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
@@ -93,6 +121,17 @@ export function computeAps(
 ): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
+
+  // Pending institutional methods take priority over profile validation:
+  // no amount of learner input can enable an unverified calculator.
+  if (uni.method !== 'pending') {
+    const inputIssue = getProfileInputIssue(profile)
+    if (inputIssue) {
+      res.max = 0
+      res.notes.push(inputIssue)
+      return res
+    }
+  }
 
   // A pending method must reach its dedicated switch branch even when
   // there are no marks; otherwise the empty-profile prompt would imply that
