@@ -6,7 +6,7 @@
 
 ## Executive finding
 
-The official SMU website links a 2026/2027 Undergraduate Prospectus, but its live school admissions pages publish different scoring conversions and different subject baskets. Some pages do not identify the intake year. SMU also states that school rules may be amended after publication. The 2027 application page confirms the 2027 application cycle, but that alone does not establish that each undated school admissions page is the definitive 2027 rule.
+The official SMU website links a 2026/2027 Undergraduate Prospectus, while the live school admissions pages remain school-specific and do not consistently identify the intake year. The current pages also distinguish an APS minimum from separate pre-selection scores or other selection tests. Medicine and Dentistry use the same NSC 1–7 conversion bands, but their subject baskets and pre-selection totals differ. Pharmacy publishes an 8-point top band but leaves 0–49% undefined. Health Care Sciences publishes programme-specific subject-point constructions rather than a clearly documented common conversion. SMU states that school rules may be amended after publication. The 2027 application page confirms the application cycle, but does not prove each undated school page is the definitive 2027 rule.
 
 A single institution-wide calculator would incorrectly treat unlike school rules as interchangeable.
 
@@ -14,20 +14,15 @@ A single institution-wide calculator would incorrectly treat unlike school rules
 
 ### Medicine
 
-The official MBChB admission page publishes:
-- a 1–7 NSC conversion;
-- minimum total APS 38;
-- English, Mathematics, Physical Sciences and Life Sciences at 6 each;
-- two additional subjects at 5 and 4;
-- Life Orientation at 5.
+The current official MBChB admissions page publishes this NSC conversion table: 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6 and 80–100%=7. Its Grade 11 pre-selection table requires a minimum APS of 38, with English, Mathematics, Physical Sciences and Life Sciences at 6 each, two additional subjects at 5 and 4, and Life Orientation at 5.
 
-The selection page separately describes ranking using actual marks in core subjects and Life Orientation, with limited places and further selection conditions. Therefore the published minimum is not a guarantee and must not be collapsed into a generic APS-only eligibility decision.
+The same table publishes a separate **SMU Admission Score for pre-selection of 29**: English, Mathematics, Physical Sciences and Life Sciences receive 6 each, and LO receives 5; the two additional-subject columns are blank in that separate pre-selection score. That 29 is not a second APS minimum and should not be confused with the APS 38 requirement. The page describes staged selection and says that Grade 12 results may return applicants to the general pool. Meeting APS 38 alone is not a guaranteed offer.
 
 Source: https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
 
 ### Dentistry
 
-The Dentistry admission page publishes its own 1–7 conversion and programme-specific baskets. BDS publishes APS 37 with its named subject thresholds and separate ranking criteria. Dental Therapy and Oral Hygiene use distinct requirements; Oral Hygiene differentiates Mathematics and Mathematical Literacy routes.
+The current BDS page publishes the same NSC 1–7 conversion table as Medicine (0–29%=1 through 80–100%=7), but a different programme basket: English 5, Mathematics 6, Physical Sciences 6, Life Sciences 6, two additional subjects at 5 and 4, and Life Orientation 5, for a minimum APS 37. Its separate SMU Admission Score for pre-selection is 23 (English 5, Mathematics 6, Physical Sciences 6, Life Sciences 6; the additional-subject and LO columns are blank in that score). This 23-point pre-selection score must not be treated as the full APS. Pre-selection uses Grade 11 results and is not a guarantee of final admission. Dental Therapy and Oral Hygiene have distinct requirements; Oral Hygiene differentiates Mathematics and Mathematical Literacy routes.
 
 Source: https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/
 
@@ -41,7 +36,7 @@ The official Pharmacy admission page identifies the BPharm route as **BPRA01** a
 - Life Orientation 4;
 - two additional subjects at 4 each.
 
-Its NSC conversion table lists 50–59 = 4, 60–69 = 5, 70–79 = 6, 80–89 = 7 and 90–100 = 8. It does not publish values for 0–49%. The separate official Pharmacy programme list labels BPharm **BPHA01**. This qualification-code mismatch is unresolved.
+Its NSC conversion table lists 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. It does not publish values for 0–49%. This is different from the Medicine/Dentistry 1–7 conversion, and it must not be filled by borrowing their lower bands. The separate official Pharmacy programme list labels BPharm **BPHA01**, while the admissions page says **BPRA01**. This qualification-code mismatch is unresolved.
 
 **Decision:** no Pharmacy calculator or eligibility outcome. Do not fill missing bands or choose one programme code without authoritative clarification.
 
@@ -51,9 +46,15 @@ Sources:
 
 ### Health Care Sciences
 
-The official admissions page publishes programme-specific constructions, often including Life Orientation. Nursing and Midwifery is especially important: its admissions page gives APS 25 or a combined score of 16 on the first four subjects, while the separate programme page describes an alternative 21-point construction plus computer literacy at NQF Level 3.
+The current official Health Care Sciences admissions page uses programme-specific subject-point tables. Examples include:
+- **Dietetics:** Mathematics 4, Physical Sciences 4, English 4, Life Sciences 4, LO 3 and two additional subjects at 3 each; total 25.
+- **Nursing and Midwifery:** APS at least 25 **or** a combined score of 16 on the first four listed subjects (Life Sciences, Mathematics, Physical Sciences and English); the page also lists two additional subjects at 3 each and LO at 3.
+- **Occupational Therapy:** a 25-point subject construction with English, Mathematics, Physical Sciences and Life Sciences at 4 each, LO at 3 and two additional subjects at 3 each.
+- **Physiotherapy:** a different total of 28, with Life Sciences, Mathematics, Physical Sciences and English at 4 each, LO at 4 and two additional subjects at 4 each.
 
-**Decision:** preserve the difference and mark the route for reconciliation. Do not select one threshold by assumption or generalise an individual programme's subject basket to the whole school.
+The live Health Care Sciences page does not publish a complete general NSC percentage-to-point conversion table alongside these programme constructions. Nursing and Midwifery is especially important: its admissions page gives APS 25 or a combined score of 16 on the first four subjects, while the separate programme page describes an alternative 21-point construction plus Computer Literacy at NQF Level 3.
+
+**Decision:** preserve the differences and mark the route for reconciliation. Do not infer a general SMU band conversion from individual programme tables or choose one Nursing route by assumption.
 
 Sources:
 - https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
@@ -73,7 +74,7 @@ Source: https://www.smu.ac.za/schools/science-and-technology/science-and-technol
 
 - The official Undergraduate Students page links the **2026/2027 Undergraduate Prospectus** and lists 2026 calendars for Medicine, Dentistry, Pharmacy and Science and Technology; the Health Care Sciences calendar linked there is 2025.
 - The official online application page states that 2027 undergraduate applications opened 1 April 2026 and closed 31 July 2026.
-- The live admissions pages do not consistently label their requirements as 2027. SMU states that school rules are subject to amendment.
+- The live admissions pages reviewed on 16 December 2026 do not consistently label their requirements as 2027. Their content is current on the live university site but does not by itself establish the governing 2027 intake edition. SMU states that school rules are subject to amendment.
 
 Sources:
 - https://www.smu.ac.za/students/apply/undergraduate-students/
@@ -85,9 +86,10 @@ The application currently contains 19 source-linked SMU programme leads across t
 
 ## Clarifications needed from SMU
 
-1. Is there an approved, common 2027 NSC conversion table for all schools, or are school-specific conversions intentional?
+1. Are the Medicine/Dentistry 1–7 conversion and Pharmacy 1–8 partial conversion intentionally school-specific, or is there an approved common 2027 NSC scoring scale?
 2. What are Pharmacy's points for marks below 50%, and which BPharm qualification code is authoritative (BPRA01 or BPHA01)?
-3. Which Nursing and Midwifery NSC construction is current for 2027?
-4. Which versions of each school admission rule are approved for the 2027 intake?
+3. For Nursing and Midwifery, which route is current: APS 25 / combined first-four score 16, or the separate 21-point route with Computer Literacy?
+4. Are the Health Care Sciences subject-point constructions complete and current for 2027, including the different Dietetics, Occupational Therapy and Physiotherapy totals?
+5. Which versions of each school admission rule are approved for the 2027 intake, and how should pre-selection scores be distinguished from APS minima?
 
 Until clarified, SMU remains pending and the app must not calculate or compare an SMU APS.
