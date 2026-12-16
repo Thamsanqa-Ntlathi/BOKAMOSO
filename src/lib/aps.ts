@@ -23,6 +23,10 @@ export const band7 = (pct: number): number =>
 /** Extended 8-point band used by UKZN & NWU (A+ for 90%+) */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
+/** CUT's published NSC scale: 2 points starts at 30%, then 3–8 through 90%+. */
+const cutBand = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
   if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
   if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
@@ -249,6 +253,35 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
     }
+    case 'cut': {
+      // CUT's 2026 calendar states six best NSC subjects plus one Life Orientation point.
+      // Its current admission-points page confirms the 8-point scale and LO cap of one point.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = pool.slice(0, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: cutBand(m.mark) })
+      }
+      const lifeOrientation = marks.find((m) => isLO(m.subject))
+      if (lifeOrientation) {
+        res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: 1 })
+      } else {
+        res.notes.push('CUT includes Life Orientation in the final score; enter its mark to complete the calculation.')
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`CUT needs six academic subjects; the current estimate includes ${chosen.length}.`)
+      const english = marks.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      if (!english || english.mark < 50) res.notes.push('CUT generally requires at least 50% in English (Home Language or First Additional Language), separately from the APS.')
+      for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 5)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isAP(m.subject) ? 'Advanced Programme subjects are not included in the six NSC subjects' : 'Outside the six best academic subjects',
+        })
+      }
+      res.notes.push('CUT adds the six best academic subject scores on its 8-point scale and one Life Orientation point (maximum one, regardless of percentage). The live CUT guidance also states a general minimum of 27 points and English at 50%; individual programmes may require more or add selection tests.')
+      return res
+    }
+
     case 'uct': {
       // 6 best excluding LO and AP subjects; <40% counts as 0; English must be included
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
