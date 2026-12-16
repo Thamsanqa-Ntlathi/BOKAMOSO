@@ -20,7 +20,7 @@ Official source: [Department of Basic Education, 2025 Director-General Technical
 
 ## Current APS coverage
 
-The directory lists all 26 public universities. Sixteen APS methods are active and ten remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The eight additional methods below were added or substantially updated using 2027 institutional material.
+The directory lists all 26 public universities. Seventeen APS methods are active and nine remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The nine additional methods below were added or substantially updated using 2027 institutional material.
 
 ### Cape Peninsula University of Technology (CPUT) — three APS methods
 
@@ -100,6 +100,16 @@ The 22 TUT programme entries currently cover Engineering & the Built Environment
 
 Sources: [TUT 2027 General Information for First-Year Enrolment](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf) and [TUT 2027 Prospectus](https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf).
 
+### Rhodes University — continuous six-subject APS
+
+The Rhodes 2027 undergraduate prospectus says to divide each counted subject percentage by ten and add the six results. English and any programme-required subjects must be included. Life Orientation contributes no points but must be at least 50% for acceptance. Rhodes' current official entry-requirements page also states that marks below 40% do not attract APS points.
+
+Implementation: `rhodes`, maximum 60. The score includes English and the selected programme's required subjects, then the highest remaining eligible subjects until six are counted. Results below 40% and Life Orientation are excluded from the score. The matcher separately checks Life Orientation at 50%, the second language at 50%, and Mathematics or Mathematical Literacy at the published threshold. A profile with fewer than six eligible APS subjects cannot receive a qualification match.
+
+The catalogue includes 15 2027 qualification routes: Business Science, BCom, Economics, BCom Extended Studies, BA, BSS, BFA, BMus, Journalism, BA/BSS Extended Studies, BEd Foundation Phase, LLB, BPharm, BSc and BSc Information Systems. The standard offer threshold varies by faculty (40 or 45 points, depending on the programme); the prospectus also describes Dean's-discretion ranges below the automatic-offer threshold. Some routes require portfolios or additional faculty checks, and these are flagged for review rather than presented as an admission guarantee.
+
+Sources: [Rhodes official Admission Gateway — APS and entry requirements](https://www.ru.ac.za/admissiongateway/application/entryrequirements/); [Rhodes 2027 Undergraduate Prospectus](https://assets.apply.org.za/u-files/Prospectuses/RU2027.pdf), APS calculation on printed page 6 and faculty programme tables on printed pages 12–18.
+
 ### University of Venda (UNIVEN) — seven-subject decimal APS
 
 The 2027 undergraduate prospectus defines UNIVEN's APS as the sum of the seven highest eligible subject results, excluding Life Orientation and every subject result below 40%. Percentages convert continuously to points: 90% = 9.0, 80% = 8.0, 70% = 7.0, 60% = 6.0, 50% = 5.0 and 40% = 4.0. The maximum is 70. If more than seven eligible subjects are entered, only the seven highest count. UNIVEN states that meeting the published minimums does not guarantee admission.
@@ -112,13 +122,12 @@ Official source: [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za
 
 ## Institutions still pending an APS calculator
 
-These ten universities remain visible in the picker, but their APS methods are not enabled:
+These nine universities remain visible in the picker, but their APS methods are not enabled:
 
 - Central University of Technology (CUT)
 - Durban University of Technology (DUT)
 - Mangosuthu University of Technology (MUT)
 - Nelson Mandela University (NMU)
-- Rhodes University
 - Sefako Makgatho Health Sciences University (SMU)
 - Sol Plaatje University (SPU)
 - University of Fort Hare (UFH)
@@ -143,9 +152,9 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS methods active | 16 |
-| APS methods pending | 10 |
-| Universities with programme records | 15 |
-| Programme records in the catalogue | 231 |
+| APS methods active | 17 |
+| APS methods pending | 9 |
+| Universities with programme records | 16 |
+| Programme records in the catalogue | 246 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
