@@ -378,6 +378,28 @@ try {
   ), 'Even uniformly high marks must not create an SPU score, points deficit or eligibility outcome')
 
   assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
+  assert.deepEqual([89, 90].map((mark) => band8(mark)), [7, 8],
+    'The UKZN 8-point band begins at 90%, as stated in the prospectus prose')
+
+  const ukznTopBandCourse = {
+    id: 'test-ukzn-top-band-review',
+    uni: 'ukzn',
+    name: 'UKZN top-band source discrepancy test',
+    faculty: 'Test',
+    minAps: 51,
+    requirements: [],
+    careers: [],
+  }
+  const ukznTopBandMatch = evaluateCourse(ukznTopBandCourse, UNIVERSITY_MAP.ukzn, profile([
+    ['english-fal', 90], ['sepedi-hl', 90], ['maths', 90],
+    ['physical-sciences', 90], ['life-sciences', 90], ['geography', 90],
+  ]))
+  assert.equal(ukznTopBandMatch.aps.total, 48,
+    'The estimate should follow the prospectus prose and award eight points per selected 90%+ subject')
+  assert.ok(ukznTopBandMatch.aps.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row')),
+    'A UKZN result using a 90%+ mark must explain the 2027 prospectus top-band discrepancy')
+  assert.equal(ukznTopBandMatch.status, 'review',
+    'A UKZN result affected by the conflicting top-band table must not be called a confirmed miss or qualification')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
     'UMP uses the standard seven-point achievement scale')
