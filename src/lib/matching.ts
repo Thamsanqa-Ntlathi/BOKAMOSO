@@ -124,7 +124,7 @@ export function evaluateCourse(
       result.counted.length < 6 ||
       result.notes.some((note) => note.includes('requires English') || note.includes('requires Mathematics'))
     )) ||
-    ((uni.method === 'wits' || uni.method === 'uwc') && result.counted.length < 7) ||
+    ((uni.method === 'wits' || uni.method === 'uwc') && (result.counted.length !== 7 || result.notes.some((note) => note.startsWith('APS estimate incomplete')))) ||
     (uni.method.startsWith('cput') && result.notes.some((note) => note.startsWith('APS estimate incomplete')))
   if (scoreIncomplete) {
     gaps.push('APS estimate incomplete; see the formula notes for the missing components.')
