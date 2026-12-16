@@ -873,6 +873,11 @@ try {
     'An unrecognised subject must not contribute points to a standard university APS')
   assert.equal(unknownSubjectAps.max, 0,
     'An unrecognised subject must pause the standard university APS maximum')
+  const unlistedAdvancedProgrammeProfile = profile([
+    ['english-hl', 80], ['maths', 70], ['ap-unlisted', 95],
+  ])
+  assert.ok(getProfileInputIssue(unlistedAdvancedProgrammeProfile)?.includes('not a recognised Bokamoso subject'),
+    'Only explicitly supported Advanced Programme subject keys may be accepted as excluded profile entries')
 
   const ulProfile = profile([
     ['english-hl', 70], ['maths', 80], ['physical-sciences', 70],
