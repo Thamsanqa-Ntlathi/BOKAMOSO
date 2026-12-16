@@ -11,6 +11,7 @@ const lifeScienceOnly = (min: number) => ({ anyOf: ['life-sciences'], min, label
 
 
 const UCT_2027_ADMISSION_GUIDE_URL = 'https://www.video.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf'
+const UCT_2027_HEALTH_PROSPECTUS_URL = 'https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf'
 const UCT_EBE_2027_URL = 'https://ebe.uct.ac.za/sites/default/files/media/documents/ebe_uct_ac_za/53/ebe-2027-nsc-entry-requirements.pdf'
 const uctEnglish = (homeLanguage: number, firstAdditionalLanguage: number) => ({
   anyOf: ENGLISH,
@@ -1715,7 +1716,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 450,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    programmeSourceUrl: UCT_2027_HEALTH_PROSPECTUS_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1812,7 +1813,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 360,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    programmeSourceUrl: UCT_2027_HEALTH_PROSPECTUS_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1830,7 +1831,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 340,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    programmeSourceUrl: UCT_2027_HEALTH_PROSPECTUS_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1848,7 +1849,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 340,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    programmeSourceUrl: UCT_2027_HEALTH_PROSPECTUS_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1866,7 +1867,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 340,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
+    programmeSourceUrl: UCT_2027_HEALTH_PROSPECTUS_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
