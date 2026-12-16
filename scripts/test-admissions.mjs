@@ -809,6 +809,16 @@ try {
   const duplicateWitsAps = computeAps(UNIVERSITY_MAP.wits, duplicateMarkProfile)
   assert.equal(duplicateWitsAps.total, 0, 'Duplicate subjects must not inflate the Wits seven-subject APS')
   assert.equal(duplicateWitsAps.max, 0, 'Duplicate subjects must pause the advertised Wits APS maximum')
+  for (const universityId of ['uwc', 'maties', 'standard7', 'standard8']) {
+    const university = universityId === 'standard7'
+      ? UNIVERSITY_MAP.up
+      : universityId === 'standard8'
+        ? UNIVERSITY_MAP.ukzn
+        : UNIVERSITY_MAP[universityId]
+    const duplicateAps = computeAps(university, duplicateMarkProfile)
+    assert.equal(duplicateAps.total, 0, `Duplicate subjects must block the ${university.short} APS`)
+    assert.equal(duplicateAps.max, 0, `Duplicate subjects must hide the ${university.short} score maximum`)
+  }
   const duplicateMatch = evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wits, duplicateMarkProfile)
   assert.equal(duplicateMatch.status, 'review', 'Duplicate subjects must block a course eligibility outcome')
   assert.equal(duplicateMatch.aps.total, 0, 'Duplicate-subject course matching must not retain an inflated APS')
