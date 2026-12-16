@@ -339,36 +339,54 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     }
 
     case 'wits': {
-      // All 7 subjects count. English + Maths get the weighted column (Maths Lit = other).
+      // Wits applies its weighted scale to the seven NSC certificate subjects.
+      // AP subjects are not NSC subjects; the app will not assume which seven
+      // to use if more than seven recognised NSC marks have been entered.
+      const nsCSubjects = marks.filter((m) => !isAP(m.subject))
+      const chosen = nsCSubjects.slice(0, 7)
       let total = 0
-      for (const m of sortedByMark) {
+      for (const m of chosen) {
         const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
         const pts = witsScale(m.mark, kind)
         res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
         total += pts
       }
       res.total = total
+      if (nsCSubjects.length !== 7) {
+        res.notes.push(`APS estimate incomplete: Wits counts the seven subjects on the NSC certificate; ${nsCSubjects.length} recognised NSC subject marks are currently entered. Keep the actual seven certificate subjects in the profile.`)
+      }
+      for (const m of marks.filter((m) => isAP(m.subject))) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Advanced Programme results are not part of the seven NSC subjects used in this APS' })
+      }
       res.notes.push('English and Mathematics get bonus points from 60% up at Wits — a 59%→60% jump is worth 3 points.')
       res.notes.push('Life Orientation counts for up to 4 points at Wits (unlike most universities).')
       return res
     }
 
     case 'uwc': {
+      const nsCSubjects = marks.filter((m) => !isAP(m.subject))
+      const chosen = nsCSubjects.slice(0, 7)
       let total = 0
-      for (const m of sortedByMark) {
+      for (const m of chosen) {
         const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
         const pts = uwcScale(m.mark, kind)
         res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
         total += pts
       }
       res.total = total
+      if (nsCSubjects.length !== 7) {
+        res.notes.push(`APS estimate incomplete: UWC counts the seven subjects on the NSC certificate; ${nsCSubjects.length} recognised NSC subject marks are currently entered. Keep the actual seven certificate subjects in the profile.`)
+      }
+      for (const m of marks.filter((m) => isAP(m.subject))) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Advanced Programme results are not part of the seven NSC subjects used in this APS' })
+      }
       res.notes.push('English and Mathematics are weighted up to 15 points each at UWC.')
       return res
     }
 
     case 'maties': {
       // Best language + 5 best other 20-credit subjects, excluding LO. Result = average %.
-      const noLO = sortedByMark.filter((m) => !isLO(m.subject))
+      const noLO = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const language = noLO
         .filter((m) => isEnglish(m.subject) || m.subject === 'afrikaans-hl' || m.subject === 'afrikaans-fal')
         .sort((a, b) => b.mark - a.mark)[0]
@@ -453,7 +471,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     case 'standard7':
     case 'standard8': {
       const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
