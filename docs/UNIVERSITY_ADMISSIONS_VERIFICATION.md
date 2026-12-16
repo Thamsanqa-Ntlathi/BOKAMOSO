@@ -123,7 +123,6 @@ These ten universities remain visible in the picker, but their APS methods are n
 - Sol Plaatje University (SPU)
 - University of Fort Hare (UFH)
 - University of Mpumalanga (UMP)
-- University of Venda (UNIVEN)
 - University of Zululand (UNIZULU)
 
 The pending state is intentional. In several cases the sources reviewed describe programme-specific subject levels without enough information to reconstruct the university-wide APS subject selection and weighting rules. Bokamoso should not invent a total in those cases.
