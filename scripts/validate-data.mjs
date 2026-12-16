@@ -1,0 +1,420 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import ts from 'typescript'
+
+const root = process.cwd()
+const errors = []
+
+function readSource(relativePath) {
+  const sourceText = readFileSync(path.join(root, relativePath), 'utf8')
+  return ts.createSourceFile(relativePath, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+}
+
+function getPropertyName(property, sourceFile) {
+  if (!property.name) return ''
+  return ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)
+    ? property.name.text
+    : property.name.getText(sourceFile)
+}
+
+function getProperty(object, name, sourceFile) {
+  if (!ts.isObjectLiteralExpression(object)) return undefined
+  return object.properties.find(
+    (property) => ts.isPropertyAssignment(property) && getPropertyName(property, sourceFile) === name,
+  )?.initializer
+}
+
+function stringValue(node) {
+  if (!node) return undefined
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+  return undefined
+}
+function resolvedStringValue(node, sourceFile) {
+  const direct = stringValue(node)
+  if (direct !== undefined) return direct
+  if (node && ts.isIdentifier(node)) return stringValue(findVariableInitializer(sourceFile, node.text))
+  return undefined
+}
+
+function numberValue(node) {
+  if (node && ts.isNumericLiteral(node)) return Number(node.text)
+  return undefined
+}
+
+function arrayElements(node) {
+  return node && ts.isArrayLiteralExpression(node) ? [...node.elements] : []
+}
+
+function resolvedArrayElements(node, sourceFile) {
+  if (node && ts.isIdentifier(node)) {
+    return arrayElements(findVariableInitializer(sourceFile, node.text))
+  }
+  return arrayElements(node)
+}
+
+function findVariableInitializer(sourceFile, variableName) {
+  let initializer
+  function visit(node) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === variableName) {
+      initializer = node.initializer
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sourceFile)
+  return initializer
+}
+
+function assert(condition, message) {
+  if (!condition) errors.push(message)
+}
+
+function duplicates(values) {
+  const seen = new Set()
+  const repeated = new Set()
+  for (const value of values) {
+    if (seen.has(value)) repeated.add(value)
+    seen.add(value)
+  }
+  return [...repeated]
+}
+
+const universitySource = readSource('src/data/universities.ts')
+const courseSource = readSource('src/data/courses.ts')
+const tvetSource = readSource('src/data/tvet.ts')
+
+const universityText = readFileSync(path.join(root, 'src/data/universities.ts'), 'utf8')
+const universityRows = [...universityText.matchAll(
+  /^[ \t]*id: '([^']+)',\r?\n[ \t]*name: '([^']+)',[\s\S]*?^[ \t]*method: '([^']+)',[\s\S]*?^[ \t]*max: (\d+(?:\.\d+)?),/gm,
+)].map((match) => ({
+  id: match[1],
+  name: match[2],
+  method: match[3],
+  max: Number(match[4]),
+}))
+
+const universityIds = new Set(universityRows.map((row) => row.id).filter(Boolean))
+assert(universityRows.length === 26, `Expected 26 public universities; found ${universityRows.length}.`)
+assert(duplicates(universityRows.map((row) => row.id).filter(Boolean)).length === 0, 'University IDs must be unique.')
+assert(duplicates(universityRows.map((row) => row.name).filter(Boolean)).length === 0, 'University names must be unique.')
+const universityObjects = arrayElements(findVariableInitializer(universitySource, 'UNIVERSITIES'))
+  .filter(ts.isObjectLiteralExpression)
+for (const university of universityObjects) {
+  const id = stringValue(getProperty(university, 'id', universitySource))
+  const method = stringValue(getProperty(university, 'method', universitySource))
+  const note = stringValue(getProperty(university, 'methodNote', universitySource))
+  if (method === 'pending') {
+    assert(Boolean(note && note.length >= 100),
+      `Pending university ${id ?? 'unknown'} needs a specific learner-facing explanation of why its score is unavailable.`)
+    assert(!note?.includes('This institution is included in the national directory'),
+      `Pending university ${id ?? 'unknown'} still has the generic placeholder admission note.`)
+  }
+  if (id === 'uzulu') {
+    const vibe = stringValue(getProperty(university, 'vibe', universitySource)) ?? ''
+    assert(!/\bVUT\b/.test(vibe),
+      'UNIZULU directory copy must not accidentally point learners to another university.')
+  }
+}
+for (const row of universityRows) {
+  assert(Boolean(row.id && row.name && row.method), `University entry is missing an ID, name or APS method: ${JSON.stringify(row)}`)
+  if (row.method === 'pending') assert(row.max === 0, `${row.name} is pending but has a non-zero score maximum.`)
+  else assert(typeof row.max === 'number' && row.max > 0, `${row.name} has a configured method but no valid score maximum.`)
+}
+
+const courseObjects = arrayElements(findVariableInitializer(courseSource, 'COURSES'))
+  .filter(ts.isObjectLiteralExpression)
+function collectCoursePushes(node) {
+  if (
+    ts.isCallExpression(node) &&
+    ts.isPropertyAccessExpression(node.expression) &&
+    node.expression.name.text === 'push' &&
+    node.expression.expression.getText(courseSource) === 'COURSES'
+  ) {
+    for (const argument of node.arguments) {
+      if (ts.isObjectLiteralExpression(argument)) courseObjects.push(argument)
+    }
+  }
+  ts.forEachChild(node, collectCoursePushes)
+}
+collectCoursePushes(courseSource)
+
+const courseRows = courseObjects.map((object) => ({
+  id: stringValue(getProperty(object, 'id', courseSource)),
+  uni: stringValue(getProperty(object, 'uni', courseSource)),
+  minAps: numberValue(getProperty(object, 'minAps', courseSource)),
+  maxAps: numberValue(getProperty(object, 'maxAps', courseSource)),
+  thresholdDescription: resolvedStringValue(getProperty(object, 'thresholdDescription', courseSource), courseSource),
+  applicationDeadline: resolvedStringValue(getProperty(object, 'applicationDeadline', courseSource), courseSource),
+  programmeSourceUrl: resolvedStringValue(getProperty(object, 'programmeSourceUrl', courseSource), courseSource),
+  admissionReview: resolvedStringValue(getProperty(object, 'admissionReview', courseSource), courseSource),
+  requirements: getProperty(object, 'requirements', courseSource),
+  nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
+  apsBonusSubjects: getProperty(object, 'apsBonusSubjects', courseSource),
+  minApsBySubject: getProperty(object, 'minApsBySubject', courseSource),
+  apsMethod: stringValue(getProperty(object, 'apsMethod', courseSource)),
+}))
+assert(courseRows.length > 0, 'No university course records were discovered.')
+assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
+for (const row of courseRows) {
+  assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university (ID: ${row.id ?? 'missing'}, university: ${row.uni ?? 'missing'}).`)
+  assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
+  assert(typeof row.minAps === 'number' && Number.isFinite(row.minAps) && row.minAps >= 0, `Course ${row.id} has an invalid APS/AP threshold.`)
+  if (row.minAps === 0) {
+    assert(Boolean(row.thresholdDescription && row.thresholdDescription.length >= 30),
+      `Course ${row.id} has no numeric APS but is missing its published threshold description.`)
+  }
+  if (row.applicationDeadline !== undefined) {
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(row.applicationDeadline),
+      `Course ${row.id} has an application deadline that is not an ISO calendar date.`)
+    assert(Boolean(row.programmeSourceUrl),
+      `Course ${row.id} needs a direct official source for its application deadline.`)
+  }
+  if (row.maxAps !== undefined) {
+    assert(Number.isFinite(row.maxAps) && row.maxAps >= row.minAps,
+      `Course ${row.id} has an invalid maximum APS score for its entry route.`)
+  }
+  assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
+  if (row.apsMethod !== undefined) {
+    assert(row.uni === 'cput', `Course ${row.id} assigns a CPUT APS method outside CPUT.`)
+    assert(['method1', 'method2', 'method3'].includes(row.apsMethod), `Course ${row.id} has an invalid CPUT APS method.`)
+  }
+  if (row.uni === 'cput') {
+    assert(Boolean(row.apsMethod), `CPUT course ${row.id} must specify its published APS method.`)
+  }
+  if (row.programmeSourceUrl) {
+    assert(/^https:\/\//.test(row.programmeSourceUrl), `Course ${row.id} has a programme source URL that is not HTTPS.`)
+  }
+  if (row.admissionReview) {
+    assert(Boolean(row.programmeSourceUrl), `Course ${row.id} needs a direct programme URL when an admission review is required.`)
+    assert(row.admissionReview.trim().length >= 40, `Course ${row.id} has an admission review explanation that is too short.`)
+  }
+  if (row.apsBonusSubjects) {
+    const bonusSubjects = arrayElements(row.apsBonusSubjects).map(stringValue).filter(Boolean)
+    assert(bonusSubjects.length > 0, `Course ${row.id} has an empty APS bonus subject list.`)
+    for (const subject of bonusSubjects) {
+      const referenced = arrayElements(row.requirements).some((requirement) => {
+        if (!ts.isObjectLiteralExpression(requirement)) return false
+        return resolvedArrayElements(getProperty(requirement, 'anyOf', courseSource), courseSource)
+          .map(stringValue)
+          .includes(subject)
+      })
+      assert(referenced, `Course ${row.id} scores bonus subject "${subject}" but does not declare it as a programme requirement.`)
+    }
+    assert(row.uni === 'wsu', `Course ${row.id} uses WSU-style APS bonus subjects outside WSU.`)
+  }
+  if (row.apsBonusSubjects) {
+    const bonusSubjects = arrayElements(row.apsBonusSubjects).map(stringValue).filter(Boolean)
+    assert(bonusSubjects.length > 0, `Course ${row.id} has an empty APS bonus subject list.`)
+    for (const subject of bonusSubjects) {
+      const referenced = arrayElements(row.requirements).some((requirement) => {
+        if (!ts.isObjectLiteralExpression(requirement)) return false
+        return resolvedArrayElements(getProperty(requirement, 'anyOf', courseSource), courseSource)
+          .map(stringValue)
+          .includes(subject)
+      })
+      assert(referenced, `Course ${row.id} scores bonus subject "${subject}" but does not declare it as a programme requirement.`)
+    }
+    assert(row.uni === 'wsu', `Course ${row.id} uses WSU-style APS bonus subjects outside WSU.`)
+  }
+  if (row.minApsBySubject && ts.isObjectLiteralExpression(row.minApsBySubject)) {
+    for (const property of row.minApsBySubject.properties) {
+      if (!ts.isPropertyAssignment(property)) continue
+      const subject = getPropertyName(property, courseSource)
+      const threshold = numberValue(property.initializer)
+      assert(threshold !== undefined && Number.isFinite(threshold) && threshold >= 0, `Course ${row.id} has an invalid conditional APS threshold for ${subject}.`)
+      const definedSubjects = arrayElements(row.requirements).filter(ts.isObjectLiteralExpression)
+        .flatMap((requirement) => arrayElements(getProperty(requirement, 'anyOf', courseSource)).map(stringValue))
+      assert(definedSubjects.includes(subject), `Course ${row.id} has a conditional APS threshold for ${subject} without a matching subject requirement.`)
+    }
+  }
+  for (const requirement of arrayElements(row.requirements)) {
+    if (!ts.isObjectLiteralExpression(requirement)) continue
+    const minimum = numberValue(getProperty(requirement, 'min', courseSource))
+    const requiredSubjectCount = numberValue(getProperty(requirement, 'minSubjects', courseSource))
+    const minimumTotalPoints = numberValue(getProperty(requirement, 'minTotalPoints', courseSource))
+    const distinctFromPrevious = getProperty(requirement, 'distinctFromPrevious', courseSource)
+    if (distinctFromPrevious) {
+      assert(distinctFromPrevious.kind === ts.SyntaxKind.TrueKeyword || distinctFromPrevious.kind === ts.SyntaxKind.FalseKeyword,
+        `Course ${row.id} has an invalid distinct-subject allocation flag.`)
+    }
+    const excludedCategories = getProperty(requirement, 'excludeApsCategories', courseSource)
+    if (excludedCategories) {
+      const allowedCategories = new Set(['category1', 'category2', 'category3'])
+      for (const category of arrayElements(excludedCategories).map(stringValue).filter(Boolean)) {
+        assert(allowedCategories.has(category), `Course ${row.id} has an invalid excluded APS category "${category}".`)
+      }
+    }
+    if (minimumTotalPoints !== undefined) {
+      assert(Number.isFinite(minimumTotalPoints) && minimumTotalPoints > 0,
+        `Course ${row.id} has an invalid combined APS points minimum.`)
+      assert(row.uni === 'wsu', `Course ${row.id} uses combined WSU APS points outside WSU.`)
+      assert(requiredSubjectCount !== undefined && Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1,
+        `Course ${row.id} has combined APS points but no valid minimum distinct-subject count.`)
+    }
+    if (requiredSubjectCount !== undefined) {
+      const alternativesNode = getProperty(requirement, 'anyOf', courseSource)
+      const alternativeCount = resolvedArrayElements(alternativesNode, courseSource).length
+      assert(Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1 && requiredSubjectCount <= alternativeCount,
+        `Course ${row.id} has an invalid minimum distinct-subject count.`)
+    }
+    if (minimum !== undefined) assert(minimum >= 0 && minimum <= 100, `Course ${row.id} has a subject minimum outside 0–100%.`)
+    const alternatives = getProperty(requirement, 'minimumBySubject', courseSource)
+    if (alternatives && ts.isObjectLiteralExpression(alternatives)) {
+      for (const property of alternatives.properties) {
+        if (!ts.isPropertyAssignment(property)) continue
+        const threshold = numberValue(property.initializer)
+        assert(threshold !== undefined && threshold >= 0 && threshold <= 100, `Course ${row.id} has an invalid alternative-subject threshold.`)
+      }
+    }
+  }
+}
+
+const collegeObjects = arrayElements(findVariableInitializer(tvetSource, 'TVET_COLLEGES'))
+  .filter(ts.isObjectLiteralExpression)
+const collegeNames = new Set()
+const canonicalCollegeNames = []
+const validProvinces = new Set([
+  'Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo',
+  'Mpumalanga', 'North West', 'Northern Cape', 'Western Cape',
+])
+for (const college of collegeObjects) {
+  const name = stringValue(getProperty(college, 'name', tvetSource))
+  const province = stringValue(getProperty(college, 'province', tvetSource))
+  const website = stringValue(getProperty(college, 'website', tvetSource))
+  assert(Boolean(name), 'A TVET college is missing its canonical name.')
+  assert(Boolean(website && /^https:\/\//.test(website)),
+    `TVET college ${name || '(unnamed)'} must have an official HTTPS website link.`)
+  assert(validProvinces.has(province), `TVET college ${name || '(unnamed)'} has an invalid province "${province}".`)
+  if (name) {
+    canonicalCollegeNames.push(name)
+    collegeNames.add(name)
+  }
+  for (const alias of arrayElements(getProperty(college, 'aliases', tvetSource))) {
+    const value = stringValue(alias)
+    assert(Boolean(value), `TVET college ${name || '(unnamed)'} has an empty alias.`)
+    if (value) collegeNames.add(value)
+  }
+}
+assert(collegeObjects.length === 50, `Expected 50 public TVET colleges; found ${collegeObjects.length}.`)
+assert(collegeObjects.every((college) =>
+  Boolean(stringValue(getProperty(college, 'website', tvetSource))),
+), 'Every one of the 50 public TVET colleges must link to its official website.')
+assert(duplicates(canonicalCollegeNames).length === 0, 'Canonical TVET college names must be unique.')
+
+const programmeElements = arrayElements(findVariableInitializer(tvetSource, 'TVET_PROGRAMMES'))
+const programmeRows = []
+for (const element of programmeElements) {
+  if (ts.isObjectLiteralExpression(element)) {
+    programmeRows.push({
+      id: stringValue(getProperty(element, 'id', tvetSource)),
+      saqaId: stringValue(getProperty(element, 'saqaId', tvetSource)),
+      programmeCode: stringValue(getProperty(element, 'programmeCode', tvetSource)),
+      field: stringValue(getProperty(element, 'field', tvetSource)),
+      nsfasAllowances: stringValue(getProperty(element, 'nsfasAllowances', tvetSource)),
+      colleges: arrayElements(getProperty(element, 'colleges', tvetSource)).map(stringValue).filter(Boolean),
+      sourceSection: stringValue(getProperty(element, 'sourceSection', tvetSource)),
+      sourceYear: numberValue(getProperty(element, 'sourceYear', tvetSource)),
+      nqfLevel: numberValue(getProperty(element, 'nqfLevel', tvetSource)),
+    })
+    continue
+  }
+  if (!ts.isCallExpression(element) || !ts.isIdentifier(element.expression)) continue
+  const helperName = element.expression.text
+  if (helperName !== 'trade' && helperName !== 'supported') continue
+  const isTrade = helperName === 'trade'
+  const collegesIndex = isTrade ? 4 : 6
+  programmeRows.push({
+    id: stringValue(element.arguments[0]),
+    saqaId: stringValue(element.arguments[2]),
+    programmeCode: stringValue(element.arguments[3]),
+    field: isTrade ? 'Engineering & trades' : stringValue(element.arguments[4]),
+    nsfasAllowances: isTrade ? 'No' : stringValue(element.arguments[5]),
+    colleges: arrayElements(element.arguments[collegesIndex]).map(stringValue).filter(Boolean),
+    sourceSection: 'DHET occupational qualifications',
+    sourceYear: 2026,
+    nqfLevel: isTrade ? undefined : numberValue(element.arguments[7]),
+  })
+}
+assert(programmeRows.length >= 40, `Expected at least 40 DHET TVET programme/provider entries; found ${programmeRows.length}.`)
+assert(duplicates(programmeRows.map((row) => row.id).filter(Boolean)).length === 0, 'TVET programme IDs must be unique.')
+const collegeOfferingElements = arrayElements(findVariableInitializer(tvetSource, 'TVET_COLLEGE_OFFERINGS'))
+const collegeOfferingRows = collegeOfferingElements
+  .filter(ts.isCallExpression)
+  .map((element) => ({
+    id: resolvedStringValue(element.arguments[0], tvetSource),
+    college: resolvedStringValue(element.arguments[1], tvetSource),
+    programme: resolvedStringValue(element.arguments[2], tvetSource),
+    system: resolvedStringValue(element.arguments[3], tvetSource),
+    levelLabel: resolvedStringValue(element.arguments[4], tvetSource),
+    sourceUrl: resolvedStringValue(element.arguments[5], tvetSource),
+    campus: resolvedStringValue(element.arguments[6], tvetSource),
+    statusNote: resolvedStringValue(element.arguments[7], tvetSource),
+    statusSourceUrl: resolvedStringValue(element.arguments[8], tvetSource),
+  }))
+assert(collegeOfferingRows.length >= 70,
+  `Expected at least 70 college-page programme listings; found ${collegeOfferingRows.length}.`)
+assert(duplicates(collegeOfferingRows.map((row) => row.id).filter(Boolean)).length === 0,
+  'College-page TVET offering IDs must be unique.')
+const collegeOfferingColleges = new Set()
+// College-page source tranches can be rechecked independently. Validate every
+// explicitly configured date rather than requiring one shared date for all rows.
+const sourceCheckedAtDates = [...tvetSource.getText().matchAll(
+  /const\s+[A-Z0-9_]*SOURCE_CHECK_DATE\s*=\s*'([^']+)'/g,
+)].map((match) => match[1])
+assert(sourceCheckedAtDates.length > 0 && sourceCheckedAtDates.every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date)),
+  'College-page TVET entries need valid source-check dates for every source tranche.')
+for (const row of collegeOfferingRows) {
+  assert(Boolean(row.id && row.college && row.programme),
+    'A college-page TVET offering is missing its ID, college or programme name.')
+  assert(canonicalCollegeNames.includes(row.college),
+    `College-page offering ${row.id} must use a canonical public-college name, not an alias: "${row.college}".`)
+  assert(['NC(V)', 'NATED / Report 191', 'Occupational qualification'].includes(row.system),
+    `College-page offering ${row.id} has an unsupported qualification system.`)
+  assert(Boolean(row.levelLabel && row.levelLabel.length >= 6),
+    `College-page offering ${row.id} must state its published level or that the source does not specify it.`)
+  assert(Boolean(row.sourceUrl && /^https:\/\//.test(row.sourceUrl)),
+    `College-page offering ${row.id} must have an official HTTPS source URL.`)
+  if (row.campus !== undefined) assert(row.campus.trim().length > 0,
+    `College-page offering ${row.id} has an empty campus label.`)
+  assert(Boolean(row.statusNote) === Boolean(row.statusSourceUrl),
+    `College-page offering ${row.id} must provide both a transition note and official source, or neither.`)
+  if (row.statusNote) {
+    assert(row.statusNote.length >= 60,
+      `College-page offering ${row.id} has an incomplete transition note.`)
+    assert(/^https:\/\//.test(row.statusSourceUrl ?? ''),
+      `College-page offering ${row.id} has an invalid transition-source URL.`)
+  }
+  if (row.college) collegeOfferingColleges.add(row.college)
+}
+assert(collegeOfferingColleges.size >= 3,
+  'The pilot college-page catalogue should cover at least three public TVET colleges.')
+assert(collegeOfferingRows.some((row) => row.system === 'Occupational qualification'),
+  'College-published occupational routes must remain distinct from the DHET provider snapshot.')
+
+for (const row of programmeRows) {
+  assert(Boolean(row.id), 'A TVET programme is missing its ID.')
+  assert(Boolean(row.saqaId), `TVET programme ${row.id} is missing its SAQA ID.`)
+  assert(Boolean(row.programmeCode), `TVET programme ${row.id} is missing its programme number.`)
+  assert(Boolean(row.field), `TVET programme ${row.id} is missing its field.`)
+  assert(['Yes', 'No', 'Not stated'].includes(row.nsfasAllowances),
+    `TVET programme ${row.id} has an invalid source NSFAS allowance value.`)
+  assert(['DHET occupational qualifications', 'Dual System Pilot Project'].includes(row.sourceSection),
+    `TVET programme ${row.id} has an invalid source section.`)
+  assert(row.sourceYear === 2026, `TVET programme ${row.id} has an unexpected source year.`)
+  if (row.nqfLevel !== undefined) {
+    assert(Number.isInteger(row.nqfLevel) && row.nqfLevel >= 1 && row.nqfLevel <= 10,
+      `TVET programme ${row.id} has an invalid NQF level.`)
+  }
+  assert(duplicates(row.colleges).length === 0, `TVET programme ${row.id} repeats a provider name.`)
+  for (const collegeName of row.colleges) {
+    assert(collegeNames.has(collegeName), `TVET programme ${row.id} references unknown college "${collegeName}".`)
+  }
+}
+
+if (errors.length > 0) {
+  console.error('Bokamoso data validation failed:')
+  for (const error of errors) console.error(` - ${error}`)
+  process.exitCode = 1
+} else {
+  const configuredCount = universityRows.filter((row) => row.method !== 'pending').length
+  console.log(`Bokamoso data checks passed: ${universityRows.length} universities (${configuredCount} configured APS/AP methods), ${courseRows.length} programme records, ${collegeObjects.length} public TVET colleges, ${programmeRows.length} DHET TVET qualification/provider records, and ${collegeOfferingRows.length} college-page programme listings across ${collegeOfferingColleges.size} colleges.`)
+}

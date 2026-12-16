@@ -1,18 +1,27 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import Hero from '@/components/Hero'
 import Marquee from '@/components/Marquee'
 import Wizard from '@/components/Wizard'
-import Results from '@/components/Results'
-import ChatDrawer from '@/components/ChatDrawer'
+const Results = lazy(() => import('@/components/Results'))
+const ChatDrawer = lazy(() => import('@/components/ChatDrawer'))
 import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
+const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties', 'ufs', 'ru', 'wsu', 'univen']
+
 export default function App() {
   const { profile, update, reset } = useProfile()
-  const [selected, setSelected] = useState<string[]>(['uct', 'wits', 'up', 'uj'])
+  const [selected, setSelected] = useState<string[]>(DEFAULT_SELECTED)
+  const [wizardInstance, setWizardInstance] = useState(0)
   const [chatOpen, setChatOpen] = useState(false)
+  const [chatSession, setChatSession] = useState(0)
   const [showResults, setShowResults] = useState(false)
+
+  const openChat = () => {
+    if (!chatOpen) setChatSession((current) => current + 1)
+    setChatOpen(true)
+  }
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
@@ -33,7 +42,7 @@ export default function App() {
         </span>
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setChatOpen(true)}
+            onClick={openChat}
             className="cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/60"
             style={{ borderColor: 'rgba(0,0,0,0.15)', color: 'var(--ok-ink)' }}
           >
@@ -42,7 +51,10 @@ export default function App() {
           <button
             onClick={() => {
               reset()
+              setSelected(DEFAULT_SELECTED)
               setShowResults(false)
+              setChatOpen(false)
+              setWizardInstance((current) => current + 1)
               window.setTimeout(() => scrollTo('wizard'), 60)
             }}
             className="cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-white"
@@ -55,29 +67,41 @@ export default function App() {
 
       <Hero
         onStart={() => scrollTo('wizard')}
-        onChat={() => setChatOpen(true)}
+        onChat={openChat}
         hasResults={showResults}
       />
       <Marquee />
       <HowItWorks />
       <Wizard
+        key={wizardInstance}
         profile={profile}
         update={update}
         selected={selected}
         setSelected={setSelected}
         onComplete={finishWizard}
       />
-      {showResults && <Results profile={profile} selected={selected} onChat={() => setChatOpen(true)} onEdit={() => scrollTo('wizard')} />}
+      {showResults && (
+        <div id="results">
+          <Suspense fallback={<p className="mx-auto max-w-6xl px-5 py-8 text-sm" style={{ color: 'var(--ok-ink-soft)' }} aria-live="polite">Preparing your university results…</p>}>
+            <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => scrollTo('wizard')} />
+          </Suspense>
+        </div>
+      )}
       <TvetSection />
-      <Footer onChat={() => setChatOpen(true)} />
+      <Footer onChat={openChat} />
 
-      <ChatDrawer
-        open={chatOpen}
-        onClose={() => setChatOpen(false)}
-        profile={profile}
-        selected={selected}
-        unis={selectedUnis}
-      />
+      {chatOpen && (
+        <Suspense fallback={null}>
+          <ChatDrawer
+            key={`${wizardInstance}-${chatSession}`}
+            open={chatOpen}
+            onClose={() => setChatOpen(false)}
+            profile={profile}
+            selected={selected}
+            unis={selectedUnis}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

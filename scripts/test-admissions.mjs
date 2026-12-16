@@ -1,0 +1,2102 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'vite'
+
+const server = await createServer({
+  configFile: './vite.config.ts',
+  server: { middlewareMode: true, hmr: false },
+  appType: 'custom',
+  // The admission suite imports modules directly through ssrLoadModule; it
+  // does not serve browser pages, so dependency discovery only starts a scan
+  // that races with server.close() during teardown.
+  optimizeDeps: { noDiscovery: true, include: [] },
+  logLevel: 'error',
+})
+
+try {
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity }, { COURSES }, { getReply }] = await Promise.all([
+    server.ssrLoadModule('/src/lib/aps.ts'),
+    server.ssrLoadModule('/src/data/universities.ts'),
+    server.ssrLoadModule('/src/lib/matching.ts'),
+    server.ssrLoadModule('/src/data/courses.ts'),
+    server.ssrLoadModule('/src/lib/chat.ts'),
+  ])
+
+  const profile = (subjects) => ({
+    name: 'Admission rules test',
+    grade: '12',
+    province: 'Limpopo',
+    interests: [],
+    subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
+  })
+
+
+  // Wits' public 2027 pages use materially different admission models:
+  // conventional faculties use the Wits seven-subject APS, while Health Sciences
+  // uses a five-subject Composite Index (75% matric + 25% NBT), not an APS.
+  const wits = UNIVERSITY_MAP.wits
+  const witsCourses = COURSES.filter((course) => course.uni === 'wits')
+  assert.equal(witsCourses.length, 17, 'Wits should contain distinct 2027 course references, not broad unverified faculty placeholders')
+  assert.ok(!witsCourses.some((course) => course.id === 'wits-eng'),
+    'The single umbrella engineering course must be replaced by programme-specific routes')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-bcom')?.minAps, 38,
+    'Wits BCom General should use the published 38-point minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-ba')?.minAps, 36,
+    'Wits BA should use the published 36-point minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-llb')?.minAps, 46,
+    'Wits four-year undergraduate LLB should use its 46-point minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-llb')?.requirements.find((req) => req.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 70,
+    'Wits LLB must preserve the higher Mathematical Literacy threshold')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-computer-science')?.minAps, 44,
+    'Wits Computer Science should use APS 44+')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-actuarial-science')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 80,
+    'Wits Actuarial Science requires Mathematics Level 7 (80%)')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-baccsc')?.minAps, 44,
+    'Wits BAccSc should use its published APS 44+ minimum')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-baccsc')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 70,
+    'Wits BAccSc requires Mathematics Level 6 (70%)')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-beconsc')?.requirements.find((req) => req.anyOf.includes('maths'))?.min, 80,
+    'Wits BEconSc requires Mathematics Level 7 (80%)')
+  assert.equal(witsCourses.find((course) => course.id === 'wits-bcom-law')?.minAps, 43,
+    'Wits BCom Law should use its published APS 43+ minimum')
+  for (const id of ['wits-civil-engineering','wits-electrical-engineering','wits-mechanical-engineering','wits-industrial-engineering']) {
+    const engineering = witsCourses.find((course) => course.id === id)
+    assert.equal(engineering?.minAps, 42, `${id} should preserve the published APS 42+ minimum`)
+    assert.equal(engineering?.requirements.find((req) => req.anyOf.includes('physical-sciences'))?.min, 60,
+      `${id} should preserve Physical Sciences Level 5 (60%)`)
+    assert.equal(engineering?.sourceYear, 2027, `${id} should carry the 2027 source year`)
+  }
+  const witsHealth = witsCourses.filter((course) => course.scoreType === 'not-calculated')
+  assert.equal(witsHealth.length, 4, 'Wits Health Sciences references must not be modelled as ordinary APS courses')
+  assert.ok(witsHealth.every((course) =>
+    course.minAps === 0 &&
+    course.programmeSourceUrl?.startsWith('https://www.wits.ac.za/') &&
+    course.sourceYear === 2027 &&
+    course.admissionReview &&
+    course.thresholdDescription?.includes('Composite Index'),
+  ), 'Wits Health Sciences records must state the non-APS Composite Index and keep official sources')
+  const perfectWitsProfile = profile([
+    ['english-hl', 95], ['maths', 95], ['physical-sciences', 95],
+    ['life-sciences', 95], ['geography', 90], ['sepedi-hl', 90],
+    ['life-orientation', 95],
+  ])
+  const witsBcomMatch = evaluateCourse(witsCourses.find((course) => course.id === 'wits-bcom'), wits, perfectWitsProfile)
+  assert.equal(witsBcomMatch.aps.total, 56, 'Wits BCom should calculate the seven-subject score with English and Mathematics bonuses')
+  assert.equal(witsBcomMatch.aps.max, 56, 'Wits seven-subject APS maximum should be 56')
+  assert.equal(witsBcomMatch.status, 'qualify', 'A profile meeting the Wits BCom APS and subject minima should meet the listed minimums')
+
+  for (const course of witsHealth) {
+    const match = evaluateCourse(course, wits, perfectWitsProfile)
+    assert.equal(match.status, 'review', `${course.id} must remain review-only because CI/NBT are not modelled`)
+    assert.equal(match.aps.total, 0, `${course.id} must not expose a misleading university APS as a course score`)
+    assert.equal(match.aps.max, 0, `${course.id} must not show an APS scale`)
+    assert.equal(match.aps.counted.length, 0, `${course.id} must not show APS-counted subjects`)
+    assert.equal(match.requiredAps, 0, `${course.id} must not imply an APS minimum`)
+    assert.ok(match.gaps[0].includes('Composite Index'), `${course.id} must explain the actual faculty selection model`)
+  }
+
+  // UWC's live calculator and 2027 admission criteria use seven fixed components.
+  // Pure Mathematics receives its dedicated column; Mathematical Literacy is
+  // scored as an ordinary subject and therefore has a lower theoretical cap.
+  const uwc = UNIVERSITY_MAP.uwc
+  const uwcPureMath = computeAps(uwc, profile([
+    ['english-hl', 100], ['sepedi-hl', 90], ['maths', 100], ['life-orientation', 100],
+    ['life-sciences', 80], ['geography', 60], ['accounting', 40], ['history', 99],
+  ]))
+  assert.equal(uwcPureMath.counted.length, 7, 'UWC must count exactly its seven specified components')
+  assert.deepEqual(uwcPureMath.counted.map((item) => item.points), [15, 8, 15, 3, 8, 7, 5],
+    'UWC must apply the dedicated columns and select the three highest remaining other subjects')
+  assert.equal(uwcPureMath.total, 61, 'UWC pure Mathematics example must total 61 weighted points')
+  assert.ok(uwcPureMath.excluded.some((item) => item.subject === 'accounting'),
+    'UWC must leave a lower-ranked fourth other subject outside the three counted slots')
+  assert.equal(uwcPureMath.max, 65, 'UWC pure Mathematics route has a theoretical maximum of 65')
+
+  const uwcMathLit = computeAps(uwc, profile([
+    ['english-hl', 100], ['sepedi-hl', 90], ['maths-lit', 100], ['life-orientation', 100],
+    ['life-sciences', 80], ['geography', 70], ['accounting', 60], ['history', 99],
+  ]))
+  assert.equal(uwcMathLit.counted.find((item) => item.subject === 'maths-lit')?.points, 8,
+    'UWC Mathematical Literacy must use the All Other Subjects column, not the Mathematics column')
+  assert.equal(uwcMathLit.total, 55, 'UWC Mathematical Literacy example must total 55 weighted points')
+  assert.ok(uwcMathLit.excluded.some((item) => item.subject === 'accounting'),
+    'UWC Mathematical Literacy route must still select only the three best remaining other subjects')
+  assert.equal(uwcMathLit.max, 58, 'UWC Mathematical Literacy route maximum must reflect the 8-point other-subject column')
+  assert.ok(uwcMathLit.notes.some((note) => note.includes('theoretical maximum for this route is 58')),
+    'UWC must explain why the Mathematical Literacy route has a lower theoretical ceiling')
+
+  const uwcBoundaries = [
+    [19, 0, 0, 0], [20, 1, 1, 1], [29, 1, 1, 1], [30, 3, 2, 1],
+    [39, 3, 2, 1], [40, 5, 3, 1], [49, 5, 3, 1], [50, 7, 4, 2],
+    [59, 7, 4, 2], [60, 9, 5, 2], [69, 9, 5, 2], [70, 11, 6, 2],
+    [79, 11, 6, 2], [80, 13, 7, 3], [89, 13, 7, 3], [90, 15, 8, 3],
+    [100, 15, 8, 3],
+  ]
+  for (const boundary of uwcBoundaries) {
+    const [mark, core, other, lo] = boundary
+    const result = computeAps(uwc, profile([
+      ['english-hl', mark], ['sepedi-hl', mark], ['maths', mark], ['life-orientation', mark],
+      ['life-sciences', mark], ['geography', mark], ['accounting', mark],
+    ]))
+    const points = Object.fromEntries(result.counted.map((item) => [item.subject, item.points]))
+    assert.equal(points['english-hl'], core, 'UWC English band boundary ' + mark + '%')
+    assert.equal(points['maths'], core, 'UWC Mathematics band boundary ' + mark + '%')
+    assert.equal(points['sepedi-hl'], other, 'UWC additional-language band boundary ' + mark + '%')
+    assert.equal(points['life-sciences'], other, 'UWC other-subject band boundary ' + mark + '%')
+    assert.equal(points['life-orientation'], lo, 'UWC LO band boundary ' + mark + '%')
+  }
+
+  // UCT's 2027 catalogue is split by official faculty/programme thresholds.
+  // The school-subject score is calculable, but NBT/WPS or portfolio decisions
+  // are not; therefore all new UCT routes must remain review-only.
+  const uct = UNIVERSITY_MAP.uct
+  const uctCourses = COURSES.filter((course) => course.uni === 'uct')
+  assert.equal(uctCourses.length, 28, 'UCT should have 28 distinct programme references after the 2027 faculty expansion')
+  assert.ok(!uctCourses.some((course) => course.id === 'uct-bsceng'),
+    'The inaccurate one-size-fits-all BSc Engineering umbrella must be removed')
+  assert.ok(uctCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    Boolean(course.programmeSourceUrl?.startsWith('https://')) &&
+    Boolean(course.admissionReview),
+  ), 'Every 2027 UCT course reference must carry official source metadata and a review-only selection caveat')
+
+  const uctCommerce = uctCourses.find((course) => course.id === 'uct-bcom')
+  const uctCommerceCS = uctCourses.find((course) => course.id === 'uct-commerce-computer-science-statistics-data-science')
+  const uctActuarial = uctCourses.find((course) => course.id === 'uct-commerce-actuarial-quantitative-finance')
+  const uctCivil = uctCourses.find((course) => course.id === 'uct-civil-engineering')
+  const uctChemical = uctCourses.find((course) => course.id === 'uct-chemical-engineering')
+  const uctGeomatics = uctCourses.find((course) => course.id === 'uct-geomatics')
+  const uctArchitecture = uctCourses.find((course) => course.id === 'uct-bas')
+  const uctMBChB = uctCourses.find((course) => course.id === 'uct-mbchb')
+  const uctPhysio = uctCourses.find((course) => course.id === 'uct-physio')
+  const uctOT = uctCourses.find((course) => course.id === 'uct-ot')
+  const uctAudiology = uctCourses.find((course) => course.id === 'uct-audiology')
+  const uctSLP = uctCourses.find((course) => course.id === 'uct-slp')
+  const uctFineArt = uctCourses.find((course) => course.id === 'uct-bachelor-of-arts-fine-art')
+  const uctTheatre = uctCourses.find((course) => course.id === 'uct-bachelor-of-arts-theatre-performance')
+  const uctBMus = uctCourses.find((course) => course.id === 'uct-bachelor-of-music')
+  const uctLaw = uctCourses.find((course) => course.id === 'uct-undergraduate-llb')
+  assert.equal(uctCommerce?.minAps, 430,
+    'UCT Commerce should preserve the 2027 minimum FPS for possible consideration; 435 is its Band A guaranteed-offer threshold')
+  assert.equal(uctCommerceCS?.minAps, 430,
+    'UCT Commerce Computer Science/Statistics route should preserve the 430 possible-consideration floor and separate 435 Band A threshold')
+  assert.equal(uctCommerceCS?.requirements.find((requirement) => requirement.anyOf.includes('maths'))?.min, 70,
+    'UCT Commerce CS/Statistics specialisation requires Mathematics 70%')
+  assert.equal(uctActuarial?.minAps, 500,
+    'UCT Actuarial Science/Quantitative Finance Band A requires FPS 500')
+  assert.equal(uctCivil?.minAps, 500, 'UCT Civil Engineering Band A FPS should be 500')
+  assert.equal(uctCivil?.requirements.find((requirement) => requirement.anyOf.includes('physical-sciences'))?.min, 70,
+    'UCT Civil Engineering requires Physical Sciences 70%, not the Chemical/Mechanical 75% threshold')
+  assert.equal(uctChemical?.requirements.find((requirement) => requirement.anyOf.includes('physical-sciences'))?.min, 75,
+    'UCT Chemical Engineering requires Physical Sciences 75%')
+  assert.equal(uctGeomatics?.minAps, 450, 'UCT Geomatics Band A FPS should be 450')
+  assert.equal(uctArchitecture?.minAps, 450, 'UCT Architecture Band A FPS should be 450')
+  assert.equal(uctArchitecture?.note?.includes('Portfolio Score of 75%') || uctArchitecture?.note?.includes('portfolio'), true,
+    'UCT Architecture must preserve its additional portfolio selection requirement')
+
+  assert.equal(uctMBChB?.minAps, 450, 'UCT MBChB subject APS subminimum should be 450/600')
+  assert.equal(uctPhysio?.minAps, 360, 'UCT Physiotherapy subject APS subminimum should be 360/600')
+  assert.equal(uctOT?.minAps, 340, 'UCT Occupational Therapy subject APS subminimum should be 340/600')
+  assert.equal(uctAudiology?.minAps, 340, 'UCT Audiology subject APS subminimum should be 340/600')
+  assert.equal(uctSLP?.minAps, 340, 'UCT Speech-Language Pathology subject APS subminimum should be 340/600')
+  assert.equal(uctFineArt?.minAps, 380, 'UCT Fine Art possible-admission FPS minimum should be 380')
+  assert.equal(uctTheatre?.minAps, 380, 'UCT Theatre & Performance possible-admission FPS minimum should be 380')
+  assert.equal(uctFineArt?.admissionReview?.includes('portfolio'), true,
+    'UCT Fine Art must remain portfolio-led review, not an APS-only decision')
+  assert.equal(uctTheatre?.admissionReview?.includes('National Benchmark Test'), true,
+    'UCT Theatre & Performance must retain its National Benchmark Test selection caveat')
+  assert.equal(uctTheatre?.note?.includes('audition'), true,
+    'UCT Theatre & Performance must retain the satisfactory-audition and audition-led selection rule')
+  assert.equal(uctBMus?.minAps, 380, 'UCT Bachelor of Music possible-admission FPS minimum should be 380')
+  assert.equal(uctBMus?.requirements.find((requirement) => requirement.anyOf.includes('music'))?.min, 60,
+    'UCT BMus must preserve the NSC Music 60% condition')
+  assert.equal(uctBMus?.admissionReview?.includes('Theory Grade V'), true,
+    'UCT BMus must retain its additional music theory/practical/audition conditions')
+  assert.equal(uctLaw?.minAps, 500, 'UCT undergraduate LLB Band A school-subject FPS threshold should be 500')
+  assert.equal(uctLaw?.admissionReview?.includes('does not collect NBT'), true,
+    'UCT LLB must remain review-only because NBT and WPS inputs are not collected')
+  assert.equal(uctLaw?.note?.includes('FPS 470'), true,
+    'UCT LLB must document the distinct restricted Band C threshold without applying it to every learner')
+  assert.equal(uctOT?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 70,
+    'UCT Occupational Therapy must preserve its 70% Mathematical Literacy route')
+  assert.equal(uctMBChB?.requirements.find((requirement) => requirement.minSubjects === 3)?.min, 70,
+    'UCT MBChB requires each of the next three best eligible subjects at 70%')
+  assert.ok(uct.methodNote.includes('Health Sciences adds NBT scores'),
+    'UCT directory explanation must distinguish the Health Sciences full FPS from the six-subject school APS')
+
+  const uctHighMarks = profile([
+    ['english-hl', 80], ['sepedi-hl', 80], ['maths', 80],
+    ['physical-sciences', 75], ['life-sciences', 90],
+    ['accounting', 85], ['geography', 80], ['history', 70],
+    ['life-orientation', 100],
+  ])
+  const uctCivilMatch = evaluateCourse(uctCivil, uct, uctHighMarks)
+  assert.equal(uctCivilMatch.status, 'review',
+    'A UCT Engineering subject/FPS pass must remain a review, not an admission decision')
+  assert.equal(uctCivilMatch.aps.total, 490,
+    'UCT EBE FPS should count English, Mathematics, Physical Sciences and the three next-best eligible subjects')
+  assert.equal(uctCivilMatch.aps.max, 600, 'UCT EBE APS/FPS school-subject component is out of 600')
+  assert.equal(uctCivilMatch.aps.counted.length, 6, 'UCT EBE FPS should count exactly six subjects')
+  assert.ok(!uctCivilMatch.aps.counted.some((item) => item.subject === 'life-orientation'),
+    'UCT APS excludes Life Orientation even when its mark is the learner profile maximum')
+
+  const uctWithoutEnglish = profile([
+    ['sepedi-hl', 90], ['maths', 90], ['physical-sciences', 85],
+    ['life-sciences', 80], ['accounting', 75], ['geography', 70],
+    ['life-orientation', 100],
+  ])
+  const uctMissingEnglishMatch = evaluateCourse(uctCivil, uct, uctWithoutEnglish)
+  assert.ok(uctMissingEnglishMatch.gaps.some((gap) => gap.includes('UCT requires English in the six-subject calculation')),
+    'A complete-looking six-subject total without English must still be marked incomplete at UCT')
+
+  const uctHealthMatch = evaluateCourse(uctMBChB, uct, uctHighMarks)
+  assert.equal(uctHealthMatch.status, 'review',
+    'UCT Health Sciences cannot be reported as a full FPS/eligibility decision without the NBT components')
+  assert.equal(uctHealthMatch.aps.total, 490,
+    'UCT MBChB subject APS should include English, Mathematics, Physical Sciences and the next three best subjects')
+  assert.equal(uctHealthMatch.aps.counted.length, 6,
+    'UCT MBChB subject APS must use exactly six school subjects; NBT scores are separate')
+  assert.ok(uctHealthMatch.course.admissionReview?.includes('three NBT scores'),
+    'UCT MBChB result must explain why the full Health Sciences FPS is not calculated')
+
+  const uctAllRouteMatches = uctCourses.map((course) => evaluateCourse(course, uct, uctHighMarks))
+  assert.equal(uctAllRouteMatches.length, 28, 'All 28 UCT routes must be evaluated')
+  assert.ok(uctAllRouteMatches.every((match) => match.status === 'review'),
+    'No UCT course may be reported as confirmed qualify/close/miss without the non-APS faculty selection inputs')
+  const uctBMusMatch = uctAllRouteMatches.find((match) => match.course.id === 'uct-bachelor-of-music')
+  assert.ok(uctBMusMatch?.gaps.some((gap) => gap.includes('NSC Music') && gap.includes('60%')),
+    'BMus must flag a missing NSC Music mark rather than implying the subject requirement is met')
+  assert.ok(uctBMusMatch?.course.note?.includes('Practical Grade VII'),
+    'BMus must preserve the separately published external music practical-grade requirement')
+  const uctLawMatch = uctAllRouteMatches.find((match) => match.course.id === 'uct-undergraduate-llb')
+  assert.equal(uctLawMatch?.requiredAps, 500, 'LLB review should display the Band A FPS 500 threshold')
+  assert.ok(uctLawMatch?.course.note?.includes('NBT Academic Literacy Proficient'),
+    'LLB selection warning must retain its NBT Academic Literacy requirement')
+
+
+  // Safety invariant: institutions with unresolved official APS methods must never
+  // turn high learner marks into a provisional score or eligibility outcome.
+  const expectedPendingUniversityIds = ['dut', 'mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
+  const pendingUniversities = Object.values(UNIVERSITY_MAP).filter((university) => university.method === 'pending')
+  assert.deepEqual(
+    pendingUniversities.map((university) => university.id).sort(),
+    expectedPendingUniversityIds,
+    'All seven institutions with unresolved official methods must remain explicitly pending',
+  )
+  const highMarksPendingProfile = profile([
+    ['english-fal', 96], ['sepedi-hl', 96], ['maths', 96], ['maths-lit', 96],
+    ['tech-maths', 96], ['physical-sciences', 96], ['life-sciences', 96],
+    ['agricultural-sciences', 96], ['accounting', 96], ['geography', 96],
+    ['business-studies', 96], ['economics', 96], ['it', 96], ['life-orientation', 96],
+  ])
+  for (const university of pendingUniversities) {
+    const pendingScore = computeAps(university, highMarksPendingProfile)
+    assert.equal(pendingScore.total, 0, `${university.short} must not calculate a score while its method is pending`)
+    assert.equal(pendingScore.max, 0, `${university.short} must not advertise a provisional score maximum`)
+    assert.equal(pendingScore.counted.length, 0, `${university.short} must not silently count learner subjects`)
+    assert.ok(pendingScore.notes.some((note) => note.includes('has not yet been verified')),
+      `${university.short} must explain why its score is unavailable`)
+
+    const emptyPendingScore = computeAps(university, profile([]))
+    assert.equal(emptyPendingScore.total, 0, `${university.short} must not calculate an empty-profile score`)
+    assert.equal(emptyPendingScore.max, 0, `${university.short} must not advertise a maximum for an empty pending profile`)
+    assert.ok(emptyPendingScore.notes.some((note) => note.includes('has not yet been verified')),
+      `${university.short} must explain the pending method even before marks are entered`)
+    assert.ok(!emptyPendingScore.notes.some((note) => note.includes('Add your subject marks to see a score')),
+      `${university.short} must not imply that entering marks will enable an unverified APS method`)
+
+    const pendingCourses = COURSES.filter((course) => course.uni === university.id)
+    assert.ok(pendingCourses.every((course) => {
+      const match = evaluateCourse(course, university, highMarksPendingProfile)
+      return match.status === 'review' &&
+        match.aps.total === 0 &&
+        match.apsShort === 0 &&
+        match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated'))
+    }), `${university.short} programme leads must remain review-only even with high marks`)
+  }
+
+
+  // SPU's eight added catalogue entries are strictly historical 2026 references.
+  // The institution-wide score remains disabled until SPU publishes a complete
+  // current formula, and the pending-method guard must keep every route unscored.
+  const spu = UNIVERSITY_MAP.spu
+  const spuCourses = COURSES.filter((course) => course.uni === 'spu')
+  assert.equal(spu.method, 'pending', 'SPU must remain pending until its full scoring method is verified')
+  assert.equal(spu.max, 0, 'SPU must not advertise a provisional APS maximum')
+  assert.ok(spu.methodNote.includes('third-party host') && spu.methodNote.includes('2026'),
+    'SPU note must distinguish the unverified third-party 2027 prospectus copy from official 2026 evidence')
+  assert.deepEqual(
+    spuCourses.map((course) => course.id).sort(),
+    [
+      'spu-bachelor-of-arts-2026',
+      'spu-bcom-accounting-2026',
+      'spu-bcom-economics-2026',
+      'spu-bed-foundation-phase-2026',
+      'spu-bed-intermediate-edu723-2026',
+      'spu-bed-intermediate-edu724-2026',
+      'spu-diploma-agriculture-2026',
+      'spu-diploma-ict-applications-development-2026',
+    ].sort(),
+    'SPU catalogue should contain only the eight deliberately transcribed 2026 routes',
+  )
+  assert.ok(spuCourses.every((course) =>
+    course.sourceYear === 2026 &&
+    course.minAps > 0 &&
+    course.programmeSourceUrl?.startsWith('https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=') &&
+    course.admissionReview?.includes('Historical 2026 prospectus evidence only') &&
+    course.admissionReview?.includes('no learner APS'),
+  ), 'Every SPU row must preserve the 2026 source, direct official PDF page, published threshold and historical-only warning')
+  assert.deepEqual(
+    Object.fromEntries(spuCourses.map((course) => [course.id, course.minAps])),
+    {
+      'spu-bachelor-of-arts-2026': 30,
+      'spu-bcom-accounting-2026': 30,
+      'spu-bcom-economics-2026': 30,
+      'spu-bed-foundation-phase-2026': 30,
+      'spu-bed-intermediate-edu723-2026': 30,
+      'spu-bed-intermediate-edu724-2026': 30,
+      'spu-diploma-ict-applications-development-2026': 25,
+      'spu-diploma-agriculture-2026': 25,
+    },
+    'SPU historic minimums must match the 2026 prospectus routes',
+  )
+  const spuBaMathsRoute = spuCourses.find((course) => course.id === 'spu-bachelor-of-arts-2026')
+    ?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))
+  assert.deepEqual(spuBaMathsRoute?.minimumBySubject, { maths: 30, 'maths-lit': 40 },
+    'SPU BA must preserve the distinct Mathematics Level 2 and Mathematical Literacy Level 3 thresholds')
+  const spuIctMathsRoute = spuCourses.find((course) => course.id === 'spu-diploma-ict-applications-development-2026')
+    ?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))
+  assert.deepEqual(spuIctMathsRoute?.minimumBySubject, { maths: 40, 'maths-lit': 60 },
+    'SPU ICT diploma must preserve Mathematics Level 3 vs Mathematical Literacy Level 5')
+  const spuMatches = matchesForUniversity(spu, highMarksPendingProfile)
+  assert.equal(spuMatches.length, 8, 'All eight historical SPU routes must appear in learner results')
+  assert.ok(spuMatches.every((match) =>
+    match.status === 'review' &&
+    match.aps.total === 0 &&
+    match.aps.max === 0 &&
+    match.aps.counted.length === 0 &&
+    match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'Even uniformly high marks must not create an SPU score, points deficit or eligibility outcome')
+
+  assert.equal(band8(100), 8, 'WSU/UKZN top band should award 8 points')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
+    [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
+    'UMP uses the standard seven-point achievement scale')
+  assert.equal(band8(30), 2, '30% should enter the 30–39 band')
+  assert.equal(band8(0), 1, '0% should enter the 0–29 band')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(bandCut),
+    [0,0,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
+    'CUT maps the published 30–100% bands correctly and provisionally assigns zero below the lowest published band')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,99,100].map(bandUl),
+    [1,1,2,2,3,3,4,4,5,5,6,6,7,7,7],
+    'UL uses the published 2027 NSC achievement-level bands; 100 is provisionally held at the top score pending clarification')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(band8),
+    [1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
+    'WSU assigns 30% to Level 2 (2 points) despite the printed overlap between 00–30 and 30–39; confirm the edge with WSU')
+
+  const wsuProfile = profile([
+    ['english-hl', 80],
+    ['sepedi-fal', 70],
+    ['maths', 95],
+    ['physical-sciences', 45],
+    ['life-sciences', 75],
+    ['accounting', 65],
+    ['geography', 60],
+    ['life-orientation', 99],
+  ])
+  const wsuAps = computeAps(UNIVERSITY_MAP.wsu, wsuProfile, [['physical-sciences']])
+  assert.equal(wsuAps.total, 35, 'WSU should count English, the opposite-level language and four other subjects')
+  assert.equal(wsuAps.max, 48, 'WSU six-subject maximum should be 48')
+  assert.ok(wsuAps.counted.some((item) => item.subject === 'physical-sciences'), 'A course-required subject must be forced into WSU Category 2')
+  assert.ok(!wsuAps.counted.some((item) => item.subject === 'life-orientation'), 'WSU general APS must exclude Life Orientation')
+
+  const wsuBoundaryAps = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['english-hl', 30], ['sepedi-fal', 60], ['maths', 70],
+    ['physical-sciences', 65], ['life-sciences', 55], ['geography', 50],
+  ]))
+  assert.ok(wsuBoundaryAps.counted.some((item) => item.subject === 'english-hl' && item.points === 2),
+    'WSU currently interprets a 30% counted mark using the Level 2 row')
+  assert.ok(wsuBoundaryAps.reviewNotes?.some((note) => note.includes('overlaps the Level 1 and Level 2 bands at exactly 30%')),
+    'A WSU APS containing an exactly 30% counted mark must be flagged for confirmation')
+  const wsuBoundaryCourse = {
+    id: 'test-wsu-boundary-review',
+    uni: 'wsu',
+    name: 'WSU boundary review test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+  }
+  const wsuBoundaryMatch = evaluateCourse(wsuBoundaryCourse, UNIVERSITY_MAP.wsu, profile([
+    ['english-hl', 30], ['sepedi-fal', 60], ['maths', 70],
+    ['physical-sciences', 65], ['life-sciences', 55], ['geography', 50],
+  ]))
+  assert.equal(wsuBoundaryMatch.status, 'review',
+    'A WSU match must not be labelled as a definite match when its APS depends on the unresolved 30% band')
+  assert.ok(wsuBoundaryMatch.aps.reviewNotes?.length,
+    'The WSU course result must retain the 30% boundary explanation')
+
+  const wsuLanguageProfile = profile([
+    ['english-fal', 80],
+    ['sepedi-hl', 90],
+    ['setswana-fal', 95],
+    ['tshivenda-hl', 75],
+    ['maths', 95],
+    ['physical-sciences', 45],
+    ['life-sciences', 75],
+    ['accounting', 65],
+    ['geography', 60],
+    ['life-orientation', 99],
+  ])
+  const wsuLanguageAps = computeAps(UNIVERSITY_MAP.wsu, wsuLanguageProfile, [['physical-sciences']])
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'english-fal')?.category, 'category1',
+    'WSU Category 1 must include English when it is First Additional Language')
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'sepedi-hl')?.category, 'category1',
+    'WSU Category 1 must pair English FAL with another Home Language')
+  assert.equal(wsuLanguageAps.counted.find((item) => item.subject === 'setswana-fal')?.category, 'category2',
+    'A second First Additional Language belongs in Category 2, not in place of English')
+
+  const wsuIctCourse = {
+    id: 'test-wsu-ict-route',
+    uni: 'wsu',
+    name: 'Test WSU ICT diploma',
+    faculty: 'Test',
+    minAps: 22,
+    minApsBySubject: { maths: 22, 'maths-lit': 24 },
+    requirements: [
+      { anyOf: ['english-hl', 'english-fal'], min: 50, label: 'English' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 40,
+        label: 'Mathematics 40% or Mathematical Literacy 60%',
+        minimumBySubject: { maths: 40, 'maths-lit': 60 },
+      },
+    ],
+    careers: [],
+    nscEndorsement: 'diploma',
+  }
+  const wsuMathsRoute = profile([
+    ['english-hl', 75], ['sepedi-fal', 70], ['maths', 40],
+    ['physical-sciences', 65], ['life-sciences', 60], ['accounting', 55],
+  ])
+  const wsuMathsMatch = evaluateCourse(wsuIctCourse, UNIVERSITY_MAP.wsu, wsuMathsRoute)
+  assert.equal(wsuMathsMatch.requiredAps, 22, 'WSU ICT APS should be 22 when the Mathematics route is used')
+
+  const wsuMathLitRoute = profile([
+    ['english-hl', 75], ['sepedi-fal', 70], ['maths-lit', 60],
+    ['physical-sciences', 65], ['life-sciences', 60], ['accounting', 55],
+  ])
+  const wsuMathLitMatch = evaluateCourse(wsuIctCourse, UNIVERSITY_MAP.wsu, wsuMathLitRoute)
+  assert.equal(wsuMathLitMatch.requiredAps, 24, 'WSU ICT APS should be 24 when the Mathematical Literacy route is used')
+
+  const wsuFoundationCourse = {
+    id: 'test-wsu-foundation-phase',
+    uni: 'wsu',
+    name: 'Test WSU Foundation Phase BEd',
+    faculty: 'Education',
+    minAps: 24,
+    nscEndorsement: 'bachelor',
+    apsBonusSubjects: ['life-orientation'],
+    requirements: [
+      { anyOf: ['english-fal'], min: 50, label: 'English First Additional Language' },
+      { anyOf: ['isixhosa-hl'], min: 50, label: 'isiXhosa Home Language' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 30,
+        label: 'Mathematics 30% or Mathematical Literacy 50%',
+        minimumBySubject: { maths: 30, 'maths-lit': 50 },
+      },
+      {
+        anyOf: ['accounting', 'geography', 'life-sciences', 'business-studies', 'physical-sciences'],
+        min: 0,
+        minSubjects: 2,
+        minTotalPoints: 8,
+        label: 'Other two subjects totalling at least 8 WSU APS points',
+      },
+      { anyOf: ['life-orientation'], min: 60, label: 'Life Orientation Category 3' },
+    ],
+    careers: [],
+  }
+  const foundationProfile = profile([
+    ['english-fal', 65],
+    ['isixhosa-hl', 62],
+    ['maths', 35],
+    ['accounting', 60],
+    ['geography', 60],
+    ['life-sciences', 55],
+    ['physical-sciences', 55],
+    ['life-orientation', 70],
+  ])
+  const foundationMatch = evaluateCourse(wsuFoundationCourse, UNIVERSITY_MAP.wsu, foundationProfile)
+  assert.equal(foundationMatch.status, 'qualify', 'WSU Foundation Phase should qualify when its subject, APS and Category 3 rules are met')
+  assert.equal(foundationMatch.aps.max, 56, 'WSU Category 3 should extend the course-specific maximum by 8 points')
+  assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.category, 'category3',
+    'Life Orientation must be counted separately as WSU Category 3 for this programme')
+  assert.equal(foundationMatch.aps.counted.find((item) => item.subject === 'life-orientation')?.points, 6,
+    'Life Orientation at 70% should contribute 6 APS points under the WSU conversion table')
+  const foundationCategoryTwo = foundationMatch.aps.counted.filter((item) => item.category === 'category2').map((item) => item.subject)
+  assert.equal(foundationCategoryTwo.length, 4, 'WSU Foundation Phase must still fill all four Category 2 slots')
+  assert.ok(foundationCategoryTwo.includes('maths'), 'The programme-required Mathematics subject must be included in Category 2')
+  assert.ok(foundationCategoryTwo.includes('accounting') && foundationCategoryTwo.includes('geography'),
+    'The two additional subjects used for the combined APS minimum must be separate Category 2 subjects')
+  assert.ok(!foundationCategoryTwo.includes('english-fal') && !foundationCategoryTwo.includes('isixhosa-hl'),
+    'Category 1 language subjects must not be double-counted as the two additional subjects')
+
+
+  const lowAdditionalSubjects = profile([
+    ['english-fal', 65],
+    ['isixhosa-hl', 62],
+    ['maths', 35],
+    ['accounting', 40],
+    ['geography', 40],
+    ['physical-sciences', 40],
+    ['life-orientation', 70],
+  ])
+  const foundationGroupFailure = evaluateCourse(
+    { ...wsuFoundationCourse, nscEndorsement: undefined },
+    UNIVERSITY_MAP.wsu,
+    lowAdditionalSubjects,
+  )
+  assert.equal(foundationGroupFailure.status, 'miss', 'Two additional subjects with only 6 combined WSU points must not qualify')
+  assert.ok(foundationGroupFailure.gaps.some((gap) => gap.includes('6 WSU APS points') && gap.includes('8 are required')),
+    'Bokamoso should explain when the WSU two-subject combined APS points requirement is missed')
+
+  const wsuCourse = {
+    id: 'test-wsu-degree',
+    uni: 'wsu',
+    name: 'Test WSU degree',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+    nscEndorsement: 'bachelor',
+  }
+
+  assert.ok(COURSES.filter((course) => course.uni === 'wsu' || course.uni === 'univen').every((course) => course.sourceYear === 2027),
+    'Every WSU and UNIVEN programme record must carry the 2027 prospectus year')
+  const wsuWithoutEnglish = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['sepedi-hl',90],['setswana-fal',80],['maths',70],['physical-sciences',60],
+    ['life-sciences',50],['accounting',40],['geography',30],['life-orientation',99],
+  ]))
+  assert.equal(wsuWithoutEnglish.counted.filter((item) => item.category === 'category1').length, 0,
+    'WSU must not allocate Category 1 to non-English languages when English is missing')
+  assert.equal(wsuWithoutEnglish.counted.filter((item) => item.category === 'category2').length, 4,
+    'Without English, WSU must leave Category 1 incomplete and count only four Category 2 subjects')
+  assert.ok(wsuWithoutEnglish.notes.some((note) => note.includes('English as one of the two counted language subjects')),
+    'WSU should explain the missing English Category 1 subject')
+
+  const wsuCivil = COURSES.find((course) => course.id === 'wsu-diploma-civil-engineering')
+  const wsuMechanical = COURSES.find((course) => course.id === 'wsu-diploma-mechanical-engineering')
+  const univenBsc = COURSES.find((course) => course.id === 'univen-bsc-computer-science')
+  const univenNutrition = COURSES.find((course) => course.id === 'univen-bsc-nutrition')
+  assert.ok(wsuCivil && wsuMechanical && univenBsc && univenNutrition, 'Audited WSU and UNIVEN programmes must exist')
+  const techOnly = profile([
+    ['english-hl',70],['sepedi-fal',60],['maths',70],['tech-sciences',70],
+    ['life-sciences',60],['accounting',60],['geography',60],['economics',60],
+  ])
+  assert.equal(evaluateCourse(wsuCivil,UNIVERSITY_MAP.wsu,techOnly).status,'miss',
+    'WSU Civil Engineering requires Physical Sciences, not Technical Sciences')
+  assert.equal(evaluateCourse(wsuMechanical,UNIVERSITY_MAP.wsu,techOnly).status,'qualify',
+    'WSU Mechanical Engineering retains its published Technical Sciences alternative')
+  const univenTechnicalMatch = evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,techOnly)
+  assert.equal(univenTechnicalMatch.status,'review',
+    'UNIVEN BSc Computer Science must be shown for institutional review because the official page lists a faculty-approved alternative')
+  assert.ok(univenTechnicalMatch.gaps.some((gap) => gap.includes('Physical Sciences:')),
+    'Technical Sciences must not silently satisfy the published Physical Sciences baseline')
+  const agriculturalScienceSubstitution = profile([
+    ['english-hl',70],['sepedi-fal',60],['maths',70],['physical-sciences',70],
+    ['agricultural-sciences',60],['accounting',60],['geography',60],['economics',60],
+  ])
+  const univenAgriculturalMatch = evaluateCourse(univenBsc,UNIVERSITY_MAP.univen,agriculturalScienceSubstitution)
+  assert.equal(univenAgriculturalMatch.status,'review',
+    'UNIVEN BSc Science routes with a faculty-approved subject exception must remain under institutional review')
+  assert.ok(univenAgriculturalMatch.gaps.some((gap) => gap.includes('Life Sciences:')),
+    'Agricultural Sciences must not silently replace the published Life Sciences baseline')
+  const agriAlt=profile([
+    ['english-hl',70],['sepedi-fal',60],['maths',70],['agricultural-sciences',60],
+    ['life-sciences',60],['accounting',60],['geography',60],['economics',60],
+  ])
+  assert.equal(evaluateCourse(univenNutrition,UNIVERSITY_MAP.univen,agriAlt).status,'qualify',
+    'UNIVEN Nutrition retains Agricultural Sciences as the published alternative to Physical Sciences')
+
+  const englishOnlyLanguageCategories = profile([
+    ['english-hl', 70],
+    ['english-fal', 65],
+    ['maths', 60],
+    ['physical-sciences', 60],
+    ['life-sciences', 60],
+    ['accounting', 60],
+    ['geography', 60],
+    ['life-orientation', 70],
+  ])
+  const missingWsuSecondLanguage = evaluateCourse(wsuCourse, UNIVERSITY_MAP.wsu, englishOnlyLanguageCategories)
+  assert.equal(missingWsuSecondLanguage.status, 'miss', 'Two English levels must not substitute for English plus a different language')
+  assert.ok(missingWsuSecondLanguage.gaps.some((gap) => gap.includes('one other language subject')),
+    'WSU should explain that a second, different language is required')
+
+  const duplicateSubjectProfile = profile([
+    ['english-hl', 70],
+    ['sepedi-fal', 65],
+    ['maths', 70],
+    ['business-studies', 60],
+    ['life-sciences', 60],
+    ['geography', 60],
+  ])
+  const noDoubleCountCourse = {
+    id: 'test-no-double-count',
+    uni: 'wsu',
+    name: 'Subject distinctness test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [
+      { anyOf: ['maths'], min: 50, label: 'First Mathematics requirement' },
+      { anyOf: ['maths', 'physical-sciences'], min: 50, distinctFromPrevious: true, label: 'A separate Mathematics or Physical Sciences subject' },
+    ],
+    careers: [],
+  }
+  const noDoubleCountMatch = evaluateCourse(noDoubleCountCourse, UNIVERSITY_MAP.wsu, duplicateSubjectProfile)
+  assert.equal(noDoubleCountMatch.status, 'miss', 'A single Mathematics mark must not satisfy two separate subject requirements')
+  assert.ok(noDoubleCountMatch.gaps.some((gap) => gap.includes('A separate Mathematics or Physical Sciences subject: subject not entered')),
+    'The second requirement should ask for a different subject instead of reusing Mathematics')
+
+  const univenProfile = profile([
+    ['english-hl', 100],
+    ['sepedi-fal', 90],
+    ['maths', 80],
+    ['physical-sciences', 70],
+    ['life-sciences', 60],
+    ['accounting', 50],
+    ['geography', 35],
+    ['life-orientation', 99],
+  ])
+  const univenAps = computeAps(UNIVERSITY_MAP.univen, univenProfile)
+  assert.equal(univenAps.total, 45, 'UNIVEN should divide each included mark by 10 and ignore a selected mark below 40%')
+  assert.equal(univenAps.max, 70, 'UNIVEN seven-subject maximum should be 70')
+  assert.ok(univenAps.excluded.some((item) => item.subject === 'geography' && item.mark === 35), 'UNIVEN must explain why a selected sub-40 mark is not scored')
+  const univenBoundaries = computeAps(UNIVERSITY_MAP.univen, profile([
+    ['english-hl',100],['sepedi-fal',89],['maths',79],['physical-sciences',69],
+    ['life-sciences',59],['accounting',49],['geography',39],['life-orientation',99],
+  ]))
+  assert.deepEqual(univenBoundaries.counted.map((item) => item.points),[10,8.9,7.9,6.9,5.9,4.9],
+    'UNIVEN 2027 must score each included percentage continuously as percentage divided by ten')
+  assert.ok(univenBoundaries.excluded.some((item) => item.subject === 'geography' && item.mark === 39),
+    'UNIVEN must exclude selected marks below 40% from APS points')
+
+  const univenFortyPercentBoundary = computeAps(UNIVERSITY_MAP.univen, profile([
+    ['maths', 60], ['physical-sciences', 55], ['life-sciences', 50],
+    ['accounting', 49], ['geography', 48], ['english-hl', 40],
+    ['sepedi-fal', 39], ['life-orientation', 100],
+  ]))
+  assert.equal(univenFortyPercentBoundary.counted.find((item) => item.subject === 'english-hl')?.points, 4,
+    'UNIVEN must award 4.0 APS points at exactly 40%')
+  assert.ok(univenFortyPercentBoundary.excluded.some((item) => item.subject === 'sepedi-fal' && item.mark === 39),
+    'UNIVEN must award no APS points at 39%, immediately below the 40% threshold')
+
+  const univenBestSeven = computeAps(UNIVERSITY_MAP.univen, profile([
+    ['maths', 90], ['physical-sciences', 80], ['life-sciences', 70],
+    ['accounting', 60], ['geography', 50], ['english-hl', 40],
+    ['sepedi-fal', 39], ['business-studies', 35], ['life-orientation', 100],
+  ]))
+  assert.equal(univenBestSeven.counted.length, 6,
+    'UNIVEN must select only the seven highest non-LO subjects, then exclude a selected subject below 40% from scoring')
+  assert.ok(univenBestSeven.excluded.some((item) => item.subject === 'sepedi-fal' && item.mark === 39 && item.reason.includes('below 40%')),
+    'A below-40 subject inside the best seven must remain selected but contribute zero')
+  assert.ok(univenBestSeven.excluded.some((item) => item.subject === 'business-studies' && item.mark === 35 && item.reason.includes('Outside the best seven')),
+    'An eighth academic subject must not displace a higher selected subject')
+
+  const reviewProfile = profile([
+    ['english-hl', 70], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['accounting', 55], ['business-studies', 55],
+    ['economics', 55], ['it', 55], ['geography', 50],
+  ])
+  const reviewedUnivenHrm = COURSES.find((course) => course.id === 'univen-bcom-human-resource-management')
+  assert.ok(reviewedUnivenHrm?.admissionReview && reviewedUnivenHrm.programmeSourceUrl,
+    'UNIVEN HRM source conflict must have a review explanation and official programme link')
+  assert.deepEqual(reviewedUnivenHrm.requirements[1].anyOf,
+    ['accounting', 'business-studies', 'economics', 'it', 'maths'],
+    'Retain the 2027 prospectus HRM subject basket until UNIVEN resolves the current-page conflict')
+  const hrmReview = evaluateCourse(reviewedUnivenHrm, UNIVERSITY_MAP.univen, reviewProfile)
+  assert.equal(hrmReview.status, 'review', 'An official-source conflict must never appear as a confirmed HRM match')
+  assert.equal(hrmReview.apsShort, 0, 'The review test profile meets the prospectus APS threshold')
+  assert.equal(hrmReview.gaps.length, 0, 'The review test profile meets the encoded 2027 HRM subject and endorsement minima')
+
+  const reviewedScienceProgrammes = [
+    ['univen-bsc-computer-science', 'MNBBSP'],
+    ['univen-bsc-botany-zoology', 'MNBBSO'],
+    ['univen-bsc-mathematics-physics', 'MNBBSH'],
+  ]
+  for (const [id, programmeCode] of reviewedScienceProgrammes) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course?.admissionReview && course.programmeSourceUrl,
+      id + ' must disclose the official faculty-approved alternative and link its programme page')
+    assert.equal(course.programmeCode, programmeCode, id + ' should carry the published qualification code')
+    const match = evaluateCourse(course, UNIVERSITY_MAP.univen, reviewProfile)
+    assert.equal(match.status, 'review', id + ' must not be shown as a confirmed match while faculty-approved alternatives are unspecified')
+    assert.equal(match.apsShort, 0, id + ' test profile meets the published APS threshold')
+    assert.equal(match.gaps.length, 0, id + ' test profile meets the published subject baseline')
+  }
+
+  const passingWsuProfile = profile([
+    ['english-hl', 60],
+    ['sepedi-fal', 55],
+    ['maths', 70],
+    ['physical-sciences', 60],
+    ['life-sciences', 55],
+    ['accounting', 50],
+  ])
+  assert.equal(evaluateCourse(wsuCourse, UNIVERSITY_MAP.wsu, passingWsuProfile).status, 'qualify',
+    'A complete WSU profile meeting the four-subject bachelor endorsement should pass this test case')
+  const wsuDiploma = {...wsuCourse,nscEndorsement:'diploma'}
+  const belowEnglish = evaluateCourse(wsuDiploma,UNIVERSITY_MAP.wsu,profile([
+    ['english-hl',29],['sepedi-fal',40],['maths',40],['physical-sciences',40],['life-sciences',40],['accounting',40],
+  ]))
+  assert.equal(belowEnglish.status,'miss','WSU diploma entry must separately enforce the 30% English minimum')
+  assert.ok(belowEnglish.gaps.some((gap) => gap.includes('at least 30% in English')),
+    'WSU should explain when the general English minimum is not met')
+
+  const passingUnivenCourse = {
+    id: 'test-univen-degree',
+    uni: 'univen',
+    name: 'Test UNIVEN degree',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+    nscEndorsement: 'bachelor',
+  }
+  assert.equal(evaluateCourse(passingUnivenCourse, UNIVERSITY_MAP.univen, univenProfile).status, 'qualify',
+    'A full UNIVEN profile with four 50% subjects should not be marked incomplete just because a seventh mark is below 40%')
+
+  const failingUnivenProfile = profile([
+    ['english-hl', 60],
+    ['sepedi-fal', 49],
+    ['maths', 50],
+    ['physical-sciences', 49],
+    ['life-sciences', 45],
+    ['accounting', 40],
+    ['geography', 40],
+  ])
+  const failingUnivenMatch = evaluateCourse(passingUnivenCourse, UNIVERSITY_MAP.univen, failingUnivenProfile)
+  assert.equal(failingUnivenMatch.status, 'miss', 'UNIVEN bachelor matching must enforce four subjects at 50% or higher')
+  assert.ok(failingUnivenMatch.gaps.some((gap) => gap.includes('four recognised 20-credit NSC subjects')),
+    'The UNIVEN bachelor endorsement gap should be displayed')
+  const lowApsUniven = evaluateCourse({...passingUnivenCourse,minAps:26},UNIVERSITY_MAP.univen,profile([
+    ['english-hl',50],['sepedi-fal',50],['maths',50],['physical-sciences',50],
+    ['life-sciences',39],['accounting',39],['geography',39],
+  ]))
+  assert.equal(lowApsUniven.status,'miss','UNIVEN general degree admission must enforce the 26-point minimum APS')
+  assert.ok(lowApsUniven.gaps.some((gap) => gap.includes('UNIVEN APS 20 vs 26 needed')),
+    'UNIVEN should explain when the general 26-point APS minimum is not met')
+
+  const invalidMarkProfile = profile([
+    ['english-hl', 80],
+    ['sepedi-fal', 70],
+    ['maths', 120],
+    ['physical-sciences', 75],
+    ['life-sciences', 70],
+    ['accounting', 65],
+    ['geography', 60],
+    ['economics', 55],
+    ['life-orientation', 99],
+  ])
+  const mathsRequiredCourse = {
+    id: 'test-invalid-mark',
+    uni: 'wsu',
+    name: 'Mathematics-required test course',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [{ anyOf: ['maths'], min: 50, label: 'Mathematics' }],
+    careers: [],
+    nscEndorsement: 'bachelor',
+  }
+  assert.equal(evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wsu, invalidMarkProfile).status, 'review',
+    'An out-of-range mark must pause course matching rather than produce an eligibility result')
+  assert.ok(getProfileInputIssue(invalidMarkProfile)?.includes('Mathematics must be entered as a percentage from 0 to 100'),
+    'Out-of-range marks must produce a clear correction instruction')
+  const invalidWitsAps = computeAps(UNIVERSITY_MAP.wits, invalidMarkProfile)
+  assert.equal(invalidWitsAps.total, 0, 'An invalid profile must not produce a partial Wits score')
+  assert.equal(invalidWitsAps.max, 0, 'An invalid profile must not display a score maximum')
+  const activeUniversities = Object.values(UNIVERSITY_MAP).filter((university) => university.method !== 'pending')
+  for (const university of activeUniversities) {
+    const invalidAps = computeAps(university, invalidMarkProfile)
+    assert.equal(invalidAps.total, 0, `${university.short} must not produce a partial score from an invalid mark profile`)
+    assert.equal(invalidAps.max, 0, `${university.short} must hide its score maximum until the profile is corrected`)
+    const invalidMatches = matchesForUniversity(university, invalidMarkProfile)
+    assert.ok(invalidMatches.every((match) =>
+      match.status === 'review' &&
+      match.aps.total === 0 &&
+      match.apsShort === 0 &&
+      match.gaps.some((gap) => gap.includes('must be entered as a percentage from 0 to 100')),
+    ), `${university.short} must pause all course eligibility outcomes while a mark is out of range`)
+  }
+  const invalidMarksChat = getReply('What do I qualify for?', {
+    profile: invalidMarkProfile,
+    selectedUnis: [UNIVERSITY_MAP.wits],
+  })
+  assert.ok(invalidMarksChat.text.includes('can’t safely interpret your APS') &&
+    invalidMarksChat.text.includes('0 to 100'),
+  'The Guide must pause mark-based advice and tell learners to correct invalid marks')
+  const invalidMarksImprovementChat = getReply('How do I improve my Wits APS?', {
+    profile: invalidMarkProfile,
+    selectedUnis: [UNIVERSITY_MAP.wits],
+  })
+  assert.ok(invalidMarksImprovementChat.text.includes('Correct that entry first'),
+    'The Guide must not give subject-improvement recommendations from an invalid profile')
+  const invalidMarksTvetChat = getReply('Tell me about TVET colleges', {
+    profile: invalidMarkProfile,
+    selectedUnis: [UNIVERSITY_MAP.wits],
+  })
+  assert.ok(invalidMarksTvetChat.text.includes('TVET is a practical post-school route'),
+    'Non-APS TVET guidance must remain available when APS inputs need correction')
+
+  const duplicateMarkProfile = profile([
+    ['english-hl', 80], ['sepedi-fal', 70], ['maths', 80], ['maths', 60],
+    ['physical-sciences', 70], ['life-sciences', 65], ['accounting', 60],
+    ['geography', 55], ['life-orientation', 70],
+  ])
+  assert.ok(getProfileInputIssue(duplicateMarkProfile)?.includes('Mathematics appears more than once'),
+    'Repeated subject rows must be identified before calculating an APS')
+  const duplicateWitsAps = computeAps(UNIVERSITY_MAP.wits, duplicateMarkProfile)
+  assert.equal(duplicateWitsAps.total, 0, 'Duplicate subjects must not inflate the Wits seven-subject APS')
+  assert.equal(duplicateWitsAps.max, 0, 'Duplicate subjects must pause the advertised Wits APS maximum')
+  for (const universityId of ['uwc', 'maties', 'standard7', 'standard8']) {
+    const university = universityId === 'standard7'
+      ? UNIVERSITY_MAP.up
+      : universityId === 'standard8'
+        ? UNIVERSITY_MAP.ukzn
+        : UNIVERSITY_MAP[universityId]
+    const duplicateAps = computeAps(university, duplicateMarkProfile)
+    assert.equal(duplicateAps.total, 0, `Duplicate subjects must block the ${university.short} APS`)
+    assert.equal(duplicateAps.max, 0, `Duplicate subjects must hide the ${university.short} score maximum`)
+  }
+  const duplicateMatch = evaluateCourse(mathsRequiredCourse, UNIVERSITY_MAP.wits, duplicateMarkProfile)
+  assert.equal(duplicateMatch.status, 'review', 'Duplicate subjects must block a course eligibility outcome')
+  assert.equal(duplicateMatch.aps.total, 0, 'Duplicate-subject course matching must not retain an inflated APS')
+  assert.ok(duplicateMatch.gaps.some((gap) => gap.includes('Mathematics appears more than once')),
+    'Course results must tell learners which duplicated subject to correct')
+
+  assert.equal(getProfileInputIssue(profile([['english-hl', 0], ['maths', 0]])), null,
+    'A genuine 0% is a valid mark and must not be mistaken for an empty or invalid field')
+  const unknownSubjectProfile = profile([
+    ['english-hl', 80], ['sepedi-fal', 70], ['invented-subject', 90],
+  ])
+  assert.ok(getProfileInputIssue(unknownSubjectProfile)?.includes('not a recognised Bokamoso subject'),
+    'An unrecognised subject key must be corrected instead of being counted as an eligible school subject')
+  const unknownSubjectAps = computeAps(UNIVERSITY_MAP.uj, unknownSubjectProfile)
+  assert.equal(unknownSubjectAps.total, 0,
+    'An unrecognised subject must not contribute points to a standard university APS')
+  assert.equal(unknownSubjectAps.max, 0,
+    'An unrecognised subject must pause the standard university APS maximum')
+  const unlistedAdvancedProgrammeProfile = profile([
+    ['english-hl', 80], ['maths', 70], ['ap-unlisted', 95],
+  ])
+  assert.ok(getProfileInputIssue(unlistedAdvancedProgrammeProfile)?.includes('not a recognised Bokamoso subject'),
+    'Only explicitly supported Advanced Programme subject keys may be accepted as excluded profile entries')
+
+  const ulProfile = profile([
+    ['english-hl', 70], ['maths', 80], ['physical-sciences', 70],
+    ['life-sciences', 65], ['accounting', 60], ['geography', 55],
+    ['sepedi-fal', 50], ['life-orientation', 50],
+  ])
+  const ulUniversity = UNIVERSITY_MAP.ul
+  const ulPhysicalSciences = COURSES.find((course) => course.id === 'ul-bsc-physical-sciences')
+  const ulMedicine = COURSES.find((course) => course.id === 'ul-mbchb')
+  assert.ok(ulPhysicalSciences && ulMedicine, 'UL 2027 science and medicine programme records must exist')
+  const ulAps = computeAps(ulUniversity, ulProfile, [['english-hl'], ['maths'], ['physical-sciences']])
+  assert.equal(ulAps.counted.length, 6, 'UL must count six recognised subjects')
+  assert.equal(ulAps.counted.some((item) => item.subject === 'life-orientation'), false, 'UL must exclude Life Orientation from APS')
+  assert.ok(ulAps.counted.some((item) => item.subject === 'physical-sciences'), 'UL must force programme-required subjects into the six-subject calculation')
+  assert.equal(ulAps.total, 33, 'UL APS should add the achievement levels for the six counted subjects')
+  assert.equal(evaluateCourse(ulPhysicalSciences, ulUniversity, ulProfile).status, 'qualify',
+    'UL Physical Sciences stream should pass when faculty minima, six-subject APS and UL general NSC rules are met')
+
+  const ulHundredProfile = profile([
+    ['english-hl',100], ['maths',90], ['physical-sciences',80],
+    ['life-sciences',70], ['accounting',60], ['geography',50], ['life-orientation',50],
+  ])
+  const ulHundred = computeAps(ulUniversity, ulHundredProfile, [['english-hl'], ['maths'], ['physical-sciences']])
+  assert.equal(ulHundred.total, 36, 'UL provisionally scores a selected 100% as 7 within the top band')
+  assert.ok(ulHundred.reviewNotes?.some((note) => note.includes('does not state how exactly 100% is treated')),
+    'A selected 100% must create an explicit institutional-review note')
+  const ulHundredMatch = evaluateCourse(ulPhysicalSciences, ulUniversity, ulHundredProfile)
+  assert.equal(ulHundredMatch.status, 'review', 'UL results with a selected 100% must never be presented as fully confirmed')
+
+  const ulMissingLO = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',65], ['accounting',60], ['geography',55],
+  ]))
+  assert.equal(ulMissingLO.status, 'miss', 'UL general admission must require a Life Orientation mark')
+  assert.ok(ulMissingLO.gaps.some((gap) => gap.includes('at least 40% in Life Orientation')),
+    'UL should explain its separate Life Orientation minimum')
+  const ulLowLO = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',65], ['accounting',60], ['geography',55], ['life-orientation',39],
+  ]))
+  assert.equal(ulLowLO.status, 'miss', 'UL general admission must enforce the 40% Life Orientation minimum')
+  assert.ok(ulLowLO.gaps.some((gap) => gap.includes('at least 40% in Life Orientation')),
+    'UL should explain when the Life Orientation mark is below its general minimum')
+
+  const ulFailGeneralNsc = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
+    ['english-hl',50], ['maths',60], ['physical-sciences',60],
+    ['life-sciences',40], ['accounting',40], ['geography',39], ['life-orientation',40],
+  ]))
+  assert.equal(ulFailGeneralNsc.status, 'miss', 'UL degree entry must require four recognised 20-credit subjects at 50% or higher')
+
+  assert.equal(COURSES.filter((course) => course.uni === 'ul').length, 28,
+    'UL starter programme catalogue should contain the 28 prospectus-backed degree/ECP records')
+  assert.equal(ulMedicine.admissionReview !== undefined, true,
+    'Health programmes must disclose that the prospectus does not name the permitted additional-subject group')
+
+  const ump = UNIVERSITY_MAP.ump
+  const umpProfile = profile([
+    ['english-hl',65], ['sepedi-fal',55], ['maths',45], ['life-orientation',55],
+    ['geography',60], ['life-sciences',55], ['accounting',50],
+  ])
+  const umpAps = computeAps(ump, umpProfile)
+  assert.equal(umpAps.counted.length, 7, 'UMP counts exactly seven prescribed subjects')
+  assert.equal(umpAps.counted.find((item) => item.subject === 'life-orientation')?.points, 2,
+    'UMP halves the normal NSC band points for Life Orientation')
+  assert.equal(umpAps.total, 27,
+    'UMP test profile should total English 5, second language 4, Maths 3, LO 2 and best three electives 13')
+  assert.equal(umpAps.max, 45.5, 'UMP maximum is six full-value subject scores plus half-value LO')
+  assert.ok(umpAps.counted.some((item) => item.subject === 'geography') &&
+    umpAps.counted.some((item) => item.subject === 'life-sciences') &&
+    umpAps.counted.some((item) => item.subject === 'accounting'),
+    'UMP should select the best three electives after the four compulsory subjects')
+  const umpBEd = COURSES.find((course) => course.id === 'ump-bed-foundation-phase')
+  const umpDiploma = COURSES.find((course) => course.id === 'ump-diploma-ict-applications-development')
+  const umpForestry = COURSES.find((course) => course.id === 'ump-bsc-forestry')
+  const umpEnvironment = COURSES.find((course) => course.id === 'ump-bsc-environmental-sciences')
+  const umpBAdmin = COURSES.find((course) => course.id === 'ump-badmin')
+  const umpBICT = COURSES.find((course) => course.id === 'ump-bachelor-information-communication-technology')
+  assert.ok(umpBEd && umpDiploma && umpForestry && umpEnvironment && umpBAdmin && umpBICT,
+    'UMP BEd, ICT diploma and BICT, Forestry, Environmental Science and BAdmin routes must be recorded')
+  assert.equal(evaluateCourse(umpBEd, ump, umpProfile).status, 'qualify',
+    'UMP BEd with Mathematics, APS 26+, two languages, LO and three Level 4 electives should qualify')
+  const umpMathLitBEdProfile = profile([
+    ['english-hl',70], ['sepedi-fal',60], ['maths-lit',55], ['life-orientation',60],
+    ['geography',55], ['life-sciences',55], ['accounting',55],
+  ])
+  const umpMathLitBEd = evaluateCourse(umpBEd, ump, umpMathLitBEdProfile)
+  assert.equal(umpMathLitBEd.requiredAps, 27, 'UMP BEd Maths Literacy route requires APS 27')
+  assert.equal(umpMathLitBEd.status, 'qualify', 'UMP BEd accepts Maths Literacy at Level 4 with its higher APS threshold')
+  const umpForestryProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['maths',60], ['life-orientation',60],
+    ['physical-sciences',60], ['life-sciences',60], ['geography',55], ['accounting',50],
+  ])
+  assert.equal(evaluateCourse(umpForestry, ump, umpForestryProfile).status, 'qualify',
+    'UMP Forestry should require Maths, Physical Sciences and two listed science/geography subjects')
+  const umpEnvProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['maths-lit',70], ['life-orientation',50],
+    ['geography',60], ['life-sciences',50], ['accounting',55],
+  ])
+  assert.equal(evaluateCourse(umpEnvironment, ump, umpEnvProfile).status, 'qualify',
+    'UMP Environmental Sciences should accept Maths Literacy at Level 6 and require Geography plus Life or Physical Sciences')
+  const umpBAdminProfile = profile([
+    ['english-hl',80], ['sepedi-fal',80], ['maths',35], ['life-orientation',80],
+    ['geography',80], ['life-sciences',80], ['accounting',80],
+  ])
+  assert.equal(evaluateCourse(umpBAdmin, ump, umpBAdminProfile).status, 'qualify',
+    'UMP BAdmin should accept Mathematics Level 2 with English and second language Level 4')
+  const umpBICTProfile = profile([
+    ['english-fal',60], ['sepedi-fal',70], ['maths',70], ['life-orientation',60],
+    ['it',75], ['physical-sciences',65], ['geography',60],
+  ])
+  assert.equal(evaluateCourse(umpBICT, ump, umpBICTProfile).status, 'qualify',
+    'UMP BICT should require APS 32, a Bachelor pass, English level 4 and Mathematics level 4')
+  assert.equal(evaluateCourse(umpBICT, ump, profile([
+    ['english-fal',60], ['sepedi-fal',70], ['maths-lit',90], ['life-orientation',60],
+    ['it',75], ['physical-sciences',65], ['geography',60],
+  ])).status, 'miss',
+    'UMP BICT must not accept Mathematical Literacy in place of the published Mathematics requirement')
+  const umpTechMathProfile = profile([
+    ['english-hl',60], ['sepedi-fal',50], ['tech-maths',45], ['life-orientation',50],
+    ['it',70], ['geography',50], ['accounting',50],
+  ])
+  const umpDiplomaTechMath = evaluateCourse(umpDiploma, ump, umpTechMathProfile)
+  assert.equal(umpDiplomaTechMath.status, 'review',
+    'UMP ICT Technical Mathematics alternative should require confirmation against the general compulsory APS maths rule')
+  assert.ok(umpDiplomaTechMath.aps.reviewNotes?.some((note) => note.includes('Technical Mathematics')),
+    'UMP technical-maths ambiguity should be explained in the result')
+  assert.equal(COURSES.filter((course) => course.uni === 'ump').length, 6,
+    'UMP starter catalogue should contain six undergraduate programme records')
+
+  const cut = UNIVERSITY_MAP.cut
+  const cutAps = computeAps(cut, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50],
+    ['business-studies',100], ['life-orientation',25],
+  ]))
+  assert.equal(cutAps.counted.filter((item) => item.subject !== 'life-orientation').length, 6,
+    'CUT must count the best six academic subjects and keep LO outside those six')
+  assert.equal(cutAps.counted.find((item) => item.subject === 'life-orientation')?.points, 1,
+    'CUT awards the additional LO point regardless of the entered percentage')
+  assert.equal(cutAps.total, 38, 'CUT should total the six highest academic scores plus one LO point')
+  assert.equal(cutAps.max, 49, 'CUT maximum is six 8-point subjects plus one LO point')
+  const cutBelowThirty = computeAps(cut, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',29],
+    ['life-orientation',50],
+  ]))
+  assert.ok(cutBelowThirty.reviewNotes?.some((note) => note.includes('does not state the points')),
+    'A selected subject below 30% must be flagged because CUT does not publish that band')
+
+  const cutEngineering = COURSES.find((course) => course.id === 'cut-beng-tech-mechanical')
+  const cutDiplomaElectrical = COURSES.find((course) => course.id === 'cut-diploma-eng-tech-electrical')
+  const cutNetworking = COURSES.find((course) => course.id === 'cut-diploma-computer-networking')
+  const cutItEcp = COURSES.find((course) => course.id === 'cut-diploma-information-technology-ecp')
+  const cutNetworkingEcp = COURSES.find((course) => course.id === 'cut-diploma-computer-networking-ecp')
+  const cutRadiography = COURSES.find((course) => course.id === 'cut-bachelor-radiography-diagnostics')
+  assert.ok(cutEngineering && cutDiplomaElectrical && cutNetworking && cutItEcp && cutNetworkingEcp && cutRadiography,
+    'CUT engineering, IT, ECP and Radiography routes must be recorded')
+  const cutEngineeringProfile = profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50],
+    ['business-studies',100], ['life-orientation',70],
+  ])
+  assert.equal(evaluateCourse(cutEngineering, cut, cutEngineeringProfile).status, 'qualify',
+    'CUT Mechanical BEngTech should pass when APS, Maths, Physical Sciences and NSC endorsement minima are met')
+  assert.equal(evaluateCourse(cutEngineering, cut, profile([
+    ['english-hl',70], ['maths-lit',99], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',70],
+  ])).status, 'miss',
+    'CUT engineering must not accept Mathematical Literacy in place of Mathematics')
+  const cutEnglishDiscretion = evaluateCourse(cutEngineering, cut, profile([
+    ['english-hl',45], ['maths',90], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',70],
+  ]))
+  assert.equal(cutEnglishDiscretion.status, 'review',
+    'CUT English at 40–49% with 27+ points must be escalated for discretionary review')
+  assert.ok(cutEnglishDiscretion.aps.reviewNotes?.some((note) => note.includes('Faculty Dean’s discretion')),
+    'CUT English discretion must be explained to the learner')
+  const cutDiplomaProfile = profile([
+    ['english-hl',60], ['maths',70], ['physical-sciences',60],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ])
+  assert.equal(evaluateCourse(cutDiplomaElectrical, cut, cutDiplomaProfile).status, 'qualify',
+    'CUT Electrical Engineering Diploma should apply the 27-point and programme subject minima')
+  const cutNetworkingMathLit = profile([
+    ['english-hl',60], ['maths-lit',60], ['physical-sciences',50],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ])
+  assert.equal(evaluateCourse(cutNetworking, cut, cutNetworkingMathLit).status, 'qualify',
+    'CUT Computer Networking must accept the published Mathematical Literacy 60% route')
+  const cutNetworkingItOnly = evaluateCourse(cutNetworking, cut, profile([
+    ['english-hl',70], ['it',60], ['physical-sciences',50],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutNetworkingItOnly.status, 'review',
+    'A CAPS IT mark mapped to CUT’s Computer Science alternative must be confirmed')
+  assert.ok(cutNetworkingItOnly.aps.reviewNotes?.some((note) => note.includes('maps the CAPS Information Technology')),
+    'The IT-to-Computer-Science mapping must be visible')
+  const cutEcpProfile = profile([
+    ['english-hl',60], ['maths',40], ['physical-sciences',40],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',50],
+  ])
+  const cutEcpMatch = evaluateCourse(cutItEcp, cut, cutEcpProfile)
+  assert.ok(cutEcpMatch.aps.total >= 22 && cutEcpMatch.aps.total <= 26,
+    'CUT ECP regression profile must fall inside the published 22–26 band')
+  assert.equal(cutEcpMatch.status, 'qualify',
+    'CUT IT ECP should match only when score range, selection-route LO, subject requirements and diploma pass are met')
+  assert.equal(evaluateCourse(cutItEcp, cut, cutEngineeringProfile).status, 'miss',
+    'CUT ECP must reject a score above its published 22–26 eligibility range')
+  const cutNetworkingEcpMatch = evaluateCourse(cutNetworkingEcp, cut, cutEcpProfile)
+  assert.ok(cutNetworkingEcpMatch.aps.total >= 22 && cutNetworkingEcpMatch.aps.total <= 26,
+    'CUT Computer Networking ECP must use the 22–26 score range')
+  assert.equal(cutNetworkingEcpMatch.status, 'qualify',
+    'CUT Computer Networking ECP should match when its subject, LO and diploma-pass minima are met')
+  const cutNscOnlyCourse = {
+    id: 'test-cut-nsc-endorsement',
+    uni: 'cut',
+    name: 'CUT NSC endorsement test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+    nscEndorsement: 'diploma',
+  }
+  const cutOneFail = evaluateCourse(cutNscOnlyCourse, cut, profile([
+    ['english-hl',60], ['maths',60], ['physical-sciences',50],
+    ['geography',25], ['life-sciences',50], ['accounting',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutOneFail.status, 'review',
+    'One failed subject can meet the six-of-seven NSC endorsement threshold, but a below-30 APS band still requires source confirmation')
+  assert.ok(!cutOneFail.gaps.some((gap) => gap.includes('at least 6 of the 7 subjects')),
+    'Exactly one failed subject must not violate CUT’s six-of-seven endorsement rule')
+  const cutTwoFails = evaluateCourse(cutNscOnlyCourse, cut, profile([
+    ['english-hl',60], ['maths',60], ['physical-sciences',60],
+    ['geography',25], ['life-sciences',25], ['accounting',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutTwoFails.status, 'miss',
+    'CUT diploma entry must reject a profile with only five passes among its seven counted subjects')
+  assert.ok(cutTwoFails.gaps.some((gap) => gap.includes('at least 6 of the 7 subjects')),
+    'CUT should explain the six-of-seven NSC pass requirement')
+  const cutRadiographyMatch = evaluateCourse(cutRadiography, cut, profile([
+    ['english-hl',70], ['maths',70], ['physical-sciences',60],
+    ['life-sciences',60], ['accounting',60], ['geography',50], ['life-orientation',40],
+  ]))
+  assert.equal(cutRadiographyMatch.status, 'qualify',
+    'CUT Radiography should check its 30-point minimum and programme-specific subject thresholds')
+  assert.equal(COURSES.filter((course) => course.uni === 'cut').length, 9,
+    'CUT starter catalogue should contain nine mainstream and extended-curriculum programme routes')
+
+
+  const cput = UNIVERSITY_MAP.cput
+  assert.equal(cput.method, 'cput', 'CPUT must use its institution-specific programme-method calculator')
+  const cputMethod1Profile = profile([
+    ['english-hl',57], ['maths',55], ['physical-sciences',50],
+    ['life-sciences',54], ['geography',43], ['accounting',45],
+    ['life-orientation',100], ['ap-maths',99],
+  ])
+  const cputMethod1 = computeAps(cput, cputMethod1Profile, [], [], 'method1')
+  assert.equal(cputMethod1.total, 30.4, 'CPUT Method 1 must add the six percentages and divide by 10')
+  assert.equal(cputMethod1.max, 60, 'CPUT Method 1 maximum is 60')
+  assert.equal(cputMethod1.counted.length, 6, 'CPUT Method 1 must count six eligible subjects')
+  assert.ok(!cputMethod1.counted.some((item) => item.subject === 'life-orientation' || item.subject === 'ap-maths'),
+    'CPUT Method 1 must exclude Life Orientation and Advanced Programme subjects')
+  assert.ok(cputMethod1.excluded.some((item) => item.subject === 'life-orientation'),
+    'CPUT should explain that Life Orientation is excluded')
+
+  const cputMethod2Profile = profile([
+    ['english-hl',57], ['maths',55], ['physical-sciences',50], ['accounting',54],
+  ])
+  const cputMethod2 = computeAps(cput, cputMethod2Profile, [], [], 'method2')
+  assert.equal(cputMethod2.total, 32.1, 'CPUT Method 2 must double Mathematics and Physical Sciences')
+  assert.equal(cputMethod2.max, 60, 'CPUT Method 2 maximum is 60')
+  assert.equal(cputMethod2.counted.find((item) => item.subject === 'maths')?.weight, 2,
+    'CPUT Method 2 must weight Mathematics twice')
+  assert.equal(cputMethod2.counted.find((item) => item.subject === 'physical-sciences')?.weight, 2,
+    'CPUT Method 2 must weight Physical Sciences twice')
+
+  const cputMethod3Profile = profile([
+    ['english-hl',57], ['maths',55], ['accounting',62],
+    ['geography',54], ['life-sciences',48], ['business-studies',65],
+  ])
+  const cputMethod3 = computeAps(cput, cputMethod3Profile, [], [], 'method3')
+  assert.equal(cputMethod3.total, 45.8, 'CPUT Method 3 must double Mathematics and Accounting')
+  assert.equal(cputMethod3.max, 80, 'CPUT Method 3 maximum is 80')
+  assert.equal(cputMethod3.counted.length, 6, 'CPUT Method 3 must count English, Maths, Accounting and three others')
+
+  const cputMechanical = COURSES.find((course) => course.id === 'cput-diploma-mechanical-engineering')
+  const cputApplications = COURSES.find((course) => course.id === 'cput-diploma-applications-development')
+  const cputAccountancy = COURSES.find((course) => course.id === 'cput-diploma-accountancy')
+  const cputAccountancyEcp = COURSES.find((course) => course.id === 'cput-diploma-accountancy-extended')
+  assert.ok(cputMechanical && cputApplications && cputAccountancy && cputAccountancyEcp,
+    'CPUT programme catalogue must include Mechanical Engineering, Applications Development and both Accountancy routes')
+  const cputMechanicalMatch = evaluateCourse(cputMechanical, cput, cputMethod2Profile)
+  assert.equal(cputMechanicalMatch.aps.formulaMethod, 'method2',
+    'CPUT matching must calculate the formula attached to the individual programme')
+  assert.equal(cputMechanicalMatch.aps.total, 32.1, 'Mechanical Engineering must use the Method 2 result, not the general Method 1 preview')
+  assert.equal(cputMechanicalMatch.status, 'qualify',
+    'CPUT Mechanical Engineering must pass when Method 2 APS and the three NSC subject requirements are met')
+
+  const cputMathLitProfile = profile([
+    ['english-hl',60], ['maths-lit',60], ['accounting',65],
+    ['life-sciences',60], ['geography',60], ['business-studies',55],
+  ])
+  const cputMathLitMatch = evaluateCourse(cputApplications, cput, cputMathLitProfile)
+  assert.equal(cputMathLitMatch.requiredAps, 30,
+    'CPUT Applications Development must select the higher published APS when the Maths Literacy route is used')
+  assert.equal(cputMathLitMatch.aps.formulaMethod, 'method1',
+    'CPUT Applications Development must use Method 1')
+
+  const cputMissingCore = evaluateCourse(cputMechanical, cput, profile([
+    ['english-hl',70], ['physical-sciences',70], ['accounting',70],
+    ['geography',70], ['life-sciences',70],
+  ]))
+  assert.equal(cputMissingCore.status, 'miss',
+    'CPUT Method 2 must not qualify a learner without its required Mathematics component')
+  assert.ok(cputMissingCore.gaps.some((gap) => gap.includes('pure Mathematics')),
+    'CPUT Method 2 must explain its missing Mathematics component')
+
+  const accountancyMathsProfile = profile([
+    ['english-hl',50], ['maths',40], ['accounting',50],
+    ['life-sciences',60], ['geography',60], ['business-studies',55], ['history',60],
+    ['life-orientation',90],
+  ])
+  const accountancyMathsMatch = evaluateCourse(cputAccountancy, cput, accountancyMathsProfile)
+  assert.equal(accountancyMathsMatch.aps.total, 41.0,
+    'CPUT Accountancy must double both pure Mathematics and Accounting while using three additional subjects')
+  assert.equal(accountancyMathsMatch.status, 'qualify',
+    'CPUT Accountancy should qualify on the published APS 38, English and Mathematics route')
+
+  const accountancyMathLitProfile = profile([
+    ['english-hl',50], ['maths-lit',60], ['accounting',50],
+    ['life-sciences',60], ['geography',60], ['business-studies',55], ['history',60],
+  ])
+  const accountancyMathLitMatch = evaluateCourse(cputAccountancy, cput, accountancyMathLitProfile)
+  assert.equal(accountancyMathLitMatch.aps.total, 39.0,
+    'CPUT must not double Mathematical Literacy on the Accountancy Method 3 route')
+  assert.equal(accountancyMathLitMatch.status, 'review',
+    'CPUT Accountancy must allow its published Mathematical Literacy 60% route while showing an APS review note')
+
+  const accountancyAccountingRoute = profile([
+    ['english-hl',50], ['accounting',50], ['life-sciences',60],
+    ['geography',60], ['business-studies',55], ['history',60], ['tourism',55],
+  ])
+  const accountingOnlyMatch = evaluateCourse(cputAccountancy, cput, accountancyAccountingRoute)
+  assert.equal(accountingOnlyMatch.status, 'review',
+    'CPUT Accountancy must recognise its published Accounting alternative but flag the incomplete formula pairing for confirmation')
+  assert.ok(accountingOnlyMatch.aps.counted.some((item) => item.subject === 'accounting' && item.weight === 2),
+    'Accounting receives double weight when it is the selected subject route')
+
+  assert.equal(accountancyMathLitMatch.status, 'review',
+    'The alternate Maths Literacy route must be visibly marked for CPUT confirmation because the prospectus does not detail every Method 3 slot combination')
+  assert.ok(accountancyMathLitMatch.aps.reviewNotes?.some((note) => note.includes('confirm this score with CPUT')),
+    'CPUT Method 3 alternatives need a transparent score-review note')
+
+  const accountancyEcpMatch = evaluateCourse(cputAccountancyEcp, cput, profile([
+    ['english-hl',50], ['maths-lit',40], ['life-sciences',80],
+    ['geography',80], ['business-studies',80], ['history',80], ['tourism',75],
+  ]))
+  assert.equal(accountancyEcpMatch.requiredAps, 35,
+    'CPUT Accountancy ECP must use its lower published APS')
+  assert.equal(accountancyEcpMatch.status, 'review',
+    'The Extended Curriculum alternative route must still be flagged for confirmation when one of the doubled Method 3 subjects is absent')
+
+  const cputMethod1Required = computeAps(cput, profile([
+    ['english-hl',80], ['maths',25], ['physical-sciences',90],
+    ['life-sciences',85], ['geography',80], ['accounting',75], ['business-studies',99],
+  ]), [['maths']], [], 'method1')
+  assert.ok(cputMethod1Required.counted.some((item) => item.subject === 'maths'),
+    'CPUT Method 1 must include a named programme-required subject in its six counted subjects')
+
+  assert.equal(COURSES.filter((course) => course.uni === 'cput').length, 13,
+    'CPUT should contain thirteen explicitly sourced NSC programme routes, including the Method 3 Accountancy pathways')
+
+
+  const nmu = UNIVERSITY_MAP.nmu
+  assert.equal(nmu.method, 'nmu', 'NMU must use its raw-percentage Applicant Score method')
+  const nmuMarks = [
+    ['isizulu-hl',70], ['english-fal',60], ['maths',65],
+    ['physical-sciences',50], ['life-sciences',62], ['history',60],
+    ['geography',55], ['life-orientation',88],
+  ]
+  const nmuQ1Profile = { ...profile(nmuMarks), schoolQuintile: 'q1-q3' }
+  const nmuQ1Aps = computeAps(nmu, nmuQ1Profile, [['maths'], ['physical-sciences']])
+  assert.equal(nmuQ1Aps.total, 374,
+    'NMU adds six raw percentages and a separate 7-point bonus for an eligible Q1–3 school with LO at 50%+')
+  assert.equal(nmuQ1Aps.max, 607, 'The NMU maximum is 607 only when the Q1–3 LO bonus applies')
+  assert.equal(nmuQ1Aps.bonusPoints, 7, 'NMU must show the Q1–3 bonus separately')
+  assert.equal(nmuQ1Aps.counted.length, 6, 'NMU Applicant Score uses exactly six 20-credit subjects')
+  assert.ok(!nmuQ1Aps.counted.some((item) => item.subject === 'life-orientation'),
+    'Life Orientation does not occupy one of NMU’s six AS subject slots')
+  assert.ok(nmuQ1Aps.counted.some((item) => item.subject === 'physical-sciences'),
+    'NMU must force a programme-required Physical Sciences subject into the six scores')
+
+  const nmuQ4Aps = computeAps(nmu, { ...profile(nmuMarks), schoolQuintile: 'q4-q5' })
+  assert.equal(nmuQ4Aps.total, 372, 'NMU Q4–5 learners do not receive the +7 bonus')
+  assert.equal(nmuQ4Aps.max, 600, 'The normal NMU Applicant Score maximum is 600')
+  assert.equal(nmuQ4Aps.bonusPoints, undefined, 'No quintile bonus should be recorded for Q4–5')
+  const nmuUnknownAps = computeAps(nmu, profile(nmuMarks))
+  assert.equal(nmuUnknownAps.total, 372, 'Unknown school quintile must never be assumed to qualify for the bonus')
+  assert.ok(nmuUnknownAps.notes.some((note) => note.includes('current score excludes the bonus')),
+    'Unknown quintile must explain that a possible +7 has not been assumed')
+  const nmuLoBoundary = computeAps(nmu, {
+    ...profile(nmuMarks.map(([subject, mark]) => [subject, subject === 'life-orientation' ? 49 : mark])),
+    schoolQuintile: 'q1-q3',
+  })
+  assert.equal(nmuLoBoundary.total, 372, 'NMU awards the quintile bonus only from 50% in Life Orientation')
+
+  const nmuMechanical = COURSES.find((course) => course.id === 'nmu-bengtech-mechanical-engineering')
+  const nmuSoftware = COURSES.find((course) => course.id === 'nmu-diploma-it-software-development')
+  assert.ok(nmuMechanical && nmuSoftware, 'NMU catalogue must include Mechanical Engineering and IT Software Development')
+  const nmuMechanicalMatch = evaluateCourse(nmuMechanical, nmu, nmuQ1Profile)
+  assert.equal(nmuMechanicalMatch.aps.total, 374, 'Mechanical Engineering must include Maths and Physical Sciences in the programme AS')
+  assert.equal(nmuMechanicalMatch.requiredAps, 370, 'NMU Mechanical Engineering requires AS 370 for the Maths route')
+  assert.equal(nmuMechanicalMatch.status, 'qualify', 'NMU Mechanical Engineering should pass when all published minimums are met')
+  assert.ok(nmuMechanicalMatch.aps.counted.some((item) => item.subject === 'physical-sciences'),
+    'NMU course-specific required subjects must be included in the six-subject AS')
+
+  const nmuMathLitProfile = profile([
+    ['isizulu-hl',70], ['english-fal',60], ['maths-lit',60],
+    ['physical-sciences',50], ['life-sciences',62], ['history',60],
+    ['geography',55], ['life-orientation',88],
+  ])
+  const nmuMathLitMatch = evaluateCourse(nmuSoftware, nmu, nmuMathLitProfile)
+  assert.equal(nmuMathLitMatch.requiredAps, 345,
+    'NMU IT Software Development uses the distinct 345 AS threshold for the Mathematical Literacy route')
+  assert.equal(nmuMathLitMatch.status, 'qualify',
+    'NMU IT Software Development should accept Mathematical Literacy at the published 60% minimum')
+
+  const nmuTechMathProfile = profile([
+    ['isizulu-hl',75], ['english-fal',65], ['tech-maths',60],
+    ['tech-sciences',55], ['life-sciences',70], ['history',65],
+    ['geography',60], ['life-orientation',40],
+  ])
+  const nmuTechMathMatch = evaluateCourse(nmuMechanical, nmu, nmuTechMathProfile)
+  assert.equal(nmuTechMathMatch.requiredAps, 370,
+    'NMU Mechanical Engineering uses the published Technical Mathematics AS threshold')
+  assert.equal(nmuTechMathMatch.status, 'qualify',
+    'NMU Mechanical Engineering should accept Technical Mathematics with Technical Sciences at the published thresholds')
+
+  const nmuMissingFundamental = evaluateCourse(nmuMechanical, nmu, profile([
+    ['english-fal',70], ['maths',70], ['physical-sciences',60],
+    ['life-sciences',60], ['history',60], ['geography',60], ['life-orientation',70],
+  ]))
+  assert.ok(nmuMissingFundamental.gaps.some((gap) => gap.includes('Home Language')),
+    'NMU must report a missing Home Language fundamental')
+  assert.equal(COURSES.filter((course) => course.uni === 'nmu').length, 8,
+    'NMU should include eight source-linked 2027 NSC programme routes')
+
+  const unisa = UNIVERSITY_MAP.unisa
+  assert.ok(unisa && unisa.method === 'unisa' && unisa.max === 42,
+    'UNISA should have its own verified six-subject, 42-point method')
+  const unisaProfile = profile([
+    ['english-fal', 82],
+    ['maths', 73],
+    ['physical-sciences', 64],
+    ['life-sciences', 59],
+    ['history', 45],
+    ['geography', 35],
+    ['accounting', 25],
+    ['life-orientation', 99],
+  ])
+  const unisaAps = computeAps(unisa, unisaProfile)
+  assert.equal(unisaAps.total, 27,
+    'UNISA should add the six highest eligible 1–7 bands (7+6+5+4+3+2)')
+  assert.equal(unisaAps.counted.length, 6,
+    'UNISA should count exactly six recognised 20-credit subjects')
+  assert.ok(!unisaAps.counted.some((item) => item.subject === 'life-orientation'),
+    'UNISA must exclude 10-credit Life Orientation')
+  assert.ok(unisaAps.excluded.some((item) => item.subject === 'accounting'),
+    'UNISA should leave a seventh eligible subject outside the six-subject total')
+  assert.equal(computeAps(unisa, profile([
+    ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 50], ['history', 40], ['geography', 30],
+  ])).total, 27,
+    'UNISA must award the published 1–7 bands including 30–39%=2')
+  const unisaBcom = COURSES.find((course) => course.id === 'unisa-bcom-general')
+  const unisaDipIt = COURSES.find((course) => course.id === 'unisa-diploma-information-technology')
+  const unisaHigherCertificates = COURSES.filter((course) => course.uni === 'unisa' && course.pathway)
+  assert.equal(COURSES.filter((course) => course.uni === 'unisa').length, 9,
+    'UNISA should include nine source-linked 2027 undergraduate routes in this catalogue tranche')
+  assert.equal(unisaBcom?.minAps, 21, 'UNISA BCom General should carry its published APS 21')
+  assert.equal(unisaBcom?.programmeCode, '98314 - GEN', 'UNISA BCom General should carry its published qualification code')
+  assert.equal(unisaBcom?.nscEndorsement, 'bachelor', 'UNISA BCom General requires a bachelor NSC endorsement')
+  assert.ok(unisaBcom?.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 50),
+    'UNISA BCom General requires 50% in pure Mathematics, not Mathematical Literacy')
+  assert.equal(unisaDipIt?.minAps, 18, 'UNISA Diploma in IT should carry its published APS 18')
+  assert.equal(unisaDipIt?.nscEndorsement, 'diploma', 'UNISA Diploma in IT requires a diploma NSC endorsement')
+  const unisaBba = COURSES.find((course) => course.id === 'unisa-bachelor-business-administration')
+  const unisaAccounting = COURSES.find((course) => course.id === 'unisa-bachelor-accounting-financial')
+  const unisaBed = COURSES.find((course) => course.id === 'unisa-bed-foundation-phase')
+  assert.equal(unisaBba?.minAps, 21, 'UNISA BBA should carry its published APS 21')
+  assert.equal(unisaAccounting?.minAps, 21, 'UNISA Accounting Sciences should carry its published APS 21')
+  assert.equal(unisaAccounting?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 60,
+    'UNISA Financial Accounting must preserve its separate 60% Mathematical Literacy route')
+  assert.equal(unisaBed?.minAps, 23, 'UNISA Foundation Phase BEd should carry its published APS 23')
+  assert.equal(unisaBed?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 50,
+    'UNISA Foundation Phase BEd must preserve its separate 50% Mathematical Literacy route')
+  assert.equal(unisaHigherCertificates.length, 4, 'Four verified UNISA Higher Certificate pathways should be present')
+  assert.ok(COURSES.filter((course) => course.uni === 'unisa').every((course) =>
+    course.sourceYear === 2027 && Boolean(course.programmeCode) && Boolean(course.saqaId) &&
+    Boolean(course.programmeSourceUrl) && Boolean(course.admissionReview?.includes('capacity')),
+  ), 'Every UNISA 2027 route must retain source year, qualification identifiers, official URL and capacity caveat')
+
+  const unisaCourseProfile = profile([
+    ['english-fal', 82], ['maths', 45], ['physical-sciences', 64],
+    ['life-sciences', 59], ['history', 45], ['geography', 35],
+    ['accounting', 25], ['life-orientation', 99],
+  ])
+  const unisaBcomMatch = evaluateCourse(unisaBcom, unisa, unisaCourseProfile)
+  assert.equal(unisaBcomMatch.aps.total, 24,
+    'A programme requirement must not force a lower seventh subject into UNISA’s six recognised subjects')
+  assert.ok(unisaBcomMatch.aps.excluded.some((item) => item.subject === 'accounting'),
+    'UNISA course matching must preserve the six highest subjects and keep a lower seventh subject excluded')
+  assert.ok(unisaBcomMatch.gaps.some((gap) => gap.includes('Mathematics') && gap.includes('50%')),
+    'UNISA should separately check the BCom Mathematics threshold after computing the institution APS')
+
+  const tut = UNIVERSITY_MAP.tut
+  assert.ok(tut && tut.method === 'tut' && tut.max === 42,
+    'TUT must use its verified six-subject 2027 APS method')
+  assert.equal(computeAps(tut, profile([
+    ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 50], ['history', 40], ['geography', 30],
+    ['accounting', 29], ['life-orientation', 99],
+  ])).total, 27,
+    'TUT must count six best eligible subjects, award 2 points at 30–39%, and exclude LO and Level 1 marks')
+  assert.equal(computeAps(tut, profile([
+    ['english-fal', 29], ['maths', 30], ['physical-sciences', 40],
+    ['life-sciences', 50], ['history', 60], ['geography', 70],
+    ['accounting', 80], ['life-orientation', 99],
+  ])).total, 27,
+    'TUT must give zero for 0–29%, then count the six best remaining subjects')
+  const tutSixNscSubjectsWithLo = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
+    tut,
+    profile([
+      ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+      ['life-sciences', 60], ['geography', 60], ['life-orientation', 80],
+    ]),
+  )
+  assert.ok(!tutSixNscSubjectsWithLo.gaps.some((gap) => gap.includes('APS incomplete')),
+    'TUT minimum six NSC subjects may include Life Orientation even though LO is excluded from APS scoring')
+  assert.equal(tutSixNscSubjectsWithLo.aps.counted.length, 5,
+    'TUT should exclude Life Orientation from the score while still recognising it as an entered NSC subject')
+
+  const tutSixEnteredOneLevelOne = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
+    tut,
+    profile([
+      ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+      ['life-sciences', 60], ['geography', 60], ['history', 29],
+      ['life-orientation', 80],
+    ]),
+  )
+  assert.ok(!tutSixEnteredOneLevelOne.gaps.some((gap) => gap.includes('APS incomplete')),
+    'TUT should validate six NSC subject entries separately from its exclusion of Level 1 marks in the APS')
+  assert.equal(tutSixEnteredOneLevelOne.aps.counted.length, 5,
+    'TUT should exclude a Level 1 mark from the APS while still recognising six entered NSC subjects')
+
+  const tutLevelOne = computeAps(tut, profile([
+    ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
+    ['life-sciences', 60], ['history', 50], ['geography', 29],
+    ['life-orientation', 99],
+  ]))
+  assert.equal(tutLevelOne.counted.length, 5,
+    'TUT must exclude a Level 1 subject from the six APS slots rather than counting it as a zero-point subject')
+  assert.ok(tutLevelOne.excluded.some((item) => item.subject === 'geography' && item.reason.includes('Level 1')),
+    'TUT must explain why an entered Level 1 subject is excluded')
+  assert.equal(tutLevelOne.total, 29,
+    'TUT must calculate the five remaining eligible subjects without treating Level 1 as an APS subject')
+
+  const tutRequired = computeAps(tut, profile([
+    ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
+    ['life-sciences', 60], ['history', 50], ['geography', 40],
+    ['accounting', 30], ['life-orientation', 99],
+  ]), [['accounting']])
+  assert.ok(tutRequired.counted.some((item) => item.subject === 'accounting'),
+    'TUT programme-required subjects must be included in the six APS subjects when provided')
+
+  const tutSelectionReviewCourse = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
+    tut,
+    profile([
+      ['english-fal', 50], ['maths', 50], ['physical-sciences', 50],
+      ['life-sciences', 50], ['history', 50], ['geography', 50],
+      ['accounting', 50], ['life-orientation', 99],
+    ]),
+  )
+  assert.ok(tutSelectionReviewCourse.aps.reviewNotes?.some((note) => note.includes('does not explicitly say how the six APS subjects are selected')),
+    'TUT must disclose the unresolved official selection rule when more than six eligible marks are available')
+  assert.equal(tutSelectionReviewCourse.aps.counted.length, 6,
+    'TUT may show a provisional six-subject estimate while clearly flagging the source ambiguity')
+  assert.equal(tutSelectionReviewCourse.status, 'review',
+    'TUT must not label a potentially affected result as a confirmed miss or eligibility outcome')
+
+  const tutCourses = COURSES.filter((course) => course.uni === 'tut')
+  assert.equal(tutCourses.length, 47, 'TUT catalogue should include forty-seven source-linked 2027 programme routes')
+  assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('First-Year-Course_Information.pdf')),
+    'Every TUT programme route must identify the 2027 prospectus source')
+
+  const tutExpandedRouteExpectations = [["tut-dip-commercial-photography",22,40,["Arts Campus"],"diploma"],["tut-dip-fashion-design-technology",20,40,["Arts Campus"],"diploma"],["tut-dip-fine-applied-arts",20,40,["Arts Campus"],"diploma"],["tut-dip-integrated-communication-design",24,50,["Arts Campus"],"diploma"],["tut-dip-interior-design",22,50,["Arts Campus"],"diploma"],["tut-dip-jewellery-design-manufacture",20,40,["Arts Campus"],"diploma"],["tut-dip-motion-picture-production",22,50,["Arts Campus"],"diploma"],["tut-dip-performing-arts-dance",20,50,["Arts Campus"],"diploma"],["tut-dip-performing-arts-jazz-music",20,50,["Arts Campus"],"diploma"],["tut-dip-performing-arts-opera",20,50,["Arts Campus"],"diploma"],["tut-dip-performing-arts-technical-theatre",20,50,["Arts Campus"],"diploma"],["tut-dip-performing-arts-theatre-arts",20,50,["Arts Campus"],"diploma"],["tut-hcert-music",18,40,["Arts Campus"],null],["tut-dip-economics",22,50,["Ga-Rankuwa"],"diploma"],["tut-dip-financial-management",22,50,["Ga-Rankuwa","Mbombela","Polokwane"],"diploma"],["tut-dip-financial-planning",22,50,["Ga-Rankuwa"],"diploma"],["tut-dip-internal-auditing",22,50,["Ga-Rankuwa","Mbombela","Polokwane"],"diploma"],["tut-dip-public-finance",22,50,["Ga-Rankuwa","Mbombela","Polokwane"],"diploma"],["tut-hcert-accounting",22,50,["Ga-Rankuwa"],null],["tut-bachelor-architecture",25,50,["Pretoria"],"bachelor"],["tut-bachelor-architecture-extended",25,50,["Pretoria"],"bachelor"],["tut-bgeomatics",25,50,["Pretoria"],"bachelor"],["tut-bengtech-chemical",28,50,["Pretoria"],"bachelor"],["tut-beng-materials-polymer-technology",28,50,["Pretoria"],"bachelor"],["tut-dip-industrial-design",21,50,["Pretoria"],"diploma"],["tut-hcert-industrial-engineering",20,50,["Pretoria"],null]]
+  for (const [id, minAps, englishMinimum, campuses, endorsement] of tutExpandedRouteExpectations) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course, `TUT 2027 route ${id} must be present`)
+    assert.equal(course.minAps, minAps, `TUT route ${id} must retain its published APS minimum`)
+    assert.deepEqual(course.campuses, campuses, `TUT route ${id} must retain its prospectus campus list`)
+    assert.equal(course.sourceYear, 2027, `TUT route ${id} must retain its source year`)
+    assert.ok(course.requirements.some((requirement) =>
+      requirement.min === englishMinimum &&
+      requirement.anyOf.some((subject) => subject === 'english-hl' || subject === 'english-fal')),
+    `TUT route ${id} must enforce its published English level`)
+    assert.equal(course.nscEndorsement ?? null, endorsement, `TUT route ${id} must use the correct NSC endorsement rule`)
+  }
+  assert.equal(tutExpandedRouteExpectations.length, 26, 'This update must add twenty-six prospectus-backed TUT routes')
+
+  const tutFashion = COURSES.find((course) => course.id === 'tut-dip-fashion-design-technology')
+  const tutArtsProfile = profile([
+    ['english-fal',40], ['maths',50], ['physical-sciences',50],
+    ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
+  ])
+  assert.equal(evaluateCourse(tutFashion, tut, tutArtsProfile).status, 'qualify',
+    'TUT Fashion Design and Technology should qualify when its English, diploma endorsement and APS minimums are met')
+
+  const tutIntegratedDesign = COURSES.find((course) => course.id === 'tut-dip-integrated-communication-design')
+  const tutIntegratedLowEnglish = evaluateCourse(tutIntegratedDesign, tut, profile([
+    ['english-fal',45], ['maths',60], ['physical-sciences',60],
+    ['life-sciences',60], ['geography',60], ['history',60], ['life-orientation',80],
+  ]))
+  assert.ok(tutIntegratedLowEnglish.gaps.some((gap) => gap.includes('English') && gap.includes('50%')),
+    'TUT Integrated Communication Design must enforce its higher English Level 4 minimum')
+
+  const tutInteriorDesign = COURSES.find((course) => course.id === 'tut-dip-interior-design')
+  assert.equal(tutInteriorDesign.requirements.length, 1,
+    'TUT Interior Design recommended subjects must not be promoted to compulsory requirements')
+  assert.ok(tutInteriorDesign.note.includes('recommended, not compulsory'),
+    'TUT Interior Design must explain that its additional named subjects are recommendations')
+
+  const tutChemicalEngineering = COURSES.find((course) => course.id === 'tut-bengtech-chemical')
+  assert.equal(evaluateCourse(tutChemicalEngineering, tut, profile([
+    ['english-fal',60], ['maths',60], ['physical-sciences',60],
+    ['life-sciences',60], ['geography',60], ['history',60], ['life-orientation',80],
+  ])).status, 'qualify',
+    'TUT Chemical Engineering must match at the published APS and compulsory subject levels')
+
+  const tutEconomicsMathLit = evaluateCourse(
+    COURSES.find((course) => course.id === 'tut-dip-economics'),
+    tut,
+    profile([
+      ['english-fal',60], ['maths-lit',70], ['accounting',50],
+      ['history',50], ['geography',50], ['life-sciences',50], ['life-orientation',80],
+    ]),
+  )
+  assert.equal(tutEconomicsMathLit.requiredAps, 24,
+    'TUT Economics must use the 24-point Mathematical Literacy route')
+  assert.equal(tutEconomicsMathLit.status, 'qualify',
+    'TUT Economics Mathematical Literacy route should match when its Level 6 subject minimum is met')
+
+
+  const tutPublicFinance = COURSES.find((course) => course.id === 'tut-dip-public-finance')
+  const tutPublicFinanceAccounting = evaluateCourse(tutPublicFinance, tut, profile([
+    ['english-fal',60], ['accounting',50], ['physical-sciences',50],
+    ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutPublicFinanceAccounting.requiredAps, 23,
+    'TUT Public Finance must use APS 23 when Accounting is the only entered alternative route')
+  const tutPublicFinanceMaths = evaluateCourse(tutPublicFinance, tut, profile([
+    ['english-fal',60], ['maths',40], ['physical-sciences',50],
+    ['life-sciences',50], ['geography',50], ['history',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutPublicFinanceMaths.requiredAps, 22,
+    'TUT Public Finance must use APS 22 when the Mathematics route is selected')
+
+  const tutHigherCertificateAccounting = COURSES.find((course) => course.id === 'tut-hcert-accounting')
+  const tutHigherCertificateAccountingMathLit = evaluateCourse(tutHigherCertificateAccounting, tut, profile([
+    ['english-fal',60], ['maths-lit',50], ['accounting',50],
+    ['history',50], ['geography',50], ['life-sciences',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutHigherCertificateAccountingMathLit.requiredAps, 23,
+    'TUT Higher Certificate Accounting must use APS 23 for its Mathematical Literacy route')
+
+  const tutMechanical = COURSES.find((course) => course.id === 'tut-bengtech-mechanical')
+  assert.ok(tutMechanical && tutMechanical.minAps === 28 && tutMechanical.campuses?.includes('Pretoria'),
+    'TUT Mechanical Engineering must carry the published APS threshold and Pretoria campus')
+  const tutMechanicalMatch = evaluateCourse(tutMechanical, tut, profile([
+    ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['geography', 60], ['history', 60],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutMechanicalMatch.status, 'qualify',
+    'TUT Mechanical Engineering should qualify when the 2027 APS and compulsory subject levels are met')
+  const tutForestry = COURSES.find((course) => course.id === 'tut-hcert-forestry-management')
+  assert.ok(tutForestry && tutForestry.minAps === 18 && tutForestry.minApsBySubject?.['maths-lit'] === 21,
+    'TUT Forestry Management must preserve the distinct Mathematical Literacy APS minimum')
+  assert.deepEqual(tutForestry.campuses, ['Mbombela'],
+    'TUT Forestry Management is listed only at Mbombela in the 2027 prospectus')
+  const tutForestryMathLit = evaluateCourse(tutForestry, tut, profile([
+    ['english-fal', 50], ['maths-lit', 70], ['accounting', 50],
+    ['history', 50], ['geography', 50], ['tourism', 50],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutForestryMathLit.requiredAps, 21,
+    'TUT Forestry Management must select its 21-point Mathematical Literacy route')
+  const tutForestryMaths = evaluateCourse(tutForestry, tut, profile([
+    ['english-fal',50], ['maths',60], ['accounting',50],
+    ['history',50], ['geography',50], ['tourism',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutForestryMaths.requiredAps, 18,
+    'TUT Forestry Management must retain its 18-point Mathematics route when Mathematical Literacy is not used')
+  assert.equal(tutForestryMathLit.status, 'qualify',
+    'TUT Forestry Management Mathematical Literacy route should qualify at the published subject and APS minimums')
+  const tutCivilDiploma = COURSES.find((course) => course.id === 'tut-dip-civil-engineering')
+  assert.ok(tutCivilDiploma && tutCivilDiploma.minAps === 26,
+    'TUT Civil Engineering Diploma must preserve the published APS minimum of 26')
+  const tutElectricalBeng = COURSES.find((course) => course.id === 'tut-bengtech-electrical')
+  const tutElectricalBengMatch = evaluateCourse(tutElectricalBeng, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['geography', 70], ['history', 70],
+    ['accounting', 70], ['life-orientation', 80],
+  ]))
+  assert.equal(tutElectricalBengMatch.status, 'review',
+    'TUT Electrical Engineering should be held for confirmation when seven eligible marks make the six-subject selection rule relevant, even if the provisional minima are met')
+  const tutElectricalBengMissingAdditional = evaluateCourse(tutElectricalBeng, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['life-orientation', 80],
+  ]))
+  assert.ok(tutElectricalBengMissingAdditional.gaps.some((gap) => gap.includes('Any three additional subjects')),
+    'TUT Electrical Engineering must report when fewer than three additional subjects are entered')
+  const tutEnvironmentalHealth = COURSES.find((course) => course.id === 'tut-benvironmental-health')
+  const tutEnvironmentalHealthMatch = evaluateCourse(tutEnvironmentalHealth, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['geography', 70], ['history', 70],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutEnvironmentalHealthMatch.status, 'qualify',
+    'TUT Environmental Health must require two additional Level 4 subjects in addition to its four named subjects')
+
+  const tutPharmacy = COURSES.find((course) => course.id === 'tut-bpharm')
+  const tutPharmacyMatch = evaluateCourse(tutPharmacy, tut, profile([
+    ['english-fal', 70], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 70], ['geography', 70], ['history', 70],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(tutPharmacyMatch.status, 'qualify',
+    'TUT Pharmacy must require two additional Level 4 subjects in addition to its four named subjects')
+
+  const tutIndustrialChemistry = COURSES.find((course) => course.id === 'tut-bsc-industrial-chemistry')
+  assert.ok(tutIndustrialChemistry && tutIndustrialChemistry.minAps === 24,
+    'TUT Industrial Chemistry BSc must preserve the published APS minimum of 24')
+  assert.ok(tutIndustrialChemistry.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 60),
+    'TUT Industrial Chemistry must require Mathematics at NSC Level 5')
+  const tutElectricalDiploma = COURSES.find((course) => course.id === 'tut-dip-electrical-engineering')
+  assert.deepEqual(tutElectricalDiploma.campuses, ['Pretoria', 'eMalahleni'],
+    'TUT Electrical Engineering Diploma must include its Pretoria base campus and eMalahleni additional campus')
+  const tutHcertWater = COURSES.find((course) => course.id === 'tut-hcert-construction-water-waste')
+  assert.ok(tutHcertWater && tutHcertWater.minAps === 20 && tutHcertWater.nscEndorsement === undefined,
+    'TUT Higher Certificate route must not inherit a diploma/bachelor NSC endorsement rule')
+
+  const tutAccounting = COURSES.find((course) => course.id === 'tut-dip-accounting')
+  assert.ok(tutAccounting && tutAccounting.minAps === 22 && tutAccounting.minApsBySubject?.['maths-lit'] === 24,
+    'TUT Accounting must preserve the separate Mathematical Literacy APS minimum')
+  const tutAccountingMaths = evaluateCourse(tutAccounting, tut, profile([
+    ['english-fal',60], ['maths',60], ['accounting',50],
+    ['history',50], ['geography',50], ['life-sciences',50], ['life-orientation',80],
+  ]))
+  assert.equal(tutAccountingMaths.requiredAps, 22,
+    'TUT Accounting must retain the 22-point Accounting/Mathematics route when Mathematical Literacy is not used')
+  assert.deepEqual(tutAccounting.campuses, ['Ga-Rankuwa', 'Mbombela', 'Polokwane'],
+    'TUT Accounting must record its listed Mbombela and Polokwane campuses')
+
+  const ufh = UNIVERSITY_MAP.ufh
+  assert.equal(ufh.method, 'pending',
+    'UFH must stay unscored until its seven 2027 calculator fields and faculty-specific LO treatment are fully defined')
+  assert.ok(ufh.methodNote.includes('seven fields') && ufh.methodNote.includes('Subject 5–7'),
+    'UFH directory note must accurately describe the seven fields shown on its live 2027 calculator')
+  assert.ok(ufh.methodNote.includes('Management and Commerce') && ufh.methodNote.includes('Level 4'),
+    'UFH directory note must scope the explicitly published 2027 LO cap to Management and Commerce')
+  const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
+  assert.equal(ufhCourses.length, 41,
+    'UFH should expose 41 source-linked 2027 programme routes as research leads')
+  assert.ok(ufhCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl?.includes('Study-Guide-2027.pdf') &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.saqaId) &&
+    Boolean(course.admissionReview),
+  ), 'Every UFH research lead must carry its 2027 official source, qualification code, SAQA ID and method-review warning')
+  const ufhNursing = COURSES.find((course) => course.id === 'ufh-bachelor-nursing')
+  assert.ok(ufhNursing && ufhNursing.minAps === 28 && ufhNursing.minApsBySubject?.['maths-lit'] === 29,
+    'UFH Nursing must preserve the published APS 28 / APS 29 Mathematical Literacy threshold')
+  const ufhNursingLead = evaluateCourse(ufhNursing, ufh, profile([
+    ['english-fal', 95], ['maths', 95], ['physical-sciences', 95],
+    ['life-sciences', 95], ['accounting', 95], ['geography', 95],
+    ['life-orientation', 95],
+  ]))
+  assert.equal(ufhNursingLead.status, 'review',
+    'UFH programme entries must remain review-only even when entered marks are very high')
+  assert.equal(ufhNursingLead.aps.total, 0,
+    'UFH must not calculate a placeholder APS while subject selection and cross-faculty LO treatment remain unresolved')
+  assert.equal(ufhNursingLead.apsShort, 0,
+    'A pending UFH score must not be represented as zero points short or below the programme threshold')
+  assert.ok(ufhNursingLead.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+    'UFH review leads must explicitly state that no eligibility assessment has been made')
+  const ufhExtended = COURSES.find((course) => course.id === 'ufh-bsc-agriculture-soil-science-extended')
+  assert.ok(ufhExtended?.pathway && ufhExtended.minAps === 27,
+    'UFH Science and Agriculture extended routes must remain distinct from their mainstream programme')
+  const ufhAgriculture = COURSES.find((course) => course.id === 'ufh-bachelor-agriculture')
+  assert.equal(ufhAgriculture?.requirements.find((requirement) =>
+    requirement.anyOf.includes('maths') && requirement.anyOf.includes('maths-lit'),
+  )?.minimumBySubject?.['maths-lit'], 60,
+  'UFH Bachelor of Agriculture must preserve its higher Mathematical Literacy subject threshold')
+
+  const ufhLawExtended = COURSES.find((course) => course.id === 'ufh-llb-extended')
+  assert.ok(ufhLawExtended?.pathway && ufhLawExtended.minAps === 28,
+    'UFH LLB Extended must remain separate and retain the published conditional APS note')
+  assert.ok(ufhLawExtended?.requirements.some((requirement) => requirement.anyOf.includes('tech-maths')),
+    'UFH LLB Extended must include the published Technical Mathematics alternative')
+  const ufhCropsExtended = COURSES.find((course) => course.id === 'ufh-bsc-agriculture-crops-extended')
+  assert.ok(ufhCropsExtended?.pathway && ufhCropsExtended.minAps === 27,
+    'UFH Crops ECP must remain a separate 2027 route')
+  const ufhExtension = COURSES.find((course) => course.id === 'ufh-bachelor-agriculture-agricultural-extension')
+  assert.equal(ufhExtension?.minApsBySubject?.['maths-lit'], 29,
+    'UFH Agricultural Extension must preserve APS 29 for the Mathematical Literacy route')
+  const ufhExtensionEcp = COURSES.find((course) => course.id === 'ufh-bachelor-agriculture-agricultural-extension-extended')
+  assert.equal(ufhExtensionEcp?.minApsBySubject?.['maths-lit'], 28,
+    'UFH Agricultural Extension ECP must preserve APS 28 for the Mathematical Literacy route')
+  assert.ok(['ufh-bachelor-fine-art', 'ufh-bachelor-library-information-science', 'ufh-bachelor-music',
+    'ufh-bachelor-social-science-communication', 'ufh-bachelor-arts-philosophy-politics-law']
+    .every((id) => ufhCourses.some((course) => course.id === id)),
+  'UFH Humanities 2027 catalogue must include the published Fine Art, Library and Information Science, Music, Communication, and Philosophy/Politics/Law routes')
+  assert.ok(ufhCourses.every((course) =>
+    evaluateCourse(course, ufh, profile([
+      ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
+      ['maths-lit', 95], ['tech-maths', 95], ['physical-sciences', 95],
+      ['life-sciences', 95], ['geography', 95], ['agricultural-sciences', 95],
+      ['accounting', 95], ['business-studies', 95], ['economics', 95],
+      ['it', 95], ['dramatic-arts', 95], ['life-orientation', 95],
+    ])).status === 'review'),
+  'All UFH research leads must remain review-only even when a learner enters high marks across every subject')
+  assert.ok(ufhCourses.every((course) =>
+    evaluateCourse(course, ufh, profile([
+      ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
+      ['maths-lit', 95], ['tech-maths', 95], ['physical-sciences', 95],
+      ['life-sciences', 95], ['geography', 95], ['agricultural-sciences', 95],
+      ['accounting', 95], ['business-studies', 95], ['economics', 95],
+      ['it', 95], ['dramatic-arts', 95], ['life-orientation', 95],
+    ])).aps.total === 0),
+  'No UFH research lead may calculate an unofficial APS while the institution method remains pending')
+
+  const smu = UNIVERSITY_MAP.smu
+  const smuCourses = COURSES.filter((course) => course.uni === 'smu')
+  assert.equal(smu.method, 'pending',
+    'SMU must remain pending while its current school pages do not establish one common APS conversion')
+  assert.ok(smu.methodNote.includes('APS minimums (38 and 37)') &&
+    smu.methodNote.includes('pre-selection scores (29 and 23)'),
+  'SMU card must distinguish the Medicine/Dentistry APS minima from their separate pre-selection scores')
+  assert.ok(smu.methodNote.includes('50–100%') && smu.methodNote.includes('BPRA01/BPHA01'),
+    'SMU card must preserve Pharmacy’s incomplete conversion table and programme-code conflict')
+  assert.ok(smu.methodNote.includes('combined first-four score 16') &&
+    smu.methodNote.includes('programme-specific constructions'),
+  'SMU card must preserve the Health Care Sciences route variation')
+  assert.equal(smuCourses.length, 19,
+    'SMU should expose 19 source-linked programme research leads while withholding the unverified Medicine ECP threshold')
+  assert.ok(smuCourses.every((course) =>
+    course.sourceYear === 2026 &&
+    Boolean(course.programmeSourceUrl?.startsWith('https://www.smu.ac.za/')) &&
+    Boolean(course.admissionReview) &&
+    course.minAps > 0,
+  ), 'Every SMU programme lead must carry an official SMU HTTPS source, evidence year, published threshold and explicit review warning')
+  const smuTestProfile = profile([
+    ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
+    ['maths-lit', 95], ['physical-sciences', 95], ['life-sciences', 95],
+    ['agricultural-sciences', 95], ['accounting', 95], ['economics', 95],
+    ['geography', 95], ['history', 95], ['business-studies', 95],
+    ['life-orientation', 95], ['it', 95], ['tourism', 95],
+  ])
+  const smuLeads = matchesForUniversity(smu, smuTestProfile)
+  assert.equal(smuLeads.length, 19,
+    'SMU research leads must be discoverable through the university results workflow')
+  assert.ok(smuLeads.every((match) =>
+    match.status === 'review' &&
+    match.aps.total === 0 &&
+    match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'No SMU programme lead may produce an APS score, a points deficit or an eligibility decision while its method remains pending')
+  const smuMedicine = COURSES.find((course) => course.id === 'smu-mbchb')
+  assert.equal(smuMedicine?.minAps, 38,
+    'SMU MBChB must preserve the published minimum total of 38')
+  assert.ok(smuMedicine?.requirements.some((requirement) => requirement.anyOf.includes('life-orientation')),
+    'SMU MBChB entry criteria must retain Life Orientation as a separately listed requirement')
+  assert.equal(smuMedicine?.requirements.filter((requirement) =>
+    requirement.anyOf.some((subject) => !['english-hl', 'english-fal', 'maths', 'physical-sciences', 'life-sciences', 'life-orientation'].includes(subject)),
+  ).length, 2,
+  'SMU MBChB must keep its two additional-subject thresholds as distinct requirements')
+  const smuOralHygiene = COURSES.find((course) => course.id === 'smu-oral-hygiene')
+  assert.equal(smuOralHygiene?.minApsBySubject?.['maths-lit'], 31,
+    'SMU Oral Hygiene must preserve the separate Mathematical Literacy APS minimum')
+  assert.equal(smuOralHygiene?.requirements.find((requirement) =>
+    requirement.anyOf.includes('maths-lit'),
+  )?.minimumBySubject?.['maths-lit'], 80,
+  'SMU Oral Hygiene must preserve the published higher Mathematical Literacy percentage threshold')
+  const smuPharmacy = COURSES.find((course) => course.id === 'smu-bpharm')
+  assert.equal(smuPharmacy?.programmeCode, undefined,
+    'SMU Pharmacy qualification code must remain unset while official admission and programme pages disagree')
+  assert.ok(smuPharmacy?.admissionReview?.includes('BPRA01') && smuPharmacy.admissionReview.includes('BPHA01'),
+    'SMU Pharmacy code conflict must remain visible for institutional confirmation')
+  assert.equal(COURSES.some((course) => course.id === 'smu-mbchb-ecp'), false,
+    'SMU MBChB ECP must not be presented with an inferred entry threshold that the current admissions page does not publish')
+
+
+
+  const mut = UNIVERSITY_MAP.mut
+  const mutCourses = COURSES.filter((course) => course.uni === 'mut')
+  assert.equal(mut.method, 'pending',
+    'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
+  assert.equal(mutCourses.length, 19,
+    'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
+  assert.ok(mutCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.admissionReview),
+  ), 'Every MUT 2027 route must carry an official CAO source, programme code, source year and pending-method review warning')
+  assert.deepEqual(
+    Object.fromEntries(mutCourses.filter((course) => course.minAps > 0).map((course) => [course.programmeCode, course.minAps])),
+    {
+      'MN-M-DOT': 25,
+      'MN-M-DPN': 25,
+      'MN-M-DP5': 25,
+      'MN-M-DCP': 25,
+      'MN-M-DC4': 25,
+      'MN-M-DCX': 22,
+      'MN-M-DCN': 28,
+      'MN-M-BNT': 34,
+      'MN-M-DAT': 25,
+      'MN-M-DFP': 25,
+      'MN-M-DFY': 25,
+    },
+    'MUT numeric programme minima must match the explicit 2027 CAO Handbook values only'
+  )
+  assert.ok(mutCourses.filter((course) => course.minAps === 0).every((course) =>
+    Boolean(course.thresholdDescription?.includes('no numeric points total')) &&
+    course.admissionReview,
+  ), 'MUT routes with no numeric CAO points total must keep descriptive thresholds rather than invented scores')
+  assert.equal(COURSES.find((course) => course.id === 'mut-diploma-mechanical-engineering')?.requirements.some((requirement) =>
+    requirement.anyOf.includes('mechanical-tech'),
+  ), false, 'MUT Mechanical Technology Level 4 is recommended in the source and must not be enforced as compulsory')
+  assert.equal(COURSES.find((course) => course.id === 'mut-diploma-office-management-technology')?.requirements.some((requirement) =>
+    requirement.anyOf.includes('life-orientation'),
+  ), false, 'MUT Office Management’s course-specific LO exclusion must not be converted into a university-wide score formula')
+  assert.ok(COURSES.find((course) => course.id === 'mut-diploma-agriculture-animal-production')?.requirements.some((requirement) =>
+    requirement.minimumBySubject?.['maths-lit'] === 50,
+  ), 'MUT Agriculture must preserve the higher Mathematical Literacy Level 4 threshold separately from Mathematics/Technical Mathematics Level 3')
+
+
+  const uzuluCourses = COURSES.filter((course) => course.uni === 'uzulu')
+  const uzuluHandbookCourses = uzuluCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+  )
+  const uzuluAdditionalCaoLeads = uzuluCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/download/New_Programmes.html',
+  )
+  assert.equal(uzuluCourses.length, 19,
+    'UNIZULU should expose nine detailed CAO Handbook routes and ten additional 2027 CAO Education listings while its institutional calculator remains disabled')
+  assert.equal(uzuluHandbookCourses.length, 9,
+    'Nine UNIZULU CAO Handbook routes must retain their detailed published minimums')
+  assert.ok(uzuluHandbookCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.admissionReview),
+  ), 'Every detailed UNIZULU CAO Handbook route must carry a source year, programme code and pending-method review warning')
+  assert.deepEqual(
+    Object.fromEntries(uzuluHandbookCourses.map((course) => [course.programmeCode, course.minAps])),
+    {
+      'ZU-M-BCN': 28,
+      'ZU-A-AB2': 26,
+      'ZU-A-AES': 26,
+      'ZU-A-AAA': 26,
+      'ZU-A-AHU': 26,
+      'ZU-M-HMP': 28,
+      'ZU-M-HYM': 28,
+      'ZU-M-HYP': 28,
+      'ZU-R-AC2': 22,
+    },
+    'UNIZULU programme minimums must match the explicit 2027 CAO Handbook values'
+  )
+  assert.equal(uzuluAdditionalCaoLeads.length, 10,
+    'Ten additional UNIZULU BEd specialisation leads must be recorded from the CAO additional-programmes page')
+  assert.ok(uzuluAdditionalCaoLeads.every((course) =>
+    course.sourceYear === 2027 &&
+    course.minAps === 0 &&
+    course.applicationDeadline === '2026-11-30' &&
+    course.thresholdDescription?.includes('does not display the detailed minimum entry requirements') &&
+    Boolean(course.admissionReview) &&
+    course.requirements.length === 0,
+  ), 'UNIZULU additional CAO leads must record only visible index facts and leave detailed admission rules unmodelled')
+  assert.equal(new Set(uzuluAdditionalCaoLeads.map((course) => course.programmeCode)).size, 10,
+    'Every additional UNIZULU CAO programme lead must keep its distinct official code')
+  assert.equal(COURSES.find((course) => course.id === 'uzulu-hcert-accountancy')?.nscEndorsement, undefined,
+    'UNIZULU Higher Certificate must not be mislabeled as a bachelor or diploma endorsement')
+
+  const vut = UNIVERSITY_MAP.vut
+  const vutCourses = COURSES.filter((course) => course.uni === 'vut')
+  assert.equal(vut.method, 'pending',
+    'VUT must remain pending because its 2027 document does not specify all required APS bands and subject-counting rules')
+  assert.ok(vut.methodNote.includes('0–39%') && vut.methodNote.includes('Information Technology'),
+    'VUT institution card must explain the incomplete score bands and the limited scope of its six-subject IT method')
+  assert.equal(vutCourses.length, 46,
+    'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
+  assert.ok(vutCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    course.programmeSourceUrl === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf' &&
+    Boolean(course.admissionReview) &&
+    course.minAps > 0,
+  ), 'Every VUT programme lead must carry its official 2027 source, published threshold and review warning')
+  const vutMechanical = COURSES.find((course) => course.id === 'vut-dip-engineering-mechanical')
+  const vutMechanicalExtended = COURSES.find((course) => course.id === 'vut-dip-engineering-extended-mechanical')
+  assert.ok(vutMechanical && vutMechanical.minAps === 24 &&
+    vutMechanical.requirements.some((requirement) => requirement.anyOf.includes('maths')) &&
+    vutMechanical.requirements.some((requirement) => requirement.anyOf.includes('physical-sciences')),
+  'VUT mainstream Mechanical Engineering must preserve its 24-point minimum and compulsory subject thresholds')
+  assert.ok(vutMechanicalExtended?.pathway && vutMechanicalExtended.minAps === 22,
+    'VUT four-year extended Mechanical Engineering must remain a separate 22-point pathway')
+  const vutFis = COURSES.find((course) => course.id === "vut-dip-financial-information-systems")
+  const vutFisMaths = vutFis?.requirements.find((requirement) => requirement.minimumBySubject)
+  assert.equal(vutFisMaths?.minimumBySubject?.maths, 40,
+    'VUT Accountancy Mathematics / Technical Mathematics requirement must reflect Level 3 (40%)')
+  assert.equal(vutFisMaths?.minimumBySubject?.['maths-lit'], 60,
+    'VUT Financial Information Systems Mathematical Literacy requirement must reflect Level 5 (60%)')
+  const vutAudit = COURSES.find((course) => course.id === "vut-dip-internal-auditing")
+  const vutAuditMaths = vutAudit?.requirements.find((requirement) => requirement.minimumBySubject)
+  assert.equal(vutAuditMaths?.minimumBySubject?.['maths-lit'], 70,
+    'VUT Internal Auditing Mathematical Literacy requirement must reflect Level 6 (70%)')
+  const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
+  assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
+    'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
+  const vutLeads = matchesForUniversity(vut, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+    ['maths-lit', 100], ['tech-maths', 100], ['physical-sciences', 100],
+    ['life-sciences', 100], ['accounting', 100], ['geography', 100],
+    ['business-studies', 100], ['tourism', 100], ['it', 100],
+    ['life-orientation', 100],
+  ]))
+  assert.equal(vutLeads.length, 46,
+    'All VUT source-linked programme routes must appear in the university results workflow')
+  assert.ok(vutLeads.every((match) =>
+    match.status === 'review' &&
+    match.aps.total === 0 &&
+    match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'No VUT programme lead may calculate an unofficial APS or eligibility result while the institution method remains pending')
+
+  const vutChatReply = getReply('What can I study?', {
+    profile: profile([
+      ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+      ['maths-lit', 100], ['tech-maths', 100], ['physical-sciences', 100],
+      ['life-sciences', 100], ['accounting', 100], ['geography', 100],
+      ['business-studies', 100], ['tourism', 100], ['it', 100],
+      ['life-orientation', 100],
+    ]),
+    selectedUnis: [vut],
+  })
+  assert.ok(vutChatReply.text.includes('not assessed') && vutChatReply.text.includes('no learner APS or eligibility decision is calculated'),
+    'The Guide must not turn a pending-university programme lead into an APS or eligibility claim')
+  assert.ok(!vutChatReply.text.includes('official method pending'),
+    'The Guide must not display the pending method label as if it were a valid APS scale')
+  const unizuluTips = getReply('How do I improve my APS for UNIZULU?', {
+    profile: profile([['english-fal', 70], ['sepedi-hl', 80], ['maths', 60]]),
+    selectedUnis: [UNIVERSITY_MAP.uct],
+  })
+  assert.ok(unizuluTips.text.startsWith('UNIZULU is in the institution directory'),
+    'The Guide must recognise all public university aliases rather than silently using the first selected university')
+  const ulTips = getReply('How do I improve my APS for UL?', {
+    profile: profile([['english-fal', 70], ['sepedi-hl', 80], ['maths', 60]]),
+    selectedUnis: [UNIVERSITY_MAP.uct],
+  })
+  assert.ok(ulTips.text.startsWith('UL:'),
+    'Short university acronyms must match as whole words and not inside another university name')
+  const southAfricaTips = getReply('How do I improve my APS in South Africa?', {
+    profile: profile([['english-fal', 70], ['sepedi-hl', 80], ['maths', 60]]),
+    selectedUnis: [UNIVERSITY_MAP.uct],
+  })
+  assert.ok(southAfricaTips.text.startsWith('At UCT every percentage point counts'),
+    'A country reference must not be mistaken for the UNISA acronym in university matching')
+
+  const unizulu = UNIVERSITY_MAP.uzulu
+  assert.equal(unizulu.method, 'pending',
+    'UNIZULU must remain unscored while the 2026 faculty handbooks show differing NSC scoring methods')
+  assert.ok(unizulu.methodNote.includes('8-point') && unizulu.methodNote.includes('1–7'),
+    'UNIZULU directory warning must explain the cross-faculty conversion conflict')
+  assert.ok(unizulu.methodNote.includes('28 vs 30') && unizulu.methodNote.includes('50% vs 60%'),
+    'UNIZULU directory warning must surface the current Computer Science page discrepancies')
+  const unizuluProgrammeRoutes = COURSES.filter((course) => course.uni === 'uzulu')
+  const unizuluHandbookRoutes = unizuluProgrammeRoutes.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+  )
+  const unizuluIndexOnlyRoutes = unizuluProgrammeRoutes.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/download/New_Programmes.html',
+  )
+  assert.equal(unizuluProgrammeRoutes.length, 19,
+    'Only nine detailed 2027 CAO Handbook routes and ten index-only 2027 CAO Education listings may be represented as current UNIZULU programme references')
+  assert.equal(unizuluHandbookRoutes.length, 9,
+    'The detailed 2027 Handbook records must be distinguishable from the index-only CAO listings')
+  assert.ok(unizuluHandbookRoutes.every((course) =>
+    course.sourceYear === 2027 && Boolean(course.admissionReview),
+  ), 'UNIZULU Handbook route records must remain official-source 2027 references with pending-method warnings')
+  assert.equal(unizuluIndexOnlyRoutes.length, 10,
+    'The ten additional CAO listings must remain a distinct catalogue-only group')
+  assert.ok(unizuluIndexOnlyRoutes.every((course) =>
+    course.sourceYear === 2027 &&
+    course.minAps === 0 &&
+    course.requirements.length === 0 &&
+    course.applicationDeadline === '2026-11-30' &&
+    course.thresholdDescription?.includes('does not display the detailed minimum entry requirements') &&
+    Boolean(course.admissionReview),
+  ), 'Additional UNIZULU CAO routes must not infer undisplayed entry rules or points thresholds')
+  const unizuluAps = computeAps(unizulu, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+    ['physical-sciences', 100], ['life-sciences', 100], ['accounting', 100],
+    ['geography', 100], ['life-orientation', 100],
+  ]))
+  assert.equal(unizuluAps.total, 0, 'No learner APS total may be calculated for UNIZULU while its common method is pending')
+  assert.equal(unizuluAps.max, 0, 'UNIZULU must not advertise a provisional maximum from one faculty handbook')
+  assert.ok(unizuluAps.notes.some((note) => note.includes('has not yet been verified')),
+    'UNIZULU results must explain why no score is displayed')
+
+  const dut = UNIVERSITY_MAP.dut
+  const dutCourses = COURSES.filter((course) => course.uni === 'dut')
+  assert.equal(dut.method, 'pending',
+    'DUT must stay pending until a complete university-wide APS and subject-counting method is verified')
+  assert.ok(dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('31 October') && dut.methodNote.includes('31 December'),
+    'DUT card must distinguish the general 2027 close date from the two named faculty extensions')
+  assert.ok(dut.methodNote.includes('8-point top band') && dut.methodNote.includes('subject baskets'),
+    'DUT card must explain why a points conversion table alone does not establish the general APS formula')
+  assert.ok(dut.methodNote.includes('Financial Information Systems') && dut.methodNote.includes('Surveying'),
+    'DUT card must distinguish the route-specific best-six ranking and weighted Surveying formula')
+  assert.ok(dut.methodNote.includes('doubles Mathematics and Physical Sciences') && dut.methodNote.includes('excludes LO'),
+    'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
+  assert.equal(dutCourses.length, 23,
+    'DUT should expose fifteen faculty-flyer leads plus eight additional official 2027 CAO Handbook programme routes')
+  assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
+    'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should be the only 28-point DUT routes')
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 18,
+    'DUT routes without a single published numeric point total must use a descriptive NSC-entry label, never a made-up APS')
+
+  const dutCaoRoutes = dutCourses.filter((course) =>
+    course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+  )
+  assert.equal(dutCaoRoutes.length, 8,
+    'DUT should expose eight additional programme routes from the official CAO 2027 Handbook')
+  assert.ok(dutCaoRoutes.every((course) =>
+    course.sourceYear === 2027 && course.applicationDeadline === '2026-09-30' && Boolean(course.programmeCode) && Boolean(course.admissionReview),
+  ), 'Every added DUT CAO route must preserve source year, published closing date, programme code and pending-method review warning')
+  assert.deepEqual(
+    Object.fromEntries(dutCaoRoutes.map((course) => [course.programmeCode, course.minAps])),
+    {
+      'DU-D-BI3': 0,
+      'DU-D-BI4': 0,
+      'DU-D-DA4': 0,
+      'DU-P-DA4': 0,
+      'DU-D-CLM': 0,
+      'DU-D-DPP': 0,
+      'DU-D-PD3': 25,
+      'DU-I-ECT': 28,
+    },
+    'DUT CAO numeric thresholds must only be entered where the handbook prints a single explicit minimum'
+  )
+  assert.ok(dutCaoRoutes.filter((course) => course.minAps === 0).every((course) =>
+    course.thresholdDescription?.length >= 30,
+  ), 'DUT CAO routes without a fixed numeric minimum must retain descriptive threshold text')
+  assert.equal(COURSES.find((course) => course.programmeCode === 'DU-D-DA4')?.campuses?.[0], 'ML Sultan/Steve Biko Campus',
+    'DUT Durban Accounting Foundation route must retain the handbook campus code')
+  assert.equal(COURSES.find((course) => course.programmeCode === 'DU-P-DA4')?.campuses?.[0], 'Pietermaritzburg',
+    'DUT Pietermaritzburg Accounting Foundation route must remain separate')
+  assert.equal(COURSES.find((course) => course.programmeCode === 'DU-I-ECT')?.campuses?.[0], 'Indumiso Campus',
+    'DUT Civil Technology Education route must preserve the Indumiso campus')
+
+  assert.ok(dutCourses.filter((course) => course.faculty === 'Engineering and the Built Environment').every((course) =>
+    course.applicationDeadline === '2026-12-31' && course.thresholdDescription?.includes('no numeric APS total'),
+  ), 'DUT 2027 Engineering ECP leads must preserve the stated 31 December deadline and the absence of a numeric APS')
+  assert.ok(dutCourses.filter((course) => course.programmeSourceUrl === 'https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf').every((course) =>
+    course.applicationDeadline === '2026-10-31',
+  ), 'DUT Applied Sciences faculty-flyer leads must preserve the 31 October 2026 extension date')
+  const dutLeads = matchesForUniversity(dut, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['maths-lit', 100],
+    ['tech-maths', 100], ['physical-sciences', 100], ['tech-sciences', 100],
+    ['civil-tech', 100], ['life-sciences', 100], ['accounting', 100], ['agricultural-sciences', 100], ['geography', 100],
+    ['business-studies', 100], ['tourism', 100], ['it', 100],
+    ['life-orientation', 100],
+  ]))
+  assert.equal(dutLeads.length, 23, 'All DUT source-linked programme leads must appear in the results workflow')
+  assert.ok(dutLeads.every((match) =>
+    match.status === 'review' && match.aps.total === 0 && match.apsShort === 0 &&
+    match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+  ), 'No DUT programme lead may produce an unofficial APS total or eligibility outcome while its university method is pending')
+  assert.ok(dutLeads.some((match) => match.course.id === 'dut-bengtech-chemical-ecp' &&
+    match.course.requirements.some((requirement) => requirement.anyOf.includes('tech-sciences') && requirement.min === 60)),
+  'DUT engineering ECP requirements must preserve Technical Sciences as a valid Level 5 alternative')
+  assert.ok(dutLeads.every((match) => match.course.programmeSourceUrl && match.course.programmeCode && match.course.admissionReview),
+    'Every DUT research lead must retain official source, CAO code and review warning')
+
+  const dutChatReply = getReply('What can I study?', {
+    profile: profile([['english-fal', 80], ['sepedi-hl', 80], ['maths', 70], ['physical-sciences', 70]]),
+    selectedUnis: [dut],
+  })
+  assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
+    'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
+
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+} finally {
+  await server.close()
+}

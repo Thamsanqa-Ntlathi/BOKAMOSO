@@ -1,0 +1,135 @@
+# Durban University of Technology (DUT) — 2027 APS and programme-rule audit
+
+**Reviewed:** 16 December 2026  
+**Decision:** pending — no university-wide counted-subject method verified.
+
+## 1. General 2027 admissions and deadlines
+
+The official DUT 2027 Application and Registration FAQ says all undergraduate applications go through the Central Applications Office (CAO), and gives **30 September 2026** as the general 2027 closing date. It says some programmes have earlier closing dates and directs applicants to the official Study Opportunities and Career Leaflets pages to check both compulsory subjects and points. The FAQ does not publish a common APS subject-counting formula.
+
+DUT's official 2027 programmes page links two named faculty notices:
+
+- **Applied Sciences:** the official extension advertisement says applications are extended to **31 October 2026**. This date is past by the audit date.
+- **Engineering and the Built Environment:** the official “New Programmes for 2027 Entry” advertisement says **31 December 2026**. This date remains future on the audit date, but applies only to the eight programmes in that flyer.
+
+These named notices are exceptions for their listed programmes. They do not replace the general 30 September date for every DUT qualification.
+
+## 2. Points conversion found in career leaflets
+
+Two official programme leaflets checked in this audit (Analytical Chemistry and Food Science and Technology) publish this NSC points table:
+
+| NSC percentage | Points shown |
+|---|---:|
+| 90–100% | 8 |
+| 80–89% | 7 |
+| 70–79% | 6 |
+| 60–69% | 5 |
+| 50–59% | 4 |
+| 40–49% | 3 |
+| 30–39% | 2 |
+| 20–29% | 1 |
+
+This confirms a points conversion in those programme leaflets, but it does not define one general APS subject-counting method. The inspected leaflets use programme-specific entry rules.
+
+### Diploma in Analytical Chemistry
+
+- Qualification code: DIACH1.
+- SAQA ID: 98010.
+- Location: Steve Biko Campus.
+- NSC Diploma entry.
+- English Level 4, Mathematics Level 4, Physical Sciences Level 3.
+- Two other recognised NSC 20-credit subjects at Level 3.
+- The leaflet does not state a numeric APS total for this route.
+- The leaflet displays 2026 programme fees and a 30 September 2026 application closing date.
+
+### Bachelor of Applied Science in Food Science and Technology
+
+- Qualification code: BSFST1.
+- SAQA ID: 101564.
+- Location: Steve Biko Campus.
+- The leaflet states **28 points or more excluding Life Orientation**.
+- Compulsory requirements: English Level 4, Mathematics Level 4, Physical Sciences Level 4 and Life Sciences Level 4, plus one other recognised 20-credit NSC subject at Level 4.
+- The official 2027 Applied Sciences flyer independently lists the programme with 28 points and named subject levels.
+
+The explicit Life Orientation exclusion must be preserved for this named route, but not generalized across every DUT programme without a current institutional rule.
+
+## 3. Two 2027 faculty notices and their distinct rules
+
+### Applied Sciences extension flyer
+
+The official notice lists seven programmes and says the CAO deadline is 31 October 2026. Three entries publish 28 points; the remaining entries express entry through compulsory NSC subject achievement levels and additional-subject counts without a numeric APS total. The project has seven source-linked Applied Sciences leads. No missing total has been inferred.
+
+### Engineering and the Built Environment ECP flyer
+
+The official flyer lists eight new 2027 ECP routes and a 31 December 2026 closing date. It publishes NSC Degree entry and programme subject-level requirements, including accepted Mathematics/Technical Mathematics and Physical Sciences/Technical Sciences alternatives. It does not publish numeric APS totals for those eight routes. The project keeps them as descriptive, unscored research leads rather than assigning zero points or fabricating thresholds.
+
+## 4. Current career-leaflet examples — route-specific scoring
+
+A further check of the live official Career Leaflets index found two additional route pages that show why individual DUT scoring rules must not be collapsed into one general APS:
+
+### ND: Financial Information Systems
+
+- The current official programme page requires English HL Level 3 or FAL Level 4; Mathematics Level 3 or Mathematical Literacy Level 5; Accounting Level 3; and two additional 20-credit subjects at Level 3.
+- The two additional subjects cannot include Life Orientation or more than one language.
+- Applicants are ranked using their six best subjects excluding Life Orientation.
+- The page does not publish one numeric NSC point total or a complete common point-conversion rule for every DUT programme.
+- Source: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
+
+### ND: Surveying
+
+- The current official programme page publishes a separate NSC conditional-acceptance score of **28**.
+- Its route-specific formula converts NSC achievement levels to 1–7 points, doubles the Mathematics and Physical Sciences scores, and adds the subject scores together.
+- It explicitly says that Life Orientation receives no points; final selection remains at the Head of Department's discretion.
+- The page does not say that this weighted formula applies to other DUT routes, and it does not establish a university-wide subject-count rule.
+- Source: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
+
+These pages are current official route-level evidence, but neither page states that its detailed requirements are a complete university-wide 2027 APS specification. They strengthen the case for keeping DUT pending rather than implementing the 8-point table from other leaflets as a universal method.
+
+## 5. Product decision
+
+- Keep `DUT.method = 'pending'` and its maximum at zero.
+- Retain the 15 source-linked programme leads as review / not assessed.
+- Preserve the three published 28-point Applied Sciences minima.
+- Keep the twelve non-numeric route descriptions as descriptive entry requirements, not APS zero.
+- Preserve route-specific deadlines without applying them to the whole institution.
+- Do not implement the 8-point conversion as a universal calculator until the university clarifies subject count, subject categories, Life Orientation handling and selection rules for all faculties.
+
+## Additional 2027 programme routes — official CAO Handbook
+
+The official **CAO Handbook Entry 2027** adds eight more DUT programme routes beyond the earlier Applied Sciences and Engineering & Built Environment faculty notices. All eight are stored as programme-specific review leads; they do not resolve the common DUT APS formula.
+
+| Programme | CAO code | Published minimum points | NSC entry summary |
+| --- | --- | ---: | --- |
+| Diploma in Business & Information Management | DU-D-BI3 | Not stated | Diploma endorsement; English HL Level 3 / FAL Level 4; Mathematics Level 3 / Mathematical Literacy Level 4; four 20-credit subjects Level 3, excluding LO |
+| Diploma in Business and Information (Four-Year Foundation Programme) | DU-D-BI4 | Not stated | Same NSC subject levels; distinct four-year foundation route |
+| Diploma in Accounting (Four-Year Foundation Programme), Durban | DU-D-DA4 | No single figure (24–25 points considered) | English Level 4; Mathematics Level 3 / Mathematical Literacy Level 5 / Accounting Level 4; three further 20-credit subjects Level 3 |
+| Diploma in Accounting (Four-Year Foundation Programme), Pietermaritzburg | DU-P-DA4 | No single figure (24–25 points considered) | Same NSC subject requirements; separate campus code |
+| Diploma in Clothing Management | DU-D-CLM | Not stated | Diploma endorsement; English Level 3; four 20-credit subjects Level 3; selection test |
+| Diploma in Pulp and Paper Technology | DU-D-DPP | Not stated | Diploma endorsement; English Level 3; Mathematics and Physical Sciences Level 4; two additional 20-credit subjects Level 3 |
+| Diploma in Management Sciences: Operations | DU-D-PD3 | 25 | Diploma endorsement; English HL Level 3 / FAL Level 4; Mathematics Level 3 / Mathematical Literacy Level 4; three 20-credit subjects Level 3 |
+| BEd Senior Phase and FET Teaching: Civil Technology | DU-I-ECT | 28 | Bachelor endorsement; English Level 4; named technical/mathematics subject Level 4 or Mathematical Literacy Level 5; three 20-credit subjects Level 4 |
+
+The CAO source states a “not more than one language” restriction for several additional-subject groups. The current subject matcher can require distinct subjects but cannot enforce a maximum-language count, so that restriction is preserved in learner-facing notes and these courses remain review-only. Business and Information routes exclude Life Orientation. Pulp and Paper Technology explicitly does not accept Mathematical Literacy or Technical Mathematics instead of Mathematics, or Technical Sciences instead of Physical Sciences. The BEd Civil Technology route is listed at Indumiso Campus.
+
+The distinction between fixed numeric points and incomplete ranges is deliberate:
+- Operations (25) and BEd Civil Technology (28) each carry a single CAO-published points minimum.
+- Accounting Foundation says 24–25 points will be considered. This is not a single threshold, so Bokamoso does not assign 24 or 25.
+- The other five records do not publish one numeric points total.
+
+The general CAO first-term closing date for these entries is **30 September 2026**, which had passed by this audit date (15 December 2026). CAO late-application handling is programme-specific; the app does not treat a passed date as proof that late applications remain available.
+
+All eight records carry source year 2027, their exact CAO programme code, the official CAO Handbook source and a pending-method review warning. They expand course discovery only and do not calculate a DUT APS or determine eligibility.
+
+Official source: [CAO Handbook Entry 2027](https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf), Administration (printed page 61), Accounting/Financial Management (page 48), Education (page 83), Manufacturing (page 149) and Technology/Processing (page 188).
+
+## 6. Official sources
+
+- 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
+- 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
+- 2027 Faculty of Applied Sciences CAO extension advertisement: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
+- 2027 Faculty of Engineering and Built Environment ECP advertisement: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
+- Career Leaflets index: https://www.dut.ac.za/student_services/career_leaflets/
+- ND: Financial Information Systems route: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
+- ND: Surveying route and weighted NSC formula: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
+- Diploma in Analytical Chemistry leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Chemistry.pdf
+- Bachelor of Applied Science in Food Science and Technology leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Food%20Tech.pdf

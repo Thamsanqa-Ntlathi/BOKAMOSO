@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
+import { getProfileInputIssue } from '@/lib/aps'
 import { UNIVERSITIES } from '@/data/universities'
 
 interface Props {
@@ -16,16 +17,19 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
-  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && s.mark >= 0).length
+  const hasEnteredMark = (mark: number | '') =>
+    typeof mark === 'number' && Number.isFinite(mark) && mark >= 0 && mark <= 100
+  const marksCount = profile.subjects.filter((s) => hasEnteredMark(s.mark)).length
   const hasEnglish = profile.subjects.some(
-    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark >= 0,
+    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && hasEnteredMark(s.mark),
   )
+  const profileInputIssue = getProfileInputIssue(profile)
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return marksCount >= 2 && hasEnglish
+    if (step === 1) return !profileInputIssue && marksCount >= 2 && hasEnglish
     return selected.length > 0
-  }, [step, marksCount, hasEnglish, selected.length])
+  }, [step, marksCount, hasEnglish, selected.length, profileInputIssue])
 
   const setSubject = (index: number, patch: Partial<SubjectMark>) => {
     const subjects = profile.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s))
@@ -58,20 +62,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
             </h2>
           </div>
           <div className="flex gap-2" role="tablist" aria-label="Progress">
-            {STEPS.map((label, i) => (
-              <button
-                key={label}
-                role="tab"
-                aria-selected={i === step}
-                aria-label={label}
-                onClick={() => setStep(i)}
-                className="h-2.5 cursor-pointer rounded-full transition-all"
-                style={{
-                  width: i === step ? 32 : 12,
-                  background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
-                }}
-              />
-            ))}
+            {STEPS.map((label, i) => {
+              const canOpenStep = i <= step || i === 1 || (i === 2 && !profileInputIssue && marksCount >= 2 && hasEnglish)
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === step}
+                  aria-label={label}
+                  aria-disabled={!canOpenStep}
+                  disabled={!canOpenStep}
+                  onClick={() => canOpenStep && setStep(i)}
+                  className="h-2.5 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{
+                    width: i === step ? 32 : 12,
+                    background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
+                  }}
+                />
+              )
+            })}
           </div>
         </div>
 
@@ -139,6 +149,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     </option>
                   ))}
                 </select>
+              </div>
+              <div>
+                <label htmlFor="w-school-quintile" className="label-caps">
+                  Public school quintile (optional)
+                </label>
+                <select
+                  id="w-school-quintile"
+                  value={profile.schoolQuintile ?? 'unknown'}
+                  onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
+                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  <option value="unknown">I’m not sure</option>
+                  <option value="q1-q3">Public school — Quintile 1, 2 or 3</option>
+                  <option value="q4-q5">Public school — Quintile 4 or 5</option>
+                  <option value="private-or-other">Independent school / other</option>
+                </select>
+                <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                  NMU adds 7 Applicant Score points only for public ordinary-school Quintile 1–3 applicants with 50% or higher in Life Orientation. Leave this as “not sure” unless you know your school’s official quintile.
+                </p>
               </div>
             </div>
             <div>
@@ -224,7 +254,10 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         placeholder="—"
                         onChange={(e) => {
                           const v = e.target.value
-                          setSubject(i, { mark: v === '' ? '' : Math.min(100, Math.max(0, Number(v))) })
+                          // Preserve what the learner entered. The APS validation
+                          // layer must be able to flag an invalid value instead
+                          // of silently converting it into a different mark.
+                          setSubject(i, { mark: v === '' ? '' : Number(v) })
                         }}
                         className="w-full rounded-lg border bg-white px-3 py-2.5 text-center text-sm outline-none"
                         style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
@@ -256,11 +289,15 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 + Add a subject
               </button>
             )}
-            {!canNext && (
+            {profileInputIssue ? (
+              <p role="alert" className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
+                {profileInputIssue} Correct this entry before continuing. A genuine 0% is valid.
+              </p>
+            ) : !canNext ? (
               <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
                 Add English plus at least one more subject mark to continue.
               </p>
-            )}
+            ) : null}
           </div>
         )}
 

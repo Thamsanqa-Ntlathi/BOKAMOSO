@@ -1,0 +1,105 @@
+# Mangosuthu University of Technology (MUT) — 2027 APS verification audit
+
+**Review date:** 16 December 2026  
+**Institution:** Mangosuthu University of Technology (MUT)  
+**Calculator status:** Pending — do not calculate a university-wide MUT score.
+
+## Findings
+
+MUT's current official general admissions page says faculty aggregates use the best five NSC subjects. The published matrix is:
+
+| NSC percentage | MUT points |
+| --- | ---: |
+| 90–100% | 8 |
+| 80–89% | 7 |
+| 70–79% | 6 |
+| 60–69% | 5 |
+| 50–59% | 4 |
+| 40–49% | 3 |
+| 0–39% | Not published |
+
+The page does not define how marks below 40% are treated and does not state a university-wide Life Orientation rule. Those are material omissions: a best-five calculator cannot safely decide which subjects qualify or what a learner receives for a below-40% mark without them.
+
+The current official Apply page adds faculty-specific subject requirements:
+
+- **Management Sciences:** 25-point minimum stated for all programmes; English, Mathematics and Accounting at 50% or above; further departmental screening.
+- **Engineering:** English, Mathematics and Physics at 50% or above; further departmental screening. No faculty-wide numeric points floor is given on this page.
+- **Applied and Health Sciences:** English, Mathematics, Physical Science, Agricultural Science and Life Sciences at 50% or above; further departmental screening. No complete faculty-wide points formula is given on this page.
+
+Other current official department pages publish programme-specific constructions that differ from the general best-five statement:
+
+- ICT: minimum 23 points from the best six subjects, excluding Life Orientation, with English and Mathematics or Mathematical Literacy included.
+- Accounting and Law: 25-point minimum with a named subject basket; additional subjects are explicitly excluding Life Orientation.
+- Marketing: 25-point minimum; English plus Mathematics, Mathematical Literacy or Accounting and four other subjects; Life Orientation and achievement Levels 1 and 2 are excluded from selection.
+
+The 2026 First-Year Prospectus repeats the 40–100% conversion but is not a 2027 source and does not supply the missing bands or a universal LO rule. The current Apply page does not publish a complete replacement 2027 score specification.
+
+## New 2027 programme evidence — official CAO Handbook
+
+The official **CAO Handbook Entry 2027** now provides programme-level data that was missing from the previous MUT audit. It identifies individual programme codes, entry requirements, durations and, for some routes, numeric minimum points. Nineteen NSC-facing MUT routes have been transcribed into `src/data/courses.ts` as review-only records. The published numeric minima are:
+
+| 2027 programme | CAO code | Published minimum points |
+| --- | --- | ---: |
+| Diploma in Office Management & Technology | MN-M-DOT | 25 |
+| Diploma in Agriculture: Animal Production | MN-M-DPN | 25 |
+| Diploma in Agriculture: Animal Production (ECP) | MN-M-DP5 | 25 |
+| Diploma in Agriculture: Crop Production | MN-M-DCP | 25 |
+| Diploma in Agriculture: Crop Production (ECP) | MN-M-DC4 | 25 |
+| Diploma in Community Extension | MN-M-DCX | 22 |
+| Diploma in Nature Conservation | MN-M-DCN | 28 |
+| Bachelor of Applied Science in Nature Conservation | MN-M-BNT | 34 |
+| Diploma in Accounting | MN-M-DAT | 25 |
+| Diploma in Public Finance & Accounting | MN-M-DFP | 25 |
+| Diploma in Public Finance & Accounting (ECP) | MN-M-DFY | 25 |
+
+The same handbook lists no numeric CAO points total in the relevant column for the following NSC engineering routes; the published entry-level requirements are recorded as text rather than turned into an invented points figure:
+
+- Diploma in Chemical Engineering (MN-M-DCE).
+- Diploma in Civil Engineering (MN-M-DCV) and its separate ECP route (MN-M-DC5).
+- Diploma in Surveying (MN-M-DSV).
+- Diploma in Electrical Engineering (MN-M-DEE) and its separate ECP route (MN-M-DE5).
+- Diploma in Mechanical Engineering (MN-M-DME) and its separate ECP route (MN-M-DM5).
+
+The programme details remain route-specific. For example, the Office Management & Technology note explicitly excludes Life Orientation and achievement levels 1 and 2 from selection for that programme; it does **not** settle the university-wide LO rule. The Agriculture routes list distinct English, Mathematics/Technical Mathematics or Mathematical Literacy, science and Agricultural/Life Sciences requirements. The Mechanical Engineering page calls Mechanical Technology a recommended subject, so it is not encoded as a compulsory minimum. The Community Extension entry includes a note whose wording gives additional Biology/Geography/commercial-subject selection guidance; that wording is preserved in the course note for institutional confirmation. The Bachelor of Applied Science in Nature Conservation entry lists a 34-point total but its NSC subject-level column does not provide a complete current NSC subject combination, so no extra NSC prerequisites are inferred.
+
+This is a meaningful increase in programme discovery, not a resolution of the APS method. The general MUT matrix remains incomplete below 40%, general Life Orientation treatment remains unstated, and different official programme/faculty pages use different counted-subject baskets. All nineteen course entries therefore stay review-only. The current CAO Handbook's first-term closing date is generally 30 September 2026 for many of these entries, which has passed as at 15 December 2026; the handbook also lists separate dates for some alternative entry routes. No record claims that a specific 2027 programme is currently open or has places remaining.
+
+**Official 2027 source:** CAO Handbook Entry 2027, including Office Management & Technology (printed page 61), Agriculture/Nature Conservation (pages 67–69) and Engineering (pages 91–93):
+https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+
+## Calculator decision
+
+Keep MUT's institutional APS/AP method **pending**. Do not:
+- assign zero, one, or any other value to 0–39%;
+- assume Life Orientation is included or excluded from the general best-five calculation;
+- silently substitute the ICT best-six formula for the university's best-five statement;
+- generalise faculty-specific minimums or subject baskets to all MUT programmes;
+- convert the 25-point Management Sciences threshold into a universal institutional minimum.
+
+Programme-specific requirements can be represented independently where the relevant official programme source, year, subject basket and selection notes are captured. They must not produce a calculated MUT eligibility outcome while the institutional method remains unresolved.
+
+## Official sources checked
+
+All pages below were rechecked on 15 December 2026. Where the page does not state an intake year, it is labelled as a current page rather than a 2027 prospectus.
+
+1. General admission requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+2. Apply page and faculty-specific minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
+3. First-Year Prospectus (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
+4. ICT department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
+5. Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
+6. Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
+
+## Remaining evidence request
+
+MUT must publish or directly confirm:
+- the points for all marks below 40%;
+- whether Life Orientation is counted in the general best-five aggregate;
+- whether the best-five formula applies across every faculty or whether the official faculty/programme-specific subject baskets supersede it;
+- the authoritative 2027 rules where the current pages do not identify an intake year.
+
+Until those points are resolved, the safe learner-facing result is **review / not assessed**.
+
+
+## Additional current institutional notices
+
+MUT's current registration page now publishes 2027 registration dates of **18–22 January 2027** and directs applicants to check their application status via CAO. This is a registration timetable, not evidence that applications for every programme remain open or that places are available. Source: https://www.mut.ac.za/registration/ (current page checked 15 December 2026).

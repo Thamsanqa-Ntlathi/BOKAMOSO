@@ -11,9 +11,13 @@ export interface LearnerProfile {
   province: string
   interests: string[]
   subjects: SubjectMark[]
+  /** NMU's 7-point Applicant Score bonus depends on the learner's public-school quintile. */
+  schoolQuintile?: 'q1-q3' | 'q4-q5' | 'private-or-other' | 'unknown'
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'pending'
+export type ApsMethod = 'unisa' | 'tut' | 'standard7' | 'standard8' | 'nmu' | 'cput' | 'cut' | 'ump' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+
+export type CputApsMethod = 'method1' | 'method2' | 'method3'
 
 export interface University {
   id: string
@@ -38,6 +42,16 @@ export interface SubjectRequirement {
   /** Minimum percentage required */
   min: number
   label: string
+  /** Optional different thresholds for alternative subjects in the same requirement. */
+  minimumBySubject?: Record<string, number>
+  /** Minimum number of distinct subjects from anyOf that must meet the threshold. Defaults to one. */
+  minSubjects?: number
+  /** Minimum combined institution-specific APS points for the selected minSubjects, when published. */
+  minTotalPoints?: number
+  /** Require distinct subjects from earlier requirements in the same programme. */
+  distinctFromPrevious?: boolean
+  /** Exclude subjects already allocated to named institutional APS categories. */
+  excludeApsCategories?: Array<'category1' | 'category2' | 'category3'>
 }
 
 export interface Course {
@@ -47,17 +61,46 @@ export interface Course {
   faculty: string
   /** Minimum APS in that university's own scale */
   minAps: number
+  /** Optional upper APS bound for a restricted alternative-entry route, e.g. an ECP band. */
+  maxAps?: number
+  /** Some programmes publish a different APS minimum for an alternative subject route, e.g. Mathematics vs Mathematical Literacy. */
+  minApsBySubject?: Record<string, number>
+  /** CPUT prospectus selects one of three different APS formulas by qualification. */
+  apsMethod?: CputApsMethod
+  /** Official programme identifiers and source metadata, when published. */
+  programmeCode?: string
+  saqaId?: string
+  campuses?: string[]
+  sourceYear?: number
+  /** Published programme deadline (ISO date), if an official intake notice states one. */
+  applicationDeadline?: string
+  /** Human-readable published entry route when a numeric APS floor is not stated. */
+  thresholdDescription?: string
+  /** Set when the programme uses a non-APS assessment that this app does not calculate. */
+  scoreType?: 'aps' | 'not-calculated'
+  /** Direct official programme page used for a current cross-check, where available. */
+  programmeSourceUrl?: string
+  /** Non-computational admission ambiguity that must be confirmed with the institution. */
+  admissionReview?: string
   requirements: SubjectRequirement[]
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** General NSC endorsement that must also be met for institutions with explicit baseline rules. */
+  nscEndorsement?: 'bachelor' | 'diploma'
+  /** Additional subjects scored in a separate institutional APS category, e.g. WSU Category 3 Life Orientation. */
+  apsBonusSubjects?: string[]
 }
 
 export interface CountedSubject {
   subject: string
   mark: number
   points: number
+  /** Weight applied to the raw percentage in CPUT's formula (normally 1, or 2 for a doubled subject). */
+  weight?: number
+  /** Used by institutions whose APS formula assigns subjects to named groups. */
+  category?: 'category1' | 'category2' | 'category3'
 }
 
 export interface ApsResult {
@@ -67,9 +110,17 @@ export interface ApsResult {
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
+  /** Official-source ambiguities that prevent this estimate from being treated as final. */
+  reviewNotes?: string[]
+  /** CPUT has a different APS formula per programme; record the one used for this result. */
+  formulaMethod?: CputApsMethod
+  formulaLabel?: string
+  /** A separately published addition to the main six-subject score, e.g. NMU's quintile bonus. */
+  bonusPoints?: number
+  bonusLabel?: string
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
 
 export interface CourseMatch {
   course: Course
@@ -79,6 +130,8 @@ export interface CourseMatch {
   gaps: string[]
   /** How many APS points short (in that uni's scale), 0 if met */
   apsShort: number
+  /** APS threshold for the route selected from the learner's entered subject marks. */
+  requiredAps: number
 }
 
 export interface ChatMessage {
@@ -87,4 +140,37 @@ export interface ChatMessage {
   chips?: string[]
 }
 
-export interface TvetCollege { name: string; province: string }
+export interface TvetCollege { name: string; province: string; aliases?: string[]; website?: string; websiteLabel?: string }
+
+
+export interface TvetProgramme {
+  id: string
+  /** Qualification title as published by DHET. */
+  name: string
+  saqaId: string
+  programmeCode: string
+  nqfLevel?: number
+  field: string
+  nsfasAllowances: 'Yes' | 'No' | 'Not stated'
+  /** Canonical names matching the public-college directory in tvet.ts. */
+  colleges: string[]
+  sourceSection: 'DHET occupational qualifications' | 'Dual System Pilot Project'
+  sourceYear: 2026
+}
+
+/** Course routes transcribed from a college's own current public programme page. */
+export interface TvetCollegeOffering {
+  id: string
+  college: string
+  programme: string
+  system: 'NC(V)' | 'NATED / Report 191' | 'Occupational qualification'
+  /** Exact level range stated by the source, or an explicit note where it is omitted. */
+  levelLabel: string
+  campus?: string
+  sourceUrl: string
+  /** Official admission, phase-out, or teach-out caveat for this offering. */
+  statusNote?: string
+  /** Direct official source supporting the caveat, where published. */
+  statusSourceUrl?: string
+  sourceCheckedAt: string
+}

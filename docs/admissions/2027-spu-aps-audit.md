@@ -1,0 +1,92 @@
+# Sol Plaatje University (SPU) — 2027 APS verification audit
+
+**Checked:** 16 December 2026  
+**Decision:** pending — do not calculate an SPU score for the 2027 intake.
+
+## Scope
+
+This audit checks whether a complete official source supports a reusable SPU NSC scoring method for the 2027 admission cycle. A programme-level APS minimum is not sufficient to define an institution-wide calculator.
+
+## 2027 cycle evidence
+
+SPU's official undergraduate application page says the 2027 application period was open until **31 October 2026**. The date had passed by this audit.
+
+The official prospectus index says “download the latest” undergraduate prospectus but exposes only a short-link download; the destination did not resolve to a readable document during this recheck. The separate official admission-requirements page states that its minimum academic requirements are for **2026**. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
+
+## Additional 2027 prospectus lead — not yet primary-source verified
+
+A complete document titled **Sol Plaatje University Undergraduate Prospectus: General Information and Admission Requirements 2027** has surfaced on a third-party prospectus-hosting domain:
+
+- Third-party copy: https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
+- Its cover explicitly says Undergraduate Prospectus 2027.
+- Its admission-requirements page reproduces the same points table found in SPU's official 2026 prospectus and official calculator image: base bands 0–29%=1 through 90–100%=8; Mathematics and Home Language bonuses of +1 or +2 by band; and a separate Life Orientation scale from 0 to 4.
+- The official prospectus index on SPU's domain still exposes a short-link rather than a directly inspectable 2027 PDF, and the official admission-requirements page continues to describe its programme requirements as 2026.
+
+This is useful discovery evidence, but the third-party host does not establish the provenance or completeness of the document. Its scoring table matches the official 2026 table; it does not, on its own, verify the exact 2027 subject-slot selection rule, how the additional points are capped/combined, or that all 2027 programme thresholds are current. A secondary transcription describing six academic slots plus a separate LO score is not substituted for an SPU-published 2027 specification.
+
+The official 2026 calculator image also confirms the scoring columns, but not the complete subject-selection procedure: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
+
+Until the 2027 document can be obtained from an SPU-controlled destination or confirmed by the university, keep the 2027 copy as a research lead only. Do not retag the eight historical course rows as 2027 or activate a calculator.
+
+## What the official 2026 prospectus says
+
+On the admission-requirements page (prospectus page 2), SPU publishes these point bands:
+
+| NSC percentage | Base SPU points | Additional points shown for Mathematics and Home Language | Life Orientation points |
+|---|---:|---:|---:|
+| 90–100% | 8 | +2 | 4 |
+| 80–89% | 7 | +2 | 3 |
+| 70–79% | 6 | +2 | 2 |
+| 60–69% | 5 | +2 | 1 |
+| 50–59% | 4 | +1 | 0 |
+| 40–49% | 3 | +1 | 0 |
+| 30–39% | 2 | 0 | 0 |
+| 0–29% | 1 | 0 | 0 |
+
+The prospectus also says that all academic programmes require English Home Language at NSC Level 4 or English First Additional Language at Level 5. It notes that the additional language points apply to any official language taken as Home Language.
+
+The prospectus text does not provide enough information in this table to safely infer the full subject-selection procedure, the exact number of subjects to aggregate, the handling/cap of additional points, or every programme-specific exception. The 2026 PDF text was searched for “six best” and “best six”; neither phrase was found. These are material calculator inputs, not cosmetic details.
+
+The 2026 prospectus gives programme-level examples, including a minimum APS 30 for the BSc and APS 25 for the Higher Certificate in Court Interpreting. Those are dated 2026 thresholds and are not represented as confirmed 2027 requirements.
+
+## Historical 2026 programme-reference tranche
+
+Eight programme routes from SPU's official 2026 Undergraduate Prospectus have been transcribed into the university course catalogue. Every row carries `sourceYear: 2026`, a direct official PDF page link and a learner-facing warning that the requirements are historical and not verified for 2027:
+
+| 2026 programme reference | Published minimum APS | Key published subject/entry requirements |
+| --- | ---: | --- |
+| Bachelor of Arts (SAQA 98922) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 2 or Mathematical Literacy 3. Geography major additionally needs Geography 4. |
+| BCom Accounting (SAQA 118404) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 5, or Mathematics 4 plus Accounting 3. |
+| BCom Economics (SAQA 118906) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 4. |
+| BEd Foundation Phase (EDU720; SAQA 119582) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Mathematics 3 or Mathematical Literacy 4. A separate certificate/diploma entry route is stated at APS 25 plus an SAQA-accredited ECD Level 5 qualification; it is not blended into this bachelor route. |
+| BEd Intermediate Phase — Languages, Mathematics, Natural Sciences and Technology (EDU723; SAQA 99722) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Mathematics 4, Physical Sciences 4 and Life Sciences 4. |
+| BEd Intermediate Phase — Languages, Social Sciences and Life Skills (EDU724; SAQA 99722) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Geography 4 or History 4. |
+| Diploma in ICT: Applications Development (SAQA 93728) | 25 | Diploma endorsement; English HL 4 / FAL 5; Mathematics 3 or Mathematical Literacy 5. CAT or IT is recommended, not compulsory. |
+| Diploma in Agriculture (SAQA 120923) | 25 | Diploma endorsement; English HL 4 / FAL 5; Mathematics 3 or Mathematical Literacy 5; Physical Sciences 3; Life Sciences 3 or Agricultural Sciences 3. |
+
+These are catalogue references, not 2027 requirements or admission forecasts. The source prospectus is explicitly the 2026 edition. The SPU 2027 application page's listed closing date of **31 October 2026** has passed, and the official prospectus index still linked the 2026 undergraduate prospectus on the 16 December 2026 recheck. The catalogue deliberately omits a live application status, a current closing date and campus availability for these historical rows.
+
+The general APS calculator remains disabled. The 2026 programme minima are displayed only as dated source information; the app still returns **review / not assessed**, with zero calculated APS, zero score maximum and zero points deficit. Complex alternatives such as BCom Accounting's Mathematics 5 OR Mathematics 4 plus Accounting 3 are preserved in the route notes instead of being flattened into an inaccurate single prerequisite rule.
+
+Official programme references:
+- [2026 Undergraduate Prospectus, programme overview and SAQA identifiers](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=2)
+- [Bachelor of Education routes, EDU720, EDU723 and EDU724](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7)
+- [BCom Accounting and BCom Economics](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=13)
+- [Bachelor of Arts](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=18)
+- [Diploma in ICT: Applications Development](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=25)
+- [Diploma in Agriculture](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=27)
+
+## Source handling
+
+A third-party-hosted copy titled 2027 Undergraduate Prospectus is now recorded above as a discovery lead. It is not used to activate the method because the official SPU destination could not be inspected and the third-party source does not establish provenance. The official site continues to link to its latest prospectus through a short-link and its separate admission-requirements page still states 2026.
+
+## Product decision
+
+Keep SPU's directory method as pending, its score maximum at 0, and its learner-facing result as review / not assessed. Do not convert the historical table into a live 2027 calculator until SPU supplies a complete official source describing subject selection and bonus handling.
+
+## Official sources
+
+- 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
+- Official prospectus index (latest prospectus is exposed through a short-link): https://www.spu.ac.za/index.php/prospectus-2026/
+- 2026 Undergraduate Prospectus, page 2: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
+- Current SPU admission-requirements page (states that programme requirements apply to 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
