@@ -1,6 +1,6 @@
 # Sol Plaatje University (SPU) — 2027 APS verification audit
 
-**Checked:** 15 December 2026  
+**Checked:** 16 December 2026  
 **Decision:** pending — do not calculate an SPU score for the 2027 intake.
 
 ## Scope
@@ -33,6 +33,33 @@ The prospectus also says that all academic programmes require English Home Langu
 The prospectus text does not provide enough information in this table to safely infer the full subject-selection procedure, the exact number of subjects to aggregate, the handling/cap of additional points, or every programme-specific exception. The 2026 PDF text was searched for “six best” and “best six”; neither phrase was found. These are material calculator inputs, not cosmetic details.
 
 The 2026 prospectus gives programme-level examples, including a minimum APS 30 for the BSc and APS 25 for the Higher Certificate in Court Interpreting. Those are dated 2026 thresholds and are not represented as confirmed 2027 requirements.
+
+## Historical 2026 programme-reference tranche
+
+Eight programme routes from SPU's official 2026 Undergraduate Prospectus have been transcribed into the university course catalogue. Every row carries `sourceYear: 2026`, a direct official PDF page link and a learner-facing warning that the requirements are historical and not verified for 2027:
+
+| 2026 programme reference | Published minimum APS | Key published subject/entry requirements |
+| --- | ---: | --- |
+| Bachelor of Arts (SAQA 98922) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 2 or Mathematical Literacy 3. Geography major additionally needs Geography 4. |
+| BCom Accounting (SAQA 118404) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 5, or Mathematics 4 plus Accounting 3. |
+| BCom Economics (SAQA 118906) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 4. |
+| BEd Foundation Phase (EDU720; SAQA 119582) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Mathematics 3 or Mathematical Literacy 4. A separate certificate/diploma entry route is stated at APS 25 plus an SAQA-accredited ECD Level 5 qualification; it is not blended into this bachelor route. |
+| BEd Intermediate Phase — Languages, Mathematics, Natural Sciences and Technology (EDU723; SAQA 99722) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Mathematics 4, Physical Sciences 4 and Life Sciences 4. |
+| BEd Intermediate Phase — Languages, Social Sciences and Life Skills (EDU724; SAQA 99722) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Geography 4 or History 4. |
+| Diploma in ICT: Applications Development (SAQA 93728) | 25 | Diploma endorsement; English HL 4 / FAL 5; Mathematics 3 or Mathematical Literacy 5. CAT or IT is recommended, not compulsory. |
+| Diploma in Agriculture (SAQA 120923) | 25 | Diploma endorsement; English HL 4 / FAL 5; Mathematics 3 or Mathematical Literacy 5; Physical Sciences 3; Life Sciences 3 or Agricultural Sciences 3. |
+
+These are catalogue references, not 2027 requirements or admission forecasts. The source prospectus is explicitly the 2026 edition. The SPU 2027 application page's listed closing date of **31 October 2026** has passed, and the official prospectus index still linked the 2026 undergraduate prospectus on the 16 December 2026 recheck. The catalogue deliberately omits a live application status, a current closing date and campus availability for these historical rows.
+
+The general APS calculator remains disabled. The 2026 programme minima are displayed only as dated source information; the app still returns **review / not assessed**, with zero calculated APS, zero score maximum and zero points deficit. Complex alternatives such as BCom Accounting's Mathematics 5 OR Mathematics 4 plus Accounting 3 are preserved in the route notes instead of being flattened into an inaccurate single prerequisite rule.
+
+Official programme references:
+- [2026 Undergraduate Prospectus, programme overview and SAQA identifiers](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=2)
+- [Bachelor of Education routes, EDU720, EDU723 and EDU724](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7)
+- [BCom Accounting and BCom Economics](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=13)
+- [Bachelor of Arts](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=18)
+- [Diploma in ICT: Applications Development](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=25)
+- [Diploma in Agriculture](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=27)
 
 ## Source handling
 
