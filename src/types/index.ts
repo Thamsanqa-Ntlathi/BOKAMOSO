@@ -161,7 +161,7 @@ export interface TvetCollegeOffering {
   id: string
   college: string
   programme: string
-  system: 'NC(V)' | 'NATED / Report 191'
+  system: 'NC(V)' | 'NATED / Report 191' | 'Occupational qualification'
   /** Exact level range stated by the source, or an explicit note where it is omitted. */
   levelLabel: string
   campus?: string
