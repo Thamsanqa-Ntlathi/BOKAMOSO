@@ -1,14 +1,14 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-**Reviewed:** 15 December 2026  
-**Status:** pending — 2027 APS conversion still unresolved  
+**Reviewed:** 16 December 2026  
+**Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
 **Decision:** keep the UFH score calculator disabled and all programme rows review-only.
 
 ## Current official 2027 admissions page
 
 UFH's official admissions page is labelled **2027 Applications** and links the official 2027 Undergraduate Study Guide. Its APS Calculator is described as using the **National Senior Certificate seven-point scale**. The visible calculator has seven labelled inputs: Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7.
 
-The page calls the calculated score an estimate and says final admission depends on programme-specific entry requirements. It does not publish the actual point-band values or fully explain how each field contributes to the score.
+The page calls the calculated score an estimate and says final admission depends on programme-specific entry requirements. It identifies the scale as the NSC seven-point scale, but does not provide a separate UFH percentage-to-point table or explain how the three general Subject 5–7 fields should be selected when an applicant has more than seven NSC subjects. The seven fields are labelled categories; they are not described as seven interchangeable free-choice subjects.
 
 The same page gives the general Bachelor entry baseline:
 - English Home Language or English First Additional Language at Level 4 or above (50–59%).
@@ -42,9 +42,9 @@ These are programme admission thresholds, not enough to implement the general sc
 
 ### Life Orientation
 
-The 2027 guide lists LO Level 4 as an entry requirement in many programme rows. The Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 for APS calculation for that faculty. The current admissions calculator also includes a dedicated LO input. However, the source does not explicitly confirm that the Management and Commerce cap is the universal 2027 rule for every faculty. Bokamoso should not generalise it without confirmation.
+The 2027 guide lists LO Level 4 as an entry requirement in many programme rows. The Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 for APS calculation for all degrees in that faculty. The current admissions calculator also includes a dedicated LO input. This establishes the cap for Management and Commerce; it does not establish that the same cap applies to every other faculty. Bokamoso should not generalise it without confirmation.
 
-## Unresolved scoring conflict
+## 2026 conversion retained as historical evidence only
 
 The official 2026 General Prospectus published a different UFH-specific University APS conversion:
 
@@ -59,9 +59,9 @@ The official 2026 General Prospectus published a different UFH-specific Universi
 | 30–39% | 2 |
 | 0–29% | 0 |
 
-That prospectus also says LO is capped at 4 for all undergraduate academic programmes. It is a 2026 source and is retained only as historical evidence. The current 2027 page instead describes the calculator as using the NSC seven-point scale, but gives no numeric mapping table. The 2027 Study Guide publishes programme totals and required subject levels, but no institution-wide conversion table that resolves the conflict.
+That prospectus also says LO is capped at 4 for all undergraduate academic programmes. It is a 2026 source and is retained only as historical evidence. The current 2027 page explicitly describes its calculator as using the NSC seven-point scale; this is the current 2027 statement and the 2026 University APS conversion must not be substituted for it. However, the current sources still do not document how the seven calculator fields should be populated where more than seven subjects are available, or confirm a universal LO cap for faculties other than Management and Commerce. The 2027 Study Guide supplies programme thresholds and subject requirements, not a full institution-wide calculator specification.
 
-The new calculator's seven labelled fields do not establish a universal “best seven subjects” formula: the fields are named categories, not seven interchangeable free-choice subjects. The available official 2027 source text does not explain the detailed selection/aggregation behaviour.
+The calculator's seven labelled fields are Home Language, First Additional Language, Mathematics, Life Orientation and three further subjects. The page does not explain whether the final three are selected by the applicant, chosen as the best remaining marks, or restricted by another rule. This matters for learners who have more than three subjects remaining after the named fields; Bokamoso cannot silently choose a “best seven” formula.
 
 ## Existing programme leads
 
@@ -74,11 +74,11 @@ These data are useful for discovery, but they do not make the overall APS formul
 - Keep UFH.method as pending and its score maximum at zero.
 - Keep the 41 programme leads at review / not assessed.
 - Do not calculate totals, deficits or eligibility outcomes.
-- Do not adopt the 2026 0–8 conversion as the 2027 rule.
-- Do not replace the 2026 table with an assumed 1–7 band table based only on the 2027 page's wording.
+- Treat the live 2027 statement of an NSC seven-point scale as the current scale description, but do not invent a subject-selection rule or assume that 2026 faculty-wide LO handling carries forward to 2027.
+- Do not adopt the 2026 0–8 University APS conversion as the 2027 rule.
 - Do not treat the Management and Commerce LO cap as a confirmed university-wide 2027 rule.
 
-Before enabling an APS calculation, UFH must publish or confirm the exact 2027 percentage-to-point conversion, counted-subject selection rules, treatment of the named calculator fields, and Life Orientation cap for each applicable faculty.
+Before enabling a university-wide APS calculation, UFH must confirm the selection and aggregation rule for the seven named calculator fields, how applicants with more than seven NSC subjects should choose Subject 5–7, and Life Orientation treatment for faculties other than Management and Commerce. The historical 2026 table must remain labelled as historical.
 
 ## Official sources
 
