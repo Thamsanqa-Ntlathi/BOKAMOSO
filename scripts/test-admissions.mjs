@@ -2236,6 +2236,8 @@ try {
     'DUT card must distinguish the route-specific best-six ranking and weighted Surveying formula')
   assert.ok(dut.methodNote.includes('doubles Mathematics and Physical Sciences') && dut.methodNote.includes('excludes LO'),
     'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
+  assert.ok(dut.methodNote.includes('Tourism Management') && dut.methodNote.includes('Pulp and Paper'),
+    'DUT directory note must point learners to the latest CAO amendments across affected programme routes')
   assert.equal(dutCourses.length, 27,
     'DUT should expose its 15 original faculty-flyer leads, eight CAO Handbook routes and four additional CAO amendment routes')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
