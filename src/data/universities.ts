@@ -96,7 +96,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'uwc',
     methodNote:
-      'UWC uses seven specified components: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and your three best other subjects. English and pure Mathematics use the dedicated high-value column; Maths Literacy is scored as an other subject. Max 65.',
+      'UWC uses seven specified components: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and your three best other subjects. English and pure Mathematics use the dedicated high-value column; Maths Literacy is scored as an other subject. The pure Mathematics route can reach 65 points; the Mathematical Literacy route has a derived maximum of 58 because it uses the lower All Other Subjects column.',
     scaleLabel: 'out of 65',
     max: 65,
     website: 'https://www.uwc.ac.za',
