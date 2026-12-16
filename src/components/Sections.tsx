@@ -124,12 +124,12 @@ export function TvetSection() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
           <p>Showing {colleges.length} of {TVET_COLLEGES.length} public TVET colleges</p>
           <p>{occupationalCount} occupational qualifications + {pilotCount} Dual System Pilot entries in DHET's 2026 list</p>
-          <p>{TVET_COLLEGE_OFFERINGS.length} NC(V)/NATED entries from {collegeOfferingCollegeCount} college programme pages (checked 14 December 2026)</p>
+          <p>{TVET_COLLEGE_OFFERINGS.length} college-published programme listings across {collegeOfferingCollegeCount} colleges (NC(V), NATED / Report 191 and occupational qualifications; source dates shown per listing)</p>
         </div>
         <p className="mt-2 max-w-4xl text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-          The programme catalogue is based on DHET's 2026 published list. A listed college is a participating
+          The DHET provider snapshot is based on its 2026 published list. A listed college is a participating
           provider in that list; it does not confirm a specific campus, available seats, application dates or
-          the next intake. Confirm all details directly with the college before applying.
+          the next intake. College-published route listings are a separate source set and are not proof of live availability.
         </p>
         <p className="mt-2 max-w-4xl text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
           Every college card links to the institution's official website. Use that link to check its current
@@ -174,7 +174,7 @@ export function TvetSection() {
         {query.trim() && matchedCollegeOfferings.length > 0 && (
           <div className="mt-5 rounded-2xl border bg-white/70 p-4" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-display text-lg font-semibold">Matching college-published NC(V) / NATED listings</h3>
+              <h3 className="font-display text-lg font-semibold">Matching college-published programme listings</h3>
               <p className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{matchedCollegeOfferings.length} listing{matchedCollegeOfferings.length === 1 ? '' : 's'}</p>
             </div>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -238,7 +238,7 @@ export function TvetSection() {
                 </p>
                 {collegeOfferings.length > 0 && (
                   <p className="mt-1 text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
-                    {collegeOfferings.length} college-published NC(V)/NATED listings
+                    {collegeOfferings.length} college-published programme listings
                   </p>
                 )}
                 <button
@@ -283,10 +283,10 @@ export function TvetSection() {
                     {collegeOfferings.length > 0 && (
                       <div className="mt-4 border-t pt-3" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
                         <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--ok-teal-deep)' }}>
-                          College-published NC(V) / NATED routes
+                          College-published programme routes
                         </p>
                         <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                          Source pages checked 14 December 2026. Levels and campuses are shown only where the page states them.
+                          Source-check dates are recorded per listing. Qualification systems, levels and campuses are shown only where the college page states them.
                         </p>
                         <ul className="mt-3 space-y-2">
                           {collegeOfferings.map((offering) => (
