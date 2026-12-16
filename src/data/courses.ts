@@ -178,6 +178,28 @@ const dutOtherSubjects = (min: number, count: number) => ({
   label: `${count} additional recognised 20-credit subject${count === 1 ? '' : 's'}`,
 })
 
+
+const SPU_2026_SOURCE_URL = 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf'
+const SPU_2026_ADMISSION_REVIEW =
+  'Historical 2026 prospectus evidence only. SPU’s official prospectus index linked the 2026 Undergraduate Prospectus when checked on 16 December 2026; it did not establish these as 2027 requirements. The 2027 application page listed 31 October 2026 as the closing date, which has passed. SPU’s university-wide APS method remains unverified, so this is a research lead only: no learner APS, points deficit or eligibility decision is calculated. Confirm current programme requirements and availability directly with SPU.'
+const SPU_ENGLISH = {
+  anyOf: ENGLISH,
+  min: 50,
+  minimumBySubject: { 'english-hl': 50, 'english-fal': 60 },
+  label: 'English Home Language Level 4 (50%) or English First Additional Language Level 5 (60%)',
+}
+const SPU_ADDITIONAL_LANGUAGE = {
+  anyOf: ['afrikaans-hl', 'afrikaans-fal', 'setswana-hl', 'setswana-fal', 'isixhosa-hl', 'isixhosa-fal'],
+  min: 50,
+  label: 'One of Afrikaans, Setswana or isiXhosa (Home or First Additional Language), Level 4',
+}
+const spuMathsLevel = (mathsLevel: number, mathsLitLevel: number, label: string) => ({
+  anyOf: ['maths', 'maths-lit'],
+  min: Math.min(mathsLevel, mathsLitLevel),
+  minimumBySubject: { maths: mathsLevel, 'maths-lit': mathsLitLevel },
+  label,
+})
+
 export const COURSES: Course[] = [
   // ─── DUT 2027 (official faculty-specific CAO notices) ──────────────────────
   // DUT remains institution-wide APS pending. These routes are source-linked
@@ -7658,3 +7680,167 @@ COURSES.push(
     note: "The 2027 Engineering Table 3 lists English, Mathematics and Physical Sciences at Level 3 and a minimum of 22 points excluding Life Orientation. This is a distinct four-year extended route.",
   },
 )
+
+
+
+/*
+ * SPU programme references below are transcribed from the official 2026
+ * Undergraduate Prospectus. They are deliberately historical snapshots:
+ * SPU's 2027 scoring and programme rules have not been verified. The
+ * institution method stays pending, so matching always returns review only.
+ */
+COURSES.push(
+  {
+    id: 'spu-bachelor-of-arts-2026',
+    uni: 'spu',
+    name: 'Bachelor of Arts',
+    faculty: 'Humanities',
+    minAps: 30,
+    saqaId: '98922',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=18`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      SPU_ENGLISH,
+      spuMathsLevel(30, 40, 'Mathematics Level 2 (30%) or Mathematical Literacy Level 3 (40%)'),
+    ],
+    careers: ['Public-sector administrator', 'Project coordinator', 'Heritage researcher', 'Communications officer'],
+    note: 'The 2026 prospectus gives a 30-point minimum. A learner intending to major in Geography also needs Geography at NSC Level 4. The prospectus mentions specified NC(V) and Higher Certificate routes separately; those are not calculated by this NSC-mark profile.',
+  },
+  {
+    id: 'spu-bcom-accounting-2026',
+    uni: 'spu',
+    name: 'Bachelor of Commerce in Accounting',
+    faculty: 'Economic and Management Sciences',
+    minAps: 30,
+    saqaId: '118404',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=13`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW + ' The 2026 prospectus states Mathematics Level 5, or Mathematics Level 4 together with Accounting Level 3. The two subject routes are recorded here as source notes rather than a simplified prerequisite rule.',
+    nscEndorsement: 'bachelor',
+    requirements: [SPU_ENGLISH],
+    careers: ['Accountant', 'Management accountant', 'Auditor', 'Tax practitioner', 'Financial manager'],
+    note: 'The 2026 source requires English HL Level 4 or English FAL Level 5, plus either Mathematics Level 5 or Mathematics Level 4 with Accounting Level 3. The APS minimum is 30. No one of these historical requirements is treated as a confirmed 2027 rule.',
+  },
+  {
+    id: 'spu-bcom-economics-2026',
+    uni: 'spu',
+    name: 'Bachelor of Commerce in Economics',
+    faculty: 'Economic and Management Sciences',
+    minAps: 30,
+    saqaId: '118906',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=13`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [SPU_ENGLISH, pureMaths(40)],
+    careers: ['Economist', 'Economic analyst', 'Researcher', 'Financial risk analyst', 'Policy analyst'],
+    note: 'The 2026 prospectus specifies Mathematics Level 4 (40–49%) and an APS minimum of 30, alongside English HL Level 4 or English FAL Level 5.',
+  },
+  {
+    id: 'spu-bed-foundation-phase-2026',
+    uni: 'spu',
+    name: 'Bachelor of Education — Foundation Phase Teaching (EDU720)',
+    faculty: 'Education',
+    minAps: 30,
+    programmeCode: 'EDU720',
+    saqaId: '119582',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=7`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW + ' The prospectus also prints a separate certificate/diploma entry route with APS 25 plus a SAQA-accredited ECD Level 5 qualification; that pathway is not merged into the bachelor-entry route shown here.',
+    nscEndorsement: 'bachelor',
+    requirements: [
+      SPU_ENGLISH,
+      SPU_ADDITIONAL_LANGUAGE,
+      spuMathsLevel(40, 50, 'Mathematics Level 3 (40%) or Mathematical Literacy Level 4 (50%)'),
+    ],
+    careers: ['Foundation Phase teacher', 'Early-years educator', 'Learning-support educator'],
+    note: 'The 2026 prospectus lists the bachelor-entry route as APS 30, English HL Level 4 or FAL Level 5, one of Afrikaans/Setswana/isiXhosa at Level 4, and Mathematics Level 3 or Mathematical Literacy Level 4.',
+  },
+  {
+    id: 'spu-bed-intermediate-edu723-2026',
+    uni: 'spu',
+    name: 'Bachelor of Education — Intermediate Phase: Languages, Mathematics, Natural Sciences and Technology (EDU723)',
+    faculty: 'Education',
+    minAps: 30,
+    programmeCode: 'EDU723',
+    saqaId: '99722',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=7`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      SPU_ENGLISH,
+      SPU_ADDITIONAL_LANGUAGE,
+      pureMaths(50),
+      physicalScience(50),
+      lifeScienceOnly(50),
+    ],
+    careers: ['Intermediate Phase teacher', 'Mathematics educator', 'Natural Sciences educator', 'Technology educator'],
+    note: 'The 2026 prospectus lists Mathematics, Physical Sciences and Life Sciences as compulsory at Level 4, plus English and one of Afrikaans/Setswana/isiXhosa at Level 4; APS minimum 30.',
+  },
+  {
+    id: 'spu-bed-intermediate-edu724-2026',
+    uni: 'spu',
+    name: 'Bachelor of Education — Intermediate Phase: Languages, Social Sciences and Life Skills (EDU724)',
+    faculty: 'Education',
+    minAps: 30,
+    programmeCode: 'EDU724',
+    saqaId: '99722',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=7`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      SPU_ENGLISH,
+      SPU_ADDITIONAL_LANGUAGE,
+      {
+        anyOf: ['geography', 'history'],
+        min: 40,
+        label: 'Geography or History at Level 4',
+      },
+    ],
+    careers: ['Intermediate Phase teacher', 'Social Sciences educator', 'Languages educator'],
+    note: 'The 2026 prospectus lists Geography or History at Level 4, in addition to English and one of Afrikaans/Setswana/isiXhosa at Level 4; APS minimum 30.',
+  },
+  {
+    id: 'spu-diploma-ict-applications-development-2026',
+    uni: 'spu',
+    name: 'Diploma in Information and Communication Technology in Applications Development',
+    faculty: 'Natural and Applied Sciences',
+    minAps: 25,
+    saqaId: '93728',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=25`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'diploma',
+    requirements: [
+      SPU_ENGLISH,
+      spuMathsLevel(40, 60, 'Mathematics Level 3 (40%) or Mathematical Literacy Level 5 (60%)'),
+    ],
+    careers: ['Software developer', 'Application programmer', 'Systems analyst', 'Web developer', 'Network administrator'],
+    note: 'The 2026 prospectus lists a Diploma NSC endorsement, English HL Level 4 or FAL Level 5, Mathematics Level 3 or Mathematical Literacy Level 5, and APS 25. CAT or IT is recommended, not listed as compulsory.',
+  },
+  {
+    id: 'spu-diploma-agriculture-2026',
+    uni: 'spu',
+    name: 'Diploma in Agriculture',
+    faculty: 'Natural and Applied Sciences',
+    minAps: 25,
+    saqaId: '120923',
+    sourceYear: 2026,
+    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=27`,
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'diploma',
+    requirements: [
+      SPU_ENGLISH,
+      spuMathsLevel(40, 60, 'Mathematics Level 3 (40%) or Mathematical Literacy Level 5 (60%)'),
+      physicalScience(40),
+      lifeSci(40),
+    ],
+    careers: ['Agricultural technician', 'Farm manager', 'Agricultural advisor', 'Agricultural entrepreneur'],
+    note: 'The 2026 prospectus lists Physical Sciences at Level 3 and Life Sciences or Agricultural Sciences at Level 3, with English, the Mathematics/Mathematical Literacy alternative, Diploma endorsement and APS 25.',
+  },
+)
+
