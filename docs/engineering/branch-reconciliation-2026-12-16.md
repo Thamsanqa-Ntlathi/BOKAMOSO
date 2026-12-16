@@ -6,7 +6,7 @@
 ## Current Git state
 
 - Default branch `main`: `696aa745beb6a5ed40d8ab6a71670f2abd9b22e7`.
-- Development branch `development/aps-accuracy-and-tvet-programmes`: `1d580e89a456ed59ec854ff100a411b621f36220`.
+- Development code head verified by CI: `1d580e89a456ed59ec854ff100a411b621f36220`. The latest branch head after adding this reconciliation record is `fb60bc427be97c07d529ab9b0b15306993dcb3de` (documentation-only change).
 - Shared merge base: `8bf0c9a0c432394a16de2c128122db395749b9a4`.
 - GitHub comparison: development is **583 commits ahead and 9 behind** `main`; the content diff reports 52 changed files.
 - Pull request #3 is open, not merged, and GitHub reports it as not mergeable.
