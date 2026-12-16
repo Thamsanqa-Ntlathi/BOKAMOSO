@@ -815,6 +815,19 @@ try {
   const invalidWitsAps = computeAps(UNIVERSITY_MAP.wits, invalidMarkProfile)
   assert.equal(invalidWitsAps.total, 0, 'An invalid profile must not produce a partial Wits score')
   assert.equal(invalidWitsAps.max, 0, 'An invalid profile must not display a score maximum')
+  const activeUniversities = Object.values(UNIVERSITY_MAP).filter((university) => university.method !== 'pending')
+  for (const university of activeUniversities) {
+    const invalidAps = computeAps(university, invalidMarkProfile)
+    assert.equal(invalidAps.total, 0, `${university.short} must not produce a partial score from an invalid mark profile`)
+    assert.equal(invalidAps.max, 0, `${university.short} must hide its score maximum until the profile is corrected`)
+    const invalidMatches = matchesForUniversity(university, invalidMarkProfile)
+    assert.ok(invalidMatches.every((match) =>
+      match.status === 'review' &&
+      match.aps.total === 0 &&
+      match.apsShort === 0 &&
+      match.gaps.some((gap) => gap.includes('must be entered as a percentage from 0 to 100')),
+    ), `${university.short} must pause all course eligibility outcomes while a mark is out of range`)
+  }
   const invalidMarksChat = getReply('What do I qualify for?', {
     profile: invalidMarkProfile,
     selectedUnis: [UNIVERSITY_MAP.wits],
