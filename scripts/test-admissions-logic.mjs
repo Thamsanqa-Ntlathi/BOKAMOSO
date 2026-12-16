@@ -87,6 +87,47 @@ assert.deepEqual([29, 30, 39, 40, 49, 50, 59, 60, 69, 70, 79, 80].map(band7), [1
 assert.equal(band8(89), 7)
 assert.equal(band8(90), 8)
 
+// Rhodes: percentages are divided by ten; English and programme-required subjects stay in the six.
+{
+  const uni = university('ru', 'rhodes', 60, 'Rhodes')
+  const learner = profile({
+    'english-fal': 70,
+    'afrikaans-hl': 65,
+    maths: 60,
+    'physical-sciences': 40,
+    'life-sciences': 80,
+    history: 55,
+    geography: 45,
+    accounting: 95,
+    'life-orientation': 55,
+    'business-studies': 39,
+  })
+  const result = computeAps(uni, learner, ['maths', 'physical-sciences'])
+  assert.equal(result.max, 60)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.total, 41)
+  assert(result.counted.some((item) => item.subject === 'maths'))
+  assert(result.counted.some((item) => item.subject === 'physical-sciences'))
+  assert(!result.counted.some((item) => item.subject === 'life-orientation' || item.subject === 'business-studies'))
+}
+
+// Rhodes requires 50% in Life Orientation for acceptance even though it is worth zero APS points.
+{
+  const uni = university('ru', 'rhodes', 60, 'Rhodes')
+  const learner = profile({
+    'english-fal': 70, 'afrikaans-hl': 65, maths: 60,
+    'physical-sciences': 60, 'life-sciences': 70, history: 55,
+    accounting: 55, 'life-orientation': 49,
+  })
+  const match = evaluateCourse(course({
+    minAps: 0,
+    requirements: [{ anyOf: ['life-orientation'], min: 50, label: 'Life Orientation (50%)' }],
+  }), uni, learner)
+  assert.equal(match.aps.counted.some((item) => item.subject === 'life-orientation'), false)
+  assert.equal(match.status, 'miss')
+  assert(match.gaps.some((gap) => gap.includes('Life Orientation')))
+}
+
 // UCT's 2027 NSC APS explicitly includes English and any programme-required subjects in the six.
 {
   const uni = university('uct', 'uct', 600, 'UCT')
