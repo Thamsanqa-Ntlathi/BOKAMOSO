@@ -1643,6 +1643,14 @@ try {
     'TUT minimum six NSC subjects may include Life Orientation even though LO is excluded from APS scoring')
   assert.equal(tutSixNscSubjectsWithLo.aps.counted.length, 5,
     'TUT should exclude Life Orientation from the score while still recognising it as an entered NSC subject')
+  const tutLoScoreWarning = getApsCompletionWarning(matchesForUniversity(tut, profile([
+    ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['geography', 60], ['life-orientation', 80],
+  ])))
+  assert.match(tutLoScoreWarning ?? '', /5 of 6 eligible subjects currently contribute to the TUT APS/,
+    'TUT results must disclose a five-subject APS score even when six NSC subject entries include Life Orientation')
+  assert.match(tutLoScoreWarning ?? '', /Life Orientation and Level 1 marks/,
+    'TUT score warning must distinguish APS exclusions from the six-subject NSC entry baseline')
 
   const tutSixEnteredOneLevelOne = evaluateCourse(
     COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
