@@ -262,6 +262,8 @@ try {
   const spuCourses = COURSES.filter((course) => course.uni === 'spu')
   assert.equal(spu.method, 'pending', 'SPU must remain pending until its full scoring method is verified')
   assert.equal(spu.max, 0, 'SPU must not advertise a provisional APS maximum')
+  assert.ok(spu.methodNote.includes('third-party host') && spu.methodNote.includes('2026'),
+    'SPU note must distinguish the unverified third-party 2027 prospectus copy from official 2026 evidence')
   assert.deepEqual(
     spuCourses.map((course) => course.id).sort(),
     [
@@ -1824,6 +1826,10 @@ try {
     'DUT card must distinguish the general 2027 close date from the two named faculty extensions')
   assert.ok(dut.methodNote.includes('8-point top band') && dut.methodNote.includes('subject baskets'),
     'DUT card must explain why a points conversion table alone does not establish the general APS formula')
+  assert.ok(dut.methodNote.includes('Financial Information Systems') && dut.methodNote.includes('Surveying'),
+    'DUT card must distinguish the route-specific best-six ranking and weighted Surveying formula')
+  assert.ok(dut.methodNote.includes('doubles Mathematics and Physical Sciences') && dut.methodNote.includes('excluding LO'),
+    'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
   assert.equal(dutCourses.length, 23,
     'DUT should expose fifteen faculty-flyer leads plus eight additional official 2027 CAO Handbook programme routes')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
