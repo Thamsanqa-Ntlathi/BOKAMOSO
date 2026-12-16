@@ -35,7 +35,7 @@ try {
   // uses a five-subject Composite Index (75% matric + 25% NBT), not an APS.
   const wits = UNIVERSITY_MAP.wits
   const witsCourses = COURSES.filter((course) => course.uni === 'wits')
-  assert.equal(witsCourses.length, 13, 'Wits should contain distinct 2027 course references, not broad unverified faculty placeholders')
+  assert.equal(witsCourses.length, 14, 'Wits should contain distinct 2027 course references, not broad unverified faculty placeholders')
   assert.ok(!witsCourses.some((course) => course.id === 'wits-eng'),
     'The single umbrella engineering course must be replaced by programme-specific routes')
   assert.equal(witsCourses.find((course) => course.id === 'wits-bcom')?.minAps, 38,
