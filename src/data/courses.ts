@@ -10,14 +10,8 @@ const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Scien
 const lifeScienceOnly = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
 
 
-const UCT_2027_PROSPECTUS_URL = 'https://www.diploma.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf'
+const UCT_2027_ADMISSION_GUIDE_URL = 'https://www.video.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf'
 const UCT_EBE_2027_URL = 'https://ebe.uct.ac.za/sites/default/files/media/documents/ebe_uct_ac_za/53/ebe-2027-nsc-entry-requirements.pdf'
-const UCT_ENGLISH_2027 = {
-  anyOf: ENGLISH,
-  min: 50,
-  minimumBySubject: { 'english-hl': 50, 'english-fal': 60 },
-  label: 'English Home Language 50% or First Additional Language 60%',
-}
 const uctEnglish = (homeLanguage: number, firstAdditionalLanguage: number) => ({
   anyOf: ENGLISH,
   min: Math.min(homeLanguage, firstAdditionalLanguage),
@@ -52,7 +46,7 @@ const uctHealthScience = {
 const UCT_EBE_REVIEW =
   'UCT’s 2027 Engineering & the Built Environment guidance publishes separate Faculty Points Score (FPS) and Weighted Points Score (WPS) offer bands. Bokamoso calculates the six-subject FPS component only; it does not calculate WPS or request the background information used for that adjustment. The restricted Band C route is not assessed. NBTs in Mathematics, Academic Literacy and Quantitative Literacy must be written, but the faculty says they are not included in its admission score. Treat this result as a subject-and-FPS review, not an offer.'
 const UCT_COMMERCE_REVIEW =
-  'UCT’s 2027 Commerce selection also uses National Benchmark Test Academic and Quantitative Literacy results. The prospectus publishes different Mathematics thresholds for general Commerce, Computer Science / Statistics & Data Science, and Actuarial Science / Quantitative Finance. Band B uses a WPS adjustment and some applicants may be considered for supported academic-development routes; Bokamoso does not calculate WPS or assess those routes. This is a subject-and-FPS screen, not an admission offer.'
+  'UCT’s 2027 Commerce selection also uses National Benchmark Test Academic and Quantitative Literacy results. The prospectus publishes different Mathematics thresholds for general Commerce, Computer Science / Statistics & Data Science, and Actuarial Science / Quantitative Finance. Band B uses a WPS adjustment. The guide also publishes a restricted Band C route for some programmes; Bokamoso does not calculate WPS or determine restricted-route eligibility. This is a subject-and-FPS screen, not an admission offer.'
 const UCT_HUMANITIES_REVIEW =
   'UCT’s 2027 Humanities selection also depends on the National Benchmark Test Academic Literacy result; some routes additionally require Quantitative Literacy, an interview, portfolio or audition. Band B uses a WPS adjustment and a restricted Band C route is published for some programmes. Bokamoso does not calculate WPS or assess restricted routes. Treat this as a subject-and-FPS review, not an offer.'
 const UCT_HEALTH_REVIEW =
@@ -1721,7 +1715,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 450,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1738,7 +1732,7 @@ export const COURSES: Course[] = [
     uni: 'uct',
     name: 'Bachelor of Business Science',
     faculty: 'Commerce',
-    minAps: 435,
+    minAps: 430,
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.diploma.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf',
     admissionReview: UCT_COMMERCE_REVIEW,
@@ -1751,7 +1745,7 @@ export const COURSES: Course[] = [
     uni: 'uct',
     name: 'Bachelor of Commerce',
     faculty: 'Commerce',
-    minAps: 435,
+    minAps: 430,
     sourceYear: 2027,
     programmeSourceUrl: 'https://www.diploma.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf',
     admissionReview: UCT_COMMERCE_REVIEW,
@@ -1818,7 +1812,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 360,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1836,7 +1830,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 340,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1854,7 +1848,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 340,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -1872,7 +1866,7 @@ export const COURSES: Course[] = [
     faculty: 'Health Sciences',
     minAps: 340,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HEALTH_REVIEW,
     requirements: [
       uctEnglish(65, 65),
@@ -8055,9 +8049,9 @@ COURSES.push(
     uni: 'uct',
     name: 'BCom / BBusSc — Computer Science, Statistics & Data Science specialisation',
     faculty: 'Commerce',
-    minAps: 435,
+    minAps: 430,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_COMMERCE_REVIEW,
     requirements: [uctEnglish(50, 60), pureMaths(70)],
     careers: ['Data scientist', 'Statistician', 'Software developer', 'Business intelligence analyst'],
@@ -8070,7 +8064,7 @@ COURSES.push(
     faculty: 'Commerce',
     minAps: 500,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_COMMERCE_REVIEW,
     requirements: [uctEnglish(60, 80), pureMaths(80)],
     careers: ['Actuary', 'Quantitative analyst', 'Risk analyst', 'Investment analyst'],
@@ -8085,7 +8079,7 @@ COURSES.push(
     faculty: 'Humanities',
     minAps: 380,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HUMANITIES_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [uctEnglish(50, 60)],
@@ -8099,7 +8093,7 @@ COURSES.push(
     faculty: 'Humanities',
     minAps: 380,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HUMANITIES_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [uctEnglish(50, 60)],
@@ -8113,7 +8107,7 @@ COURSES.push(
     faculty: 'Humanities',
     minAps: 450,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HUMANITIES_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [uctEnglish(50, 60), pureMaths(60)],
@@ -8127,7 +8121,7 @@ COURSES.push(
     faculty: 'Humanities',
     minAps: 380,
     sourceYear: 2027,
-    programmeSourceUrl: UCT_2027_PROSPECTUS_URL,
+    programmeSourceUrl: UCT_2027_ADMISSION_GUIDE_URL,
     admissionReview: UCT_HUMANITIES_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [uctEnglish(50, 60)],
