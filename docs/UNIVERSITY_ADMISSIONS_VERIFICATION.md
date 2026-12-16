@@ -20,7 +20,7 @@ Official source: [Department of Basic Education, 2025 Director-General Technical
 
 ## Current APS coverage
 
-The directory lists all 26 public universities. Nineteen APS methods are active and seven remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The eleven additional methods below were added or substantially updated using current institutional material and 2027-cycle information where available.
+The directory lists all 26 public universities. Twenty APS methods are active and six remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The twelve additional methods below were added or substantially updated using current institutional material and 2027-cycle information where available.
 
 ### Cape Peninsula University of Technology (CPUT) — three APS methods
 
@@ -110,6 +110,16 @@ Currency caveat: the CUT web page is the current admission-points page for the 2
 
 Sources: [CUT current Admission Points page](https://www.cut.ac.za/admission-points-ap), especially the NSC weighting scale and Life Orientation guidance; [CUT Calendar 2026](https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf#page=137), section 8.1; [CUT Course Calculator](https://www.cut.ac.za/Course-calculator).
 
+### University of Fort Hare (UFH) — seven NSC subjects with Life Orientation capped
+
+UFH's official General Prospectus 2026 states that APS points are allocated to each of the seven NSC subjects and added together. The university conversion is 0 points for 0–29%, 2 for 30–39%, 3 for 40–49%, 4 for 50–59%, 5 for 60–69%, 6 for 70–79%, 7 for 80–89%, and 8 for 90–100%. Life Orientation is included but capped at four APS points. The 2027 Undergraduate Study Guide confirms programme-specific subject requirements and lists Life Orientation in the relevant faculty tables; it also states the LO cap for Management and Commerce degrees.
+
+Implementation: `ufh`, maximum 52 (six academic NSC subjects at up to eight points each, plus up to four Life Orientation points). The calculator uses six academic marks and the Life Orientation mark. UFH's general rule says each of the seven NSC certificate subjects counts; it does not define how an eighth or later academic subject should be selected in the pages checked. Therefore Bokamoso preserves the six academic subjects in the learner's entry order but marks the score incomplete when more than six academic marks are entered. No course can be labelled as meeting the recorded minimums until the exact seven certificate subjects are unambiguous.
+
+Twenty-six 2027 qualification records were added from the current study guide. They include Education specialisations, LLB and extended LLB, BCom and extended routes, Public Administration, Health Sciences, BA, BSc and Agriculture options. Programme-specific APS thresholds and subject minimums are modelled where the tables are explicit. UFH states that applicants meeting minimums remain subject to merit-based selection and may be asked to complete an interview, aptitude test, portfolio or written presentation; the programme cards therefore carry a manual-review condition.
+
+Sources: [UFH 2027 Undergraduate Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf), faculty admission tables; [UFH General Prospectus 2026](https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf), General Rules for Undergraduate Qualifications, clauses 3.5.3–3.5.6 and Table 1 (printed pages 22–23).
+
 ### University of Mpumalanga (UMP) — prescribed seven-subject APS
 
 UMP's official Foundation Phase BEd admission page states that the APS uses seven prescribed subjects: four compulsory subjects plus the three best electives. Life Orientation is included at half its normal NSC points. The published NSC scale runs from 7 points at 80–100%, then 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. The page sets a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
@@ -140,14 +150,13 @@ Official source: [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za
 
 ## Institutions still pending an APS calculator
 
-These seven universities remain visible in the picker, but their APS methods are not enabled:
+These six universities remain visible in the picker, but their APS methods are not enabled:
 
 - Durban University of Technology (DUT)
 - Mangosuthu University of Technology (MUT)
 - Nelson Mandela University (NMU)
 - Sefako Makgatho Health Sciences University (SMU)
 - Sol Plaatje University (SPU)
-- University of Fort Hare (UFH)
 - University of Zululand (UNIZULU)
 
 The pending state is intentional. In several cases the sources reviewed describe programme-specific subject levels without enough information to reconstruct the university-wide APS subject selection and weighting rules. Bokamoso should not invent a total in those cases.
@@ -168,9 +177,9 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS methods active | 19 |
-| APS methods pending | 7 |
-| Universities with programme records | 18 |
-| Programme records in the catalogue | 247 |
+| APS methods active | 20 |
+| APS methods pending | 6 |
+| Universities with programme records | 19 |
+| Programme records in the catalogue | 273 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
