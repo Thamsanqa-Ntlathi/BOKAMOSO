@@ -179,7 +179,7 @@ Sources (official SMU pages checked 15 December 2026; page year is stated where 
 - Science and Technology programme list: https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/
 
 ### Sol Plaatje University (SPU)
-**Status: pending — the latest official undergraduate prospectus located remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 15 December 2026.**
+**Status: pending — the latest official undergraduate prospectus located remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 16 December 2026.**
 
 The official application page states that applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed as at this review. SPU's official undergraduate prospectus index links the latest undergraduate prospectus, and the linked official PDF is explicitly titled **2026 Undergraduate Prospectus**. The official page does not identify a university-hosted 2027 undergraduate prospectus.
 
@@ -197,7 +197,7 @@ An indexed copy described as a 2027 SPU prospectus is hosted on a third-party si
 
 **Implementation decision:** keep SPU pending, with maximum 0 and no calculated learner score. Do not copy the 2026 score table into a 2027 method or infer subject-selection and weighting rules from programme APS thresholds. Recheck when SPU publishes a verifiable 2027 prospectus or a complete official admissions calculator specification.
 
-Sources (official SPU pages; reviewed 15 December 2026):
+Sources (official SPU pages; reviewed 16 December 2026):
 - 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
 - Official prospectus index (latest undergraduate prospectus link): https://www.spu.ac.za/index.php/prospectus-2026/
 - Official 2026 Undergraduate Prospectus, admission scoring table (PDF page 2): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
