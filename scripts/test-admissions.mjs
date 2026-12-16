@@ -29,6 +29,89 @@ try {
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
 
+
+  // UCT's 2027 catalogue is split by official faculty/programme thresholds.
+  // The school-subject score is calculable, but NBT/WPS or portfolio decisions
+  // are not; therefore all new UCT routes must remain review-only.
+  const uct = UNIVERSITY_MAP.uct
+  const uctCourses = COURSES.filter((course) => course.uni === 'uct')
+  assert.equal(uctCourses.length, 24, 'UCT should have 24 distinct programme references after the 2027 faculty expansion')
+  assert.ok(!uctCourses.some((course) => course.id === 'uct-bsceng'),
+    'The inaccurate one-size-fits-all BSc Engineering umbrella must be removed')
+  assert.ok(uctCourses.every((course) =>
+    course.sourceYear === 2027 &&
+    Boolean(course.programmeSourceUrl?.startsWith('https://')) &&
+    Boolean(course.admissionReview),
+  ), 'Every 2027 UCT course reference must carry official source metadata and a review-only selection caveat')
+
+  const uctCommerce = uctCourses.find((course) => course.id === 'uct-bcom')
+  const uctCommerceCS = uctCourses.find((course) => course.id === 'uct-commerce-computer-science-statistics-data-science')
+  const uctActuarial = uctCourses.find((course) => course.id === 'uct-commerce-actuarial-quantitative-finance')
+  const uctCivil = uctCourses.find((course) => course.id === 'uct-civil-engineering')
+  const uctChemical = uctCourses.find((course) => course.id === 'uct-chemical-engineering')
+  const uctGeomatics = uctCourses.find((course) => course.id === 'uct-geomatics')
+  const uctArchitecture = uctCourses.find((course) => course.id === 'uct-bas')
+  const uctMBChB = uctCourses.find((course) => course.id === 'uct-mbchb')
+  const uctPhysio = uctCourses.find((course) => course.id === 'uct-physio')
+  const uctOT = uctCourses.find((course) => course.id === 'uct-ot')
+  const uctAudiology = uctCourses.find((course) => course.id === 'uct-audiology')
+  const uctSLP = uctCourses.find((course) => course.id === 'uct-slp')
+  assert.equal(uctCommerce?.minAps, 430,
+    'UCT Commerce should preserve the 2027 minimum FPS for possible consideration; 435 is its Band A guaranteed-offer threshold')
+  assert.equal(uctCommerceCS?.minAps, 430,
+    'UCT Commerce Computer Science/Statistics route should preserve the 430 possible-consideration floor and separate 435 Band A threshold')
+  assert.equal(uctCommerceCS?.requirements.find((requirement) => requirement.anyOf.includes('maths'))?.min, 70,
+    'UCT Commerce CS/Statistics specialisation requires Mathematics 70%')
+  assert.equal(uctActuarial?.minAps, 500,
+    'UCT Actuarial Science/Quantitative Finance Band A requires FPS 500')
+  assert.equal(uctCivil?.minAps, 500, 'UCT Civil Engineering Band A FPS should be 500')
+  assert.equal(uctCivil?.requirements.find((requirement) => requirement.anyOf.includes('physical-sciences'))?.min, 70,
+    'UCT Civil Engineering requires Physical Sciences 70%, not the Chemical/Mechanical 75% threshold')
+  assert.equal(uctChemical?.requirements.find((requirement) => requirement.anyOf.includes('physical-sciences'))?.min, 75,
+    'UCT Chemical Engineering requires Physical Sciences 75%')
+  assert.equal(uctGeomatics?.minAps, 450, 'UCT Geomatics Band A FPS should be 450')
+  assert.equal(uctArchitecture?.minAps, 450, 'UCT Architecture Band A FPS should be 450')
+  assert.equal(uctArchitecture?.note?.includes('Portfolio Score of 75%') || uctArchitecture?.note?.includes('portfolio'), true,
+    'UCT Architecture must preserve its additional portfolio selection requirement')
+
+  assert.equal(uctMBChB?.minAps, 450, 'UCT MBChB subject APS subminimum should be 450/600')
+  assert.equal(uctPhysio?.minAps, 360, 'UCT Physiotherapy subject APS subminimum should be 360/600')
+  assert.equal(uctOT?.minAps, 340, 'UCT Occupational Therapy subject APS subminimum should be 340/600')
+  assert.equal(uctAudiology?.minAps, 340, 'UCT Audiology subject APS subminimum should be 340/600')
+  assert.equal(uctSLP?.minAps, 340, 'UCT Speech-Language Pathology subject APS subminimum should be 340/600')
+  assert.equal(uctOT?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))?.minimumBySubject?.['maths-lit'], 70,
+    'UCT Occupational Therapy must preserve its 70% Mathematical Literacy route')
+  assert.equal(uctMBChB?.requirements.find((requirement) => requirement.minSubjects === 3)?.min, 70,
+    'UCT MBChB requires each of the next three best eligible subjects at 70%')
+  assert.ok(uct.methodNote.includes('Health Sciences adds NBT scores'),
+    'UCT directory explanation must distinguish the Health Sciences full FPS from the six-subject school APS')
+
+  const uctHighMarks = profile([
+    ['english-hl', 80], ['sepedi-hl', 80], ['maths', 80],
+    ['physical-sciences', 75], ['life-sciences', 90],
+    ['accounting', 85], ['geography', 80], ['history', 70],
+    ['life-orientation', 100],
+  ])
+  const uctCivilMatch = evaluateCourse(uctCivil, uct, uctHighMarks)
+  assert.equal(uctCivilMatch.status, 'review',
+    'A UCT Engineering subject/FPS pass must remain a review, not an admission decision')
+  assert.equal(uctCivilMatch.aps.total, 490,
+    'UCT EBE FPS should count English, Mathematics, Physical Sciences and the three next-best eligible subjects')
+  assert.equal(uctCivilMatch.aps.max, 600, 'UCT EBE APS/FPS school-subject component is out of 600')
+  assert.equal(uctCivilMatch.aps.counted.length, 6, 'UCT EBE FPS should count exactly six subjects')
+  assert.ok(!uctCivilMatch.aps.counted.some((item) => item.subject === 'life-orientation'),
+    'UCT APS excludes Life Orientation even when its mark is the learner profile maximum')
+
+  const uctHealthMatch = evaluateCourse(uctMBChB, uct, uctHighMarks)
+  assert.equal(uctHealthMatch.status, 'review',
+    'UCT Health Sciences cannot be reported as a full FPS/eligibility decision without the NBT components')
+  assert.equal(uctHealthMatch.aps.total, 490,
+    'UCT MBChB subject APS should include English, Mathematics, Physical Sciences and the next three best subjects')
+  assert.equal(uctHealthMatch.aps.counted.length, 6,
+    'UCT MBChB subject APS must use exactly six school subjects; NBT scores are separate')
+  assert.ok(uctHealthMatch.course.admissionReview?.includes('three NBT scores'),
+    'UCT MBChB result must explain why the full Health Sciences FPS is not calculated')
+
   // Safety invariant: institutions with unresolved official APS methods must never
   // turn high learner marks into a provisional score or eligibility outcome.
   const expectedPendingUniversityIds = ['dut', 'mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
