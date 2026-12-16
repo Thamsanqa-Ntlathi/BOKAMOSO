@@ -1,6 +1,6 @@
 # University of Zululand (UNIZULU) — APS verification audit
 
-**Reviewed:** 15 December 2026  
+**Reviewed:** 16 December 2026  
 **Decision:** pending — no common 2027 university-wide method is verified.
 
 ## Executive finding
