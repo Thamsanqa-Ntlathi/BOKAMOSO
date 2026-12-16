@@ -18,7 +18,7 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
 export function getProfileInputIssue(profile: LearnerProfile): string | null {
   const entered = profile.subjects.filter((item) => item.mark !== '')
   for (const item of entered) {
-    if (!SUBJECTS.some((subject) => subject.key === item.subject)) {
+    if (!isAP(item.subject) && !SUBJECTS.some((subject) => subject.key === item.subject)) {
       return `“${item.subject}” is not a recognised Bokamoso subject. Choose a subject from the list before calculating an APS.`
     }
     if (
@@ -80,7 +80,8 @@ const uwcScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
 const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
-const isAP = (s: string) => s.startsWith('ap-')
+// Advanced Programme Mathematics is tracked as a separate, non-APS entry.
+const isAP = (s: string) => s === 'ap-maths'
 const LANGUAGE_OF_INSTRUCTION = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
 const HOME_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-hl'))
 const FIRST_ADDITIONAL_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-fal'))
