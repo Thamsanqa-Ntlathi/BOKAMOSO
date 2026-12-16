@@ -706,6 +706,10 @@ export function computeAps(
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six APS subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
+      if (uni.id === 'up' && pool.length > 6) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('UP’s official APS material describes six recognised 20-credit subjects (and an older official guide says “any six”) but does not explicitly confirm a highest-six selection rule when more than six eligible subjects are entered. Bokamoso provisionally selects the six highest marks; confirm subject selection with UP before relying on this score.')
+      }
       if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
       if (uni.method === 'standard8' && marks.length > 7) {
         if (!bestIn(pool, ENGLISH)) res.notes.push('When more than seven subjects are taken, UKZN requires English in the six-subject calculation.')
