@@ -20,7 +20,7 @@ Official source: [Department of Basic Education, 2025 Director-General Technical
 
 ## Current APS coverage
 
-The directory lists all 26 public universities. Twenty APS methods are active and six remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The twelve additional methods below were added or substantially updated using current institutional material and 2027-cycle information where available.
+The directory lists all 26 public universities. Twenty-one APS methods are active and five remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The thirteen additional methods below were added or substantially updated using current institutional material and 2027-cycle information where available.
 
 ### Cape Peninsula University of Technology (CPUT) — three APS methods
 
@@ -120,6 +120,16 @@ Twenty-six 2027 qualification records were added from the current study guide. T
 
 Sources: [UFH 2027 Undergraduate Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf), faculty admission tables; [UFH General Prospectus 2026](https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf), General Rules for Undergraduate Qualifications, clauses 3.5.3–3.5.6 and Table 1 (printed pages 22–23).
 
+### Nelson Mandela University (NMU) — six-subject Applicant Score
+
+NMU's 2027 Undergraduate Programmes Z-card says its Applicant Score (AS) is the sum of six NSC 20-credit subject percentages, with Life Orientation excluded. The six must include Home Language, First Additional Language, and Mathematics, Mathematical Literacy or Technical Mathematics. When an applicant has eight or more subjects, the three compulsory subjects, any subject required by the selected programme, and the next-highest results are used up to six subjects. The maximum is 600. Applicants from quintile 1–3 schools with 50% or higher in Life Orientation may receive an additional 7 points.
+
+Implementation: `nmu`, maximum 600. The calculator selects a Home Language, a First Additional Language, and one Mathematics option, then includes programme-required subjects before filling the remaining places from the highest results. Life Orientation and Advanced Programme subjects are excluded. Because Bokamoso does not collect school quintile, the optional 7-point quintile 1–3 bonus is explained but not automatically applied.
+
+Thirteen qualification records are included from the 2027 Z-card: Bachelor of Engineering Technology (Mechanical, Civil, Electrical and Industrial); three Diploma in IT routes; BSc (Applied Mathematics, Mathematics, Computer Science, Mathematical Statistics and Physics); BCom (Computer Science and Information Systems); BCom (Accounting); BCom: General (Accounting); MBChB; and BPharm. The subject-specific minimum AS differs by Mathematics route where the Z-card supplies separate columns. MBChB and BPharm are flagged for departmental selection, and the Z-card notes that these programmes close earlier than many other qualifications.
+
+Official source: [Nelson Mandela University Undergraduate Programmes 2027 Z-card](https://www.mandela.ac.za/getmedia/29267715-7b08-41cc-80ed-e23dde7772ec/NMU-Z-CARD-UNDERGRAD-PROGRAMME_DIGITAL-FA?disposition=attachment), Applicant Score calculation on page 1 and minimum admission requirement tables.
+
 ### University of Mpumalanga (UMP) — prescribed seven-subject APS
 
 UMP's official Foundation Phase BEd admission page states that the APS uses seven prescribed subjects: four compulsory subjects plus the three best electives. Life Orientation is included at half its normal NSC points. The published NSC scale runs from 7 points at 80–100%, then 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. The page sets a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
@@ -150,11 +160,10 @@ Official source: [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za
 
 ## Institutions still pending an APS calculator
 
-These six universities remain visible in the picker, but their APS methods are not enabled:
+These five universities remain visible in the picker, but their APS methods are not enabled:
 
 - Durban University of Technology (DUT)
 - Mangosuthu University of Technology (MUT)
-- Nelson Mandela University (NMU)
 - Sefako Makgatho Health Sciences University (SMU)
 - Sol Plaatje University (SPU)
 - University of Zululand (UNIZULU)
@@ -177,9 +186,9 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS methods active | 20 |
-| APS methods pending | 6 |
-| Universities with programme records | 19 |
-| Programme records in the catalogue | 273 |
+| APS methods active | 21 |
+| APS methods pending | 5 |
+| Universities with programme records | 20 |
+| Programme records in the catalogue | 286 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
