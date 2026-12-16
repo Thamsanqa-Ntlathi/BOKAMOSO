@@ -183,6 +183,29 @@ assert.equal(band8(90), 8)
   assert.equal(result.total, 29)
 }
 
+// UMP top-level APS always includes English, a second language, Mathematics/Maths Literacy and half-weight LO.
+{
+  const uni = university('ump', 'ump', 45.5, 'UMP')
+  const learner = profile({
+    'english-fal': 60,
+    'sepedi-hl': 50,
+    maths: 45,
+    'life-orientation': 50,
+    accounting: 50,
+    geography: 60,
+    history: 70,
+    'physical-sciences': 90,
+  })
+  const result = computeAps(uni, learner)
+  assert.equal(result.counted.length, 7)
+  assert(result.counted.some((item) => item.subject === 'english-fal'))
+  assert(result.counted.some((item) => item.subject === 'sepedi-hl'))
+  assert(result.counted.some((item) => item.subject === 'maths'))
+  assert(result.counted.some((item) => item.subject === 'life-orientation' && item.points === 2))
+  assert(!result.counted.some((item) => item.subject === 'accounting'))
+  assert.equal(result.total, 32)
+}
+
 // UMP's Mathematical Literacy route uses the separate APS threshold and 50% subject gate.
 {
   const uni = university('ump', 'ump', 45.5, 'UMP')
