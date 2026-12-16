@@ -83,15 +83,20 @@ Official sources (UNISA 2027 qualification pages):
 - Higher Certificate in Mathematics and Statistics: https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Mathematics-and-Statistics-%2890129%29
 - Higher Certificate in Physical Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Physical-Sciences-%2890101%29
 
-## Completed in this change: Tshwane University of Technology (TUT)
+## Completed source review: Tshwane University of Technology (TUT) — 2027
 
-**Status: configured — dedicated 2027 APS method implemented and regression-tested.**
+**Status: configured with a review safeguard for subject selection when more than six eligible marks are entered.**
 
-The official 2027 prospectus says Life Orientation and achievement Level 1 are excluded from APS, and lists the NSC level-to-point conversion. Bokamoso counts the six best eligible subjects, awards 2 points for 30–39%, and assigns zero to 0–29% because Level 1 is excluded. Programme-required subjects can be included in the six when their official requirements are entered. A separate `tut` method was added instead of reusing `standard7`, which awards one point below 30%.
+The official 2027 first-year guide explicitly excludes Life Orientation and achievement Level 1 from APS and requires a National Senior Certificate with at least six subjects. It publishes the NSC achievement-level conversion and programme-specific APS thresholds. The official 2027 text available for this review does not explicitly state which six subjects must be selected when an applicant has more than six eligible marks. Some secondary summaries describe a best-six calculation, but Bokamoso does not treat those summaries as proof of TUT's exact 2027 selection rule.
 
-The TUT directory entry is configured with a maximum of 42. The programme catalogue now contains 47 source-linked 2027 routes across Arts and Design, Economics and Finance, Engineering and the Built Environment, and Science. This remains a partial transcription of TUT's much larger prospectus; the new routes are not a claim of complete faculty coverage.
+Bokamoso retains the six-highest calculation as a provisional estimate, not a confirmed institution-wide selection rule. When more than six eligible non-LO, non-Advanced-Programme marks are present, the APS result carries a review warning and programme outcomes are labelled **Confirm with institution**, including cases that would otherwise be shown as a miss. When six or fewer eligible marks are present, no best-six selection is required by the input set, although course-specific subject levels and programme thresholds still apply. Programme-required subjects are kept in the provisional calculation when the programme record calls for them; this is also surfaced as provisional when the learner has a larger eligible pool.
 
-Source:
+The 2027 guide separately requires at least six NSC subjects, including English (Home or First Additional Language) at Level 3 or higher and the programme-specific Mathematics / Technical Mathematics / Mathematical Literacy and further compulsory subjects. The guide explicitly excludes Life Orientation from APS, even though it may still appear as a school-result or admission field.
+
+The directory method remains a 42-point maximum for six seven-point NSC bands. The programme catalogue contains 47 source-linked 2027 routes across Arts and Design, Economics and Finance, Engineering and the Built Environment, and Science. This is a partial catalogue, not a claim of complete faculty coverage.
+
+Sources:
+- Official TUT 2027 General Information for First Year Enrolment: https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf
 - TUT 2027 First Year Course Information prospectus: https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/First-Year-Course_Information.pdf
 
 ## Remaining seven institutions — evidence review
