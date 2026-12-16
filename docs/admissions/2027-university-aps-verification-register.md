@@ -96,8 +96,22 @@ Source:
 
 ## Remaining seven institutions — evidence review
 
+### Second-pass APS verification snapshot — 16 December 2026
+
+| Institution | What the current official evidence establishes | Why the universal calculator remains disabled |
+|---|---|---|
+| DUT | The 2027 admissions FAQ sends applicants to programme career leaflets for both compulsory subjects and points. Current leaflets publish route-specific tables and different counted-subject constructions. | The FAQ and individual leaflets do not establish one institution-wide subject basket, subject count and Life Orientation rule. A points table or programme threshold is not enough to infer the common formula. |
+| MUT | The current admissions page explicitly says faculty aggregates use the best five subjects. Its NSC table defines 40–100% bands, including 90–100%=8. | The page gives no 0–39% points and does not specify general Life Orientation handling. Faculty and department pages also use different baskets and exclusions, including a department that says best six excluding LO. |
+| UFH | The live 2027 calculator explicitly says NSC seven-point scale and shows seven fields: Home Language, First Additional Language, Mathematics, LO and Subject 5–7. The 2027 guide explicitly caps LO at Level 4 for Management and Commerce degrees. | The 2027 material does not define selection of the final three fields for learners with more than seven subjects or a common LO rule across faculties. The historical 2026 0–8 table is not substituted for 2027. |
+| SMU | Current Medicine and Dentistry pages publish 1–7 NSC conversion tables and separate seven-subject baskets. Pharmacy publishes a different conversion table starting at 50%, and current Health Care Sciences pages contain conflicting routes. | Scoring is school/programme-specific and some source pages do not identify the 2027 intake. No one university-wide conversion and basket can be safely applied to all SMU courses. |
+| SPU | The official prospectus index still links the 2026 Undergraduate Prospectus. That prospectus separates base NSC points, Mathematics/Language (HL) additional points and Life Orientation points. | No verified official 2027 undergraduate scoring guide was located, and the 2026 table does not define a complete 2027 subject-selection and weighting rule. |
+| UNIZULU | The current official handbooks located are 2026 faculty publications. Education and Commerce/Administration/Law describe six relevant subjects and an 8-point scale; Science/Agriculture/Engineering describes six best subjects on a 1–7 scale; Humanities publishes a different designated-subject route. | These are dated faculty rules, not one 2027 university-wide calculation. Current Computer Science pages also disagree on points and Mathematics thresholds. |
+| VUT | The official 2027 brochure publishes programme-specific minimums and conversion bands from 40–49% through 90–99%. The six-subject/LO-exclusion wording appears under Information Technology. | The brochure omits 0–39% and 100% conversion and does not prove that the IT subject-counting rule applies to every faculty. Programme-specific thresholds do not establish a universal formula. |
+
+**Audit outcome:** this second pass confirms the seven pending statuses rather than weakening the safeguards. No university is promoted to a configured APS method on the basis of a programme minimum, a partial points table or a rule confined to one faculty. Each remains pending until the current official source defines the conversion, counted subjects, exclusions and faculty scope needed by the calculator.
+
 ### Durban University of Technology (DUT)
-**Status: pending — official 2027 programme routes and points bands have been located, but one university-wide counted-subject method has not been verified. Rechecked 15 December 2026.**
+**Status: pending — official 2027 programme routes and points bands have been located, but one university-wide counted-subject method has not been verified. Rechecked 16 December 2026.**
 
 **Additional CAO 2027 programme tranche:** eight more NSC-facing routes have been transcribed from the official CAO Handbook: Business & Information Management and ECP, Accounting Foundation at two campuses, Clothing Management, Pulp and Paper Technology, Management Sciences: Operations, and BEd Civil Technology. Only Operations (25) and BEd Civil Technology (28) carry single numeric point values. Accounting Foundation says 24–25 points will be considered, so no fixed threshold is encoded. The other five routes do not print numeric points totals. All remain review-only while the institution-wide scoring method is pending. Source: https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 
@@ -115,7 +129,7 @@ The 2027 faculty flyers and career leaflets should be treated as programme-speci
 
 **Implementation decision:** retain DUT as `pending`, maximum 0. Keep all 15 programme leads review / not assessed; preserve the three 28-point Applied Sciences minima and the twelve descriptive NSC-entry routes without inventing scores. Retain route-specific deadlines without applying them to all DUT programmes. Do not implement the leaflet points table as a university-wide calculator until DUT confirms subject count, subject categories, Life Orientation handling and faculty/programme selection rules.
 
-Official sources (checked 15 December 2026):
+Official sources (checked 16 December 2026):
 - 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
 - 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
 - 2027 Faculty of Applied Sciences extension flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
@@ -143,7 +157,7 @@ The official 2026 First-Year Prospectus repeats the 40–100% points bands and a
 
 **Implementation decision:** retain `pending`. Do not encode a generic five-subject calculator: the general page leaves the lower bands and LO treatment unresolved, while official faculty and programme pages publish different subject baskets and exclusions. Programme-specific admission requirements may be recorded separately only with their own source year and pathway; they do not resolve the institution-wide calculator.
 
-Sources (official MUT pages; rechecked 15 December 2026, with source year stated where published):
+Sources (official MUT pages; rechecked 16 December 2026, with source year stated where published):
 - General admissions requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
 - Official application page and faculty minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
 - Official 2026 First-Year Prospectus (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
@@ -199,7 +213,7 @@ A fresh official-source recheck confirms material differences:
 
 **Learner-facing implementation decision:** keep SMU's university-wide APS method as `pending`. The evidence is enough to support programme discovery and faculty-specific requirements, but not one common calculator. Do not fill Pharmacy's missing 0–49% bands, choose between BPRA01/BPHA01, or resolve the Nursing mismatch by assumption. Keep the 19 programme leads marked **not assessed** until the relevant programme-specific scoring rules and current intake status are verified.
 
-Sources (official SMU pages checked 15 December 2026; page year is stated where the source itself supplies one):
+Sources (official SMU pages checked 16 December 2026; page year is stated where the source itself supplies one):
 - Undergraduate Students page, 2026/2027 prospectus link and school calendars: https://www.smu.ac.za/students/apply/undergraduate-students/
 - 2027 online application cycle: https://www.smu.ac.za/students/apply/online-application/
 - Medicine admission requirements: https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
@@ -237,7 +251,7 @@ Sources (official SPU pages; reviewed 16 December 2026):
 - Official SPU admission-requirements page (currently labels the requirements as 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
 
 ### University of Zululand (UNIZULU)
-**Status: pending — four different 2026 faculty frameworks and inconsistent Computer Science pages prevent one safe 2027 calculator. Rechecked 15 December 2026.**
+**Status: pending — four different 2026 faculty frameworks and inconsistent Computer Science pages prevent one safe 2027 calculator. Rechecked 16 December 2026.**
 
 The current official source set still does not establish one common university-wide NSC score method. The 2026 documents are useful evidence for faculty-specific research, but are not a substitute for an official 2027-wide specification.
 
@@ -249,7 +263,7 @@ The current official source set still does not establish one common university-w
 - **Humanities and Social Sciences (FHSS):** its 2026 Handbook states that the faculty's rules supersede departmental rules. For bachelor/professional-degree entry it requires Level 4 or better in five selected 20-credit subjects from a named designated list, plus English Level 4, and a minimum of 26 points. Diploma entry has a different four-subject rule, English condition and 24-point floor. This is not the same six-subject construction as other faculties.
 - **General 2026 undergraduate brochure:** the overview table lists an NSC top band of 80–100%=7, while its worked example assigns 8 points to a 90% additional-language row and 0 points to 68% Life Orientation. The example's category handling is not explained sufficiently to be used as a universal bonus formula. This further reinforces the need to use faculty-specific rules rather than infer a single score from the brochure.
 
-**Additional current Computer Science page conflict (checked 15 December 2026):**
+**Additional current Computer Science page conflict (checked 16 December 2026):**
 
 - The departmental **Apply Now** page says mainstream Computer Science requires at least 30 NSC points, Mathematics 50%, English 50%, and Information Technology or Physical Sciences 50%.
 - The departmental **Undergrad Programmes** page says at least 28 NSC points, Mathematics 60%, English 50%, and Physical Sciences 50%.
@@ -272,7 +286,7 @@ Sources (official UNIZULU pages and publications; source year stated above):
 ### Vaal University of Technology (VUT)
 **Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**
 
-Checked against the official **2027 Undergraduate Minimum Admission Requirements** PDF on **14 December 2026**. The document publishes programme-specific subject levels and totals across Applied and Computer Sciences, Management Sciences, Human Sciences, and Engineering and Technology.
+Rechecked against the official **2027 Undergraduate Minimum Admission Requirements** PDF on **16 December 2026**. The document publishes programme-specific subject levels and totals across Applied and Computer Sciences, Management Sciences, Human Sciences, and Engineering and Technology.
 
 The conversion key on the brochure publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–99% = 8. It does not publish any score for 0–39% and does not explain the 100% boundary. More importantly, the explicit maximum-six-subject / Life Orientation exclusion is stated for Information Technology and its extended route. It is not safe to generalise that rule to all faculties without an explicit university-wide method.
 
