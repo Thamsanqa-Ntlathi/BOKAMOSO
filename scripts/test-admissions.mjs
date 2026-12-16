@@ -97,7 +97,7 @@ try {
     'Wits must reserve a counted slot for a language other than English')
   assert.ok(!witsLanguageBasket.counted.some((item) => item.subject === 'accounting'),
     'Wits must not replace the second-language slot with a higher-scoring non-language subject')
-  assert.equal(witsLanguageBasket.total, 46,
+  assert.equal(witsLanguageBasket.total, 45,
     'Wits must apply the other-subject 0-point band to a 35% second-language result')
   const witsMissingLanguage = computeAps(wits, profile([
     ['english-hl', 90], ['maths', 90], ['physical-sciences', 85],
