@@ -334,12 +334,13 @@ const CJC_SOURCE_CHECK_DATE = '2026-12-15'
 const CCT_SOURCE_CHECK_DATE = '2026-12-15'
 const FALSE_BAY_SOURCE_CHECK_DATE = '2026-12-15'
 const NORTHLINK_SOURCE_CHECK_DATE = '2026-12-15'
+const SEDIBENG_SOURCE_CHECK_DATE = '2026-12-16'
 
 const collegeOffering = (
   id: string,
   college: string,
   programme: string,
-  system: 'NC(V)' | 'NATED / Report 191',
+  system: 'NC(V)' | 'NATED / Report 191' | 'Occupational qualification',
   levelLabel: string,
   sourceUrl: string,
   campus?: string,
@@ -358,7 +359,7 @@ const eecOffering = (
   id: string,
   college: string,
   programme: string,
-  system: 'NC(V)' | 'NATED / Report 191',
+  system: 'NC(V)' | 'NATED / Report 191' | 'Occupational qualification',
   levelLabel: string,
   sourceUrl: string,
   campus?: string,
@@ -680,6 +681,36 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("northlink-ncv-primary-health", "Northlink TVET College", "Primary Health", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/primary-health-level-2-4/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
   collegeOffering("northlink-ncv-hospitality", "Northlink TVET College", "Hospitality", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/hospitality-level-2-4/", undefined, undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
   collegeOffering("northlink-ncv-engineering-related-design", "Northlink TVET College", "Engineering & Related Design", "NC(V)", "NC(V) Levels 2–4", "https://www.northlink.co.za/course/engineering-related-design-level-2-4-wingfield/", "Wingfield Campus", undefined, undefined, NORTHLINK_SOURCE_CHECK_DATE),
+
+  // Sedibeng: current college-owned NC(V) and occupational programme pages, checked 16 Dec 2026.
+  // The college does not publish a current NATED route list on these pages; do not infer one from the phase-out circular.
+  collegeOffering("sedcol-ncv-civil-engineering-building-construction", "Sedibeng TVET College", "Civil Engineering & Building Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/sebokengcampus.aspx", "Sebokeng Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-electrical-infrastructure-construction", "Sedibeng TVET College", "Electrical Infrastructure Construction", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/programmes.aspx", "Vereeniging, Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-engineering-related-design", "Sedibeng TVET College", "Engineering & Related Design", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/programmes.aspx", "Vereeniging, Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-mechatronics", "Sedibeng TVET College", "Mechatronics", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/sebokengcampus.aspx", "Vereeniging and Sebokeng Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-information-technology-computer-science", "Sedibeng TVET College", "Information Technology & Computer Science", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/vereenigingcampus.aspx", "Vereeniging Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-hospitality", "Sedibeng TVET College", "Hospitality", "NC(V)", "NC(V) Levels 2–4", "https://sedcol.co.za/vanderbijlparkcampus.aspx", "Vanderbijlpark Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-office-admin", "Sedibeng TVET College", "Office Admin", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/sebokengcampus.aspx", "Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-marketing", "Sedibeng TVET College", "Marketing", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/sebokengcampus.aspx", "Sebokeng Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-ncv-emanagement", "Sedibeng TVET College", "Emanagement", "NC(V)", "NC(V) Levels 2–4", "https://www.sedcol.co.za/sebokengcampus.aspx", "Sebokeng Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+
+  collegeOffering("sedcol-occupational-hairdresser", "Sedibeng TVET College", "Occupational Certificate: Hairdresser", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Vereeniging Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-chef", "Sedibeng TVET College", "Occupational Certificate: Chef", "Occupational qualification", "NQF Level 5", "https://www.sedcol.co.za/programmes.aspx", "Vanderbijlpark Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-electrician", "Sedibeng TVET College", "Occupational Certificate: Electrician", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Vereeniging, Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-fitter-and-turner", "Sedibeng TVET College", "Occupational Certificate: Fitter and Turner", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Vereeniging, Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-automotive-motor-mechanics", "Sedibeng TVET College", "Occupational Certificate: Automotive Motor Mechanics", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Vereeniging and Sebokeng Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-boilermaker", "Sedibeng TVET College", "Occupational Certificate: Boilermaker", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Sebokeng Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-welder", "Sedibeng TVET College", "Occupational Certificate: Welder", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Sebokeng Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-computer-technician", "Sedibeng TVET College", "Occupational Certificate: Computer Technician", "Occupational qualification", "NQF Level 5", "https://www.sedcol.co.za/vereenigingcampus.aspx", "Vereeniging Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-bricklayer", "Sedibeng TVET College", "Occupational Certificate: Bricklayer", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/programmes.aspx", "Sebokeng Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-cnc-miling-machinist", "Sedibeng TVET College", "Occupational Certificate: CNC Miling Machinist", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/vereenigingcampus.aspx", "Vereeniging Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-cnc-turning-machinist", "Sedibeng TVET College", "Occupational Certificate: CNC Turning Machinist", "Occupational qualification", "NQF Level 4", "https://www.sedcol.co.za/vereenigingcampus.aspx", "Vereeniging Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-management-assistant", "Sedibeng TVET College", "Occupational Certificate: Management Assistant", "Occupational qualification", "NQF Level 5", "https://sedcol.co.za/vanderbijlparkcampus.aspx", "Vanderbijlpark and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-bookkeeper", "Sedibeng TVET College", "Occupational Certificate: Bookkeeper", "Occupational qualification", "NQF Level 5", "https://sedcol.co.za/vanderbijlparkcampus.aspx", "Vanderbijlpark and Sebokeng Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-tourist-information-officer", "Sedibeng TVET College", "Occupational Certificate: Tourist Information Officer", "Occupational qualification", "NQF Level 5", "https://sedcol.co.za/vanderbijlparkcampus.aspx", "Vanderbijlpark Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-conference-event-organiser", "Sedibeng TVET College", "Occupational Certificate: Conference and Event Organiser", "Occupational qualification", "NQF Level 5", "https://sedcol.co.za/vanderbijlparkcampus.aspx", "Vanderbijlpark Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-marketing-coordinator", "Sedibeng TVET College", "Occupational Certificate: Marketing Coordinator", "Occupational qualification", "NQF Level 5", "https://sedcol.coza/vanderbijlparkcampus.aspx", "Vanderbijlpark and Sebokeng Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("sedcol-occupational-office-administrator", "Sedibeng TVET College", "Occupational Certificate: Office Administrator", "Occupational qualification", "NQF Level 5", "https://www.sedcol.co.za/sebokengcampus.aspx", "Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
 ]
 
 function canonicalCollegeName(collegeName: string): string {
@@ -703,7 +734,7 @@ export function programmesForCollege(collegeName: string): TvetProgramme[] {
 }
 
 /**
- * Search college-published NC(V)/NATED offerings while respecting the
+ * Search college-published NC(V), NATED and occupational listings while respecting the
  * selected province. Search covers programme, level, college, campus and
  * official transition notes so a learner can find a teach-out warning.
  */
