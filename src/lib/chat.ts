@@ -37,7 +37,7 @@ function uniMentioned(input: string): University | undefined {
     rhodes: 'ru', 'rhodes university': 'ru',
     smu: 'smu', 'sefako makgatho': 'smu',
     spu: 'spu', 'sol plaatje': 'spu',
-    unisa: 'unisa', 'south africa': 'unisa',
+    unisa: 'unisa',
     ufs: 'ufs', 'free state': 'ufs',
     ufh: 'ufh', 'fort hare': 'ufh',
     ul: 'ul', limpopo: 'ul',
