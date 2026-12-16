@@ -269,7 +269,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                     className="mt-2 rounded-lg px-3 py-2 text-xs leading-relaxed"
                     style={{ background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink-soft)' }}
                   >
-                    {uni.method === 'ufs' ? 'Partial AP' : 'Partial APS'} — {completionWarning.replace(/^(?:APS|UFS AP) incomplete:\s*/, '')
+                    {uni.method === 'ufs' ? 'Partial AP' : 'Partial APS'} — {completionWarning.replace(/^(?:APS|UFS AP) incomplete:\s*/, '')}
                   </p>
                 )}
                 <details className="mt-3">
