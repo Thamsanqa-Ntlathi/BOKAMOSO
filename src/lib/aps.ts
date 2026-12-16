@@ -1,5 +1,5 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import { SUBJECTS, ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
@@ -18,6 +18,9 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
 export function getProfileInputIssue(profile: LearnerProfile): string | null {
   const entered = profile.subjects.filter((item) => item.mark !== '')
   for (const item of entered) {
+    if (!SUBJECTS.some((subject) => subject.key === item.subject)) {
+      return `“${item.subject}” is not a recognised Bokamoso subject. Choose a subject from the list before calculating an APS.`
+    }
     if (
       typeof item.mark !== 'number' ||
       !Number.isFinite(item.mark) ||
