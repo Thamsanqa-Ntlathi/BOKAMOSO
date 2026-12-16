@@ -20,7 +20,7 @@ Official source: [Department of Basic Education, 2025 Director-General Technical
 
 ## Current APS coverage
 
-The directory lists all 26 public universities. Seventeen APS methods are active and nine remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The nine additional methods below were added or substantially updated using 2027 institutional material.
+The directory lists all 26 public universities. Eighteen APS methods are active and eight remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The ten additional methods below were added or substantially updated using 2027 institutional material.
 
 ### Cape Peninsula University of Technology (CPUT) — three APS methods
 
@@ -100,6 +100,14 @@ The 22 TUT programme entries currently cover Engineering & the Built Environment
 
 Sources: [TUT 2027 General Information for First-Year Enrolment](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf) and [TUT 2027 Prospectus](https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf).
 
+### University of Mpumalanga (UMP) — prescribed seven-subject APS
+
+UMP's official Foundation Phase BEd admission page states that the APS uses seven prescribed subjects: four compulsory subjects plus the three best electives. Life Orientation is included at half its normal NSC points. The published NSC scale runs from 7 points at 80–100%, then 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. The page sets a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
+
+Implementation: `ump`, maximum 45.5 (six academic subjects at up to 7 points each, plus a maximum 3.5 points for Life Orientation). The current catalogue enables only the Foundation Phase BEd route because that official page explicitly describes its four compulsory subjects and three electives. The app checks English at 60%, another recognised language at 50%, Mathematics 40% or Mathematical Literacy 50%, Life Orientation at 50%, and three other subjects at 50%. For the APS, those six academic subjects are selected alongside Life Orientation, whose point value is halved. The course record is held for manual review because NSC Degree endorsement and any faculty selection or placement requirements must also be confirmed. Other UMP programmes are not automatically assigned this formula until their own prescribed subject sets are checked.
+
+Official source: [UMP Bachelor of Education in Foundation Phase Teaching — Admission Requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching), especially the prescribed-seven-subject rule, half-weight Life Orientation, APS scale and programme subject table.
+
 ### Rhodes University — continuous six-subject APS
 
 The Rhodes 2027 undergraduate prospectus says to divide each counted subject percentage by ten and add the six results. English and any programme-required subjects must be included. Life Orientation contributes no points but must be at least 50% for acceptance. Rhodes' current official entry-requirements page also states that marks below 40% do not attract APS points.
@@ -122,7 +130,7 @@ Official source: [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za
 
 ## Institutions still pending an APS calculator
 
-These nine universities remain visible in the picker, but their APS methods are not enabled:
+These eight universities remain visible in the picker, but their APS methods are not enabled:
 
 - Central University of Technology (CUT)
 - Durban University of Technology (DUT)
@@ -131,7 +139,6 @@ These nine universities remain visible in the picker, but their APS methods are 
 - Sefako Makgatho Health Sciences University (SMU)
 - Sol Plaatje University (SPU)
 - University of Fort Hare (UFH)
-- University of Mpumalanga (UMP)
 - University of Zululand (UNIZULU)
 
 The pending state is intentional. In several cases the sources reviewed describe programme-specific subject levels without enough information to reconstruct the university-wide APS subject selection and weighting rules. Bokamoso should not invent a total in those cases.
@@ -152,9 +159,9 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS methods active | 17 |
-| APS methods pending | 9 |
-| Universities with programme records | 16 |
-| Programme records in the catalogue | 246 |
+| APS methods active | 18 |
+| APS methods pending | 8 |
+| Universities with programme records | 17 |
+| Programme records in the catalogue | 247 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
