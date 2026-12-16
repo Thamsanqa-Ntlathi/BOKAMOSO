@@ -1921,7 +1921,7 @@ export const COURSES: Course[] = [
     minAps: 46,
     programmeCode: 'LFA14',
     sourceYear: 2027,
-    programmeSourceUrl: 'https://www.wits.ac.za/course-finder/undergraduate/clm/law/llb/',
+    programmeSourceUrl: 'https://www.wits.ac.za/course-finder/undergraduate/clm/llb-law/',
     applicationDeadline: '2026-09-30',
     requirements: [
       eng(70),
@@ -1943,7 +1943,7 @@ export const COURSES: Course[] = [
     minAps: 42,
     programmeCode: 'SBA00',
     sourceYear: 2027,
-    programmeSourceUrl: 'https://www.wits.ac.za/course-finder/undergraduate/science/bachelor-of-science/',
+    programmeSourceUrl: 'https://www.wits.ac.za/course-finder/undergraduate/science/bsc/',
     applicationDeadline: '2026-09-30',
     requirements: [eng(60), pureMaths(60)],
     careers: ['Research scientist', 'Data analyst', 'Laboratory scientist', 'Environmental scientist'],
