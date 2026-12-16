@@ -102,9 +102,11 @@ try {
     ['life-sciences', 80], ['geography', 60], ['accounting', 40], ['history', 99],
   ]))
   assert.equal(uwcPureMath.counted.length, 7, 'UWC must count exactly its seven specified components')
-  assert.deepEqual(uwcPureMath.counted.map((item) => item.points), [15, 8, 15, 3, 7, 5, 3],
-    'UWC must apply the dedicated English, additional-language, Mathematics, LO and other-subject columns')
-  assert.equal(uwcPureMath.total, 56, 'UWC pure Mathematics example must total 56 weighted points')
+  assert.deepEqual(uwcPureMath.counted.map((item) => item.points), [15, 8, 15, 3, 8, 7, 5],
+    'UWC must apply the dedicated columns and select the three highest remaining other subjects')
+  assert.equal(uwcPureMath.total, 61, 'UWC pure Mathematics example must total 61 weighted points')
+  assert.ok(uwcPureMath.excluded.some((item) => item.subject === 'accounting'),
+    'UWC must leave a lower-ranked fourth other subject outside the three counted slots')
   assert.equal(uwcPureMath.max, 65, 'UWC pure Mathematics route has a theoretical maximum of 65')
 
   const uwcMathLit = computeAps(uwc, profile([
@@ -113,7 +115,9 @@ try {
   ]))
   assert.equal(uwcMathLit.counted.find((item) => item.subject === 'maths-lit')?.points, 8,
     'UWC Mathematical Literacy must use the All Other Subjects column, not the Mathematics column')
-  assert.equal(uwcMathLit.total, 52, 'UWC Mathematical Literacy example must total 52 weighted points')
+  assert.equal(uwcMathLit.total, 55, 'UWC Mathematical Literacy example must total 55 weighted points')
+  assert.ok(uwcMathLit.excluded.some((item) => item.subject === 'accounting'),
+    'UWC Mathematical Literacy route must still select only the three best remaining other subjects')
   assert.equal(uwcMathLit.max, 58, 'UWC Mathematical Literacy route maximum must reflect the 8-point other-subject column')
   assert.ok(uwcMathLit.notes.some((note) => note.includes('theoretical maximum for this route is 58')),
     'UWC must explain why the Mathematical Literacy route has a lower theoretical ceiling')
