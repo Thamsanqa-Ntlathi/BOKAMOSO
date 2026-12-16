@@ -8,7 +8,7 @@
 
 | Institution | Programme leads | Current evidence | Blocking question | Safe product state |
 |---|---:|---|---|---|
-| DUT | 23 | 2027 FAQ and programme leaflets publish route-specific APS formulas. Financial Information Systems and Surveying use different subject-counting rules; other leaflets show different baskets. | Does DUT have a common institutional APS, or must Bokamoso support several qualification-specific methods? Confirm each route's current formula and CAO/application status. | Pending; route records are research leads only. |
+| DUT | 27 | 2027 FAQ and programme leaflets publish route-specific APS formulas. The 9 November CAO amendment notice revises Sport Science, Pulp and Paper, and adds/updates several engineering and tourism routes, but still no university-wide APS method. | Does DUT have a common institutional APS, or must Bokamoso support qualification-specific methods? Confirm the general formula, counted-subject rules and LO treatment across faculties. | Pending; 27 route records are research leads only. |
 | MUT | 19 | General page says faculty aggregates use the best five; the 2027 CAO Handbook and ICT material expose exceptions or different subject counts. Its points table omits lower marks and does not establish a common LO rule. | What is the authoritative 2027 points table below 40%, and how do LO and faculty exceptions apply across all qualifications? | Pending; no points or eligibility output. |
 | SMU | 19 | Medicine, Dentistry, Pharmacy, Health Care Sciences and Science/Technology publish different conversions, baskets and/or pre-selection conditions. Some current pages do not identify the 2027 intake; a Pharmacy qualification code conflicts. | Can SMU provide a school/qualification-specific 2027 scoring specification, full conversion tables and resolved programme identifiers? | Pending; research leads only. |
 | SPU | 8 | Official SPU page links its latest undergraduate prospectus as a 2026 document. The 2026 material and official calculator image show base points, Mathematics and Home Language bonuses, and separate LO points. A 2027 prospectus copy is on a third-party host, not yet verified through an inspectable SPU-controlled source. | Confirm the 2027 prospectus and official calculator's seven-subject aggregation, bonus-slot rules and LO points through a current SPU-controlled source. | Pending; the eight catalogue records remain historical 2026 references. |
@@ -16,11 +16,11 @@
 | UNIZULU | 19 | 2026 faculty handbooks describe different systems: some use an 8-point scale with four designated plus two recognised subjects; Science uses six best on a 1–7 scale; Humanities has a five-designated-subject route. Current Computer Science pages conflict on APS and Mathematics minimums. | Which faculty rule applies to each 2027 route, and which current official source resolves the conflicting Computer Science thresholds? | Pending; no common calculator or eligibility output. |
 | VUT | 46 | 2027 programme brochure gives route-specific totals and only a partial 40–99% table. The explicit six-subject/LO-excluded rule appears for Information Technology, not across all faculties. | What are the missing 0–39% and 100% values, and which subject-counting/LO rule applies to each faculty and qualification? | Pending; 46 programme research leads only. |
 
-**Total:** 175 programme research leads across seven pending institutions. These are discovery references, not confirmed matches or admissions offers.
+**Total:** 179 programme research leads across seven pending institutions. These are discovery references, not confirmed matches or admissions offers.
 
 ## Work order
 
-1. **DUT:** resolve whether the scoring architecture must be qualification-specific. It has the clearest evidence that one university-wide APS abstraction may be wrong.
+1. **DUT:** resolve whether the scoring architecture must be qualification-specific. The latest CAO amendment notice is now incorporated into 27 programme records; the institution-wide points calculation and subject-selection rules remain unresolved.
 2. **VUT:** close the conversion-table gaps and separate faculty rules. It has the largest pending research catalogue (46 routes).
 3. **MUT:** reconcile the general best-five statement with the ICT best-six route and establish the lower-band and LO rules.
 4. **UFH:** request a 2027 confirmation of the exact university conversion and seven field rules; the source conflict is documented.
