@@ -863,6 +863,16 @@ try {
 
   assert.equal(getProfileInputIssue(profile([['english-hl', 0], ['maths', 0]])), null,
     'A genuine 0% is a valid mark and must not be mistaken for an empty or invalid field')
+  const unknownSubjectProfile = profile([
+    ['english-hl', 80], ['sepedi-fal', 70], ['invented-subject', 90],
+  ])
+  assert.ok(getProfileInputIssue(unknownSubjectProfile)?.includes('not a recognised Bokamoso subject'),
+    'An unrecognised subject key must be corrected instead of being counted as an eligible school subject')
+  const unknownSubjectAps = computeAps(UNIVERSITY_MAP.uj, unknownSubjectProfile)
+  assert.equal(unknownSubjectAps.total, 0,
+    'An unrecognised subject must not contribute points to a standard university APS')
+  assert.equal(unknownSubjectAps.max, 0,
+    'An unrecognised subject must pause the standard university APS maximum')
 
   const ulProfile = profile([
     ['english-hl', 70], ['maths', 80], ['physical-sciences', 70],
