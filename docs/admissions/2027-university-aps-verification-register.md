@@ -83,6 +83,21 @@ Official sources (UNISA 2027 qualification pages):
 - Higher Certificate in Mathematics and Statistics: https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Mathematics-and-Statistics-%2890129%29
 - Higher Certificate in Physical Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Physical-Sciences-%2890101%29
 
+## Completed source review: North-West University (NWU) — 2027
+
+**Status: configured — Council-approved eight-point NSC APS method rechecked 16 December 2026.**
+
+The NWU Admissions Policy (Council-approved 13 March 2025, review date 2028) takes precedence where it conflicts with other NWU guidelines or frameworks (section 1.2). Sections 6.1.2 and Appendix 2 define APS as three compulsory 20-credit subjects plus the next best three. Table 3 identifies the compulsory subjects as two official languages and Mathematics or Mathematical Literacy. Table 1 uses an eight-point NSC scale: 90–100% = 8, 80–89% = 7, down to 0–29% = 1. Life Orientation is excluded. Maximum = 48.
+
+The 2027 Grade 12 Prospectus confirms six subjects excluding LO but illustrates only results up to 85%; it does not show the 90%+ NSC band. The official live NWU APS Calculator asks for two language results, a Mathematics result and three additional subject results. This is consistent with the Council policy's core-subject construction. Bokamoso now uses a dedicated `nwu` method instead of the former standard 7-point /42 method. The result reserves two different official languages and Mathematics / Mathematical Literacy, then selects the next three highest eligible subjects. It will not allow two levels of the same language to fill both language slots.
+
+Added `docs/admissions/2027-nwu-aps-audit.md` and regression coverage for the 89/90 boundary, compulsory subject selection, LO exclusion, the maximum score and missing / duplicate-language core cases. Programme prerequisites and selection conditions remain separate from the general APS.
+
+Official sources:
+- Council-approved 2025 Admissions Policy: https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
+- 2027 Grade 12 Prospectus: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf
+- Live NWU APS Calculator: https://studies.nwu.ac.za/studies/aps-calculator
+
 ## Completed source review: University of Pretoria (UP) — 2027
 
 **Status: configured with a review safeguard when more than six recognised 20-credit marks are entered. Rechecked 16 December 2026.**
