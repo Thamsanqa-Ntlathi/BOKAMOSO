@@ -351,7 +351,7 @@ const collegeOfferingRows = collegeOfferingElements
     statusSourceUrl: resolvedStringValue(element.arguments[8], tvetSource),
   }))
 assert(collegeOfferingRows.length >= 70,
-  `Expected at least 70 college-page NC(V)/NATED programme entries; found ${collegeOfferingRows.length}.`)
+  `Expected at least 70 college-page programme listings; found ${collegeOfferingRows.length}.`)
 assert(duplicates(collegeOfferingRows.map((row) => row.id).filter(Boolean)).length === 0,
   'College-page TVET offering IDs must be unique.')
 const collegeOfferingColleges = new Set()
@@ -367,7 +367,7 @@ for (const row of collegeOfferingRows) {
     'A college-page TVET offering is missing its ID, college or programme name.')
   assert(canonicalCollegeNames.includes(row.college),
     `College-page offering ${row.id} must use a canonical public-college name, not an alias: "${row.college}".`)
-  assert(['NC(V)', 'NATED / Report 191'].includes(row.system),
+  assert(['NC(V)', 'NATED / Report 191', 'Occupational qualification'].includes(row.system),
     `College-page offering ${row.id} has an unsupported qualification system.`)
   assert(Boolean(row.levelLabel && row.levelLabel.length >= 6),
     `College-page offering ${row.id} must state its published level or that the source does not specify it.`)
@@ -387,6 +387,8 @@ for (const row of collegeOfferingRows) {
 }
 assert(collegeOfferingColleges.size >= 3,
   'The pilot college-page catalogue should cover at least three public TVET colleges.')
+assert(collegeOfferingRows.some((row) => row.system === 'Occupational qualification'),
+  'College-published occupational routes must remain distinct from the DHET provider snapshot.')
 
 for (const row of programmeRows) {
   assert(Boolean(row.id), 'A TVET programme is missing its ID.')
@@ -414,5 +416,5 @@ if (errors.length > 0) {
   process.exitCode = 1
 } else {
   const configuredCount = universityRows.filter((row) => row.method !== 'pending').length
-  console.log(`Bokamoso data checks passed: ${universityRows.length} universities (${configuredCount} configured APS/AP methods), ${courseRows.length} programme records, ${collegeObjects.length} public TVET colleges, ${programmeRows.length} DHET TVET qualification/provider records, and ${collegeOfferingRows.length} college-page NC(V)/NATED listings across ${collegeOfferingColleges.size} colleges.`)
+  console.log(`Bokamoso data checks passed: ${universityRows.length} universities (${configuredCount} configured APS/AP methods), ${courseRows.length} programme records, ${collegeObjects.length} public TVET colleges, ${programmeRows.length} DHET TVET qualification/provider records, and ${collegeOfferingRows.length} college-page programme listings across ${collegeOfferingColleges.size} colleges.`)
 }
