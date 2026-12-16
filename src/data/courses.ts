@@ -3273,4 +3273,55 @@ COURSES.push(
   },
 )
 
+
+const umpProspectus2027 = 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching'
+
+// UMP's official BEd Foundation Phase page sets out the seven-subject formula:
+// four compulsory subjects (including Life Orientation) plus the three best electives.
+COURSES.push(
+  {
+    id: 'ump-bed-foundation-phase',
+    uni: 'ump',
+    name: 'Bachelor of Education in Foundation Phase Teaching',
+    faculty: 'Faculty of Education',
+    minAps: 26,
+    minApsBySubject: { maths: 26, 'maths-lit': 27 },
+    requirements: [
+      eng(60),
+      {
+        anyOf: [
+          'afrikaans-hl', 'afrikaans-fal', 'isizulu-hl', 'isizulu-fal',
+          'isixhosa-hl', 'isixhosa-fal', 'sesotho-hl', 'sesotho-fal',
+          'isindebele-hl', 'isindebele-fal', 'sepedi-hl', 'sepedi-fal',
+          'setswana-hl', 'setswana-fal', 'siswati-hl', 'siswati-fal',
+          'tshivenda-hl', 'tshivenda-fal', 'itsonga-hl', 'itsonga-fal',
+        ],
+        min: 50,
+        label: 'Other recognised language (50%)',
+      },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 40,
+        minBySubject: { maths: 40, 'maths-lit': 50 },
+        label: 'Mathematics 40% or Mathematical Literacy 50%',
+      },
+      { anyOf: ['life-orientation'], min: 40, label: 'Life Orientation (40%; counts at half points in the UMP APS)' },
+    ],
+    additionalSubjectRequirements: [{
+      count: 3,
+      min: 50,
+      label: 'Three additional subjects at 50% or higher',
+    }],
+    careers: ['Foundation Phase teacher', 'Early-years educator', 'Literacy and numeracy teacher', 'Education practitioner'],
+    note: 'UMP uses four compulsory subjects and the three best electives for this qualification. Life Orientation is one of the prescribed subjects and is scored at half its normal points. The prospectus lists APS 26 with Mathematics or 27 with Mathematical Literacy. A valid NSC with degree endorsement is required; meeting the minimum does not guarantee admission.',
+    manualVerificationRequired: [
+      'Confirm that the learner has a valid NSC degree endorsement.',
+      'Confirm the selected other recognised language and any faculty selection or placement conditions with UMP.',
+    ],
+    sourceUrl: umpProspectus2027,
+    sourceYear: '2027',
+    verifiedOn: checked2027,
+  },
+)
+
 export const coursesFor = (uniId: string): Course[] => COURSES.filter((c) => c.uni === uniId)
