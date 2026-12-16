@@ -257,6 +257,47 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
     }
+    case 'nmu': {
+      // NMU 2027 Applicant Score: six subjects as raw percentages, LO excluded.
+      // The compulsory subjects are Home Language, First Additional Language,
+      // and Mathematics / Mathematical Literacy / Technical Mathematics.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const homeLanguage = pool
+        .filter((m) => m.subject.endsWith('-hl'))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const firstAdditional = pool
+        .filter((m) => m.subject.endsWith('-fal'))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const mathematics = pool
+        .filter((m) => MATHS_ANY.includes(m.subject))
+        .sort((a, b) => b.mark - a.mark)[0]
+      const compulsory = [homeLanguage, firstAdditional, mathematics]
+        .filter((m): m is Mark => Boolean(m))
+      const required = requiredSubjects.filter((subject) => !isLO(subject))
+      const chosen = chooseRequiredFirst(pool, [...compulsory.map((m) => m.subject), ...required], 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (!homeLanguage) res.notes.push('NMU requires a Home Language among the six subjects; enter a Home Language result.')
+      if (!firstAdditional) res.notes.push('NMU requires a First Additional Language among the six subjects; enter a First Additional Language result.')
+      if (!mathematics) res.notes.push('NMU requires Mathematics, Mathematical Literacy or Technical Mathematics among the six subjects.')
+      if (chosen.length < 6) res.notes.push('NMU requires six 20-credit subjects; the current Applicant Score includes ' + chosen.length + '.')
+      if (required.some((subject) => !chosen.some((m) => m.subject === subject))) {
+        res.notes.push('One or more programme-required subjects could not be included in the NMU Applicant Score.')
+      }
+      for (const m of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded from the six-subject Applicant Score' : isAP(m.subject) ? 'Advanced Programme subjects are not NSC 20-credit subjects' : 'Outside the six required/counting subjects',
+        })
+      }
+      res.notes.push('NMU adds the actual percentages for six NSC 20-credit subjects (maximum 600). The six include Home Language, First Additional Language and Mathematics/Mathematical Literacy/Technical Mathematics. With eight or more subjects, programme-required subjects are included before the next-highest subjects. Life Orientation is excluded.')
+      res.notes.push('NMU may add 7 points for applicants from quintile 1–3 schools who have at least 50% in Life Orientation. This optional bonus is not included because Bokamoso does not collect school quintile information.')
+      return res
+    }
+
     case 'ufh': {
       // UFH counts the seven NSC subjects. There are six academic subjects
       // and Life Orientation, which is capped at four APS points.
