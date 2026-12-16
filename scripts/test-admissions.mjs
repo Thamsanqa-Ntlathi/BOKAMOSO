@@ -1651,6 +1651,13 @@ try {
     'TUT results must disclose a five-subject APS score even when six NSC subject entries include Life Orientation')
   assert.match(tutLoScoreWarning ?? '', /Life Orientation and Level 1 marks/,
     'TUT score warning must distinguish APS exclusions from the six-subject NSC entry baseline')
+  const tutFullScoreWarning = getApsCompletionWarning(matchesForUniversity(tut, profile([
+    ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['geography', 60], ['history', 60],
+    ['life-orientation', 80],
+  ])))
+  assert.equal(tutFullScoreWarning, undefined,
+    'TUT must not show a partial-score warning when six eligible academic subjects are available')
 
   const tutSixEnteredOneLevelOne = evaluateCourse(
     COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
