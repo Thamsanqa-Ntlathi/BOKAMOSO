@@ -674,7 +674,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
-    admissionReview: The 9 November 2026 CAO entry-change notice supersedes the older handbook subject wording for the 2027 NSC route. It accepts Technical Mathematics at Level 5 instead of Mathematics and Technical Sciences at Level 5 instead of Physical Sciences; it does not accept Mathematical Literacy instead of Mathematics. The institution-wide DUT APS method remains pending; this is a programme research lead only.,
+    admissionReview: 'The 9 November 2026 CAO entry-change notice supersedes the older handbook subject wording for the 2027 NSC route. It accepts Technical Mathematics at Level 5 instead of Mathematics and Technical Sciences at Level 5 instead of Physical Sciences; it does not accept Mathematical Literacy instead of Mathematics. The institution-wide DUT APS method remains pending; this is a programme research lead only.',
     nscEndorsement: 'diploma',
     requirements: [
       { anyOf: ENGLISH, min: 50, label: 'English Home Language or First Additional Language Level 4' },
