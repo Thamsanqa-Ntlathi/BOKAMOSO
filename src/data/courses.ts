@@ -7730,7 +7730,7 @@ COURSES.push(
     minAps: 30,
     saqaId: '118906',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=13`,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=13',
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [SPU_ENGLISH, pureMaths(50)],
@@ -7766,7 +7766,7 @@ COURSES.push(
     programmeCode: 'EDU723',
     saqaId: '99722',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=7`,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7',
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
@@ -7788,7 +7788,7 @@ COURSES.push(
     programmeCode: 'EDU724',
     saqaId: '99722',
     sourceYear: 2026,
-    programmeSourceUrl: `${SPU_2026_SOURCE_URL}#page=7`,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7',
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
