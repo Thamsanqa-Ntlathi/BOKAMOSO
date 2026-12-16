@@ -63,7 +63,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
           </div>
           <div className="flex gap-2" role="tablist" aria-label="Progress">
             {STEPS.map((label, i) => {
-              const canOpenStep = i <= step || i === 1 || (i === 2 && marksCount >= 2 && hasEnglish)
+              const canOpenStep = i <= step || i === 1 || (i === 2 && !profileInputIssue && marksCount >= 2 && hasEnglish)
               return (
                 <button
                   key={label}
