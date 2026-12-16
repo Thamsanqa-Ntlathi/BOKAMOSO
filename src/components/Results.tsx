@@ -86,7 +86,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
                 : match.course.minApsBySubject
                   ? `published minimums by subject: ${Object.entries(match.course.minApsBySubject).map(([subject, points]) => `${subjectLabel(subject)} ${points}`).join(' / ')} · not scored`
                     : `published threshold APS ${match.requiredAps} · not scored`)
-                : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : ` ${uni.scaleLabel}`}`}
+                : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : uni.method === 'uwc' ? ` out of ${match.aps.max}` : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
