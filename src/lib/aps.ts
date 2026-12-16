@@ -27,6 +27,10 @@ export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 const cutBand = (pct: number): number =>
   pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
 
+/** UFH's scale gives zero below 30%, then 2–8 points from 30% to 100%. */
+const ufhBand = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
   if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
   if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
@@ -253,6 +257,34 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
     }
+    case 'ufh': {
+      // UFH counts the seven NSC subjects. There are six academic subjects
+      // and Life Orientation, which is capped at four APS points.
+      const academic = marks.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = academic.slice(0, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: ufhBand(m.mark) })
+      }
+      const lifeOrientation = marks.find((m) => isLO(m.subject))
+      if (lifeOrientation) {
+        res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: Math.min(4, ufhBand(lifeOrientation.mark)) })
+      } else {
+        res.notes.push('UFH includes Life Orientation as one of the seven NSC subjects; enter its mark to complete the APS.')
+      }
+      if (chosen.length < 6) res.notes.push(`UFH needs six academic NSC subjects; the current estimate includes ${chosen.length}.`)
+      if (academic.length > 6) res.notes.push('More than six academic subjects were entered. UFH scores the seven subjects on the NSC certificate; confirm which six academic subjects form the learner’s seven results before relying on this estimate.')
+      if (academic.length > 6) {
+        // A best-six assumption is not documented for UFH; preserve the entry order and gate eligibility.
+        res.notes.push('APS estimate incomplete: confirm the exact seven NSC subjects to be scored.')
+      }
+      for (const m of marks.filter((item) => !chosen.includes(item) && !isLO(item.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme results are not NSC subjects' : 'UFH counts the six academic subjects on the NSC certificate' })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.notes.push('UFH allocates points to each of the seven NSC subjects. Its conversion is 0 points below 30%, then 2–8 points from 30–39% to 90–100%. Life Orientation is capped at 4 points, even when the mark is above 60%.')
+      return res
+    }
+
     case 'cut': {
       // CUT's 2026 calendar states six best NSC subjects plus one Life Orientation point.
       // Its current admission-points page confirms the 8-point scale and LO cap of one point.
