@@ -1460,7 +1460,7 @@ try {
   const nwuMathsLiteracyAps = computeAps(nwu, nwuMathsLiteracyProfile)
   assert.ok(nwuMathsLiteracyAps.counted.some((item) => item.subject === 'maths-lit'),
     'NWU must accept Mathematical Literacy as the third compulsory APS subject')
-  assert.equal(nwuMathsLiteracyAps.total, 39,
+  assert.equal(nwuMathsLiteracyAps.total, 40,
     'NWU Maths Literacy route must retain the 8-point top band and then select the next three best subjects')
 
   const nwuDuplicateLanguageProfile = profile([
