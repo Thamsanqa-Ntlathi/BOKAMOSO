@@ -1409,6 +1409,12 @@ try {
   const tut = UNIVERSITY_MAP.tut
   assert.ok(tut && tut.method === 'tut' && tut.max === 42,
     'TUT must use its verified six-subject 2027 APS method')
+  assert.ok(
+    tut.methodNote.includes('does not state which six eligible subjects') &&
+    tut.methodNote.includes('provisionally selects the highest six') &&
+    tut.methodNote.includes('confirmation with TUT'),
+    'TUT directory must disclose the unresolved subject-selection rule rather than describe best-six as confirmed',
+  )
   assert.equal(computeAps(tut, profile([
     ['english-fal', 80], ['maths', 70], ['physical-sciences', 60],
     ['life-sciences', 50], ['history', 40], ['geography', 30],
