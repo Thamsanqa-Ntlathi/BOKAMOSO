@@ -17,7 +17,7 @@ Source: https://www.wits.ac.za/undergraduate/entry-requirements/
 
 | Bokamoso route | Published minimum / threshold | Source |
 | --- | --- | --- |
-| BCom General | APS 38+; English 60%; Mathematics 60% | https://www.wits.ac.za/course-finder/undergraduate/clm/commerce/ |
+| BCom General | APS 38+; English 60%; Mathematics 60% | https://www.wits.ac.za/course-finder/undergraduate/clm/bcom/ |
 | BA | APS 36+; English 60% | https://www.wits.ac.za/course-finder/undergraduate/humanities/ba/ |
 | Four-year undergraduate LLB | APS 46+; English 70%; Mathematics 60% or Mathematical Literacy 70% | https://www.wits.ac.za/course-finder/undergraduate/clm/llb-law/ |
 | BSc General | APS 42+; English 60%; Mathematics 60%; NBT required; fields differ | https://www.wits.ac.za/course-finder/undergraduate/science/bsc/ |
