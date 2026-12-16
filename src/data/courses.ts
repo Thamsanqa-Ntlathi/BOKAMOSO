@@ -3305,7 +3305,7 @@ COURSES.push(
         minBySubject: { maths: 40, 'maths-lit': 50 },
         label: 'Mathematics 40% or Mathematical Literacy 50%',
       },
-      { anyOf: ['life-orientation'], min: 40, label: 'Life Orientation (40%; counts at half points in the UMP APS)' },
+      { anyOf: ['life-orientation'], min: 50, label: 'Life Orientation (50%; counts at half points in the UMP APS)' },
     ],
     additionalSubjectRequirements: [{
       count: 3,
