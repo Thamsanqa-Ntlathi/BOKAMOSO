@@ -295,6 +295,14 @@ try {
     assert.ok(pendingScore.notes.some((note) => note.includes('has not yet been verified')),
       `${university.short} must explain why its score is unavailable`)
 
+    const emptyPendingScore = computeAps(university, profile([]))
+    assert.equal(emptyPendingScore.total, 0, `${university.short} must not calculate an empty-profile score`)
+    assert.equal(emptyPendingScore.max, 0, `${university.short} must not advertise a maximum for an empty pending profile`)
+    assert.ok(emptyPendingScore.notes.some((note) => note.includes('has not yet been verified')),
+      `${university.short} must explain the pending method even before marks are entered`)
+    assert.ok(!emptyPendingScore.notes.some((note) => note.includes('Add your subject marks to see a score')),
+      `${university.short} must not imply that entering marks will enable an unverified APS method`)
+
     const pendingCourses = COURSES.filter((course) => course.uni === university.id)
     assert.ok(pendingCourses.every((course) => {
       const match = evaluateCourse(course, university, highMarksPendingProfile)
