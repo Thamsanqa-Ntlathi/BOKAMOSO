@@ -227,7 +227,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Pretoria',
     province: 'Gauteng',
     method: 'tut',
-    methodNote: 'TUT 2027 APS: add the NSC achievement points for the six best eligible subjects, excluding Life Orientation. A Level 1 subject (0–29%) is not counted and earns no APS points. Programme-specific subjects and minimum marks still apply.',
+    methodNote: 'TUT 2027 excludes Life Orientation and Level 1 marks (0–29%) from APS. The official guide requires at least six NSC subjects but does not state which six eligible subjects to use when more than six are available. Bokamoso provisionally selects the highest six in that case and flags the result for confirmation with TUT. Programme-specific subjects and minimum marks still apply.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.tut.ac.za',
