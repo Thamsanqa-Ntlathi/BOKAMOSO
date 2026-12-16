@@ -33,6 +33,6 @@ The admissions tests cover:
 
 ## Validation evidence
 
-GitHub Actions run **#838** passed on the development branch after the profile-validation, learner-facing correction, Wizard input-preservation and Guide safeguards were added. The workflow runs data validation, dependency audit, ESLint, admissions regression tests, service-worker tests, TVET directory tests, TypeScript and the production build.
+GitHub Actions run **#840** passed on the development branch after the profile-validation, learner-facing correction, Wizard input-preservation and Guide safeguards were added. The workflow runs data validation, dependency audit, ESLint, admissions regression tests, service-worker tests, TVET directory tests, TypeScript and the production build.
 
 This record describes the tested development branch. It does not claim that the changes have been merged into `main`, deployed to the live site or browser-tested with assistive technology.
