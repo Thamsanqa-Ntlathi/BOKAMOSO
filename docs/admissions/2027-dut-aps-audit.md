@@ -1,6 +1,6 @@
 # Durban University of Technology (DUT) — 2027 APS and programme-rule audit
 
-**Reviewed:** 15 December 2026  
+**Reviewed:** 16 December 2026  
 **Decision:** pending — no university-wide counted-subject method verified.
 
 ## 1. General 2027 admissions and deadlines
