@@ -33,6 +33,8 @@ function uniMentioned(input: string): University | undefined {
     ufs: 'ufs', 'free state university': 'ufs',
     vut: 'vut', 'vaal university': 'vut',
     wsu: 'wsu', 'walter sisulu': 'wsu',
+    univen: 'univen', 'university of venda': 'univen',
+    rhodes: 'ru', 'rhodes university': 'ru',
   }
   for (const [alias, id] of Object.entries(aliases)) {
     if (input.includes(alias)) return UNIVERSITY_MAP[id]
@@ -87,6 +89,10 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
       case 'maties':
         return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+      case 'univen':
+        return 'UNIVEN adds the seven highest eligible subject percentages divided by ten. Life Orientation and any subject below 40% are excluded. A full estimate needs seven eligible subjects; the selected course still has its own subject minimums.'
+      case 'rhodes':
+        return 'Rhodes divides each of six counted subject percentages by ten. English and course-required subjects must be included. Life Orientation contributes no APS points but must still be at least 50%; marks below 40% do not score. Faculty offer thresholds differ, and some places involve Dean’s discretion.'
       case 'top6Standard7':
         return `${uni.short} uses six recognised academic subjects on the standard 1–7 NSC scale, with Life Orientation excluded. A course may require specific subjects to be included in those six; check the course card as well as the total.`
       case 'top6Standard8':
@@ -242,7 +248,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score or Admission Point, depending on the institution. There is no single national formula. Bokamoso currently calculates configured methods for UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, CPUT, TUT, UL, Unisa, UFS, VUT and WSU. Some use weighted subject formulas, some use six-subject NSC scales, and CPUT changes method by qualification. Eleven other public universities remain listed while their current formula is checked. Your course card shows its own required APS and subject rules.',
+        'APS means Admission Point Score or Admission Point, depending on the institution. There is no single national formula. Bokamoso currently calculates configured methods for UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, CPUT, TUT, UL, Unisa, UFS, VUT, WSU, UNIVEN and Rhodes. Some use weighted subject formulas, some use six- or seven-subject percentage scales, and CPUT changes method by qualification. Nine other public universities remain listed while their current formula is checked. Your course card shows its own required APS and subject rules.',
     }
 
   return {
