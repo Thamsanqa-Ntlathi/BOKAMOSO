@@ -1444,6 +1444,25 @@ try {
   assert.equal(nwuAps.counted.length, 6,
     'NWU APS must count exactly six 20-credit subjects')
   const nwuCounted = new Set(nwuAps.counted.map((item) => item.subject))
+  assert.ok(nwuAps.reviewNotes?.some((note) => note.includes('does not ask which subject was the language of education')),
+    'NWU results must disclose that the language-of-instruction requirement is not separately captured')
+  const nwuBaselineCourse = {
+    id: 'test-nwu-bachelor-baseline',
+    uni: 'nwu',
+    name: 'NWU bachelor baseline test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+  }
+  const nwuBelowFourSubjectsAt50 = evaluateCourse(nwuBaselineCourse, nwu, profile([
+    ['english-fal', 50], ['sepedi-hl', 40], ['maths', 30],
+    ['physical-sciences', 45], ['life-sciences', 20], ['geography', 10],
+  ]))
+  assert.ok(nwuBelowFourSubjectsAt50.gaps.some((gap) => gap.includes('four recognised 20-credit subjects at 50% or higher')),
+    'NWU must check its separate bachelor-entry baseline of four subjects at 50%')
+  assert.equal(nwuBelowFourSubjectsAt50.status, 'miss',
+    'A profile that misses NWU general bachelor entry requirements must not appear to qualify on APS alone')
   assert.ok(['english-fal', 'sepedi-hl', 'maths', 'physical-sciences', 'life-sciences', 'geography'].every((subject) => nwuCounted.has(subject)),
     'NWU must reserve both languages and Mathematics before selecting the next three best subjects')
   assert.ok(nwuAps.excluded.some((item) => item.subject === 'accounting') &&
