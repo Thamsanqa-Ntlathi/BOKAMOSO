@@ -252,7 +252,10 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         placeholder="—"
                         onChange={(e) => {
                           const v = e.target.value
-                          setSubject(i, { mark: v === '' ? '' : Math.min(100, Math.max(0, Number(v))) })
+                          // Preserve what the learner entered. The APS validation
+                          // layer must be able to flag an invalid value instead
+                          // of silently converting it into a different mark.
+                          setSubject(i, { mark: v === '' ? '' : Number(v) })
                         }}
                         className="w-full rounded-lg border bg-white px-3 py-2.5 text-center text-sm outline-none"
                         style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
