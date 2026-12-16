@@ -83,6 +83,20 @@ Official sources (UNISA 2027 qualification pages):
 - Higher Certificate in Mathematics and Statistics: https://mobi.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Mathematics-and-Statistics-%2890129%29
 - Higher Certificate in Physical Sciences: https://m.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/All-qualifications/Higher-Certificate-in-Physical-Sciences-%2890101%29
 
+## Completed source review: University of Johannesburg (UJ) — 2027
+
+**Status: configured — six-subject 1–7 NSC method rechecked 16 December 2026.**
+
+UJ's official 2027 Undergraduate Prospectus, page 15, confirms that its NSC APS adds the achievement ratings for six school subjects and excludes Life Orientation. The published conversion runs from 1 point for 0–29% to 7 points for 80–100%. The prospectus also says Mathematics Paper 3 does not count.
+
+UJ's official FAQ clarifies that the six APS subjects **must include the required subjects for the selected programme**. Bokamoso's UJ matcher therefore reserves the course's stated required subject groups within the six APS places, while checking their minimum percentages separately. A learner cannot meet a programme subject minimum merely because that subject was included in the APS calculation.
+
+Added the UJ audit at `docs/admissions/2027-uj-aps-audit.md` and regression tests for conversion boundaries, LO exclusion, six-subject selection, programme-required subject inclusion and separate subject minima. The catalogue currently holds ten UJ programme references and is explicitly a starter tranche, not a complete prospectus transcription.
+
+Official sources:
+- 2027 Undergraduate Prospectus: https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf
+- UJ FAQ: https://www.uj.ac.za/frequently-asked-questions/
+
 ## Completed source review: University of KwaZulu-Natal (UKZN) — 2027
 
 **Status: configured with a score-review safeguard when a selected subject is 90% or higher. Rechecked 16 December 2026.**
