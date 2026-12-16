@@ -20,7 +20,7 @@ Official source: [Department of Basic Education, 2025 Director-General Technical
 
 ## Current APS coverage
 
-The directory lists all 26 public universities. Eighteen APS methods are active and eight remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The ten additional methods below were added or substantially updated using 2027 institutional material.
+The directory lists all 26 public universities. Nineteen APS methods are active and seven remain pending. Eight methods were already present in the original prototype and have not all been re-audited against the 2027 publications in this pass. The eleven additional methods below were added or substantially updated using current institutional material and 2027-cycle information where available.
 
 ### Cape Peninsula University of Technology (CPUT) — three APS methods
 
@@ -100,6 +100,16 @@ The 22 TUT programme entries currently cover Engineering & the Built Environment
 
 Sources: [TUT 2027 General Information for First-Year Enrolment](https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf) and [TUT 2027 Prospectus](https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf).
 
+### Central University of Technology (CUT) — six best subjects plus Life Orientation
+
+The CUT Calendar 2026 describes the NSC/IEB calculation as the six best academic subjects plus one Life Orientation point. The current CUT Admission Points page, uploaded on 30 October 2026, confirms the 8-point academic conversion bands (2 points from 30–39%, rising to 8 points at 90–100%), a maximum of one Life Orientation point regardless of the percentage, a general minimum of 27 points, and 50% in English as a general requirement. Applicants with 22–26 points may be considered for a selection or potential assessment, depending on space and programme.
+
+Implementation: `cut`, maximum 49 (six academic subjects × 8 points, plus 1 Life Orientation point). Bokamoso adds the six highest eligible NSC academic subject scores and one point when an LO mark has been entered. Marks below 30% are assigned zero because the current published conversion table starts at 30%. An incomplete score is not used for course eligibility until six academic subjects and the LO mark are present.
+
+Currency caveat: the CUT web page is the current admission-points page for the 2027 application cycle, but it does not restate the six-best selection rule in the same section. The six-best rule is taken from the official 2026 Calendar. Treat the total as a current-source estimate and confirm the subject-selection rule with CUT if the 2027 course calculator or faculty guide specifies a different combination. CUT's detailed programme catalogue has not yet been added to Bokamoso; subject subminimums, selection tests, portfolios and campus-specific conditions must be checked against each programme.
+
+Sources: [CUT current Admission Points page](https://www.cut.ac.za/admission-points-ap), especially the NSC weighting scale and Life Orientation guidance; [CUT Calendar 2026](https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf#page=137), section 8.1; [CUT Course Calculator](https://www.cut.ac.za/Course-calculator).
+
 ### University of Mpumalanga (UMP) — prescribed seven-subject APS
 
 UMP's official Foundation Phase BEd admission page states that the APS uses seven prescribed subjects: four compulsory subjects plus the three best electives. Life Orientation is included at half its normal NSC points. The published NSC scale runs from 7 points at 80–100%, then 6 at 70–79%, 5 at 60–69%, 4 at 50–59%, 3 at 40–49%, 2 at 30–39% and 1 at 0–29%. The page sets a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
@@ -130,9 +140,8 @@ Official source: [UNIVEN 2027 Undergraduate Prospectus](https://www.univen.ac.za
 
 ## Institutions still pending an APS calculator
 
-These eight universities remain visible in the picker, but their APS methods are not enabled:
+These seven universities remain visible in the picker, but their APS methods are not enabled:
 
-- Central University of Technology (CUT)
 - Durban University of Technology (DUT)
 - Mangosuthu University of Technology (MUT)
 - Nelson Mandela University (NMU)
@@ -159,8 +168,8 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Coverage | Count |
 | --- | ---: |
 | Public universities listed | 26 |
-| APS methods active | 18 |
-| APS methods pending | 8 |
+| APS methods active | 19 |
+| APS methods pending | 7 |
 | Universities with programme records | 17 |
 | Programme records in the catalogue | 247 |
 | Public TVET colleges listed | 50 |
