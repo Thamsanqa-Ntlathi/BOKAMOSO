@@ -417,6 +417,23 @@ try {
     'WSU currently interprets a 30% counted mark using the Level 2 row')
   assert.ok(wsuBoundaryAps.reviewNotes?.some((note) => note.includes('overlaps the Level 1 and Level 2 bands at exactly 30%')),
     'A WSU APS containing an exactly 30% counted mark must be flagged for confirmation')
+  const wsuBoundaryCourse = {
+    id: 'test-wsu-boundary-review',
+    uni: 'wsu',
+    name: 'WSU boundary review test',
+    faculty: 'Test',
+    minAps: 0,
+    requirements: [],
+    careers: [],
+  }
+  const wsuBoundaryMatch = evaluateCourse(wsuBoundaryCourse, UNIVERSITY_MAP.wsu, profile([
+    ['english-hl', 30], ['sepedi-fal', 60], ['maths', 70],
+    ['physical-sciences', 65], ['life-sciences', 55], ['geography', 50],
+  ]))
+  assert.equal(wsuBoundaryMatch.status, 'review',
+    'A WSU match must not be labelled as a definite match when its APS depends on the unresolved 30% band')
+  assert.ok(wsuBoundaryMatch.aps.reviewNotes?.length,
+    'The WSU course result must retain the 30% boundary explanation')
 
   const wsuLanguageProfile = profile([
     ['english-fal', 80],
