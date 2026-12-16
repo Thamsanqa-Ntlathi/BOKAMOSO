@@ -669,15 +669,21 @@ export function computeAps(
 
     case 'tut': {
       // TUT's 2027 prospectus excludes Life Orientation and all Level 1
-      // subjects (0–29%) from APS. The six best remaining subjects count.
+      // subjects (0–29%) from APS. It requires at least six NSC subjects,
+      // but the accessible official 2027 text does not explicitly define
+      // which six to select when more than six eligible marks are entered.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
       const required = requiredSubjectGroups
       const chosen = chooseSubjects(pool, 6, required)
+      if (pool.length > 6) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('TUT’s 2027 official guide confirms that Life Orientation and Level 1 subjects are excluded and that at least six NSC subjects are required, but the accessible official text does not explicitly say how the six APS subjects are selected when more than six eligible marks are available. Bokamoso provisionally selects the highest six (including a programme-required subject when supplied); confirm the selected-subject rule with TUT before relying on this score.')
+      }
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: bandTut(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} eligible subjects are available for TUT's six-subject APS. Life Orientation and Level 1 (0–29%) marks are excluded; add more eligible subject results if available.`)
       if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
-      res.notes.push('TUT 2027 counts six best eligible subjects; Life Orientation and Level 1 marks (0–29%) are excluded. Programme-specific subject minima and selection rules apply.')
+      res.notes.push('TUT 2027 excludes Life Orientation and Level 1 marks (0–29%) from APS. The official guide requires at least six NSC subjects; where more than six eligible subjects are entered, Bokamoso provisionally uses the highest six pending confirmation of TUT’s precise selection rule.')
       for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
         res.excluded.push({
           subject: m.subject,
