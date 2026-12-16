@@ -464,6 +464,47 @@ assert.equal(band8(90), 8)
   assert(wits.gaps.some((gap) => gap.includes('APS estimate incomplete')))
 }
 
+// Wits and UWC use the seven NSC results, not any Advanced Programme result.
+{
+  const learner = profile({
+    'english-fal': 75,
+    maths: 70,
+    'life-orientation': 80,
+    'physical-sciences': 60,
+    geography: 65,
+    history: 55,
+    accounting: 50,
+    'ap-physics': 100,
+  })
+  const wits = computeAps(university('wits', 'wits', 54, 'Wits'), learner)
+  const uwc = computeAps(university('uwc', 'uwc', 60, 'UWC'), learner)
+  for (const result of [wits, uwc]) {
+    assert.equal(result.counted.length, 7)
+    assert(!result.counted.some((item) => item.subject === 'ap-physics'))
+    assert(result.excluded.some((item) => item.subject === 'ap-physics'))
+  }
+}
+
+// Wits and UWC cannot report a complete score when more than seven NSC results are entered.
+{
+  const learner = profile({
+    'english-fal': 75,
+    maths: 70,
+    'life-orientation': 80,
+    'physical-sciences': 60,
+    geography: 65,
+    history: 55,
+    accounting: 50,
+    economics: 55,
+  })
+  const wits = evaluateCourse(course({ minAps: 0 }), university('wits', 'wits', 54, 'Wits'), learner)
+  const uwc = evaluateCourse(course({ minAps: 0 }), university('uwc', 'uwc', 60, 'UWC'), learner)
+  for (const match of [wits, uwc]) {
+    assert.equal(match.status, 'miss')
+    assert(match.gaps.some((gap) => gap.includes('APS estimate incomplete')))
+  }
+}
+
 // An explicit manual condition must never be represented as a guaranteed qualification.
 {
   const uni = university('ul', 'top6Standard7', 42, 'UL')
@@ -605,4 +646,4 @@ assert.equal(band8(90), 8)
   assert(pass.qualifies)
 }
 
-console.log('Admissions logic tests passed: APS bands, CUT, UFH, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, review states and NSC access.')
+console.log('Admissions logic tests passed: APS bands, CUT, UFH, UL, UFS, TUT, WSU, UMP, UNIVEN, Rhodes, CPUT, Unisa, alternate routes, duplicate subject handling, AP exclusion from legacy APS formulas, review states and NSC access.')
