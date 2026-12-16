@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { computeAps } from '@/lib/aps'
+import { computeAps, getProfileInputIssue } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 
@@ -192,6 +192,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
 }
 
 export default function Results({ profile, selected, onChat, onEdit }: Props) {
+  const profileInputIssue = getProfileInputIssue(profile)
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const matchesByUni = useMemo(
     () => new Map(unis.map((u) => [u.id, matchesForUniversity(u, profile)])),
@@ -237,6 +238,13 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           </p>
         </div>
 
+        {profileInputIssue && (
+          <div role="alert" className="mt-5 rounded-2xl border p-4 text-sm" style={{ borderColor: 'rgba(180,70,50,0.35)', background: 'rgba(220,90,70,0.08)', color: 'var(--ok-ink)' }}>
+            <p className="font-semibold">Correct your subject marks before using these results</p>
+            <p className="mt-1 leading-relaxed">{profileInputIssue} APS totals and programme comparisons are paused until this is corrected. A mark of 0% is valid; leave a field blank only when you have not entered that result.</p>
+          </div>
+        )}
+
         {/* APS cards */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {unis.map((uni) => {
@@ -250,7 +258,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
+                  {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : aps.max === 0 ? 'Fix marks' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -302,7 +310,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'nmu' || uni.method === 'uwc' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : aps.max === 0 ? 'not calculated — correct marks' : uni.method === 'nmu' || uni.method === 'uwc' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
@@ -349,12 +357,14 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {review.length > 0 && (
                 <>
                   <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    {uni.method === 'pending' ? 'Published programme requirements — not assessed' : `Confirm these programme rules with ${uni.short}`}
+                    {profileInputIssue ? 'Correct your subject marks' : uni.method === 'pending' ? 'Published programme requirements — not assessed' : `Confirm these programme rules with ${uni.short}`}
                   </p>
                   <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {uni.method === 'pending'
-                      ? (uni.id === 'vut' ? uni.methodNote : 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.')
-                      : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
+                    {profileInputIssue
+                      ? 'Correct the subject entry shown on the results before Bokamoso calculates an APS or compares programme requirements.'
+                      : uni.method === 'pending'
+                        ? (uni.id === 'vut' ? uni.methodNote : 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.')
+                        : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {review.map((m) => (
