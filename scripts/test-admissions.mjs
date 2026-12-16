@@ -1475,6 +1475,12 @@ try {
     'TUT Accounting must record its listed Mbombela and Polokwane campuses')
 
   const ufh = UNIVERSITY_MAP.ufh
+  assert.equal(ufh.method, 'pending',
+    'UFH must stay unscored until its seven 2027 calculator fields and faculty-specific LO treatment are fully defined')
+  assert.ok(ufh.methodNote.includes('seven fields') && ufh.methodNote.includes('Subject 5–7'),
+    'UFH directory note must accurately describe the seven fields shown on its live 2027 calculator')
+  assert.ok(ufh.methodNote.includes('Management and Commerce') && ufh.methodNote.includes('Level 4'),
+    'UFH directory note must scope the explicitly published 2027 LO cap to Management and Commerce')
   const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
   assert.equal(ufhCourses.length, 41,
     'UFH should expose 41 source-linked 2027 programme routes as research leads')
@@ -1484,7 +1490,7 @@ try {
     Boolean(course.programmeCode) &&
     Boolean(course.saqaId) &&
     Boolean(course.admissionReview),
-  ), 'Every UFH research lead must carry its 2027 official source, qualification code, SAQA ID and scoring-conflict warning')
+  ), 'Every UFH research lead must carry its 2027 official source, qualification code, SAQA ID and method-review warning')
   const ufhNursing = COURSES.find((course) => course.id === 'ufh-bachelor-nursing')
   assert.ok(ufhNursing && ufhNursing.minAps === 28 && ufhNursing.minApsBySubject?.['maths-lit'] === 29,
     'UFH Nursing must preserve the published APS 28 / APS 29 Mathematical Literacy threshold')
@@ -1496,7 +1502,7 @@ try {
   assert.equal(ufhNursingLead.status, 'review',
     'UFH programme entries must remain review-only even when entered marks are very high')
   assert.equal(ufhNursingLead.aps.total, 0,
-    'UFH must not calculate a placeholder APS while the 2027 scoring conversion is unresolved')
+    'UFH must not calculate a placeholder APS while subject selection and cross-faculty LO treatment remain unresolved')
   assert.equal(ufhNursingLead.apsShort, 0,
     'A pending UFH score must not be represented as zero points short or below the programme threshold')
   assert.ok(ufhNursingLead.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
@@ -1888,7 +1894,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring conflict remains pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 23 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
