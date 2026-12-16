@@ -410,3 +410,21 @@ Conditional APS floors are kept distinct from subject minima: Forestry Managemen
 Recommended subjects are not treated as compulsory: for example, Interior Design's named design/technology subjects remain recommendations. The 2027 First Year Course Information tables used for these records do not publish qualification codes or SAQA IDs, so those fields remain unset rather than guessed. Programme closing dates, live capacity and current intake availability are deliberately not modelled.
 
 Source: https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/First-Year-Course_Information.pdf (2027 First Year Course Information; Arts and Design, Economics and Finance, and Engineering and the Built Environment programme tables, pages 3–6).
+
+## Outstanding source review: University of Fort Hare (UFH) — 2027
+
+**Status: 41 official programme leads present; institution-wide APS remains unscored. Rechecked 16 December 2026.**
+
+The current official 2027 admissions page publishes seven calculator fields: Home Language, First Additional Language, Mathematics, Life Orientation and Subject 5–7. It describes the calculation as using the NSC seven-point scale. The 2027 Study Guide publishes programme-specific APS thresholds and subject baskets. It explicitly caps LO at Level 4 for Management and Commerce degrees, but does not confirm a single LO rule across all faculties or how extra subjects beyond the seven displayed fields are treated.
+
+The official 2026 General Prospectus (section 3.5.3, pages 22–23) provides the detailed prior-year University APS method: points are assigned to seven NSC subjects and added. Its University APS conversion is 0 for 0–29%, 2 for 30–39%, 3 for 40–49%, 4 for 50–59%, 5 for 60–69%, 6 for 70–79%, 7 for 80–89% and 8 for 90–100%. It also states that LO is capped at 4 points across undergraduate programmes. This is strong historical evidence, but the 2027 live page does not explicitly confirm that this prior-year University APS conversion remains in force. The 2026 formula is therefore **not** silently carried forward.
+
+Bokamoso keeps `UFH.method` as `pending`, with a zero score maximum and no counted subjects, deficits or qualify/miss outcome. The 41 2027 programme records remain official-source-linked research leads with qualification codes, SAQA IDs and review warnings.
+
+Audit: `docs/admissions/2027-ufh-aps-audit.md`
+
+Official sources:
+- 2027 admission page and live calculator: https://dev.ufh.ac.za/admission/
+- 2027 Study Guide: https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
+- 2026 General Prospectus, section 3.5.3–3.5.5: https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+
