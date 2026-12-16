@@ -151,7 +151,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
-/** All qualify/close matches across every university */
+/** All qualifying, near-miss and manual-review matches across selected universities */
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
