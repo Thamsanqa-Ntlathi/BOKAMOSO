@@ -2659,7 +2659,7 @@ COURSES.push(
     minAps: 26,
     requirements: [nwuLanguage(50), nwuMathsOrTechnicalMaths, { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' }],
     careers: ['Biologist', 'Biochemist', 'Environmental scientist', 'Research scientist'],
-    note: 'The 2027 prospectus accepts Mathematics at 50% or Technical Mathematics at 60% for the listed Biological Sciences pathway; Physical Sciences must be at least 50%. Confirm the chosen subject combination.',
+    note: 'The 2027 prospectus accepts Mathematics at 50% or Technical Mathematics at 60% as a programme-specific route, and Physical Sciences must be at least 50%. Technical Mathematics does not replace the Mathematics / Mathematical Literacy subject in the Council-approved NWU APS core.',
   },
   {
     id: 'nwu-bsc-it',
@@ -2669,7 +2669,7 @@ COURSES.push(
     minAps: 26,
     requirements: [nwuLanguage(50), nwuMathsOrTechnicalMaths],
     careers: ['Software developer', 'Systems analyst', 'IT consultant', 'Cybersecurity specialist'],
-    note: 'The 2027 guide accepts Mathematics at 50% or Technical Mathematics at 60% for this programme. This listing does not replace the stream-specific prospectus.',
+    note: 'The 2027 guide accepts Mathematics at 50% or Technical Mathematics at 60% as a programme-specific route. Technical Mathematics does not replace the Mathematics / Mathematical Literacy subject in the Council-approved NWU APS core; the stream-specific prospectus remains controlling for additional rules.',
   },
   {
     id: 'nwu-bsc-maths',
