@@ -5184,12 +5184,14 @@ COURSES.push(
 
 
 /**
- * UFH's 2027 study guide publishes qualification codes, SAQA IDs, programme
- * thresholds and subject minima, but the live 2027 calculator says "seven-point
- * scale" while the 2026 prospectus publishes a different 0–8 institutional
- * conversion. Keep these as source-backed programme leads only until UFH
- * confirms the 2027 conversion. The UI deliberately lists them as unscored
- * review records; no learner score or eligibility result is generated.
+ * UFH's 2027 Study Guide publishes qualification codes, SAQA IDs, programme
+ * thresholds and subject minima. The live 2027 calculator explicitly names
+ * the NSC seven-point scale and seven input fields; the 2027 guide explicitly
+ * caps LO at Level 4 only for Management and Commerce degrees. The sources do
+ * not explain how to select the final three fields when a learner has more
+ * than seven NSC subjects, or establish a common LO rule across all faculties.
+ * Keep these as source-backed programme leads only; no learner score or
+ * eligibility result is generated.
  */
 const UFH_PROGRAMME_SOURCE = 'https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf'
 const UFH_ADMISSION_REVIEW =
