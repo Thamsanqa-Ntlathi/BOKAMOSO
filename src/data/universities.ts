@@ -26,7 +26,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'wits',
     methodNote:
-      'Wits counts seven subjects: English, a second language, Mathematics or Maths Literacy, Life Orientation and three other subjects; faculty-specific subjects must be included. English and pure Mathematics receive bonus points from 60% upwards, while Maths Literacy does not receive the Mathematics bonus. Max 56.',
+      'Wits counts the best seven subjects including Life Orientation; English and faculty-specific subjects must be included. English and pure Mathematics receive bonus points from 60% upwards, while Maths Literacy does not receive the Mathematics bonus. Max 56.',
     scaleLabel: 'out of 56',
     max: 56,
     website: 'https://www.wits.ac.za',
