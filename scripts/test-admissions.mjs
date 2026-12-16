@@ -1828,7 +1828,7 @@ try {
     'DUT card must explain why a points conversion table alone does not establish the general APS formula')
   assert.ok(dut.methodNote.includes('Financial Information Systems') && dut.methodNote.includes('Surveying'),
     'DUT card must distinguish the route-specific best-six ranking and weighted Surveying formula')
-  assert.ok(dut.methodNote.includes('doubles Mathematics and Physical Sciences') && dut.methodNote.includes('excluding LO'),
+  assert.ok(dut.methodNote.includes('doubles Mathematics and Physical Sciences') && dut.methodNote.includes('excludes LO'),
     'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
   assert.equal(dutCourses.length, 23,
     'DUT should expose fifteen faculty-flyer leads plus eight additional official 2027 CAO Handbook programme routes')
