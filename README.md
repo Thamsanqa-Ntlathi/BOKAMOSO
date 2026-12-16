@@ -151,7 +151,7 @@ The Rhodes public admissions page still displays some older faculty wording; the
 
 ## Dependency security status
 
-The pull-request CI now runs `npm audit --audit-level=high` as a blocking check. High- and critical-severity advisories fail the pipeline instead of being reported as informational warnings. The most recent successful audit reported **zero vulnerabilities**.
+The pull-request CI now runs `npm audit --audit-level=high` as a blocking check. High- and critical-severity advisories fail the pipeline instead of being reported as informational warnings. The most recent successful audit reported **zero vulnerabilities**. On 16 December 2026, CI first surfaced a moderate advisory affecting development dependency `semver@6.3.1`; the lockfile was updated to patched `semver@6.3.2`, and the follow-up clean install and audit reported zero vulnerabilities. See the [GitHub advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) for the affected and patched version ranges.
 
 The workflow uses `actions/checkout@v5`, `actions/setup-node@v5` and Node.js 24. The old one-time dependency updater workflow has been removed; the regular CI workflow has read-only repository contents permission and does not push dependency changes.
 
