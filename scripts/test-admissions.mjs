@@ -1431,6 +1431,12 @@ try {
   const nwu = UNIVERSITY_MAP.nwu
   assert.ok(nwu && nwu.method === 'nwu' && nwu.max === 48,
     'NWU must use its own Council-approved 8-point, 48-point APS model')
+  assert.ok(
+    nwu.methodNote.includes('four recognised 20-credit subjects at 50% or higher') &&
+    nwu.methodNote.includes('language of education') &&
+    nwu.methodNote.includes('manual confirmation'),
+    'NWU directory card must distinguish the general bachelor-entry baseline from the APS score',
+  )
   assert.deepEqual([89, 90, 100].map((mark) => band8(mark)), [7, 8, 8],
     'NWU 8-point NSC conversion must award 8 points from 90%')
   const nwuCoreProfile = profile([
