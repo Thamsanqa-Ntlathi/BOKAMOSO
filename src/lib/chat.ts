@@ -36,6 +36,7 @@ function uniMentioned(input: string): University | undefined {
     univen: 'univen', 'university of venda': 'univen',
     rhodes: 'ru', 'rhodes university': 'ru',
     cut: 'cut', 'central university of technology': 'cut',
+    ufh: 'ufh', 'university of fort hare': 'ufh',
     ump: 'ump', 'university of mpumalanga': 'ump',
   }
   for (const [alias, id] of Object.entries(aliases)) {
@@ -97,6 +98,8 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'Rhodes divides each of six counted subject percentages by ten. English and course-required subjects must be included. Life Orientation contributes no APS points but must still be at least 50%; marks below 40% do not score. Faculty offer thresholds differ, and some places involve Dean’s discretion.'
       case 'ump':
         return 'For UMP, Bokamoso currently has a verified APS calculation for the Foundation Phase BEd route: four compulsory subjects plus the three best electives, with Life Orientation scored at half points. The course card lists English, another recognised language, Mathematics or Mathematical Literacy, and three additional subject thresholds. Other UMP programmes are still being checked individually.'
+      case 'ufh':
+        return 'UFH scores the seven NSC subjects using its 0–8 conversion scale: 0 below 30%, then 2–8 from 30–39% to 90–100%. Life Orientation is included but capped at four points. Bokamoso has added 2027 programme subject requirements; UFH still applies merit-based selection and may require an interview, test or portfolio.'
       case 'cut':
         return 'CUT adds the six best academic subject scores on its 8-point scale and one Life Orientation point (maximum one). Its current admission page gives 27 as the general minimum and 50% in English as a general requirement. The six-best rule comes from the 2026 Calendar, so confirm that subject selection still applies to the 2027 programme you plan to choose.'
       case 'top6Standard7':
@@ -254,7 +257,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score or Admission Point, depending on the institution. There is no single national formula. Bokamoso currently calculates configured methods for CUT, UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, CPUT, TUT, UL, Unisa, UFS, VUT, WSU, UNIVEN, Rhodes and UMP. Some use weighted subject formulas, some use six- or seven-subject percentage scales, and CPUT changes method by qualification. Seven other public universities remain listed while their current formula is checked. Your course card shows its own required APS and subject rules.',
+        'APS means Admission Point Score or Admission Point, depending on the institution. There is no single national formula. Bokamoso currently calculates configured methods for CUT, CPUT, UFH, UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, TUT, UL, Unisa, UFS, VUT, WSU, UNIVEN, Rhodes and UMP. Some use weighted subject formulas, some use six- or seven-subject percentage scales, and CPUT changes method by qualification. Six other public universities remain listed while their current formula is checked. Your course card shows its own required APS and subject rules.',
     }
 
   return {
