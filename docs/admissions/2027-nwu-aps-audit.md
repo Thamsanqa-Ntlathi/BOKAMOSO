@@ -45,7 +45,11 @@ The NWU calculator now has a dedicated `nwu` method rather than sharing the gene
 
 Two levels of the same language (for example, English HL and English FAL) cannot fill both official-language slots. If a learner has entered only one official language or has not entered Mathematics / Mathematical Literacy, the result identifies the missing compulsory component and the course match is not displayed as a qualification.
 
-Programme-specific subject percentages, language-of-learning requirements, selection rules and enrolment capacity remain separate from the APS. NWU's policy also says that meeting the minimum does not necessarily secure admission where a qualification has capacity constraints or other selection requirements.
+## Other general bachelor-entry requirements
+
+The policy's Appendix 2, Table 2 separately requires at least four recognised 20-credit subjects at 50% or higher for bachelor's-degree entry. This is not a part of the 48-point APS total. Bokamoso now checks this four-subject baseline independently for NWU degree routes.
+
+The policy and 2027 prospectus also require at least 50% in the language of education at Home or First Additional Language level. Bokamoso does not currently ask the learner to identify which language was used as the language of education. The calculator therefore attaches a manual-confirmation warning to potential NWU matches rather than inferring the language from the learner's marks. Programme-specific subject percentages, language-of-learning requirements, selection rules and enrolment capacity remain separate from the APS. NWU's policy also says that meeting the minimum does not necessarily secure admission where a qualification has capacity constraints or other selection requirements.
 
 ## Regression coverage
 
@@ -56,7 +60,9 @@ The admissions tests verify:
 - selection of the next three best eligible subjects after the compulsory core;
 - Life Orientation exclusion;
 - that stronger additional subjects cannot displace a compulsory core subject; and
-- that two English-level entries do not substitute for two different official languages.
+- that two English-level entries do not substitute for two different official languages;
+- the separate four-subject bachelor-entry threshold at 50%; and
+- a manual review warning for the language-of-education condition, which the profile does not separately identify.
 
 ## Source caveats
 
