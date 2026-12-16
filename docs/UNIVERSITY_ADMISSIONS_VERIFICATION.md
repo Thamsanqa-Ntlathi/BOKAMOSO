@@ -170,7 +170,7 @@ The pending state is intentional. In several cases the sources reviewed describe
 | Public universities listed | 26 |
 | APS methods active | 19 |
 | APS methods pending | 7 |
-| Universities with programme records | 17 |
+| Universities with programme records | 18 |
 | Programme records in the catalogue | 247 |
 | Public TVET colleges listed | 50 |
 | Official South African languages with HL/FAL subject keys | 11 |
