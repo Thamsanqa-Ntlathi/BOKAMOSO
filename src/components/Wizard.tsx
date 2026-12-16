@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
+import { getProfileInputIssue } from '@/lib/aps'
 import { UNIVERSITIES } from '@/data/universities'
 
 interface Props {
@@ -22,12 +23,13 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
   const hasEnglish = profile.subjects.some(
     (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && hasEnteredMark(s.mark),
   )
+  const profileInputIssue = getProfileInputIssue(profile)
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return marksCount >= 2 && hasEnglish
+    if (step === 1) return !profileInputIssue && marksCount >= 2 && hasEnglish
     return selected.length > 0
-  }, [step, marksCount, hasEnglish, selected.length])
+  }, [step, marksCount, hasEnglish, selected.length, profileInputIssue])
 
   const setSubject = (index: number, patch: Partial<SubjectMark>) => {
     const subjects = profile.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s))
@@ -287,11 +289,15 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 + Add a subject
               </button>
             )}
-            {!canNext && (
+            {profileInputIssue ? (
+              <p role="alert" className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
+                {profileInputIssue} Correct this entry before continuing. A genuine 0% is valid.
+              </p>
+            ) : !canNext ? (
               <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
                 Add English plus at least one more subject mark to continue.
               </p>
-            )}
+            ) : null}
           </div>
         )}
 
