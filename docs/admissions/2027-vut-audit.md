@@ -32,6 +32,14 @@ The Engineering and Technology group has nine mainstream three-year diplomas and
 - Analytical Chemistry: 21 points; English Level 4, Mathematics / Technical Mathematics Level 4, Physical Sciences 60%, plus three other subjects totalling nine points.
 - Accountancy: separate minimum totals apply to Financial Information Systems, Cost and Management Accounting, and Internal Auditing; Mathematical Literacy has a higher total for the published routes.
 
+
+
+## 2027 application-date reconciliation — 16 December 2026
+
+The 2027 minimum-requirements PDF cover lists **30 September** as the general academic closing date and **31 October** for residences. The live VUT **How to apply** page gives a more detailed application notice: national first-year applications opened on 21 May 2026 and the general national closing date was **30 October 2026**; international applicants had a **30 September 2026** closing date. It separately lists **31 July 2026** early closures for several programmes, including Education, Safety Management, Labour Law, Information Technology, Logistics, Agricultural Management, Policing, Legal Assistance and Human Resources. The same live page labels 2027 online applications **“Now Closed.”**
+
+These official sources do not support one undifferentiated deadline for every applicant and programme. The PDF and live page publish different general academic dates, while the live page names earlier programme-specific closures. Bokamoso therefore does not infer a per-course deadline from the PDF cover or treat an “Apply” link as evidence that applications remain open. The 2027 programme records remain a historical requirements snapshot; applicants should check the live VUT notice and application portal for any later reopening or exception.
+
 ## Data limitations
 
 The PDF does not provide qualification codes, SAQA IDs, or a complete campus mapping for these routes. Those fields remain unset. TVET N4 / NC(V) alternatives are not converted into CAPS NSC subjects. Portfolio, interview, job-shadowing and placement-test conditions remain visible in course notes where the source states them. The VUT document says that meeting stated minima does not guarantee acceptance.
