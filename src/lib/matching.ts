@@ -438,7 +438,9 @@ export function evaluateCourse(
     result.reviewNotes?.some((note) => note.includes('does not explicitly say how the six APS subjects are selected'))
   const ukznTopBandUncertain = uni.id === 'ukzn' &&
     result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
-  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain || ukznTopBandUncertain) status = 'review'
+  const upSubjectSelectionUncertain = uni.id === 'up' &&
+    result.reviewNotes?.some((note) => note.includes('does not explicitly confirm a highest-six selection rule'))
+  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain || ukznTopBandUncertain || upSubjectSelectionUncertain) status = 'review'
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
