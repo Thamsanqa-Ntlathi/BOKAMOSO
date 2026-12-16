@@ -196,7 +196,6 @@ export const UNIVERSITIES: University[] = [
     apsVerifiedOn: '2026-12-16',
     vibe: '2027 Applicant Score formula and programme thresholds verified from the official university Z-card.',
   },
-  },
   {
     id: 'ru',
     name: 'Rhodes University',
