@@ -220,6 +220,16 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   return [...new Set(gaps)]
 }
 
+/**
+ * True only when a programme publishes a numeric APS floor.
+ * A value of zero is the catalogue placeholder for "no fixed total stated",
+ * not a real admission threshold.
+ */
+export function hasPublishedApsFloor(course: Course): boolean {
+  return course.minAps > 0 ||
+    Object.values(course.minApsBySubject ?? {}).some((minimum) => minimum > 0)
+}
+
 function requiredApsForCourse(course: Course, profile: LearnerProfile): number {
   if (!course.minApsBySubject) return course.minAps
   const options = Object.entries(course.minApsBySubject).map(([subject, minimumAps]) => {
