@@ -1,4 +1,4 @@
-# 2027 university APS verification — outstanding institutions
+# 2027 university APS verification register — 2027 intake
 
 Checked: 17 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-These entries increase the university programme catalogue to **492 records across all 26 public universities**. They do not change the configured institutional-method count: 19 methods remain configured and seven remain pending.
+Current development-branch snapshot (17 December 2026): the university catalogue contains **500 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
 
 ## Completed in this change: University of South Africa (UNISA)
 
@@ -153,13 +153,14 @@ Sources:
 - Official TUT 2027 General Information for First Year Enrolment: https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf
 - TUT 2027 First Year Course Information prospectus: https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/First-Year-Course_Information.pdf
 
-## Remaining seven institutions — evidence review
+## Remaining six institutions — evidence review (as at 17 December 2026)
+
+The earlier second-pass snapshot below is retained as a dated research record; DUT has since been resolved by the official 2027 Study Opportunities guide and is no longer a pending method.
 
 ### Second-pass APS verification snapshot — 16 December 2026
 
 | Institution | What the current official evidence establishes | Why the universal calculator remains disabled |
 |---|---|---|
-| DUT | The 2027 FAQ directs applicants to programme leaflets; current route rules differ. The 9 November 2026 CAO changes notice revises six 2027 route records (including the Sport Science subject count and Pulp and Paper alternatives), but still does not publish a university-wide points formula. | Programme-specific points tables, ranking systems and subject baskets cannot establish the common counted-subject set, weights and LO policy needed for one university calculator. DUT remains pending with 27 dated 2027 programme leads plus three undated current departmental-page references; all 30 are review-only. |
 | MUT | The current admissions page explicitly says faculty aggregates use the best five subjects. Its NSC table defines 40–100% bands, including 90–100%=8. | The page gives no 0–39% points and does not specify general Life Orientation handling. Faculty and department pages also use different baskets and exclusions, including a department that says best six excluding LO. |
 | UFH | The live 2027 calculator explicitly says NSC seven-point scale and shows seven fields: Home Language, First Additional Language, Mathematics, LO and Subject 5–7. The 2027 guide explicitly caps LO at Level 4 for Management and Commerce degrees. | The 2027 material does not define selection of the final three fields for learners with more than seven subjects or a common LO rule across faculties. The historical 2026 0–8 table is not substituted for 2027. |
 | SMU | Current Medicine and Dentistry pages publish 1–7 NSC conversion tables and separate seven-subject baskets. Pharmacy publishes a different conversion table starting at 50%, and current Health Care Sciences pages contain conflicting routes. | Scoring is school/programme-specific and some source pages do not identify the 2027 intake. No one university-wide conversion and basket can be safely applied to all SMU courses. |
@@ -167,53 +168,20 @@ Sources:
 | UNIZULU | The current official handbooks located are 2026 faculty publications. Education and Commerce/Administration/Law describe six relevant subjects and an 8-point scale; Science/Agriculture/Engineering describes six best subjects on a 1–7 scale; Humanities publishes a different designated-subject route. | These are dated faculty rules, not one 2027 university-wide calculation. Current Computer Science pages also disagree on points and Mathematics thresholds. |
 | VUT | The new 17th-edition 2027 Management Sciences prospectus defines the full NSC 0–29% to 90–100% score bands, bonus categories and LO exclusion. The 2027 Applied & Computer Sciences prospectus confirms a six-subject/LO-excluded cap for IT and Extended IT only; other routes publish distinct minima and bonuses. | The FMS APS subject set/aggregation and bonus addition order remain unclear, and the FACS IT rule cannot be generalised. The 2027 Engineering & Technology and Human Sciences evidence still needs faculty-level reconciliation. |
 
-**Audit outcome:** this second pass confirms the seven pending statuses rather than weakening the safeguards. No university is promoted to a configured APS method on the basis of a programme minimum, a partial points table or a rule confined to one faculty. Each remains pending until the current official source defines the conversion, counted subjects, exclusions and faculty scope needed by the calculator.
+**Audit outcome:** this second pass confirms the six remaining pending statuses rather than weakening the safeguards. No university is promoted to a configured APS method on the basis of a programme minimum, a partial points table or a rule confined to one faculty. Each remains pending until the current official source defines the conversion, counted subjects, exclusions and faculty scope needed by the calculator.
 
-### Durban University of Technology (DUT)
-**Status: pending — official 2027 programme routes and points bands have been located, but one university-wide counted-subject method has not been verified. Rechecked 16 December 2026.**
+### Durban University of Technology (DUT) — completed verification, 17 December 2026
 
-**Original CAO 2027 programme tranche:** eight NSC-facing routes were transcribed from the official CAO Handbook: Business & Information Management and ECP, Accounting Foundation at two campuses, Clothing Management, Pulp and Paper Technology, Management Sciences: Operations, and BEd Civil Technology. Only Operations (25) and BEd Civil Technology (28) carry single numeric point values. Accounting Foundation says 24–25 points will be considered, so no fixed threshold is encoded. The other five routes do not print numeric points totals. All remain review-only while the institution-wide scoring method is pending. Source: https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+**Status: configured — general 2027 NSC APS uses the top six subjects excluding Life Orientation, on the 1–7 scale (maximum 42).**
 
-The official DUT 2027 Application and Registration FAQ says undergraduate applications go through the Central Applications Office (CAO) and gives **30 September 2026** as the general 2027 closing date. It says some programmes have earlier closing dates and directs applicants to the official Study Opportunities and Career Leaflets pages to check compulsory subjects and points. The FAQ does not publish a common APS subject-counting formula.
+The official [DUT Study Opportunities 2027 guide](https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf) gives the rating-code conversion: 0–29%=1; 30–39%=2; 40–49%=3; 50–59%=4; 60–69%=5; 70–79%=6; and 80–100%=7. It explicitly instructs NSC applicants to use the top six subjects and exclude Life Orientation because it is not a 20-credit subject. Bokamoso now configures `DUT.method = 'standard7'` with a maximum of 42.
 
-Two named official faculty notices publish later, route-specific dates:
-- **Faculty of Applied Sciences:** the official extension flyer gives **31 October 2026** and lists seven programmes. Three publish 28 points; four state subject levels without a numeric points total. The extension date has passed.
-- **Faculty of Engineering and the Built Environment:** the official “New Programmes for 2027 Entry” flyer gives **31 December 2026** for eight ECP routes. It publishes NSC Degree entry and named subject levels, but no numeric APS total. This date remains future on 15 December 2026 and applies only to those eight routes.
+Programme rules remain separate from this general score:
+- **Screen Arts and Technology** has a distinct weighted 36-point score, subject multipliers and interview; Bokamoso does not calculate that weighted score.
+- **Internal Auditing and Taxation** use English plus the next five best results for ranking. The mainstream and ECP routes are distinct records with English reserved in their six-subject score basket. Alternative subject combinations, the one-language restriction and interview caution remain programme-level conditions.
+- **Surveying, Financial Information Systems and Information Technology** have undated current departmental pages. Their partial/weighted scoring details are not assumed to define the 2027 general method; the three entries remain review-only and unscored.
 
-The current Career Leaflets index links programme-specific documents. The inspected Analytical Chemistry and Food Science and Technology leaflets use an NSC points table with 90–100%=8, 80–89%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and 20–29%=1. The table alone does not define the number or categories of subjects counted for every DUT qualification:
-- **Diploma in Analytical Chemistry:** NSC Diploma entry, English Level 4, Mathematics Level 4, Physical Sciences Level 3 and two further recognised 20-credit subjects at Level 3; no numeric APS total is stated in the leaflet.
-- **Bachelor of Applied Science in Food Science and Technology:** 28 points excluding Life Orientation, English/Mathematics/Physical Sciences/Life Sciences Level 4, and one additional recognised 20-credit subject at Level 4.
-
-A further check of current official route pages gives two distinct examples:
-- **ND: Financial Information Systems:** requires English HL Level 3 or FAL Level 4; Mathematics Level 3 or Mathematical Literacy Level 5; Accounting Level 3; and two additional 20-credit subjects at Level 3. The two additional subjects cannot include Life Orientation or more than one language. Applicants are ranked using their six best subjects excluding LO. No fixed APS total is published. Source: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
-- **ND: Surveying:** publishes a route-specific NSC score of 28 for conditional acceptance. It maps NSC levels 1–7 to points 1–7, doubles Mathematics and Physical Sciences, sums the scores and gives no points for LO; final selection remains at HOD discretion. It does not establish a formula for other DUT courses. Source: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
-
-These current pages do not all identify a 2027 intake year. They are retained as route-level evidence only, not as a common 2027 institutional APS method.
-
-The 2027 faculty flyers and career leaflets should be treated as programme-specific evidence. A common points conversion does not establish a universal subject-counting or Life Orientation rule.
-
-**Implementation decision:** retain DUT as `pending`, maximum 0. Keep all 27 programme leads review / not assessed; preserve route-specific published minimums and descriptive NSC-entry routes without inventing scores. Retain route-specific deadlines without applying them to all DUT programmes. Do not implement the leaflet points table as a university-wide calculator until DUT confirms subject count, subject categories, Life Orientation handling and faculty/programme selection rules.
-
-**Later CAO 2027 Entry Requirement Changes notice (9 November 2026):** this update explicitly marks its left-hand entry rules “No longer valid” and its right-hand column “NEW Entry Requirements”. It was compared with both the original Handbook and the October DUT faculty notices. It:
-- reduces Bachelor of Applied Science in Sport Science and Management (DU-D-SSM) from three to **two** additional 20-credit Level 4 subjects while retaining the printed 28-point score;
-- confirms Diploma in Tourism Management (DU-D-DTM) at 26 points with English HL/FAL 4, Mathematics 2 / Mathematical Literacy 3 or Accounting 3, and three other Level 3 20-credit subjects;
-- publishes current NSC requirements without a points total for mainstream BEngTech Chemical Engineering (DU-D-ECH);
-- changes Diploma in Engineering Technology in Civil Engineering (DU-I-DNC) to three additional 20-credit Level 4 subjects and removes Technical Sciences as an NSC alternative to Physical Sciences;
-- updates Pulp and Paper Technology (DU-D-DPP) to English 4, Mathematics 4 or Technical Mathematics 5, Physical Sciences 4 or Technical Sciences 5, and two further 20-credit Level 3 subjects; and
-- replaces the older Ecotourism points figure of 25 with a blank new NSC score cell while publishing the revised English, Mathematics/Mathematical Literacy, designated subject and two-additional-subject requirements.
-
-The blank new score cells are not zero-point APS thresholds. The app adds four route records (DU-D-ECH, DU-I-DNC, DU-D-DTM and DU-P-ET3) and updates the existing DU-D-SSM and DU-D-DPP records. The 27 DUT programme records remain review-only because the institution-wide APS conversion, subject selection and Life Orientation rules have not been established.
-
-Source: https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf
-
-Official sources (checked 16 December 2026):
-- 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
-- 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
-- 2027 Faculty of Applied Sciences extension flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf
-- 2027 Faculty of Engineering and the Built Environment ECP flyer: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
-- Career Leaflets index: https://www.dut.ac.za/student_services/career_leaflets/
-- Analytical Chemistry leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Chemistry.pdf
-- Food Science and Technology leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Food%20Tech.pdf
+The DUT catalogue contains 31 records: 28 dated 2027 programme routes and three undated current-page references. This verification enables the general institutional NSC calculation, not every route-specific selection score or live availability decision.
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — rechecked against the current official general admissions and application pages on 16 December 2026; important calculator inputs remain unspecified.**
