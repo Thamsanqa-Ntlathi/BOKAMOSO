@@ -165,7 +165,7 @@ Sources:
 | SMU | Current Medicine and Dentistry pages publish 1–7 NSC conversion tables and separate seven-subject baskets. Pharmacy publishes a different conversion table starting at 50%, and current Health Care Sciences pages contain conflicting routes. | Scoring is school/programme-specific and some source pages do not identify the 2027 intake. No one university-wide conversion and basket can be safely applied to all SMU courses. |
 | SPU | The official 2026 prospectus and calculator image publish base NSC bands, Mathematics/Home Language bonus points and a separate LO score. A document titled 2027 Undergraduate Prospectus has surfaced on a third-party host with the same table. | The 2027 copy is not on an SPU-controlled host and its official short-link could not be inspected. The official admission page still states 2026 requirements; the full 2027 subject-slot and bonus aggregation rule is not primary-source verified. |
 | UNIZULU | The current official handbooks located are 2026 faculty publications. Education and Commerce/Administration/Law describe six relevant subjects and an 8-point scale; Science/Agriculture/Engineering describes six best subjects on a 1–7 scale; Humanities publishes a different designated-subject route. | These are dated faculty rules, not one 2027 university-wide calculation. Current Computer Science pages also disagree on points and Mathematics thresholds. |
-| VUT | The official 2027 brochure publishes programme-specific minimums and conversion bands from 40–49% through 90–99%. The six-subject/LO-exclusion wording appears under Information Technology. | The brochure omits 0–39% and 100% conversion and does not prove that the IT subject-counting rule applies to every faculty. Programme-specific thresholds do not establish a universal formula. |
+| VUT | The new 17th-edition 2027 Management Sciences prospectus defines the full NSC 0–29% to 90–100% score bands, bonus categories and LO exclusion. The 2027 Applied & Computer Sciences prospectus confirms a six-subject/LO-excluded cap for IT and Extended IT only; other routes publish distinct minima and bonuses. | The FMS APS subject set/aggregation and bonus addition order remain unclear, and the FACS IT rule cannot be generalised. The 2027 Engineering & Technology and Human Sciences evidence still needs faculty-level reconciliation. |
 
 **Audit outcome:** this second pass confirms the seven pending statuses rather than weakening the safeguards. No university is promoted to a configured APS method on the basis of a programme minimum, a partial points table or a rule confined to one faculty. Each remains pending until the current official source defines the conversion, counted subjects, exclusions and faculty scope needed by the calculator.
 
@@ -372,13 +372,16 @@ Sources (official UNIZULU pages and publications; source year stated above):
 - Current Computer Science and Statistics (SBSC23) page: https://www.science.unizulu.ac.za/cs/computer-science-and-statistics-sbsc23/
 
 ### Vaal University of Technology (VUT)
-**Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled.**
+**Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled. Rechecked 17 December 2026.**
 
-Rechecked against the official **2027 Undergraduate Minimum Admission Requirements** PDF on **16 December 2026**. The document publishes programme-specific subject levels and totals across Applied and Computer Sciences, Management Sciences, Human Sciences, and Engineering and Technology.
+The original **2027 Undergraduate Minimum Admission Requirements** PDF publishes programme-specific totals and a partial conversion key from 40–49% = 3 through 90–99% = 8. On 17 December, a source refresh located two official 17th-edition 2027 faculty prospectuses that resolve part of the earlier uncertainty:
 
-The conversion key on the brochure publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–99% = 8. It does not publish any score for 0–39% and does not explain the 100% boundary. More importantly, the explicit maximum-six-subject / Life Orientation exclusion is stated for Information Technology and its extended route. It is not safe to generalise that rule to all faculties without an explicit university-wide method.
+- **Management Sciences:** the 2027 faculty prospectus (identified as the 17th edition and approved at Senate on 6 November 2026) gives the full NSC table: 0–29% = 1, 30–39% = 2, 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It excludes LO from all points and bonus calculations. Its category bonuses are Mathematics (3 points at 80%+, 2 at 70–79%, 1 at 60–69%) and Language/Other (2 points at 80%+, 1 at 70–79%).
+- **Applied & Computer Sciences:** its 17th-edition 2027 prospectus explicitly limits the maximum-six-subject calculation excluding LO to Diploma IT and Extended IT. Other faculty routes publish their own totals and notes: NDT 19 excluding LO, Biotechnology 23 excluding LO with 'count any subjects except LO' and specified Mathematics/Physical Sciences bonus points, and Medical Laboratory Science 27 excluding LO.
 
-**Implementation decision:** retain VUT as 'pending'. All 46 routes are source-linked research leads with the published programme minimums and CAPS-compatible subject requirements. The matching engine returns **review / not assessed** for every one of them; it does not compute APS totals, deficits or qualification outcomes. TVET N4 / NC(V) alternative routes in the PDF are not mapped to NSC school subjects. No qualification codes, SAQA IDs or campus locations are invented.
+The new source evidence does **not** establish a single university-wide method. In particular, the FMS prospectus gives the complete NSC conversion and bonus table but does not explicitly identify a common total subject count or selection/aggregation order for every course; its programmes also specify different bonus subjects and compulsory additional-subject conditions. The FACS six-subject rule is expressly stated for the IT routes, not all eight FACS entries. The Engineering & Technology and Human Sciences routes still need reconciliation against current 2027 faculty-level specifications.
+
+**Implementation decision:** retain VUT as `pending`. All 46 routes remain source-linked review-only leads; the matching engine does not compute a VUT APS, deficit or eligibility outcome. Eight Applied & Computer Sciences course records now link to the 2027 FACS prospectus and eight Management Sciences records now link to the Senate-approved 2027 FMS prospectus; the other 30 records retain the source document currently supporting their programme requirements. TVET N4 / NC(V) alternative routes are not mapped to NSC school subjects. No qualification codes, SAQA IDs or campus locations are invented.
 
 **Programme coverage (46 routes):**
 - **Applied and Computer Sciences (8):** Analytical Chemistry; Biotechnology; Agricultural Management; Environmental Science; mainstream and extended Information Technology; Non-Destructive Testing; and Medical Laboratory Science.
@@ -390,12 +393,14 @@ Selected examples: Mechanical Engineering has a published minimum of 24 with Eng
 
 The live VUT how-to-apply page currently states that **2027 online applications are closed**. These source-year 2027 programme details must not be presented as proof that a current intake is open, nor should any closing date be inferred from an older PDF.
 
+**Application-date reconciliation (16 December 2026):** the 2027 requirements PDF cover lists 30 September for academic applications, while VUT's live How to apply page gives 30 October 2026 for national first-year applicants, 30 September 2026 for international applicants and 31 July 2026 early closures for named programmes. The live page labels 2027 online applications 'Now Closed'. Do not assign the PDF's single cover date to every programme; preserve this source conflict and verify any reopening through VUT's live portal.
 
-**Application-date reconciliation (16 December 2026):** the 2027 requirements PDF cover lists 30 September for academic applications, while VUT's live How to apply page gives 30 October 2026 for national first-year applicants, 30 September 2026 for international applicants and 31 July 2026 early closures for named programmes. The live page labels 2027 online applications “Now Closed”. Do not assign the PDF's single cover date to every programme; preserve this source conflict and verify any reopening through VUT's live portal.
-
-
-Sources (official VUT material, rechecked 16 December 2026):
+Sources (official VUT material, rechecked 17 December 2026):
 - 2027 Undergraduate Minimum Admission Requirements: https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
+- 2027 Faculty of Management Sciences Prospectus, 17th edition (Senate-approved 6 November 2026): https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf
+- 2027 Faculty of Applied & Computer Sciences Prospectus, 17th edition: https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf
+- Current Management Sciences programme listing: https://vut.ac.za/management-sciences-programmes-vaal-university-of-technology/
+- Current Applied & Computer Sciences programme listing: https://vut.ac.za/applied-and-computer-sciences-programme/
 - Current how-to-apply / intake status: https://vut.ac.za/how-to-apply/
 
 ## Decision rule
