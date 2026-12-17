@@ -67,6 +67,22 @@ The 2027 minimum-requirements PDF cover lists **30 September** as the general ac
 
 These official sources do not support one undifferentiated deadline for every applicant and programme. The PDF and live page publish different general academic dates, while the live page names earlier programme-specific closures. Bokamoso therefore does not infer a per-course deadline from the PDF cover or treat an “Apply” link as evidence that applications remain open. The 2027 programme records remain a historical requirements snapshot; applicants should check the live VUT notice and application portal for any later reopening or exception.
 
+## Current live-faculty-page cross-check — 17 December 2026
+
+A fresh check of VUT's current faculty pages found additional admission information, but it does not close the institution-wide APS release gate:
+
+- The current Engineering and Technology programme page lists the nine mainstream three-year engineering diplomas with English, Mathematics and Physical Sciences at Level 4 and a 24-point minimum excluding Life Orientation. This agrees with the general 2027 minimum-requirements document for mainstream engineering. The page's fourth table shows an extended route with Level 3 requirements and 22 points, but labels only Operations Management there, while the general 2027 brochure lists nine extended engineering streams. The live page does not carry a clear 2027 prospectus edition/date, so its table is retained as a cross-check, not used to rewrite the 2027 course list.
+- The same live Engineering page lists Operations Management with a 23-point table total and a footnote stating that three-year Engineering diplomas require 24 points. The table and footnote are not fully consistent. Bokamoso retains the programme's 23-point value from the 2027 requirements source, marks the VUT route review-only, and does not resolve that wording conflict by inference.
+- VUT's current Human Sciences prospectus landing page still links a **2025 Faculty of Human Sciences Prospectus** and a general prospectus; no current 2027 faculty prospectus is linked there. This is not sufficient to replace the 2027 source-year programme leads with 2025 faculty rules.
+- VUT's current how-to-apply page states that **2027 online applications are closed**. The current admissions page should be checked again for any concession/reopening notice; stored programme thresholds do not mean that applications are currently open.
+
+These live pages improve the evidence trail but remain incomplete or undated for the 2027 intake. The pending decision therefore remains unchanged.
+
+Official live-page links:
+- Engineering and Technology programme requirements: https://vut.ac.za/engineering-programmes-vaal-university-of-technology/
+- Human Sciences prospectus landing page: https://vut.ac.za/prospectus-faculty-of-human-sciences/
+- Current 2027 application status: https://vut.ac.za/how-to-apply/
+
 ## Data limitations
 
 The PDF does not provide qualification codes, SAQA IDs, or a complete campus mapping for these routes. Those fields remain unset. TVET N4 / NC(V) alternatives are not converted into CAPS NSC subjects. Portfolio, interview, job-shadowing and placement-test conditions remain visible in course notes where the source states them. The VUT document says that meeting stated minima does not guarantee acceptance.
