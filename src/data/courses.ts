@@ -7666,7 +7666,7 @@ COURSES.push(
     nscEndorsement: 'bachelor',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50), lifeScienceOnly(60)],
     careers: ["Medical laboratory scientist","Clinical laboratory technologist","Biomedical laboratory researcher"],
-    note: "The 2027 table requires English, Mathematics and Physical Sciences at Level 4, Life Sciences at Level 5, and a total of 27 excluding Life Orientation. Applicants may also be asked for job-shadowing evidence and may undergo placement testing.",
+    note: "The 2027 table requires English, Mathematics and Physical Sciences at Level 4, Life Sciences at Level 5, and a total of 27 explicitly excluding Life Orientation. It separately prints a Life Orientation row marked 'Max 3'; Bokamoso does not add those points to the published 27 total because the source labels that total as excluding LO. Confirm the role of the separate LO row with VUT. Applicants may also be asked for job-shadowing evidence and may undergo placement testing.",
   },
   {
     id: "vut-dip-financial-information-systems",
