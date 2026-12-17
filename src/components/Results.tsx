@@ -164,6 +164,22 @@ function MatchCard({ match }: { match: CourseMatch }) {
               Official programme/admission source →
             </a>
           )}
+          {match.course.supportingSources && match.course.supportingSources.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {match.course.supportingSources.map((source) => (
+                <a
+                  key={source.url}
+                  href={source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-semibold underline decoration-2 underline-offset-4"
+                  style={{ color: 'var(--ok-indigo)' }}
+                >
+                  {source.label} →
+                </a>
+              ))}
+            </div>
+          )}
           {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear || match.course.applicationDeadline) && (
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.programmeCode && <span>Qualification code: {match.course.programmeCode}</span>}
