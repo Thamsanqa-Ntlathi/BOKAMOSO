@@ -500,6 +500,7 @@ const uwcMissingLanguage = computeAps(uwc, profile({
   accounting: 100,
 }))
 same(uwcMissingLanguage.complete, false, 'UWC does not call a score complete when the additional language is missing')
+same(uwcMissingLanguage.counted.length, 6, 'UWC does not replace a missing compulsory language with a fourth other subject')
 check(uwcMissingLanguage.notes.some((note) => note.includes('additional (non-English) language')), 'UWC explains that its second language is missing')
 
 const maties = UNIVERSITIES.find((item) => item.id === 'maties')
