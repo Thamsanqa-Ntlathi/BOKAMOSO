@@ -1040,6 +1040,32 @@ export const COURSES: Course[] = [
     careers: ['Software developer', 'IT support specialist', 'Systems analyst'],
     note: 'The official page explicitly caps the calculation at six subjects excluding Life Orientation. The two additional 20-credit subjects cannot include LO or more than one additional language. Its point thresholds are shown as source information only; Bokamoso does not calculate a DUT total while the institution-wide scoring method remains pending.',
   },
+  {
+    id: 'dut-bachelor-applied-arts-screen-arts',
+    uni: 'dut',
+    name: 'Bachelor of Applied Arts in Screen Arts and Technology',
+    faculty: 'Arts and Design — Video Technology',
+    minAps: 0,
+    thresholdDescription: 'Published minimum: 36 weighted NSC points. The calculation triples selected subjects (Art, Dramatic Arts, EGD, Information Technology, Mathematics, Music, Physical Sciences and Visual Arts), doubles a second subject group, scores other subjects normally, and excludes Life Orientation. This is a separate weighted selection formula, not the general 1–7 top-six APS.',
+    scoreType: 'not-calculated',
+    programmeCode: 'BASAT1',
+    saqaId: '112050',
+    campuses: ['City Campus'],
+    sourceYear: 2027,
+    programmeSourceUrl: DUT_STUDY_OPPORTUNITIES_2027_URL,
+    programmeSourceLabel: 'DUT Study Opportunities 2027 — Screen Arts weighted selection rules',
+    admissionReview: 'This programme has a separate 36-point weighted NSC calculation and an interview requirement. Bokamoso does not calculate the tripled/doubled subject formula, so it does not show a DUT general APS or eligibility result for this route. The guide also requires bachelor degree entry: English at the stated level and four recognized 20-credit NSC subjects at the required level. Meeting the minimum does not guarantee a place.',
+    requirements: [
+      {
+        anyOf: ['english-hl', 'english-fal'],
+        min: 50,
+        minimumBySubject: { 'english-hl': 50, 'english-fal': 60 },
+        label: 'English Home Language Level 4 or First Additional Language Level 5',
+      },
+    ],
+    careers: ['Television producer', 'Screenwriter', 'Director', 'Camera operator', 'Video editor', 'Production manager'],
+    note: 'The official 2027 guide lists Art, Dramatic Arts, Engineering Graphics and Design, Information Technology, Mathematics, Music, Physical Sciences and Visual Arts as tripled subjects. It doubles Advanced Programme Mathematics, Business Studies, CAT, Consumer Studies, Electrical Technology, English Home Language/First Additional Language, Geography, History, Life Sciences, Mechanical Technology and Tourism. All other subjects score normally; Life Orientation is not scored. Applicants must also complete an interview.',
+  },,
 
   // ─── UNISA 2027 (official qualification pages) ─────────────────────────────
   // UNISA's institution-wide APS is calculated independently from programme
