@@ -250,7 +250,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
                   {uni.method === 'pending'
                     ? 'Not verified'
-                    : uni.method === 'ul'
+                    : uni.method === 'ul' || uni.method === 'cput'
                       ? 'Programme-specific'
                       : !aps.complete
                         ? 'Incomplete'
@@ -262,11 +262,17 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </summary>
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
-                    {uni.method === 'ul' ? ' The APS shown on each programme card below is recalculated using that faculty’s required six-subject basket; this summary card does not substitute one universal UL APS.' : ''}
+                    {uni.method === 'ul'
+                      ? ' The APS shown on each programme card below is recalculated using that faculty’s required six-subject basket; this summary card does not substitute one universal UL APS.'
+                      : uni.method === 'cput'
+                        ? ' CPUT uses three different programme-specific formulas. The score shown on each programme card uses that qualification’s selected formula; this summary card does not substitute one universal CPUT APS.'
+                        : ''}
                   </p>
-                  {uni.method === 'ul' ? (
+                  {uni.method === 'ul' || uni.method === 'cput' ? (
                     <p className="mt-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                      UL's six-subject score is specific to each faculty programme. Open a programme card to see its required subject basket and your calculated score.
+                      {uni.method === 'ul'
+                        ? "UL's six-subject score is specific to each faculty programme. Open a programme card to see its required subject basket and your calculated score."
+                        : 'CPUT applies Method 1, 2 or 3 according to the qualification. Open a programme card to see the selected method and your calculated score.'}
                     </p>
                   ) : aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
@@ -297,7 +303,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'ul' ? 'programme-specific' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : `incomplete (partial: ${aps.total} ${uni.scaleLabel})`}
+                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'ul' || uni.method === 'cput' ? 'programme-specific' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : `incomplete (partial: ${aps.total} ${uni.scaleLabel})`}
                   </span>
                 </h3>
                 <a
