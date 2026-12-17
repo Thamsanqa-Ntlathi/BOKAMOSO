@@ -145,6 +145,7 @@ const courseRows = courseObjects.map((object) => ({
   thresholdDescription: resolvedStringValue(getProperty(object, 'thresholdDescription', courseSource), courseSource),
   applicationDeadline: resolvedStringValue(getProperty(object, 'applicationDeadline', courseSource), courseSource),
   programmeSourceUrl: resolvedStringValue(getProperty(object, 'programmeSourceUrl', courseSource), courseSource),
+  programmeSourceLabel: resolvedStringValue(getProperty(object, 'programmeSourceLabel', courseSource), courseSource),
   supportingSources: getProperty(object, 'supportingSources', courseSource),
   admissionReview: resolvedStringValue(getProperty(object, 'admissionReview', courseSource), courseSource),
   requirements: getProperty(object, 'requirements', courseSource),
@@ -183,6 +184,11 @@ for (const row of courseRows) {
   }
   if (row.programmeSourceUrl) {
     assert(/^https:\/\//.test(row.programmeSourceUrl), `Course ${row.id} has a programme source URL that is not HTTPS.`)
+  }
+  if (row.programmeSourceLabel !== undefined) {
+    assert(Boolean(row.programmeSourceUrl), `Course ${row.id} has a custom programme source label but no primary source URL.`)
+    assert(row.programmeSourceLabel.trim().length >= 8,
+      `Course ${row.id} has a custom programme source label that is too short.`)
   }
   if (row.supportingSources) {
     const sources = resolvedArrayElements(row.supportingSources, courseSource)
