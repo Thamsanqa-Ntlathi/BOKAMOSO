@@ -6752,6 +6752,26 @@ COURSES.push(
     careers: ['Marketing assistant', 'Digital marketing coordinator', 'Market research assistant'],
     note: 'The current MUT Department of Marketing page lists a 25-point selection minimum, English HL Level 4 or FAL Level 5, Mathematics Level 4 or Mathematical Literacy Level 5 or Accounting Level 4, plus four other subjects at Level 3. It explicitly excludes Life Orientation and Level 1–2 subjects from selection. The page does not identify an intake year, so these are current website requirements, not verified 2027 criteria.',
   },
+  {
+    id: 'mut-diploma-public-management-current-page',
+    uni: 'mut',
+    name: 'Diploma in Public Management',
+    faculty: 'Management Sciences',
+    minAps: 25,
+    saqaId: '72290',
+    programmeSourceUrl: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-public-administration-and-economics/',
+    admissionReview: MUT_CURRENT_PAGE_REVIEW,
+    requirements: [
+      {
+        anyOf: ENGLISH,
+        min: 30,
+        label: 'English Home Language Level 3 or First Additional Language Level 4',
+        minimumBySubject: { 'english-hl': 30, 'english-fal': 40 },
+      },
+    ],
+    careers: ['Public-sector administrator', 'Municipal programme officer', 'Policy and procurement assistant'],
+    note: 'The current department page lists a 25-point minimum excluding Life Orientation, English Home Language Level 3 or First Additional Language Level 4, and an alternative National Diploma in Public Administration/Public Management N6 route for applicants averaging 60%. The current Management Sciences index separately uses the name Public Administration and code MN-M-PA3; this record does not assume that code maps to the department page title. The webpage does not identify an intake year and is not verified 2027 criteria.',
+  },
 )
 
 
