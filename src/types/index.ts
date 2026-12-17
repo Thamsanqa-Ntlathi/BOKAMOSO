@@ -65,6 +65,8 @@ export interface Course {
   maxAps?: number
   /** Some programmes publish a different APS minimum for an alternative subject route, e.g. Mathematics vs Mathematical Literacy. */
   minApsBySubject?: Record<string, number>
+  /** Subject groups that the programme explicitly requires inside the institutional APS basket, overriding the default subject selection where specified. */
+  apsSubjectGroups?: string[][]
   /** CPUT prospectus selects one of three different APS formulas by qualification. */
   apsMethod?: CputApsMethod
   /** Official programme identifiers and source metadata, when published. */
