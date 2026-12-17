@@ -375,7 +375,7 @@ Sources (official VUT material, rechecked 17 December 2026):
 
 An institution remains `pending` until the current official source establishes all elements needed by the calculator: score bands, number and type of counted subjects, exclusions, compulsory subjects, programme-specific substitutions, and any faculty-specific variation. A programme minimum alone is not enough. Where the official source is incomplete or internally inconsistent, show a confirmation warning rather than silently filling the gap.
 
-This audit is a research register, not a claim that the seven remaining methods have been fully verified. No score has been fabricated for them.
+This audit is a research register, not a claim that the six remaining pending university methods have been fully verified. No score has been fabricated for them.
 
 ### TUT 2027 programme catalogue — implementation record
 
