@@ -2188,6 +2188,21 @@ try {
   const vutAuditMaths = vutAudit?.requirements.find((requirement) => requirement.minimumBySubject)
   assert.equal(vutAuditMaths?.minimumBySubject?.['maths-lit'], 70,
     'VUT Internal Auditing Mathematical Literacy requirement must reflect Level 6 (70%)')
+  const vutCma = COURSES.find((course) => course.id === 'vut-dip-cost-and-management-accounting')
+  assert.ok(vutCma?.note.includes('Accounting and Mathematics as programme bonus subjects'),
+    'VUT Cost and Management Accounting must retain the 2027 Accountancy bonus-subject note without calculating bonus points')
+  assert.ok(vutFis?.note.includes('Accounting and Mathematics as programme bonus subjects') &&
+    vutAudit?.note.includes('Accounting and Mathematics as programme bonus subjects'),
+    'VUT Financial Information Systems and Internal Auditing must preserve their published programme bonus subjects')
+  const vutHrm = COURSES.find((course) => course.id === 'vut-dip-human-resource-management')
+  assert.ok(vutHrm?.requirements.some((requirement) =>
+    requirement.label === 'One other subject at Level 4' && requirement.min === 50 && requirement.minSubjects === 1) &&
+    vutHrm.requirements.some((requirement) =>
+      requirement.label === 'Three additional subjects at Level 3 or higher' &&
+      requirement.min === 40 && requirement.minSubjects === 3 && requirement.distinctFromPrevious === true),
+    'VUT Human Resource Management must preserve its distinct Level 4 subject plus three additional Level 3 subjects')
+  assert.ok(vutHrm.note.includes('minimum combined score 9'),
+    'VUT Human Resource Management must disclose the three additional subjects minimum score of nine')
   const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
   assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
     'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
