@@ -2477,6 +2477,15 @@ try {
     'DUT must exclude Life Orientation even if its mark is the highest')
   assert.ok(dutScore.excluded.some((item) => item.subject === 'accounting'),
     'DUT must exclude eligible seventh subject when only the top six are counted')
+
+  const dutBandBoundaries = [0, 29, 30, 39, 40, 49, 50, 59, 60, 69, 70, 79, 80, 100]
+  const dutBandTotals = dutBandBoundaries.map((mark) => computeAps(dut, profile([
+    ['english-fal', mark], ['sepedi-hl', mark], ['maths', mark],
+    ['physical-sciences', mark], ['life-sciences', mark], ['geography', mark],
+  ])).total)
+  assert.deepEqual(dutBandTotals,
+    [6, 6, 12, 12, 18, 18, 24, 24, 30, 30, 36, 36, 42, 42],
+    'DUT 2027 APS must honour every published 1–7 band boundary, including 0–29% and 80–100%')
   assert.equal(dutCourses.length, 35,
     'DUT should expose 32 dated 2027 programmes and three undated departmental-page references')
   assert.equal(dutCourses.filter((course) => course.sourceYear === 2027).length, 32)
