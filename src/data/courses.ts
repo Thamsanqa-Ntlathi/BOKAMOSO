@@ -290,8 +290,10 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
-    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
-    supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
+    supportingSources: [
+      { label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL },
+      { label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL },
+    ],
     admissionReview: 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. The 2027 faculty notice publishes 28 points and the English, Mathematics and Physical Sciences Level 4 requirements, but the Life Sciences line does not show a separate level in the notice. Bokamoso does not infer that missing threshold. The official CAO closing-date change dated 27 October 2026 extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. This is an unscored research lead.',
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), dutOtherSubjects(50, 1)],
@@ -326,8 +328,10 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
-    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
-    supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
+    supportingSources: [
+      { label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL },
+      { label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL },
+    ],
     admissionReview: 'The 9 November 2026 CAO entry-change notice is the latest source for this qualification: it confirms the 28-point NSC Degree route and reduces the additional 20-credit subjects at Level 4 from three to two. The CAO closing-date change dated 27 October 2026 separately extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s general 2027 NSC APS is verified; the Sport Science subject option is not separately selectable in Bokamoso, so this course-specific requirement remains under review.',
     nscEndorsement: 'bachelor',
     requirements: [
@@ -350,8 +354,10 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
-    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
-    supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
+    supportingSources: [
+      { label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL },
+      { label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL },
+    ],
     admissionReview: 'The programme requirements are transcribed from the official 2027 DUT Applied Sciences notice. The CAO closing-date change dated 27 October 2026 extended Textile Science from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s general 2027 NSC APS is available; verify that the programme-specific subject conditions and application status remain current before applying.',
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), dutOtherSubjects(50, 2)],
