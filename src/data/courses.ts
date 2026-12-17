@@ -210,7 +210,7 @@ const dutCaoAccountingMathsAlternatives = {
 
 const DUT_FAS_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf'
 const DUT_EBE_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf'
-const DUT_FAS_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Applied Sciences notice is a programme-specific CAO snapshot, not a reusable DUT calculator. The notice set 31 October 2026 as the closing date; that date has passed as at 14 December 2026. All entries remain unscored research leads.'
+const DUT_FAS_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Applied Sciences notice is a programme-specific CAO snapshot, not a reusable DUT calculator. The notice set 31 October 2026 as the initial closing date for this programme; that date has passed as at 17 December 2026. All entries remain unscored research leads.'
 const DUT_EBE_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Engineering and the Built Environment notice publishes NSC subject-level requirements and states NSC degree entry, but no numeric APS total. Its programme-specific notice lists 31 December 2026 as the closing date. Treat this as a dated CAO notice, verify availability with DUT/CAO, and do not interpret the subject levels as a calculated APS.'
 const DUT_OTHER_SUBJECTS = TUT_OTHER_SUBJECTS
 const dutMathsOrTech = (min: number) => ({
