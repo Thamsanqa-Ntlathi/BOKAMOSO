@@ -6281,6 +6281,8 @@ const MUT_SOURCE_YEAR = 2027
 const MUT_CAO_SOURCE = 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf'
 const MUT_ADMISSION_REVIEW =
   'MUT’s official CAO 2027 Handbook publishes this programme-specific minimum and/or NSC entry requirements, but MUT’s general best-five point matrix still omits 0–39% and does not state a university-wide Life Orientation rule. Some faculties publish different subject baskets. This is an unscored 2027 reference lead only; Bokamoso does not calculate a MUT APS or determine eligibility.'
+const MUT_CURRENT_PAGE_REVIEW =
+  'This is a current MUT departmental webpage, but it does not identify an intake year. Treat the published programme details as a current website reference only, not verified 2027 requirements. MUT’s institution-wide APS method remains pending, so Bokamoso does not calculate a MUT score or determine eligibility.'
 
 const MUT_ACCOUNTING_OTHER_SUBJECTS = [
   'afrikaans-hl', 'afrikaans-fal',
@@ -6345,6 +6347,7 @@ COURSES.push(
     programmeCode: 'MN-M-DOT',
     sourceYear: MUT_SOURCE_YEAR,
     programmeSourceUrl: MUT_CAO_SOURCE,
+    supportingSources: [{ label: 'Current departmental admissions page (intake year not stated)', url: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/' }],
     admissionReview: MUT_ADMISSION_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -6694,6 +6697,61 @@ COURSES.push(
     ],
     careers: ['Public finance officer', 'Financial administrator', 'Public-sector accounting technician'],
     note: 'The CAO 2027 Handbook gives a 25-point minimum and the same NSC subject rules as the three-year Diploma, with a four-year ECP duration. Alternative entry and RPL routes are listed separately.',
+  },
+  {
+    id: 'mut-diploma-human-resource-management-current-page',
+    uni: 'mut',
+    name: 'Diploma in Human Resource Management',
+    faculty: 'Management Sciences',
+    minAps: 25,
+    programmeCode: 'MN-M-HR3',
+    saqaId: '96861',
+    programmeSourceUrl: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-human-resource-management/',
+    admissionReview: MUT_CURRENT_PAGE_REVIEW,
+    requirements: [
+      {
+        anyOf: ENGLISH,
+        min: 30,
+        label: 'English Home Language Level 3 or First Additional Language Level 4',
+        minimumBySubject: { 'english-hl': 30, 'english-fal': 40 },
+      },
+      {
+        anyOf: ['maths', 'maths-lit', 'accounting'],
+        min: 30,
+        label: 'Mathematics, Mathematical Literacy or Accounting at Level 3',
+      },
+    ],
+    careers: ['Human resources assistant', 'Recruitment coordinator', 'Employee relations administrator'],
+    note: 'The current MUT department page lists a 25-point selection minimum, English Home Language Level 3 or First Additional Language Level 4, Mathematics or Mathematical Literacy or Accounting at Level 3, and four other subjects at Level 3. The page does not state whether Life Orientation is included in the four-subject basket or point aggregate. This intake-year-unspecified page is not treated as a confirmed 2027 requirement.',
+  },
+  {
+    id: 'mut-diploma-marketing-current-page',
+    uni: 'mut',
+    name: 'Diploma in Marketing',
+    faculty: 'Management Sciences',
+    minAps: 25,
+    programmeCode: 'MN-M-MK3',
+    saqaId: '96863',
+    programmeSourceUrl: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/',
+    admissionReview: MUT_CURRENT_PAGE_REVIEW,
+    requirements: [
+      {
+        anyOf: ENGLISH,
+        min: 40,
+        label: 'English Home Language Level 4 or First Additional Language Level 5',
+        minimumBySubject: { 'english-hl': 40, 'english-fal': 50 },
+      },
+      {
+        anyOf: ['maths', 'maths-lit', 'accounting'],
+        min: 40,
+        label: 'Mathematics Level 4, Mathematical Literacy Level 5 or Accounting Level 4',
+        minimumBySubject: { maths: 40, 'maths-lit': 50, accounting: 40 },
+      },
+      mutAdditionalSubjects(30, 4, 'Four other subjects at Level 3 or higher; Life Orientation and Levels 1–2 excluded'),
+    ],
+    careers: ['Marketing assistant', 'Digital marketing coordinator', 'Market research assistant'],
+    note: 'The current MUT Department of Marketing page lists a 25-point selection minimum, English HL Level 4 or FAL Level 5, Mathematics Level 4 or Mathematical Literacy Level 5 or Accounting Level 4, plus four other subjects at Level 3. It explicitly excludes Life Orientation and Level 1–2 subjects from selection. The page does not identify an intake year, so these are current website requirements, not verified 2027 criteria.',
+  },
   }
 
 )
