@@ -2048,6 +2048,8 @@ try {
 
   const mut = UNIVERSITY_MAP.mut
   const mutCourses = COURSES.filter((course) => course.uni === 'mut')
+  const mut2027Courses = mutCourses.filter((course) => course.sourceYear === 2027)
+  const mutCurrentPageLeads = mutCourses.filter((course) => course.sourceYear === undefined)
   assert.equal(mut.method, 'pending',
     'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
   assert.equal(mut.max, 0,
@@ -2061,16 +2063,24 @@ try {
     mut.methodNote.includes('25/23 points'),
     'MUT learner guidance must surface the current best-five/best-six and 2026/current IT threshold conflicts without calculating a score',
   )
-  assert.equal(mutCourses.length, 19,
+  assert.equal(mut2027Courses.length, 19,
     'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
-  assert.ok(mutCourses.every((course) =>
-    course.sourceYear === 2027 &&
+  assert.equal(mutCurrentPageLeads.length, 2,
+    'MUT should separately expose two current departmental webpage leads whose intake year is not stated')
+  assert.ok(mut2027Courses.every((course) =>
     course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
     Boolean(course.programmeCode) &&
     Boolean(course.admissionReview),
   ), 'Every MUT 2027 route must carry an official CAO source, programme code, source year and pending-method review warning')
+  assert.ok(mutCurrentPageLeads.every((course) =>
+    !course.sourceYear &&
+    course.programmeSourceUrl?.startsWith('https://www.mut.ac.za/faculty-of-management-sciences/') &&
+    Boolean(course.programmeCode) &&
+    Boolean(course.saqaId) &&
+    Boolean(course.admissionReview?.includes('does not identify an intake year')),
+  ), 'Current MUT webpage leads must be clearly separated from verified 2027 CAO routes')
   assert.deepEqual(
-    Object.fromEntries(mutCourses.filter((course) => course.minAps > 0).map((course) => [course.programmeCode, course.minAps])),
+    Object.fromEntries(mut2027Courses.filter((course) => course.minAps > 0).map((course) => [course.programmeCode, course.minAps])),
     {
       'MN-M-DOT': 25,
       'MN-M-DPN': 25,
@@ -2086,7 +2096,7 @@ try {
     },
     'MUT numeric programme minima must match the explicit 2027 CAO Handbook values only'
   )
-  assert.ok(mutCourses.filter((course) => course.minAps === 0).every((course) =>
+  assert.ok(mut2027Courses.filter((course) => course.minAps === 0).every((course) =>
     Boolean(course.thresholdDescription?.includes('no numeric points total')) &&
     course.admissionReview,
   ), 'MUT routes with no numeric CAO points total must keep descriptive thresholds rather than invented scores')
@@ -2096,6 +2106,28 @@ try {
   assert.equal(COURSES.find((course) => course.id === 'mut-diploma-office-management-technology')?.requirements.some((requirement) =>
     requirement.anyOf.includes('life-orientation'),
   ), false, 'MUT Office Management’s course-specific LO exclusion must not be converted into a university-wide score formula')
+  const mutOfficeManagement = COURSES.find((course) => course.id === 'mut-diploma-office-management-technology')
+  assert.ok(mutOfficeManagement?.supportingSources?.some((source) =>
+    source.url === 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/' &&
+    source.label.includes('intake year not stated'),
+  ), 'MUT Office Management should retain its current department page as a supplementary, undated source')
+  const mutMarketing = COURSES.find((course) => course.id === 'mut-diploma-marketing-current-page')
+  assert.ok(mutMarketing?.minAps === 25 &&
+    mutMarketing.saqaId === '96863' &&
+    mutMarketing.requirements.some((requirement) =>
+      requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 50) &&
+    mutMarketing.requirements.some((requirement) => requirement.minSubjects === 4 && requirement.min === 30),
+  'MUT Marketing current-page lead should preserve its 25-point published minimum, programme identifier and full NSC subject basket')
+  assert.ok(mutMarketing?.note?.includes('Life Orientation and Levels 1–2 subjects'),
+    'MUT Marketing should preserve its explicit LO and lower-achievement-level exclusions')
+  const mutHrm = COURSES.find((course) => course.id === 'mut-diploma-human-resource-management-current-page')
+  assert.ok(mutHrm?.minAps === 25 &&
+    mutHrm.saqaId === '96861' &&
+    mutHrm.requirements.some((requirement) =>
+      requirement.anyOf.includes('english-hl') && requirement.minimumBySubject?.['english-fal'] === 40),
+  'MUT Human Resource current-page lead should retain its 25-point minimum, SAQA identifier and English thresholds')
+  assert.ok(mutHrm?.note?.includes('does not state whether Life Orientation is included'),
+    'MUT Human Resource record must disclose the unresolved Life Orientation handling instead of inferring it')
   assert.ok(COURSES.find((course) => course.id === 'mut-diploma-agriculture-animal-production')?.requirements.some((requirement) =>
     requirement.minimumBySubject?.['maths-lit'] === 50,
   ), 'MUT Agriculture must preserve the higher Mathematical Literacy Level 4 threshold separately from Mathematics/Technical Mathematics Level 3')
