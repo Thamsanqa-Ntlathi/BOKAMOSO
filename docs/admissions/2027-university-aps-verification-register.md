@@ -402,3 +402,22 @@ Five discipline-specific Extended BSc Agriculture routes have also been added fo
 The subject pools deliberately exclude the named programme prerequisites so the same NSC result is not counted twice. The new routes are a selected subset of the full UFH prospectus.
 
 Official source: [UFH 2027 Undergraduate Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf).
+
+
+### Seven-subject basket audit: Wits, UWC and Stellenbosch (17 December 2026)
+
+A second calculator audit identified three subject-selection rules that needed to be represented more precisely. The scoring bands were already present, but the earlier implementation could count too many entered subjects or treat the wrong language as a compulsory score component.
+
+- **Wits:** the score now selects the best seven results, including Life Orientation, and keeps English plus any programme-required score subjects in the basket. Further Studies subjects are eligible for inclusion in the seven; the code no longer adds every entered mark to the total. The English/Mathematics bonus and separate Life Orientation scale remain intact.
+- **UWC:** the calculator now follows the university's seven-part basket: English, one additional language, Mathematics or Mathematical Literacy, Life Orientation, and the three best other subjects. Mathematics Literacy uses the other-subject points column, not the pure-Mathematics column. Missing the additional language is reported as an incomplete estimate.
+- **Stellenbosch:** the compulsory language is the highest Language of Learning and Teaching result in English or Afrikaans. A different Home Language, such as Sepedi, cannot replace that category. The score then adds the five best other eligible 20-credit NSC subjects; Life Orientation and Advanced Programme/non-NSC results are excluded.
+
+Regression tests now cover extra results beyond the seven-subject limit, a programme-required Wits subject, UWC's additional-language requirement and fixed seven-subject total, and Stellenbosch's English/Afrikaans language-of-learning rule.
+
+Official references reviewed:
+- [Wits — Entry requirements and APS calculation](https://www.wits.ac.za/undergraduate/entry-requirements/)
+- [UWC — South African APS calculator and seven-subject basket](https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator)
+- [UWC — Admissions criteria for 2027 (PDF)](https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf)
+- [Stellenbosch University — Admission and selection requirements](https://www.su.ac.za/en/apply/undergrad/apply-0/admission-and-selection-requirements)
+
+These formulas remain planning estimates. Faculty/course prerequisites, selection limits and the live prospectus still take precedence.
