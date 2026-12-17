@@ -66,10 +66,29 @@ The same handbook lists no numeric CAO points total in the relevant column for t
 
 The programme details remain route-specific. For example, the Office Management & Technology note explicitly excludes Life Orientation and achievement levels 1 and 2 from selection for that programme; it does **not** settle the university-wide LO rule. The Agriculture routes list distinct English, Mathematics/Technical Mathematics or Mathematical Literacy, science and Agricultural/Life Sciences requirements. The Mechanical Engineering page calls Mechanical Technology a recommended subject, so it is not encoded as a compulsory minimum. The Community Extension entry includes a note whose wording gives additional Biology/Geography/commercial-subject selection guidance; that wording is preserved in the course note for institutional confirmation. The Bachelor of Applied Science in Nature Conservation entry lists a 34-point total but its NSC subject-level column does not provide a complete current NSC subject combination, so no extra NSC prerequisites are inferred.
 
-This is a meaningful increase in programme discovery, not a resolution of the APS method. The general MUT matrix remains incomplete below 40%, general Life Orientation treatment remains unstated, and different official programme/faculty pages use different counted-subject baskets. All nineteen course entries therefore stay review-only. The current CAO Handbook's first-term closing date is generally 30 September 2026 for many of these entries, which has passed as at 15 December 2026; the handbook also lists separate dates for some alternative entry routes. No record claims that a specific 2027 programme is currently open or has places remaining.
+This is a meaningful increase in programme discovery, not a resolution of the APS method. The general MUT matrix remains incomplete below 40%, general Life Orientation treatment remains unstated, and different official programme/faculty pages use different counted-subject baskets. All nineteen 2027 CAO course entries therefore stay review-only. The current CAO Handbook's first-term closing date is generally 30 September 2026 for many of these entries, which has passed as at 15 December 2026; the handbook also lists separate dates for some alternative entry routes. No record claims that a specific 2027 programme is currently open or has places remaining.
 
 **Official 2027 source:** CAO Handbook Entry 2027, including Office Management & Technology (printed page 61), Agriculture/Nature Conservation (pages 67–69) and Engineering (pages 91–93):
 https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+
+## Additional current department-page leads — intake year not stated
+
+A separate review of MUT's current faculty pages found two further NSC-facing programme references. These are stored separately from the 19 CAO Handbook 2027 routes because the departmental webpages do not identify an intake year:
+
+- **Diploma in Human Resource Management** — the current department page lists a 25-point selection minimum, English Home Language Level 3 or First Additional Language Level 4, Mathematics or Mathematical Literacy or Accounting at Level 3, and four other subjects at Level 3. It identifies SAQA ID **96861**. The page does not define how Life Orientation fits into the four-subject basket or points aggregate. Bokamoso records only the clearly stated English and subject alternative checks and leaves the four-other-subject/LO interpretation in the note.
+- **Diploma in Marketing** — the current department page lists a 25-point minimum, English Home Language Level 4 or First Additional Language Level 5, Mathematics Level 4 or Mathematical Literacy Level 5 or Accounting Level 4, and four other subjects at Level 3. It explicitly excludes Life Orientation and achievement Levels 1–2 from selection. The page identifies SAQA ID **96863**.
+- **Office Management & Technology** — its current department page corroborates the 25-point minimum, English HL Level 3 or FAL Level 4 and five additional subjects excluding LO. This is a supporting source for the existing CAO 2027 route, not evidence that the undated page itself is a 2027 publication.
+
+The HRM and Marketing records are intentionally stored without `sourceYear`, with the exact live MUT department page as their primary link and a visible note that the intake year is unspecified. They increase the MUT catalogue from 19 dated 2027 CAO routes to **21 total MUT references (19 2027 routes + 2 undated current-page leads)**, but they do not increase the 2027 prospectus-route count.
+
+The current Management Sciences index uses **Public Administration** and code `MN-M-PA3`, while its department page labels the programme **Diploma in Public Management** and publishes a separate route description. That naming discrepancy is not resolved in the source set, so Bokamoso has not added a third undated lead or inferred that the two labels are interchangeable.
+
+Official current-page sources (checked 17 December 2026; intake year not stated):
+- Human Resource Management department: https://www.mut.ac.za/faculty-of-management-sciences/department-of-human-resource-management/
+- Marketing department: https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
+- Office Technology department: https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
+- Management Sciences programme index (programme names and CAO codes): https://www.mut.ac.za/prospective-students/study-at-mut/study-management-sciences/
+- Public Administration and Economics department (programme-name conflict): https://www.mut.ac.za/faculty-of-management-sciences/department-of-public-administration-and-economics/
 
 ## Calculator decision
 
