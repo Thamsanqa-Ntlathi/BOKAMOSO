@@ -2077,10 +2077,15 @@ try {
   assert.ok(mutCurrentPageLeads.every((course) =>
     !course.sourceYear &&
     course.programmeSourceUrl?.startsWith('https://www.mut.ac.za/faculty-of-management-sciences/') &&
-    Boolean(course.programmeCode) &&
     Boolean(course.saqaId) &&
     Boolean(course.admissionReview?.includes('does not identify an intake year')),
   ), 'Current MUT webpage leads must be clearly separated from verified 2027 CAO routes')
+  assert.ok(
+    ['mut-diploma-human-resource-management-current-page', 'mut-diploma-marketing-current-page'].every((id) =>
+      Boolean(COURSES.find((course) => course.id === id)?.programmeCode)),
+    'MUT HRM and Marketing leads should keep their visible programme codes from the official faculty index')
+  assert.equal(COURSES.find((course) => course.id === 'mut-diploma-public-management-current-page')?.programmeCode, undefined,
+    'MUT Public Management must not inherit the Public Administration code while the naming discrepancy remains unresolved')
   assert.deepEqual(
     Object.fromEntries(mut2027Courses.filter((course) => course.minAps > 0).map((course) => [course.programmeCode, course.minAps])),
     {
