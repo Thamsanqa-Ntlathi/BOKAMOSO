@@ -461,10 +461,7 @@ export function computeAps(
         !MATHS_ANY.includes(m.subject) &&
         !chosen.includes(m),
       )
-      for (const m of otherSubjects) {
-        if (chosen.length >= 7) break
-        chosen.push(m)
-      }
+      for (const m of otherSubjects.slice(0, 3)) chosen.push(m)
       for (const m of chosen) {
         const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
         res.counted.push({ subject: m.subject, mark: m.mark, points: uwcScale(m.mark, kind) })
