@@ -2602,7 +2602,7 @@ try {
       requirement.anyOf[0] === 'accounting' && requirement.min === 40) &&
     dutFis.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 40) &&
     dutFis.note?.includes('does not calculate the ranking score') &&
-    dutFis.note.includes('does not enforce the maximum-one-language condition'),
+    dutFis.note.includes('or enforce the maximum-one-language condition'),
     'DUT Financial Information Systems must preserve the six-best ranking, core subject levels and language-count limitation without fabricating a points score')
   const dutIt = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-information-technology')
   assert.ok(dutIt?.thresholdDescription?.includes('28 points on the Mathematics route') &&
