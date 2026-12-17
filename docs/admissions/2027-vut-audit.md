@@ -1,14 +1,41 @@
 # VUT 2027 programme requirements audit
 
-**Evidence checked:** 16 December 2026  
+**Evidence checked:** 17 December 2026  
 **Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
 **Implementation:** 46 programme research leads; institution APS remains pending.
 
 ## Why the APS calculator is disabled
 
-The official document's visible points table starts at 40–49% = 3 and ends at 90–99% = 8. No points are published for marks from 0–39%, and the table does not specify the 100% boundary. The brochure explicitly defines a maximum-six-subject calculation excluding Life Orientation for the Information Technology and Extended Information Technology rows, but does not state that this is the common subject-counting method for all other faculties.
+The initial 2027 Undergraduate Minimum Admission Requirements document has an incomplete score table: it shows 40–49% = 3 through 90–99% = 8, but does not give the lower bands or define the 100% boundary. A further official-source review on 17 December found newer, faculty-specific 2027 material that resolves part of this gap without establishing one formula for all VUT qualifications.
 
-Bokamoso therefore leaves VUT's institution method as pending. Its 46 source-linked programme records are shown as research leads and use the existing fail-closed matching path. A learner cannot receive a VUT APS total, shortfall, or eligibility outcome from these entries.
+### New 2027 Faculty of Management Sciences evidence
+
+The official *Faculty of Management Sciences Prospectus*, 17th edition (2027), states that the university calculates the faculty's APS using Table 1 and excludes Life Orientation from all points and bonus calculations. Its NSC score table is complete:
+
+| NSC percentage | NSC score |
+|---|---:|
+| 90–100% | 8 |
+| 80–89% | 7 |
+| 70–79% | 6 |
+| 60–69% | 5 |
+| 50–59% | 4 |
+| 40–49% | 3 |
+| 30–39% | 2 |
+| 0–29% | 1 |
+
+It also defines additional category bonuses: Mathematics earns 3 points at 80% or higher, 2 at 70–79%, and 1 at 60–69%; Language and Other each earn 2 at 80% or higher and 1 at 70–79%. Scores below these bonus thresholds earn no bonus. The top 90–100% band explicitly includes 100%.
+
+The same prospectus lists qualification-specific APS thresholds and bonus subjects. For example, Cost and Management Accounting uses a 20-point threshold for Mathematics/Technical Mathematics or 22 for Mathematical Literacy and lists Accounting and Mathematics as bonus subjects. Internal Auditing and Financial Information Systems publish different threshold variants. Human Resource Management and Logistics specify additional subject-count/minimum requirements. This is stronger evidence than the earlier summary table, but it is faculty-specific and does not state a universal rule for selecting or summing the APS subjects across all VUT qualifications.
+
+### New 2027 Faculty of Applied & Computer Sciences evidence
+
+The official 17th-edition 2027 Applied & Computer Sciences prospectus gives a maximum-six-subject calculation excluding Life Orientation for the Diploma in Information Technology and Extended Information Technology route. It does not state that this subject-count rule applies to every programme in that faculty. Other routes use their own descriptions: Non-Destructive Testing gives a 19-point total excluding LO; Biotechnology gives a 23-point total, says to count any subjects except LO, and identifies separate bonus points for pure Mathematics and Physical Sciences above Level 4; Medical Laboratory Science publishes a 27-point total excluding LO. These route-level differences make it unsafe to generalise the IT six-subject rule to all FACS programmes.
+
+### Current decision
+
+The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus bands for that faculty, but not its full aggregation/subject-selection rule; the FACS source confirms a six-subject cap for IT routes only and distinct rules for other programmes. The wider institution's programme and faculty variations still need reconciliation with the Engineering and Technology and Human Sciences source sets.
+
+Bokamoso therefore keeps all 46 VUT programme records as review-only research leads. A learner cannot receive a VUT APS total, shortfall, or eligibility outcome from these entries. No university-wide scoring method has been inferred from the FMS table or the IT-only six-subject rule.
 
 ## Programme coverage
 
@@ -49,4 +76,8 @@ The current VUT how-to-apply page reports that 2027 applications are closed. The
 ## Sources
 
 - [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf)
+- [VUT 2027 Faculty of Management Sciences Prospectus (17th edition; Senate-approved 6 November 2026)](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf)
+- [VUT 2027 Faculty of Applied & Computer Sciences Prospectus (17th edition)](https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf)
+- [VUT Management Sciences programme requirements](https://vut.ac.za/management-sciences-programmes-vaal-university-of-technology/)
+- [VUT Applied & Computer Sciences programme requirements](https://vut.ac.za/applied-and-computer-sciences-programme/)
 - [VUT how to apply and current application status](https://vut.ac.za/how-to-apply/)
