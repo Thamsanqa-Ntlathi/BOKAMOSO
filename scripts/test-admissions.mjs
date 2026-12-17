@@ -2080,6 +2080,9 @@ try {
     Boolean(course.saqaId) &&
     Boolean(course.admissionReview?.includes('does not identify an intake year')),
   ), 'Current MUT webpage leads must be clearly separated from verified 2027 CAO routes')
+  assert.ok(mutCurrentPageLeads.every((course) =>
+    course.programmeSourceLabel === 'Current MUT departmental page — intake year not stated',
+  ), 'MUT current-page source links must explicitly disclose that the page does not identify an intake year')
   assert.ok(
     ['mut-diploma-human-resource-management-current-page', 'mut-diploma-marketing-current-page'].every((id) =>
       Boolean(COURSES.find((course) => course.id === id)?.programmeCode)),
