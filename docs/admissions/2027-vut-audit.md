@@ -51,7 +51,7 @@ These distinctions mean the remaining problem is not simply missing score bands.
 
 ### Current decision
 
-The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus columns, and identifies six academic examination components plus LO in the generic statutory NSC entry list, but does not state whether that list is also the APS subject-selection rule or how qualification-specific bonus rules are aggregated. The FACS source confirms a six-subject cap for IT routes only; NDT, Biotechnology and Medical Laboratory Science have distinct totals, and the MLS table's separate LO 'Max 3' row must not be added to its 27-point total marked excluding LO. The wider institution's programme and faculty variations still need reconciliation with the Engineering and Technology and Human Sciences source sets. The official Human Sciences landing page currently links a 2025 prospectus rather than a 2027 edition, so those older faculty rules cannot close the 2027 gap.
+The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus columns, and identifies six academic examination components plus LO in the generic statutory NSC entry list, but does not state whether that list is also the APS subject-selection rule or how qualification-specific bonus rules are aggregated. The FACS source confirms a six-subject cap for IT routes only; NDT, Biotechnology and Medical Laboratory Science have distinct totals, and the MLS table's separate LO 'Max 3' row must not be added to its 27-point total marked excluding LO. The 2027 Undergraduate Minimum Admission Requirements brochure supplies programme-level Human Sciences and Engineering & Technology thresholds, but it does not define a universal subject-selection rule or fully reconcile those faculties with the separate FMS/FACS scoring exceptions. The separate Human Sciences prospectus landing page currently links a 2025 edition, not a 2027 faculty prospectus; the 2027 general brochure is therefore the current route-level source, not a complete faculty scoring specification.
 
 Bokamoso therefore keeps all 46 VUT programme records as review-only research leads. A learner cannot receive a VUT APS total, shortfall, or eligibility outcome from these entries. No university-wide scoring method has been inferred from the FMS table or the IT-only six-subject rule.
 
@@ -84,6 +84,31 @@ The Engineering and Technology group has nine mainstream three-year diplomas and
 The 2027 minimum-requirements PDF cover lists **30 September** as the general academic closing date and **31 October** for residences. The live VUT **How to apply** page gives a more detailed application notice: national first-year applications opened on 21 May 2026 and the general national closing date was **30 October 2026**; international applicants had a **30 September 2026** closing date. It separately lists **31 July 2026** early closures for several programmes, including Education, Safety Management, Labour Law, Information Technology, Logistics, Agricultural Management, Policing, Legal Assistance and Human Resources. The same live page labels 2027 online applications **“Now Closed.”**
 
 These official sources do not support one undifferentiated deadline for every applicant and programme. The PDF and live page publish different general academic dates, while the live page names earlier programme-specific closures. Bokamoso therefore does not infer a per-course deadline from the PDF cover or treat an “Apply” link as evidence that applications remain open. The 2027 programme records remain a historical requirements snapshot; applicants should check the live VUT notice and application portal for any later reopening or exception.
+
+### Official 2027 Human Sciences and Engineering & Technology route evidence
+
+The official **2027 Undergraduate Minimum Admission Requirements** brochure is a current VUT-controlled source for the Human Sciences and Engineering & Technology programme routes. Its Human Sciences section (printed page 2) provides programme-level point minima and subject levels, even though the separate Human Sciences faculty landing page still links a 2025 prospectus rather than a 2027 faculty edition. Its Engineering & Technology section (printed page 2) gives mainstream and extended engineering minima. The general brochure does not, however, publish a cross-faculty subject-selection rule that resolves the outstanding institutional APS aggregation questions.
+
+**Human Sciences programme-level examples from the 2027 brochure:**
+- Fashion, Photography, Graphic Design and Fine Art: 21 points on Mathematics/Technical Mathematics or 22 on Mathematical Literacy; English Level 4; Mathematics/Technical Mathematics 30% or Mathematical Literacy 40%; portfolio and practical interview.
+- Food Service Management: 20/21 points by Mathematics route; English Level 4; one listed Hospitality/Hotel/Tourism/Catering/Accounting/Business Studies/Consumer Studies subject Level 4; Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4.
+- Tourism Management: 20/21 points; English Level 4; Mathematics/Technical Mathematics or Mathematical Literacy Level 4; one of Tourism, Geography, Business Studies or History Level 4.
+- Public Relations Management: 20/21 points; English Level 4; Mathematics/Technical Mathematics or Mathematical Literacy Level 3; another language Level 4.
+- Ecotourism Management: 20/21 points; English and Biology/Life Sciences Level 4; Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4.
+- Legal Assistance and Labour Law: 23/24 points; English Level 5; another language Level 3; Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4.
+- Safety Management: 21/22 points; English Level 4; Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4.
+- Policing: 20/21 points; English Level 4; another language Level 3; Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4.
+- BEd Senior Phase and FET Teaching: 22/24 points; Language of Teaching and Learning Level 4; Mathematics/Technical Mathematics Level 4 or Mathematical Literacy Level 6; Physical/Technical Sciences Level 3; Bachelor endorsement.
+- Bachelor of Communication Studies: 20/21 points; English Level 5; Additional Language Level 4; Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4; Bachelor endorsement.
+
+The 2027 brochure's Engineering & Technology section publishes:
+- Nine mainstream three-year engineering diploma streams at 24 points, with Mathematics, Physical Sciences and English all at Level 4.
+- Nine separate four-year extended engineering diploma streams at 22 points, with the same subjects at Level 3.
+- Diploma in Operations Management at 23 points, with Mathematics Level 4, Physical Sciences Level 3 and English Level 4.
+
+These are programme-specific minima, not proof that VUT uses a single, fully specified APS basket for every faculty. The separate Management Sciences and Applied & Computer Sciences prospectuses still contain distinct rules and exceptions. Bokamoso keeps the current 46 VUT programme records source-linked and review-only until the institution's counted-subject and bonus-aggregation rules are sufficiently clear.
+
+Source: [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf), Human Sciences and Engineering & Technology sections, printed page 2.
 
 ## Current live-faculty-page cross-check — 17 December 2026
 
