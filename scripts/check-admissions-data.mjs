@@ -46,11 +46,11 @@ const tvetEntries = [...tvetText.matchAll(/name: "([^"]+)", province: "([^"]+)"/
 const tvetNames = tvetEntries.map(([, name]) => name)
 const tvetDuplicates = tvetNames.filter((name, index, all) => all.indexOf(name) !== index)
 const validProvinces = new Set(['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'North West', 'Northern Cape', 'Western Cape'])
-assert(tvetEntries.length === 50, \`expected 50 public TVET college records; found \${tvetEntries.length}\`)
-assert(tvetDuplicates.length === 0, \`duplicate TVET college names: \${tvetDuplicates.join(', ')}\`)
+assert(tvetEntries.length === 50, 'expected 50 public TVET college records; found ' + tvetEntries.length)
+assert(tvetDuplicates.length === 0, 'duplicate TVET college names: ' + tvetDuplicates.join(', '))
 for (const [, name, province] of tvetEntries) {
   assert(Boolean(name.trim()), 'TVET college name must not be blank')
-  assert(validProvinces.has(province), \`TVET college "\${name}" has an invalid province: \${province}\`)
+  assert(validProvinces.has(province), 'TVET college "' + name + '" has an invalid province: ' + province)
 }
 
 const courseCounts = new Map()
@@ -112,7 +112,7 @@ assert(generatedVutEngineeringRoutes === 18, 'expected 18 generated VUT mainstre
 courseCounts.set('vut', (courseCounts.get('vut') ?? 0) + generatedVutEngineeringRoutes)
 const totalProgrammeCount = courseBlocks.length + generatedUnivenRouteCount + generatedVutEngineeringRoutes
 const advertisedProgrammeCount = Number(readmeText.match(/\*\*(\d+) selected university programme records\*\*/)?.[1])
-assert(advertisedProgrammeCount === totalProgrammeCount, \`README programme count must match the validated catalogue (\${totalProgrammeCount}); found \${advertisedProgrammeCount || 'no count'}\`)
+assert(advertisedProgrammeCount === totalProgrammeCount, 'README programme count must match the validated catalogue (' + totalProgrammeCount + '); found ' + (advertisedProgrammeCount || 'no count'))
 const sharedVutRequirements = coursesText.match(/const VUT_2027_REQUIREMENTS = '(https?:[^']+)'/)?.[1]
 const sharedVutFms = coursesText.match(/const VUT_FMS_2027 = '(https?:[^']+)'/)?.[1]
 assert(sharedVutRequirements === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf', 'VUT shared undergraduate source must point to the official 2027 leaflet')
