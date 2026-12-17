@@ -156,7 +156,7 @@ const DUT_CAO_SOURCE_URL = 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027
 const DUT_CAO_CHANGES_URL = 'https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf'
 const DUT_CAO_CLOSING_CHANGES_URL = 'https://www.cao.ac.za/download/Closing%20Date%20Changes%20-%2027.10.2026.pdf'
 const DUT_CAO_REVIEW =
-  'This 2027 programme route is transcribed from the official CAO Handbook. DUT’s institution-wide APS conversion and cross-faculty subject-counting method remain unverified, so this is a programme reference only and must remain review-only. Where the handbook states “not more than one language” among the additional subjects, that restriction is retained in the note because the current subject matcher cannot enforce a maximum-language count. Verify programme availability and any late-application status directly with DUT/CAO.'
+  'This 2027 programme route is transcribed from the official CAO Handbook. DUT’s general 2027 NSC APS is now verified: the top six eligible subjects excluding Life Orientation, scored on a 1–7 rating-code scale. This route also has programme-specific subject conditions; where the handbook states “not more than one language” among additional subjects, that restriction is retained as a note because the current matcher cannot enforce a maximum-language count. Meeting a published minimum does not guarantee selection; confirm programme availability with DUT/CAO.'
 const DUT_CAO_OTHER_SUBJECTS = [
   'afrikaans-hl', 'afrikaans-fal',
   'isizulu-hl', 'isizulu-fal',
@@ -208,14 +208,15 @@ const dutCaoAccountingMathsAlternatives = {
   minimumBySubject: { maths: 40, 'maths-lit': 60, accounting: 50 },
 }
 
+const DUT_STUDY_OPPORTUNITIES_2027_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf'
 const DUT_FAS_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf'
 const DUT_EBE_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf'
-const DUT_FAS_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Applied Sciences notice is a programme-specific CAO snapshot, not a reusable DUT calculator. The notice set 31 October 2026 as the initial closing date for this programme; that date has passed as at 17 December 2026. All entries remain unscored research leads.'
-const DUT_EBE_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Engineering and the Built Environment notice publishes NSC subject-level requirements and states NSC degree entry, but no numeric APS total. Its programme-specific notice lists 31 December 2026 as the closing date. Treat this as a dated CAO notice, verify availability with DUT/CAO, and do not interpret the subject levels as a calculated APS.'
+const DUT_FAS_REVIEW = 'This is a programme-specific DUT Applied Sciences notice for 2027. Bokamoso now calculates the general DUT NSC APS from the official Study Opportunities 2027 table: 1–7 rating codes, top six subjects excluding Life Orientation. Programme subject requirements and the dated application notice remain separate from that score. Its initial 31 October 2026 deadline has passed; verify any current availability directly with DUT/CAO. Meeting minimum requirements does not guarantee a place.'
+const DUT_EBE_REVIEW = 'This is a programme-specific DUT Engineering and the Built Environment notice for 2027. Bokamoso now calculates the general DUT NSC APS from the official Study Opportunities 2027 table: 1–7 rating codes, top six subjects excluding Life Orientation. This flyer lists NSC degree-entry and subject-level conditions but no numeric programme APS floor. Its programme-specific notice gives 31 December 2026 as the closing date; confirm any current availability with DUT/CAO. Meeting minimum requirements does not guarantee a place.'
 const DUT_OTHER_SUBJECTS = TUT_OTHER_SUBJECTS
 const DUT_CURRENT_PAGE_SOURCE_LABEL = 'Current DUT departmental page — intake year not stated'
 const DUT_CURRENT_PAGE_REVIEW =
-  'This is a current official DUT departmental webpage, but it does not identify the intake year. Bokamoso records it as undated page evidence rather than a confirmed 2027 requirement. DUT’s institution-wide APS method remains pending, so the route is not scored and does not produce an eligibility decision.'
+  'This official DUT departmental webpage does not identify the intake year and the route is not confirmed in the Study Opportunities 2027 programme list. Bokamoso keeps it as undated page evidence, not as a confirmed 2027 offering. The general 2027 DUT NSC score is available, but the qualification’s older route-specific scoring or current availability is not verified; this record is therefore not scored and cannot produce an eligibility decision.'
 const DUT_CURRENT_PAGE_OTHER_SUBJECTS = [
   ...DUT_CAO_OTHER_SUBJECTS,
   'physical-sciences', 'tech-sciences', 'life-sciences',
@@ -259,8 +260,9 @@ const spuMathsLevel = (mathsLevel: number, mathsLitLevel: number, label: string)
 
 export const COURSES: Course[] = [
   // ─── DUT 2027 (official faculty-specific CAO notices) ──────────────────────
-  // DUT remains institution-wide APS pending. These routes are source-linked
-  // research leads and must stay review-only until the scoring rules are verified.
+  // DUT 2027 route entries use the verified general 1–7, top-six NSC APS.
+  // Keep numeric course floors separate from subject requirements and review
+  // exceptions where the prospectus does not publish a fixed APS threshold.
   {
     id: 'dut-basc-biotechnology',
     uni: 'dut',
@@ -271,11 +273,12 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-10-31',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_FAS_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), lifeScienceOnly(50), dutOtherSubjects(50, 1)],
     careers: ['Biotechnology laboratory technologist', 'Bioprocess technician', 'Quality control analyst'],
-    note: 'The faculty notice publishes 28 points, English, Mathematics, Physical Sciences and Life Sciences at Level 4, plus one additional 20-credit subject at Level 4. The programme remains unscored because DUT’s general APS method is pending.',
+    note: 'The faculty notice publishes 28 points, English, Mathematics, Physical Sciences and Life Sciences at Level 4, plus one additional 20-credit subject at Level 4. The programme can now display DUT’s general 2027 NSC APS; final selection and any route-specific conditions remain subject to DUT.',
   },
   {
     id: 'dut-basc-food-science',
@@ -287,6 +290,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
     admissionReview: 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. The 2027 faculty notice publishes 28 points and the English, Mathematics and Physical Sciences Level 4 requirements, but the Life Sciences line does not show a separate level in the notice. Bokamoso does not infer that missing threshold. The official CAO closing-date change dated 27 October 2026 extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. This is an unscored research lead.',
     nscEndorsement: 'bachelor',
@@ -305,6 +309,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-10-31',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_FAS_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), dutOtherSubjects(50, 2)],
@@ -321,8 +326,9 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
-    admissionReview: 'The 9 November 2026 CAO entry-change notice is the latest source for this qualification: it confirms the 28-point NSC Degree route and reduces the additional 20-credit subjects at Level 4 from three to two. The CAO closing-date change dated 27 October 2026 separately extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s institution-wide APS calculation remains unverified, and the Sport Science subject option is not separately selectable in Bokamoso, so this route stays a research lead.',
+    admissionReview: 'The 9 November 2026 CAO entry-change notice is the latest source for this qualification: it confirms the 28-point NSC Degree route and reduces the additional 20-credit subjects at Level 4 from three to two. The CAO closing-date change dated 27 October 2026 separately extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s general 2027 NSC APS is verified; the Sport Science subject option is not separately selectable in Bokamoso, so this course-specific requirement remains under review.',
     nscEndorsement: 'bachelor',
     requirements: [
       eng(50),
@@ -344,8 +350,9 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
-    admissionReview: 'The programme requirements are transcribed from the official 2027 DUT Applied Sciences notice. The CAO closing-date change dated 27 October 2026 extended Textile Science from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s institution-wide APS method remains pending, so this is an unscored research lead.',
+    admissionReview: 'The programme requirements are transcribed from the official 2027 DUT Applied Sciences notice. The CAO closing-date change dated 27 October 2026 extended Textile Science from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s general 2027 NSC APS is available; verify that the programme-specific subject conditions and application status remain current before applying.',
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), dutOtherSubjects(50, 2)],
     careers: ['Textile technologist', 'Materials testing technician', 'Textile quality analyst'],
@@ -362,6 +369,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-10-31',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_FAS_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [eng(50), pureMaths(50), physicalScience(50), dutOtherSubjects(40, 2)],
@@ -379,6 +387,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-10-31',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_FAS_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -401,6 +410,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -419,6 +429,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -437,6 +448,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -455,6 +467,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -473,6 +486,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -491,6 +505,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -509,6 +524,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -527,6 +543,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-12-31',
     programmeSourceUrl: DUT_EBE_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_EBE_REVIEW,
     pathway: true,
     nscEndorsement: 'bachelor',
@@ -548,6 +565,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-09-30',
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -576,6 +594,7 @@ export const COURSES: Course[] = [
     sourceYear: 2027,
     applicationDeadline: '2026-09-30',
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -604,6 +623,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -632,6 +652,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['Pietermaritzburg'],
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -660,6 +681,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -687,7 +709,8 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
-    admissionReview: 'The 9 November 2026 CAO entry-change notice supersedes the older handbook subject wording for the 2027 NSC route. It accepts Technical Mathematics at Level 5 instead of Mathematics and Technical Sciences at Level 5 instead of Physical Sciences; it does not accept Mathematical Literacy instead of Mathematics. The institution-wide DUT APS method remains pending; this is a programme research lead only.',
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
+    admissionReview: 'The 9 November 2026 CAO entry-change notice supersedes the older handbook subject wording for the 2027 NSC route. It accepts Technical Mathematics at Level 5 instead of Mathematics and Technical Sciences at Level 5 instead of Physical Sciences; it does not accept Mathematical Literacy instead of Mathematics. DUT’s general 2027 NSC APS is available; the updated programme subject conditions remain separate from the score and do not guarantee selection.',
     nscEndorsement: 'diploma',
     requirements: [
       { anyOf: ENGLISH, min: 50, label: 'English Home Language or First Additional Language Level 4' },
@@ -725,6 +748,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -752,6 +776,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['Indumiso Campus'],
     programmeSourceUrl: DUT_CAO_SOURCE_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: DUT_CAO_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
@@ -780,7 +805,7 @@ export const COURSES: Course[] = [
   // This later CAO change notice explicitly labels the former left-hand entry
   // rules "no longer valid". Keep its current NSC requirements and missing
   // score cells separate from older Handbook values. The institution-wide
-  // DUT points formula is still pending, so these are not scored.
+  // Remaining DUT entries are unscored only where no numeric programme threshold is published or the route uses a separate formula.
   {
     id: 'dut-bengtech-chemical-engineering',
     uni: 'dut',
@@ -793,7 +818,8 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
-    admissionReview: 'This programme requirement is taken from the CAO Entry Requirement Changes for 2027 Entry notice dated 9 November 2026. The university-wide DUT APS method remains unverified, so this is a source-linked research lead only.',
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
+    admissionReview: 'This programme requirement is taken from the CAO Entry Requirement Changes for 2027 Entry notice dated 9 November 2026. DUT’s general 2027 NSC APS is now verified; this updated 2027 programme route remains subject to its published course-specific admission conditions and selection availability.',
     nscEndorsement: 'bachelor',
     requirements: [
       eng(50),
@@ -832,6 +858,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['Indumiso Campus'],
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: 'This programme requirement is taken from the CAO Entry Requirement Changes for 2027 Entry notice dated 9 November 2026. The university-wide DUT APS method remains unverified, so this is a source-linked research lead only.',
     nscEndorsement: 'diploma',
     requirements: [
@@ -865,6 +892,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['ML Sultan/Steve Biko Campus'],
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: 'This programme requirement is taken from the CAO Entry Requirement Changes for 2027 Entry notice dated 9 November 2026. The university-wide DUT APS method remains unverified, so this is a source-linked research lead only.',
     nscEndorsement: 'diploma',
     requirements: [
@@ -898,6 +926,7 @@ export const COURSES: Course[] = [
     applicationDeadline: '2026-09-30',
     campuses: ['Pietermaritzburg'],
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
+    supportingSources: [{ label: 'DUT Study Opportunities 2027 — NSC points table (top six, excluding Life Orientation)', url: DUT_STUDY_OPPORTUNITIES_2027_URL }],
     admissionReview: 'This programme requirement is taken from the CAO Entry Requirement Changes for 2027 Entry notice dated 9 November 2026. The university-wide DUT APS method remains unverified, so this is a source-linked research lead only.',
     nscEndorsement: 'diploma',
     requirements: [
