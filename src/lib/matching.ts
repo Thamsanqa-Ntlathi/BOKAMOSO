@@ -252,11 +252,13 @@ export function evaluateCourse(
   // UNISA publishes a six-recognised-subject score. Its programme subject
   // prerequisites are separate entry conditions and must not displace a
   // higher-scoring subject from the institution-wide APS total.
-  const apsSubjectGroups = uni.method === 'unisa'
-    ? []
-    : course.requirements
-      .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
-      .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
+  const apsSubjectGroups = course.apsSubjectGroups ?? (
+    uni.method === 'unisa' || uni.id === 'dut'
+      ? []
+      : course.requirements
+        .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
+        .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
+  )
   const result = uni.method === 'cput'
     ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1')
     : aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
@@ -486,6 +488,18 @@ export function evaluateCourse(
   const upSubjectSelectionUncertain = uni.id === 'up' &&
     result.reviewNotes?.some((note) => note.includes('does not explicitly confirm a highest-six selection rule'))
   if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain || ukznTopBandUncertain || upSubjectSelectionUncertain) status = 'review'
+
+  // A missing numeric programme floor must never become a zero-point offer. Keep
+  // the institutional score visible, but label the course as review-only until
+  // the institution publishes an actual points threshold or selection cut-off.
+  const hasPublishedApsFloor = course.minAps > 0 ||
+    Object.values(course.minApsBySubject ?? {}).some((minimum) => minimum > 0)
+  if (!hasPublishedApsFloor && course.thresholdDescription) {
+    status = 'review'
+    if (!gaps.some((gap) => gap.includes('no numeric APS threshold is published'))) {
+      gaps.push('No numeric APS threshold is published for this programme. The institutional score is shown for context only; confirm the programme ranking and cut-off with the institution.')
+    }
+  }
 
   return { course, aps: result, status, gaps, apsShort, requiredAps }
 }
