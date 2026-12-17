@@ -2065,10 +2065,10 @@ try {
   )
   assert.equal(mut2027Courses.length, 19,
     'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
-  assert.equal(mutCurrentPageLeads.length, 2,
-    'MUT should separately expose two current departmental webpage leads whose intake year is not stated')
-  assert.equal(mutCourses.length, 21,
-    'MUT should keep 19 dated 2027 CAO routes and two undated current-page leads as separate records')
+  assert.equal(mutCurrentPageLeads.length, 3,
+    'MUT should separately expose three current departmental webpage leads whose intake year is not stated')
+  assert.equal(mutCourses.length, 22,
+    'MUT should keep 19 dated 2027 CAO routes and three undated current-page leads as separate records')
   assert.ok(mut2027Courses.every((course) =>
     course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
     Boolean(course.programmeCode) &&
@@ -2130,6 +2130,14 @@ try {
   'MUT Human Resource current-page lead should retain its 25-point minimum, SAQA identifier and English thresholds')
   assert.ok(mutHrm?.note?.includes('does not state whether Life Orientation is included'),
     'MUT Human Resource record must disclose the unresolved Life Orientation handling instead of inferring it')
+  const mutPublicManagement = COURSES.find((course) => course.id === 'mut-diploma-public-management-current-page')
+  assert.ok(mutPublicManagement?.minAps === 25 &&
+    mutPublicManagement.saqaId === '72290' &&
+    mutPublicManagement.programmeCode === undefined &&
+    mutPublicManagement.note?.includes('does not assume that code maps to the department page title') &&
+    mutPublicManagement.requirements.some((requirement) =>
+      requirement.anyOf.includes('english-hl') && requirement.minimumBySubject?.['english-fal'] === 40),
+  'MUT Public Management must retain its current-page minimum and SAQA ID without assuming the conflicting Public Administration code')
   assert.ok(COURSES.find((course) => course.id === 'mut-diploma-agriculture-animal-production')?.requirements.some((requirement) =>
     requirement.minimumBySubject?.['maths-lit'] === 50,
   ), 'MUT Agriculture must preserve the higher Mathematical Literacy Level 4 threshold separately from Mathematics/Technical Mathematics Level 3')
