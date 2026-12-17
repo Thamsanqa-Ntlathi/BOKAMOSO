@@ -181,7 +181,7 @@ Programme rules remain separate from this general score:
 - **Internal Auditing and Taxation** use English plus the next five best results for ranking. The mainstream and ECP routes are distinct records with English reserved in their six-subject score basket. Alternative subject combinations, the one-language restriction and interview caution remain programme-level conditions.
 - **Surveying, Financial Information Systems and Information Technology** have undated current departmental pages. Their partial/weighted scoring details are not assumed to define the 2027 general method; the three entries remain review-only and unscored.
 
-The DUT catalogue contains 31 records: 28 dated 2027 programme routes and three undated current-page references. This verification enables the general institutional NSC calculation, not every route-specific selection score or live availability decision.
+The DUT catalogue contains 35 records: 32 dated 2027 programme routes and three undated current-page references. This verification enables the general institutional NSC calculation, not every route-specific selection score or live availability decision.
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — rechecked against the current official general admissions and application pages on 16 December 2026; important calculator inputs remain unspecified.**
