@@ -52,7 +52,8 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
         : aps.counted.length
 
   if (completedCount < expected) {
-    gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} required academic subjects are entered.`)
+    const subjectLabel = uni.method === 'tut' ? 'NSC subjects' : 'required academic subjects'
+    gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} ${subjectLabel} are entered.`)
   }
   if (uni.method === 'nwu') {
     const languageSubjects = aps.counted
