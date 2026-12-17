@@ -86,6 +86,10 @@ try {
   const completionWarning = getApsCompletionWarning(incompleteWitsMatches)
   assert.match(completionWarning ?? '', /3 of 7 required academic subjects are entered/,
     'The university summary must expose a partial Wits score instead of presenting it like a completed seven-subject APS')
+  assert.ok(incompleteWitsMatches
+    .filter((match) => match.course.scoreType !== 'not-calculated')
+    .every((match) => match.status === 'review'),
+  'A partial Wits APS must remain review-only rather than being shown as a confirmed miss or qualification')
 
   const witsBcomMatch = evaluateCourse(witsCourses.find((course) => course.id === 'wits-bcom'), wits, perfectWitsProfile)
   assert.equal(witsBcomMatch.aps.total, 56, 'Wits BCom should calculate the seven-subject score with English and Mathematics bonuses')
