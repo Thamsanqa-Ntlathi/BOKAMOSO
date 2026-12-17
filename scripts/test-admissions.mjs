@@ -2338,6 +2338,23 @@ try {
       requirement.label === 'One other subject' && requirement.min === 50),
     `VUT FMS route ${id} must preserve the separate Level 4 other-subject requirement`)
   }
+  const vutAnalytical = COURSES.find((course) => course.id === 'vut-dip-analytical-chemistry')
+  const vutBiotech = COURSES.find((course) => course.id === 'vut-dip-biotechnology')
+  const vutNdt = COURSES.find((course) => course.id === 'vut-dip-non-destructive-testing')
+  assert.ok(vutAnalytical?.note.includes('Engineering Mathematics at 60%') &&
+    vutAnalytical.note.includes('one point each for Pure Mathematics Level 5 and Physical Sciences Level 5') &&
+    vutAnalytical.note.includes('not assessed by this learner-profile route'),
+    'VUT Analytical Chemistry must preserve N4 alternatives, published 2027 bonus details and the separate NSC-profile limitation')
+  assert.ok(vutBiotech?.note.includes('Engineering Mathematics at 60%') &&
+    vutBiotech.note.includes('Engineering Science at 60%') &&
+    vutBiotech.note.includes('higher than Level 4') &&
+    vutBiotech.note.includes('not calculated here'),
+    'VUT Biotechnology must preserve N4 alternatives and its limited higher-than-Level-4 bonus note without inventing a bonus total')
+  assert.ok(vutNdt?.note.includes('NC(V) Level 4') &&
+    vutNdt.note.includes('Higher Certificate in Physical Sciences at NQF Level 5') &&
+    vutNdt.note.includes('3–5 years of relevant industrial experience') &&
+    vutNdt.note.includes('not evaluated from this NSC marks profile'),
+    'VUT NDT must disclose its alternative entry routes without treating them as an NSC APS match')
   const vutMls = COURSES.find((course) => course.id === 'vut-bhsc-medical-laboratory-science')
   assert.ok(vutMls?.note.includes("Life Orientation row marked 'Max 3'") &&
     vutMls.note.includes('does not add those points to the published 27 total'),
