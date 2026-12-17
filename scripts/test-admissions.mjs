@@ -2414,8 +2414,8 @@ try {
     'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
   assert.ok(dut.methodNote.includes('Tourism Management') && dut.methodNote.includes('Pulp and Paper'),
     'DUT directory note must point learners to the latest CAO amendments across affected programme routes')
-  assert.ok(dut.methodNote.includes('no late applications or walk-ins') && dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('Central Applications Clearing House (CACH)'),
-    'DUT directory note must not imply late 2027 applications are available and should point to the official CACH alternative')
+  assert.ok(dut.methodNote.includes('no late applications or walk-ins') && dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('31 October') && dut.methodNote.includes('31 December 2026') && dut.methodNote.includes('Central Applications Clearing House (CACH)'),
+    'DUT directory note must distinguish the general close from later programme-specific extensions, reject late applications after each applicable deadline and point to CACH')
   assert.equal(dutCourses.length, 27,
     'DUT should expose its 15 original faculty-flyer leads, eight CAO Handbook routes and four additional CAO amendment routes')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
