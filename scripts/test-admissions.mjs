@@ -2477,12 +2477,12 @@ try {
     'DUT must exclude Life Orientation even if its mark is the highest')
   assert.ok(dutScore.excluded.some((item) => item.subject === 'accounting'),
     'DUT must exclude eligible seventh subject when only the top six are counted')
-  assert.equal(dutCourses.length, 31,
-    'DUT should expose 28 dated 2027 programmes and three undated departmental-page references')
-  assert.equal(dutCourses.filter((course) => course.sourceYear === 2027).length, 28)
+  assert.equal(dutCourses.length, 35,
+    'DUT should expose 32 dated 2027 programmes and three undated departmental-page references')
+  assert.equal(dutCourses.filter((course) => course.sourceYear === 2027).length, 32)
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
     'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should remain the only 28-point DUT routes')
-  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 25,
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 29,
     'DUT routes without a numeric course threshold must preserve a descriptive route label rather than invent a minimum')
   const dutNoFloor = dutCourses.find((course) =>
     course.sourceYear === 2027 && course.minAps === 0 && course.thresholdDescription && course.scoreType !== 'not-calculated',
@@ -2531,6 +2531,44 @@ try {
     dutIt.thresholdDescription.includes('maximum of six subjects excluding Life Orientation') &&
     dutIt.scoreType === 'not-calculated',
     'DUT Information Technology must retain its programme-specific 28/30 published thresholds and six-subject cap without calculating an unverified total')
+  const dutInternalAudit = dutCourses.find((course) => course.id === 'dut-diploma-internal-auditing')
+  const dutInternalAuditEcp = dutCourses.find((course) => course.id === 'dut-diploma-internal-auditing-ecp')
+  const dutTaxation = dutCourses.find((course) => course.id === 'dut-diploma-taxation')
+  const dutTaxationEcp = dutCourses.find((course) => course.id === 'dut-diploma-taxation-ecp')
+  assert.ok([dutInternalAudit, dutInternalAuditEcp, dutTaxation, dutTaxationEcp].every((course) =>
+    course?.sourceYear === 2027 &&
+    course.programmeSourceUrl === 'https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf' &&
+    course.apsSubjectGroups?.some((group) => group.includes('english-hl') && group.includes('english-fal')) &&
+    course.minAps === 0 &&
+    course.thresholdDescription?.includes('English plus the next five best results') &&
+    course.admissionReview,
+  ), 'DUT Auditing and Taxation mainstream/ECP routes must preserve the official English-plus-five ranking basket without inventing a fixed points threshold')
+  assert.deepEqual(
+    [dutInternalAudit?.programmeCode, dutInternalAuditEcp?.programmeCode, dutTaxation?.programmeCode, dutTaxationEcp?.programmeCode],
+    ['DU-D-DIA', 'DU-D-DI4', 'DU-D-DTA', 'DU-D-DT6'],
+    'DUT Auditing and Taxation routes must retain all four official CAO codes as separate discovery records'
+  )
+  assert.ok(dutInternalAudit?.note?.includes('Mathematics Level 4') &&
+    dutInternalAudit.note.includes('not more than one language') &&
+    dutInternalAudit.note.includes('may include an interview') &&
+    dutTaxation?.note?.includes('Mathematical Literacy Level 5') &&
+    dutTaxation.note.includes('Accounting Level 4') &&
+    dutTaxation.note.includes('excluding Life Orientation or more than one language'),
+    'DUT Auditing and Taxation notes must preserve their published subject alternatives and selection cautions')
+  const dutRankingProfile = profile([
+    ['english-fal', 50], ['sepedi-hl', 90], ['maths', 90], ['physical-sciences', 90],
+    ['life-sciences', 90], ['accounting', 90], ['geography', 90], ['life-orientation', 100],
+  ])
+  const dutAuditRanking = evaluateCourse(dutInternalAudit, dut, dutRankingProfile)
+  const dutTaxRanking = evaluateCourse(dutTaxation, dut, dutRankingProfile)
+  assert.equal(dutAuditRanking.aps.total, 39)
+  assert.equal(dutTaxRanking.aps.total, 39)
+  assert.ok(dutAuditRanking.aps.counted.some((item) => item.subject === 'english-fal') &&
+    dutTaxRanking.aps.counted.some((item) => item.subject === 'english-fal') &&
+    !dutAuditRanking.aps.counted.some((item) => item.subject === 'life-orientation'),
+    'DUT Auditing and Taxation ranking must reserve English and then use the next five best eligible subjects, excluding LO')
+  assert.equal(dutAuditRanking.status, 'review')
+  assert.equal(dutTaxRanking.status, 'review')
   const screenArts = dutCourses.find((course) => course.id === 'dut-bachelor-applied-arts-screen-arts')
   assert.ok(screenArts?.scoreType === 'not-calculated' &&
     screenArts.minAps === 0 &&
@@ -2646,7 +2684,7 @@ try {
     ['business-studies', 100], ['tourism', 100], ['it', 100],
     ['life-orientation', 100],
   ]))
-  assert.equal(dutLeads.length, 31, 'All 28 dated DUT routes and three undated departmental references must appear in the results workflow')
+  assert.equal(dutLeads.length, 35, 'All 32 dated DUT routes and three undated departmental references must appear in the results workflow')
   assert.ok(dutLeads.every((match) => match.status === 'review'),
     'DUT course cards remain in review where minimum admission, programme-specific baskets or final selection conditions still need institution confirmation')
   assert.ok(dutLeads.filter((match) => match.course.scoreType !== 'not-calculated').every((match) =>
@@ -2673,7 +2711,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 28 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
