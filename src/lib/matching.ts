@@ -465,7 +465,8 @@ export function evaluateCourse(
   // are entered; otherwise a low partial total would be shown as a definitive
   // rejection even though additional subjects could change the APS.
   const institutionalApsIncomplete = gaps.some((gap) => /^(?:APS|UFS AP) incomplete:/.test(gap))
-  if (institutionalApsIncomplete) status = 'review'
+  const tutScoreIncomplete = uni.method === 'tut' && result.counted.length < 6
+  if (institutionalApsIncomplete || tutScoreIncomplete) status = 'review'
 
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility. Most notes do not override a clear
