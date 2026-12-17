@@ -465,8 +465,13 @@ export function evaluateCourse(
   // are entered; otherwise a low partial total would be shown as a definitive
   // rejection even though additional subjects could change the APS.
   const institutionalApsIncomplete = gaps.some((gap) => /^(?:APS|UFS AP) incomplete:/.test(gap))
+  // WSU's second-language Category 1 requirement is an explicit admission
+  // condition, not simply a missing APS mark. Preserve the definite miss when
+  // two English levels have been entered without a different language.
+  const wsuSecondLanguageMissing = uni.method === 'wsu' &&
+    gaps.some((gap) => gap.includes('WSU Category 1 requires English plus one other language subject'))
   const tutScoreIncomplete = uni.method === 'tut' && result.counted.length < 6
-  if (institutionalApsIncomplete || tutScoreIncomplete) status = 'review'
+  if ((institutionalApsIncomplete && !wsuSecondLanguageMissing) || tutScoreIncomplete) status = 'review'
 
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility. Most notes do not override a clear
