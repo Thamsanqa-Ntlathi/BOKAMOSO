@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 
 const universitiesText = readFileSync('src/data/universities.ts', 'utf8')
 const coursesText = readFileSync('src/data/courses.ts', 'utf8')
+const tvetText = readFileSync('src/data/tvet.ts', 'utf8')
+const readmeText = readFileSync('README.md', 'utf8')
 
 function blocksById(source) {
   const starts = [...source.matchAll(/^\s*id: '([^']+)',/gm)]
@@ -34,8 +36,22 @@ const enabledMethodCount = universityBlocks.filter(({ body }) => !/method: 'pend
 const pendingMethodCount = universityBlocks.length - enabledMethodCount
 assert(enabledMethodCount === 18, `expected 18 verified university scoring methods; found ${enabledMethodCount}`)
 assert(pendingMethodCount === 8, `expected 8 deliberately pending university scoring methods; found ${pendingMethodCount}`)
+const advertisedApsCounts = readmeText.match(/\*\*(\d+) university admission-scoring methods\*\* are enabled; \*\*(\d+) remain pending/)
+assert(Number(advertisedApsCounts?.[1]) === enabledMethodCount, 'README enabled APS-method count must match the university directory')
+assert(Number(advertisedApsCounts?.[2]) === pendingMethodCount, 'README pending APS-method count must match the university directory')
 assert(universityIdsDuplicates.length === 0, `duplicate university IDs: ${universityIdsDuplicates.join(', ')}`)
 assert(courseIdsDuplicates.length === 0, `duplicate course IDs: ${courseIdsDuplicates.join(', ')}`)
+
+const tvetEntries = [...tvetText.matchAll(/name: "([^"]+)", province: "([^"]+)"/g)]
+const tvetNames = tvetEntries.map(([, name]) => name)
+const tvetDuplicates = tvetNames.filter((name, index, all) => all.indexOf(name) !== index)
+const validProvinces = new Set(['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'North West', 'Northern Cape', 'Western Cape'])
+assert(tvetEntries.length === 50, \`expected 50 public TVET college records; found \${tvetEntries.length}\`)
+assert(tvetDuplicates.length === 0, \`duplicate TVET college names: \${tvetDuplicates.join(', ')}\`)
+for (const [, name, province] of tvetEntries) {
+  assert(Boolean(name.trim()), 'TVET college name must not be blank')
+  assert(validProvinces.has(province), \`TVET college "\${name}" has an invalid province: \${province}\`)
+}
 
 const courseCounts = new Map()
 for (const course of courseBlocks) {
@@ -94,6 +110,9 @@ assert(sharedUfhSource === 'https://dev.ufh.ac.za/wp-content/uploads/2026/06/Stu
 const generatedVutEngineeringRoutes = (coursesText.match(/\['(?:chemical|civil|industrial|mechanical|metallurgical|electronic|power|process-control|computer-systems)',/g) ?? []).length
 assert(generatedVutEngineeringRoutes === 18, 'expected 18 generated VUT mainstream and extended Engineering records; found ' + generatedVutEngineeringRoutes)
 courseCounts.set('vut', (courseCounts.get('vut') ?? 0) + generatedVutEngineeringRoutes)
+const totalProgrammeCount = courseBlocks.length + generatedUnivenRouteCount + generatedVutEngineeringRoutes
+const advertisedProgrammeCount = Number(readmeText.match(/\*\*(\d+) selected university programme records\*\*/)?.[1])
+assert(advertisedProgrammeCount === totalProgrammeCount, \`README programme count must match the validated catalogue (\${totalProgrammeCount}); found \${advertisedProgrammeCount || 'no count'}\`)
 const sharedVutRequirements = coursesText.match(/const VUT_2027_REQUIREMENTS = '(https?:[^']+)'/)?.[1]
 const sharedVutFms = coursesText.match(/const VUT_FMS_2027 = '(https?:[^']+)'/)?.[1]
 assert(sharedVutRequirements === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf', 'VUT shared undergraduate source must point to the official 2027 leaflet')
@@ -133,5 +152,5 @@ if (process.exitCode) {
   const selected = ['ul', 'ufs', 'unisa', 'wsu', 'tut', 'univen', 'vut', 'ufh']
     .map((id) => `${id.toUpperCase()}: ${courseCounts.get(id) ?? 0}`)
     .join(' | ')
-  console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${courseBlocks.length + generatedUnivenRouteCount + generatedVutEngineeringRoutes} programmes; ${selected}.`)
+  console.log(`Admissions catalogue validation passed. ${universityBlocks.length} universities; ${enabledMethodCount} scoring methods enabled; ${pendingMethodCount} pending; ${tvetEntries.length} TVET colleges; ${totalProgrammeCount} programmes; ${selected}.`)
 }
