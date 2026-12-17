@@ -1065,7 +1065,7 @@ export const COURSES: Course[] = [
     ],
     careers: ['Television producer', 'Screenwriter', 'Director', 'Camera operator', 'Video editor', 'Production manager'],
     note: 'The official 2027 guide lists Art, Dramatic Arts, Engineering Graphics and Design, Information Technology, Mathematics, Music, Physical Sciences and Visual Arts as tripled subjects. It doubles Advanced Programme Mathematics, Business Studies, CAT, Consumer Studies, Electrical Technology, English Home Language/First Additional Language, Geography, History, Life Sciences, Mechanical Technology and Tourism. All other subjects score normally; Life Orientation is not scored. Applicants must also complete an interview.',
-  },,
+  },
 
   // ─── UNISA 2027 (official qualification pages) ─────────────────────────────
   // UNISA's institution-wide APS is calculated independently from programme
