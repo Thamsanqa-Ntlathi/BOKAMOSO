@@ -471,7 +471,7 @@ export function evaluateCourse(
   const wsuSecondLanguageMissing = uni.method === 'wsu' &&
     gaps.some((gap) => gap.includes('WSU Category 1 requires English plus one other language subject'))
   const cputFormulaRequirementMissing = uni.method === 'cput' &&
-    gaps.some((gap) => /^CPUT Method \\d+ requires/.test(gap))
+    gaps.some((gap) => gap.startsWith('CPUT Method ') && gap.includes(' requires '))
   const tutScoreIncomplete = uni.method === 'tut' && result.counted.length < 6
   if ((institutionalApsIncomplete && !wsuSecondLanguageMissing && !cputFormulaRequirementMissing) || tutScoreIncomplete) status = 'review'
 
