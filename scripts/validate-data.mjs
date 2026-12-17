@@ -165,8 +165,22 @@ for (const row of courseRows) {
       `Course ${row.id} has no numeric APS but is missing its published threshold description.`)
   }
   if (row.applicationDeadline !== undefined) {
-    assert(/^\d{4}-\d{2}-\d{2}$/.test(row.applicationDeadline),
+    const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(row.applicationDeadline)
+    assert(Boolean(isoDate),
       `Course ${row.id} has an application deadline that is not an ISO calendar date.`)
+    if (isoDate) {
+      const [, yearText, monthText, dayText] = isoDate
+      const year = Number(yearText)
+      const month = Number(monthText)
+      const day = Number(dayText)
+      const parsedDate = new Date(Date.UTC(year, month - 1, day))
+      assert(
+        parsedDate.getUTCFullYear() === year &&
+          parsedDate.getUTCMonth() === month - 1 &&
+          parsedDate.getUTCDate() === day,
+        `Course ${row.id} has an impossible application calendar date: ${row.applicationDeadline}.`,
+      )
+    }
     assert(Boolean(row.programmeSourceUrl),
       `Course ${row.id} needs a direct official source for its application deadline.`)
   }
