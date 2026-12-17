@@ -102,6 +102,13 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
                 />
               </div>
+              <p
+                role="note"
+                className="rounded-xl border px-4 py-3 text-xs leading-relaxed"
+                style={{ borderColor: 'rgba(71,160,160,0.22)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink-soft)' }}
+              >
+                Your profile, including your marks, is saved in this browser on this device. It is not synced to a Bokamoso account. Use “Start over” to clear the saved profile, and avoid saving your marks on a shared device.
+              </p>
               <div>
                 <span className="label-caps">Which results are you entering?</span>
                 <div className="mt-2 flex flex-wrap gap-2">
