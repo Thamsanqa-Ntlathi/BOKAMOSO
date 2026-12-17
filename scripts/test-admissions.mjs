@@ -2139,17 +2139,37 @@ try {
   const vut = UNIVERSITY_MAP.vut
   const vutCourses = COURSES.filter((course) => course.uni === 'vut')
   assert.equal(vut.method, 'pending',
-    'VUT must remain pending because its 2027 document does not specify all required APS bands and subject-counting rules')
-  assert.ok(vut.methodNote.includes('0–39%') && vut.methodNote.includes('Information Technology'),
-    'VUT institution card must explain the incomplete score bands and the limited scope of its six-subject IT method')
+    'VUT must remain pending because the new faculty prospectuses do not establish one common subject aggregation rule')
+  assert.ok(vut.methodNote.includes('0–29% = 1') && vut.methodNote.includes('90–100% = 8') &&
+    vut.methodNote.includes('six subjects excluding LO') && vut.methodNote.includes('IT and Extended IT only'),
+    'VUT institution card must describe the completed FMS bands and keep the FACS IT six-subject rule faculty-specific')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
+  const vutFacsUrl = 'https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf'
+  const vutFmsUrl = 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf'
+  const vutGeneralUrl = 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf'
+  const vutFacsCourses = vutCourses.filter((course) => course.faculty.startsWith('Applied and Computer Sciences'))
+  const vutFmsCourses = vutCourses.filter((course) =>
+    course.faculty.startsWith('Management Sciences —') && course.id !== 'vut-dip-operations-management',
+  )
   assert.ok(vutCourses.every((course) =>
     course.sourceYear === 2027 &&
-    course.programmeSourceUrl === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf' &&
+    [vutFacsUrl, vutFmsUrl, vutGeneralUrl].includes(course.programmeSourceUrl) &&
     Boolean(course.admissionReview) &&
     course.minAps > 0,
-  ), 'Every VUT programme lead must carry its official 2027 source, published threshold and review warning')
+  ), 'Every VUT programme lead must retain an official 2027 source, published threshold and review warning')
+  assert.equal(vutFacsCourses.length, 8,
+    'All eight Applied & Computer Sciences routes must be linked to the faculty 2027 prospectus')
+  assert.ok(vutFacsCourses.every((course) => course.programmeSourceUrl === vutFacsUrl),
+    'Applied & Computer Sciences records must link to the 2027 faculty prospectus')
+  assert.equal(vutFmsCourses.length, 8,
+    'Eight programme records represented in the 2027 Management Sciences prospectus must be identified')
+  assert.ok(vutFmsCourses.every((course) => course.programmeSourceUrl === vutFmsUrl),
+    'Management Sciences records must link to the 2027 faculty prospectus')
+  assert.ok(vutCourses.filter((course) =>
+    !vutFacsCourses.includes(course) && !vutFmsCourses.includes(course),
+  ).every((course) => course.programmeSourceUrl === vutGeneralUrl),
+  'Engineering, Human Sciences and Operations Management leads must retain the source that supports their published route details')
   const vutMechanical = COURSES.find((course) => course.id === 'vut-dip-engineering-mechanical')
   const vutMechanicalExtended = COURSES.find((course) => course.id === 'vut-dip-engineering-extended-mechanical')
   assert.ok(vutMechanical && vutMechanical.minAps === 24 &&
