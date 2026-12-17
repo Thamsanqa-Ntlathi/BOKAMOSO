@@ -145,7 +145,17 @@ The DUT catalogue now contains **27 programme leads**: seven Applied Sciences fa
 
 Source: [CAO Entry Requirement Changes for 2027 Entry — 9 November 2026](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf).
 
-## 7. Official sources
+## 7. 2027 application-status and legacy-page cross-check — 17 December 2026
+
+The current official [DUT 2027 Application and Registration FAQ](https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/) confirms that undergraduate applicants apply through the Central Applications Office (CAO), gives 30 September 2026 as the general closing date, and says **no late applications (online or walk-in) are accepted** for the 2027 academic year. It directs applicants who missed the period to the next application cycle or the Department of Higher Education and Training's Central Applications Clearing House (CACH): https://cach.dhet.gov.za/Applicant/UsingCACH.
+
+The FAQ contains a potentially confusing fee entry that mentions a higher “late application fee” for applications received from November 2026. Its separate late-application answers explicitly say that no late applications are accepted for the 2027 academic year. Bokamoso therefore must not treat the fee entry as evidence that a late application route is open.
+
+A separate DUT page titled “How to apply” still directs readers to **2021 Career leaflets** and contains **2019/2020 application dates**. That legacy page is not used as current 2027 evidence for APS scoring, programme entry or application availability. The current 2027 FAQ instead directs applicants to the current Study Opportunities and Career Leaflets pages to verify each programme's compulsory subjects and points.
+
+This status check does not resolve the APS release gate. The FAQ does not define a university-wide subject-counting formula, the universal treatment of Life Orientation, or how faculty-specific score calculations should be aggregated. DUT remains `method: 'pending'`; all 27 route records remain unscored and review-only.
+
+## 8. Official sources
 
 - 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
 - 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
