@@ -2222,8 +2222,12 @@ try {
   assert.equal(vut.method, 'pending',
     'VUT must remain pending because the new faculty prospectuses do not establish one common subject aggregation rule')
   assert.ok(vut.methodNote.includes('0–29% = 1') && vut.methodNote.includes('90–100% = 8') &&
-    vut.methodNote.includes('six subjects excluding LO') && vut.methodNote.includes('IT and Extended IT only'),
-    'VUT institution card must describe the completed FMS bands and keep the FACS IT six-subject rule faculty-specific')
+    vut.methodNote.includes('six academic subject components plus LO') &&
+    vut.methodNote.includes('does not say how extra academic subjects should be selected') &&
+    vut.methodNote.includes('six-subject cap is explicit only for IT and Extended IT') &&
+    vut.methodNote.includes('seven-best-subject rule') &&
+    vut.methodNote.includes("'Max 3'"),
+    'VUT institution card must state the FMS NSC subject-list gap, separate N3/N4 method, FACS IT-only six-subject cap and Medical Laboratory LO caveat')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
   const vutFacsUrl = 'https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf'
@@ -2327,6 +2331,10 @@ try {
       requirement.label === 'One other subject' && requirement.min === 50),
     `VUT FMS route ${id} must preserve the separate Level 4 other-subject requirement`)
   }
+  const vutMls = COURSES.find((course) => course.id === 'vut-bhsc-medical-laboratory-science')
+  assert.ok(vutMls?.note.includes("Life Orientation row marked 'Max 3'") &&
+    vutMls.note.includes('does not add those points to the published 27 total'),
+    'VUT Medical Laboratory Science must preserve the separate LO Max 3 row without adding it to the 27-point total that explicitly excludes LO')
   const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
   assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
     'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
