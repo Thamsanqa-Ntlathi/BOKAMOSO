@@ -74,6 +74,11 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
         : `published programme threshold: ${m.requiredAps} points`)
       return `! ${m.course.name} — ${uni.short} (not assessed; ${threshold}; no learner APS or eligibility decision is calculated)`
     }
+    const hasPublishedApsFloor = m.course.minAps > 0 ||
+      Object.values(m.course.minApsBySubject ?? {}).some((minimum) => minimum > 0)
+    if (!hasPublishedApsFloor && m.course.scoreType !== 'not-calculated' && m.course.thresholdDescription) {
+      return `! ${m.course.name} — ${uni.short} (manual verification needed; no numeric APS total stated for this programme; ${m.course.thresholdDescription} The institutional APS is shown for context only, not as an eligibility decision.)`
+    }
     const status = m.status === 'qualify'
       ? 'listed minimums met'
       : m.status === 'review'
