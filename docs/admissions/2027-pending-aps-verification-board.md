@@ -1,6 +1,6 @@
 # 2027 public-university APS verification board
 
-**Last reviewed:** 16 December 2026  
+**Last reviewed:** 17 December 2026  
 **Scope:** the seven public universities whose institution-wide APS/AP/AS calculators remain disabled.  
 **Rule:** a programme's published APS minimum is not enough to activate a university-wide calculator. A method is enabled only when the current official source establishes the scale, counted subject set, bonus treatment, Life Orientation treatment and any route-specific deviations.
 
@@ -14,14 +14,14 @@
 | SPU | 8 | Official SPU page links its latest undergraduate prospectus as a 2026 document. The 2026 material and official calculator image show base points, Mathematics and Home Language bonuses, and separate LO points. A 2027 prospectus copy is on a third-party host, not yet verified through an inspectable SPU-controlled source. | Confirm the 2027 prospectus and official calculator's seven-subject aggregation, bonus-slot rules and LO points through a current SPU-controlled source. | Pending; the eight catalogue records remain historical 2026 references. |
 | UFH | 41 | Live 2027 page shows seven inputs and says NSC seven-point scale; the 2027 guide gives programme thresholds and a Management/Commerce LO cap. The 2026 General Prospectus contains a distinct University APS 0–8 table and LO cap. | Does the 2026 University APS conversion remain valid for 2027? What are the 2027 cross-faculty LO and extra-subject rules? | Pending; 41 official 2027 programme leads are review-only. See `2027-ufh-aps-audit.md`. |
 | UNIZULU | 19 | 2026 faculty handbooks describe different systems: some use an 8-point scale with four designated plus two recognised subjects; Science uses six best on a 1–7 scale; Humanities has a five-designated-subject route. Current Computer Science pages conflict on APS and Mathematics minimums. | Which faculty rule applies to each 2027 route, and which current official source resolves the conflicting Computer Science thresholds? | Pending; no common calculator or eligibility output. |
-| VUT | 46 | 2027 programme brochure gives route-specific totals and only a partial 40–99% table. The explicit six-subject/LO-excluded rule appears for Information Technology, not across all faculties. | What are the missing 0–39% and 100% values, and which subject-counting/LO rule applies to each faculty and qualification? | Pending; 46 programme research leads only. |
+| VUT | 46 | New 17th-edition 2027 FMS prospectus gives a full NSC 0–29% through 90–100% table, faculty bonus bands and LO exclusion. The 2027 FACS prospectus confirms six counted subjects excluding LO for IT/Extended IT only; other routes have distinct totals and bonus notes. | What subject set is aggregated for FMS APS and how are its bonus points added? Do the other faculties use the same scale/bonuses, or faculty-specific methods? Reconcile the current Engineering & Technology and Human Sciences routes against 2027 faculty sources. | Pending; 46 programme research leads only. See 2027-vut-aps-audit.md. |
 
 **Total:** 179 programme research leads across seven pending institutions. These are discovery references, not confirmed matches or admissions offers.
 
 ## Work order
 
 1. **DUT:** resolve whether the scoring architecture must be qualification-specific. The latest CAO amendment notice is now incorporated into 27 programme records; the institution-wide points calculation and subject-selection rules remain unresolved.
-2. **VUT:** close the conversion-table gaps and separate faculty rules. It has the largest pending research catalogue (46 routes).
+2. **VUT:** reconcile the new 2027 FMS and FACS prospectuses; close the remaining subject aggregation, bonus handling and cross-faculty method gaps. It has the largest pending research catalogue (46 routes).
 3. **MUT:** reconcile the general best-five statement with the ICT best-six route and establish the lower-band and LO rules.
 4. **UFH:** request a 2027 confirmation of the exact university conversion and seven field rules; the source conflict is documented.
 5. **UNIZULU:** map each faculty handbook to a current programme route and resolve the Computer Science conflict.
@@ -29,6 +29,16 @@
 7. **SPU:** obtain an inspectable 2027 prospectus/calculator from an SPU-controlled source before promoting the third-party copy.
 
 This order is a research sequence, not a claim that one institution is more important to applicants.
+
+## VUT evidence update — 17 December 2026
+
+The 2027 VUT review has advanced beyond the earlier incomplete general brochure table:
+
+- The 17th-edition 2027 Faculty of Management Sciences prospectus fills in the full NSC score table (0–29% = 1 through 90–100% = 8), defines the Maths/Language/Other bonus bands and states that LO is excluded from all score and bonus calculations.
+- The 17th-edition 2027 Faculty of Applied & Computer Sciences prospectus confirms a six-subject maximum excluding LO for the Diploma and Extended Diploma in IT. It does not apply that cap explicitly to all other FACS routes; NDT, Biotechnology and Medical Laboratory Science publish separate point totals and, in Biotechnology's case, separate bonus guidance.
+- VUT remains pending because the new sources are faculty- and programme-scoped. FMS still needs its APS aggregation/subject-selection rule and bonus application order confirmed; the full cross-faculty picture also needs a current Engineering & Technology and Human Sciences reconciliation.
+
+The VUT release gate is now to verify **aggregation and faculty scope**, not simply to hunt for missing NSC bands. The complete evidence and source links are in [the VUT 2027 audit](2027-vut-aps-audit.md).
 
 ## Release gates for each pending institution
 
