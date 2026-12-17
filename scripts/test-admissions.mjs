@@ -13,13 +13,14 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }, { SUBJECTS }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
     server.ssrLoadModule('/src/data/courses.ts'),
     server.ssrLoadModule('/src/lib/chat.ts'),
     server.ssrLoadModule('/src/lib/deadlines.ts'),
+    server.ssrLoadModule('/src/data/subjects.ts'),
   ])
 
   const profile = (subjects) => ({
@@ -2230,6 +2231,18 @@ try {
     'VUT institution card must state the FMS NSC subject-list gap, separate N3/N4 method, FACS IT-only six-subject cap and Medical Laboratory LO caveat')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
+  assert.ok(SUBJECTS.some((subject) =>
+    subject.key === 'hospitality-studies' && subject.label === 'Hospitality Studies',
+  ), 'The learner subject selector must include Hospitality Studies as a CAPS subject')
+  const vutFoodService = vutCourses.find((course) => course.id === 'vut-dip-food-service-management')
+  assert.ok(vutFoodService?.requirements.some((requirement) =>
+    requirement.label === 'One listed hospitality or business subject' &&
+    requirement.anyOf.includes('hospitality-studies') &&
+    requirement.anyOf.includes('tourism') &&
+    requirement.anyOf.includes('accounting') &&
+    requirement.anyOf.includes('business-studies') &&
+    requirement.anyOf.includes('consumer-studies'),
+  ), 'VUT Food Service Management must accept Hospitality Studies and the other listed NSC subject alternatives')
   const vutFacsUrl = 'https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf'
   const vutFmsUrl = 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf'
   const vutGeneralUrl = 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf'
