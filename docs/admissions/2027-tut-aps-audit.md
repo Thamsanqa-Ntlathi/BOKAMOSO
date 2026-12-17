@@ -24,6 +24,7 @@ The six-subject NSC admission baseline and the six APS scoring slots are separat
 - The six-entry baseline counts valid NSC subject results, including Life Orientation and a Level 1 (0–29%) result where these are part of the learner's NSC record.
 - The APS score excludes Life Orientation and Level 1 results. A learner can therefore have six NSC subject entries but only five, or fewer, subjects contributing points to the TUT APS estimate.
 - Bokamoso now reports these states separately. Fewer than six entered NSC subjects triggers a six-NSC-entry warning; six NSC entries with fewer than six scored academic subjects triggers a partial-APS warning explaining the LO/Level 1 exclusions.
+- While fewer than six subjects contribute to the provisional TUT APS, programme results remain **review-only** rather than being presented as a confirmed qualify/miss decision. This is a conservative display safeguard; it does not assert that TUT requires six score-bearing marks in every case.
 - This distinction is not a change to TUT's scoring formula. It prevents a learner's six-subject admission baseline from being misrepresented as six APS-scored subjects.
 
 ## What the official 2027 text does not fully establish
