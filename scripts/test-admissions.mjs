@@ -13,12 +13,13 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning }, { COURSES }, { getReply }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
     server.ssrLoadModule('/src/data/courses.ts'),
     server.ssrLoadModule('/src/lib/chat.ts'),
+    server.ssrLoadModule('/src/lib/deadlines.ts'),
   ])
 
   const profile = (subjects) => ({
@@ -28,6 +29,23 @@ try {
     interests: [],
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
+
+  // Application dates are calendar days, not timestamps, and must never imply
+  // that a programme is accepting applications merely because its stored date
+  // is in the future.
+  const deadlineTestToday = new Date(2026, 11, 17, 12)
+  assert.equal(getApplicationDeadlineStatus('2026-09-30', deadlineTestToday), 'passed',
+    'A published September deadline must be marked passed on 17 December 2026')
+  assert.equal(getApplicationDeadlineStatus('2026-10-31', deadlineTestToday), 'passed',
+    'The expired Applied Sciences extension must be marked passed')
+  assert.equal(getApplicationDeadlineStatus('2026-12-31', deadlineTestToday), 'upcoming',
+    'The later Engineering/Built Environment ECP extension must remain upcoming on 17 December 2026')
+  assert.equal(getApplicationDeadlineStatus('2026-12-17', deadlineTestToday), 'today',
+    'A deadline matching the local calendar day must be marked today')
+  assert.equal(getApplicationDeadlineStatus('2026-02-30', deadlineTestToday), 'invalid',
+    'An impossible calendar date must not be treated as an application deadline')
+  assert.equal(getApplicationDeadlineStatus('not-a-date', deadlineTestToday), 'invalid',
+    'A non-ISO date must not be treated as an application deadline')
 
 
   // Wits' public 2027 pages use materially different admission models:
