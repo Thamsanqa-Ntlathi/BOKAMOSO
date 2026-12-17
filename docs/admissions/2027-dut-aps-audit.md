@@ -104,7 +104,7 @@ These undated departmental pages are route-level exceptions, not evidence agains
 ## 5. Product decision
 
 - Configure `DUT.method = 'standard7'` with maximum 42 for the general 2027 NSC method; keep weighted Screen Arts and the three undated route pages unscored.
-- Retain 28 dated 2027 programme records plus three undated departmental-page references. General NSC APS is calculated for ordinary routes; programmes without a numeric cutoff and routes using a separate weighting remain review-only.
+- Retain 32 dated 2027 programme records plus three undated departmental-page references. General NSC APS is calculated for ordinary routes; programmes without a numeric cutoff and routes using a separate weighting remain review-only.
 - Preserve the three published 28-point Applied Sciences minima.
 - Keep the twelve non-numeric route descriptions as descriptive entry requirements, not APS zero.
 - Preserve route-specific deadlines without applying them to the whole institution.
@@ -157,7 +157,7 @@ The updated document's blank score cells are not zero-point APS thresholds. It a
 
 The CAO 9 November notice is now linked as the direct source for the amended records. Bokamoso retains the separate October faculty flyers for their programme-specific extension dates; these dates do not replace the CAO change notice's subject requirements. The amended records use the now-verified general top-six 2027 NSC score where appropriate. Their programme-specific subject thresholds, one-language restrictions and selection conditions remain separate; no universal course floor is inferred where the CAO score field is blank.
 
-The dated 2027 DUT catalogue contains **28 programme records**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, and four additional routes from the later CAO amendment notice. Two existing records (Sport Science and Pulp and Paper) were also revised using the later notice. Three additional current departmental webpages were added as undated references in December 2026; they are not labelled as 2027 courses. The 28 dated records use the general 2027 NSC score unless a course-specific formula is marked not-calculated; the three undated records remain unscored. The current dataset therefore contains 31 DUT records, but only 28 are confirmed in the 2027 guide/CAO evidence set.
+The dated 2027 DUT catalogue contains **32 programme records**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, four additional routes from the later CAO amendment notice, one Screen Arts and Technology route, and four Accounting/Taxation mainstream and ECP routes recorded from the 2027 Study Opportunities guide. The later CAO notice also revised two existing records (Sport Science and Pulp and Paper). Three additional current departmental webpages were added as undated references in December 2026; they are not labelled as 2027 courses. The 32 dated records use the general 2027 NSC score unless a course-specific formula is marked not-calculated; the three undated records remain unscored. The current dataset therefore contains 35 DUT records, but only 28 are confirmed in the 2027 guide/CAO evidence set.
 
 Source: [CAO Entry Requirement Changes for 2027 Entry — 9 November 2026](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf).
 
@@ -193,7 +193,7 @@ The current page states a minimum of **28 points** with Mathematics or **30 poin
 
 The page is explicit about the route-specific six-subject cap and alternate points thresholds, but it does not identify an intake year. Bokamoso shows those figures as source information only; it does not calculate a DUT total while the general 2027 method is now configured; this older, undated route remains unscored.
 
-**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 28 dated 2027 catalogue records plus these three undated references produce 31 DUT entries; only the three undated pages remain fully unscored due to unclear intake/scheme scope. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
+**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 28 dated 2027 catalogue records plus these three undated references produce 35 DUT entries; only the three undated pages remain fully unscored due to unclear intake/scheme scope. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
 
 ## 9. Official sources
 
