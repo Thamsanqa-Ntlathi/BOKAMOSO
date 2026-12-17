@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -2501,6 +2501,10 @@ try {
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['physical-sciences', 100],
     ['life-sciences', 100], ['geography', 100], ['accounting', 100],
   ]))
+  assert.equal(hasPublishedApsFloor(dutNoFloor), false,
+    'A descriptive DUT route with minAps 0 must not be mistaken for a published numeric APS floor')
+  assert.equal(hasPublishedApsFloor(dutCourses.find((course) => course.id === 'dut-basc-biotechnology')), true,
+    'A DUT route with an explicit numeric APS minimum must still be recognised as having a published floor')
   assert.equal(dutNoFloorMatch.aps.total, 42)
   assert.equal(dutNoFloorMatch.status, 'review',
     'A DUT programme with no published points floor must never be labelled as a guaranteed qualifying result')
