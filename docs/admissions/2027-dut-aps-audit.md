@@ -1,7 +1,23 @@
 # Durban University of Technology (DUT) — 2027 APS and programme-rule audit
 
 **Reviewed:** 17 December 2026  
-**Decision:** pending — no university-wide counted-subject method verified.
+**Decision:** general 2027 NSC APS configured — 1–7 rating bands, top six eligible subjects, Life Orientation excluded; programme-specific scoring exceptions remain review-only.
+
+## Verified 2027 NSC APS method
+
+The official **DUT Study Opportunities 2027** guide, published by Student Admissions in May 2026, resolves the general NSC score method. Its points table defines these rating-code bands: 0–29% = 1; 30–39% = 2; 40–49% = 3; 50–59% = 4; 60–69% = 5; 70–79% = 6; and 80–100% = 7. The guide explicitly says that NSC levels are calculated for the **top six subjects, excluding Life Orientation** because LO is not a 20-credit subject. Bokamoso now configures `DUT.method = 'standard7'`, with a maximum of **42**.
+
+This is the general NSC APS, not a promise of admission. The same guide says faculty, departmental and programme-specific rules also apply and that meeting minimum requirements does not guarantee a place. Programme-specific thresholds and subject prerequisites remain separate from the university score.
+
+### Programme-specific scoring exceptions
+
+- **Bachelor of Applied Arts in Screen Arts and Technology:** the 2027 guide requires at least **36 weighted points**. Art, Dramatic Arts, Engineering Graphics and Design, Information Technology, Mathematics, Music, Physical Sciences and Visual Arts are tripled; Advanced Programme Mathematics, Business Studies, CAT, Consumer Studies, Electrical Technology, English HL/FAL, Geography, History, Life Sciences, Mechanical Technology and Tourism are doubled; other subjects count normally, excluding LO. It also requires an interview. Bokamoso now includes the 2027 route but sets `scoreType: 'not-calculated'` because this weighted formula is not the standard top-six total.
+- **Diploma in Internal Auditing and Diploma in Taxation:** the prospectus instructs applicants to calculate points using English and the next five best results. These are programme-specific baskets and must not be treated as the universal subject selection rule. The routes are documented here for future course catalogue modelling; no separate route calculator has been inferred.
+- **Three undated departmental pages:** ND: Surveying, ND: Financial Information Systems and ND: Information Technology remain undated source references. The 2027 Study Opportunities contents list does not identify them as 2027 offerings. They stay outside the 2027-confirmed catalogue and have no calculated DUT score.
+
+The 2027 guide is the primary authority for the general NSC points method; older departmental leaflets and undated pages do not override it. The 2027 CAO and faculty notices still provide programme-specific deadlines and entry requirements where their wording is more precise.
+
+Official source: https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf
 
 ## 1. General 2027 admissions and deadlines
 
@@ -83,12 +99,12 @@ A further check of the live official Career Leaflets index found two additional 
 - The page does not say that this weighted formula applies to other DUT routes, and it does not establish a university-wide subject-count rule.
 - Source: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
 
-These pages are current official route-level evidence, but neither page states that its detailed requirements are a complete university-wide 2027 APS specification. They strengthen the case for keeping DUT pending rather than implementing the 8-point table from other leaflets as a universal method.
+These undated departmental pages are route-level exceptions, not evidence against the general 2027 guide. Surveying publishes a weighted conditional 28-point formula with an unspecified subject set; Financial Information Systems ranks six best subjects excluding LO but gives no numeric points conversion; the old ND IT page gives its own 28/30 routes. None is listed by qualification name in the 2027 Study Opportunities contents; do not promote them as confirmed 2027 routes or use their older methods to replace the official 2027 top-six NSC score.
 
 ## 5. Product decision
 
-- Keep `DUT.method = 'pending'` and its maximum at zero.
-- Retain 27 dated 2027 programme leads plus three undated current departmental-page references as review / not assessed; none may produce a DUT APS or eligibility result.
+- Configure `DUT.method = 'standard7'` with maximum 42 for the general 2027 NSC method; keep weighted Screen Arts and the three undated route pages unscored.
+- Retain 28 dated 2027 programme records plus three undated departmental-page references. General NSC APS is calculated for ordinary routes; programmes without a numeric cutoff and routes using a separate weighting remain review-only.
 - Preserve the three published 28-point Applied Sciences minima.
 - Keep the twelve non-numeric route descriptions as descriptive entry requirements, not APS zero.
 - Preserve route-specific deadlines without applying them to the whole institution.
@@ -118,7 +134,7 @@ The distinction between fixed numeric points and incomplete ranges is deliberate
 
 The general CAO first-term closing date for these entries is **30 September 2026**, which had passed by this audit date (15 December 2026). CAO late-application handling is programme-specific; the app does not treat a passed date as proof that late applications remain available.
 
-All eight original handbook records carry source year 2027, their exact CAO programme code, the official CAO Handbook source and a pending-method review warning. They expand course discovery only and do not calculate a DUT APS or determine eligibility.
+All eight original handbook records carry source year 2027, their exact CAO programme code and the official CAO Handbook source. The 2027 guide now supplies the general NSC score method; each route's own subject minima and any no-numeric-cutoff status remain separate.
 
 Official source: [CAO Handbook Entry 2027](https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf), Administration (printed page 61), Accounting/Financial Management (page 48), Education (page 83), Manufacturing (page 149) and Technology/Processing (page 188).
 
@@ -139,9 +155,9 @@ The notice identifies the following DUT changes and confirmations:
 
 The updated document's blank score cells are not zero-point APS thresholds. It also notes for the named routes that meeting minimum requirements does not guarantee selection, and that some programmes give first preference to applicants who have not previously studied at another university.
 
-The CAO 9 November notice is now linked as the direct source for the amended records. Bokamoso retains the separate October faculty flyers for their programme-specific extension dates; these dates do not replace the CAO change notice's subject requirements. The amended programme records remain research leads because DUT's institution-wide APS method, the general points conversion, and cross-faculty subject-counting/LO policy are still not established.
+The CAO 9 November notice is now linked as the direct source for the amended records. Bokamoso retains the separate October faculty flyers for their programme-specific extension dates; these dates do not replace the CAO change notice's subject requirements. The amended records use the now-verified general top-six 2027 NSC score where appropriate. Their programme-specific subject thresholds, one-language restrictions and selection conditions remain separate; no universal course floor is inferred where the CAO score field is blank.
 
-The dated 2027 DUT catalogue contains **27 programme leads**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, and four additional routes from the later CAO amendment notice. Two existing records (Sport Science and Pulp and Paper) were also revised using the later notice. Three additional current departmental webpages were added as undated references in December 2026; they are not labelled as 2027 courses. All 30 DUT records remain unscored while `DUT.method` is `pending`.
+The dated 2027 DUT catalogue contains **28 programme records**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, and four additional routes from the later CAO amendment notice. Two existing records (Sport Science and Pulp and Paper) were also revised using the later notice. Three additional current departmental webpages were added as undated references in December 2026; they are not labelled as 2027 courses. The 28 dated records use the general 2027 NSC score unless a course-specific formula is marked not-calculated; the three undated records remain unscored. The current dataset therefore contains 31 DUT records, but only 28 are confirmed in the 2027 guide/CAO evidence set.
 
 Source: [CAO Entry Requirement Changes for 2027 Entry — 9 November 2026](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf).
 
@@ -153,7 +169,7 @@ For applicants who missed their programme's final published deadline, DUT direct
 
 A separate DUT page titled “How to apply” still directs readers to **2021 Career leaflets** and contains **2019/2020 application dates**. That legacy page is not used as current 2027 evidence for APS scoring, programme entry or application availability. The current 2027 FAQ instead directs applicants to the current Study Opportunities and Career Leaflets pages to verify each programme's compulsory subjects and points.
 
-This status check does not resolve the APS release gate. The FAQ does not define a university-wide subject-counting formula, the universal treatment of Life Orientation, or how faculty-specific score calculations should be aggregated. DUT remains `method: 'pending'`; all 27 dated 2027 routes and three undated current-page references remain unscored and review-only.
+The FAQ is an application/deadline source, not the score-method authority. The May 2026 Study Opportunities 2027 guide resolves the general NSC table and six-subject count; faculty and programme-specific rules still need to be checked separately. DUT now uses the general 1–7 top-six method, while no-cutoff programmes and special weighted routes remain in review.
 
 ## 8. Three undated current departmental-page routes — 17 December 2026
 
@@ -175,9 +191,9 @@ The page does not publish a numeric points cut-off or a complete score-conversio
 
 The current page states a minimum of **28 points** with Mathematics or **30 points** with Mathematical Literacy, and says a maximum of six subjects excluding Life Orientation may be used. It also requires English Level 4, Mathematics Level 4 or Mathematical Literacy Level 5, and two additional 20-credit subjects at Level 3; the additional subjects may not include Life Orientation or more than one additional language.
 
-The page is explicit about the route-specific six-subject cap and alternate points thresholds, but it does not identify an intake year. Bokamoso shows those figures as source information only; it does not calculate a DUT total while the institution-wide method remains pending.
+The page is explicit about the route-specific six-subject cap and alternate points thresholds, but it does not identify an intake year. Bokamoso shows those figures as source information only; it does not calculate a DUT total while the general 2027 method is now configured; this older, undated route remains unscored.
 
-**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 27 dated 2027 routes plus these three undated references produce 30 review-only DUT entries. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
+**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 28 dated 2027 catalogue records plus these three undated references produce 31 DUT entries; only the three undated pages remain fully unscored due to unclear intake/scheme scope. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
 
 ## 9. Official sources
 
