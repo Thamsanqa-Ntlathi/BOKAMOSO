@@ -729,10 +729,12 @@ export function computeAps(
     case 'nwu': {
       const band = uni.method === 'standard8' || uni.method === 'nwu' ? band8 : band7
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      // UJ requires programme-specific subjects to be part of its APS. UKZN
-      // requires English + Maths when more than seven subjects were taken.
+      // UJ requires programme-specific subjects in its APS. DUT's 2027 guide
+      // specifies a programme basket only for certain routes (e.g. English plus
+      // the next five best for Auditing/Tax); default DUT routes use top six.
+      // UKZN requires English + Maths when more than seven subjects were taken.
       // NWU reserves two different official languages and Maths/Maths Literacy.
-      const required = uni.id === 'uj' ? requiredSubjectGroups : []
+      const required = uni.id === 'uj' || uni.id === 'dut' ? requiredSubjectGroups : []
       const ukznCore = uni.method === 'standard8' && marks.length > 7 ? [ENGLISH, MATHS_ANY] : []
       const chosen = uni.method === 'nwu'
         ? chooseNwuSubjects(pool, 6)
