@@ -460,6 +460,13 @@ export function evaluateCourse(
     status = 'close'
   }
 
+  // An incomplete institutional score is not evidence that a learner
+  // misses the programme threshold. Keep it in review until the missing marks
+  // are entered; otherwise a low partial total would be shown as a definitive
+  // rejection even though additional subjects could change the APS.
+  const institutionalApsIncomplete = gaps.some((gap) => /^(?:APS|UFS AP) incomplete:/.test(gap))
+  if (institutionalApsIncomplete) status = 'review'
+
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility. Most notes do not override a clear
   // miss, but TUT's unresolved subject-selection rule can change the APS total
