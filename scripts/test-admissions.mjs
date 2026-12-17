@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }, { SUBJECTS }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -21,6 +21,7 @@ try {
     server.ssrLoadModule('/src/lib/chat.ts'),
     server.ssrLoadModule('/src/lib/deadlines.ts'),
     server.ssrLoadModule('/src/data/subjects.ts'),
+    server.ssrLoadModule('/src/hooks/useProfile.ts'),
   ])
 
   const profile = (subjects) => ({
@@ -30,6 +31,58 @@ try {
     interests: [],
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
+
+  const restoredProfile = parseStoredProfile(JSON.stringify({
+    name: 'Learner profile',
+    grade: '12',
+    province: 'Limpopo',
+    interests: ['Engineering & Technology', 'untrusted value'],
+    schoolQuintile: 'q1-q3',
+    subjects: [
+      { subject: 'english-fal', mark: 0 },
+      { subject: 'maths', mark: 100 },
+      { subject: 'unknown-subject', mark: 90 },
+      { subject: 'physical-sciences', mark: 101 },
+      { subject: 'maths', mark: 85 },
+      null,
+    ],
+  }))
+  assert.equal(restoredProfile.name, 'Learner profile')
+  assert.equal(restoredProfile.grade, '12')
+  assert.equal(restoredProfile.province, 'Limpopo')
+  assert.deepEqual(restoredProfile.interests, ['Engineering & Technology'])
+  assert.equal(restoredProfile.schoolQuintile, 'q1-q3')
+  assert.deepEqual(restoredProfile.subjects, [
+    { subject: 'english-fal', mark: 0 },
+    { subject: 'maths', mark: 100 },
+  ], 'Stored profiles must retain valid 0–100 marks while discarding invalid subjects, marks and duplicate subject rows')
+  const invalidStoredProfile = parseStoredProfile(JSON.stringify({
+    name: 'x'.repeat(100),
+    grade: 'not-a-grade',
+    province: 'Unknown province',
+    interests: ['not-a-real-interest'],
+    schoolQuintile: 'invalid',
+    subjects: [{ subject: 'english-hl', mark: -1 }],
+  }))
+  assert.equal(invalidStoredProfile.name.length, 80, 'Stored names must be length-limited')
+  assert.equal(invalidStoredProfile.grade, '12', 'Invalid stored grades must fall back to Grade 12')
+  assert.equal(invalidStoredProfile.province, '', 'Invalid stored provinces must be discarded')
+  assert.deepEqual(invalidStoredProfile.interests, [], 'Unknown stored interests must be discarded')
+  assert.equal(invalidStoredProfile.schoolQuintile, 'unknown', 'Invalid stored quintiles must not be trusted')
+  assert.deepEqual(invalidStoredProfile.subjects, [
+    { subject: 'english-hl', mark: '' },
+    { subject: 'maths', mark: '' },
+    { subject: 'life-orientation', mark: '' },
+  ], 'If every stored subject row is invalid, restore the safe empty defaults')
+  assert.deepEqual(parseStoredProfile('{broken-json'), invalidStoredProfile && {
+    name: '', grade: '12', province: '', interests: [], schoolQuintile: 'unknown',
+    subjects: [
+      { subject: 'english-hl', mark: '' },
+      { subject: 'maths', mark: '' },
+      { subject: 'life-orientation', mark: '' },
+    ],
+  }, 'Malformed stored JSON must safely restore the empty profile')
+  assert.equal(parseStoredProfile('[]').subjects.length, 3, 'A non-object stored value must not be treated as a learner profile')
 
   // Application dates are calendar days, not timestamps, and must never imply
   // that a programme is accepting applications merely because its stored date
