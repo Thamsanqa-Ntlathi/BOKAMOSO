@@ -2468,8 +2468,8 @@ try {
     'DUT directory note must point learners to the latest CAO amendments across affected programme routes')
   assert.ok(dut.methodNote.includes('no late applications or walk-ins') && dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('31 October') && dut.methodNote.includes('30 November') && dut.methodNote.includes('31 December 2026') && dut.methodNote.includes('Central Applications Clearing House (CACH)'),
     'DUT directory note must distinguish the general close from later programme-specific extensions, reject late applications after each applicable deadline and point to CACH')
-  assert.equal(dutCourses.length, 27,
-    'DUT should expose its 15 original faculty-flyer leads, eight CAO Handbook routes and four additional CAO amendment routes')
+  assert.equal(dutCourses.length, 30,
+    'DUT should expose 27 dated 2027 faculty/CAO leads plus three undated official departmental-page references')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
     'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should be the only 28-point DUT routes')
   assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 21,
@@ -2573,6 +2573,39 @@ try {
     dutEcotourism.requirements.some((requirement) => requirement.anyOf.includes('geography') && requirement.min === 50) &&
     dutEcotourism.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 30),
     'DUT Ecotourism must not carry forward the superseded 25-point value when the updated CAO NSC score cell is blank')
+  const dutCurrentPageLeads = dutCourses.filter((course) =>
+    course.programmeSourceLabel === 'Current DUT departmental page — intake year not stated',
+  )
+  assert.equal(dutCurrentPageLeads.length, 3,
+    'DUT should retain the three current official departmental pages as undated references, not as 2027-confirmed courses')
+  assert.ok(dutCurrentPageLeads.every((course) =>
+    course.sourceYear === undefined &&
+    course.minAps === 0 &&
+    course.scoreType === 'not-calculated' &&
+    Boolean(course.thresholdDescription) &&
+    Boolean(course.admissionReview) &&
+    course.programmeSourceUrl?.startsWith('https://www.dut.ac.za/course/'),
+  ), 'DUT undated departmental leads must preserve scope labels, official sources and an explicit no-score state')
+  const dutSurveying = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-surveying')
+  assert.ok(dutSurveying?.thresholdDescription?.includes('conditional NSC score of 28') &&
+    dutSurveying.thresholdDescription.includes('Mathematics and Physical Sciences are each doubled') &&
+    dutSurveying.thresholdDescription.includes('does not state how many other subjects') &&
+    dutSurveying.note?.includes('final selection remains at the Head of Department'),
+    'DUT Surveying must retain its weighted 28-point conditional score, missing subject-count caveat and discretionary final selection')
+  const dutFis = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-financial-information-systems')
+  assert.ok(dutFis?.thresholdDescription?.includes('six best subjects excluding Life Orientation') &&
+    dutFis.requirements.some((requirement) =>
+      requirement.anyOf.includes('accounting') && requirement.minimumBySubject?.['accounting'] === undefined) &&
+    dutFis.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 40) &&
+    dutFis.note?.includes('does not calculate the ranking score') &&
+    dutFis.note.includes('does not enforce the maximum-one-language condition'),
+    'DUT Financial Information Systems must preserve the six-best ranking, core subject levels and language-count limitation without fabricating a points score')
+  const dutIt = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-information-technology')
+  assert.ok(dutIt?.thresholdDescription?.includes('28 points on the Mathematics route') &&
+    dutIt.thresholdDescription.includes('30 points on the Mathematical Literacy route') &&
+    dutIt.thresholdDescription.includes('maximum of six subjects excluding Life Orientation') &&
+    dutIt.scoreType === 'not-calculated',
+    'DUT Information Technology must retain its programme-specific 28/30 published thresholds and six-subject cap without calculating an unverified total')
   const dutLeads = matchesForUniversity(dut, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['maths-lit', 100],
     ['tech-maths', 100], ['physical-sciences', 100], ['tech-sciences', 100],
@@ -2580,7 +2613,7 @@ try {
     ['business-studies', 100], ['tourism', 100], ['it', 100],
     ['life-orientation', 100],
   ]))
-  assert.equal(dutLeads.length, 27, 'All DUT source-linked programme leads must appear in the results workflow')
+  assert.equal(dutLeads.length, 30, 'All 27 dated DUT routes and three undated current departmental leads must appear in the results workflow')
   assert.ok(dutLeads.every((match) =>
     match.status === 'review' && match.aps.total === 0 && match.apsShort === 0 &&
     match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
@@ -2598,7 +2631,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 27 faculty/CAO 2027 programme leads remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 27 dated 2027 leads plus three undated current-page routes remain unscored with source-specific deadlines; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }
