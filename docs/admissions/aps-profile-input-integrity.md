@@ -29,7 +29,7 @@ The admissions tests cover:
 - duplicate prevention for Wits, UWC, Stellenbosch, UP and UKZN APS calculations;
 - course matching returning review rather than an eligibility result;
 - Guide responses pausing mark-based recommendations while keeping unrelated TVET guidance available;
-- all seven pending universities remaining unscored when no marks have been entered.
+- all six pending universities remaining unscored when no marks have been entered.
 
 ## Validation evidence
 
