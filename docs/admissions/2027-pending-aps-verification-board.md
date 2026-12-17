@@ -47,7 +47,7 @@ The full 2027 FMS table is verified, but the open research question is now narro
 
 The 2027 FACS prospectus states the six-subject cap only for IT and Extended IT. It does not give that rule for NDT or Biotechnology. Medical Laboratory Science publishes a 27-point total excluding LO while a separate row says LO “Max 3”; that additional row is not added to the total in Bokamoso. The exact scope of that LO row still needs institutional confirmation.
 
-The VUT release gate is therefore: verify FMS subject selection and bonus stacking, clarify MLS's separate LO condition, and obtain current 2027 source material for Engineering & Technology and Human Sciences. No calculator was enabled.
+The VUT release gate is therefore: verify FMS subject selection and bonus stacking, clarify MLS's separate LO condition, and confirm the counted-subject rules behind the 2027 Engineering & Technology and Human Sciences programme minima and whether faculty-specific aggregation/bonus rules apply. No calculator was enabled.
 
 ## VUT evidence update — 17 December 2026
 
@@ -55,9 +55,9 @@ The 2027 VUT review has advanced beyond the earlier incomplete general brochure 
 
 - The 17th-edition 2027 Faculty of Management Sciences prospectus fills in the full NSC score table (0–29% = 1 through 90–100% = 8), defines the Maths/Language/Other bonus bands and states that LO is excluded from all score and bonus calculations.
 - The 17th-edition 2027 Faculty of Applied & Computer Sciences prospectus confirms a six-subject maximum excluding LO for the Diploma and Extended Diploma in IT. It does not apply that cap explicitly to all other FACS routes; NDT, Biotechnology and Medical Laboratory Science publish separate point totals and, in Biotechnology's case, separate bonus guidance.
-- VUT remains pending because the new sources are faculty- and programme-scoped. FMS still needs its APS aggregation/subject-selection rule and bonus application order confirmed; the general Engineering live page has an Operations Management 23-point table with a 24-point footnote, and its extended-route table only names Operations Management although the 2027 brochure lists nine extended engineering streams. The current Human Sciences prospectus landing page still links a 2025 faculty prospectus, not a 2027 edition.
+- VUT remains pending because the new sources are faculty- and programme-scoped. FMS still needs its APS aggregation/subject-selection rule and bonus application order confirmed. The official 2027 Undergraduate Minimum Admission Requirements brochure already lists programme-level Human Sciences thresholds and mainstream/extended Engineering & Technology requirements, but it does not define one subject-selection formula across those faculties. The separate Human Sciences prospectus landing page still links a 2025 edition, so the 2027 general brochure is used as the route-level source, not a complete faculty scoring rule.
 
-The VUT release gate is now to verify **aggregation and faculty scope**, not simply to hunt for missing NSC bands. The official 2027 FMS guide resolves its full point conversion but not the universal APS subject basket or bonus stacking; the 2027 FACS guide confirms an IT-only six-subject cap; Engineering & Technology and Human Sciences still need current faculty-level source confirmation. The complete evidence and source links are in [the VUT 2027 audit](2027-vut-audit.md).
+The VUT release gate is now to verify **aggregation and faculty scope**, not simply to hunt for missing NSC bands. The official 2027 FMS guide resolves its full point conversion but not the universal APS subject basket or bonus stacking; the 2027 FACS guide confirms an IT-only six-subject cap; the general 2027 minimum-requirements brochure provides course-level Human Sciences and Engineering & Technology thresholds but not a common faculty-wide subject-selection rule. The complete evidence and source links are in [the VUT 2027 audit](2027-vut-audit.md).
 
 ## Release gates for each pending institution
 
