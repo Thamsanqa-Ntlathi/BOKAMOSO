@@ -1647,6 +1647,8 @@ try {
     'TUT minimum six NSC subjects may include Life Orientation even though LO is excluded from APS scoring')
   assert.equal(tutSixNscSubjectsWithLo.aps.counted.length, 5,
     'TUT should exclude Life Orientation from the score while still recognising it as an entered NSC subject')
+  assert.equal(tutSixNscSubjectsWithLo.status, 'review',
+    'A TUT estimate with fewer than six APS-scored subjects must not become a definitive qualify/miss result')
   const tutLoScoreWarning = getApsCompletionWarning(matchesForUniversity(tut, profile([
     ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
     ['life-sciences', 60], ['geography', 60], ['life-orientation', 80],
@@ -1682,6 +1684,8 @@ try {
     'TUT should validate six NSC subject entries separately from its exclusion of Level 1 marks in the APS')
   assert.equal(tutSixEnteredOneLevelOne.aps.counted.length, 5,
     'TUT should exclude a Level 1 mark from the APS while still recognising six entered NSC subjects')
+  assert.equal(tutSixEnteredOneLevelOne.status, 'review',
+    'A TUT estimate with a Level 1 exclusion must remain review-only when fewer than six subjects score')
 
   const tutLevelOne = computeAps(tut, profile([
     ['english-fal', 90], ['maths', 80], ['physical-sciences', 70],
