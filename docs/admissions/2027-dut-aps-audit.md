@@ -1,6 +1,6 @@
 # Durban University of Technology (DUT) — 2027 APS and programme-rule audit
 
-**Reviewed:** 16 December 2026  
+**Reviewed:** 17 December 2026  
 **Decision:** pending — no university-wide counted-subject method verified.
 
 ## 1. General 2027 admissions and deadlines
@@ -88,7 +88,7 @@ These pages are current official route-level evidence, but neither page states t
 ## 5. Product decision
 
 - Keep `DUT.method = 'pending'` and its maximum at zero.
-- Retain the source-linked programme leads as review / not assessed; the catalogue now contains 27 DUT routes.
+- Retain 27 dated 2027 programme leads plus three undated current departmental-page references as review / not assessed; none may produce a DUT APS or eligibility result.
 - Preserve the three published 28-point Applied Sciences minima.
 - Keep the twelve non-numeric route descriptions as descriptive entry requirements, not APS zero.
 - Preserve route-specific deadlines without applying them to the whole institution.
@@ -141,7 +141,7 @@ The updated document's blank score cells are not zero-point APS thresholds. It a
 
 The CAO 9 November notice is now linked as the direct source for the amended records. Bokamoso retains the separate October faculty flyers for their programme-specific extension dates; these dates do not replace the CAO change notice's subject requirements. The amended programme records remain research leads because DUT's institution-wide APS method, the general points conversion, and cross-faculty subject-counting/LO policy are still not established.
 
-The DUT catalogue now contains **27 programme leads**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, and four additional routes from the later CAO amendment notice. Two existing records (Sport Science and Pulp and Paper) were also revised using the later notice. All 27 remain unscored while `DUT.method` is `pending`.
+The dated 2027 DUT catalogue contains **27 programme leads**: seven Applied Sciences faculty-flyer routes, eight Engineering and Built Environment ECP routes, eight original CAO Handbook routes, and four additional routes from the later CAO amendment notice. Two existing records (Sport Science and Pulp and Paper) were also revised using the later notice. Three additional current departmental webpages were added as undated references in December 2026; they are not labelled as 2027 courses. All 30 DUT records remain unscored while `DUT.method` is `pending`.
 
 Source: [CAO Entry Requirement Changes for 2027 Entry — 9 November 2026](https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf).
 
@@ -153,9 +153,33 @@ For applicants who missed their programme's final published deadline, DUT direct
 
 A separate DUT page titled “How to apply” still directs readers to **2021 Career leaflets** and contains **2019/2020 application dates**. That legacy page is not used as current 2027 evidence for APS scoring, programme entry or application availability. The current 2027 FAQ instead directs applicants to the current Study Opportunities and Career Leaflets pages to verify each programme's compulsory subjects and points.
 
-This status check does not resolve the APS release gate. The FAQ does not define a university-wide subject-counting formula, the universal treatment of Life Orientation, or how faculty-specific score calculations should be aggregated. DUT remains `method: 'pending'`; all 27 route records remain unscored and review-only.
+This status check does not resolve the APS release gate. The FAQ does not define a university-wide subject-counting formula, the universal treatment of Life Orientation, or how faculty-specific score calculations should be aggregated. DUT remains `method: 'pending'`; all 27 dated 2027 routes and three undated current-page references remain unscored and review-only.
 
-## 8. Official sources
+## 8. Three undated current departmental-page routes — 17 December 2026
+
+A separate review of the current official Career Leaflets index and three live DUT departmental pages added route-level evidence that is useful for discovery but does not carry an intake-year label. Bokamoso stores these records with the source label **“Current DUT departmental page — intake year not stated”**, leaves `sourceYear` unset, and does not present them as confirmed 2027 offers.
+
+### ND: Surveying
+
+The current page publishes a conditional NSC score of **28**. It maps NSC achievement code 7 to 7 points through code 1 to 1 point, doubles the Mathematics and Physical Sciences scores, and gives no points for Life Orientation. Its stated subject minima are Mathematics Level 4, Physical Sciences Level 4 and English (Primary or First Additional) Level 4. The page says final selection remains at the Head of Department’s discretion.
+
+Crucially, the page does **not** state how many other subjects must be included in the total. A different DUT document's general six-subject rule is not silently imported into this undated route page. The route's weighted score is therefore recorded as published information but is not calculated in Bokamoso. The page separately lists NC(V) Level 4 and N4 entry routes; those are not converted into NSC marks.
+
+### ND: Financial Information Systems
+
+The current page requires English Home Language Level 3 or First Additional Language Level 4; Mathematics Level 3 or Mathematical Literacy Level 5; Accounting Level 3; and two additional 20-credit subjects at Level 3. The additional subjects may not include Life Orientation or more than one language. Applicants are ranked using their six best subjects excluding Life Orientation.
+
+The page does not publish a numeric points cut-off or a complete score-conversion table for this route. Bokamoso records the six-best ranking and subject minima, but does not calculate a ranking score. The maximum-one-language restriction remains visible in the note because the current subject matcher cannot enforce it.
+
+### ND: Information Technology
+
+The current page states a minimum of **28 points** with Mathematics or **30 points** with Mathematical Literacy, and says a maximum of six subjects excluding Life Orientation may be used. It also requires English Level 4, Mathematics Level 4 or Mathematical Literacy Level 5, and two additional 20-credit subjects at Level 3; the additional subjects may not include Life Orientation or more than one additional language.
+
+The page is explicit about the route-specific six-subject cap and alternate points thresholds, but it does not identify an intake year. Bokamoso shows those figures as source information only; it does not calculate a DUT total while the institution-wide method remains pending.
+
+**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 27 dated 2027 routes plus these three undated references produce 30 review-only DUT entries. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
+
+## 9. Official sources
 
 - 2027 Application and Registration FAQ: https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
 - 2027 programmes open page: https://www.dut.ac.za/2027-programmes-open-for-applications/
@@ -163,6 +187,9 @@ This status check does not resolve the APS release gate. The FAQ does not define
 - CAO Closing Date Changes — 27 October 2026 (Food Science, Sport Science and Textile Science amended to 30 November): https://www.cao.ac.za/download/Closing%20Date%20Changes%20-%2027.10.2026.pdf
 - 2027 Faculty of Engineering and Built Environment ECP advertisement: https://www.dut.ac.za/wp-content/uploads/2026/10/FEBE-CAO-EXTENDED-APPLICATIONS.pdf
 - Career Leaflets index: https://www.dut.ac.za/student_services/career_leaflets/
+- Current ND: Surveying departmental page (intake year not stated): https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
+- Current ND: Financial Information Systems departmental page (intake year not stated): https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
+- Current ND: Information Technology departmental page (intake year not stated): https://www.dut.ac.za/course/career_leafletsaccinfo-info-tech-pdf/
 - ND: Financial Information Systems route: https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/
 - ND: Surveying route and weighted NSC formula: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
 - Diploma in Analytical Chemistry leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Chemistry.pdf
