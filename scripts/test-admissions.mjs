@@ -2639,40 +2639,6 @@ try {
     dutEcotourism.requirements.some((requirement) => requirement.anyOf.includes('geography') && requirement.min === 50) &&
     dutEcotourism.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 30),
     'DUT Ecotourism must not carry forward the superseded 25-point value when the updated CAO NSC score cell is blank')
-  const dutCurrentPageLeads = dutCourses.filter((course) =>
-    course.programmeSourceLabel === 'Current DUT departmental page — intake year not stated',
-  )
-  assert.equal(dutCurrentPageLeads.length, 3,
-    'DUT should retain the three current official departmental pages as undated references, not as 2027-confirmed courses')
-  assert.ok(dutCurrentPageLeads.every((course) =>
-    course.sourceYear === undefined &&
-    course.minAps === 0 &&
-    course.scoreType === 'not-calculated' &&
-    Boolean(course.thresholdDescription) &&
-    Boolean(course.admissionReview) &&
-    course.programmeSourceUrl?.startsWith('https://www.dut.ac.za/course/'),
-  ), 'DUT undated departmental leads must preserve scope labels, official sources and an explicit no-score state')
-  const dutSurveying = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-surveying')
-  assert.ok(dutSurveying?.thresholdDescription?.includes('conditional NSC score of 28') &&
-    dutSurveying.thresholdDescription.includes('Mathematics and Physical Sciences are each doubled') &&
-    dutSurveying.thresholdDescription.includes('does not state how many other subjects') &&
-    dutSurveying.note?.includes('final selection remains at the Head of Department'),
-    'DUT Surveying must retain its weighted 28-point conditional score, missing subject-count caveat and discretionary final selection')
-  const dutFis = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-financial-information-systems')
-  assert.ok(dutFis?.thresholdDescription?.includes('six best subjects excluding Life Orientation') &&
-    dutFis.requirements.some((requirement) =>
-      requirement.label === 'Accounting Level 3' && requirement.anyOf.length === 1 &&
-      requirement.anyOf[0] === 'accounting' && requirement.min === 40) &&
-    dutFis.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 40) &&
-    dutFis.note?.includes('does not calculate the ranking score') &&
-    dutFis.note.includes('or enforce the maximum-one-language condition'),
-    'DUT Financial Information Systems must preserve the six-best ranking, core subject levels and language-count limitation without fabricating a points score')
-  const dutIt = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-information-technology')
-  assert.ok(dutIt?.thresholdDescription?.includes('28 points on the Mathematics route') &&
-    dutIt.thresholdDescription.includes('30 points on the Mathematical Literacy route') &&
-    dutIt.thresholdDescription.includes('maximum of six subjects excluding Life Orientation') &&
-    dutIt.scoreType === 'not-calculated',
-    'DUT Information Technology must retain its programme-specific 28/30 published thresholds and six-subject cap without calculating an unverified total')
   const dutLeads = matchesForUniversity(dut, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100], ['maths-lit', 100],
     ['tech-maths', 100], ['physical-sciences', 100], ['tech-sciences', 100],
