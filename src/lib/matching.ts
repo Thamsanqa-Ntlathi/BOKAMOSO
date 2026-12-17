@@ -470,8 +470,10 @@ export function evaluateCourse(
   // two English levels have been entered without a different language.
   const wsuSecondLanguageMissing = uni.method === 'wsu' &&
     gaps.some((gap) => gap.includes('WSU Category 1 requires English plus one other language subject'))
+  const cputFormulaRequirementMissing = uni.method === 'cput' &&
+    gaps.some((gap) => /^CPUT Method \\d+ requires/.test(gap))
   const tutScoreIncomplete = uni.method === 'tut' && result.counted.length < 6
-  if ((institutionalApsIncomplete && !wsuSecondLanguageMissing) || tutScoreIncomplete) status = 'review'
+  if ((institutionalApsIncomplete && !wsuSecondLanguageMissing && !cputFormulaRequirementMissing) || tutScoreIncomplete) status = 'review'
 
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility. Most notes do not override a clear
