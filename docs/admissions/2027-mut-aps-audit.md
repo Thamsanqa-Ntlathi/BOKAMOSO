@@ -1,6 +1,6 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 16 December 2026  
+**Review date:** 17 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
@@ -26,13 +26,17 @@ The current official Apply page adds faculty-specific subject requirements:
 - **Engineering:** English, Mathematics and Physics at 50% or above; further departmental screening. No faculty-wide numeric points floor is given on this page.
 - **Applied and Health Sciences:** English, Mathematics, Physical Science, Agricultural Science and Life Sciences at 50% or above; further departmental screening. No complete faculty-wide points formula is given on this page.
 
-Other current official department pages publish programme-specific constructions that differ from the general best-five statement:
+The live departmental pages reveal more precise but non-uniform route rules. These pages do not identify a governing 2027 intake edition, so they are current website evidence rather than confirmation of a 2027 university-wide policy:
 
-- ICT: minimum 23 points from the best six subjects, excluding Life Orientation, with English and Mathematics or Mathematical Literacy included.
-- Accounting and Law: 25-point minimum with a named subject basket; additional subjects are explicitly excluding Life Orientation.
-- Marketing: 25-point minimum; English plus Mathematics, Mathematical Literacy or Accounting and four other subjects; Life Orientation and achievement Levels 1 and 2 are excluded from selection.
+- ICT — mainstream Diploma: 24 points from the best six subjects, excluding Life Orientation and including English plus Mathematics or Mathematical Literacy. The page also describes ranking, possible entrance testing and limited placement.
+- ICT — Extended Curriculum Programme: 23 points from the best six subjects, also excluding Life Orientation and including English plus Mathematics or Mathematical Literacy. It is a distinct four-year route, not the mainstream diploma with a lower score.
+- Marketing: 25 points; English Home Language Level 4 or First Additional Language Level 5; Mathematics Level 4, Mathematical Literacy Level 5 or Accounting Level 4; and any other four subjects at Level 3 or higher. Life Orientation and Levels 1–2 are excluded from selection.
+- Office Management and Technology: 25 points; English Home Language Level 3 or First Additional Language Level 4, plus any other five accredited subjects excluding Life Orientation. The page does not supply a complete conversion table alongside this basket.
+- Accounting and Law: the current page's ECP/RP table gives a 25-point minimum, Accounting Level 4, English Home Language Level 4 or First Additional Language Level 5, Mathematics Level 3 or Mathematical Literacy Level 6, and three additional Level 3 subjects excluding Life Orientation. The table is labelled for the ECP and RP rows; it is not a general rule for every MUT route.
 
-The 2026 First-Year Prospectus repeats the 40–100% conversion but is not a 2027 source and does not supply the missing bands or a universal LO rule. The current Apply page does not publish a complete replacement 2027 score specification.
+The 2026 First-Year Prospectus repeats the incomplete 40–100% conversion. It also lists mainstream Diploma in Information Technology at 25 points and its ECP at 23 points, both using the best six subjects excluding Life Orientation. The current ICT page instead gives 24 points for the mainstream route and 23 for ECP. This is a further official-source discrepancy, and the prospectus is a 2026 edition rather than a confirmed 2027 rule.
+
+Taken together, the current general page's best-five statement, the ICT best-six rules, and the department-specific subject baskets and exclusions do not establish one reliable institution-wide 2027 subject-selection method. The 0–39% bands and universal Life Orientation treatment also remain unpublished.
 
 ## New 2027 programme evidence — official CAO Handbook
 
@@ -80,14 +84,14 @@ Programme-specific requirements can be represented independently where the relev
 
 ## Official sources checked
 
-All pages below were rechecked on 15 December 2026. Where the page does not state an intake year, it is labelled as a current page rather than a 2027 prospectus.
+The live pages below were rechecked on 17 December 2026. Where a page does not state an intake year, it is current website evidence rather than a confirmed 2027 prospectus or policy. The prospectus is explicitly the 2026 edition; the CAO Handbook is the 2027 edition.
 
 1. General admission requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
 2. Apply page and faculty-specific minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
 3. First-Year Prospectus (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
 4. ICT department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
 5. Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
-6. Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
+6. Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/\n7. Office Technology department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
 
 ## Remaining evidence request
 
@@ -102,4 +106,4 @@ Until those points are resolved, the safe learner-facing result is **review / no
 
 ## Additional current institutional notices
 
-MUT's current registration page now publishes 2027 registration dates of **18–22 January 2027** and directs applicants to check their application status via CAO. This is a registration timetable, not evidence that applications for every programme remain open or that places are available. Source: https://www.mut.ac.za/registration/ (current page checked 15 December 2026).
+MUT's current registration page now publishes 2027 registration dates of **18–22 January 2027** and directs applicants to check their application status via CAO. This is a registration timetable, not evidence that applications for every programme remain open or that places are available. Source: https://www.mut.ac.za/registration/ (current page checked 17 December 2026).
