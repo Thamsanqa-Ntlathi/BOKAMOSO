@@ -1,14 +1,13 @@
 # 2027 public-university APS verification board
 
 **Last reviewed:** 17 December 2026  
-**Scope:** the seven public universities whose institution-wide APS/AP/AS calculators remain disabled.  
+**Scope:** the six public universities whose institution-wide APS/AP/AS calculators remain disabled (DUT's general 2027 NSC method was verified on 17 December 2026).  
 **Rule:** a programme's published APS minimum is not enough to activate a university-wide calculator. A method is enabled only when the current official source establishes the scale, counted subject set, bonus treatment, Life Orientation treatment and any route-specific deviations.
 
 ## Current coverage
 
 | Institution | Programme leads | Current evidence | Blocking question | Safe product state |
 |---|---:|---|---|---|
-| DUT | 30 | 27 dated 2027 faculty/CAO routes plus three undated current departmental-page leads (Surveying, Financial Information Systems and Information Technology). Surveying publishes a 28-point conditional NSC score with doubled Mathematics/Physical Sciences but does not state the total subject set; Financial Information Systems ranks six best excluding LO with no numeric cut-off; IT publishes 28/30 subject-route thresholds and a six-subject cap. These route rules differ and none identifies a complete DUT-wide APS method. | Confirm Surveying's included subject set, obtain the FIS ranking conversion/cut-off, and establish whether current IT's six-subject table is the same scoring scheme used across other faculties; confirm the intake year for the three live pages. | Pending; 27 dated 2027 routes and three undated route references remain unscored. |
 | MUT | 22 | Nineteen CAO 2027 NSC routes plus three undated current-page leads for Human Resource Management, Marketing and Public Management. Marketing explicitly excludes LO and Levels 1–2; HRM leaves LO treatment unstated; Public Management has a programme-name/code mismatch against the index, so no code is assigned. Office Technology has a supplementary current departmental page. The historical 2026 General Rules say six recognised 20-credit subjects at Level 3+ excluding LO, while the current general page says five Level 4 subjects for diploma study and a best-five points aggregate; the historical rule is not assumed to apply to 2027. General best-five, ICT best-six, lower-band and university-wide LO conflicts remain. | What are the complete 2027 conversion bands below 40%, universal subject-selection and LO rules, and authoritative route-specific exceptions? Clarify the intake year and LO interpretation for the live HRM/Marketing/Public Management pages, verify the Public Management code/name mapping, and reconcile the five-subject current page with the historical six-subject baseline using a current 2027 rule. | Pending; 22 programme references, of which 19 are dated 2027 CAO routes and three are undated current-page leads; no points or eligibility output. |
 | SMU | 19 | Medicine, Dentistry, Pharmacy, Health Care Sciences and Science/Technology publish different conversions, baskets and/or pre-selection conditions. Some current pages do not identify the 2027 intake; a Pharmacy qualification code conflicts. | Can SMU provide a school/qualification-specific 2027 scoring specification, full conversion tables and resolved programme identifiers? | Pending; research leads only. |
 | SPU | 8 | Official SPU page links its latest undergraduate prospectus as a 2026 document. The 2026 material and official calculator image show base points, Mathematics and Home Language bonuses, and separate LO points. A 2027 prospectus copy is on a third-party host, not yet verified through an inspectable SPU-controlled source. | Confirm the 2027 prospectus and official calculator's seven-subject aggregation, bonus-slot rules and LO points through a current SPU-controlled source. | Pending; the eight catalogue records remain historical 2026 references. |
@@ -16,19 +15,31 @@
 | UNIZULU | 19 | 2026 faculty handbooks describe different systems: some use an 8-point scale with four designated plus two recognised subjects; Science uses six best on a 1–7 scale; Humanities has a five-designated-subject route. Current Computer Science pages conflict on APS and Mathematics minimums. | Which faculty rule applies to each 2027 route, and which current official source resolves the conflicting Computer Science thresholds? | Pending; no common calculator or eligibility output. |
 | VUT | 46 | FMS: complete NSC point bands, LO exclusion, a generic statutory NSC list of six academic examination components plus LO (not explicitly identified as the APS subject-selection rule), and Maths/Language/Other bonus columns; no complete universal bonus stacking order. N3/N4 uses a separate seven-best-subject method. FACS: only IT/Extended IT has an explicit six-subject cap; NDT and Biotechnology differ; Medical Laboratory Science lists LO “Max 3” separately from its 27-point total excluding LO. | Confirm how FMS handles extra NSC subjects and applies course-specific bonus categories; clarify the separate MLS LO row; obtain current 2027 Engineering & Technology and Human Sciences admission-method sources. | Pending; 46 programme research leads only. See 2027-vut-aps-audit.md. |
 
-**Total:** 185 programme research leads across seven pending institutions (including three undated current-page leads at MUT and three undated current departmental-page leads at DUT). These are discovery references, not confirmed matches or admissions offers.
+**Total:** 155 programme research leads across six pending institutions: MUT (22), SMU (19), SPU (8), UFH (41), UNIZULU (19) and VUT (46). These are discovery references, not confirmed matches or admissions offers.
 
 ## Work order
 
-1. **DUT:** resolve whether the scoring architecture must be qualification-specific. The latest CAO amendment notice is now incorporated into 27 programme records; the institution-wide points calculation and subject-selection rules remain unresolved.
-2. **VUT:** reconcile the new 2027 FMS and FACS prospectuses; close the remaining subject aggregation, bonus handling and cross-faculty method gaps. It has the largest pending research catalogue (46 routes).
-3. **MUT:** reconcile the general best-five statement with the ICT best-six route and establish the lower-band and LO rules.
-4. **UFH:** request a 2027 confirmation of the exact university conversion and seven field rules; the source conflict is documented.
-5. **UNIZULU:** map each faculty handbook to a current programme route and resolve the Computer Science conflict.
-6. **SMU:** model the schools' different scoring/pre-selection methods only after a complete authoritative table and programme identifiers are available.
-7. **SPU:** obtain an inspectable 2027 prospectus/calculator from an SPU-controlled source before promoting the third-party copy.
+1. **VUT:** reconcile the new 2027 FMS and FACS prospectuses; close the remaining subject aggregation, bonus handling and cross-faculty method gaps. It has the largest pending research catalogue (46 routes).
+2. **MUT:** reconcile the general best-five statement with the ICT best-six route and establish the lower-band and LO rules.
+3. **UFH:** request a 2027 confirmation of the exact university conversion and seven field rules; the source conflict is documented.
+4. **UNIZULU:** map each faculty handbook to a current programme route and resolve the Computer Science conflict.
+5. **SMU:** model the schools' different scoring/pre-selection methods only after a complete authoritative table and programme identifiers are available.
+6. **SPU:** obtain an inspectable 2027 prospectus/calculator from an SPU-controlled source before promoting the third-party copy.
 
 This order is a research sequence, not a claim that one institution is more important to applicants.
+
+## Recently resolved: Durban University of Technology (DUT) — 17 December 2026
+
+The official DUT **Study Opportunities 2027** guide resolves the general NSC APS method. It defines rating-code bands of 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6 and 80–100%=7. It explicitly instructs applicants to use the **top six subjects, excluding Life Orientation** because LO is not a 20-credit subject. The maximum general score is **42**.
+
+Bokamoso now configures `DUT.method = 'standard7'`, `max = 42`. The general formula is not stretched to cover route-specific exceptions:
+- **Screen Arts and Technology:** the guide publishes a separate weighted 36-point calculation with tripled/doubled subjects and an interview. Bokamoso keeps this route `not-calculated` rather than using the ordinary top-six total.
+- **Internal Auditing and Taxation:** the guide instructs applicants to rank using English plus the next five best results. The four mainstream/ECP routes reserve English in the six-subject basket; their separate subject alternatives, one-language limitation and interview caveat remain visible in the records.
+- **Three undated departmental-page leads** (Surveying, Financial Information Systems and Information Technology) remain review-only. Their route-specific weighting, unknown intake year or incomplete score details are not generalized to the 2027 university formula.
+
+The DUT catalogue has 31 programme records: 28 dated 2027 routes and three undated references. Ordinary 2027 routes can use the verified general score; weighted Screen Arts and undated leads remain unscored/review-only where their own requirements are not safely calculable.
+
+**Primary source:** https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf
 
 ## VUT APS rule-boundary update — 17 December 2026
 
@@ -62,7 +73,7 @@ Before changing `method: 'pending'`:
 
 ## Existing safety invariants
 
-The admissions test suite checks that all seven pending universities:
+The admissions test suite checks that all six pending universities:
 - return a score total of zero and maximum of zero;
 - count no learner subjects;
 - explain that the method is unverified;
