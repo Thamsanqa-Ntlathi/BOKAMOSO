@@ -38,6 +38,8 @@ try {
     'A published September deadline must be marked passed on 17 December 2026')
   assert.equal(getApplicationDeadlineStatus('2026-10-31', deadlineTestToday), 'passed',
     'The expired Applied Sciences extension must be marked passed')
+  assert.equal(getApplicationDeadlineStatus('2026-11-30', deadlineTestToday), 'passed',
+    'The later CAO extension for Food Science, Sport Science and Textile Science must be marked passed by 17 December 2026')
   assert.equal(getApplicationDeadlineStatus('2026-12-31', deadlineTestToday), 'upcoming',
     'The later Engineering/Built Environment ECP extension must remain upcoming on 17 December 2026')
   assert.equal(getApplicationDeadlineStatus('2026-12-17', deadlineTestToday), 'today',
@@ -2432,7 +2434,7 @@ try {
     'DUT route examples must preserve the published Surveying weights and the Financial Information Systems LO exclusion')
   assert.ok(dut.methodNote.includes('Tourism Management') && dut.methodNote.includes('Pulp and Paper'),
     'DUT directory note must point learners to the latest CAO amendments across affected programme routes')
-  assert.ok(dut.methodNote.includes('no late applications or walk-ins') && dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('31 October') && dut.methodNote.includes('31 December 2026') && dut.methodNote.includes('Central Applications Clearing House (CACH)'),
+  assert.ok(dut.methodNote.includes('no late applications or walk-ins') && dut.methodNote.includes('30 September 2026') && dut.methodNote.includes('31 October') && dut.methodNote.includes('30 November') && dut.methodNote.includes('31 December 2026') && dut.methodNote.includes('Central Applications Clearing House (CACH)'),
     'DUT directory note must distinguish the general close from later programme-specific extensions, reject late applications after each applicable deadline and point to CACH')
   assert.equal(dutCourses.length, 27,
     'DUT should expose its 15 original faculty-flyer leads, eight CAO Handbook routes and four additional CAO amendment routes')
@@ -2475,9 +2477,26 @@ try {
   assert.ok(dutCourses.filter((course) => course.pathway === true && course.faculty === 'Engineering and the Built Environment').every((course) =>
     course.applicationDeadline === '2026-12-31' && course.thresholdDescription?.includes('no numeric APS total'),
   ), 'DUT 2027 Engineering ECP leads must preserve the stated 31 December deadline and the absence of a numeric APS')
-  assert.ok(dutCourses.filter((course) => course.programmeSourceUrl === 'https://www.dut.ac.za/wp-content/uploads/2026/10/FAS-CAO-EXTENDED-APPLICATIONS-ADVERT.pdf').every((course) =>
-    course.applicationDeadline === '2026-10-31',
-  ), 'DUT Applied Sciences faculty-flyer leads must preserve the 31 October 2026 extension date')
+  const dutAppliedScienceCodes = ['DU-D-BBT', 'DU-D-BFS', 'DU-D-BSY', 'DU-D-SSM', 'DU-D-ATT', 'DU-D-NS3', 'DU-D-SHL']
+  const dutAppliedScienceDeadlines = Object.fromEntries(dutCourses
+    .filter((course) => dutAppliedScienceCodes.includes(course.programmeCode))
+    .map((course) => [course.programmeCode, course.applicationDeadline]))
+  assert.deepEqual(dutAppliedScienceDeadlines, {
+    'DU-D-BBT': '2026-10-31',
+    'DU-D-BFS': '2026-11-30',
+    'DU-D-BSY': '2026-10-31',
+    'DU-D-SSM': '2026-11-30',
+    'DU-D-ATT': '2026-11-30',
+    'DU-D-NS3': '2026-10-31',
+    'DU-D-SHL': '2026-10-31',
+  }, 'DUT Applied Sciences must respect the later CAO change for Food Science, Sport Science and Textile, without moving the other four deadlines')
+  const dutCaoClosingChangesUrl = 'https://www.cao.ac.za/download/Closing%20Date%20Changes%20-%2027.10.2026.pdf'
+  assert.ok(dutCourses.filter((course) => ['DU-D-BFS', 'DU-D-SSM', 'DU-D-ATT'].includes(course.programmeCode)).every((course) =>
+    course.supportingSources?.some((source) =>
+      source.url === dutCaoClosingChangesUrl && source.label.includes('27 October 2026')),
+  ), 'The three updated DUT Applied Sciences deadlines must link directly to the official 27 October CAO change notice')
+  assert.ok(dut.methodNote.includes('30 November') && dut.methodNote.includes('Food Science') && dut.methodNote.includes('Textile Science'),
+    'DUT institution guidance must distinguish the later November deadline revisions from the original October extension')
   const dutCaoAmendments = dutCourses.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf',
   )
