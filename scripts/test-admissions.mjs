@@ -2475,8 +2475,8 @@ try {
     'DUT should expose 27 dated 2027 faculty/CAO leads plus three undated official departmental-page references')
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
     'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should be the only 28-point DUT routes')
-  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 21,
-    'DUT routes without a single published numeric point total must use a descriptive NSC-entry label, never a made-up APS')
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 24,
+    'DUT routes without a single published generic APS total must use descriptive source labels, never a made-up APS')
 
   const dutCaoRoutes = dutCourses.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
@@ -2598,7 +2598,8 @@ try {
   const dutFis = dutCurrentPageLeads.find((course) => course.id === 'dut-current-nd-financial-information-systems')
   assert.ok(dutFis?.thresholdDescription?.includes('six best subjects excluding Life Orientation') &&
     dutFis.requirements.some((requirement) =>
-      requirement.anyOf.includes('accounting') && requirement.minimumBySubject?.['accounting'] === undefined) &&
+      requirement.label === 'Accounting Level 3' && requirement.anyOf.length === 1 &&
+      requirement.anyOf[0] === 'accounting' && requirement.min === 40) &&
     dutFis.requirements.some((requirement) => requirement.minSubjects === 2 && requirement.min === 40) &&
     dutFis.note?.includes('does not calculate the ranking score') &&
     dutFis.note.includes('does not enforce the maximum-one-language condition'),
