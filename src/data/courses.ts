@@ -213,6 +213,13 @@ const DUT_EBE_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FEB
 const DUT_FAS_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Applied Sciences notice is a programme-specific CAO snapshot, not a reusable DUT calculator. The notice set 31 October 2026 as the initial closing date for this programme; that date has passed as at 17 December 2026. All entries remain unscored research leads.'
 const DUT_EBE_REVIEW = 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. This official 2027 Faculty of Engineering and the Built Environment notice publishes NSC subject-level requirements and states NSC degree entry, but no numeric APS total. Its programme-specific notice lists 31 December 2026 as the closing date. Treat this as a dated CAO notice, verify availability with DUT/CAO, and do not interpret the subject levels as a calculated APS.'
 const DUT_OTHER_SUBJECTS = TUT_OTHER_SUBJECTS
+const DUT_CURRENT_PAGE_SOURCE_LABEL = 'Current DUT departmental page — intake year not stated'
+const DUT_CURRENT_PAGE_REVIEW =
+  'This is a current official DUT departmental webpage, but it does not identify the intake year. Bokamoso records it as undated page evidence rather than a confirmed 2027 requirement. DUT’s institution-wide APS method remains pending, so the route is not scored and does not produce an eligibility decision.'
+const DUT_CURRENT_PAGE_OTHER_SUBJECTS = [
+  ...DUT_CAO_OTHER_SUBJECTS,
+  'physical-sciences', 'tech-sciences', 'life-sciences',
+]
 const dutMathsOrTech = (min: number) => ({
   anyOf: ['maths', 'tech-maths'], min, label: 'Mathematics or Technical Mathematics',
 })
@@ -917,6 +924,93 @@ export const COURSES: Course[] = [
     careers: ['Ecotourism guide', 'Conservation tourism officer', 'Eco-lodge operations coordinator'],
     note: 'The older CAO listing showed 25 points, but the 9 November 2026 update leaves the new NSC score cell blank. The prior 25-point threshold is therefore not carried forward. The new subject conditions replace the earlier combination; first preference goes to applicants who have not previously studied at another university.',
   },
+  {
+    id: 'dut-current-nd-surveying',
+    uni: 'dut',
+    name: 'ND: Surveying',
+    faculty: 'Engineering and the Built Environment',
+    minAps: 0,
+    thresholdDescription: 'The current departmental page gives a conditional NSC score of 28 using its own weighted points method: Mathematics and Physical Sciences are each doubled and Life Orientation receives no points. The page does not state how many other subjects are included; this is not calculated as a generic DUT APS.',
+    scoreType: 'not-calculated',
+    programmeSourceUrl: 'https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/',
+    programmeSourceLabel: DUT_CURRENT_PAGE_SOURCE_LABEL,
+    admissionReview: DUT_CURRENT_PAGE_REVIEW,
+    requirements: [
+      { anyOf: ['english-hl', 'english-fal'], min: 50, label: 'English Home Language or First Additional Language Level 4' },
+      { anyOf: ['maths'], min: 50, label: 'Mathematics Level 4' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences Level 4' },
+    ],
+    careers: ['Land survey technician', 'Surveying technologist', 'Geomatics technician'],
+    note: 'The page says the 28-point score is for conditional acceptance and final selection remains at the Head of Department’s discretion. It also lists separate NC(V) Level 4 and N4 entry routes. The NSC scoring paragraph doubles Mathematics and Physical Sciences and excludes Life Orientation, but it does not specify the total subject set. Do not infer a six-subject rule from another DUT document.',
+  },
+  {
+    id: 'dut-current-nd-financial-information-systems',
+    uni: 'dut',
+    name: 'ND: Financial Information Systems',
+    faculty: 'Accounting and Informatics',
+    minAps: 0,
+    thresholdDescription: 'Applicants are ranked using their six best subjects excluding Life Orientation; the current page does not publish a numeric points cut-off or a complete points conversion for this route.',
+    scoreType: 'not-calculated',
+    programmeSourceUrl: 'https://www.dut.ac.za/course/career_leafletsaccinfo-fin-info-systems-tech-pdf/',
+    programmeSourceLabel: DUT_CURRENT_PAGE_SOURCE_LABEL,
+    admissionReview: DUT_CURRENT_PAGE_REVIEW,
+    nscEndorsement: 'diploma',
+    requirements: [
+      {
+        anyOf: ['english-hl', 'english-fal'],
+        min: 40,
+        minimumBySubject: { 'english-hl': 40, 'english-fal': 50 },
+        label: 'English Home Language Level 3 or First Additional Language Level 4',
+      },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 40,
+        minimumBySubject: { maths: 40, 'maths-lit': 60 },
+        label: 'Mathematics Level 3 or Mathematical Literacy Level 5',
+      },
+      { anyOf: ['accounting'], min: 40, label: 'Accounting Level 3' },
+      {
+        anyOf: DUT_CURRENT_PAGE_OTHER_SUBJECTS,
+        min: 40,
+        minSubjects: 2,
+        distinctFromPrevious: true,
+        label: 'Two further 20-credit subjects at Level 3 (not more than one language)',
+      },
+    ],
+    careers: ['Financial systems analyst', 'Accounting systems technician', 'Business information systems assistant'],
+    note: 'The departmental page ranks applicants using the six best subjects excluding Life Orientation. The two additional 20-credit subjects cannot include LO or more than one language. Bokamoso can check the listed subject minima but does not calculate the ranking score or enforce the maximum-one-language condition.',
+  },
+  {
+    id: 'dut-current-nd-information-technology',
+    uni: 'dut',
+    name: 'ND: Information Technology',
+    faculty: 'Accounting and Informatics',
+    minAps: 0,
+    thresholdDescription: 'Published minimum: 28 points on the Mathematics route or 30 points on the Mathematical Literacy route; a maximum of six subjects excluding Life Orientation may be used. The departmental page does not identify the intake year and this route is not scored by Bokamoso.',
+    scoreType: 'not-calculated',
+    programmeSourceUrl: 'https://www.dut.ac.za/course/career_leafletsaccinfo-info-tech-pdf/',
+    programmeSourceLabel: DUT_CURRENT_PAGE_SOURCE_LABEL,
+    admissionReview: DUT_CURRENT_PAGE_REVIEW,
+    nscEndorsement: 'diploma',
+    requirements: [
+      { anyOf: ['english-hl', 'english-fal'], min: 50, label: 'English Home Language or First Additional Language Level 4' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 50,
+        minimumBySubject: { maths: 50, 'maths-lit': 70 },
+        label: 'Mathematics Level 4 or Mathematical Literacy Level 5',
+      },
+      {
+        anyOf: DUT_CURRENT_PAGE_OTHER_SUBJECTS,
+        min: 40,
+        minSubjects: 2,
+        distinctFromPrevious: true,
+        label: 'Two further 20-credit subjects at Level 3 (not more than one additional language)',
+      },
+    ],
+    careers: ['Software developer', 'IT support specialist', 'Systems analyst'],
+    note: 'The official page explicitly caps the calculation at six subjects excluding Life Orientation. The two additional 20-credit subjects cannot include LO or more than one additional language. Its point thresholds are shown as source information only; Bokamoso does not calculate a DUT total while the institution-wide scoring method remains pending.',
+  },,
 
   // ─── UNISA 2027 (official qualification pages) ─────────────────────────────
   // UNISA's institution-wide APS is calculated independently from programme
