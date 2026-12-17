@@ -2067,6 +2067,8 @@ try {
     'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
   assert.equal(mutCurrentPageLeads.length, 2,
     'MUT should separately expose two current departmental webpage leads whose intake year is not stated')
+  assert.equal(mutCourses.length, 21,
+    'MUT should keep 19 dated 2027 CAO routes and two undated current-page leads as separate records')
   assert.ok(mut2027Courses.every((course) =>
     course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
     Boolean(course.programmeCode) &&
@@ -2118,7 +2120,7 @@ try {
       requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 50) &&
     mutMarketing.requirements.some((requirement) => requirement.minSubjects === 4 && requirement.min === 30),
   'MUT Marketing current-page lead should preserve its 25-point published minimum, programme identifier and full NSC subject basket')
-  assert.ok(mutMarketing?.note?.includes('Life Orientation and Levels 1–2 subjects'),
+  assert.ok(mutMarketing?.note?.includes('Life Orientation and Level 1–2 subjects'),
     'MUT Marketing should preserve its explicit LO and lower-achievement-level exclusions')
   const mutHrm = COURSES.find((course) => course.id === 'mut-diploma-human-resource-management-current-page')
   assert.ok(mutHrm?.minAps === 25 &&
