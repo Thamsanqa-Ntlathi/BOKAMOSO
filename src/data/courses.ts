@@ -154,6 +154,7 @@ const vutOtherLanguage = (min: number) => ({
 
 const DUT_CAO_SOURCE_URL = 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf'
 const DUT_CAO_CHANGES_URL = 'https://www.cao.ac.za/download/Entry%20Requirement%20Changes%202027%20Entry%20-%2009.11.2026.pdf'
+const DUT_CAO_CLOSING_CHANGES_URL = 'https://www.cao.ac.za/download/Closing%20Date%20Changes%20-%2027.10.2026.pdf'
 const DUT_CAO_REVIEW =
   'This 2027 programme route is transcribed from the official CAO Handbook. DUT’s institution-wide APS conversion and cross-faculty subject-counting method remain unverified, so this is a programme reference only and must remain review-only. Where the handbook states “not more than one language” among the additional subjects, that restriction is retained in the note because the current subject matcher cannot enforce a maximum-language count. Verify programme availability and any late-application status directly with DUT/CAO.'
 const DUT_CAO_OTHER_SUBJECTS = [
@@ -261,9 +262,10 @@ export const COURSES: Course[] = [
     minAps: 28,
     programmeCode: 'DU-D-BBT',
     sourceYear: 2027,
-    applicationDeadline: '2026-10-31',
+    applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
-    admissionReview: DUT_FAS_REVIEW,
+    supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
+    admissionReview: 'The programme requirements are transcribed from the official 2027 DUT Applied Sciences notice. The CAO closing-date change dated 27 October 2026 extended Textile Science from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s institution-wide APS method remains pending, so this is an unscored research lead.',
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), lifeScienceOnly(50), dutOtherSubjects(50, 1)],
     careers: ['Biotechnology laboratory technologist', 'Bioprocess technician', 'Quality control analyst'],
@@ -277,9 +279,10 @@ export const COURSES: Course[] = [
     minAps: 28,
     programmeCode: 'DU-D-BFS',
     sourceYear: 2027,
-    applicationDeadline: '2026-10-31',
+    applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_FAS_SOURCE_URL,
-    admissionReview: 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. The 2027 faculty notice publishes 28 points and the English, Mathematics and Physical Sciences Level 4 requirements, but the Life Sciences line does not show a separate level in the notice. Bokamoso does not infer that missing threshold. The notice set 31 October 2026 as the closing date; that date has passed as at 14 December 2026. This is an unscored research lead.',
+    supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
+    admissionReview: 'DUT has not yet had a complete institution-wide APS conversion and subject-counting method verified in Bokamoso. The 2027 faculty notice publishes 28 points and the English, Mathematics and Physical Sciences Level 4 requirements, but the Life Sciences line does not show a separate level in the notice. Bokamoso does not infer that missing threshold. The official CAO closing-date change dated 27 October 2026 extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. This is an unscored research lead.',
     nscEndorsement: 'bachelor',
     requirements: [eng(50), pureMaths(50), physicalScience(50), dutOtherSubjects(50, 1)],
     careers: ['Food technologist', 'Food safety analyst', 'Product development technologist'],
@@ -310,9 +313,10 @@ export const COURSES: Course[] = [
     minAps: 28,
     programmeCode: 'DU-D-SSM',
     sourceYear: 2027,
-    applicationDeadline: '2026-10-31',
+    applicationDeadline: '2026-11-30',
     programmeSourceUrl: DUT_CAO_CHANGES_URL,
-    admissionReview: 'The 9 November 2026 CAO entry-change notice is the latest source for this qualification: it confirms the 28-point NSC Degree route and reduces the additional 20-credit subjects at Level 4 from three to two. The separate DUT Applied Sciences extension flyer gives 31 October 2026 as the programme closing date; that date has passed. DUT’s institution-wide APS calculation remains unverified, and the Sport Science subject option is not separately selectable in Bokamoso, so this route stays a research lead.',
+    supportingSources: [{ label: 'CAO closing-date changes — 27 October 2026', url: DUT_CAO_CLOSING_CHANGES_URL }],
+    admissionReview: 'The 9 November 2026 CAO entry-change notice is the latest source for this qualification: it confirms the 28-point NSC Degree route and reduces the additional 20-credit subjects at Level 4 from three to two. The CAO closing-date change dated 27 October 2026 separately extended this programme from 31 October to 30 November 2026; the later date had passed by 17 December 2026. DUT’s institution-wide APS calculation remains unverified, and the Sport Science subject option is not separately selectable in Bokamoso, so this route stays a research lead.',
     nscEndorsement: 'bachelor',
     requirements: [
       eng(50),
