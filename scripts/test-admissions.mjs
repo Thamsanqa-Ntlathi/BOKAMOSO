@@ -306,12 +306,12 @@ try {
 
   // Safety invariant: institutions with unresolved official APS methods must never
   // turn high learner marks into a provisional score or eligibility outcome.
-  const expectedPendingUniversityIds = ['dut', 'mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
+  const expectedPendingUniversityIds = ['mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
   const pendingUniversities = Object.values(UNIVERSITY_MAP).filter((university) => university.method === 'pending')
   assert.deepEqual(
     pendingUniversities.map((university) => university.id).sort(),
     expectedPendingUniversityIds,
-    'All seven institutions with unresolved official methods must remain explicitly pending',
+    'All six institutions with unresolved official methods must remain explicitly pending',
   )
   const highMarksPendingProfile = profile([
     ['english-fal', 96], ['sepedi-hl', 96], ['maths', 96], ['maths-lit', 96],
