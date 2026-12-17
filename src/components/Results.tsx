@@ -4,6 +4,7 @@ import { UNIVERSITY_MAP } from '@/data/universities'
 import { computeAps, getProfileInputIssue } from '@/lib/aps'
 import { getApsCompletionWarning, matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
+import { getApplicationDeadlineStatus } from '@/lib/deadlines'
 
 interface Props {
   profile: LearnerProfile
@@ -185,7 +186,18 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.programmeCode && <span>Qualification code: {match.course.programmeCode}</span>}
               {match.course.saqaId && <span>SAQA ID: {match.course.saqaId}</span>}
               {match.course.sourceYear && <span>Prospectus: {match.course.sourceYear}</span>}
-              {match.course.applicationDeadline && <span>Published CAO closing date: {new Date(`${match.course.applicationDeadline}T00:00:00`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>}
+              {match.course.applicationDeadline && (() => {
+                const status = getApplicationDeadlineStatus(match.course.applicationDeadline)
+                const dateLabel = new Date(`${match.course.applicationDeadline}T00:00:00`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+                const statusLabel = status === 'passed'
+                  ? ' · published date has passed; check for an official extension or reopening'
+                  : status === 'today'
+                    ? ' · published date is today'
+                    : status === 'upcoming'
+                      ? ' · published date has not yet passed; confirm current application status'
+                      : ' · confirm date with the institution'
+                return <span>Published application deadline: {dateLabel}{statusLabel}</span>
+              })()}
               {match.course.campuses?.length && <span>Listed campus: {match.course.campuses.join(', ')}</span>}
             </div>
           )}
