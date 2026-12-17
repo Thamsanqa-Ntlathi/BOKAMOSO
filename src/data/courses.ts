@@ -1093,7 +1093,7 @@ export const COURSES: Course[] = [
       },
     ],
     careers: ['Internal auditor', 'Risk and compliance officer', 'Internal controls analyst'],
-    note: 'The guide lists Mathematics Level 4 with two additional 20-credit subjects at Level 3 (not more than one language), plus one further recognised 20-credit NSC subject under the G7 rule. It also shows an alternative combination of English, Mathematics or Mathematical Literacy, Accounting Level 4, one other 20-credit subject and one additional G7-recognised subject. Applicants are ranked on English plus the next five best results; the department may interview. The ECP CAO route is separately listed as DU-D-DI4.',
+    note: 'The guide lists Mathematics Level 4 with two additional 20-credit subjects at Level 3 (not more than one language), plus one further recognised 20-credit NSC subject under the G7 rule. It also shows an alternative combination of English, Mathematics or Mathematical Literacy, Accounting Level 4, one other 20-credit subject and one additional G7-recognised subject. Applicants are ranked on English plus the next five best results; departmental selection may include an interview. The ECP CAO route is separately listed as DU-D-DI4.',
   },
   {
     id: 'dut-diploma-internal-auditing-ecp',
