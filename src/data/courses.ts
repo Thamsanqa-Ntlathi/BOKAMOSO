@@ -7598,7 +7598,7 @@ COURSES.push(
     nscEndorsement: 'diploma',
     requirements: [{ anyOf: ['accounting'], min: 50, label: 'Accounting' }, eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 60 } }],
     careers: ["Financial systems analyst","Accounting systems clerk","Finance data technician"],
-    note: "The 2027 Accountancy table requires Accounting Level 4, English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 5; APS 20 with Mathematics/Technical Mathematics or 22 with Mathematical Literacy. excluding Life Orientation.",
+    note: "The 2027 Management Sciences prospectus requires Accounting Level 4, English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 5; APS 20 with Mathematics/Technical Mathematics or 22 with Mathematical Literacy, excluding Life Orientation. The prospectus also lists Accounting and Mathematics as programme bonus subjects; Bokamoso does not calculate these bonuses while the VUT method remains pending.",
   },
   {
     id: "vut-dip-cost-and-management-accounting",
@@ -7613,7 +7613,7 @@ COURSES.push(
     nscEndorsement: 'diploma',
     requirements: [{ anyOf: ['accounting'], min: 50, label: 'Accounting' }, eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 60 } }],
     careers: ["Cost accountant","Management accounting technician","Budget analyst"],
-    note: "The 2027 Accountancy table requires Accounting Level 4, English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 5; APS 20 with Mathematics/Technical Mathematics or 22 with Mathematical Literacy. excluding Life Orientation.",
+    note: "The 2027 Management Sciences prospectus requires Accounting Level 4, English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 5; APS 20 with Mathematics/Technical Mathematics or 22 with Mathematical Literacy, excluding Life Orientation. The prospectus also lists Accounting and Mathematics as programme bonus subjects; Bokamoso does not calculate these bonuses while the VUT method remains pending.",
   },
   {
     id: "vut-dip-internal-auditing",
@@ -7628,7 +7628,7 @@ COURSES.push(
     nscEndorsement: 'diploma',
     requirements: [{ anyOf: ['accounting'], min: 50, label: 'Accounting' }, eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 70 } }],
     careers: ["Internal auditor","Risk assurance associate","Compliance officer"],
-    note: "The 2027 Accountancy table requires Accounting Level 4, English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 6; APS 20 with Mathematics/Technical Mathematics or 23 with Mathematical Literacy. excluding Life Orientation.",
+    note: "The 2027 Management Sciences prospectus requires Accounting Level 4, English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 6; APS 20 with Mathematics/Technical Mathematics or 23 with Mathematical Literacy, excluding Life Orientation. The prospectus also lists Accounting and Mathematics as programme bonus subjects; Bokamoso does not calculate these bonuses while the VUT method remains pending.",
   },
   {
     id: "vut-dip-human-resource-management",
@@ -7641,9 +7641,9 @@ COURSES.push(
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
-    requirements: [eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 50 } }, vutOther(50)],
+    requirements: [eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 50 } }, vutOther(50, 'One other subject at Level 4'), vutOther(40, 'Three additional subjects at Level 3 or higher', 3)],
     careers: ["Human resources officer","Recruitment coordinator","Training administrator"],
-    note: "The 2027 table requires English Level 4, Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4, and one other subject at Level 4. Minimum APS 20 with Mathematics/Technical Mathematics or 21 with Mathematical Literacy, excluding Life Orientation.",
+    note: "The 2027 Management Sciences prospectus requires English Level 4, Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4, one separate other subject at Level 4, and three further subjects each at Level 3 or higher (minimum combined score 9). Minimum APS 20 with Mathematics/Technical Mathematics or 21 with Mathematical Literacy, excluding Life Orientation. VUT's faculty APS calculation remains unverified in Bokamoso; no eligibility decision is made.",
   },
   {
     id: "vut-dip-logistics-and-supply-chain-management",
