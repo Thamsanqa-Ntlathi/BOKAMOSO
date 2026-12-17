@@ -145,6 +145,7 @@ const courseRows = courseObjects.map((object) => ({
   thresholdDescription: resolvedStringValue(getProperty(object, 'thresholdDescription', courseSource), courseSource),
   applicationDeadline: resolvedStringValue(getProperty(object, 'applicationDeadline', courseSource), courseSource),
   programmeSourceUrl: resolvedStringValue(getProperty(object, 'programmeSourceUrl', courseSource), courseSource),
+  supportingSources: getProperty(object, 'supportingSources', courseSource),
   admissionReview: resolvedStringValue(getProperty(object, 'admissionReview', courseSource), courseSource),
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
@@ -182,6 +183,17 @@ for (const row of courseRows) {
   }
   if (row.programmeSourceUrl) {
     assert(/^https:\/\//.test(row.programmeSourceUrl), `Course ${row.id} has a programme source URL that is not HTTPS.`)
+  }
+  if (row.supportingSources) {
+    const sources = resolvedArrayElements(row.supportingSources, courseSource)
+    assert(sources.length > 0, `Course ${row.id} has an empty supporting source list.`)
+    for (const source of sources) {
+      const label = resolvedStringValue(getProperty(source, 'label', courseSource), courseSource)
+      const url = resolvedStringValue(getProperty(source, 'url', courseSource), courseSource)
+      assert(Boolean(label && label.trim().length >= 8), `Course ${row.id} has a supporting source without a useful label.`)
+      assert(Boolean(url && /^https:\/\//.test(url)), `Course ${row.id} has a supporting source that is missing or not HTTPS.`)
+      assert(url !== row.programmeSourceUrl, `Course ${row.id} repeats its primary programme source as a supporting source.`)
+    }
   }
   if (row.admissionReview) {
     assert(Boolean(row.programmeSourceUrl), `Course ${row.id} needs a direct programme URL when an admission review is required.`)
