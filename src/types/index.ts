@@ -80,6 +80,8 @@ export interface Course {
   scoreType?: 'aps' | 'not-calculated'
   /** Direct official programme page used for a current cross-check, where available. */
   programmeSourceUrl?: string
+  /** Additional official pages that corroborate, supplement or qualify the primary programme source. */
+  supportingSources?: { label: string; url: string }[]
   /** Non-computational admission ambiguity that must be confirmed with the institution. */
   admissionReview?: string
   requirements: SubjectRequirement[]
