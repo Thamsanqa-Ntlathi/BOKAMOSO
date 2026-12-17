@@ -31,9 +31,27 @@ The same prospectus lists qualification-specific APS thresholds and bonus subjec
 
 The official 17th-edition 2027 Applied & Computer Sciences prospectus gives a maximum-six-subject calculation excluding Life Orientation for the Diploma in Information Technology and Extended Information Technology route. It does not state that this subject-count rule applies to every programme in that faculty. Other routes use their own descriptions: Non-Destructive Testing gives a 19-point total excluding LO; Biotechnology gives a 23-point total, says to count any subjects except LO, and identifies separate bonus points for pure Mathematics and Physical Sciences above Level 4; Medical Laboratory Science publishes a 27-point total excluding LO. These route-level differences make it unsafe to generalise the IT six-subject rule to all FACS programmes.
 
+### Subject-count and exception review — 17 December 2026
+
+A closer read of the actual 2027 faculty prospectuses narrows the unresolved questions:
+
+**Management Sciences — NSC route**
+- Its generic NSC section lists one Home Language, one Home or First Additional Language, Mathematics / Technical Mathematics / Mathematical Literacy, Life Orientation, and three other subjects. This describes six academic subject components plus LO for the stated standard NSC route.
+- The prospectus does **not** say whether a learner who has more academic NSC subjects than those listed should use every subject or select a particular best-subject set. It also does not describe a universal subject-selection order for the eight Management Sciences programme routes.
+- Table 1 provides separate bonus columns for Mathematics, Language and Other. The programme pages name bonus subjects for particular qualifications (for example, Accounting and Mathematics for several Accountancy routes), but the prospectus does not fully define how the category columns and named subject bonuses are combined in every applicant case. Bokamoso therefore stores those programme bonuses as source notes and does not calculate them.
+- The FET N3/N4/N5/N6 path is a separate admission route: the prospectus expressly refers to seven best subjects for the specified N4/N5 or N5/N6 combinations and supplies a different N-qualification scoring table. That rule must not be applied to an NSC learner's APS.
+
+**Applied & Computer Sciences — route-specific limits**
+- The six-subject maximum excluding LO is explicit for the Diploma in Information Technology and Extended Diploma in IT. The source does not extend it to all FACS programmes.
+- Non-Destructive Testing publishes a 19-point NSC total excluding LO, but does not publish the same six-subject cap in the cited route section.
+- Biotechnology publishes 23 points excluding LO, instructs applicants to count any subjects except LO, and describes extra points for Pure Mathematics and Physical Sciences above Level 4. The route note does not provide a complete cross-faculty bonus aggregation rule.
+- Medical Laboratory Science publishes 27 points excluding LO. Its table separately lists Life Orientation as **“Max 3”**, while the total is explicitly marked **excluding LO**. Bokamoso now preserves that separate row as a confirmation caveat and does not silently add three points to the 27-point total.
+
+These distinctions mean the new evidence is more than a missing-band problem: the FMS subject-slot and bonus rules and the FACS programme-specific subject/LO handling must be kept separate. The Engineering & Technology and Human Sciences faculties still do not have complete, current 2027 faculty prospectuses in the verified source set.
+
 ### Current decision
 
-The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus bands for that faculty, but not its full aggregation/subject-selection rule; the FACS source confirms a six-subject cap for IT routes only and distinct rules for other programmes. The wider institution's programme and faculty variations still need reconciliation with the Engineering and Technology and Human Sciences source sets.
+The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus columns, and identifies six academic subject components plus LO for the generic NSC entry route, but does not say how extra subjects or all qualification-specific bonus rules are aggregated. The FACS source confirms a six-subject cap for IT routes only; NDT, Biotechnology and Medical Laboratory Science have distinct totals, and the MLS table's separate LO 'Max 3' row must not be added to its 27-point total marked excluding LO. The wider institution's programme and faculty variations still need reconciliation with the Engineering and Technology and Human Sciences source sets.
 
 Bokamoso therefore keeps all 46 VUT programme records as review-only research leads. A learner cannot receive a VUT APS total, shortfall, or eligibility outcome from these entries. No university-wide scoring method has been inferred from the FMS table or the IT-only six-subject rule.
 
