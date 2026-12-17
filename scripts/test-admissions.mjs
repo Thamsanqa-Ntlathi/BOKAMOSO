@@ -2222,8 +2222,8 @@ try {
   assert.equal(vut.method, 'pending',
     'VUT must remain pending because the new faculty prospectuses do not establish one common subject aggregation rule')
   assert.ok(vut.methodNote.includes('0–29% = 1') && vut.methodNote.includes('90–100% = 8') &&
-    vut.methodNote.includes('six academic subject components plus LO') &&
-    vut.methodNote.includes('does not say how extra academic subjects should be selected') &&
+    vut.methodNote.includes('six academic examination components plus LO') &&
+    vut.methodNote.includes('does not explicitly say whether that list defines the APS subject set') &&
     vut.methodNote.includes('six-subject cap is explicit only for IT and Extended IT') &&
     vut.methodNote.includes('seven-best-subject rule') &&
     vut.methodNote.includes("'Max 3'"),
