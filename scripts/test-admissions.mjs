@@ -2050,6 +2050,17 @@ try {
   const mutCourses = COURSES.filter((course) => course.uni === 'mut')
   assert.equal(mut.method, 'pending',
     'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
+  assert.equal(mut.max, 0,
+    'MUT must not expose an APS scale while the university-wide conversion and subject rules remain unresolved')
+  assert.ok(
+    mut.methodNote.includes('best five') &&
+    mut.methodNote.includes('0–39%') &&
+    mut.methodNote.includes('best six excluding LO') &&
+    mut.methodNote.includes('24 points mainstream') &&
+    mut.methodNote.includes('23 ECP') &&
+    mut.methodNote.includes('25/23 points'),
+    'MUT learner guidance must surface the current best-five/best-six and 2026/current IT threshold conflicts without calculating a score',
+  )
   assert.equal(mutCourses.length, 19,
     'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
   assert.ok(mutCourses.every((course) =>
