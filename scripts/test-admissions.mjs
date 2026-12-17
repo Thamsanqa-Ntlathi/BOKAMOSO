@@ -2213,6 +2213,16 @@ try {
     'vut-dip-retail-business-management': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
     'vut-dip-sport-management': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
   }
+  const vutFmsMathsLitMinimums = {
+    'vut-dip-financial-information-systems': 60,
+    'vut-dip-cost-and-management-accounting': 60,
+    'vut-dip-internal-auditing': 70,
+    'vut-dip-human-resource-management': 50,
+    'vut-dip-logistics-and-supply-chain-management': 50,
+    'vut-dip-marketing': 50,
+    'vut-dip-retail-business-management': 50,
+    'vut-dip-sport-management': 50,
+  }
   for (const [id, alternatives] of Object.entries(vutFmsAlternativeAps)) {
     const course = COURSES.find((item) => item.id === id)
     assert.ok(course, `VUT FMS 2027 route ${id} must be present`)
@@ -2221,8 +2231,9 @@ try {
     assert.deepEqual(course.minApsBySubject, alternatives,
       `VUT FMS route ${id} must preserve its distinct Mathematics, Technical Mathematics and Mathematical Literacy APS thresholds`)
     assert.ok(course.requirements.some((requirement) =>
-      requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 50),
-    `VUT FMS route ${id} must preserve the NSC subject-level threshold for Mathematical Literacy`)
+      requirement.anyOf.includes('maths-lit') &&
+      requirement.minimumBySubject?.['maths-lit'] === vutFmsMathsLitMinimums[id]),
+    `VUT FMS route ${id} must preserve its published NSC Mathematical Literacy subject-level threshold`)
   }
   for (const id of [
     'vut-dip-logistics-and-supply-chain-management',
