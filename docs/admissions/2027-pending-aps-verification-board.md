@@ -37,7 +37,7 @@ Bokamoso now configures `DUT.method = 'standard7'`, `max = 42`. The general form
 - **Internal Auditing and Taxation:** the guide instructs applicants to rank using English plus the next five best results. The four mainstream/ECP routes reserve English in the six-subject basket; their separate subject alternatives, one-language limitation and interview caveat remain visible in the records.
 - **Three undated departmental-page leads** (Surveying, Financial Information Systems and Information Technology) remain review-only. Their route-specific weighting, unknown intake year or incomplete score details are not generalized to the 2027 university formula.
 
-The DUT catalogue has 31 programme records: 28 dated 2027 routes and three undated references. Ordinary 2027 routes can use the verified general score; weighted Screen Arts and undated leads remain unscored/review-only where their own requirements are not safely calculable.
+The DUT catalogue has 35 programme records: 32 dated 2027 routes and three undated references. Ordinary 2027 routes can use the verified general score; weighted Screen Arts and undated leads remain unscored/review-only where their own requirements are not safely calculable.
 
 **Primary source:** https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf
 
