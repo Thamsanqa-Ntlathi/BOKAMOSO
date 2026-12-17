@@ -137,7 +137,7 @@ const VUT_OTHER_LANGUAGES = [
 ]
 const VUT_OTHER_SUBJECTS = [
   ...VUT_OTHER_LANGUAGES,
-  'agricultural-sciences', 'life-sciences', 'accounting', 'business-studies',
+  'agricultural-sciences', 'life-sciences', 'accounting', 'business-studies', 'hospitality-studies',
   'economics', 'geography', 'history', 'tourism', 'cat', 'it', 'egd',
   'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
   'civil-tech', 'mechanical-tech', 'electrical-tech',
@@ -8102,7 +8102,7 @@ COURSES.push(
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
-    requirements: [eng(50), { anyOf: ['tourism', 'accounting', 'business-studies', 'consumer-studies'], min: 50, label: 'One listed hospitality or business subject' }, { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 50 } }],
+    requirements: [eng(50), { anyOf: ['hospitality-studies', 'tourism', 'accounting', 'business-studies', 'consumer-studies'], min: 50, label: 'One listed hospitality or business subject' }, { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 50 } }],
     careers: ["Food service manager","Hospitality operations coordinator","Catering manager"],
     note: "The 2027 table lists one of Hospitality, Hotel, Tourism, Catering, Accounting, Business Studies or Consumer Studies at Level 4, plus English Level 4 and Mathematics/Technical Mathematics Level 3 or Mathematical Literacy Level 4. APS 20 / 21 excluding Life Orientation; only CAPS subjects present in Bokamoso are modelled.",
   },
