@@ -36,7 +36,7 @@ The 2027 VUT review has advanced beyond the earlier incomplete general brochure 
 
 - The 17th-edition 2027 Faculty of Management Sciences prospectus fills in the full NSC score table (0–29% = 1 through 90–100% = 8), defines the Maths/Language/Other bonus bands and states that LO is excluded from all score and bonus calculations.
 - The 17th-edition 2027 Faculty of Applied & Computer Sciences prospectus confirms a six-subject maximum excluding LO for the Diploma and Extended Diploma in IT. It does not apply that cap explicitly to all other FACS routes; NDT, Biotechnology and Medical Laboratory Science publish separate point totals and, in Biotechnology's case, separate bonus guidance.
-- VUT remains pending because the new sources are faculty- and programme-scoped. FMS still needs its APS aggregation/subject-selection rule and bonus application order confirmed; the full cross-faculty picture also needs a current Engineering & Technology and Human Sciences reconciliation.
+- VUT remains pending because the new sources are faculty- and programme-scoped. FMS still needs its APS aggregation/subject-selection rule and bonus application order confirmed; the general Engineering live page has an Operations Management 23-point table with a 24-point footnote, and its extended-route table only names Operations Management although the 2027 brochure lists nine extended engineering streams. The current Human Sciences prospectus landing page still links a 2025 faculty prospectus, not a 2027 edition.
 
 The VUT release gate is now to verify **aggregation and faculty scope**, not simply to hunt for missing NSC bands. The complete evidence and source links are in [the VUT 2027 audit](2027-vut-aps-audit.md).
 
