@@ -14,7 +14,7 @@
 | SPU | 8 | Official SPU page links its latest undergraduate prospectus as a 2026 document. The 2026 material and official calculator image show base points, Mathematics and Home Language bonuses, and separate LO points. A 2027 prospectus copy is on a third-party host, not yet verified through an inspectable SPU-controlled source. | Confirm the 2027 prospectus and official calculator's seven-subject aggregation, bonus-slot rules and LO points through a current SPU-controlled source. | Pending; the eight catalogue records remain historical 2026 references. |
 | UFH | 41 | Live 2027 page shows seven inputs and says NSC seven-point scale; the 2027 guide gives programme thresholds and a Management/Commerce LO cap. The 2026 General Prospectus contains a distinct University APS 0–8 table and LO cap. | Does the 2026 University APS conversion remain valid for 2027? What are the 2027 cross-faculty LO and extra-subject rules? | Pending; 41 official 2027 programme leads are review-only. See `2027-ufh-aps-audit.md`. |
 | UNIZULU | 19 | 2026 faculty handbooks describe different systems: some use an 8-point scale with four designated plus two recognised subjects; Science uses six best on a 1–7 scale; Humanities has a five-designated-subject route. Current Computer Science pages conflict on APS and Mathematics minimums. | Which faculty rule applies to each 2027 route, and which current official source resolves the conflicting Computer Science thresholds? | Pending; no common calculator or eligibility output. |
-| VUT | 46 | New 17th-edition 2027 FMS prospectus gives a full NSC 0–29% through 90–100% table, faculty bonus bands and LO exclusion. The 2027 FACS prospectus confirms six counted subjects excluding LO for IT/Extended IT only; other routes have distinct totals and bonus notes. | What subject set is aggregated for FMS APS and how are its bonus points added? Do the other faculties use the same scale/bonuses, or faculty-specific methods? Reconcile the current Engineering & Technology and Human Sciences routes against 2027 faculty sources. | Pending; 46 programme research leads only. See 2027-vut-aps-audit.md. |
+| VUT | 46 | FMS: complete NSC point bands, LO exclusion, six named academic subject components plus LO, and Maths/Language/Other bonus columns; no rule for extra academic subjects or a complete universal bonus stacking order. N3/N4 uses a separate seven-best-subject method. FACS: only IT/Extended IT has an explicit six-subject cap; NDT and Biotechnology differ; Medical Laboratory Science lists LO “Max 3” separately from its 27-point total excluding LO. | Confirm how FMS handles extra NSC subjects and applies course-specific bonus categories; clarify the separate MLS LO row; obtain current 2027 Engineering & Technology and Human Sciences admission-method sources. | Pending; 46 programme research leads only. See 2027-vut-aps-audit.md. |
 
 **Total:** 182 programme research leads across seven pending institutions (including three additional MUT current-page leads whose intake year is not stated). These are discovery references, not confirmed matches or admissions offers.
 
@@ -29,6 +29,14 @@
 7. **SPU:** obtain an inspectable 2027 prospectus/calculator from an SPU-controlled source before promoting the third-party copy.
 
 This order is a research sequence, not a claim that one institution is more important to applicants.
+
+## VUT APS rule-boundary update — 17 December 2026
+
+The full 2027 FMS table is verified, but the open research question is now narrower: its generic NSC list names six academic components plus LO, while it gives no explicit selection rule for learners with additional academic subjects and no complete universal formula for stacking the Maths/Language/Other bonus columns with route-specific bonus subjects. Its seven-best-subject N3/N4 route is separate and must not be used for NSC applicants.
+
+The 2027 FACS prospectus states the six-subject cap only for IT and Extended IT. It does not give that rule for NDT or Biotechnology. Medical Laboratory Science publishes a 27-point total excluding LO while a separate row says LO “Max 3”; that additional row is not added to the total in Bokamoso. The exact scope of that LO row still needs institutional confirmation.
+
+The VUT release gate is therefore: verify FMS subject selection and bonus stacking, clarify MLS's separate LO condition, and obtain current 2027 source material for Engineering & Technology and Human Sciences. No calculator was enabled.
 
 ## VUT evidence update — 17 December 2026
 
