@@ -2240,9 +2240,16 @@ try {
   assert.ok(vutCourses.every((course) =>
     course.sourceYear === 2027 &&
     [vutFacsUrl, vutFmsUrl, vutGeneralUrl].includes(course.programmeSourceUrl) &&
+    course.programmeSourceLabel === (
+      course.programmeSourceUrl === vutFacsUrl
+        ? '2027 VUT Faculty of Applied & Computer Sciences Prospectus'
+        : course.programmeSourceUrl === vutFmsUrl
+          ? '2027 VUT Faculty of Management Sciences Prospectus'
+          : 'VUT 2027 Undergraduate Minimum Admission Requirements'
+    ) &&
     Boolean(course.admissionReview) &&
     course.minAps > 0,
-  ), 'Every VUT programme lead must retain an official 2027 source, published threshold and review warning')
+  ), 'Every VUT programme lead must retain an official 2027 source with a faculty-specific or general source label, published threshold and review warning')
   assert.equal(vutFacsCourses.length, 8,
     'All eight Applied & Computer Sciences routes must be linked to the faculty 2027 prospectus')
   assert.ok(vutFacsCourses.every((course) => course.programmeSourceUrl === vutFacsUrl),
