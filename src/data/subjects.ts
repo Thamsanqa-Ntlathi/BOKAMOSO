@@ -31,6 +31,7 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'agricultural-sciences', label: 'Agricultural Sciences' },
   { key: 'accounting', label: 'Accounting' },
   { key: 'business-studies', label: 'Business Studies' },
+  { key: 'hospitality-studies', label: 'Hospitality Studies' },
   { key: 'economics', label: 'Economics' },
   { key: 'geography', label: 'Geography' },
   { key: 'history', label: 'History' },
