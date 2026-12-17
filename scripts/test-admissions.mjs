@@ -2203,6 +2203,38 @@ try {
     'VUT Human Resource Management must preserve its distinct Level 4 subject plus three additional Level 3 subjects')
   assert.ok(vutHrm.note.includes('minimum combined score 9'),
     'VUT Human Resource Management must disclose the three additional subjects minimum score of nine')
+  const vutFmsAlternativeAps = {
+    'vut-dip-financial-information-systems': { maths: 20, 'tech-maths': 20, 'maths-lit': 22 },
+    'vut-dip-cost-and-management-accounting': { maths: 20, 'tech-maths': 20, 'maths-lit': 22 },
+    'vut-dip-internal-auditing': { maths: 20, 'tech-maths': 20, 'maths-lit': 23 },
+    'vut-dip-human-resource-management': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
+    'vut-dip-logistics-and-supply-chain-management': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
+    'vut-dip-marketing': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
+    'vut-dip-retail-business-management': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
+    'vut-dip-sport-management': { maths: 20, 'tech-maths': 20, 'maths-lit': 21 },
+  }
+  for (const [id, alternatives] of Object.entries(vutFmsAlternativeAps)) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course, `VUT FMS 2027 route ${id} must be present`)
+    assert.equal(course.minAps, 20,
+      `VUT FMS route ${id} must preserve the base Mathematics/Technical Mathematics threshold`)
+    assert.deepEqual(course.minApsBySubject, alternatives,
+      `VUT FMS route ${id} must preserve its distinct Mathematics, Technical Mathematics and Mathematical Literacy APS thresholds`)
+    assert.ok(course.requirements.some((requirement) =>
+      requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 50),
+    `VUT FMS route ${id} must preserve the NSC subject-level threshold for Mathematical Literacy`)
+  }
+  for (const id of [
+    'vut-dip-logistics-and-supply-chain-management',
+    'vut-dip-marketing',
+    'vut-dip-retail-business-management',
+    'vut-dip-sport-management',
+  ]) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course?.requirements.some((requirement) =>
+      requirement.label === 'One other subject' && requirement.min === 50),
+    `VUT FMS route ${id} must preserve the separate Level 4 other-subject requirement`)
+  }
   const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
   assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
     'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
