@@ -6752,8 +6752,6 @@ COURSES.push(
     careers: ['Marketing assistant', 'Digital marketing coordinator', 'Market research assistant'],
     note: 'The current MUT Department of Marketing page lists a 25-point selection minimum, English HL Level 4 or FAL Level 5, Mathematics Level 4 or Mathematical Literacy Level 5 or Accounting Level 4, plus four other subjects at Level 3. It explicitly excludes Life Orientation and Level 1–2 subjects from selection. The page does not identify an intake year, so these are current website requirements, not verified 2027 criteria.',
   },
-  }
-
 )
 
 
