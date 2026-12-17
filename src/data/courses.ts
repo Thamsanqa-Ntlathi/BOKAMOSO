@@ -6707,6 +6707,7 @@ COURSES.push(
     programmeCode: 'MN-M-HR3',
     saqaId: '96861',
     programmeSourceUrl: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-human-resource-management/',
+    programmeSourceLabel: 'Current MUT departmental page — intake year not stated',
     admissionReview: MUT_CURRENT_PAGE_REVIEW,
     requirements: [
       {
@@ -6733,6 +6734,7 @@ COURSES.push(
     programmeCode: 'MN-M-MK3',
     saqaId: '96863',
     programmeSourceUrl: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/',
+    programmeSourceLabel: 'Current MUT departmental page — intake year not stated',
     admissionReview: MUT_CURRENT_PAGE_REVIEW,
     requirements: [
       {
@@ -6760,6 +6762,7 @@ COURSES.push(
     minAps: 25,
     saqaId: '72290',
     programmeSourceUrl: 'https://www.mut.ac.za/faculty-of-management-sciences/department-of-public-administration-and-economics/',
+    programmeSourceLabel: 'Current MUT departmental page — intake year not stated',
     admissionReview: MUT_CURRENT_PAGE_REVIEW,
     requirements: [
       {
