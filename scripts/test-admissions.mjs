@@ -74,14 +74,20 @@ try {
     { subject: 'maths', mark: '' },
     { subject: 'life-orientation', mark: '' },
   ], 'If every stored subject row is invalid, restore the safe empty defaults')
-  assert.deepEqual(parseStoredProfile('{broken-json'), invalidStoredProfile && {
-    name: '', grade: '12', province: '', interests: [], schoolQuintile: 'unknown',
+  const emptyStoredProfile = {
+    name: '',
+    grade: '12',
+    province: '',
+    interests: [],
+    schoolQuintile: 'unknown',
     subjects: [
       { subject: 'english-hl', mark: '' },
       { subject: 'maths', mark: '' },
       { subject: 'life-orientation', mark: '' },
     ],
-  }, 'Malformed stored JSON must safely restore the empty profile')
+  }
+  assert.deepEqual(parseStoredProfile('{broken-json'), emptyStoredProfile,
+    'Malformed stored JSON must safely restore the empty profile')
   assert.equal(parseStoredProfile('[]').subjects.length, 3, 'A non-object stored value must not be treated as a learner profile')
 
   // Application dates are calendar days, not timestamps, and must never imply
@@ -2280,7 +2286,8 @@ try {
     vut.methodNote.includes('does not explicitly say whether that list defines the APS subject set') &&
     vut.methodNote.includes('six-subject cap is explicit only for IT and Extended IT') &&
     vut.methodNote.includes('seven-best-subject rule') &&
-    vut.methodNote.includes("'Max 3'"),
+    vut.methodNote.includes("'Max 3'") &&
+    vut.methodNote.includes('route-level Human Sciences and Engineering & Technology thresholds'),
     'VUT institution card must state the FMS NSC subject-list gap, separate N3/N4 method, FACS IT-only six-subject cap and Medical Laboratory LO caveat')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
