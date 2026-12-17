@@ -6,7 +6,7 @@
 
 ## Why the APS calculator is disabled
 
-The initial 2027 Undergraduate Minimum Admission Requirements document has an incomplete score table: it shows 40–49% = 3 through 90–99% = 8, but does not give the lower bands or define the 100% boundary. A further official-source review on 17 December found newer, faculty-specific 2027 material that resolves part of this gap without establishing one formula for all VUT qualifications.
+The general 2027 Undergraduate Minimum Admission Requirements document is a programme-entry reference, not a complete institutional APS specification: its summary conversion material is incomplete at the lower bands and does not define one universal counted-subject rule. An official-source review on 17 December found newer, faculty-specific 2027 material that now resolves the full NSC point bands for Management Sciences, but still does not establish one formula for all VUT qualifications.
 
 ### New 2027 Faculty of Management Sciences evidence
 
@@ -25,7 +25,7 @@ The official *Faculty of Management Sciences Prospectus*, 17th edition (2027), s
 
 It also defines additional category bonuses: Mathematics earns 3 points at 80% or higher, 2 at 70–79%, and 1 at 60–69%; Language and Other each earn 2 at 80% or higher and 1 at 70–79%. Scores below these bonus thresholds earn no bonus. The top 90–100% band explicitly includes 100%.
 
-The same prospectus lists qualification-specific APS thresholds and bonus subjects. For example, Cost and Management Accounting uses a 20-point threshold for Mathematics/Technical Mathematics or 22 for Mathematical Literacy and lists Accounting and Mathematics as bonus subjects. Internal Auditing and Financial Information Systems publish different threshold variants. Human Resource Management and Logistics specify additional subject-count/minimum requirements. This is stronger evidence than the earlier summary table, but it is faculty-specific and does not state a universal rule for selecting or summing the APS subjects across all VUT qualifications.
+The same prospectus lists qualification-specific APS thresholds and bonus subjects. For example, Cost and Management Accounting uses a 20-point threshold for Mathematics/Technical Mathematics or 22 for Mathematical Literacy and lists Accounting and Mathematics as bonus subjects. Internal Auditing and Financial Information Systems publish different threshold variants. Human Resource Management and Logistics specify additional subject-count/minimum requirements. The generic NSC statutory entry list is six academic examination components plus LO, but the document does not explicitly say that this is the APS selection basket, how extra academic subjects are treated, or how category and named-subject bonuses are stacked. This is strong faculty-level evidence, not a universal VUT calculation rule.
 
 ### New 2027 Faculty of Applied & Computer Sciences evidence
 
@@ -47,11 +47,11 @@ A closer read of the actual 2027 faculty prospectuses narrows the unresolved que
 - Biotechnology publishes 23 points excluding LO, instructs applicants to count any subjects except LO, and describes extra points for Pure Mathematics and Physical Sciences above Level 4. The route note does not provide a complete cross-faculty bonus aggregation rule.
 - Medical Laboratory Science publishes 27 points excluding LO. Its table separately lists Life Orientation as **“Max 3”**, while the total is explicitly marked **excluding LO**. Bokamoso now preserves that separate row as a confirmation caveat and does not silently add three points to the 27-point total.
 
-These distinctions mean the new evidence is more than a missing-band problem: the FMS link between the generic statutory NSC examination list and the APS subject set, plus its bonus rules, and the FACS programme-specific subject/LO handling must be kept separate. The Engineering & Technology and Human Sciences faculties still do not have complete, current 2027 faculty prospectuses in the verified source set.
+These distinctions mean the remaining problem is not simply missing score bands. The FMS link between the generic statutory NSC examination list and the APS subject set, treatment of additional subjects, and bonus stacking must be confirmed. FACS applies different route-level subject rules and the IT-only six-subject cap cannot be generalised. The Engineering & Technology and Human Sciences faculties still do not have complete, current 2027 faculty prospectuses in the verified source set; the current Human Sciences prospectus index links a 2025 edition.
 
 ### Current decision
 
-The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus columns, and identifies six academic examination components plus LO in the generic statutory NSC entry list, but does not state whether that list is also the APS subject-selection rule or how qualification-specific bonus rules are aggregated. The FACS source confirms a six-subject cap for IT routes only; NDT, Biotechnology and Medical Laboratory Science have distinct totals, and the MLS table's separate LO 'Max 3' row must not be added to its 27-point total marked excluding LO. The wider institution's programme and faculty variations still need reconciliation with the Engineering and Technology and Human Sciences source sets.
+The VUT institution-wide APS method remains pending. The new FMS source resolves the complete NSC conversion and bonus columns, and identifies six academic examination components plus LO in the generic statutory NSC entry list, but does not state whether that list is also the APS subject-selection rule or how qualification-specific bonus rules are aggregated. The FACS source confirms a six-subject cap for IT routes only; NDT, Biotechnology and Medical Laboratory Science have distinct totals, and the MLS table's separate LO 'Max 3' row must not be added to its 27-point total marked excluding LO. The wider institution's programme and faculty variations still need reconciliation with the Engineering and Technology and Human Sciences source sets. The official Human Sciences landing page currently links a 2025 prospectus rather than a 2027 edition, so those older faculty rules cannot close the 2027 gap.
 
 Bokamoso therefore keeps all 46 VUT programme records as review-only research leads. A learner cannot receive a VUT APS total, shortfall, or eligibility outcome from these entries. No university-wide scoring method has been inferred from the FMS table or the IT-only six-subject rule.
 
@@ -115,3 +115,12 @@ The current VUT how-to-apply page reports that 2027 applications are closed. The
 - [VUT Management Sciences programme requirements](https://vut.ac.za/management-sciences-programmes-vaal-university-of-technology/)
 - [VUT Applied & Computer Sciences programme requirements](https://vut.ac.za/applied-and-computer-sciences-programme/)
 - [VUT how to apply and current application status](https://vut.ac.za/how-to-apply/)
+
+
+### Additional clarification from the 2027 general requirements source — 17 December 2026
+
+The official [2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf) is useful for the route-specific entry requirements, but it does not provide a single institutional APS aggregation rule. Its examples are deliberately not treated as proof that every VUT applicant's APS is calculated from the same six subjects. The six-subject maximum is explicit for the IT and Extended IT qualifications; the Non-Destructive Testing and Medical Laboratory Science rows publish totals without repeating that cap. Biotechnology separately says to count any subjects except LO and publishes route-specific bonus guidance. The 2027 route table therefore reinforces, rather than removes, the need to preserve faculty/qualification scope.
+
+The current Human Sciences prospectus landing page still links the 2025 faculty prospectus. The 2025 document can inform a historical comparison, but not a 2027 university-wide setting. There is no safe basis to transfer its point rules to the 2027 routes without a current faculty specification or written confirmation from VUT.
+
+**Final release gate:** request written confirmation of (1) the FMS NSC APS counted-subject set when more than six eligible subjects are entered, (2) the order and limits for the Maths/Language/Other and programme-specific bonus points, (3) whether FMS rules are confined to Management Sciences, and (4) current 2027 APS rules for Engineering & Technology and Human Sciences. Until resolved, keep all 46 VUT records in review-only state and do not calculate a VUT APS, deficit or qualify/miss result.
