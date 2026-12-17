@@ -278,10 +278,9 @@ const fullProfile = profile(Object.fromEntries(
   subjects.SUBJECTS.map((subject) => [subject.key, 70]),
 ))
 for (const institution of UNIVERSITIES) {
-  // Wits uses the learner's seven NSC results (six academic subjects plus LO).
-  // The all-subject synthetic profile below intentionally contains every
-  // selectable subject key, so use a realistic seven-subject fixture for its
-  // institution-level score while retaining the broad profile for course smoke tests.
+  // Wits and UWC use institution-specific seven-subject baskets. Use a
+  // realistic NSC-sized fixture for these summary scores while retaining the
+  // broad profile for course-level subject and matching smoke tests.
   const scoringProfile = ['wits', 'uwc'].includes(institution.id)
     ? profile({
         'english-hl': 70,
@@ -433,6 +432,95 @@ const witsResult = computeAps(wits, profile({
 same(witsResult.counted.length, 7, 'Wits score uses six academic subjects plus Life Orientation')
 same(witsResult.total, 42, 'Wits seven-subject fixture stays within its published 56-point scale')
 same(witsResult.max, 56, 'Wits retains its published maximum')
+
+const witsEightResult = computeAps(wits, profile({
+  'english-hl': 70,
+  maths: 70,
+  'physical-sciences': 70,
+  'life-sciences': 70,
+  geography: 70,
+  accounting: 70,
+  'life-orientation': 70,
+  history: 90,
+  'ap-physics': 95,
+}))
+same(witsEightResult.counted.length, 7, 'Wits caps the score at the best seven subjects even when extra results are entered')
+same(witsEightResult.total, 46, 'Wits counts a high Further Studies result within the best seven without adding an eighth subject')
+check(witsEightResult.counted.some((item) => item.subject === 'ap-physics'), 'Wits includes an eligible Further Studies subject in the seven-subject basket')
+same(witsEightResult.complete, true, 'Wits can calculate a complete score from more than seven entered results')
+
+const witsRequiredSubjectResult = computeAps(wits, profile({
+  'english-hl': 70,
+  maths: 70,
+  'physical-sciences': 40,
+  'life-sciences': 70,
+  geography: 70,
+  accounting: 70,
+  'life-orientation': 70,
+  history: 90,
+  tourism: 95,
+}), [['physical-sciences']])
+check(witsRequiredSubjectResult.counted.some((item) => item.subject === 'physical-sciences'), 'Wits keeps a programme-required subject in its seven-subject score even when lower than other results')
+
+const uwc = UNIVERSITIES.find((item) => item.id === 'uwc')
+const uwcResult = computeAps(uwc, profile({
+  'english-hl': 70,
+  'sepedi-hl': 70,
+  maths: 70,
+  'physical-sciences': 70,
+  'life-sciences': 70,
+  geography: 70,
+  'life-orientation': 70,
+}))
+same(uwcResult.counted.length, 7, 'UWC counts exactly English, an additional language, Mathematics/Maths Literacy, LO and three other subjects')
+same(uwcResult.total, 48, 'UWC applies the correct subject-specific point columns to its seven-subject basket')
+same(uwcResult.complete, true, 'UWC score is complete when all seven required subject categories are present')
+
+const uwcExtraResults = computeAps(uwc, profile({
+  'english-hl': 70,
+  'sepedi-hl': 60,
+  maths: 70,
+  'life-orientation': 70,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 65,
+  history: 100,
+  accounting: 100,
+}))
+same(uwcExtraResults.counted.length, 7, 'UWC does not add extra entered subjects beyond its seven specified categories')
+same(uwcExtraResults.total, 52, 'UWC selects the three highest other subjects after reserving its four required categories')
+const uwcMissingLanguage = computeAps(uwc, profile({
+  'english-hl': 70,
+  maths: 70,
+  'life-orientation': 70,
+  'physical-sciences': 80,
+  'life-sciences': 75,
+  geography: 65,
+  history: 100,
+  accounting: 100,
+}))
+same(uwcMissingLanguage.complete, false, 'UWC does not call a score complete when the additional language is missing')
+check(uwcMissingLanguage.notes.some((note) => note.includes('additional (non-English) language')), 'UWC explains that its second language is missing')
+
+const maties = UNIVERSITIES.find((item) => item.id === 'maties')
+const matiesLanguageResult = computeAps(maties, profile({
+  'english-fal': 55,
+  'afrikaans-hl': 50,
+  'sepedi-hl': 90,
+  maths: 100,
+  'physical-sciences': 100,
+  'life-sciences': 100,
+  geography: 100,
+  accounting: 100,
+  history: 90,
+  'life-orientation': 40,
+  'ap-mathematics': 99,
+}))
+same(matiesLanguageResult.counted.length, 6, 'Stellenbosch averages the language-of-learning result plus five other eligible NSC subjects')
+same(matiesLanguageResult.counted[0]?.subject, 'english-fal', 'Stellenbosch uses English/Afrikaans as its language-of-learning category, not another home language')
+check(!matiesLanguageResult.counted.some((item) => item.subject === 'sepedi-hl'), 'A non-English/Afrikaans home language does not replace Stellenbosch language of learning when five higher eligible results exist')
+check(!matiesLanguageResult.counted.some((item) => item.subject === 'ap-mathematics'), 'Stellenbosch excludes Advanced Programme / non-NSC subjects from its average')
+same(matiesLanguageResult.total, 92.5, 'Stellenbosch average is calculated from the correct six subject results')
 
 const ufs = university('ufs', 'ufs', 49, { scoreLabel: 'AP' })
 const ufsMarks = {
