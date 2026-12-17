@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { computeAps, getProfileInputIssue } from '@/lib/aps'
-import { getApsCompletionWarning, matchesForUniversity } from '@/lib/matching'
+import { getApsCompletionWarning, hasPublishedApsFloor, matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 import { getApplicationDeadlineStatus } from '@/lib/deadlines'
 
@@ -61,6 +61,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
+  const hasApsFloor = hasPublishedApsFloor(match.course)
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
@@ -87,7 +88,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
                 : match.course.minApsBySubject
                   ? `published minimums by subject: ${Object.entries(match.course.minApsBySubject).map(([subject, points]) => `${subjectLabel(subject)} ${points}`).join(' / ')} · not scored`
                     : `published threshold APS ${match.requiredAps} · not scored`)
-                : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : uni.method === 'uwc' ? ` out of ${match.aps.max}` : ` ${uni.scaleLabel}`}`}
+                : !hasApsFloor
+                  ? 'no numeric APS total stated · institutional score shown for context only'
+                  : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : uni.method === 'uwc' ? ` out of ${match.aps.max}` : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
