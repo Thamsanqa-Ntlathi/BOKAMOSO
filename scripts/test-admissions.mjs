@@ -1658,6 +1658,12 @@ try {
   ])))
   assert.equal(tutFullScoreWarning, undefined,
     'TUT must not show a partial-score warning when six eligible academic subjects are available')
+  const tutShortNscWarning = getApsCompletionWarning(matchesForUniversity(tut, profile([
+    ['english-fal', 60], ['maths', 70], ['physical-sciences', 60],
+    ['life-sciences', 60], ['life-orientation', 80],
+  ])))
+  assert.match(tutShortNscWarning ?? '', /5 of 6 NSC subjects are entered/,
+    'TUT must describe its six-subject admission baseline as NSC subject entries, not six scored academic subjects')
 
   const tutSixEnteredOneLevelOne = evaluateCourse(
     COURSES.find((course) => course.id === 'tut-bengtech-mechanical'),
