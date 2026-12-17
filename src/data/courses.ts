@@ -1010,7 +1010,7 @@ export const COURSES: Course[] = [
     ],
     careers: ['Software developer', 'IT support specialist', 'Systems analyst'],
     note: 'The official page explicitly caps the calculation at six subjects excluding Life Orientation. The two additional 20-credit subjects cannot include LO or more than one additional language. Its point thresholds are shown as source information only; Bokamoso does not calculate a DUT total while the institution-wide scoring method remains pending.',
-  },,
+  },
 
   // ─── UNISA 2027 (official qualification pages) ─────────────────────────────
   // UNISA's institution-wide APS is calculated independently from programme
