@@ -143,3 +143,16 @@ Sources:
 ### Scope boundary
 
 Only UP's general 2027 APS conversion method is now marked verified in the catalogue. That does **not** verify UP course thresholds. All UP programme records still need their own official 2027 source metadata before a course can show `qualify` or `close`. No blanket verification has been applied to Wits, UWC, Stellenbosch, UJ, or the remaining universities.
+
+
+### Wits and UWC follow-up checks
+
+The current official Wits entry-requirements page says its APS uses the best seven subjects including Life Orientation, requires English, uses additional points for English and Mathematics, includes further-studies/Advanced Programme subjects, and requires faculty-specific subjects to be included. Since compulsory APS slots depend on the chosen programme/faculty and the current profile-to-score API is university-wide, Wits is now forced to `review-required`; no numeric score is exposed until course-aware subject selection is implemented. The generic Mathematics requirement was removed from Wits profile completeness because Wits only makes Mathematics compulsory for many numerate programmes, not every programme.
+
+Source: https://www.wits.ac.za/undergraduate/entry-requirements/
+
+The current official UWC APS calculator describes a seven-subject profile: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the best three other subjects. It also gives separate point columns for English, Mathematics, Life Orientation and other subjects; Mathematical Literacy is scored in the other-subject column. The profile validator now enforces those seven subject slots before UWC can become ready. UWC is still not marked as 2027-verified because the live calculator page does not provide a dated 2027 source record.
+
+Sources:
+- https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
+- https://www.uwc.ac.za/admission-and-financial-aid/admission-support-services
