@@ -27,7 +27,7 @@ jobs:
         run: npm ci
 
       - name: APS point-scale tests
-        run: node --experimental-strip-types --test tests/aps-scales.test.mjs
+        run: npm test
 
       - name: Lint
         run: npm run lint
