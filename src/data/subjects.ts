@@ -1,7 +1,7 @@
 /** Canonical CAPS subject keys used across the app.
- * The DBE's FET subject list includes all 11 official languages at Home and
- * First Additional levels (NCS Regulations, Annexure D, Table A1).
- * https://www.education.gov.za/Portals/0/Documents/Policies/Regulations%20NCS%2005%20Feb%202021.pdf
+ * Includes official language HL/FAL options and nationally approved FET subjects.
+ * DBE CAPS FET list: https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements%28CAPS%29/CAPSFET.aspx
+ * DBE PAT subject list: https://www.education.gov.za/Curriculum/PracticalAssessmentTasks.aspx
  */
 export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'english-hl', label: 'English Home Language' },
@@ -33,20 +33,26 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'tech-sciences', label: 'Technical Sciences' },
   { key: 'life-sciences', label: 'Life Sciences' },
   { key: 'agricultural-sciences', label: 'Agricultural Sciences' },
+  { key: 'agricultural-management-practices', label: 'Agricultural Management Practices' },
+  { key: 'agricultural-technology', label: 'Agricultural Technology' },
   { key: 'accounting', label: 'Accounting' },
   { key: 'business-studies', label: 'Business Studies' },
   { key: 'economics', label: 'Economics' },
   { key: 'geography', label: 'Geography' },
   { key: 'history', label: 'History' },
   { key: 'tourism', label: 'Tourism' },
+  { key: 'equine-studies', label: 'Equine Studies' },
   { key: 'cat', label: 'Computer Applications Technology' },
   { key: 'it', label: 'Information Technology' },
   { key: 'egd', label: 'Engineering Graphics & Design' },
   { key: 'life-orientation', label: 'Life Orientation' },
+  { key: 'dance-studies', label: 'Dance Studies' },
+  { key: 'design', label: 'Design' },
   { key: 'dramatic-arts', label: 'Dramatic Arts' },
   { key: 'visual-arts', label: 'Visual Arts' },
   { key: 'music', label: 'Music' },
   { key: 'consumer-studies', label: 'Consumer Studies' },
+  { key: 'hospitality-studies', label: 'Hospitality Studies' },
   { key: 'religion-studies', label: 'Religion Studies' },
   { key: 'civil-tech', label: 'Civil Technology' },
   { key: 'mechanical-tech', label: 'Mechanical Technology' },
