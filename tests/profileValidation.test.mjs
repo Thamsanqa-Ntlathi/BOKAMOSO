@@ -96,6 +96,8 @@ test('a complete six-subject standard profile is ready only with dated source me
   assert.equal(getApsReadiness(noSource, profile(complete)).status, 'review-required')
   const staleSource = { ...verified('standard7'), verificationYear: '2026' }
   assert.equal(getApsReadiness(staleSource, profile(complete)).status, 'review-required')
+  const insecureSource = { ...verified('standard7'), verificationSource: 'http://example.edu/prospectus' }
+  assert.equal(getApsReadiness(insecureSource, profile(complete)).status, 'review-required')
 })
 
 test('Wits and UWC require seven subjects, English and Mathematics', () => {
