@@ -58,7 +58,9 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
 function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
-  const st = STATUS_STYLE[match.status]
+  const st = !match.aps.calculated
+    ? { label: 'Add results', bg: 'rgba(71,160,160,0.14)', fg: 'var(--ok-teal-deep)' }
+    : STATUS_STYLE[match.status]
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
