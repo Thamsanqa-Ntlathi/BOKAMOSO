@@ -440,3 +440,15 @@ Official sources:
 - [DBE — Subject choice and career pathing](https://www.education.gov.za/lnformationfor/Leamers/SubjectChoiceandCareerPathing/tabid/980/Default.aspx)
 
 The IEB says Further Studies Afrikaans, English, Mathematics and Physics are not registered NSC subjects. The implementation therefore keeps their effect confined to institutional score formulas that explicitly permit them. This does not change the NSC pass rules or other universities' score baskets.
+
+
+### CUT admission-score evidence rechecked (18 December 2026)
+
+The official CUT Admission Points page was checked again against the current 2027-facing information. It still publishes the NSC 2–8 conversion table (30–39%=2 through 90–100%=8), a general 27-point benchmark, Life Orientation as part of the final score capped at one point, a general English expectation of 50%, and possible selection assessment for scores of 22–26. The official Course Calculator currently presents 45 programme entries and collects programme-subject categories, but it does not itself state a universal six-academic-subject selection basket.
+
+The latest accessible CUT Calendar remains the 2026 calendar. Its NSC section explicitly describes the best six subjects plus Life Orientation, with LO contributing one point. This is strong corroborating evidence for the calculation, but it is not a direct confirmation that no 2027 programme/faculty exceptions have changed. CUT therefore remains method-pending for the general calculator: Bokamoso records the verified bands and LO cap, but does not infer the 2027 subject basket from a prior-year calendar.
+
+Official references rechecked:
+- [CUT — Admission Points](https://www.cut.ac.za/admission-points-ap)
+- [CUT — Course Calculator (45 programme entries)](https://www.cut.ac.za/Course-calculator)
+- [CUT — Academic and Institutional Calendars (2026 Calendar)](https://www.cut.ac.za/calendar/)
