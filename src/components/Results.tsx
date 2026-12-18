@@ -180,7 +180,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree access" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: pass.qualifies ? 'var(--ok-green)' : 'var(--ok-amber)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
