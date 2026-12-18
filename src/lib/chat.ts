@@ -59,7 +59,7 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'pending':
         return `${uni.short} is in the institution directory, but its current APS formula has not been verified in this app. I will not guess how your marks are counted. Check the official prospectus and share the exact course requirements if you want help interpreting them.`
       case 'standard7':
-        return `${uni.short} uses the standard 7-point scale on your best 6 subjects (excluding LO). Band boundaries are everything: 49→50%, 59→60%, 69→70% and 79→80% each buy a full point for far less effort than raising a 71% to 78%. Hunt the marks sitting just below a boundary.`
+        return `${uni.short} uses the standard 7-point scale on your six best eligible subjects (excluding LO). Band boundaries are everything: 49→50%, 59→60%, 69→70% and 79→80% each buy a full point for far less effort than raising a 71% to 78%. Hunt the marks sitting just below a boundary.`
       case 'standard8':
         return `${uni.short} uses six calculator components: two language subjects, Mathematics or Mathematical Literacy, and three other subjects. Life Orientation is excluded; 90%+ earns the eighth point.`
       case 'uj':
@@ -80,7 +80,7 @@ function improveTips(ctx: ChatContext, input: string): string {
     'General APS strategy:\n' +
     '• UP: six recognised 20-credit subjects on the standard 1–7 scale; check programme subject rules separately.\n' +
     '• UJ: two languages, Maths/Maths Literacy and three other subjects; marks of 10% or lower are not counted.\n' +
-    '• NWU: two languages, Maths and three other subjects; 90%+ earns 8 points.\n' +
+    '• NWU: six best recognised subjects, excluding Life Orientation; the 2027 prospectus example follows the standard 1–7 NSC bands.\n' +
     '• UKZN: its 2027 prospectus contains conflicting 90–100% point values, so Bokamoso does not guess.\n' +
     '• Wits/UWC: weighted subject columns make the chosen subject and band important.\n' +
     '• UCT: every percentage point counts, but a subject below 40% scores zero. Stellenbosch uses an average, not band points.'
