@@ -345,3 +345,33 @@ A separate full-tree audit initially identified 16 remaining development/build-t
 The one-time remediation workflows were removed after use. The permanent web-quality workflow now runs the production-only high/critical audit and records a full dependency-tree JSON audit summary for review. On exact PR head `38bc11f16aa538447661b2f936c651ee58def5eb`, both GitHub Actions run #297 (push) and #298 (pull request) passed. The PR run completed 49 tests (49 passed, 0 failed), ESLint, TypeScript/Vite build, the production HTTP smoke test, the production audit and the full-tree audit; the full-tree count was 0 low, 0 moderate, 0 high and 0 critical.
 
 This is a dated lockfile audit, not a guarantee that future advisories will not be published. The CI audit must remain enabled and be repeated on dependency changes and before releases.
+
+
+## UP 2027 programme-level source verification — 18 December 2026
+
+The official University of Pretoria 2027 application-requirements tables were checked against the programme entries, rather than treating the general six-subject APS formula as proof that the programme thresholds were correct.
+
+The following existing catalogue entries were corrected where their former thresholds were too low or their programme labels combined distinct routes: MBChB, four-year BEng, LLB, BA Law, the three-year BCom, BEd, and related programme groups. The catalogue now separates the five-year BEng foundation route (formerly ENGAGE), the four-year BCom route, and BCom Accounting Sciences rather than hiding their different minimums inside broad records.
+
+The branch now has dated 2027 official source metadata for 18 UP programme records, including:
+- MBChB: APS 35; English 60%; Mathematics 70%; Physical Sciences 60%.
+- Four-year BEng disciplines: APS 35; English 60%; Mathematics 70%; Physical Sciences 70%.
+- Five-year BEng foundation route: APS 33; English, Mathematics and Physical Sciences each 65%.
+- LLB: APS 35; English 70%.
+- BCom specialising in Law: APS 32; English and Mathematics each 60%.
+- BA Law: APS 34; English 60%, from the UP Faculty of Law's 2027 infographic.
+- BCom three-year route: APS 30; English 60%; Mathematics 50%. Four-year route: APS 26; English 50%; Mathematics 40%.
+- BCom Accounting Sciences: APS 34; English 60%; Mathematics 70%.
+- BEd: APS 28; English 50%.
+- BSc Computer Science: APS 30; English 60%; Mathematics 70%.
+- Nursing: APS 28; English 50%; Mathematics 50%; Life Sciences 50% (the source explicitly says not Physical Sciences).
+- Physiotherapy, Occupational Therapy and Diagnostic Radiography: APS 30; English, Mathematics and Physical Sciences each 50%.
+- Dental Surgery: APS 35; English 60%; Mathematics 70%; Physical Sciences 60%.
+
+The records carry their 2027 source URL/year and are still subject to each faculty's selection, capacity and supplementary requirements. “Verified” here means the minimums encoded in these catalogue records match the cited 2027 published table; it does not mean a learner is guaranteed an offer. Programme match results retain the separate course-specific minimum and disclaimer.
+
+Official sources:
+- UP 2027 application requirements tables: https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf?VersionId=vw30gCBk2BMAXzOhFSBflmkFOHOMFOoa
+- UP Faculty of Law 2027 infographic (BA Law): https://drupalwebprod-files.up.ac.za/Public/2026-02/UP_Law%202027_infographic_How%20to%20choose_web.pdf?VersionId=_2hLza01KEwN_L9uT7e4eOyphwM0lLkp
+
+Four new regression tests now check the converted programme minimums, the special foundation/extended pathways, strict Physical Sciences versus Life Sciences treatment, and source-backed BEng programme matching. The website catalogue validator also checks that a “verified” programme has a secure 2027 source and a verified matching institutional APS method.
