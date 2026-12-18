@@ -137,7 +137,8 @@ export const UNIVERSITIES: University[] = [
     city: 'Bloemfontein',
     province: 'Free State',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote:
+      'CUT’s current admissions page publishes an NSC points scale and a one-point maximum for Life Orientation. Its 2026 Calendar says the academic basket is the best six subjects, but this selection rule is not restated in the current AP web page reviewed. Bokamoso keeps the calculator pending until the 2027 subject-basket rule is confirmed.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.cut.ac.za',
