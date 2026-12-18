@@ -670,48 +670,56 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
     }
   }
 
-  const otherSubjects = marks.filter((m) => !isLO(m.subject) && m !== homeLanguage)
+  // The DBE's 2025 NSC results table distinguishes the basic NSC pass
+  // pattern from each higher-education endorsement. LO is part of the
+  // seven-subject pass count, but is excluded from the 20-credit subject
+  // counts used for Diploma and Bachelor's entry.
+  const otherSubjects = marks.filter((m) => m !== homeLanguage)
+  const academicSubjects = marks.filter((m) => !isLO(m.subject))
   const homeLanguageOk = (homeLanguage?.mark ?? 0) >= 40
   const loltOk = (english?.mark ?? 0) >= 30
   const atLeastSix = marks.filter((m) => m.mark >= 30).length >= 6
   const otherAt40 = otherSubjects.filter((m) => m.mark >= 40).length
-  const otherAt50 = otherSubjects.filter((m) => m.mark >= 50).length
   const otherAt30 = otherSubjects.filter((m) => m.mark >= 30).length
+  const academicAt40 = academicSubjects.filter((m) => m.mark >= 40).length
+  const academicAt50 = academicSubjects.filter((m) => m.mark >= 50).length
+  const academicAt30 = academicSubjects.filter((m) => m.mark >= 30).length
+
+  const nscPass = homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix
 
   let type = 'Not yet meeting NSC pass criteria'
   let detail = 'The entered marks do not currently meet the minimum NSC certificate pass pattern. Check every subject result and the official rules.'
   let qualifies = false
 
-  if (homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
+  if (nscPass) {
     type = 'National Senior Certificate'
-    detail = 'Estimated NSC pass pattern: 40% in a Home Language, 40% in two other subjects, 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher.'
+    detail = 'Estimated NSC pass pattern: 40% in three subjects, including a Home Language, 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher.'
     qualifies = true
   }
 
-  if (homeLanguageOk && loltOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
+  if (nscPass && loltOk) {
     type = 'Higher Certificate access'
-    detail = 'Estimated minimum pattern: NSC pass, 30% in English (used here as the language-of-learning proxy), 40% in two other subjects and 30% in three other subjects.'
+    detail = 'Estimated minimum pattern: an NSC pass plus at least 30% in the intended institution’s language of learning and teaching. English is used as a proxy here; confirm the actual programme language.'
     qualifies = true
   }
 
-  if (homeLanguageOk && loltOk && otherAt40 >= 3 && otherAt30 >= 4 && atLeastSix) {
+  if (nscPass && loltOk && academicAt40 >= 4 && academicAt30 === 6) {
     type = 'Diploma access'
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 40% in three other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
+    detail = 'Estimated minimum pattern: at least 40% in four academic subjects (including Home Language), at least 30% in the other academic subjects including the language of learning and teaching, plus the NSC six-of-seven pass requirement.'
     qualifies = true
   }
 
-  if (homeLanguageOk && loltOk && otherAt50 >= 4 && otherAt30 >= 5 && atLeastSix) {
+  if (nscPass && loltOk && academicAt50 >= 4) {
     type = "Bachelor's Degree access"
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 50% in four other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
+    detail = 'Estimated minimum pattern: at least 50% in four academic 20-credit subjects (excluding Life Orientation), at least 40% in Home Language, at least 30% in the intended institution’s language of learning and teaching, and an NSC pass. English is used as a proxy for the programme language.'
     qualifies = true
   }
 
   if (!homeLanguage) detail += ' Add/identify the subject you took at Home Language level; the app cannot infer it from an FAL result.'
   else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
   if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
-
-  if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
   if (enteredMarks.some((m) => isAP(m.subject))) detail += ' Further Studies / Advanced Programme results are excluded from the NSC certificate-pass estimate.'
+
   return { type, aps: aps6, qualifies, detail }
 }
 
