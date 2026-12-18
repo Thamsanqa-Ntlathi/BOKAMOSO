@@ -85,7 +85,8 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       const required = [...new Set(requiredSubjectKeys)]
         .map((key) => pool.find((m) => m.subject === key))
         .filter((m): m is Mark => Boolean(m))
-      if (required.length > 5) {
+      const additionalRequired = required.filter((m) => m.subject !== english?.subject)
+      if (additionalRequired.length > 5) {
         res.notes.push('More than five additional programme-required subjects were passed to the UCT APS calculation. Check the faculty rules manually; Bokamoso will not exceed the six-subject basket.')
         return res
       }
