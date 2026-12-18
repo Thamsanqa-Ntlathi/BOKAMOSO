@@ -104,3 +104,10 @@ test('course matching does not reuse an APS result calculated for a different in
   assert.equal(result.status, 'unverified')
   assert.equal(result.aps.total, 0)
 })
+
+test('course matching refuses a course record attached to a different university', () => {
+  const otherUni = { ...uni, id: 'another-university', short: 'Other' }
+  const result = evaluateCourse(course, otherUni, baseProfile, forgedReadyAps)
+  assert.equal(result.status, 'review-required')
+  assert.match(result.gaps.join(' '), /not associated with the selected institution/)
+})
