@@ -89,9 +89,9 @@ Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027
 
 A code-level count of `src/data/universities.ts` finds 26 institutions: 8 currently have a configured AP/APS method and 18 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 8 configured institutions has been completely verified.
 
-This register contains an initial evidence review for 15 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence, CPUT's three qualification-specific APS methods, CUT's current points table with an unconfirmed 2027 subject basket, UMP's BEd-specific subject basket and SMU's separate school-level admission scores. The other 3 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
+This register contains an initial evidence review for 14 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence, CPUT's three qualification-specific APS methods, CUT's current points table with an unconfirmed 2027 subject basket and UMP's BEd-specific subject basket. The other 4 pending institutions (NMU, UL, UNIVEN and WSU) still need institution-by-institution source review. SMU is included among the original eight partial reviews and remains pending because its school-level scores are not a single universal formula. Keep them pending until the complete official method and programme exceptions are captured.
 
-## Fifteen pending institutions with evidence notes
+## Fourteen pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
@@ -112,7 +112,11 @@ Sources:
 ### Sefako Makgatho Health Sciences University (SMU)
 **Status: pending — faculty/programme scoring is not yet a single verified general method.**
 
-Current official faculty pages show programme-specific subject baskets and totals, including Life Orientation in several health-sciences routes. The BSc pages publish APS minima and required subject points; the Medicine and Health Care Sciences pages use separate selection criteria. Do not assume one universal best-six formula or treat a faculty-specific total as the university-wide APS method.
+The current official Medicine page describes the MBChB selection process in two distinct stages. Its pre-selection table requires a total APS of 38 across seven listed components: English (6), Mathematics (6), Physical Sciences (6), Life Sciences (6), two additional subjects (5 and 4), and Life Orientation (5). The same table separately shows an SMU Admission Score of 29 for pre-selection. The latter is not the same as the 38-point APS. For final MBChB selection, the page says candidates are ranked using actual marks in five subjects and available spaces.
+
+The Science and Technology school page separately publishes BSc rules: the standard BSc route requires a minimum APS of 25 with subject minimums in English, Mathematics, Life Sciences, Physical Sciences and two other NSC subjects; the extended curriculum route has a distinct minimum APS and subject thresholds. These school-specific rules do not prove one universal best-six method for every SMU qualification.
+
+Bokamoso therefore keeps SMU pending. Before enabling a general institution calculator, the remaining school and programme rules must be reconciled, and the separate programme-selection score must not be mixed with an APS total.
 
 Sources:
 - https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/
