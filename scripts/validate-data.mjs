@@ -263,6 +263,8 @@ for (const row of courseRows) {
     const minimum = numberValue(getProperty(requirement, 'min', courseSource))
     const requiredSubjectCount = numberValue(getProperty(requirement, 'minSubjects', courseSource))
     const minimumTotalPoints = numberValue(getProperty(requirement, 'minTotalPoints', courseSource))
+    const publishedTotalPoints = numberValue(getProperty(requirement, 'publishedTotalPoints', courseSource))
+    const publishedThresholdText = stringValue(getProperty(requirement, 'publishedThresholdText', courseSource))
     const distinctFromPrevious = getProperty(requirement, 'distinctFromPrevious', courseSource)
     if (distinctFromPrevious) {
       assert(distinctFromPrevious.kind === ts.SyntaxKind.TrueKeyword || distinctFromPrevious.kind === ts.SyntaxKind.FalseKeyword,
@@ -281,6 +283,16 @@ for (const row of courseRows) {
       assert(row.uni === 'wsu', `Course ${row.id} uses combined WSU APS points outside WSU.`)
       assert(requiredSubjectCount !== undefined && Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1,
         `Course ${row.id} has combined APS points but no valid minimum distinct-subject count.`)
+    }
+    if (publishedTotalPoints !== undefined) {
+      assert(Number.isFinite(publishedTotalPoints) && publishedTotalPoints > 0,
+        `Course ${row.id} has an invalid published combined subject-points requirement.`)
+      assert(row.uni === 'vut',
+        `Course ${row.id} uses a published VUT subject-points requirement outside VUT.`)
+      assert(requiredSubjectCount !== undefined && Number.isInteger(requiredSubjectCount) && requiredSubjectCount >= 1,
+        `Course ${row.id} has a published aggregate points threshold but no distinct-subject count.`)
+      assert(Boolean(publishedThresholdText),
+        `Course ${row.id} has a published aggregate points threshold without learner-facing wording.`)
     }
     if (requiredSubjectCount !== undefined) {
       const alternativesNode = getProperty(requirement, 'anyOf', courseSource)
