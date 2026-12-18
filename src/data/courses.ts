@@ -8629,6 +8629,10 @@ COURSES.push(
     saqaId: '118404',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=13',
+    supportingSources: [{
+      label: 'Current SPU EMS programme page — intake year not stated; current cross-check, not 2027 confirmation',
+      url: 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [SPU_ENGLISH],
@@ -8644,6 +8648,10 @@ COURSES.push(
     saqaId: '118906',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=13',
+    supportingSources: [{
+      label: 'Current SPU EMS programme page — intake year not stated; current cross-check, not 2027 confirmation',
+      url: 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [SPU_ENGLISH, pureMaths(50)],
@@ -8660,6 +8668,10 @@ COURSES.push(
     saqaId: '119582',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7',
+    supportingSources: [{
+      label: 'Current SPU Education programme page — intake year not stated; current cross-check, not 2027 confirmation',
+      url: 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
@@ -8680,6 +8692,10 @@ COURSES.push(
     saqaId: '99722',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7',
+    supportingSources: [{
+      label: 'Current SPU Education programme page — general AP/English only; intake year not stated',
+      url: 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
@@ -8702,6 +8718,10 @@ COURSES.push(
     saqaId: '99722',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=7',
+    supportingSources: [{
+      label: 'Current SPU Education programme page — general AP/English only; intake year not stated',
+      url: 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'bachelor',
     requirements: [
@@ -8725,6 +8745,10 @@ COURSES.push(
     saqaId: '93728',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=25',
+    supportingSources: [{
+      label: 'Current SPU NAS programme page — intake year not stated; numeric ICT thresholds not published there',
+      url: 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
@@ -8743,6 +8767,10 @@ COURSES.push(
     saqaId: '120923',
     sourceYear: 2026,
     programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=27',
+    supportingSources: [{
+      label: 'Current SPU NAS programme page — intake year not stated; current route cross-check, not 2027 confirmation',
+      url: 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    }],
     admissionReview: SPU_2026_ADMISSION_REVIEW,
     nscEndorsement: 'diploma',
     requirements: [
