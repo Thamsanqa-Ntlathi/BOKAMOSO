@@ -26,7 +26,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'wits',
     methodNote:
-      'All seven subjects count, including Life Orientation (on a small 0–4 scale). English and Mathematics earn bonus points from 60% upwards — the jump from 59% to 60% in English or Maths is the single most valuable mark at Wits. Max 56.',
+      'Wits uses the best seven subjects including Life Orientation. English and Mathematics use a weighted points column; Mathematical Literacy and other subjects use the general column. Further Studies subjects are included. Faculty-required subjects must be included in the APS, so Bokamoso applies those where course requirements identify them. Max 56.',
     scaleLabel: 'out of 56',
     max: 56,
     website: 'https://www.wits.ac.za',
@@ -96,7 +96,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'uwc',
     methodNote:
-      'All seven subjects count. English and Mathematics are weighted heavily (up to 15 points each), Life Orientation earns up to 3, and other subjects up to 8. Max 65.',
+      'UWC uses seven fixed components: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the three best other subjects. English and pure Mathematics can score up to 15; Mathematical Literacy uses the other-subject column. Max 65.',
     scaleLabel: 'out of 65',
     max: 65,
     website: 'https://www.uwc.ac.za',
