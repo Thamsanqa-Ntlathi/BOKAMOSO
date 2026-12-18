@@ -26,7 +26,13 @@ The learner subject picker now includes all 11 languages listed for Home Languag
 
 Source: https://www.education.gov.za/Curriculum/NCSGradesR12/CAPSFET/tabid/570/Default.aspx
 
-## Remaining eight institutions — evidence review
+## Catalogue-wide audit coverage snapshot (18 December 2026)
+
+A code-level count of `src/data/universities.ts` finds 26 institutions: 9 currently have a configured APS method and 17 remain marked `pending`. This is a configuration count, not a claim that every programme-specific rule at the 9 configured institutions has been completely verified.
+
+This register contains an initial evidence review for 8 of the 17 pending institutions. The other 9 pending institutions are not yet covered by the institution-by-institution evidence notes below. Keep them pending until the complete official method and programme exceptions are captured.
+
+## Eight pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
