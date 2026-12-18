@@ -20,6 +20,12 @@ Implementation notes:
 - The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual points score and available spaces; meeting a stated minimum does not guarantee an offer.
 - The application currently has no automated APS unit-test framework. Verify the six eligible subject path, 0–29 and each band transition (39/40, 49/50, 59/60, 69/70, 79/80), Life Orientation exclusion, and the fewer-than-six / more-than-six guard before treating this as fully validated.
 
+## Subject catalogue coverage
+
+The learner subject picker now includes all 11 languages listed for Home Language and First Additional Language in the Department of Basic Education's FET subject material. These subject keys are also included by the shared language grouping used in APS calculations.
+
+Source: https://www.education.gov.za/Curriculum/NCSGradesR12/CAPSFET/tabid/570/Default.aspx
+
 ## Remaining eight institutions — evidence review
 
 ### Mangosuthu University of Technology (MUT)
