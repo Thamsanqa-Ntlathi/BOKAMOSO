@@ -346,7 +346,7 @@ export const COURSES: Course[] = [
   },
 ]
 
-// ─── UKZN (scale /48) ─────────────────────────────────────────────────────
+// ─── UKZN (2027 scale under review) ────────────────────────────────────────
 COURSES.push(
   {
     id: 'ukzn-mbchb',
