@@ -351,3 +351,22 @@ test('UFS maximum AP score is 49 when all six academic subjects earn 8 and LO ea
   assert.equal(result.calculated, true)
   assert.equal(result.total, 49)
 })
+
+test('duplicate and non-finite subject entries cannot inflate the UCT APS basket', () => {
+  const result = computeAps(university('uct'), learner([
+    ['english-hl', 70],
+    ['maths', 60],
+    ['physical-sciences', 50],
+    ['geography', 40],
+    ['life-sciences', 30],
+    ['accounting', 20],
+    ['english-hl', 100],
+    ['sepedi-hl', Number.NaN],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.length, 6)
+  assert.equal(new Set(result.counted.map((item) => item.subject)).size, 6)
+  assert.equal(result.counted.find((item) => item.subject === 'english-hl').mark, 100)
+  assert.equal(result.total, 250)
+})
