@@ -55,7 +55,7 @@ npm run lint
 npm run build
 ```
 
-The root web-quality GitHub Actions workflow runs these checks and a production HTTP smoke test on the product delivery branch and pull requests targeting main. To run that smoke test locally, start the production preview with `npm run preview -- --host 127.0.0.1 --port 4173` and, in another terminal, run `npm run smoke:web`. It checks the built HTML, JavaScript/CSS assets, PWA manifest, app icons and service worker; it is not a browser interaction or end-to-end test.
+The root web-quality GitHub Actions workflow runs these checks and a production HTTP smoke test on the product delivery branch and pull requests targeting main. It also audits production dependencies for high/critical findings and records a full dependency-tree advisory summary; the current lockfile was checked with zero findings across all severities on 18 December 2026. To run that smoke test locally, start the production preview with `npm run preview -- --host 127.0.0.1 --port 4173` and, in another terminal, run `npm run smoke:web`. It checks the built HTML, JavaScript/CSS assets, PWA manifest, app icons and service worker; it is not a browser interaction or end-to-end test.
 
 ## Repository structure
 
