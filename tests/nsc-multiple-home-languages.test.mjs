@@ -46,3 +46,13 @@ test('NSC estimate still requires a Home Language mark of at least 40%', () => {
   assert.equal(result.type, 'Not yet meeting NSC pass pattern')
   assert.equal(result.qualifies, false)
 })
+
+test('NSC estimate asks for Home Language identification when no Home Language is entered', () => {
+  const profile = multipleHomeLanguageProfile()
+  profile.subjects = profile.subjects.map((row) => (
+    row.subject.endsWith('-hl') ? { ...row, subject: row.subject.replace('-hl', '-fal') } : row
+  ))
+  const result = matricPassType(profile)
+  assert.equal(result.type, 'Review required')
+  assert.match(result.detail, /at least one official-language subject taken at Home Language level/)
+})
