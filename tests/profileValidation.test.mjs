@@ -5,7 +5,7 @@ import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 import { matricPassType } from '../src/lib/nscPass.ts'
 import { UNIVERSITY_MAP } from '../src/data/universities.ts'
-import { evaluateSubjectRequirement } from '../src/lib/subjectRequirements.ts'
+import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../src/lib/subjectRequirements.ts'
 import { COURSES } from '../src/data/courses.ts'
 
 const sevenSubjects = [
@@ -401,5 +401,43 @@ test('NWU records with campus-sensitive or mixed programme rules stay review-req
     assert.equal(course.verificationStatus, 'review-required')
     assert.equal(course.verificationYear, '2027')
     assert.equal(course.verificationSource, 'https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf')
+  }
+})
+
+test('NWU bachelor admission counts four 50% subjects separately from APS and excludes LO', () => {
+  const requirement = {
+    minMark: 50,
+    count: 4,
+    label: 'NWU bachelor admission (four subjects at 50%)',
+    exclude: ['life-orientation'],
+  }
+  const threeAt50 = [
+    { subject: 'english-hl', mark: 60 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'physical-sciences', mark: 55 },
+    { subject: 'life-sciences', mark: 49 },
+    { subject: 'geography', mark: 45 },
+    { subject: 'history', mark: 40 },
+    { subject: 'life-orientation', mark: 100 },
+  ]
+  const failed = evaluateSubjectCountRequirement(requirement, threeAt50)
+  assert.equal(failed.met, false)
+  assert.match(failed.gap, /3 of 4 subjects are at 50% or higher/)
+  assert.equal(evaluateSubjectCountRequirement(requirement, [
+    ...threeAt50,
+    { subject: 'life-sciences', mark: 50 },
+  ].filter((row, index, rows) => rows.findIndex((candidate) => candidate.subject === row.subject) === index)).met, true)
+})
+
+test('every source-backed NWU bachelor programme has the general four-at-50 admission gate', () => {
+  for (const id of ['nwu-beng', 'nwu-llb', 'nwu-bcom-acc', 'nwu-bcom-ca', 'nwu-bsc', 'nwu-bed', 'nwu-ba']) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course, `missing course ${id}`)
+    assert.deepEqual(course.subjectCountRequirements, [{
+      minMark: 50,
+      count: 4,
+      label: 'NWU bachelor admission (four subjects at 50%)',
+      exclude: ['life-orientation'],
+    }])
   }
 })
