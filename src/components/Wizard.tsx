@@ -124,6 +124,25 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 </p>
               </div>
               <div>
+                <label htmlFor="w-admission-year" className="label-caps">
+                  Which year do you plan to start?
+                </label>
+                <select
+                  id="w-admission-year"
+                  value={profile.admissionYear}
+                  onChange={(e) => update({ admissionYear: e.target.value })}
+                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  {Array.from({ length: 6 }, (_, index) => String(new Date().getFullYear() + 1 + index)).map((year) => (
+                    <option key={year} value={year}>{year} intake</option>
+                  ))}
+                </select>
+                <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  BOKAMOSO checks that any verified admission rule matches this intake year.
+                </p>
+              </div>
+              <div>
                 <label htmlFor="w-province" className="label-caps">
                   Province
                 </label>
