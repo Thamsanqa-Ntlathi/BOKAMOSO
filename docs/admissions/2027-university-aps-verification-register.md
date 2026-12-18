@@ -18,7 +18,7 @@ Implementation notes:
 - The calculator returns a score only when exactly six eligible 20-credit results are entered. With fewer than six, it asks for the missing results. With more than six, it withholds the score because the official general-method text does not state which six to select. This avoids silently inventing a best-six rule.
 - English and Mathematics are not forced into UNISA's general APS total. Required subjects and minimum percentages belong to each qualification's own admission rules.
 - The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual points score and available spaces; meeting a stated minimum does not guarantee an offer.
-- Regression tests now cover the 1–7 and 8-point band boundaries and Wits/UWC weighted point columns, alongside helper tests for distinct-language baskets and other-subject selection. Full integration tests for the complete `computeAps` institution flows (including UNISA exactly-six and more/less-than-six cases) remain outstanding.
+- Automated tests now cover the 1–7 and 8-point band boundaries, Wits/UWC weighted columns, distinct-language selection, and live `computeAps` flows for UNISA, UP, UJ, Wits, UWC, UCT and Stellenbosch. They also assert that UKZN and NWU remain uncalculated while the official current-year scales are unresolved. These are meaningful regression checks, but they are not an exhaustive validation of every programme-specific rule or every possible mark combination.
 
 ## Subject catalogue coverage
 
