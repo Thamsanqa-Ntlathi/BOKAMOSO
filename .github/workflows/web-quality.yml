@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   web-quality:
-    name: Install, lint and production build
+    name: Install, test and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,3 +41,10 @@ jobs:
 
       - name: Type-check and create production bundle
         run: npm run build
+
+      - name: Serve and smoke-test production bundle
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/bokamoso-preview.log 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
+          npm run smoke:web
