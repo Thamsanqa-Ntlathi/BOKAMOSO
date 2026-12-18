@@ -565,3 +565,28 @@ test('profile save reports unavailable storage without breaking the learner sess
   assert.deepEqual(JSON.parse(saved), sample)
   assert.equal(saveLearnerProfile(() => { throw new Error('quota exceeded') }, sample), false)
 })
+
+test('Stellenbosch LoLT slot accepts English or Afrikaans, not an unrelated Home Language', () => {
+  const maties = UNIVERSITY_MAP.maties
+  const noLoLT = profile([
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'setswana-fal', mark: 75 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'physical-sciences', mark: 65 },
+    { subject: 'life-sciences', mark: 60 },
+    { subject: 'geography', mark: 55 },
+  ])
+  const noLoLTState = getApsReadiness(maties, noLoLT)
+  assert.equal(noLoLTState.status, 'incomplete')
+  assert.match(noLoLTState.messages.join(' '), /English or Afrikaans/)
+
+  const withLoLT = profile([
+    { subject: 'english-fal', mark: 75 },
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'physical-sciences', mark: 65 },
+    { subject: 'life-sciences', mark: 60 },
+    { subject: 'geography', mark: 55 },
+  ])
+  assert.equal(getApsReadiness(maties, withLoLT).status, 'review-required')
+})
