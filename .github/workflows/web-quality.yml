@@ -56,3 +56,9 @@ jobs:
 
       - name: Audit production dependencies for high/critical advisories
         run: npm audit --omit=dev --audit-level=high
+
+      - name: Report full dependency-tree advisories for follow-up
+        if: always()
+        run: |
+          npm audit --json > "$RUNNER_TEMP/npm-audit-full.json" || true
+          node scripts/report-npm-audit.mjs "$RUNNER_TEMP/npm-audit-full.json"
