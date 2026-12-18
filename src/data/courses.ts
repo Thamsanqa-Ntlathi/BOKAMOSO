@@ -7861,7 +7861,7 @@ COURSES.push(
       physicalScience(60),
       {
         ...vutOther(0, 'Any other three subjects', 3),
-        minTotalPoints: 9,
+        publishedTotalPoints: 9,
         publishedThresholdText: 'Combined total of at least 9 VUT points across the three subjects',
       },
     ],
