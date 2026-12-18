@@ -169,3 +169,20 @@ Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/
 ### Browser-storage fallback
 
 The profile hook now distinguishes unavailable browser storage from corrupt saved JSON: when `localStorage.getItem` throws, BOKAMOSO starts with an empty in-memory profile and keeps working; when saved JSON is malformed, it creates a visible invalid row so the learner can correct it. Writes remain guarded as well. This is code-inspected and type/build-checked, but browser tests for private mode, disabled storage, quota errors, and malformed legacy records are still outstanding.
+
+
+## Additional learner-safety corrections — 18 December 2026
+
+### Blocked APS values are no longer presented as zero
+
+A review of the results component found that the calculation layer correctly returned incomplete, invalid, unverified, or review-required, but the display still rendered the default numeric total of zero for some of those states. The top APS cards and university section heading now show a readiness label and the first correction/review reason unless readiness is ready. An empty programme catalogue is also identified as missing catalogue data rather than being shown as zero programmes requiring a higher score.
+
+The Guide chat now uses the same readiness result: paused calculations are described as unconfirmed, not as a negative eligibility decision. Institution-specific band advice is withheld when the method is not verified for the selected intake. It only gives the verified 2027 UP/NWU 1–7 band explanation when the appropriate calculation is ready.
+
+### NSC certificate pattern is separated from higher-education admission
+
+The prior NSC estimator treated English as a proxy for the language of learning and teaching (LoLT) when labelling Higher Certificate, Diploma, and Bachelor's access. The Department of Basic Education distinguishes the national NSC pass pattern from higher-education minimum requirements, which refer to the language of learning and teaching of the specific higher-education institution. BOKAMOSO no longer infers that requirement from English. The banner now reports only an estimated national NSC certificate subject pattern and explicitly says that this is not an institution or programme admission decision.
+
+Official reference: https://www.education.gov.za/Curriculum/NationalSeniorCertificate%28NSC%29Examinations/FAQsonExams.aspx
+
+The estimator was extracted into src/lib/nscPass.ts and regression tests were added for the English/LoLT separation and Home Language requirement. The calculation is still an estimate and should be checked against current official policy before being treated as a certificate determination.
