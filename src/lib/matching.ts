@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
-import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { computeAps } from './aps'
+import { evaluateSubjectRequirement } from './subjectRequirements'
 import { hasVerifiedSourceForYear } from './profileValidation'
 
 /**
@@ -52,14 +52,10 @@ export function evaluateCourse(
   // Subject requirements
   let missedSubjects = 0
   for (const req of course.requirements) {
-    const best = bestIn(profile, req.anyOf)
-    const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
-    if (!best) {
+    const evaluation = evaluateSubjectRequirement(req, profile.subjects)
+    if (!evaluation.met) {
       missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
-    } else if (best.mark < req.min) {
-      missedSubjects += 1
-      gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
+      gaps.push(evaluation.gap ?? `${req.label}: required subject threshold not met`)
     }
   }
 
