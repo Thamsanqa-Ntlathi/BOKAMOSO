@@ -71,9 +71,9 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'uwc':
         return 'At UWC, English and Mathematics carry up to 15 points each — far more than any other subject. Pushing either from 69% to 70% is worth 2 points, and LO quietly adds up to 3.'
       case 'uct':
-        return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
+        return 'At UCT every percentage point counts — there are no bands. English is included, Life Orientation and Advanced Programme subjects are excluded, and a subject required by the chosen programme must also be counted. A counted subject below 40% scores zero.'
       case 'maties':
-        return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+        return 'Stellenbosch’s general NSC average uses the six best subjects, excluding Life Orientation. It is not a universal selection score: some programmes calculate additional weighted scores using compulsory subjects such as Mathematics and Physical Sciences.'
     }
   }
   return (
