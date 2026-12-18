@@ -1,0 +1,106 @@
+# Website baseline audit — code-level findings
+
+**Reviewed:** 18 December 2026  
+**Audited source:** default branch `main` at `696aa745beb6a5ed40d8ab6a71670f2abd9b22e7`  
+**Purpose:** establish a verified website engineering backlog before calling the learner journey complete.
+
+This is a code inspection, not an admissions-source audit or browser acceptance test. Findings below describe observable implementation behavior; they do not assert that every issue has already produced a learner complaint.
+
+## Repository and deployment facts
+
+- The production Pages workflow is `.github/workflows/deploy.yml`. It checks out `main`, runs `npm ci`, runs the root `npm run build`, and uploads the root `./dist` directory. The deployed website is therefore built from the repository root package.
+- The repository also contains `Bokamoso_Updated_Project 2/app/`, with its own `package.json`, `README.md`, and `src/` tree. That nested Vite app is not used by the root Pages deployment workflow. This duplicate project tree is a maintenance trap: developers must know which copy is production-bound.
+- The root README remains the generic Vite starter README and contains a brief legacy directory summary rather than a product overview or generated live status.
+- The root package originally used `eslint .`, which linted both project trees. The new product branch scopes the root lint run away from the nested, separately packaged app and applies a narrow React Fast Refresh rule exception to shared UI primitives.
+
+## Prioritized findings
+
+### P0 — Admission results can look definitive before the profile is complete
+
+**Evidence:** `src/components/Wizard.tsx`, `src/lib/aps.ts`, `src/lib/matching.ts`, `src/types/index.ts`.
+
+- The wizard permits the learner to proceed with only two entered marks, provided one is English.
+- The APS result model has no explicit `incomplete` or `review` status.
+- `evaluateCourse` determines `qualify`, `close`, or `miss` from the current numeric total and the entered subject minimums. It does not first prove that the institution's required number of APS subjects has been entered.
+- A partial score must not be represented as a confirmed qualifying or failing result. This should become a distinct result state, with the missing input count visible to the learner.
+
+**Required fix:** model `complete`, `incomplete`, `unsupported`, and `review` separately from the numeric score. Add per-institution completion requirements and tests proving that a partial profile can never receive a final-looking eligibility label.
+
+### P0 — Mark and saved-profile validation is not fail-closed
+
+**Evidence:** `src/lib/aps.ts`, `src/hooks/useProfile.ts`.
+
+- `validMarks` accepts numeric values at or above zero and clamps them into the 0–100 range. A corrupted or manipulated value such as 150 is silently converted to 100 instead of rejected.
+- The profile hook parses localStorage and casts the JSON directly to `LearnerProfile`; it does not validate subject keys, duplicate subjects, or numeric ranges.
+- Duplicate subject rows can be present in stored data even though the visible subject picker attempts to prevent duplicates.
+
+**Required fix:** validate the complete profile at the calculation boundary. Reject out-of-range/non-finite marks, unknown subject keys, and duplicate entered subjects. Invalid profiles should produce a clear input error and no APS score. Add tests for 0, 100, -1, 101, NaN/Infinity serialization edge cases, unknown subjects, duplicate subjects, malformed JSON, and unavailable storage.
+
+### P1 — Institution-specific subject selection is inconsistent or incomplete
+
+**Evidence:** `src/data/universities.ts`, `src/lib/aps.ts`.
+
+- The NWU directory record currently maps NWU to `standard8`. The main-branch generic `standard8` implementation reserves English and Mathematics/Mathematical Literacy and fills the remaining four places from marks, but it does not enforce NWU's distinct-language requirement in the APS selection logic.
+- Wits and UWC scoring loops over every entered mark. The UI allows adding more than seven subjects. Their configured maximums are finite (Wits 56; UWC 65), so entering more than seven marks can inflate the calculated total beyond the stated maximum.
+- Programme matching checks listed subject minimums separately, but the current general APS calculation has no course-specific required-subject group input. This can diverge from programmes where required subjects must occupy APS slots.
+
+**Required fix:** model each institution as a separate verified rule implementation where necessary; cap/count exactly the official eligible subject slots; add distinct compulsory-subject groups; allow a programme to pass its required APS subjects into the calculation only when its official rules require this. Test profiles with 7, 8, and 9 subjects, tied marks, missing compulsory subjects, and alternative subject routes.
+
+### P1 — NSC pass estimate depends on the order of entry
+
+**Evidence:** `src/lib/aps.ts`, `matricPassType`.
+
+- The function takes the first seven marks in the profile array (`slice(0, 7)`). It does not first confirm that these are the seven NSC subjects to be evaluated or explain how additional subjects are treated.
+- Because the order comes from the learner's profile rows, reordering or adding a subject can change the pass-pattern estimate even if the learner's actual marks are unchanged.
+
+**Required fix:** define and document the exact DBE/NSC subject-selection rule for this estimate, encode compulsory subject rules explicitly, and test order-independence. Until this is resolved, label the pass-pattern output as provisional and avoid a definitive pass classification.
+
+### P1 — Programme requirements lack structured source and year metadata
+
+**Evidence:** `src/types/index.ts`, `src/data/courses.ts`, `src/components/Results.tsx`.
+
+- The `Course` type stores a programme name, institution, numeric minimum and subject requirements, but has no structured source URL, prospectus year, last-checked date, campus, intake status, or verification state.
+- The course-data comment calls minimums indicative and tells learners to confirm them with current prospectuses.
+- The results card displays the minimum as a simple APS threshold without showing the programme source/year next to it.
+
+**Required fix:** extend the programme schema with evidence and freshness fields; distinguish verified current criteria from historic, undated, incomplete, and review-only information. Results must show the year and source status and must not call an unverified threshold a confirmed match.
+
+### P1 — Guide chat contains hard-coded time-sensitive admissions claims
+
+**Evidence:** `src/lib/chat.ts`.
+
+The local rules-based chat includes generic statements about application windows and approximate fees. These values are not tied to an institution, academic year, source URL, or last-verified timestamp.
+
+**Required fix:** remove unsupported dates/fee estimates or turn them into institution-specific source-backed guidance with visible academic year and freshness. The assistant should direct learners to official live application pages when exact dates cannot be confirmed.
+
+### P2 — “Start over” does not reset the institution selection
+
+**Evidence:** `src/App.tsx`.
+
+The action resets the learner profile and hides results, but it leaves the selected university list unchanged. This makes “Start over” a partial reset rather than a clean new session.
+
+**Required fix:** reset selected institutions to the default set as well, and test that marks, interests, grade, selected institutions, results, and chat state return to the documented initial state.
+
+### P2 — Local persistence is not an account or cross-device profile
+
+**Evidence:** `src/hooks/useProfile.ts`.
+
+The current website stores a learner profile in browser localStorage. That can support same-browser restoration, but does not provide secure cloud backup, multi-device sync, or account recovery.
+
+**Required fix:** describe this accurately in the product UI. Design account sync as a separate privacy-reviewed service; never imply that local browser persistence is a secure online account.
+
+## Immediate implementation sequence
+
+1. Make incomplete/unsupported/review states first-class so partial profiles cannot appear to qualify.
+2. Harden subject/profile validation at the calculation boundary.
+3. Implement exact institution and programme subject-selection rules with boundary regression tests.
+4. Add official-source and academic-year metadata to programme records and result cards.
+5. Replace hard-coded time-sensitive chat content with source-backed guidance.
+6. Correct the complete reset behavior.
+7. Resolve the duplicate nested app tree: either archive/remove it in a reviewed change or define and test it as a separate app. Do not silently treat it as the production website.
+
+## What has and has not been verified
+
+- **Verified by code inspection:** the behaviors and schema gaps described above.
+- **Verified by CI on the product branch:** root dependency install, root ESLint, TypeScript check, and Vite production build passed in the first successful run after the lint fixes.
+- **Not yet verified:** browser end-to-end behavior, mobile browser behavior, real APS correctness against current official prospectuses, production deployment, native Android build, native iOS build, physical-device tests, authentication, and secure cloud profile sync.
