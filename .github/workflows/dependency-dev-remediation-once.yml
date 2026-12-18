@@ -1,4 +1,4 @@
-name: One-time full dependency remediation
+name: One-time full dependency remediation (TypeScript ESLint patch)
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   patch-all-dependencies:
-    name: Apply semver-compatible fixes across the full dependency tree
+    name: Apply semver-compatible fixes after TypeScript ESLint update
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
