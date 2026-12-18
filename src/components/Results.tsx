@@ -61,7 +61,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
   const st = !match.aps.calculated
     ? { label: 'Add results', bg: 'rgba(71,160,160,0.14)', fg: 'var(--ok-teal-deep)' }
     : STATUS_STYLE[match.status]
-  const scoreName = uni.method === 'maties' ? 'NSC average' : 'APS'
+  const scoreName = uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
@@ -268,7 +268,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.method === 'maties' ? 'NSC average' : 'APS'}: {uni.method === 'pending'
+                    your {uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'}: {uni.method === 'pending'
                       ? 'not verified'
                       : !aps.calculated
                         ? 'not calculated'
@@ -320,7 +320,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
 
               {uni.method !== 'pending' && matches.length > 0 && !aps.calculated && (
                 <p className="mt-6 rounded-xl border border-dashed bg-white/70 p-4 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
-                  Complete the missing {uni.method === 'maties' ? 'NSC average' : 'APS'} subject components above before Bokamoso can assess these programme matches. No eligibility decision has been made yet.
+                  Complete the missing {uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'} subject components above before Bokamoso can assess these programme matches. No eligibility decision has been made yet.
                 </p>
               )}
               {uni.method !== 'pending' && matches.length > 0 && aps.calculated && (
