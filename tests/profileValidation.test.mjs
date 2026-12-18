@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.ts'
+import { computeAps } from '../src/lib/aps.ts'
 import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 import { matricPassType } from '../src/lib/nscPass.ts'
@@ -573,20 +574,40 @@ test('UCT and Wits stay review-required with their official APS guidance linked'
   assert.equal(getApsReadiness(wits, profile(sevenSubjects)).status, 'review-required')
 })
 
-test('UWC has a live source but no dated 2027 conversion record, so its score stays paused', () => {
+test('UWC 2027 official points table and seven-subject profile produce a bounded APS', () => {
   const uwc = UNIVERSITY_MAP.uwc
-  assert.equal(uwc.verificationStatus, 'review-required')
-  assert.equal(uwc.verificationYear, undefined)
-  assert.equal(uwc.verificationSource, 'https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator')
-  assert.equal(getApsReadiness(uwc, profile([
-    { subject: 'english-hl', mark: 80 },
-    { subject: 'sepedi-hl', mark: 75 },
-    { subject: 'maths-lit', mark: 70 },
-    { subject: 'physical-sciences', mark: 65 },
-    { subject: 'life-sciences', mark: 60 },
-    { subject: 'geography', mark: 55 },
-    { subject: 'life-orientation', mark: 80 },
-  ])).status, 'review-required')
+  assert.equal(uwc.verificationStatus, 'verified')
+  assert.equal(uwc.verificationYear, '2027')
+  assert.equal(uwc.verificationSource, 'https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf')
+
+  const fullProfile = profile([
+    { subject: 'english-hl', mark: 90 },
+    { subject: 'sepedi-fal', mark: 90 },
+    { subject: 'maths', mark: 90 },
+    { subject: 'physical-sciences', mark: 90 },
+    { subject: 'life-sciences', mark: 90 },
+    { subject: 'geography', mark: 90 },
+    { subject: 'life-orientation', mark: 90 },
+  ])
+  assert.equal(getApsReadiness(uwc, fullProfile).status, 'ready')
+  const result = computeAps(uwc, fullProfile)
+  assert.equal(result.readiness, 'ready')
+  assert.equal(result.total, 65)
+  assert.equal(result.max, 65)
+
+  const mathsLiteracyProfile = profile([
+    { subject: 'english-hl', mark: 90 },
+    { subject: 'sepedi-fal', mark: 90 },
+    { subject: 'maths-lit', mark: 90 },
+    { subject: 'physical-sciences', mark: 90 },
+    { subject: 'life-sciences', mark: 90 },
+    { subject: 'geography', mark: 90 },
+    { subject: 'life-orientation', mark: 90 },
+  ])
+  const mathsLiteracyResult = computeAps(uwc, mathsLiteracyProfile)
+  const mathsLitPoints = mathsLiteracyResult.counted.find((item) => item.subject === 'maths-lit')?.points
+  assert.equal(mathsLitPoints, 8, 'Mathematical Literacy uses the other-subject column, not the Mathematics column')
+  assert.equal(mathsLiteracyResult.total, 58)
 })
 
 test('Stellenbosch requires an English or Afrikaans LoLT mark and holds the 2027 average under review', () => {
