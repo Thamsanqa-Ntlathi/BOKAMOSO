@@ -170,3 +170,36 @@ test('Stellenbosch requires a language and six subjects for its average', () => 
   assert.equal(result.total, 55)
   assert.equal(result.counted.length, 6)
 })
+
+
+test('NWU and UKZN remain uncalculated while their current official conversion rules are unresolved', () => {
+  const completeMarks = learner([
+    ['english-hl', 90], ['sepedi-hl', 80], ['maths', 70],
+    ['physical-sciences', 60], ['life-sciences', 50], ['accounting', 40],
+  ])
+  for (const id of ['nwu', 'ukzn']) {
+    const result = computeAps(university(id), completeMarks)
+    assert.equal(result.calculated, false)
+    assert.equal(result.total, 0)
+    assert.match(result.notes[0], /not yet been verified/)
+  }
+})
+
+test('generic eight-point template uses the best six recognised subjects and excludes LO', () => {
+  const genericEightPoint = { ...university('up'), method: 'standard8', max: 48 }
+  const result = computeAps(genericEightPoint, learner([
+    ['english-hl', 90],
+    ['sepedi-hl', 80],
+    ['maths', 70],
+    ['physical-sciences', 60],
+    ['life-sciences', 50],
+    ['accounting', 40],
+    ['geography', 30],
+    ['life-orientation', 100],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.total, 33)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.excluded.some((item) => item.subject === 'life-orientation'), true)
+})
