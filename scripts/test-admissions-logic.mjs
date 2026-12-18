@@ -757,6 +757,22 @@ same(
   'close',
   'CPUT Nursing flags Mathematical Literacy one percentage point below its published level-5 threshold as within reach'
 )
+
+const cputScienceOneBelow = profile({
+  'sepedi-hl': 70,
+  'english-fal': 60,
+  maths: 60,
+  'physical-sciences': 49,
+  geography: 70,
+  accounting: 70,
+  'business-studies': 70,
+  'life-orientation': 70,
+})
+same(
+  matching.evaluateCourse(cputNursingSubjectRules, cputUniversity, cputScienceOneBelow).status,
+  'close',
+  'CPUT Nursing flags a science alternative one percentage point below its required level as within reach'
+)
 const cputRadiographyLifeSciencesRoute = profile({
   'sepedi-hl': 70,
   'english-fal': 60,
