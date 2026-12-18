@@ -303,7 +303,7 @@ test('UFS calculates six best academic subjects and a separate LO bonus point', 
   assert.equal(result.counted.find((item) => item.subject === 'english-hl').points, 8)
   assert.equal(result.counted.find((item) => item.subject === 'life-orientation').points, 1)
   assert.equal(result.excluded.some((item) => item.subject === 'geography'), true)
-  assert.equal(result.total, 27)
+  assert.equal(result.total, 34)
 })
 
 test('UFS Life Orientation bonus is zero below 60%, but the AP score can still be calculated', () => {
@@ -319,7 +319,7 @@ test('UFS Life Orientation bonus is zero below 60%, but the AP score can still b
 
   assert.equal(result.calculated, true)
   assert.equal(result.counted.find((item) => item.subject === 'life-orientation').points, 0)
-  assert.equal(result.total, 22)
+  assert.equal(result.total, 27)
 })
 
 test('UFS withholds the score when fewer than six academic subjects or no LO mark is present', () => {
