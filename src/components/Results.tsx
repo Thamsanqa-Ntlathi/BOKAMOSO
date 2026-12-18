@@ -295,20 +295,25 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
                 </div>
-              ) : blocked.length > 0 ? (
-                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
-                  <p className="font-semibold" style={{ color: 'var(--ok-ink)' }}>Eligibility decisions are paused for accuracy.</p>
-                  <p className="mt-2">{blocked[0].gaps.join(' ')}</p>
-                  <p className="mt-2">BOKAMOSO will only show a confirmed match after the APS method and this programme’s entry requirements have dated official-source verification.</p>
-                </div>
-              ) : qualifying.length > 0 && (
+              ) : (
                 <>
-                  <p className="label-caps mt-6">You meet the published minimum for</p>
-                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                    {qualifying.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
-                    ))}
-                  </div>
+                  {blocked.length > 0 && (
+                    <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                      <p className="font-semibold" style={{ color: 'var(--ok-ink)' }}>Some eligibility decisions are paused for accuracy.</p>
+                      <p className="mt-2">{blocked[0].gaps.join(' ')}</p>
+                      <p className="mt-2">A paused or unverified programme is not a rejection. BOKAMOSO will only show a confirmed match after its APS method and programme requirements have dated official-source verification.</p>
+                    </div>
+                  )}
+                  {qualifying.length > 0 && (
+                    <>
+                      <p className="label-caps mt-6">You meet the published minimum for</p>
+                      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                        {qualifying.map((m) => (
+                          <MatchCard key={m.course.id} match={m} />
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </>
               )}
 
