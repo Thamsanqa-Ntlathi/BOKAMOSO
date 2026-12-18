@@ -64,6 +64,8 @@ export interface ApsResult {
   uni: University
   total: number
   max: number
+  /** False when a required subject basket is incomplete and no APS should be shown. */
+  calculated: boolean
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
