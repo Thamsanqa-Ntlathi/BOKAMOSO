@@ -15,6 +15,7 @@ const sevenSubjects = [
 const profile = (subjects = sevenSubjects) => ({
   name: '',
   grade: '12',
+  admissionYear: '2027',
   province: '',
   interests: [],
   subjects,
@@ -93,6 +94,8 @@ test('a complete six-subject standard profile is ready only with dated source me
 
   const noSource = { ...verified('standard7'), verificationStatus: undefined }
   assert.equal(getApsReadiness(noSource, profile(complete)).status, 'review-required')
+  const staleSource = { ...verified('standard7'), verificationYear: '2026' }
+  assert.equal(getApsReadiness(staleSource, profile(complete)).status, 'review-required')
 })
 
 test('Wits and UWC require seven subjects, English and Mathematics', () => {
