@@ -722,11 +722,16 @@ const cputMathsLitProfile = profile({
   'business-studies': 70,
   'life-orientation': 70,
 })
+const cputNursingSubjectRules = { ...cputNursing, requiredNscPassLevel: undefined }
+const cputNursingSubjectMatch = matching.evaluateCourse(cputNursingSubjectRules, cputUniversity, cputMathsLitProfile)
 same(
-  matching.evaluateCourse(cputNursing, cputUniversity, cputMathsLitProfile).status,
+  cputNursingSubjectMatch.status,
   'qualify',
-  'CPUT Nursing accepts the published Mathematical Literacy level-5 alternative and Physical Sciences alternative'
+  'CPUT Nursing subject and programme APS rules accept the published Mathematical Literacy level-5 and science alternative routes'
 )
+const cputNursingFullMatch = matching.evaluateCourse(cputNursing, cputUniversity, cputMathsLitProfile)
+same(cputNursingFullMatch.status, 'miss', 'CPUT Nursing does not confirm a Bachelor endorsement from an ambiguous eight-subject NSC set')
+check(cputNursingFullMatch.gaps.some((gap) => gap.includes('Confirm NSC subject set')), 'CPUT Nursing explains why the extra NSC result must be reconciled before confirming endorsement')
 const cputMathsLitBelowThreshold = profile({
   'sepedi-hl': 70,
   'english-fal': 60,
@@ -738,7 +743,7 @@ const cputMathsLitBelowThreshold = profile({
   'life-orientation': 70,
 })
 same(
-  matching.evaluateCourse(cputNursing, cputUniversity, cputMathsLitBelowThreshold).status,
+  matching.evaluateCourse(cputNursingSubjectRules, cputUniversity, cputMathsLitBelowThreshold).status,
   'miss',
   'CPUT Nursing does not accept Mathematical Literacy below its published level-5 threshold'
 )
@@ -752,10 +757,16 @@ const cputRadiographyLifeSciencesRoute = profile({
   'business-studies': 70,
   'life-orientation': 70,
 })
+const cputRadiographySubjectRules = { ...cputRadiography, requiredNscPassLevel: undefined }
 same(
-  matching.evaluateCourse(cputRadiography, cputUniversity, cputRadiographyLifeSciencesRoute).status,
+  matching.evaluateCourse(cputRadiographySubjectRules, cputUniversity, cputRadiographyLifeSciencesRoute).status,
   'qualify',
   'CPUT Diagnostic Radiography accepts Life Sciences as the standard science route without requiring Physical Sciences'
+)
+same(
+  matching.evaluateCourse(cputRadiography, cputUniversity, cputRadiographyLifeSciencesRoute).status,
+  'miss',
+  'CPUT Diagnostic Radiography cannot confirm the NSC Bachelor endorsement when an extra NSC subject makes the seven-subject package ambiguous'
 )
 same(cputMedicalLab.minAps, 38, 'CPUT Medical Laboratory Sciences uses the published 38-point mainstream threshold')
 
@@ -772,11 +783,10 @@ const cputNuclearMissingLifeScience = profile({
   'business-studies': 70,
   'life-orientation': 70,
 })
-same(
-  matching.evaluateCourse(cputNuclearMedicine, cputUniversity, cputNuclearMissingLifeScience).status,
-  'miss',
-  'CPUT Nuclear Medicine Technology requires both Life Sciences and Physical Sciences'
-)
+const cputNuclearSubjectRules = { ...cputNuclearMedicine, requiredNscPassLevel: undefined }
+const cputNuclearMissingLifeMatch = matching.evaluateCourse(cputNuclearSubjectRules, cputUniversity, cputNuclearMissingLifeScience)
+same(cputNuclearMissingLifeMatch.status, 'miss', 'CPUT Nuclear Medicine Technology requires both Life Sciences and Physical Sciences')
+check(cputNuclearMissingLifeMatch.gaps.some((gap) => gap.startsWith('Life Sciences')), 'CPUT Nuclear Medicine identifies the missing Life Sciences gate')
 const cputOpticianryMathsLit = profile({
   'sepedi-hl': 70,
   'english-fal': 60,
@@ -788,10 +798,16 @@ const cputOpticianryMathsLit = profile({
   'business-studies': 70,
   'life-orientation': 70,
 })
+const cputOpticianrySubjectRules = { ...cputOpticianry, requiredNscPassLevel: undefined }
+same(
+  matching.evaluateCourse(cputOpticianrySubjectRules, cputUniversity, cputOpticianryMathsLit).status,
+  'qualify',
+  'CPUT Opticianry accepts Mathematical Literacy at the published level-5 alternative when its subject rules are assessed independently'
+)
 same(
   matching.evaluateCourse(cputOpticianry, cputUniversity, cputOpticianryMathsLit).status,
-  'qualify',
-  'CPUT Opticianry accepts Mathematical Literacy at the published level-5 alternative'
+  'miss',
+  'CPUT Opticianry does not confirm an NSC endorsement from an ambiguous nine-subject NSC set'
 )
 check(!cputMethod1MissingMaths.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1 even when the LO mark is the highest')
 
