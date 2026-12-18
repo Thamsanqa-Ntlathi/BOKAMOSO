@@ -8828,6 +8828,8 @@ COURSES.push(
     careers: ['Environmental scientist', 'Environmental consultant', 'Environmental impact analyst', 'Conservation specialist'],
     note: 'The 2026 prospectus gives a 30-point minimum, English HL Level 4 or FAL Level 5, Mathematics Level 4 (Mathematical Literacy not accepted), Physical Sciences Level 4 and Life Sciences Level 4. The current NAS web page omits the numeric science thresholds, so the 2026 prospectus remains the only complete source for this subject bundle. Historical 2026 requirements only; not confirmed for 2027.',
   },
+)
+
 const SPU_CURRENT_PAGE_ADMISSION_REVIEW =
   'Current SPU departmental webpage evidence only; the page does not identify an intake year. These requirements are recorded as undated programme research leads, not confirmed 2027 conditions. SPU’s institution-wide APS method remains unverified, so no learner APS, points deficit or eligibility decision is calculated. Confirm the current intake requirements, programme availability and selection conditions directly with SPU.'
   
@@ -8870,8 +8872,6 @@ COURSES.push(
     careers: ['Public administration officer', 'District officer', 'Government planner', 'Governance officer', 'Policy analyst'],
     note: 'The current SPU EMS page lists a Bachelor’s degree NSC admission, English HL Level 4 or FAL Level 5, Mathematics Level 3 or Mathematical Literacy Level 4, and a 30-point minimum APS. The page does not state an intake year. This is a current-page research lead, not a verified 2027 requirement.',
   },
-)
-
 )
 
 
