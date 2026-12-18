@@ -4,6 +4,8 @@ import { subjectLabel } from '../data/subjects.ts'
 export interface SubjectRequirementEvaluation {
   met: boolean
   gap?: string
+  /** True only when one entered mark is at most 10 percentage points short. */
+  nearMiss?: boolean
 }
 
 /**
@@ -56,6 +58,7 @@ export function evaluateSubjectRequirement(
   return {
     met: false,
     gap: `${requirement.label}: ${subjectLabel(closest.best.subject)} ${closest.best.mark}% vs ${closest.option.min}% needed`,
+    nearMiss: closest.shortfall > 0 && closest.shortfall <= 10,
   }
 }
 
@@ -84,8 +87,13 @@ export function evaluateSubjectCountRequirement(
   if (achieved >= requirement.count) return { met: true }
 
   const needed = requirement.count - achieved
+  const belowThreshold = eligible
+    .filter((row) => row.mark < requirement.minMark)
+    .sort((a, b) => b.mark - a.mark)
+  const nextBest = belowThreshold[needed - 1]
   return {
     met: false,
     gap: `${requirement.label}: ${achieved} of ${requirement.count} subjects are at ${requirement.minMark}% or higher; ${needed} more needed`,
+    nearMiss: needed === 1 && Boolean(nextBest) && requirement.minMark - nextBest.mark <= 10,
   }
 }
