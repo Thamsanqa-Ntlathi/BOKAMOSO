@@ -135,8 +135,20 @@ export function getApsReadiness(uni: University, profile: unknown): {
   if (['uct', 'wits', 'uwc', 'standard7', 'standard8'].includes(uni.method) && !englishPresent) {
     missing.push('Enter an English Home Language or First Additional Language mark.')
   }
-  if (['wits', 'uwc'].includes(uni.method) && !marked.includes('maths')) {
-    missing.push('Enter your Mathematics mark for this configured weighted method.')
+  if (uni.method === 'wits' && !marked.includes('maths')) {
+    // Wits gives Mathematics an additional APS weighting, but which subjects
+    // must occupy the seven APS slots depends on the selected faculty/programme.
+    // The final outcome remains review-required until that course-aware selection exists.
+    missing.push('Enter Mathematics if it is one of your programme’s required subjects.')
+  }
+  if (uni.method === 'uwc' && !mathsPresent) {
+    missing.push('Enter Mathematics or Mathematical Literacy for the UWC points profile.')
+  }
+  if (uni.method === 'uwc' && !hasOneOf(marked, LANGUAGES.filter((subject) => !ENGLISH.includes(subject)))) {
+    missing.push('Enter an additional language result for the UWC points profile.')
+  }
+  if (uni.method === 'uwc' && !marked.includes('life-orientation')) {
+    missing.push('Enter your Life Orientation result for the UWC points profile.')
   }
   if (['standard7', 'standard8'].includes(uni.method) && !mathsPresent) {
     missing.push('Enter Mathematics or Mathematical Literacy.')
@@ -159,6 +171,15 @@ export function getApsReadiness(uni: University, profile: unknown): {
       status: 'review-required',
       messages: [
         'UCT 2027 requires English and each programme-required subject to occupy APS slots. Faculty Points Scores also differ: Health Sciences adds NBT scores, while Science weights Mathematics and Physical Sciences. BOKAMOSO does not yet calculate these programme-specific variations, so it will not show a single institution-wide UCT score.',
+      ],
+    }
+  }
+
+  if (uni.method === 'wits') {
+    return {
+      status: 'review-required',
+      messages: [
+        'Wits selects the best seven subjects including Life Orientation, but required faculty-specific subjects must also be included. BOKAMOSO does not yet choose APS slots using each course’s compulsory subjects, so no numeric Wits score is shown.',
       ],
     }
   }
