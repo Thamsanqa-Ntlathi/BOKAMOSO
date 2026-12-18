@@ -1,6 +1,6 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 17 December 2026  
+**Review date:** 18 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
@@ -19,6 +19,21 @@ MUT's current official general admissions page says faculty aggregates use the b
 | 0–39% | Not published |
 
 The page does not define how marks below 40% are treated and does not state a university-wide Life Orientation rule. Those are material omissions: a best-five calculator cannot safely decide which subjects qualify or what a learner receives for a below-40% mark without them.
+
+
+### Official source-path recheck — 18 December 2026
+
+The university's current **MUT First Year Prospectus** link was followed from its official prospective-student navigation. It resolves to the **2026 First-Year Prospectus**, not a 2027 edition. The 2026 prospectus says admission is programme-dependent, gives a general minimum of 25 points and repeats the incomplete 40–100% NSC conversion table. It does **not** state a university-wide best-five or best-six subject basket in its general scoring section, nor a universal Life Orientation rule.
+
+The same 2026 prospectus gives a **programme-specific** rule for Diploma in Information Technology and its Extended Curriculum Programme: the best six subjects excluding Life Orientation, with published thresholds of 25 and 23 points respectively. The current ICT departmental page instead publishes 24 points for the mainstream diploma and 23 for the ECP. These are different source versions and programme-level figures; neither should be silently promoted into a universal 2027 MUT formula.
+
+The live general Admission Requirements page states that faculty aggregates use the best five NSC subjects, but it does not identify an intake year. Its NSC table still has no conversion below 40%, and it does not mention Life Orientation. Treat this as current official web guidance with an unstated intake year, not as an explicitly dated 2027 policy. The copyright footer is not an intake-year label.
+
+The live Apply page also lacks an intake-year label. It publishes three faculty-level subject bundles; the 25-point minimum is explicitly stated for Management Sciences, while Engineering and Applied & Health Sciences are described through subject minimums and further screening. It does not provide a cross-faculty subject-counting formula or resolve the universal Life Orientation rule.
+
+The 2026 General Rules and Regulations Handbook's six-recognised-20-credit-subject rule excluding Life Orientation is explicitly limited to the **2026** rules. It is useful historical context, but it cannot settle the 2027 method. Similarly, the 2027 CAO Handbook supports programme-level discovery and minimums; it does not replace an institution-wide MUT APS policy.
+
+**Decision after this recheck:** retain the pending state. The evidence confirms more route-level detail, but it does not establish a complete, year-matched, university-wide 2027 scoring algorithm.
 
 The current official Apply page adds faculty-specific subject requirements:
 
@@ -86,7 +101,7 @@ The HRM and Marketing records are intentionally stored without `sourceYear`, wit
 
 The current Management Sciences index uses **Public Administration** and code `MN-M-PA3`, while its department page labels the programme **Diploma in Public Management** and publishes a separate route description. Bokamoso includes the department-page title as a standalone undated lead, but intentionally leaves the programme code blank rather than inferring that the index code and title are interchangeable.
 
-Official current-page sources (checked 17 December 2026; intake year not stated):
+Official current-page sources (checked 18 December 2026; intake year not stated):
 - Human Resource Management department: https://www.mut.ac.za/faculty-of-management-sciences/department-of-human-resource-management/
 - Marketing department: https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
 - Office Technology department: https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
@@ -106,7 +121,7 @@ Programme-specific requirements can be represented independently where the relev
 
 ## Official sources checked
 
-The live pages below were rechecked on 17 December 2026. Where a page does not state an intake year, it is current website evidence rather than a confirmed 2027 prospectus or policy. The prospectus is explicitly the 2026 edition; the CAO Handbook is the 2027 edition.
+The live pages below were rechecked on 18 December 2026. Where a page does not state an intake year, it is current website evidence rather than a confirmed 2027 prospectus or policy. The prospectus is explicitly the 2026 edition; the CAO Handbook is the 2027 edition.
 
 1. General admission requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
 2. Apply page and faculty-specific minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
