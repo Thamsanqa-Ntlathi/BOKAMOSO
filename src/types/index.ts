@@ -30,6 +30,10 @@ export interface University {
   website: string
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
+  /** Set only after the formula is checked against a dated official source. */
+  verificationStatus?: 'verified' | 'review-required'
+  verificationYear?: string
+  verificationSource?: string
 }
 
 export interface SubjectRequirement {
@@ -52,6 +56,10 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** Programme threshold and subject rules need their own dated official source. */
+  verificationStatus?: 'verified' | 'review-required'
+  verificationYear?: string
+  verificationSource?: string
 }
 
 export interface CountedSubject {
@@ -60,8 +68,11 @@ export interface CountedSubject {
   points: number
 }
 
+export type ApsReadiness = 'ready' | 'incomplete' | 'invalid' | 'unverified' | 'review-required'
+
 export interface ApsResult {
   uni: University
+  readiness: ApsReadiness
   total: number
   max: number
   counted: CountedSubject[]
@@ -69,7 +80,7 @@ export interface ApsResult {
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'miss' | 'incomplete' | 'invalid' | 'unverified' | 'review-required'
 
 export interface CourseMatch {
   course: Course
