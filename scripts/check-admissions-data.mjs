@@ -52,6 +52,9 @@ for (const [, name, province] of tvetEntries) {
   assert(Boolean(name.trim()), 'TVET college name must not be blank')
   assert(validProvinces.has(province), 'TVET college "' + name + '" has an invalid province: ' + province)
 }
+for (const province of validProvinces) {
+  assert(tvetEntries.some(([, , entryProvince]) => entryProvince === province), 'TVET directory must include at least one college in ' + province)
+}
 
 const courseCounts = new Map()
 for (const course of courseBlocks) {
