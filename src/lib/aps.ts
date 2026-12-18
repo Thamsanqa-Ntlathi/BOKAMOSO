@@ -144,6 +144,28 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       return res
     }
 
+    case 'up': {
+      // UP's 2027 prospectus: six recognized 20-credit subjects; Life Orientation
+      // is a 10-credit subject and is excluded. Programme subject minimums are
+      // checked separately and do not reserve APS slots.
+      const chosen = sortedByMark
+        .filter((mark) => !isLO(mark.subject) && !isAP(mark.subject))
+        .slice(0, 6)
+      for (const mark of chosen) {
+        res.counted.push({ subject: mark.subject, mark: mark.mark, points: band7(mark.mark) })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      for (const mark of marks.filter((item) => !chosen.includes(item))) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject) ? 'Life Orientation is a 10-credit subject and is excluded at UP' : 'Outside the six highest recognised 20-credit subjects',
+        })
+      }
+      res.notes.push('UP counts six recognised 20-credit subjects on the NSC 1–7 scale. Life Orientation is excluded. Programme-specific English, Mathematics and science requirements are checked separately.')
+      return res
+    }
+
     case 'standard7':
     case 'standard8': {
       const band = uni.method === 'standard8' ? band8 : band7
