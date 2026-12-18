@@ -457,6 +457,20 @@ same(witsEightResult.total, 46, 'Wits counts a high Further Studies result withi
 check(witsEightResult.counted.some((item) => item.subject === 'ap-physics'), 'Wits includes an eligible Further Studies subject in the seven-subject basket')
 same(witsEightResult.complete, true, 'Wits can calculate a complete score from more than seven entered results')
 
+const ambiguousEightSubjectSet = matricPassType(profile({
+  'sepedi-hl': 60,
+  'english-fal': 60,
+  maths: 60,
+  accounting: 60,
+  'physical-sciences': 60,
+  geography: 60,
+  history: 60,
+  'life-orientation': 60,
+}))
+same(ambiguousEightSubjectSet.type, 'Confirm NSC subject set', 'Eight NSC results do not trigger an assumed first-seven certificate-pass calculation')
+same(ambiguousEightSubjectSet.qualifies, false, 'An ambiguous eight-subject NSC profile cannot be represented as a confirmed endorsement')
+check(ambiguousEightSubjectSet.detail.includes('will not choose the first seven in entry order'), 'The NSC certificate helper explains why an over-seven profile needs confirmation')
+
 const diplomaWithFurtherStudiesFirst = matricPassType(profile({
   'ap-further-studies-mathematics': 100,
   'sepedi-hl': 40,
