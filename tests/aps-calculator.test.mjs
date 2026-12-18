@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { UNIVERSITIES } from '../src/data/universities.ts'
 import { computeAps } from '../src/lib/aps.ts'
-import { matchesForUniversity } from '../src/lib/matching.ts'
+import { evaluateCourse, matchesForUniversity } from '../src/lib/matching.ts'
 
 const university = (id) => {
   const result = UNIVERSITIES.find((item) => item.id === id)
@@ -248,4 +248,39 @@ test('UCT course matcher passes compulsory subjects into its APS basket', () => 
   assert.equal(match.aps.counted.some((item) => item.subject === 'physical-sciences'), true)
   assert.equal(match.status, 'miss')
   assert.match(match.gaps.join(' '), /Physical Sciences: 45% vs 50% needed/)
+})
+
+
+test('a subject short by one 10-point band is close, not a larger or missing requirement', () => {
+  const profileFor = (mathsMark) => learner([
+    ['english-hl', 80],
+    ['maths', mathsMark],
+    ['physical-sciences', 80],
+    ['life-sciences', 70],
+    ['accounting', 60],
+    ['geography', 50],
+  ])
+  const course = {
+    id: 'test-subject-gap',
+    uni: 'up',
+    name: 'Test programme',
+    faculty: 'Test faculty',
+    minAps: 30,
+    requirements: [{ anyOf: ['maths'], min: 60, label: 'Mathematics' }],
+    careers: [],
+  }
+  const oneBand = evaluateCourse(course, university('up'), profileFor(50))
+  const moreThanOneBand = evaluateCourse(course, university('up'), profileFor(45))
+  const missing = evaluateCourse(course, university('up'), learner([
+    ['english-hl', 80],
+    ['physical-sciences', 80],
+    ['life-sciences', 70],
+    ['accounting', 60],
+    ['geography', 50],
+    ['history', 40],
+  ]))
+
+  assert.equal(oneBand.status, 'close')
+  assert.equal(moreThanOneBand.status, 'miss')
+  assert.equal(missing.status, 'miss')
 })
