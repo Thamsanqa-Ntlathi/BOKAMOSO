@@ -4,6 +4,7 @@ import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.t
 import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 import { matricPassType } from '../src/lib/nscPass.ts'
+import { UNIVERSITY_MAP } from '../src/data/universities.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -246,8 +247,7 @@ test('NSC estimate requires the national Home Language result and the seven-subj
 })
 
 test('UKZN 2027 remains review-required because its prospectus point scale is internally inconsistent', () => {
-  const { UNIVERSITY_MAP } = require('../src/data/universities.ts')
-  const ukzn = UNIVERSITY_MAP.ukzn
+    const ukzn = UNIVERSITY_MAP.ukzn
   assert.equal(ukzn.verificationStatus, 'review-required')
   assert.equal(ukzn.verificationYear, '2027')
   assert.equal(ukzn.max, 0)
