@@ -9,16 +9,12 @@ import { hasVerifiedSourceForYear } from './profileValidation.ts'
  * "close" = meets APS (or within 2 points) and misses at most one subject
  * requirement by a single band (≤ 10%).
  */
-export function evaluateCourse(
+function evaluateCourseWithAps(
   course: Course,
   uni: University,
   profile: LearnerProfile,
-  _cachedAps?: ApsResult,
+  result: ApsResult,
 ): CourseMatch {
-  // Cached APS values are not bound to a profile fingerprint or institution.
-  // Recompute at this boundary so stale or cross-institution results cannot
-  // create a false eligibility match after marks or the selected institution change.
-  const result = computeAps(uni, profile)
   const gaps: string[] = []
 
   if (result.readiness !== 'ready') {
@@ -89,6 +85,19 @@ export function evaluateCourse(
   return { course, aps: result, status, gaps, apsShort }
 }
 
+/**
+ * Public matching boundary: ignore caller-supplied cached APS data because it
+ * is not bound to the exact learner profile and university.
+ */
+export function evaluateCourse(
+  course: Course,
+  uni: University,
+  profile: LearnerProfile,
+  _cachedAps?: ApsResult,
+): CourseMatch {
+  return evaluateCourseWithAps(course, uni, profile, computeAps(uni, profile))
+}
+
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
   const aps = computeAps(uni, profile)
@@ -96,7 +105,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
     qualify: 0, close: 1, 'review-required': 2, incomplete: 3, invalid: 4, unverified: 5, miss: 6,
   }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((c) => evaluateCourseWithAps(c, uni, profile, aps))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
