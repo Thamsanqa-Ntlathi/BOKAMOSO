@@ -3,6 +3,7 @@ import type { LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
 import { UNIVERSITIES } from '@/data/universities'
 import { validateProfile } from '@/lib/profileValidation'
+import { canNavigateToStep } from '@/lib/wizardNavigation'
 
 interface Props {
   profile: LearnerProfile
@@ -18,16 +19,15 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
   const [step, setStep] = useState(0)
 
   const profileValidation = validateProfile(profile)
-  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100).length
   const hasEnglish = profile.subjects.some(
     (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
   )
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return marksCount >= 2 && hasEnglish && profileValidation.valid
+    if (step === 1) return profileValidation.completedSubjects.length >= 6 && hasEnglish && profileValidation.valid
     return selected.length > 0
-  }, [step, marksCount, hasEnglish, profileValidation.valid, selected.length])
+  }, [step, hasEnglish, profileValidation.completedSubjects.length, profileValidation.valid, selected.length])
 
   const setSubject = (index: number, patch: Partial<SubjectMark>) => {
     const subjects = profile.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s))
@@ -66,8 +66,12 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 role="tab"
                 aria-selected={i === step}
                 aria-label={label}
-                onClick={() => setStep(i)}
-                className="h-2.5 cursor-pointer rounded-full transition-all"
+                aria-disabled={!canNavigateToStep(step, i, canNext)}
+                disabled={!canNavigateToStep(step, i, canNext)}
+                onClick={() => {
+                  if (canNavigateToStep(step, i, canNext)) setStep(i)
+                }}
+                className="h-2.5 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed disabled:opacity-50"
                 style={{
                   width: i === step ? 32 : 12,
                   background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
@@ -291,7 +295,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
             )}
             {!canNext && (
               <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
-                Add English plus at least one more subject mark to continue.
+                Add English plus at least five other valid subject marks to continue. Some institutions require a seventh subject.
               </p>
             )}
           </div>
