@@ -244,3 +244,26 @@ All NWU bachelor records also carry the prospectus's general requirement of at l
 The BCom Chartered Accountancy record remains review-required because its Mathematics threshold depends on whether Grade 12 Accounting was taken and its language minimum depends on the chosen campus. Other grouped BCom, BEd and BA catalogue rows also remain review-required where programme/campus/language combinations have not yet been split into exact records. The catalogue therefore does not claim to cover every programme offered by NWU.
 
 Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (general bachelor entry pp. 5–6; programme-specific faculty tables).
+
+
+## Current APS-source audit — 18 December 2026
+
+The APS directory was rechecked against current official pages. The status labels below describe what BOKAMOSO is allowed to calculate, not a judgement about the institution's admissions process.
+
+- **UP 2027 — general method verified:** the six highest recognised 20-credit subjects, NSC 1–7 scale, excluding Life Orientation. Programme-level rules remain separate.
+- **NWU 2027 — general method verified:** the six best eligible NSC subjects, NSC 1–7 scale, excluding Life Orientation. The four-at-50 bachelor gate and programme-specific minima are implemented separately.
+- **UCT 2027 — source linked, calculation review-required:** the official guide requires English and programme-specific APS slots; faculty FPS rules differ. No institution-wide number is exposed.
+- **Wits — current official rule page linked, calculation review-required:** the current page confirms best seven including Life Orientation and Further Studies subjects, English, and faculty-specific compulsory APS slots. Programme-aware slot selection is still missing.
+- **UJ — method pending:** the live official calculator exposes first language, second language, Mathematics/Mathematical Literacy and three other subjects, and says only marks above 10% are included. It does not publish the point-conversion table or a dated 2027 formula on the public page. BOKAMOSO no longer guesses that UJ uses a generic 7-point method.
+- **UWC — source linked, intake-year review-required:** the live calculator gives seven slots and a dedicated points table; Mathematics Literacy is scored in the other-subject column. The page does not state a specific 2027 intake year, so the result remains blocked.
+- **Stellenbosch — programme-specific review-required:** general bachelor entry and individual programme averages/subject requirements are different layers. Some current programme pages show a six-subject average based on LoLT plus five best 20-credit subjects excluding LO and Maths Paper 3. The average logic now restricts the LoLT slot to English or Afrikaans; no single 2027 institution-wide score is released.
+- **UKZN 2027 — review-required:** the published prospectus prose, table and testing-phase faculty calculator do not yet provide a consistent, authoritative institution-wide answer for the 90–100% band. Its source is visible, but its score is suppressed.
+
+Official references:
+- UJ live APS calculator: https://ulink.uj.ac.za/apscalc/index.html
+- Wits undergraduate entry requirements: https://www.wits.ac.za/undergraduate/entry-requirements/
+- UWC live APS calculator: https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
+- Stellenbosch undergraduate admission and selection requirements: https://www.su.ac.za/en/apply/undergrad/apply-0/admission-and-selection-requirements
+- UCT 2027 NSC admissions guide: https://diploma.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf
+
+**Product safeguard:** a live webpage is not automatically treated as a dated intake-year source. A formula can be shown as verified only when its method, year and official provenance are sufficient for the selected intake. Programme thresholds remain a separate source-verification gate.
