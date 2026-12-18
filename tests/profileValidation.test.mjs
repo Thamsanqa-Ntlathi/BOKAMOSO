@@ -5,7 +5,9 @@ import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 import { matricPassType } from '../src/lib/nscPass.ts'
 import { UNIVERSITY_MAP } from '../src/data/universities.ts'
+import { UNIVERSITIES } from '../src/data/universities.ts'
 import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../src/lib/subjectRequirements.ts'
+import { validateCourseCatalogue } from '../src/lib/catalogueValidation.ts'
 import { COURSES } from '../src/data/courses.ts'
 
 const sevenSubjects = [
@@ -440,4 +442,21 @@ test('every source-backed NWU bachelor programme has the general four-at-50 admi
       exclude: ['life-orientation'],
     }])
   }
+})
+
+test('complete course catalogue has unique ids, valid thresholds and secure provenance for verified records', () => {
+  assert.deepEqual(validateCourseCatalogue(COURSES, UNIVERSITIES), [])
+})
+
+test('course catalogue validator catches duplicate ids, invalid marks and insecure verified sources', () => {
+  const base = COURSES.find((item) => item.id === 'nwu-beng')
+  assert.ok(base)
+  const broken = [
+    { ...base, id: 'duplicate-id', minAps: -1, verificationSource: 'http://example.com/rules' },
+    { ...base, id: 'duplicate-id' },
+  ]
+  const issues = validateCourseCatalogue(broken, UNIVERSITIES)
+  assert.ok(issues.some((issue) => /duplicated/.test(issue.message)))
+  assert.ok(issues.some((issue) => /non-negative/.test(issue.message)))
+  assert.ok(issues.some((issue) => /HTTPS official source/.test(issue.message)))
 })
