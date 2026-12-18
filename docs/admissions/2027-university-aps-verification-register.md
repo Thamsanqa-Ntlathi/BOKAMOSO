@@ -26,6 +26,19 @@ The learner subject picker now includes all 11 languages listed for Home Languag
 
 Source: https://www.education.gov.za/Curriculum/NCSGradesR12/CAPSFET/tabid/570/Default.aspx
 
+## Stellenbosch NSC average and UCT programme subject requirements (18 December 2026)
+
+**Stellenbosch University — NSC average corrected to six best subjects.** Official current programme materials define the NSC average as the six best subjects excluding Life Orientation; there is no general “best language + five others” requirement for the average. Programme-specific selection calculations can be different. For example, the 2027 Engineering FAQ describes a BEng selection score that combines Mathematics, Physical Sciences and six times the NSC average. Bokamoso labels its general figure “NSC average”, not APS, and does not claim to reproduce each programme's weighted selection score.
+
+Official sources:
+- 2027 Engineering FAQ (BEng selection score): https://blogs.sun.ac.za/open-day/files/2026/03/Faculty-FAQ-Eng.pdf
+- Actuarial Science admission requirements: https://statistics-and-actuarial-science.sun.ac.za/programmes/actuarial-science/
+- EMS brochure defining the six-subject average: https://blogs.sun.ac.za/open-day/files/2025/03/SU_EMS_FACULTY_BROCHURE_ENGLISH_2025_DIGITAL_AW.pdf
+
+**UCT:** UCT's official admissions calculator states that the six counted subjects include English and subjects required by the chosen programme; Life Orientation and Advanced Programme subjects are excluded. Bokamoso now passes the best entered result for each course-required subject into the UCT APS calculation, so a required subject is not silently replaced by a higher mark in an unrelated subject.
+
+Official source: https://www.teach.uct.ac.za/students/applications-admission-requirements/eligibility-admission
+
 ## APS method corrections — Wits and UWC (18 December 2026)
 
 **Wits:** The live official entry-requirements page says the score uses the best seven subjects, including Life Orientation; course/faculty-specific subjects must be included; Further Studies subjects are also included. The point table distinguishes English and Mathematics from Life Orientation and other subjects. Bokamoso now uses Life Orientation plus the six highest-scoring eligible subjects, allows Further Studies candidates into the pool, and forces known course-required subjects into the basket when evaluating an individual course. If the learner has fewer than seven eligible subjects, the APS is withheld.
