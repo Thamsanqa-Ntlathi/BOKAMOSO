@@ -1,5 +1,5 @@
 import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import { ENGLISH, MATHS_ANY, subjectLabel } from '@/data/subjects'
 import { getApsReadiness, validateProfile } from './profileValidation'
 import { calculateUpAps } from './upAps'
 import { calculateNwuAps } from './nwuAps'
@@ -36,6 +36,7 @@ const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
+const MATIES_LOLT = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
 
 function baseResult(uni: University, readiness: ApsReadiness): ApsResult {
   return { uni, readiness, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
@@ -127,7 +128,7 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
     case 'maties': {
       // Best language + 5 best other 20-credit subjects, excluding LO. Result = average %.
       const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.filter((m) => LANGUAGES.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const language = noLO.filter((m) => MATIES_LOLT.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
       if (language) chosen.push(language)
       for (const m of noLO) {
