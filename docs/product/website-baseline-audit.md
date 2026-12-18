@@ -186,3 +186,12 @@ The prior NSC estimator treated English as a proxy for the language of learning 
 Official reference: https://www.education.gov.za/Curriculum/NationalSeniorCertificate%28NSC%29Examinations/FAQsonExams.aspx
 
 The estimator was extracted into src/lib/nscPass.ts and regression tests were added for the English/LoLT separation and Home Language requirement. The calculation is still an estimate and should be checked against current official policy before being treated as a certificate determination.
+
+
+## UKZN 2027 prospectus discrepancy — held for review
+
+The official UKZN 2027 Undergraduate Prospectus confirms that Life Orientation is excluded and that the general NSC-Deg APS adds the ratings of the other six subjects; approved subjects listed in the prospectus have equal weight. It then gives a table in which an NSC result of 80–100% receives 7 UKZN APS points. However, the prose immediately above that table says UKZN awards eight points to a subject at 90–100%. Those statements conflict. The same page says that, where more than seven subjects were taken, the calculation is English (HL or FAL) plus Mathematics or Mathematical Literacy plus the best four other subjects, excluding LO and Mathematics Paper 3.
+
+Source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf (printed prospectus pages 15–17; especially page 17).
+
+**Decision:** UKZN remains `review-required`; its scale label is now “official scale under review” and its catalogue max is unset. Do not promote the current 8-point formula to verified until the discrepancy is clarified against an official, authoritative correction or directly confirmed by UKZN. The broader programme-specific requirements also remain separately unverified.
