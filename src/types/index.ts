@@ -13,7 +13,7 @@ export interface LearnerProfile {
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'uj' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'uj' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ufs' | 'pending'
 
 export interface University {
   id: string
