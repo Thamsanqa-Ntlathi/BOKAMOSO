@@ -66,6 +66,8 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'UJ’s calculator uses two language results, Mathematics or Mathematical Literacy, and three other subjects. It ignores marks of 10% or lower. Keep the six slots distinct, and check the chosen programme’s separate subject requirements.'
       case 'unisa':
         return 'UNISA uses six recognised 20-credit subjects on the NSC 1–7 scale and excludes Life Orientation. Qualification-specific admission rules and minimum points scores still apply, and offers depend on available spaces. Bokamoso withholds the general score when the entered subject count is not exactly six.'
+      case 'ufs':
+        return 'UFS calls this an Admission Point (AP) score. It adds points for the six best academic subjects, gives no points below 30%, and adds one bonus point for Life Orientation at 60% or higher. Applicants are ranked by AP score and available places, so minimums do not guarantee an offer.'
       case 'wits':
         return 'At Wits the single most valuable mark in the whole system is 60% in English or Mathematics: it jumps from 4 points to 7 (the bonus only applies to pure Maths). Life Orientation is also worth up to 4 points — an easy handful most students ignore. All 7 subjects count.'
       case 'uwc':
@@ -208,7 +210,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — a mark-based score used by institutions as part of admissions. There is no single national formula. Bokamoso keeps the configured methods separate: UCT uses six subjects including English and programme-required subjects; Wits uses seven including Life Orientation with weighted English and Mathematics; UWC uses seven fixed subject components with weighted columns; UP uses six recognised subjects excluding Life Orientation; UJ uses two languages, Mathematics or Mathematical Literacy, and three other subjects; Stellenbosch shows the six-best-subject NSC average excluding Life Orientation; and UNISA uses six recognised 20-credit subjects on the NSC 1–7 scale. UKZN and NWU remain uncalculated while their current-year scoring tables need clarification. Subject minimums and selection decisions still apply separately from the headline score. Your results below show the configured methods side by side.',
+        'APS means Admission Point Score — a mark-based score used by institutions as part of admissions. There is no single national formula. Bokamoso keeps the configured methods separate: UCT uses six subjects including English and programme-required subjects; Wits uses seven including Life Orientation with weighted English and Mathematics; UWC uses seven fixed subject components with weighted columns; UP uses six recognised subjects excluding Life Orientation; UJ uses two languages, Mathematics or Mathematical Literacy, and three other subjects; Stellenbosch shows the six-best-subject NSC average excluding Life Orientation; and UNISA uses six recognised 20-credit subjects on the NSC 1–7 scale; UFS uses six best academic subjects plus a Life Orientation bonus point. UKZN and NWU remain uncalculated while their current-year scoring tables need clarification. Subject minimums and selection decisions still apply separately from the headline score. Your results below show the configured methods side by side.',
     }
 
   return {
