@@ -415,7 +415,21 @@ COURSES.push(
     name: 'BHSc (Nursing)',
     faculty: 'Health Sciences',
     minAps: 28,
-    requirements: [e// ─── NWU (2027 NSC 1–7 APS, maximum 42) ────────────────────────────────────
+    requirements: [eng(40), maths(40), lifeSci(40)],
+    careers: ['Professional nurse', 'Midwife', 'Community health nurse', 'Nurse educator'],
+  },
+  {
+    id: 'ukzn-ba',
+    uni: 'ukzn',
+    name: 'BA (Humanities & Social Sciences)',
+    faculty: 'Humanities',
+    minAps: 26,
+    requirements: [eng(40)],
+    careers: ['Journalist', 'Social worker (with further study)', 'Historian', 'Communications officer'],
+  },
+)
+
+// ─── NWU (2027 NSC 1–7 APS, maximum 42) ────────────────────────────────────
 COURSES.push(
   {
     id: 'nwu-beng',
