@@ -1,8 +1,8 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '../data/courses.ts'
-import { computeAps } from './aps'
-import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from './subjectRequirements'
-import { hasVerifiedSourceForYear } from './profileValidation'
+import { computeAps } from './aps.ts'
+import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from './subjectRequirements.ts'
+import { hasVerifiedSourceForYear } from './profileValidation.ts'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
