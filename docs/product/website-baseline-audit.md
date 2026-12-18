@@ -267,3 +267,15 @@ Official references:
 - UCT 2027 NSC admissions guide: https://diploma.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf
 
 **Product safeguard:** a live webpage is not automatically treated as a dated intake-year source. A formula can be shown as verified only when its method, year and official provenance are sufficient for the selected intake. Programme thresholds remain a separate source-verification gate.
+
+
+### Profile persistence tests — safe fallback and correction states
+
+Profile restoration and persistence were extracted into pure helpers in `src/lib/profileStorage.ts`, so the safety behavior can be tested without pretending a Node unit test is a real browser test. The regression suite now checks:
+- Valid saved data is parsed and normalized.
+- Malformed JSON creates an invalid correction row instead of a trusted profile.
+- A saved out-of-range mark (for example 101) is preserved for correction and rejected by profile validation.
+- A blocked/unavailable storage read falls back to the in-memory empty profile.
+- A blocked/quota-exceeded storage write returns failure without breaking the active session.
+
+Browser acceptance for private browsing, browser-level disabled storage and actual quota behavior remains a separate outstanding gate.
