@@ -18,7 +18,11 @@ export function evaluateSubjectRequirement(
   const options = [
     { anyOf: requirement.anyOf, min: requirement.min },
     ...(requirement.alternatives ?? []),
-  ]
+  ].filter((option) => {
+    if (!option.when) return true
+    const subjectWasTaken = subjects.some((row) => row.subject === option.when?.subject)
+    return subjectWasTaken === option.when.present
+  })
 
   const candidates = options.map((option) => {
     const best = subjects
