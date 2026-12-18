@@ -327,3 +327,10 @@ The selector still does not claim to enumerate every approved non-official langu
 The Guide's application response no longer quotes a general April–June opening window, June–September closing window, or R100–R300 application fee range. It directs learners to the current official institution/programme portal because dates and fees vary by intake, campus, qualification and selection programme. NSFAS and NBT responses now direct learners to check the current rules and exact programme requirements rather than assuming universal eligibility or NBT requirements.
 
 The Guide's APS explanation is now generated from the selected institutions' calculation readiness. It shows a numeric value only when the current formula is ready for the learner's intake; otherwise it shows the reason the score is paused. It no longer repeats the previous blanket claim that every UKZN/NWU calculation uses an eight-point scale or that all universities use one fixed six/seven-subject formula.
+
+
+## Production HTTP smoke test added — 18 December 2026
+
+The root web-quality workflow now serves the actual Vite production bundle with `vite preview` and runs `scripts/smoke-web.mjs`. It checks that the generated HTML has the expected title/root element, discovers and fetches the bundled JavaScript and CSS assets, fetches and parses the PWA manifest, validates all declared app icon URLs, and verifies the service worker script and fetch handler. The check is dependency-free and uses Node's built-in fetch and assertions.
+
+The run on the exact PR head `374ef2240f0e656f1a1384672782f7dbfb47545e` passed: 49 regression tests, ESLint, TypeScript/Vite build, and the production HTTP smoke test. This proves those static resources are served by the built preview; it is **not** a browser UI interaction test, responsive design test, accessibility audit, or live GitHub Pages deployment check.
