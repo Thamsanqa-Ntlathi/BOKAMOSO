@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import type { LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
 import { UNIVERSITIES } from '@/data/universities'
+import { validateProfile } from '@/lib/profileValidation'
+import { canContinueFromMarks, canNavigateToStep } from '@/lib/wizardNavigation'
 
 interface Props {
   profile: LearnerProfile
@@ -16,16 +18,16 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
-  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && s.mark >= 0).length
+  const profileValidation = validateProfile(profile)
   const hasEnglish = profile.subjects.some(
-    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark >= 0,
+    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
   )
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return marksCount >= 2 && hasEnglish
+    if (step === 1) return canContinueFromMarks(profileValidation.completedSubjects.length, hasEnglish, profileValidation.valid)
     return selected.length > 0
-  }, [step, marksCount, hasEnglish, selected.length])
+  }, [step, hasEnglish, profileValidation.completedSubjects.length, profileValidation.valid, selected.length])
 
   const setSubject = (index: number, patch: Partial<SubjectMark>) => {
     const subjects = profile.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s))
@@ -64,8 +66,12 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 role="tab"
                 aria-selected={i === step}
                 aria-label={label}
-                onClick={() => setStep(i)}
-                className="h-2.5 cursor-pointer rounded-full transition-all"
+                aria-disabled={!canNavigateToStep(step, i, canNext)}
+                disabled={!canNavigateToStep(step, i, canNext)}
+                onClick={() => {
+                  if (canNavigateToStep(step, i, canNext)) setStep(i)
+                }}
+                className="h-2.5 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed disabled:opacity-50"
                 style={{
                   width: i === step ? 32 : 12,
                   background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
@@ -119,6 +125,25 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 </div>
                 <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                   Universities make provisional offers on final Grade 11 marks — enter those if you’re in Grade 11.
+                </p>
+              </div>
+              <div>
+                <label htmlFor="w-admission-year" className="label-caps">
+                  Which year do you plan to start?
+                </label>
+                <select
+                  id="w-admission-year"
+                  value={profile.admissionYear}
+                  onChange={(e) => update({ admissionYear: e.target.value })}
+                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  {Array.from({ length: 6 }, (_, index) => String(new Date().getFullYear() + 1 + index)).map((year) => (
+                    <option key={year} value={year}>{year} intake</option>
+                  ))}
+                </select>
+                <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  BOKAMOSO checks that any verified admission rule matches this intake year.
                 </p>
               </div>
               <div>
@@ -196,6 +221,10 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     className="min-w-0 flex-1 cursor-pointer rounded-lg border bg-white px-3 py-2.5 text-sm outline-none sm:text-base"
                     style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
                   >
+                    <option value="">Choose a subject…</option>
+                    {!SUBJECTS.some((s) => s.key === row.subject) && row.subject !== '' && (
+                      <option value={row.subject}>{row.subject} (not recognized)</option>
+                    )}
                     {SUBJECTS.filter(
                       (s) => s.key === row.subject || !profile.subjects.some((r, j) => j !== i && r.subject === s.key),
                     ).map((s) => (
@@ -210,7 +239,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                       min={0}
                       max={100}
                       aria-label={`${subjectLabel(row.subject)} mark`}
-                      value={typeof row.mark === 'number' ? row.mark : 0}
+                      value={typeof row.mark === 'number' && Number.isFinite(row.mark) ? Math.min(100, Math.max(0, row.mark)) : 0}
                       onChange={(e) => setSubject(i, { mark: Number(e.target.value) })}
                       className="w-32 accent-[#47A0A0] sm:w-40"
                     />
@@ -220,11 +249,11 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         min={0}
                         max={100}
                         aria-label={`${subjectLabel(row.subject)} mark in percent`}
-                        value={row.mark === '' ? '' : row.mark}
+                        value={row.mark === '' || (typeof row.mark === 'number' && !Number.isFinite(row.mark)) ? '' : row.mark}
                         placeholder="—"
                         onChange={(e) => {
                           const v = e.target.value
-                          setSubject(i, { mark: v === '' ? '' : Math.min(100, Math.max(0, Number(v))) })
+                          setSubject(i, { mark: v === '' ? '' : Number(v) })
                         }}
                         className="w-full rounded-lg border bg-white px-3 py-2.5 text-center text-sm outline-none"
                         style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
@@ -247,6 +276,14 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 </div>
               ))}
             </div>
+            {!profileValidation.valid && (
+              <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm" style={{ color: 'var(--ok-coral)' }}>
+                <p className="font-semibold">Please correct these marks before continuing:</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {profileValidation.errors.map((error) => <li key={error}>{error}</li>)}
+                </ul>
+              </div>
+            )}
             {profile.subjects.length < SUBJECTS.length && (
               <button
                 onClick={addSubject}
@@ -258,7 +295,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
             )}
             {!canNext && (
               <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
-                Add English plus at least one more subject mark to continue.
+                Add English plus at least five other valid subject marks to continue. Some institutions require a seventh subject.
               </p>
             )}
           </div>

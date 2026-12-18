@@ -1,6 +1,7 @@
 import type { ChatMessage, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { allMatches, findAlternatives } from './matching'
+import { computeAps } from './aps'
 
 interface ChatContext {
   profile: LearnerProfile
@@ -34,54 +35,52 @@ function uniMentioned(input: string): University | undefined {
 
 function matchSummary(ctx: ChatContext, limit = 5): string {
   const matches = allMatches(ctx.profile, ctx.selectedUnis)
+  const paused = ctx.selectedUnis
+    .map((uni) => ({ uni, result: computeAps(uni, ctx.profile) }))
+    .filter(({ result }) => result.readiness !== 'ready')
+
   if (matches.length === 0) {
-    const pending = ctx.selectedUnis.filter((u) => u.method === 'pending')
-    if (pending.length) {
-      return `I cannot safely confirm course eligibility for ${pending.map((u) => u.short).join(', ')} yet because their current APS and course rules have not been verified in this app. That does not mean you do not qualify. Open the official prospectus and check the exact programme requirements. I can still calculate your score for institutions whose method is currently configured.`
+    if (paused.length > 0) {
+      const names = paused.map(({ uni }) => uni.short).join(', ')
+      const reason = paused[0].result.notes[0] ?? 'required profile or official-source checks are incomplete'
+      return 'I cannot confirm course eligibility for ' + names + ' yet because BOKAMOSO has paused those calculations: ' + reason + ' This does not mean you do not qualify or have been rejected. Check the exact programme requirements in the institution’s official prospectus; the app will not turn an incomplete or unverified check into a negative decision.'
     }
-    return (
-      'Based on the course requirements currently in the app, I could not find a programme where all listed minimums are met. This is not a rejection or a final admission decision. Let’s check the exact subject gaps and compare other routes. Ask me "what are my alternatives" or "how do I improve my APS".'
-    )
+    return 'There are no confirmed course matches in the programme records currently available. This is not a rejection or a final admission decision, and the catalogue may not contain every programme. Let’s check the exact subject requirements and compare other routes. Ask me "what are my alternatives" or "how do I improve my APS".'
   }
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
     const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    return flag + ' ' + m.course.name + ' — ' + uni.short + ' (APS ' + m.course.minAps + ' ' + uni.scaleLabel + ')'
   })
-  const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
-  return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
+  const more = matches.length > limit ? '\n…plus ' + (matches.length - limit) + ' more in your results below.' : ''
+  const pausedNote = paused.length > 0
+    ? '\n\nI could not confirm results for ' + paused.map(({ uni }) => uni.short).join(', ') + ' because their calculations are paused for profile or official-source checks. That does not mean you do not qualify there.'
+    : ''
+  return 'Here’s where you currently stand:\n' + lines.join('\n') + more + pausedNote
 }
-
 function improveTips(ctx: ChatContext, input: string): string {
   const uni = uniMentioned(' ' + input.toLowerCase() + ' ') ?? ctx.selectedUnis[0]
   if (uni) {
+    const aps = computeAps(uni, ctx.profile)
+    if (aps.readiness !== 'ready') {
+      return 'I cannot safely give institution-specific APS band advice for ' + uni.short + ' yet. BOKAMOSO has paused this calculation because ' + (aps.notes[0] ?? 'the method or programme rules are not verified for your selected intake') + '. I can still help you review your marks and interpret an official prospectus, but I will not guess how that institution counts them.'
+    }
     switch (uni.method) {
+      case 'up':
+      case 'nwu':
+        return uni.short + '’s verified 2027 method counts the six highest eligible subjects, excluding Life Orientation, on the NSC 1–7 scale. A mark crossing 30%, 40%, 50%, 60%, 70% or 80% moves up one subject point. Programme-specific subject minimums are separate, so use this score as a calculation—not an admission guarantee.'
       case 'pending':
-        return `${uni.short} is in the institution directory, but its current APS formula has not been verified in this app. I will not guess how your marks are counted. Check the official prospectus and share the exact course requirements if you want help interpreting them.`
+        return uni.short + ' is in the institution directory, but its current APS formula has not been verified in this app. I will not guess how your marks are counted. Check the official prospectus and share the exact course requirements if you want help interpreting them.'
       case 'standard7':
-        return `${uni.short} uses the standard 7-point scale on your best 6 subjects (excluding LO). Band boundaries are everything: 49→50%, 59→60%, 69→70% and 79→80% each buy a full point for far less effort than raising a 71% to 78%. Hunt the marks sitting just below a boundary.`
+        return uni.short + ' uses a verified standard 7-point scale on its best six subjects. Review the official subject-slot rules for your programme before relying on a band strategy; marks at 49%, 59%, 69% and 79% are close to the next band.'
       case 'standard8':
-        return `${uni.short} uses an extended 8-point scale: 90%+ earns an 8th point. Same band-hunting as the standard scale (50/60/70/80 boundaries), plus anything at 88–89% is one mark away from an extra point.`
-      case 'wits':
-        return 'At Wits the single most valuable mark in the whole system is 60% in English or Mathematics: it jumps from 4 points to 7 (the bonus only applies to pure Maths). Life Orientation is also worth up to 4 points — an easy handful most students ignore. All 7 subjects count.'
-      case 'uwc':
-        return 'At UWC, English and Mathematics carry up to 15 points each — far more than any other subject. Pushing either from 69% to 70% is worth 2 points, and LO quietly adds up to 3.'
-      case 'uct':
-        return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
-      case 'maties':
-        return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+        return uni.short + ' uses a verified eight-point scale for this intake. Check the official rules to confirm which six subjects are counted and how 90%+ is treated before using a band strategy.'
+      default:
+        return 'The formula for ' + uni.short + ' is ready for this intake, but detailed subject-by-subject advice still depends on the exact programme requirements. Share the official prospectus requirement and I can help interpret it.'
     }
   }
-  return (
-    'General APS strategy:\n' +
-    '• Standard-scale universities (UP, UJ): hunt the band boundaries — 49→50%, 59→60%, 69→70%, 79→80% each buy a full point.\n' +
-    '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
-    '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
-    '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
-    '• Stellenbosch: no boundaries — raise your average; LO never counts.'
-  )
+  return 'APS rules differ by institution and intake year, so do not assume one band strategy applies everywhere. For UP and NWU, whose 2027 six-subject NSC 1–7 methods are verified in this version, the subject-point boundaries are 30%, 40%, 50%, 60%, 70% and 80%; Life Orientation is excluded. Programme-specific subject minimums still apply. For another university, check its current official prospectus before relying on a particular formula.'
 }
-
 function alternatives(input: string, ctx: ChatContext): string {
   const field = FIELD_WORDS.find((f) => input.includes(f)) ?? ''
   const alts = findAlternatives(field || 'engineering', ctx.profile, ctx.selectedUnis, 4)
@@ -135,28 +134,21 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'Money should never be the reason you don’t apply. In South Africa:\n' +
-        '• NSFAS funds tuition, accommodation and a living allowance for eligible students at public universities and TVET colleges — apply at nsfas.org.za as soon as applications open.\n' +
-        '• Universities award their own merit bursaries, often automatically from your marks.\n' +
-        '• Check the Sector Education and Training Authorities (SETAs) for learnerships in your field.',
+        'Funding rules and application windows can change, and eligibility depends on your circumstances and chosen institution. NSFAS provides financial assistance to eligible students at public universities and TVET colleges; check the current eligibility criteria, allowance rules and application status on the official NSFAS website. Also check the official bursary and financial-aid page for each institution and relevant SETA opportunities. Do not rely on an agent who promises guaranteed funding or admission.',
     }
 
   if (has(input, ['apply', 'application', 'deadline', 'when do', 'open', 'closing']))
     return {
       role: 'assistant',
       text:
-        'Timing matters more than most families realise:\n' +
-        '• Universities make provisional offers on your final Grade 11 results — apply during Grade 11, not after matric.\n' +
-        '• Most universities open applications around April–June and close between June and September; medicine and health sciences close earlier.\n' +
-        '• You can apply to several universities through their own portals — application fees are roughly R100–R300 each (waived for NSFAS applicants at some).\n' +
-        '• Write the NBTs early if your universities ask for them.',
+        'Application dates and fees are not the same across South African institutions. They can differ by intake year, qualification, campus and programme, and selection programmes may close earlier than the general application period. For each course, check the institution’s current official admissions portal and prospectus for: the opening and closing dates, campus, required documents, application fee, any fee waiver rules, and extra selection steps. Some institutions use Grade 11 results for provisional assessment, but the current programme rules decide this and final selection normally depends on final results. Do not use a date or fee quoted for another university as a substitute.',
     }
 
   if (has(input, ['nbt']))
     return {
       role: 'assistant',
       text:
-        'The National Benchmark Tests (NBTs) measure academic readiness — the AQL (language & quantitative literacy) and MAT (mathematics). Several universities fold NBT results into selection (Wits medicine, UCT health sciences, Stellenbosch law, UP health sciences). Book them early in the year at nbt.ac.za; you write them once and results go to the universities you choose.',
+        'The National Benchmark Tests assess academic readiness. The AQL assesses academic and quantitative literacy, while MAT assesses mathematics. Whether you need one or both depends on the exact institution and programme. Check the current official course requirements and NBT registration information for the applicable test, dates, result-sharing rules and fees before booking. BOKAMOSO will not assume that every programme requires an NBT.',
     }
 
   if (has(input, ['improve', 'boost', 'upgrade', 'increase', 'raise', 'better marks', 'push my']))
@@ -199,12 +191,31 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
   if (has(input, ['qualify', 'options', 'what can i study', 'what can i do', 'matches', 'stand', 'eligible', 'courses for me']))
     return { role: 'assistant', text: matchSummary(ctx), chips: ['How do I improve my APS?', 'What if I just miss the cut-off?', 'How do applications work?'] }
 
-  if (has(input, ['aps', 'how is it calculated', 'how does', 'points score', 'what is aps', 'explain']))
+  if (has(input, ['aps', 'how is it calculated', 'how does', 'points score', 'what is aps', 'explain'])) {
+    if (ctx.selectedUnis.length === 0) {
+      return {
+        role: 'assistant',
+        text: 'APS means Admission Point Score. South African institutions do not all use the same formula. Select the institutions you want to compare, then BOKAMOSO will either show a score from a method verified for your intake year or explain why the calculation is paused. Programme subject minimums and selection steps are checked separately.',
+      }
+    }
+
+    const institutionLines = ctx.selectedUnis.map((uni) => {
+      const result = computeAps(uni, ctx.profile)
+      if (result.readiness === 'ready') {
+        return `• ${uni.short}: ${result.total} ${uni.scaleLabel} (method source checked for the ${ctx.profile.admissionYear} intake)`
+      }
+      const reason = result.notes[0] ?? 'The profile or official source check is incomplete.'
+      return `• ${uni.short}: no score shown — ${reason}`
+    })
+
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on your best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), and Stellenbosch simply averages your best 6 subjects. Your results below show all of them side by side.',
+        'APS is a university-specific score, not a national formula. Here is the current status for the institutions you selected:\\n' +
+        institutionLines.join('\\n') +
+        '\\n\\nA ready APS calculation is not a programme admission decision. Each course can have its own subject minimums, campus/language rules, NBTs, portfolios, selection steps and capacity limits. A paused calculation does not mean you do not qualify.',
     }
+  }
 
   return {
     role: 'assistant',

@@ -1,18 +1,21 @@
-import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University } from '../types/index.ts'
+import { ENGLISH, MATHS_ANY, subjectLabel } from '../data/subjects.ts'
+import { getApsReadiness, validateProfile } from './profileValidation.ts'
+import { calculateUpAps } from './upAps.ts'
+import { calculateNwuAps } from './nwuAps.ts'
 
 type Mark = { subject: string; mark: number }
 
 const validMarks = (profile: LearnerProfile): Mark[] =>
   profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number')
+    .map((s) => ({ subject: s.subject, mark: s.mark }))
 
 /** Standard NSC 7-point band */
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
-/** Extended 8-point band used by UKZN & NWU (A+ for 90%+) */
+/** Generic 8-point band; do not enable for an institution without its own verified source. */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
@@ -33,9 +36,10 @@ const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
+const MATIES_LOLT = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
 
-function baseResult(uni: University): ApsResult {
-  return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
+function baseResult(uni: University, readiness: ApsReadiness): ApsResult {
+  return { uni, readiness, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
 }
 
 /**
@@ -43,9 +47,18 @@ function baseResult(uni: University): ApsResult {
  * following that university's published method.
  */
 export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
-  const marks = validMarks(profile)
-  const res = baseResult(uni)
+  const inputState = getApsReadiness(uni, profile)
+  const res = baseResult(uni, inputState.status)
+  res.notes.push(...inputState.messages)
 
+  // Only fully entered profiles may be calculated. A review-required method may
+  // be calculated internally for QA, but the UI and matching layer must not
+  // expose its number as an admissions decision.
+  if (inputState.status !== 'ready') {
+    return res
+  }
+
+  const marks = validMarks(profile)
   if (marks.length === 0) {
     res.notes.push('Add your subject marks to see a score.')
     return res
@@ -115,7 +128,7 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
     case 'maties': {
       // Best language + 5 best other 20-credit subjects, excluding LO. Result = average %.
       const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.filter((m) => LANGUAGES.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const language = noLO.filter((m) => MATIES_LOLT.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
       if (language) chosen.push(language)
       for (const m of noLO) {
@@ -131,6 +144,24 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at Stellenbosch' : 'Outside the best 6' })
       }
+      return res
+    }
+
+    case 'nwu': {
+      const result = calculateNwuAps(marks)
+      res.counted.push(...result.counted)
+      res.excluded.push(...result.excluded)
+      res.total = result.total
+      res.notes.push('NWU 2027 calculates APS from the six best subjects, excluding Life Orientation. Programme-specific subject minimums are checked separately.')
+      return res
+    }
+
+    case 'up': {
+      const result = calculateUpAps(marks)
+      res.counted.push(...result.counted)
+      res.excluded.push(...result.excluded)
+      res.total = result.total
+      res.notes.push('UP counts six recognised 20-credit subjects on the NSC 1–7 scale. Life Orientation is excluded. Programme-specific English, Mathematics and science requirements are checked separately.')
       return res
     }
 
@@ -159,6 +190,14 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
       return res
     }
+    default: {
+      res.readiness = 'unverified'
+      res.total = 0
+      res.counted = []
+      res.excluded = []
+      res.notes = ['This institution has an unsupported APS method configuration. No score or eligibility decision is shown until its method is reviewed.']
+      return res
+    }
   }
 }
 
@@ -168,69 +207,6 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
     .filter((m) => keys.includes(m.subject))
     .sort((a, b) => b.mark - a.mark)[0]
 
-/** NSC pass type from the standard-scale APS (English + Maths gates applied) */
-export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
-  const enteredMarks = validMarks(profile)
-  const marks = enteredMarks.slice(0, 7)
-  const pool = marks.filter((m) => !isLO(m.subject))
-  const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-  const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
-  const aps6 = pool
-    .sort((a, b) => b.mark - a.mark)
-    .slice(0, 6)
-    .reduce((s, m) => s + band7(m.mark), 0)
+export { matricPassType } from './nscPass.ts'
 
-  if (marks.length < 7) {
-    return {
-      type: '7 subjects needed',
-      aps: aps6,
-      qualifies: false,
-      detail: `Enter all 7 subject results to estimate your NSC pass level. You have entered ${marks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
-    }
-  }
-
-  const otherSubjects = marks.filter((m) => !isLO(m.subject) && m !== homeLanguage)
-  const homeLanguageOk = (homeLanguage?.mark ?? 0) >= 40
-  const loltOk = (english?.mark ?? 0) >= 30
-  const atLeastSix = marks.filter((m) => m.mark >= 30).length >= 6
-  const otherAt40 = otherSubjects.filter((m) => m.mark >= 40).length
-  const otherAt50 = otherSubjects.filter((m) => m.mark >= 50).length
-  const otherAt30 = otherSubjects.filter((m) => m.mark >= 30).length
-
-  let type = 'Not yet meeting NSC pass criteria'
-  let detail = 'The entered marks do not currently meet the minimum NSC certificate pass pattern. Check every subject result and the official rules.'
-  let qualifies = false
-
-  if (homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
-    type = 'National Senior Certificate'
-    detail = 'Estimated NSC pass pattern: 40% in a Home Language, 40% in two other subjects, 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
-    type = 'Higher Certificate access'
-    detail = 'Estimated minimum pattern: NSC pass, 30% in English (used here as the language-of-learning proxy), 40% in two other subjects and 30% in three other subjects.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt40 >= 3 && otherAt30 >= 4 && atLeastSix) {
-    type = 'Diploma access'
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 40% in three other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt50 >= 4 && otherAt30 >= 5 && atLeastSix) {
-    type = "Bachelor's Degree access"
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 50% in four other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
-    qualifies = true
-  }
-
-  if (!homeLanguage) detail += ' Add/identify the subject you took at Home Language level; the app cannot infer it from an FAL result.'
-  else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
-  if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
-
-  if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
-  return { type, aps: aps6, qualifies, detail }
-}
-
-export const hasAnyMarks = (profile: LearnerProfile): boolean => validMarks(profile).length > 0
+export const hasAnyMarks = (profile: LearnerProfile): boolean => validateProfile(profile).valid && validMarks(profile).length > 0

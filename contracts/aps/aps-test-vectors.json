@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "Language-neutral APS regression vectors shared by the website, native Android and native iOS clients. Percentages are NSC subject marks; the official programme requirements remain separate from these general APS calculations.",
+  "conventions": {
+    "comparison": "Counted and excluded subject keys are compared as sets; clients may display them in a different order.",
+    "score": "Points are summed after selecting eligible subjects. No rounding is permitted.",
+    "sourceYear": "A vector is valid only for the stated intake year and source evidence.",
+    "decision": "A matching numeric APS does not guarantee programme eligibility or admission."
+  },
+  "vectors": [
+    {
+      "id": "NWU-2027-prospectus-example",
+      "institutionId": "nwu",
+      "methodId": "nwu-six-best-nsc-seven-point-excluding-life-orientation",
+      "academicYear": "2027",
+      "sourceUrl": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+      "inputs": [
+        {
+          "subject": "setswana-hl",
+          "mark": 72
+        },
+        {
+          "subject": "english-hl",
+          "mark": 69
+        },
+        {
+          "subject": "dance-studies",
+          "mark": 85
+        },
+        {
+          "subject": "maths",
+          "mark": 82
+        },
+        {
+          "subject": "accounting",
+          "mark": 69
+        },
+        {
+          "subject": "business-studies",
+          "mark": 76
+        },
+        {
+          "subject": "life-orientation",
+          "mark": 99
+        }
+      ],
+      "expected": {
+        "total": 36,
+        "maximum": 42,
+        "countedPoints": {
+          "maths": 7,
+          "business-studies": 6,
+          "setswana-hl": 6,
+          "english-hl": 5,
+          "accounting": 5,
+          "dance-studies": 7
+        },
+        "excludedSubjectKeys": [
+          "life-orientation"
+        ]
+      }
+    },
+    {
+      "id": "UP-2027-six-best-exclusions-and-boundaries",
+      "institutionId": "up",
+      "methodId": "up-six-recognised-twenty-credit-subjects-nsc-seven-point-excluding-lo-and-ap",
+      "academicYear": "2027",
+      "sourceUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Undergraduate%20Brochure%202027%20-%20Theology%20and%20Religion_Feb%202026.pdf?VersionId=jN5SNgQmWWHdv4wnGOFpyV0846V0dTMB",
+      "inputs": [
+        {
+          "subject": "sepedi-hl",
+          "mark": 80
+        },
+        {
+          "subject": "english-hl",
+          "mark": 70
+        },
+        {
+          "subject": "maths",
+          "mark": 60
+        },
+        {
+          "subject": "physical-sciences",
+          "mark": 50
+        },
+        {
+          "subject": "life-sciences",
+          "mark": 40
+        },
+        {
+          "subject": "geography",
+          "mark": 30
+        },
+        {
+          "subject": "accounting",
+          "mark": 100
+        },
+        {
+          "subject": "life-orientation",
+          "mark": 100
+        },
+        {
+          "subject": "ap-mathematics",
+          "mark": 100
+        }
+      ],
+      "expected": {
+        "total": 32,
+        "maximum": 42,
+        "countedPoints": {
+          "accounting": 7,
+          "sepedi-hl": 7,
+          "english-hl": 6,
+          "maths": 5,
+          "physical-sciences": 4,
+          "life-sciences": 3
+        },
+        "excludedSubjectKeys": [
+          "ap-mathematics",
+          "geography",
+          "life-orientation"
+        ]
+      }
+    },
+    {
+      "id": "UWC-2027-seven-subject-maximum",
+      "institutionId": "uwc",
+      "methodId": "uwc-seven-slots-weighted-points-english-mathematics-lo-and-other",
+      "academicYear": "2027",
+      "sourceUrl": "https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf",
+      "inputs": [
+        {
+          "subject": "english-hl",
+          "mark": 90
+        },
+        {
+          "subject": "sepedi-fal",
+          "mark": 90
+        },
+        {
+          "subject": "maths",
+          "mark": 90
+        },
+        {
+          "subject": "physical-sciences",
+          "mark": 90
+        },
+        {
+          "subject": "life-sciences",
+          "mark": 90
+        },
+        {
+          "subject": "geography",
+          "mark": 90
+        },
+        {
+          "subject": "life-orientation",
+          "mark": 90
+        }
+      ],
+      "expected": {
+        "total": 65,
+        "maximum": 65,
+        "countedPoints": {
+          "english-hl": 15,
+          "sepedi-fal": 8,
+          "maths": 15,
+          "physical-sciences": 8,
+          "life-sciences": 8,
+          "geography": 8,
+          "life-orientation": 3
+        },
+        "excludedSubjectKeys": []
+      }
+    }
+  ]
+}

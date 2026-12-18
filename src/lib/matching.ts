@@ -1,21 +1,46 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
-import { coursesFor } from '@/data/courses'
-import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { coursesFor } from '../data/courses.ts'
+import { computeAps } from './aps.ts'
+import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from './subjectRequirements.ts'
+import { hasVerifiedSourceForYear } from './profileValidation.ts'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
  * "close" = meets APS (or within 2 points) and misses at most one subject
  * requirement by a single band (≤ 10%).
  */
-export function evaluateCourse(
+function evaluateCourseWithAps(
   course: Course,
   uni: University,
   profile: LearnerProfile,
-  aps?: ApsResult,
+  result: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile)
   const gaps: string[] = []
+
+  if (result.readiness !== 'ready') {
+    return {
+      course,
+      aps: result,
+      status: result.readiness,
+      gaps: result.notes.length ? result.notes : ['Eligibility cannot be confirmed from the current profile and source records.'],
+      apsShort: 0,
+    }
+  }
+
+  if (!hasVerifiedSourceForYear(
+    course.verificationStatus,
+    course.verificationYear,
+    course.verificationSource,
+    profile.admissionYear,
+  )) {
+    return {
+      course,
+      aps: result,
+      status: 'review-required',
+      gaps: ['This programme’s minimum APS and subject requirements have not been verified against a dated official source for a specific intake year.'],
+      apsShort: 0,
+    }
+  }
 
   // APS gap
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
@@ -25,23 +50,33 @@ export function evaluateCourse(
 
   // Subject requirements
   let missedSubjects = 0
+  let allMissedSubjectGapsAreNear = true
   for (const req of course.requirements) {
-    const best = bestIn(profile, req.anyOf)
-    const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
-    if (!best) {
+    const evaluation = evaluateSubjectRequirement(req, profile.subjects)
+    if (!evaluation.met) {
       missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
-    } else if (best.mark < req.min) {
+      allMissedSubjectGapsAreNear = allMissedSubjectGapsAreNear && evaluation.nearMiss === true
+      gaps.push(evaluation.gap ?? `${req.label}: required subject threshold not met`)
+    }
+  }
+
+  for (const req of course.subjectCountRequirements ?? []) {
+    const evaluation = evaluateSubjectCountRequirement(req, profile.subjects)
+    if (!evaluation.met) {
       missedSubjects += 1
-      gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
+      allMissedSubjectGapsAreNear = allMissedSubjectGapsAreNear && evaluation.nearMiss === true
+      gaps.push(evaluation.gap ?? `${req.label}: subject count requirement not met`)
     }
   }
 
   let status: MatchStatus
   if (apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
-    // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
+  } else if (
+    (apsShort > 0 && apsShort <= 2 && missedSubjects === 0) ||
+    (apsShort === 0 && missedSubjects === 1 && allMissedSubjectGapsAreNear)
+  ) {
+    // near miss: APS within 2 with subject rules met, or APS met with one subject gap of at most 10%.
     status = 'close'
   } else {
     status = 'miss'
@@ -50,12 +85,39 @@ export function evaluateCourse(
   return { course, aps: result, status, gaps, apsShort }
 }
 
+/**
+ * Public matching boundary: ignore caller-supplied cached APS data because it
+ * is not bound to the exact learner profile and university.
+ */
+export function evaluateCourse(
+  course: Course,
+  uni: University,
+  profile: LearnerProfile,
+  _cachedAps?: ApsResult,
+): CourseMatch {
+  // Keep the optional parameter for backwards compatibility; never trust it.
+  void _cachedAps
+  const result = computeAps(uni, profile)
+  if (course.uni !== uni.id) {
+    return {
+      course,
+      aps: result,
+      status: 'review-required',
+      gaps: ['This programme is not associated with the selected institution record. Eligibility cannot be evaluated safely.'],
+      apsShort: 0,
+    }
+  }
+  return evaluateCourseWithAps(course, uni, profile, result)
+}
+
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
   const aps = computeAps(uni, profile)
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = {
+    qualify: 0, close: 1, 'review-required': 2, incomplete: 3, invalid: 4, unverified: 5, miss: 6,
+  }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((c) => evaluateCourseWithAps(c, uni, profile, aps))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
@@ -63,9 +125,11 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = {
+    qualify: 0, close: 1, 'review-required': 2, incomplete: 3, invalid: 4, unverified: 5, miss: 6,
+  }
   return out
-    .filter((m) => m.status !== 'miss')
+    .filter((m) => m.status === 'qualify' || m.status === 'close')
     .sort((a, b) => order[a.status] - order[b.status] || a.course.minAps - b.course.minAps)
 }
 
@@ -97,7 +161,7 @@ export function findAlternatives(
   const pool = unis.flatMap((uni) => matchesForUniversity(uni, profile))
   return pool
     .filter((m) => keys.some((k) => m.course.name.toLowerCase().includes(k)))
-    .filter((m) => m.status !== 'miss')
+    .filter((m) => m.status === 'qualify' || m.status === 'close')
     .sort((a, b) => a.course.minAps - b.course.minAps)
     .slice(0, limit)
 }

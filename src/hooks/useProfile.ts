@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { LearnerProfile } from '@/types'
+import { restoreLearnerProfile, saveLearnerProfile } from '@/lib/profileStorage'
 
 const KEY = 'bokamoso-profile-v1'
+const DEFAULT_ADMISSION_YEAR = String(new Date().getFullYear() + 1)
 
 export const emptyProfile: LearnerProfile = {
   name: '',
   grade: '12',
+  admissionYear: DEFAULT_ADMISSION_YEAR,
   province: '',
   interests: [],
   subjects: [
@@ -15,26 +18,12 @@ export const emptyProfile: LearnerProfile = {
   ],
 }
 
-function load(): LearnerProfile {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return emptyProfile
-    const parsed = JSON.parse(raw) as LearnerProfile
-    return { ...emptyProfile, ...parsed, subjects: parsed.subjects?.length ? parsed.subjects : emptyProfile.subjects }
-  } catch {
-    return emptyProfile
-  }
-}
 
 export function useProfile() {
-  const [profile, setProfile] = useState<LearnerProfile>(load)
+  const [profile, setProfile] = useState<LearnerProfile>(() => restoreLearnerProfile(() => localStorage.getItem(KEY), emptyProfile, DEFAULT_ADMISSION_YEAR))
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(profile))
-    } catch {
-      /* storage may be unavailable; the app still works in-memory */
-    }
+    saveLearnerProfile((value) => localStorage.setItem(KEY, value), profile)
   }, [profile])
 
   const update = useCallback((patch: Partial<LearnerProfile>) => {
