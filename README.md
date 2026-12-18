@@ -11,6 +11,7 @@ BOKAMOSO is a South African post-school planning tool. It helps learners explore
 - The expanded 2027 programme data includes **48 University of Limpopo**, **61 University of the Free State**, **2 UNISA**, **64 Walter Sisulu University**, **15 Nelson Mandela University**, **17 CPUT**, **4 TUT**, **48 UNIVEN**, **46 VUT**, and **64 University of Fort Hare** routes (369 selected records across these ten institutions).
 - The remaining selected programme records cover routes at UCT, Wits, UP, UJ, UKZN, NWU, UWC and Stellenbosch.
 - University programme requirements are modelled separately from institution-wide scores: required subjects, subject thresholds, alternative routes, NSC pass endorsements, and programme-specific score baskets are not treated as interchangeable.
+- Wits Further Studies (IEB Advanced Programme) results can be entered separately and are only included in Wits' APS where its rules permit; they are never treated as NSC subjects for certificate-pass estimates or other university NSC score baskets.
 - The TVET directory supports institution discovery; detailed TVET programme coverage is still being expanded and verified.
 
 ## Admissions accuracy principles
