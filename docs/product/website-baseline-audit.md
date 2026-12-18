@@ -334,3 +334,14 @@ The Guide's APS explanation is now generated from the selected institutions' cal
 The root web-quality workflow now serves the actual Vite production bundle with `vite preview` and runs `scripts/smoke-web.mjs`. It checks that the generated HTML has the expected title/root element, discovers and fetches the bundled JavaScript and CSS assets, fetches and parses the PWA manifest, validates all declared app icon URLs, and verifies the service worker script and fetch handler. The check is dependency-free and uses Node's built-in fetch and assertions.
 
 The run on the exact PR head `374ef2240f0e656f1a1384672782f7dbfb47545e` passed: 49 regression tests, ESLint, TypeScript/Vite build, and the production HTTP smoke test. This proves those static resources are served by the built preview; it is **not** a browser UI interaction test, responsive design test, accessibility audit, or live GitHub Pages deployment check.
+
+
+## Dependency security remediation — 18 December 2026
+
+The original root dependency installation reported 18 audit findings: 1 low, 4 moderate, 11 high and 2 critical. The production-only audit identified two high findings in the production dependency tree: Lodash (transitive through Recharts) and Zod (direct). The lockfile was updated to Lodash 4.18.1 and Zod 4.6.7 using semver-compatible `npm audit fix --omit=dev`; the production audit then returned zero findings.
+
+A separate full-tree audit initially identified 16 remaining development/build-tool findings (1 low, 4 moderate, 9 high and 2 critical). The direct TypeScript ESLint toolchain was updated to `typescript-eslint@8.76.0` and the lockfile reconciled with `npm install --package-lock-only`; the remaining semver-compatible audit fixes were then applied without a force upgrade. The resulting full lockfile audit reports **zero vulnerabilities across all severities**. Locked versions include Vite 7.3.8, PostCSS 8.5.35, TypeScript ESLint 8.76.0, Lodash 4.18.1 and Zod 4.6.7.
+
+The one-time remediation workflows were removed after use. The permanent web-quality workflow now runs the production-only high/critical audit and records a full dependency-tree JSON audit summary for review. On exact PR head `38bc11f16aa538447661b2f936c651ee58def5eb`, both GitHub Actions run #297 (push) and #298 (pull request) passed. The PR run completed 49 tests (49 passed, 0 failed), ESLint, TypeScript/Vite build, the production HTTP smoke test, the production audit and the full-tree audit; the full-tree count was 0 low, 0 moderate, 0 high and 0 critical.
+
+This is a dated lockfile audit, not a guarantee that future advisories will not be published. The CI audit must remain enabled and be repeated on dependency changes and before releases.
