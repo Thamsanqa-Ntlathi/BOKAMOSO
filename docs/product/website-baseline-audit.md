@@ -279,3 +279,24 @@ Profile restoration and persistence were extracted into pure helpers in `src/lib
 - A blocked/quota-exceeded storage write returns failure without breaking the active session.
 
 Browser acceptance for private browsing, browser-level disabled storage and actual quota behavior remains a separate outstanding gate.
+
+
+## Additional data-integrity and NWU campus checks — 18 December 2026
+
+### Prevent duplicate rows from inflating programme count rules
+
+The standard matcher validates learner profiles before evaluating a programme, so duplicate subjects already block a normal match. The exported subject-count evaluator is also used directly in tests and future tools, however. It now fails closed when duplicate keys are passed to it rather than counting the same subject twice toward NWU's four-20-credit-subjects-at-50% gate.
+
+The static catalogue validator now checks both sides of programme provenance: a verified programme must have its own four-digit year and HTTPS source, and its parent institution must also have a verified four-digit method year and HTTPS source. This closes a gap where a programme could have been marked verified while its institution-level evidence fields were missing.
+
+### NWU BSc Computer Science and Mathematics split by campus language
+
+The 2027 prospectus gives the same general BSc Computer Science and Mathematics APS (26), Mathematics threshold (level 5 / 60–69%), Physical Sciences threshold (level 4 / 50–59%) and campus list (Mahikeng, Potchefstroom and Vanderbijlpark). It also states that Mahikeng teaching is in English, Vanderbijlpark teaching is in English (with some dual-language modules), and Potchefstroom teaching is in Afrikaans unless otherwise indicated. It notes that educational interpreting into English is available in modules where requested and that students can answer assessments in either English or Afrikaans.
+
+The previous grouped catalogue entry applied an English 50% requirement to all three campuses. That was not safe for Potchefstroom. The catalogue now has separate Mahikeng and Vanderbijlpark records with the English language-of-instruction minimum, plus a separate Potchefstroom record held in review because the prospectus does not clearly explain how an applicant using educational interpreting should satisfy the general language-of-learning requirement for this specific programme. This avoids an English-only false negative at Potchefstroom and avoids guessing that the interpreting option removes the Afrikaans language-of-instruction condition.
+
+Official source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (printed pages 16–19; programme and campus language tables).
+
+### Verification status
+
+These are code/data safeguards on the product delivery branch. The updated PR requires a passing exact-head test, lint, type-check and production build before the change is considered CI-validated. They are not yet merged into main or deployed.
