@@ -110,7 +110,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'maties',
     methodNote:
-      'No points table — Stellenbosch averages your best language (English or Afrikaans) plus your five best other 20-credit subjects, excluding Life Orientation. The result is a percentage: APS 70 means a 70% average. Max 100.',
+      'Stellenbosch’s general NSC average uses the six best recognised subjects and excludes Life Orientation. It is displayed as a percentage, not a points table. Programmes may apply separate weighted selection scores and subject minimums. Max 100.',
     scaleLabel: 'out of 100 (average %)',
     max: 100,
     website: 'https://www.sun.ac.za',
