@@ -3,21 +3,22 @@
 Checked: 13 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
-## Completed in this change: University of South Africa (UNISA)
+## University of South Africa (UNISA)
 
-**Status: configured — source method is explicit.**
+**Status: configured with a guarded subject-count check.** The published general APS bands and exclusions are explicit; the source does not explain how to choose among more than six eligible results.
 
-UNISA's official 2027 general-admission page states that its APS uses six recognised 20-credit subjects, excludes Life Orientation because it is a 10-credit subject, and applies the NSC achievement levels: 80–100 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; 0–29 = 1. Maximum = 42.
+UNISA's official 2027 general-admission information says its APS is based on six recognised 20-credit subjects, excludes Life Orientation because it is a 10-credit subject, and uses the NSC achievement levels: 80–100 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; 0–29 = 1. Maximum = 42.
 
-- General method source: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/?P_XSLFile=unisa%2Flms.xsl
+- General method source: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements
+- FAQ with the APS band table: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/FAQs
 - 2027 selection and capacity caveat: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Whats-new-for-2027
 
 Implementation notes:
-- Added a dedicated `unisa` method; did not reuse a generic method label that could conceal institutional differences.
-- Six highest eligible subjects are selected; course-required subject groups can be forced into those six when verified programme data supplies them.
-- Life Orientation and Advanced Programme subjects are excluded.
-- Programme-specific subject prerequisites and minimum APS thresholds remain separate. A general APS score is not an admission guarantee.
-- Added regression cases for band boundaries, six-subject selection, Life Orientation exclusion and programme-required subject inclusion.
+- Added a dedicated `unisa` method using the published 1–7 bands; Life Orientation and Advanced Programme subjects are excluded.
+- The calculator returns a score only when exactly six eligible 20-credit results are entered. With fewer than six, it asks for the missing results. With more than six, it withholds the score because the official general-method text does not state which six to select. This avoids silently inventing a best-six rule.
+- English and Mathematics are not forced into UNISA's general APS total. Required subjects and minimum percentages belong to each qualification's own admission rules.
+- The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual selection score and available spaces; meeting a stated minimum does not guarantee an offer.
+- The application currently has no automated APS unit-test framework. Verify the six eligible subject path, 0–29 and each band transition (39/40, 49/50, 59/60, 69/70, 79/80), Life Orientation exclusion, and the fewer-than-six / more-than-six guard before treating this as fully validated.
 
 ## Remaining eight institutions — evidence review
 
