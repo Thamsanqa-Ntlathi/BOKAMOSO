@@ -728,3 +728,82 @@ test('recognizes the additional DBE FET subjects required for national subject c
     assert.equal(result.valid, true, `subject should be accepted by profile validation: ${subject}`)
   }
 })
+
+
+test('UP 2027 engineering and MBChB thresholds match the official programme table', () => {
+  const mbchb = COURSES.find((item) => item.id === 'up-mbchb')
+  const beng = COURSES.find((item) => item.id === 'up-beng')
+  assert.ok(mbchb && beng)
+
+  assert.equal(mbchb.minAps, 35)
+  assert.equal(mbchb.requirements.find((item) => item.label === 'English')?.min, 60)
+  assert.equal(mbchb.requirements.find((item) => item.label === 'Mathematics')?.min, 70)
+  assert.deepEqual(mbchb.requirements.find((item) => item.label === 'Physical Sciences')?.anyOf, ['physical-sciences'])
+  assert.equal(mbchb.requirements.find((item) => item.label === 'Physical Sciences')?.min, 60)
+
+  assert.equal(beng.minAps, 35)
+  assert.equal(beng.requirements.find((item) => item.label === 'English')?.min, 60)
+  assert.equal(beng.requirements.find((item) => item.label === 'Mathematics')?.min, 70)
+  assert.equal(beng.requirements.find((item) => item.label === 'Physical Sciences')?.min, 70)
+
+  for (const course of [mbchb, beng]) {
+    assert.equal(course.verificationStatus, 'verified')
+    assert.equal(course.verificationYear, '2027')
+    assert.match(course.verificationSource, /^https:\/\//)
+  }
+})
+
+test('UP 2027 catalogue separates the foundation engineering route and degree variants', () => {
+  const foundation = COURSES.find((item) => item.id === 'up-beng-foundation')
+  const bcom = COURSES.find((item) => item.id === 'up-bcom')
+  const bcomExtended = COURSES.find((item) => item.id === 'up-bcom-extended')
+  const accountingSciences = COURSES.find((item) => item.id === 'up-bcom-accounting-sciences')
+  const baLaw = COURSES.find((item) => item.id === 'up-balaw')
+  const bed = COURSES.find((item) => item.id === 'up-bed')
+  assert.ok(foundation && bcom && bcomExtended && accountingSciences && baLaw && bed)
+
+  assert.equal(foundation.minAps, 33)
+  assert.deepEqual(foundation.requirements.map((item) => item.min), [65, 65, 65])
+  assert.equal(foundation.pathway, true)
+
+  assert.equal(bcom.minAps, 30)
+  assert.deepEqual(bcom.requirements.map((item) => item.min), [60, 50])
+  assert.equal(bcomExtended.minAps, 26)
+  assert.deepEqual(bcomExtended.requirements.map((item) => item.min), [50, 40])
+  assert.equal(bcomExtended.pathway, true)
+
+  assert.equal(accountingSciences.minAps, 34)
+  assert.deepEqual(accountingSciences.requirements.map((item) => item.min), [60, 70])
+  assert.equal(baLaw.minAps, 34)
+  assert.equal(baLaw.verificationSource, 'https://drupalwebprod-files.up.ac.za/Public/2026-02/UP_Law%202027_infographic_How%20to%20choose_web.pdf?VersionId=_2hLza01KEwN_L9uT7e4eOyphwM0lLkp')
+  assert.equal(bed.minAps, 28)
+  assert.equal(bed.requirements.length, 1)
+})
+
+test('UP 2027 subject-specific health requirements do not substitute Life Sciences for Physical Sciences', () => {
+  const nursing = COURSES.find((item) => item.id === 'up-bnurs')
+  const physiotherapy = COURSES.find((item) => item.id === 'up-bphysio')
+  assert.ok(nursing && physiotherapy)
+
+  const nursingLifeScience = nursing.requirements.find((item) => item.label.includes('Life Sciences'))
+  assert.deepEqual(nursingLifeScience?.anyOf, ['life-sciences'])
+  assert.equal(nursingLifeScience?.min, 50)
+
+  const physiotherapyScience = physiotherapy.requirements.find((item) => item.label === 'Physical Sciences')
+  assert.deepEqual(physiotherapyScience?.anyOf, ['physical-sciences'])
+  assert.equal(physiotherapyScience?.min, 50)
+
+  const lifeSciencesOnly = [{ subject: 'life-sciences', mark: 80 }]
+  assert.equal(evaluateSubjectRequirement(physiotherapyScience, lifeSciencesOnly).met, false)
+  assert.equal(evaluateSubjectRequirement(nursingLifeScience, lifeSciencesOnly).met, true)
+})
+
+test('UP course records verified against the 2027 admissions table carry dated official evidence', () => {
+  const selected = COURSES.filter((item) => item.uni === 'up' && item.verificationStatus === 'verified')
+  assert.ok(selected.length >= 15)
+  for (const course of selected) {
+    assert.equal(course.verificationYear, '2027', course.id)
+    assert.match(course.verificationSource, /^https:\/\//, course.id)
+  }
+  assert.deepEqual(validateCourseCatalogue(COURSES, UNIVERSITIES), [])
+})
