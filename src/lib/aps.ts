@@ -1,8 +1,8 @@
 import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University } from '../types/index.ts'
 import { ENGLISH, MATHS_ANY, subjectLabel } from '../data/subjects.ts'
-import { getApsReadiness, validateProfile } from './profileValidation'
-import { calculateUpAps } from './upAps'
-import { calculateNwuAps } from './nwuAps'
+import { getApsReadiness, validateProfile } from './profileValidation.ts'
+import { calculateUpAps } from './upAps.ts'
+import { calculateNwuAps } from './nwuAps.ts'
 
 type Mark = { subject: string; mark: number }
 
@@ -199,6 +199,6 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
     .filter((m) => keys.includes(m.subject))
     .sort((a, b) => b.mark - a.mark)[0]
 
-export { matricPassType } from './nscPass'
+export { matricPassType } from './nscPass.ts'
 
 export const hasAnyMarks = (profile: LearnerProfile): boolean => validateProfile(profile).valid && validMarks(profile).length > 0
