@@ -96,6 +96,29 @@ function MatchCard({ match }: { match: CourseMatch }) {
       </button>
       {open && (
         <div className="animate-rise border-t px-5 pt-4 pb-5" style={{ borderColor: 'rgba(0,0,0,0.07)' }}>
+          {match.aps.calculated ? (
+            <div className="rounded-xl p-4" style={{ background: 'rgba(71,160,160,0.08)' }}>
+              <p className="label-caps">
+                {scoreName}: {match.aps.total} {uni.scaleLabel}
+              </p>
+              <ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2" style={{ color: 'var(--ok-ink-soft)' }}>
+                {match.aps.counted.map((item) => (
+                  <li key={item.subject}>
+                    {subjectLabel(item.subject)}: {item.mark}%{uni.method === 'maties' ? ' included in average' : ` → ${item.points} pts`}
+                  </li>
+                ))}
+              </ul>
+              {match.aps.excluded.length > 0 && (
+                <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Not counted: {match.aps.excluded.map((item) => subjectLabel(item.subject)).join(', ')}.
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="rounded-xl p-4 text-sm" style={{ background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink-soft)' }}>
+              {match.aps.notes[0] ?? 'Add the required subject marks before this score can be calculated.'}
+            </p>
+          )}
           {match.gaps.length > 0 && (
             <ul className="space-y-1 text-sm" style={{ color: 'var(--ok-coral)' }}>
               {match.gaps.map((g) => (
