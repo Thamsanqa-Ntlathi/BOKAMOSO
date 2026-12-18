@@ -5,10 +5,19 @@ import { selectBestOtherSubjects, selectDistinctLanguageSubjects } from './aps-b
 
 type Mark = { subject: string; mark: number }
 
-const validMarks = (profile: LearnerProfile): Mark[] =>
-  profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+const validMarks = (profile: LearnerProfile): Mark[] => {
+  // A stale or malformed profile must never count one subject more than once.
+  // Keep the last finite value for a subject key (the latest learner edit).
+  const latestBySubject = new Map<string, Mark>()
+  for (const item of profile.subjects) {
+    if (typeof item.mark !== 'number' || !Number.isFinite(item.mark) || item.mark < 0) continue
+    latestBySubject.set(item.subject, {
+      subject: item.subject,
+      mark: Math.min(100, Math.max(0, item.mark)),
+    })
+  }
+  return [...latestBySubject.values()]
+}
 
 const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
