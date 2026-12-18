@@ -206,6 +206,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           </div>
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
             {pass.detail}
+            {' '}
+            <a href={pass.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2">
+              Department of Basic Education source ↗
+            </a>
             {totalQualifying > 0
               ? ` You meet the indicative minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
               : ' Course requirements remain separate from the national pass level — check the routes below.'}
