@@ -40,6 +40,26 @@ Official sources:
 
 The previous implementation summed every subject entered for Wits and UWC, which could overstate a learner's score when more than seven subjects were supplied. The updated implementation avoids that overcount and makes the incomplete state explicit.
 
+## UP, UJ, NWU and UKZN follow-up verification (18 December 2026)
+
+**University of Pretoria (UP) — configured as six best recognised subjects.** UP's applicant information says its APS is based on six recognised 20-credit subjects, including non-designated subjects, and excludes Life Orientation as a 10-credit subject. Programme-specific English/Mathematics requirements are separate from this general basket. Bokamoso now selects the six highest eligible recognised subjects and no longer forces English and Mathematics into the general APS.
+
+Official source: https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-tuks-student.zp70841.pdf
+
+**University of Johannesburg (UJ) — configured from its official calculator fields.** UJ's live calculator asks for first language, second language, Mathematics or Mathematical Literacy, and three other subjects; it states that only marks above 10% are included. Bokamoso now selects two different language subjects, one mathematics option and three other eligible subjects, and withholds the result when any required slot is missing. The exact language-level interpretation of the calculator fields is not specified on the public calculator page, so the implementation treats distinct language subject entries as the two language fields.
+
+Official source: https://ulink.uj.ac.za/apscalc/index.html
+
+**North-West University (NWU) — configured from the official calculator and prospectus.** NWU's official calculator presents two language fields, a Mathematics field and three other-subject fields. Its prospectus confirms a maximum of six subjects, excludes Life Orientation, and publishes the 8-point NSC conversion (90–100% = 8). Bokamoso now follows those six slots and withholds the total if a slot is missing.
+
+Official sources:
+- https://studies.nwu.ac.za/studies/aps-calculator
+- https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/Grade-12-prospectus.pdf
+
+**University of KwaZulu-Natal (UKZN) — moved back to pending clarification.** The 2027 prospectus says in prose that a subject at 90–100% earns eight points, but the adjacent table assigns seven points to the 80–100% band and contains no separate 8-point row. The same prospectus says the ordinary APS adds the other six subjects excluding Life Orientation and provides a different basket when more than seven subjects were taken. Because the official points information is internally inconsistent, Bokamoso deliberately does not calculate or display a UKZN score until the university clarifies the 90–100% value. The previously configured generic eight-point formula was removed rather than silently trusting one conflicting line.
+
+Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf (printed pages 15–17).
+
 ## Catalogue-wide audit coverage snapshot (18 December 2026)
 
 A code-level count of `src/data/universities.ts` finds 26 institutions: 9 currently have a configured APS method and 17 remain marked `pending`. This is a configuration count, not a claim that every programme-specific rule at the 9 configured institutions has been completely verified.
