@@ -1,6 +1,6 @@
 # Sefako Makgatho Health Sciences University (SMU) — 2027 APS verification audit
 
-**Review date:** 16 December 2026  
+**Review date:** 18 December 2026  
 **Institution:** Sefako Makgatho Health Sciences University  
 **Calculator status:** Pending — do not calculate a university-wide SMU score.
 
@@ -79,10 +79,37 @@ Source: https://www.smu.ac.za/schools/science-and-technology/science-and-technol
 Sources:
 - https://www.smu.ac.za/students/apply/undergraduate-students/
 - https://www.smu.ac.za/students/apply/online-application/
+- Medicine admission requirements (MBChB, MBChB-ECP I, B Rad and Emergency Medical Care): https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
+- School of Medicine undergraduate programme list (BMC01, BDR01, BMCA01, CEMC01 and DEMC01): https://www.smu.ac.za/schools/medicine/school-of-medicine-undergraduate-programmes/
+
+## Additional School of Medicine route evidence — 18 December 2026
+
+The current official [Undergraduate Students page](https://www.smu.ac.za/students/apply/undergraduate-students/) links the **2026/2027 Undergraduate Prospectus** and lists 2026 school calendars. This confirms the current publication context, but the live School of Medicine admissions page itself does not identify a 2027 intake edition. Its route-specific rules are therefore stored as current official evidence, not silently promoted to confirmed 2027 policy.
+
+The live Medicine admissions page publishes a separate **MBChB-ECP I** eligibility table:
+
+| Subject | Minimum APS points |
+|---|---:|
+| Physical Sciences | 5 |
+| Life Sciences | 5 |
+| Mathematics | 5 |
+| English | 5 |
+| Life Orientation | 4 |
+| Additional subject 1 | 4 |
+| Additional subject 2 | 4 |
+| **Total** | **32** |
+
+The page says an applicant with English at 4 may still be considered if the overall APS remains competitive. It describes a one-year foundation route and requires all six foundation modules to be passed at 50% to progress to mainstream MBChB I. The official [School of Medicine undergraduate programme list](https://www.smu.ac.za/schools/medicine/school-of-medicine-undergraduate-programmes/) identifies the route as **BMCA01**. Bokamoso records BMCA01 as a separate, twentieth SMU programme lead with the published 32-point total and subject thresholds. It remains **review-only**: the admissions page is not explicitly dated for 2027, and the institution-wide SMU score is still not calculable.
+
+The same Medicine admissions page keeps two other measures distinct:
+- Mainstream MBChB: minimum APS 38; its Grade 11 pre-selection SMU Admission Score is 29. The page describes final selection using actual marks in Mathematics, Physical Sciences, Life Sciences, Life Orientation and English.
+- Bachelor of Diagnostic Radiography (B Rad): minimum APS 25; the separate pre-selection SMU Admission Score is 19. The School of Medicine programme list identifies code BDR01. The 19-point pre-selection score is not the 25-point APS.
+
+The School of Medicine programme list also names **Higher Certificate in Emergency Medical Care (CEMC01)** and **Diploma in Emergency Medical Care (DEMC01)**. The current admissions page describes separate NC(V), Senior Certificate and NSC subject-rating routes for these qualifications rather than a common APS table. They are not yet included in the 20-record programme tranche; they should be transcribed as separate qualification-system routes, not converted into an invented APS.
 
 ## Data and learner-safety decision
 
-The application currently contains 19 source-linked SMU programme leads across the five schools. These are discovery records, not eligibility determinations. Keep all marked **not assessed** while the institutional method remains pending. Leave absent or conflicting qualification codes blank. Do not infer campus or intake availability from a prospectus or programme list.
+The application currently contains 20 source-linked SMU programme leads across the five schools, including the separate BMCA01 MBChB-ECP route. These are discovery records, not eligibility determinations. Keep all marked **not assessed** while the institutional method remains pending. Leave absent or conflicting qualification codes blank. Do not infer campus or intake availability from a prospectus or programme list.
 
 ## Clarifications needed from SMU
 
