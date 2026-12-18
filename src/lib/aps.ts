@@ -593,7 +593,7 @@ export function computeAps(
     case 'standard7':
     case 'standard8': {
       const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
@@ -637,7 +637,11 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
       detail: 'Grade 11 marks can help you plan, but they cannot confirm a National Senior Certificate pass level. Complete Grade 12 results are needed to estimate certificate endorsement.',
     }
   }
-  const marks = enteredMarks.slice(0, 7)
+  // IEB Further Studies / Advanced Programme results can contribute to Wits
+  // APS, but they are not NSC subjects and cannot replace one of the seven
+  // results used to estimate an NSC certificate endorsement.
+  const nscResults = enteredMarks.filter((m) => !isAP(m.subject))
+  const marks = nscResults.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
   const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
@@ -696,6 +700,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
 
   if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
+  if (enteredMarks.some((m) => isAP(m.subject))) detail += ' Further Studies / Advanced Programme results are excluded from the NSC certificate-pass estimate.'
   return { type, aps: aps6, qualifies, detail }
 }
 
