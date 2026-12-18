@@ -120,19 +120,19 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
-          {match.course.verificationStatus === 'verified' &&
-            match.course.verificationYear &&
-            match.course.verificationSource && (
-              <a
-                href={match.course.verificationSource}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-block text-xs font-semibold underline underline-offset-2"
-                style={{ color: 'var(--ok-indigo)' }}
-              >
-                Official programme source · {match.course.verificationYear} intake ↗
-              </a>
-            )}
+          {match.course.verificationYear && match.course.verificationSource && (
+            <a
+              href={match.course.verificationSource}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-block text-xs font-semibold underline underline-offset-2"
+              style={{ color: match.course.verificationStatus === 'verified' ? 'var(--ok-indigo)' : 'var(--ok-coral)' }}
+            >
+              {match.course.verificationStatus === 'verified'
+                ? `Official programme source · ${match.course.verificationYear} intake ↗`
+                : `Official source · programme rule under review · ${match.course.verificationYear} ↗`}
+            </a>
+          )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {match.course.careers.map((c) => (
