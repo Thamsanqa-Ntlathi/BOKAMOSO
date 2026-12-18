@@ -50,12 +50,12 @@ Official source: https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-t
 
 Official source: https://ulink.uj.ac.za/apscalc/index.html
 
-**North-West University (NWU) — configured using the current 2027 Grade 12 prospectus.** The 2027 prospectus states explicitly that the APS uses the six best Grade 11 or Grade 12 subjects, excluding Life Orientation. Its worked South African NSC example maps 72% to 6 points, 69% to 5, and 85%/82% to 7, consistent with the standard NSC 1–7 scale. The older prospectus described an 8-point NSC scale, but the current 2027 prospectus's worked South African NSC example supports the 1–7 method. Bokamoso now uses the six highest eligible recognised subjects, excludes Life Orientation, and caps the score at 42. Faculty-specific subject and minimum-mark requirements are evaluated separately.
+**North-West University (NWU) — pending, with the subject basket verified but the current NSC points table incomplete.** The 2027 Grade 12 prospectus states that the six best Grade 11 or Grade 12 subjects count and excludes Life Orientation. Its worked South African NSC example maps 72% to 6, 69% to 5, and 85%/82% to 7. However, that section does not publish the full percentage-to-point table or clarify how a 90–100% NSC mark is scored. Older NWU prospectuses publish an 8-point NSC scale (90–100% = 8). Because the current-year prospectus does not confirm whether that upper band remains, Bokamoso records the six-best/exclude-LO basket but keeps the calculator disabled until NWU's current conversion table is verified.
 
 Official sources:
 - 2027 Grade 12 prospectus, APS section (printed page 6): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf
 - Current APS calculator page: https://studies.nwu.ac.za/studies/aps-calculator
-- 2027 programme requirements: https://studies.nwu.ac.za/undergraduate-studies/economic-and-management-sciences-2027
+- Older official APS conversion table (not used as current-year authority): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/Grade-12-prospectus.pdf
 
 **University of KwaZulu-Natal (UKZN) — moved back to pending clarification.** The 2027 prospectus says in prose that a subject at 90–100% earns eight points, but the adjacent table assigns seven points to the 80–100% band and contains no separate 8-point row. The same prospectus says the ordinary APS adds the other six subjects excluding Life Orientation and provides a different basket when more than seven subjects were taken. Because the official points information is internally inconsistent, Bokamoso deliberately does not calculate or display a UKZN score until the university clarifies the 90–100% value. The previously configured generic eight-point formula was removed rather than silently trusting one conflicting line.
 
@@ -63,11 +63,11 @@ Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027
 
 ## Catalogue-wide audit coverage snapshot (18 December 2026)
 
-A code-level count of `src/data/universities.ts` finds 26 institutions: 8 currently have a configured APS method and 18 remain marked `pending`. UKZN is now pending because the 2027 prospectus has conflicting point values. This is a configuration count, not a claim that every programme-specific rule at the 8 configured institutions has been completely verified.
+A code-level count of `src/data/universities.ts` finds 26 institutions: 7 currently have a configured APS method and 19 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 7 configured institutions has been completely verified.
 
-This register contains an initial evidence review for 9 of the 18 pending institutions: the eight partial/uncertain institution reviews below, plus UKZN's published scoring conflict. The other 9 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
+This register contains an initial evidence review for 10 of the 19 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict and NWU's incomplete current-year scale. The other 9 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
 
-## Nine pending institutions with evidence notes
+## Ten pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
