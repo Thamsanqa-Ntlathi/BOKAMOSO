@@ -95,7 +95,17 @@ export function evaluateCourse(
   profile: LearnerProfile,
   _cachedAps?: ApsResult,
 ): CourseMatch {
-  return evaluateCourseWithAps(course, uni, profile, computeAps(uni, profile))
+  const result = computeAps(uni, profile)
+  if (course.uni !== uni.id) {
+    return {
+      course,
+      aps: result,
+      status: 'review-required',
+      gaps: ['This programme is not associated with the selected institution record. Eligibility cannot be evaluated safely.'],
+      apsShort: 0,
+    }
+  }
+  return evaluateCourseWithAps(course, uni, profile, result)
 }
 
 /** All matches for one university, best first: qualify → close → miss */
