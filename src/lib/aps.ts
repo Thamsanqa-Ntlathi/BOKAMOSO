@@ -58,6 +58,37 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
       return res;
     }
+    case 'unisa': {
+      // UNISA defines six recognised 20-credit subjects, excludes 10-credit LO,
+      // and publishes the NSC 1–7 bands. Do not guess which subjects to use
+      // when more than six eligible results have been entered.
+      const eligible = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject));
+
+      for (const m of marks.filter((m) => isLO(m.subject) || isAP(m.subject))) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is a 10-credit subject and is excluded by UNISA' : 'Advanced Programme subject is outside the six recognised 20-credit NSC subjects',
+        });
+      }
+
+      if (eligible.length !== 6) {
+        res.notes.push(
+          eligible.length < 6
+            ? `UNISA’s general APS requires six recognised 20-credit subjects. You have entered ${eligible.length}; add the remaining recognised subject result(s) to calculate it.`
+            : 'More than six eligible 20-credit results were entered. UNISA’s published general APS explanation does not state how to select among extra subjects, so Bokamoso will not guess which six to count.',
+        );
+        return res;
+      }
+
+      for (const m of eligible) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) });
+      }
+      res.total = res.counted.reduce((sum, subject) => sum + subject.points, 0);
+      res.notes.push('UNISA’s general APS does not force English or Mathematics into the six-subject total; check the chosen qualification for its own subject requirements and minimum marks.');
+      res.notes.push('This is the academic APS only. UNISA’s 2027 selection process also considers an individual selection score and available spaces, so meeting a minimum does not guarantee an offer.');
+      return res;
+    }
     case 'uct': {
       // 6 best excluding LO and AP subjects; <40% counts as 0; English must be included
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
