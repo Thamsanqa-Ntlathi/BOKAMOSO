@@ -8,13 +8,6 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist', 'Bokamoso_Updated_Project 2/**']),
   {
-    files: ['src/components/ui/**/*.{ts,tsx}'],
-    rules: {
-      // These reusable UI primitives intentionally export contexts/helpers alongside components.
-      'react-refresh/only-export-components': 'off',
-    },
-  },
-  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
@@ -25,6 +18,13 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+    },
+  },
+  {
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    rules: {
+      // These reusable UI primitives intentionally export contexts/helpers alongside components.
+      'react-refresh/only-export-components': 'off',
     },
   },
 ])
