@@ -491,6 +491,22 @@ const witsRequiredSubjectResult = computeAps(wits, profile({
 }), [['physical-sciences']])
 check(witsRequiredSubjectResult.counted.some((item) => item.subject === 'physical-sciences'), 'Wits keeps a programme-required subject in its seven-subject score even when lower than other results')
 
+const witsEngineeringCourse = COURSES.find((item) => item.id === 'wits-eng')
+check(Boolean(witsEngineeringCourse), 'Wits Engineering programme is present for course-basket testing')
+const witsEngineeringMatch = evaluateCourse(witsEngineeringCourse, wits, profile({
+  'english-hl': 70,
+  maths: 70,
+  'physical-sciences': 40,
+  'life-sciences': 90,
+  geography: 90,
+  accounting: 90,
+  history: 90,
+  tourism: 95,
+  'life-orientation': 70,
+}))
+check(witsEngineeringMatch.aps.counted.some((item) => item.subject === 'physical-sciences'), 'Wits course matcher derives faculty-required APS subjects from programme requirements')
+check(witsEngineeringMatch.aps.counted.some((item) => item.subject === 'life-orientation'), 'Wits course matcher keeps LO in the seven-subject score while enforcing faculty subjects')
+
 const uwc = UNIVERSITIES.find((item) => item.id === 'uwc')
 const uwcResult = computeAps(uwc, profile({
   'english-hl': 70,
