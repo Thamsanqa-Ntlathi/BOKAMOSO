@@ -210,6 +210,25 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {uni.verificationStatus === 'verified' &&
+                    uni.verificationYear === profile.admissionYear &&
+                    uni.verificationSource && (
+                      <a
+                        href={uni.verificationSource}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-block text-xs font-semibold underline underline-offset-2"
+                        style={{ color: 'var(--ok-indigo)' }}
+                      >
+                        Official APS source · {uni.verificationYear} intake ↗
+                      </a>
+                    )}
+                  {uni.verificationStatus !== 'verified' ||
+                    uni.verificationYear !== profile.admissionYear ? (
+                      <p className="mt-2 text-xs" style={{ color: 'var(--ok-coral)' }}>
+                        No official APS source is verified for the {profile.admissionYear} intake.
+                      </p>
+                    ) : null}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
