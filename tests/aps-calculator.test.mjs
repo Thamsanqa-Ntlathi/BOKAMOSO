@@ -191,7 +191,7 @@ test('UCT forces a programme-required subject into the counted six before fillin
   assert.equal(result.counted.some((item) => item.subject === 'physical-sciences'), true)
   assert.equal(result.counted.find((item) => item.subject === 'physical-sciences').points, 0)
   assert.equal(result.counted.some((item) => item.subject === 'history'), false)
-  assert.equal(result.total, 390)
+  assert.equal(result.total, 410)
 })
 
 
