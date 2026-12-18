@@ -115,6 +115,7 @@ export function getApsReadiness(uni: University, profile: unknown): {
       eligibleCount = marked.length
       break
     case 'up':
+    case 'nwu':
       eligibleCount = marked.filter((subject) => subject !== 'life-orientation' && !subject.startsWith('ap-')).length
       break
     case 'standard7':
