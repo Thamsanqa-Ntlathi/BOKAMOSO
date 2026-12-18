@@ -474,3 +474,13 @@ Official references:
 - [DBE — Policy for the National Senior Certificate, additional-subject conditions](https://www.education.gov.za/Portals/0/DoE%20Branches/FET/FET%20Policies/NationalSeniorCertNQF4.pdf#page=13)
 
 This remains an estimate from marks entered by the learner, not a replacement for the Umalusi-certified statement of results or an institution's own admission decision.
+
+
+### Final APS regression refinements (18 December 2026)
+
+Two further edge cases are now covered by the scoring and matching tests:
+
+- When a learner reports more than one official-language Home Language subject, the NSC certificate estimator uses the highest entered Home Language mark for the minimum Home Language threshold. It still counts distinct subject keys for the other subject requirements.
+- For programme rules that publish alternatives (for example Mathematics **or** Mathematical Literacy, or Life Sciences **or** Physical Sciences), an otherwise-complete profile that is within 10 percentage points of one permitted alternative can be labelled **Within reach** rather than a full miss. This does not override any APS shortfall, any additional failed subject requirement or pending institutional scoring method.
+
+The latest branch CI run validates the data, executes the expanded admission-logic regressions, lints the changed admission modules, and completes the TypeScript production build.
