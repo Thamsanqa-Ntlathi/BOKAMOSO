@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { canNavigateToStep } from '../src/lib/wizardNavigation.ts'
+import { canContinueFromMarks, canNavigateToStep } from '../src/lib/wizardNavigation.ts'
 
 test('wizard can move back to earlier steps without validation', () => {
   assert.equal(canNavigateToStep(2, 1, false), true)
