@@ -50,6 +50,8 @@ export interface SubjectRequirement {
   minTotalPoints?: number
   /** Exact source wording for thresholds that are not a single percentage value. */
   publishedThresholdText?: string
+  /** Published combined subject-point requirement retained for reference, not calculated as a learner APS. */
+  publishedTotalPoints?: number
   /** Require distinct subjects from earlier requirements in the same programme. */
   distinctFromPrevious?: boolean
   /** Exclude subjects already allocated to named institutional APS categories. */
