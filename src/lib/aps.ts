@@ -671,12 +671,11 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   const loltOk = (english?.mark ?? 0) >= 30
   const atLeastSix = marks.filter((m) => m.mark >= 30).length >= 6
   const otherAt40 = otherSubjects.filter((m) => m.mark >= 40).length
-  const otherAt30 = otherSubjects.filter((m) => m.mark >= 30).length
   const academicAt40 = academicSubjects.filter((m) => m.mark >= 40).length
   const academicAt50 = academicSubjects.filter((m) => m.mark >= 50).length
   const academicAt30 = academicSubjects.filter((m) => m.mark >= 30).length
 
-  const nscPass = homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix
+  const nscPass = homeLanguageOk && otherAt40 >= 2 && atLeastSix
 
   let type = 'Not yet meeting NSC pass criteria'
   let detail = 'The entered marks do not currently meet the minimum NSC certificate pass pattern. Check every subject result and the official rules.'
@@ -684,7 +683,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
 
   if (nscPass) {
     type = 'National Senior Certificate'
-    detail = 'Estimated NSC pass pattern: 40% in three subjects, including a Home Language, at least 30% in the required other subjects, and a pass in at least six subjects.'
+    detail = 'Estimated NSC pass pattern: at least 40% in a Home Language and two other subjects, with at least six subjects passed.'
     qualifies = true
   }
 
