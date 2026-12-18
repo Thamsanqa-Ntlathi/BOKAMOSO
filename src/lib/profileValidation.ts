@@ -135,12 +135,6 @@ export function getApsReadiness(uni: University, profile: unknown): {
   if (['uct', 'wits', 'uwc', 'standard7', 'standard8'].includes(uni.method) && !englishPresent) {
     missing.push('Enter an English Home Language or First Additional Language mark.')
   }
-  if (uni.method === 'wits' && !marked.includes('maths')) {
-    // Wits gives Mathematics an additional APS weighting, but which subjects
-    // must occupy the seven APS slots depends on the selected faculty/programme.
-    // The final outcome remains review-required until that course-aware selection exists.
-    missing.push('Enter Mathematics if it is one of your programme’s required subjects.')
-  }
   if (uni.method === 'uwc' && !mathsPresent) {
     missing.push('Enter Mathematics or Mathematical Literacy for the UWC points profile.')
   }
