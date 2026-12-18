@@ -7387,6 +7387,73 @@ COURSES.push(
   }
 )
 
+/*
+ * Current UNIZULU Computer Science pages list three named BSc combinations,
+ * but no page establishes a common 2027 intake or resolves the threshold
+ * conflicts. Keep these as yearless review leads, not scored admissions data.
+ */
+const UNIZULU_CS_REVIEW =
+  'The current official UNIZULU Computer Science pages do not state an intake year and conflict on admission thresholds: the departmental Apply Now page says 30 NSC points and Mathematics 50%; the department Undergrad Programmes page says 28 points and Mathematics 60%; the named programme pages publish 30 points and Mathematics 60%. The 2026 FSAE Handbook also gives 28 points and Mathematics 60% for several Computer Science combinations. This is an undated programme-discovery lead only. No numeric points floor or subject minimum is selected, and UNIZULU remains unscored.'
+const UNIZULU_CS_SUPPORTING_SOURCES = [
+  { label: 'UNIZULU Computer Science department — Apply Now page (intake year not stated)', url: 'https://www.science.unizulu.ac.za/cs/apply-now/' },
+  { label: 'UNIZULU Computer Science department — Undergrad Programmes page (intake year not stated)', url: 'https://www.science.unizulu.ac.za/cs/undergrad-programmes/' },
+  { label: 'UNIZULU 2026 Faculty of Science, Agriculture and Engineering Undergraduate Handbook', url: 'https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FSAE-Undergraduate-Handbook-2026.cleaned.pdf' },
+]
+
+COURSES.push(
+  {
+    id: 'uzulu-bsc-computer-science-mathematics-current-page',
+    uni: 'uzulu',
+    name: 'BSc Computer Science with Mathematics',
+    faculty: 'Science, Agriculture and Engineering',
+    minAps: 0,
+    thresholdDescription: 'Official UNIZULU pages conflict on the NSC points minimum (28 or 30) and Mathematics minimum (50% or 60%). No numeric APS floor or subject threshold is represented until the University confirms the applicable rule.',
+    programmeCode: 'SBSC21',
+    programmeSourceUrl: 'https://www.science.unizulu.ac.za/cs/computer-science-and-mathematics-sbsc21/',
+    programmeSourceLabel: 'Current UNIZULU departmental programme page — intake year not stated',
+    supportingSources: UNIZULU_CS_SUPPORTING_SOURCES,
+    admissionReview: UNIZULU_CS_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [],
+    careers: ['Software developer', 'Data analyst', 'Systems analyst'],
+    note: 'The named programme page publishes 30 points, Mathematics Level 5 (60%), English Level 4 (50%), and Physical Sciences or Information Technology at Level 4. The parent department pages disagree: Apply Now says 30 points and Mathematics 50%, while Undergrad Programmes says 28 points and Mathematics 60%. The 2026 FSAE Handbook also lists 28 points and Mathematics 60% for several Computer Science combinations. No threshold is encoded pending institutional clarification.',
+  },
+  {
+    id: 'uzulu-bsc-computer-science-physics-current-page',
+    uni: 'uzulu',
+    name: 'BSc Computer Science with Physics',
+    faculty: 'Science, Agriculture and Engineering',
+    minAps: 0,
+    thresholdDescription: 'Official UNIZULU pages conflict on the NSC points minimum (28 or 30) and Mathematics minimum (50% or 60%). No numeric APS floor or subject threshold is represented until the University confirms the applicable rule.',
+    programmeCode: 'SBSC22',
+    programmeSourceUrl: 'https://www.science.unizulu.ac.za/cs/computer-science-and-physics-sbsc22/',
+    programmeSourceLabel: 'Current UNIZULU departmental programme page — intake year not stated',
+    supportingSources: UNIZULU_CS_SUPPORTING_SOURCES,
+    admissionReview: UNIZULU_CS_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [],
+    careers: ['Software developer', 'Scientific programmer', 'Computational modeller'],
+    note: 'The named programme page publishes 30 points, Mathematics Level 5 (60%), English Level 4 (50%), and Physical Sciences Level 4 (50%). The parent department pages disagree: Apply Now says 30 points and Mathematics 50%, while Undergrad Programmes says 28 points and Mathematics 60%. The 2026 FSAE Handbook also lists 28 points and Mathematics 60% for several Computer Science combinations. No threshold is encoded pending institutional clarification.',
+  },
+  {
+    id: 'uzulu-bsc-computer-science-statistics-current-page',
+    uni: 'uzulu',
+    name: 'BSc Computer Science with Statistics',
+    faculty: 'Science, Agriculture and Engineering',
+    minAps: 0,
+    thresholdDescription: 'Official UNIZULU pages conflict on the NSC points minimum (28 or 30) and Mathematics minimum (50% or 60%). No numeric APS floor or subject threshold is represented until the University confirms the applicable rule.',
+    programmeCode: 'SBSC23',
+    programmeSourceUrl: 'https://www.science.unizulu.ac.za/cs/computer-science-and-statistics-sbsc23/',
+    programmeSourceLabel: 'Current UNIZULU departmental programme page — intake year not stated',
+    supportingSources: UNIZULU_CS_SUPPORTING_SOURCES,
+    admissionReview: UNIZULU_CS_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [],
+    careers: ['Data analyst', 'Statistician', 'Software developer'],
+    note: 'The named programme page publishes 30 points, Mathematics Level 5 (60%), English Level 4 (50%), and Physical Sciences or Information Technology at Level 4. The parent department pages disagree: Apply Now says 30 points and Mathematics 50%, while Undergrad Programmes says 28 points and Mathematics 60%. The 2026 FSAE Handbook also lists 28 points and Mathematics 60% for several Computer Science combinations. No threshold is encoded pending institutional clarification.',
+  },
+)
+
 const SMU_SOURCE_YEAR = 2026
 const SMU_NON_ENGLISH_LANGUAGES = SUBJECTS
   .filter((subject) =>

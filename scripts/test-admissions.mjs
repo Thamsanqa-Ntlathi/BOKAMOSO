@@ -2643,8 +2643,8 @@ try {
   const unizuluIndexOnlyRoutes = unizuluProgrammeRoutes.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/download/New_Programmes.html',
   )
-  assert.equal(unizuluProgrammeRoutes.length, 19,
-    'Only nine detailed 2027 CAO Handbook routes and ten index-only 2027 CAO Education listings may be represented as current UNIZULU programme references')
+  assert.equal(unizuluProgrammeRoutes.length, 22,
+    'UNIZULU must expose nine detailed 2027 CAO Handbook routes, ten index-only 2027 CAO Education listings and three undated Computer Science programme-page leads')
   assert.equal(unizuluHandbookRoutes.length, 9,
     'The detailed 2027 Handbook records must be distinguishable from the index-only CAO listings')
   assert.ok(unizuluHandbookRoutes.every((course) =>
@@ -2660,6 +2660,39 @@ try {
     course.thresholdDescription?.includes('does not display the detailed minimum entry requirements') &&
     Boolean(course.admissionReview),
   ), 'Additional UNIZULU CAO routes must not infer undisplayed entry rules or points thresholds')
+
+  const unizuluCurrentCsLeads = unizuluProgrammeRoutes.filter((course) =>
+    course.programmeSourceLabel === 'Current UNIZULU departmental programme page — intake year not stated',
+  )
+  assert.equal(unizuluCurrentCsLeads.length, 3,
+    'The three named Computer Science routes must remain identifiable as undated leads')
+  assert.deepEqual(unizuluCurrentCsLeads.map((course) => course.programmeCode).sort(),
+    ['SBSC21', 'SBSC22', 'SBSC23'],
+    'Current Computer Science leads must retain their individual official programme codes')
+  assert.ok(unizuluCurrentCsLeads.every((course) =>
+    course.sourceYear === undefined &&
+    course.minAps === 0 &&
+    course.requirements.length === 0 &&
+    course.nscEndorsement === 'bachelor' &&
+    course.thresholdDescription?.includes('28 or 30') &&
+    course.thresholdDescription.includes('50% or 60%') &&
+    course.supportingSources?.length === 3 &&
+    Boolean(course.admissionReview),
+  ), 'Conflicting yearless pages must not produce an invented points floor or selected subject thresholds')
+  const unizuluCsMatches = matchesForUniversity(unizulu, profile([
+    ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
+    ['physical-sciences', 100], ['life-sciences', 100], ['it', 100],
+    ['accounting', 100], ['geography', 100], ['life-orientation', 100],
+  ]))
+  const unizuluCsLeadMatches = unizuluCsMatches.filter((match) =>
+    unizuluCurrentCsLeads.some((course) => course.id === match.course.id),
+  )
+  assert.equal(unizuluCsLeadMatches.length, 3,
+    'All three current Computer Science leads must appear in the results workflow')
+  assert.ok(unizuluCsLeadMatches.every((match) =>
+    match.status === 'review' && match.aps.total === 0 && match.aps.max === 0,
+  ), 'High marks must not turn yearless Computer Science leads into an APS or eligibility outcome while UNIZULU remains pending')
+
   const unizuluAps = computeAps(unizulu, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
     ['physical-sciences', 100], ['life-sciences', 100], ['accounting', 100],

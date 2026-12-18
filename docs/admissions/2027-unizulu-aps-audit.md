@@ -1,6 +1,6 @@
 # University of Zululand (UNIZULU) — APS verification audit
 
-**Reviewed:** 16 December 2026  
+**Reviewed:** 18 December 2026  
 **Decision:** pending — no common 2027 university-wide method is verified.
 
 ## Executive finding
@@ -49,7 +49,7 @@ The general 2026 brochure's NSC table shows 80–100%=7. Its worked example assi
 
 ## 2. Current Computer Science pages disagree
 
-Reviewed 15 December 2026; the pages do not consistently label their entry rules as a 2027 intake:
+Reviewed 18 December 2026; the pages do not consistently label their entry rules as a 2027 intake:
 
 | Official page | Published minimum | Mathematics | Other published core thresholds |
 |---|---:|---:|---|
@@ -60,6 +60,22 @@ Reviewed 15 December 2026; the pages do not consistently label their entry rules
 | Computer Science and Statistics (SBSC23) | 30 points | 60% | English 50%; Physical Sciences or IT 50% |
 
 The 2026 FSAE prospectus separately gives 28 points and Mathematics 60% for several Computer Science BSc combinations. This creates a published minimum-total discrepancy (28 versus 30); the top-level Apply Now page also gives a lower Mathematics threshold (50% versus 60%). The calculator must not choose between these without written clarification from UNIZULU.
+
+## Current Computer Science programme-page leads — 18 December 2026
+
+A fresh check of the three named programme pages confirms that they are useful current discovery sources, but none states an intake year. Bokamoso now stores these as **three undated, review-only programme leads**, distinct from the nine detailed CAO 2027 Handbook records and the ten CAO index-only Education listings.
+
+| Current programme-page lead | Programme code | Named page's published route details | Catalogue treatment |
+|---|---|---|---|
+| BSc Computer Science with Mathematics | SBSC21 | 30 points; Mathematics 60%; English 50%; Physical Sciences or Information Technology 50% | Undated; no numeric points floor or subject threshold encoded |
+| BSc Computer Science with Physics | SBSC22 | 30 points; Mathematics 60%; English 50%; Physical Sciences 50% | Undated; no numeric points floor or subject threshold encoded |
+| BSc Computer Science with Statistics | SBSC23 | 30 points; Mathematics 60%; English 50%; Physical Sciences or Information Technology 50% | Undated; no numeric points floor or subject threshold encoded |
+
+The named pages do not resolve the discrepancy with their own parent pages: the departmental **Apply Now** page says 30 points and Mathematics 50%, while the departmental **Undergrad Programmes** page says 28 points and Mathematics 60%. The 2026 FSAE Handbook also gives 28 points and Mathematics 60% for several Computer Science combinations. These pages do not state a common applicable 2027 intake, and the exact programme-specific threshold hierarchy is not published clearly enough to select one set of numbers.
+
+For that reason, each of the three records has a zero placeholder APS floor, an explicit descriptive warning, no encoded subject requirement, no source year, and an admission-review flag. The exact route page is stored as the primary source; the two conflicting parent department pages and the 2026 FSAE Handbook are retained as supporting sources. All three remain review-only and cannot produce an APS, points deficit or eligibility decision.
+
+The UNIZULU catalogue now contains **22 references**: nine detailed 2027 CAO Handbook routes, ten 2027 CAO index-only Education listings, and three undated Computer Science departmental-page leads. This is programme discovery, not confirmation that these three routes are open for the 2027 intake.
 
 ## 3. Product and data decision
 
