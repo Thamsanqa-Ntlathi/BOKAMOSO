@@ -300,3 +300,30 @@ Official source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/u
 ### Verification status
 
 These are code/data safeguards on the product delivery branch. The updated PR requires a passing exact-head test, lint, type-check and production build before the change is considered CI-validated. They are not yet merged into main or deployed.
+
+
+## Additional 2027 admissions and subject-data corrections — 18 December 2026
+
+### NWU BEng fields are individually discoverable
+
+The official 2027 NWU prospectus lists six BEng fields at Potchefstroom: Chemical Engineering, Electrical and Electronic Engineering, Computer and Electronic Engineering, Mechanical Engineering, Industrial Engineering, and Mechatronic Engineering. The published minimums are shared across the six: APS 34, final Grade 12 Mathematics 70%, Physical Sciences 70%, and Afrikaans or English at 60% (HL or FAL). The general NWU bachelor's admission rule also requires four recognised 20-credit subjects at 50% or higher, excluding Life Orientation.
+
+The catalogue now stores six distinct programme records, each with its own stable ID, career examples, Potchefstroom campus, identical verified thresholds, and the same official 2027 prospectus citation. This avoids presenting a generic “BEng” card when the learner is choosing a specific engineering field.
+
+Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (printed page 28).
+
+### Missing DBE-approved FET subjects added to the learner profile
+
+A review of the DBE's current CAPS FET subject directory and PAT subject list found that the initial selector omitted several approved school subjects. The canonical subject list now includes Agricultural Management Practices, Agricultural Technology, Dance Studies, Design, Equine Studies, and Hospitality Studies. These are accepted by the runtime profile validator and included in the shared NWU APS worked example (Dance Studies) so the example uses the same subject named in the official prospectus.
+
+Sources:
+- https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements%28CAPS%29/CAPSFET.aspx
+- https://www.education.gov.za/Curriculum/PracticalAssessmentTasks.aspx
+
+The selector still does not claim to enumerate every approved non-official language offering. That should be treated as a separate coverage check against the DBE's approved language list before the subject directory is described as exhaustive.
+
+### Admissions guidance no longer repeats generic dates or unsupported APS formulas
+
+The Guide's application response no longer quotes a general April–June opening window, June–September closing window, or R100–R300 application fee range. It directs learners to the current official institution/programme portal because dates and fees vary by intake, campus, qualification and selection programme. NSFAS and NBT responses now direct learners to check the current rules and exact programme requirements rather than assuming universal eligibility or NBT requirements.
+
+The Guide's APS explanation is now generated from the selected institutions' calculation readiness. It shows a numeric value only when the current formula is ready for the learner's intake; otherwise it shows the reason the score is paused. It no longer repeats the previous blanket claim that every UKZN/NWU calculation uses an eight-point scale or that all universities use one fixed six/seven-subject formula.
