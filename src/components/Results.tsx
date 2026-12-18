@@ -50,7 +50,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Meets minimum', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
