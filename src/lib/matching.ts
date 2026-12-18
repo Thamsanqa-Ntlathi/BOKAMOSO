@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { computeAps } from './aps'
-import { evaluateSubjectRequirement } from './subjectRequirements'
+import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from './subjectRequirements'
 import { hasVerifiedSourceForYear } from './profileValidation'
 
 /**
@@ -56,6 +56,14 @@ export function evaluateCourse(
     if (!evaluation.met) {
       missedSubjects += 1
       gaps.push(evaluation.gap ?? `${req.label}: required subject threshold not met`)
+    }
+  }
+
+  for (const req of course.subjectCountRequirements ?? []) {
+    const evaluation = evaluateSubjectCountRequirement(req, profile.subjects)
+    if (!evaluation.met) {
+      missedSubjects += 1
+      gaps.push(evaluation.gap ?? `${req.label}: subject count requirement not met`)
     }
   }
 
