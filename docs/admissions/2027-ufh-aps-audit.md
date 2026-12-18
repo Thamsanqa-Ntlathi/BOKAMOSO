@@ -1,6 +1,6 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-**Reviewed:** 16 December 2026  
+**Reviewed:** 18 December 2026  
 **Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
 **Decision:** keep the UFH score calculator disabled and all programme rows review-only.
 
@@ -88,7 +88,7 @@ These data are useful for discovery, but they do not make the overall APS formul
 ## Product decision and next verification requirement
 
 - Keep UFH.method as pending and its score maximum at zero.
-- Keep the 41 programme leads at review / not assessed.
+- Keep all 43 programme leads at review / not assessed.
 - Do not calculate totals, deficits or eligibility outcomes.
 - Treat the live 2027 statement of an NSC seven-point scale as the current scale description, but do not invent a subject-selection rule or assume that 2026 faculty-wide LO handling carries forward to 2027.
 - Do not adopt the 2026 0–8 University APS conversion as the 2027 rule.
