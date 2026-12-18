@@ -33,9 +33,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Audit production dependencies for high/critical advisories
-        run: npm audit --omit=dev --audit-level=high
-
       - name: Run profile validation regression tests
         run: npm test
 
@@ -51,3 +48,11 @@ jobs:
           PREVIEW_PID=$!
           trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
           npm run smoke:web
+
+      - name: Explain affected production dependency paths
+        run: |
+          npm explain lodash || true
+          npm explain zod || true
+
+      - name: Audit production dependencies for high/critical advisories
+        run: npm audit --omit=dev --audit-level=high
