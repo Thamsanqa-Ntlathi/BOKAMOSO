@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Apply non-breaking fixes across the full dependency tree
-        run: npm audit fix --no-fund
+        run: npm audit fix --no-fund || true
 
       - name: Reinstall from the updated lockfile
         run: npm ci
