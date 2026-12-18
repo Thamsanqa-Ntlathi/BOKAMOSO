@@ -115,12 +115,25 @@ test('UP 2027 uses six marked non-LO subjects without reserving English or Maths
   assert.equal(result.status, 'ready')
 })
 
-test('Wits and UWC require seven subjects, English and Mathematics', () => {
+test('Wits requires seven entered subjects but stays blocked until programme-specific slots are supported', () => {
   const wits = verified('wits')
-  assert.equal(getApsReadiness(wits, profile(sevenSubjects)).status, 'ready')
+  assert.equal(getApsReadiness(wits, profile(sevenSubjects)).status, 'review-required')
   assert.equal(getApsReadiness(wits, profile(sevenSubjects.slice(0, 6))).status, 'incomplete')
-  assert.equal(getApsReadiness(verified('uwc'), profile(sevenSubjects)).status, 'ready')
   assert.equal(getApsReadiness(wits, profile([...sevenSubjects, { subject: 'accounting', mark: 70 }])).status, 'review-required')
+})
+
+test('UWC requires English, an additional language, Maths or Maths Literacy, LO and three other subjects', () => {
+  const uwcSubjects = [
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'sepedi-hl', mark: 75 },
+    { subject: 'maths-lit', mark: 70 },
+    { subject: 'physical-sciences', mark: 65 },
+    { subject: 'life-sciences', mark: 60 },
+    { subject: 'geography', mark: 55 },
+    { subject: 'life-orientation', mark: 80 },
+  ]
+  assert.equal(getApsReadiness(verified('uwc'), profile(uwcSubjects)).status, 'ready')
+  assert.equal(getApsReadiness(verified('uwc'), profile(sevenSubjects)).status, 'incomplete')
 })
 
 test('UP APS selects the six highest eligible subjects regardless of input order', () => {
