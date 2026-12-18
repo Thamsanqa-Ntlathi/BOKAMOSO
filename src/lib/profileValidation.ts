@@ -114,6 +114,8 @@ export function getApsReadiness(uni: University, profile: unknown): {
       requiredCount = 7
       eligibleCount = marked.length
       break
+    case 'up':
+      break
     case 'standard7':
     case 'standard8':
       break
