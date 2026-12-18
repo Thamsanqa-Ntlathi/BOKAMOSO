@@ -413,8 +413,11 @@ try {
   const spuCourses = COURSES.filter((course) => course.uni === 'spu')
   assert.equal(spu.method, 'pending', 'SPU must remain pending until its full scoring method is verified')
   assert.equal(spu.max, 0, 'SPU must not advertise a provisional APS maximum')
-  assert.ok(spu.methodNote.includes('third-party host') && spu.methodNote.includes('2026'),
-    'SPU note must distinguish the unverified third-party 2027 prospectus copy from official 2026 evidence')
+  assert.ok(spu.methodNote.includes('third-party host') && spu.methodNote.includes('2026') &&
+    spu.methodNote.includes('one combined') &&
+    spu.methodNote.includes('counted-subject set') &&
+    spu.methodNote.includes('31 October 2026 has passed'),
+    'SPU note must distinguish the unverified third-party 2027 prospectus, ambiguous combined bonus column, missing subject-selection rule and passed application date')
   assert.deepEqual(
     spuCourses.map((course) => course.id).sort(),
     [
@@ -436,6 +439,24 @@ try {
     course.admissionReview?.includes('Historical 2026 prospectus evidence only') &&
     course.admissionReview?.includes('no learner APS'),
   ), 'Every SPU row must preserve the 2026 source, direct official PDF page, published threshold and historical-only warning')
+  const spuCurrentPageSources = {
+    'spu-bcom-accounting-2026': 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    'spu-bcom-economics-2026': 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    'spu-bed-foundation-phase-2026': 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
+    'spu-bed-intermediate-edu723-2026': 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
+    'spu-bed-intermediate-edu724-2026': 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
+    'spu-diploma-ict-applications-development-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    'spu-diploma-agriculture-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+  }
+  for (const [id, url] of Object.entries(spuCurrentPageSources)) {
+    const course = spuCourses.find((item) => item.id === id)
+    assert.ok(course?.supportingSources?.some((source) =>
+      source.url === url && source.label.includes('intake year not stated'),
+    ), `SPU historical route ${id} must retain the current faculty page as a clearly undated cross-check`)
+  }
+  assert.ok(spuCourses.every((course) => course.sourceYear === 2026),
+    'Adding current faculty cross-checks must not retag the eight primary 2026 source records as 2027')
+
   assert.deepEqual(
     Object.fromEntries(spuCourses.map((course) => [course.id, course.minAps])),
     {
