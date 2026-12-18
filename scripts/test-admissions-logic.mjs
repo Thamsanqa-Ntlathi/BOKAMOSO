@@ -472,7 +472,7 @@ const ambiguousEightSubjectSet = matricPassType(profile({
 }))
 same(ambiguousEightSubjectSet.type, 'Confirm NSC subject set', 'Eight NSC results do not trigger an assumed first-seven certificate-pass calculation')
 same(ambiguousEightSubjectSet.qualifies, false, 'An ambiguous eight-subject NSC profile cannot be represented as a confirmed endorsement')
-check(ambiguousEightSubjectSet.detail.includes('will not choose the first seven in entry order'), 'The NSC certificate helper explains why an over-seven profile needs confirmation')
+check(ambiguousEightSubjectSet.detail.includes('Select the seven subjects that form your certified NSC package'), 'The NSC certificate helper explains that the learner must select the certified seven')
 
 const confirmedEightSubjectSet = matricPassType(profile({
   'sepedi-hl': 60,
