@@ -104,3 +104,19 @@ The current website stores a learner profile in browser localStorage. That can s
 - **Verified by code inspection:** the behaviors and schema gaps described above.
 - **Verified by CI on the product branch:** root dependency install, root ESLint, TypeScript check, and Vite production build passed in the first successful run after the lint fixes.
 - **Not yet verified:** browser end-to-end behavior, mobile browser behavior, real APS correctness against current official prospectuses, production deployment, native Android build, native iOS build, physical-device tests, authentication, and secure cloud profile sync.
+
+
+## P0 follow-up implementation on `product/website-first-delivery` — 18 December 2026
+
+The following safeguards have now been added on this branch. They are not yet on `main` and are not a production deployment.
+
+- Added runtime profile validation for known CAPS subject keys, duplicate subjects, finite numeric marks, and the inclusive 0–100 range. Values are rejected rather than silently clamped.
+- Repeated validation at the APS calculation boundary. Invalid and incomplete profiles return explicit non-decision states and no usable APS score.
+- Added distinct `invalid`, `incomplete`, `unverified`, and `review-required` states to the APS and course-match models.
+- Required a dated official-source record on both the institution APS method and each programme record before a course can be presented as `qualify` or `close`. Existing records have no such provenance yet, so they remain review-required by default. This deliberately blocks current catalogue data from being represented as confirmed admission advice.
+- Updated the marks form to preserve out-of-range values for correction instead of silently changing them, and added a visible validation message.
+- Made localStorage restoration defensive: malformed stored rows are retained as invalid/correctable entries rather than being trusted as valid typed data.
+- Added the six missing South African official languages (isiNdebele, Sepedi, Setswana, siSwati, Tshivenda, and Xitsonga) at Home and First Additional levels. The DBE's FET approved-subject list enumerates all 11 official languages at those levels (NCS Regulations, Annexure D, Table A1).
+- Added Node regression tests and connected them to the root web quality workflow.
+
+**Remaining P0 work:** validate the localStorage behavior in a browser, test unavailable/disabled storage, add source-freshness checks against an explicitly selected intake year, attach official source/year records to every supported institution formula and programme, and complete browser end-to-end acceptance tests. Do not treat a green build as proof that admissions data is accurate.
