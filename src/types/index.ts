@@ -8,6 +8,8 @@ export interface SubjectMark {
 export interface LearnerProfile {
   name: string
   grade: '11' | '12' | 'matriculated'
+  /** Intended university/college intake year used to check source freshness. */
+  admissionYear: string
   province: string
   interests: string[]
   subjects: SubjectMark[]
