@@ -6,6 +6,7 @@ import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 import { matricPassType } from '../src/lib/nscPass.ts'
 import { UNIVERSITY_MAP } from '../src/data/universities.ts'
 import { evaluateSubjectRequirement } from '../src/lib/subjectRequirements.ts'
+import { COURSES } from '../src/data/courses.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -367,4 +368,38 @@ test('conditional subject thresholds depend on whether the learner took Accounti
   assert.equal(evaluateSubjectRequirement(requirement, [
     { subject: 'maths', mark: 65 },
   ]).met, true)
+})
+
+test('NWU 2027 BEng catalogue entry matches the official APS and subject thresholds', () => {
+  const course = COURSES.find((item) => item.id === 'nwu-beng')
+  assert.ok(course)
+  assert.equal(course.minAps, 34)
+  assert.deepEqual(course.campuses, ['Potchefstroom'])
+  assert.equal(course.verificationStatus, 'verified')
+  assert.equal(course.verificationYear, '2027')
+  assert.equal(course.verificationSource, 'https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf')
+  assert.equal(course.requirements.find((item) => item.label === 'Mathematics')?.min, 70)
+  assert.equal(course.requirements.find((item) => item.label === 'Physical Sciences')?.min, 70)
+  assert.equal(course.requirements.find((item) => item.label === 'Afrikaans or English')?.min, 60)
+})
+
+test('NWU 2027 LLB catalogue entry includes both languages and the Mathematics/Maths Literacy alternatives', () => {
+  const course = COURSES.find((item) => item.id === 'nwu-llb')
+  assert.ok(course)
+  assert.equal(course.minAps, 34)
+  assert.equal(course.requirements.find((item) => item.label === 'Home Language')?.min, 60)
+  assert.equal(course.requirements.find((item) => item.label === 'First Additional Language')?.min, 60)
+  const maths = course.requirements.find((item) => item.label === 'Mathematics or Mathematical Literacy')
+  assert.equal(maths?.min, 40)
+  assert.deepEqual(maths?.alternatives, [{ anyOf: ['maths-lit'], min: 60 }])
+})
+
+test('NWU records with campus-sensitive or mixed programme rules stay review-required', () => {
+  for (const id of ['nwu-bcom-ca', 'nwu-bcom', 'nwu-bed', 'nwu-ba']) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course, `missing catalogue record ${id}`)
+    assert.equal(course.verificationStatus, 'review-required')
+    assert.equal(course.verificationYear, '2027')
+    assert.equal(course.verificationSource, 'https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf')
+  }
 })
