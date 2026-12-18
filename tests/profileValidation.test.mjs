@@ -374,17 +374,30 @@ test('conditional subject thresholds depend on whether the learner took Accounti
   ]).met, true)
 })
 
-test('NWU 2027 BEng catalogue entry matches the official APS and subject thresholds', () => {
-  const course = COURSES.find((item) => item.id === 'nwu-beng')
-  assert.ok(course)
-  assert.equal(course.minAps, 34)
-  assert.deepEqual(course.campuses, ['Potchefstroom'])
-  assert.equal(course.verificationStatus, 'verified')
-  assert.equal(course.verificationYear, '2027')
-  assert.equal(course.verificationSource, 'https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf')
-  assert.equal(course.requirements.find((item) => item.label === 'Mathematics')?.min, 70)
-  assert.equal(course.requirements.find((item) => item.label === 'Physical Sciences')?.min, 70)
-  assert.equal(course.requirements.find((item) => item.label === 'Afrikaans or English')?.min, 60)
+test('NWU 2027 BEng lists each engineering field with the official shared thresholds', () => {
+  const fields = [
+    ['nwu-beng-chemical', 'Chemical Engineering'],
+    ['nwu-beng-electrical-electronic', 'Electrical and Electronic Engineering'],
+    ['nwu-beng-computer-electronic', 'Computer and Electronic Engineering'],
+    ['nwu-beng-mechanical', 'Mechanical Engineering'],
+    ['nwu-beng-industrial', 'Industrial Engineering'],
+    ['nwu-beng-mechatronic', 'Mechatronic Engineering'],
+  ]
+  for (const [id, field] of fields) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(course, `missing NWU BEng field: ${field}`)
+    assert.equal(course.name, `BEng — ${field}`)
+    assert.equal(course.minAps, 34)
+    assert.deepEqual(course.campuses, ['Potchefstroom'])
+    assert.equal(course.verificationStatus, 'verified')
+    assert.equal(course.verificationYear, '2027')
+    assert.equal(course.verificationSource, 'https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf')
+    assert.equal(course.requirements.find((item) => item.label === 'Mathematics')?.min, 70)
+    assert.equal(course.requirements.find((item) => item.label === 'Physical Sciences')?.min, 70)
+    assert.equal(course.requirements.find((item) => item.label === 'Afrikaans or English')?.min, 60)
+    assert.equal(course.subjectCountRequirements[0].count, 4)
+    assert.equal(course.subjectCountRequirements[0].minMark, 50)
+  }
 })
 
 test('NWU 2027 LLB catalogue entry includes both languages and the Mathematics/Maths Literacy alternatives', () => {
@@ -499,7 +512,7 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
 })
 
 test('every source-backed NWU bachelor programme has the general four-at-50 admission gate', () => {
-  for (const id of ['nwu-beng', 'nwu-llb', 'nwu-bcom-acc', 'nwu-bcom-ca', 'nwu-bsc-cs-maths-mahikeng', 'nwu-bsc-cs-maths-vanderbijlpark', 'nwu-bsc-cs-maths-potchefstroom', 'nwu-bed', 'nwu-ba']) {
+  for (const id of ['nwu-beng-mechanical', 'nwu-llb', 'nwu-bcom-acc', 'nwu-bcom-ca', 'nwu-bsc-cs-maths-mahikeng', 'nwu-bsc-cs-maths-vanderbijlpark', 'nwu-bsc-cs-maths-potchefstroom', 'nwu-bed', 'nwu-ba']) {
     const course = COURSES.find((item) => item.id === id)
     assert.ok(course, `missing course ${id}`)
     assert.deepEqual(course.subjectCountRequirements, [{
@@ -516,7 +529,7 @@ test('complete course catalogue has unique ids, valid thresholds and secure prov
 })
 
 test('course catalogue validator catches duplicate ids, invalid marks and insecure verified sources', () => {
-  const base = COURSES.find((item) => item.id === 'nwu-beng')
+  const base = COURSES.find((item) => item.id === 'nwu-beng-mechanical')
   assert.ok(base)
   const broken = [
     { ...base, id: 'duplicate-id', minAps: -1, verificationSource: 'http://example.com/rules' },
