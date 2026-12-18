@@ -10,6 +10,7 @@ import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../
 import { validateCourseCatalogue } from '../src/lib/catalogueValidation.ts'
 import { restoreLearnerProfile, saveLearnerProfile } from '../src/lib/profileStorage.ts'
 import { COURSES } from '../src/data/courses.ts'
+import { evaluateCourse } from '../src/lib/matching.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -430,10 +431,61 @@ test('NWU bachelor admission counts four 50% subjects separately from APS and ex
     row.subject === 'life-sciences' ? { ...row, mark: 50 } : row,
   )
   assert.equal(evaluateSubjectCountRequirement(requirement, fourAt50).met, true)
+
+  const duplicated = evaluateSubjectCountRequirement(requirement, [
+    { subject: 'maths', mark: 100 },
+    { subject: 'maths', mark: 100 },
+    { subject: 'physical-sciences', mark: 100 },
+    { subject: 'life-sciences', mark: 100 },
+    { subject: 'geography', mark: 100 },
+  ])
+  assert.equal(duplicated.met, false)
+  assert.match(duplicated.gap, /duplicate subject entries/)
+})
+
+test('NWU BSc Computer Science and Mathematics is split by campus language requirements', () => {
+  const mahikeng = COURSES.find((item) => item.id === 'nwu-bsc-cs-maths-mahikeng')
+  const vanderbijlpark = COURSES.find((item) => item.id === 'nwu-bsc-cs-maths-vanderbijlpark')
+  const potchefstroom = COURSES.find((item) => item.id === 'nwu-bsc-cs-maths-potchefstroom')
+  assert.ok(mahikeng && vanderbijlpark && potchefstroom)
+  assert.deepEqual(mahikeng.campuses, ['Mahikeng'])
+  assert.deepEqual(vanderbijlpark.campuses, ['Vanderbijlpark'])
+  assert.deepEqual(potchefstroom.campuses, ['Potchefstroom'])
+  assert.equal(mahikeng.verificationStatus, 'verified')
+  assert.equal(vanderbijlpark.verificationStatus, 'verified')
+  assert.equal(potchefstroom.verificationStatus, 'review-required')
+  assert.equal(mahikeng.requirements.find((item) => item.label === 'English (language of instruction)')?.min, 50)
+  assert.equal(vanderbijlpark.requirements.find((item) => item.label === 'English (language of instruction)')?.min, 50)
+  assert.equal(potchefstroom.requirements.find((item) => item.label === 'Afrikaans (language of instruction)')?.min, 50)
+
+  const marks = profile([
+    { subject: 'english-hl', mark: 50 },
+    { subject: 'maths', mark: 60 },
+    { subject: 'physical-sciences', mark: 50 },
+    { subject: 'sepedi-hl', mark: 60 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'history', mark: 60 },
+    { subject: 'life-orientation', mark: 100 },
+  ])
+  assert.equal(evaluateCourse(mahikeng, UNIVERSITY_MAP.nwu, marks).status, 'qualify')
+  assert.equal(evaluateCourse(vanderbijlpark, UNIVERSITY_MAP.nwu, marks).status, 'qualify')
+
+  const potchefstroomProfile = profile([
+    { subject: 'english-fal', mark: 40 },
+    { subject: 'afrikaans-hl', mark: 60 },
+    { subject: 'maths', mark: 60 },
+    { subject: 'physical-sciences', mark: 50 },
+    { subject: 'sepedi-hl', mark: 60 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'life-orientation', mark: 100 },
+  ])
+  const potchefstroomMatch = evaluateCourse(potchefstroom, UNIVERSITY_MAP.nwu, potchefstroomProfile)
+  assert.equal(potchefstroomMatch.status, 'review-required')
+  assert.match(potchefstroomMatch.gaps.join(' '), /under review/)
 })
 
 test('every source-backed NWU bachelor programme has the general four-at-50 admission gate', () => {
-  for (const id of ['nwu-beng', 'nwu-llb', 'nwu-bcom-acc', 'nwu-bcom-ca', 'nwu-bsc', 'nwu-bed', 'nwu-ba']) {
+  for (const id of ['nwu-beng', 'nwu-llb', 'nwu-bcom-acc', 'nwu-bcom-ca', 'nwu-bsc-cs-maths-mahikeng', 'nwu-bsc-cs-maths-vanderbijlpark', 'nwu-bsc-cs-maths-potchefstroom', 'nwu-bed', 'nwu-ba']) {
     const course = COURSES.find((item) => item.id === id)
     assert.ok(course, `missing course ${id}`)
     assert.deepEqual(course.subjectCountRequirements, [{
@@ -460,6 +512,15 @@ test('course catalogue validator catches duplicate ids, invalid marks and insecu
   assert.ok(issues.some((issue) => /duplicated/.test(issue.message)))
   assert.ok(issues.some((issue) => /non-negative/.test(issue.message)))
   assert.ok(issues.some((issue) => /HTTPS official source/.test(issue.message)))
+
+  const missingInstitutionEvidence = UNIVERSITIES.map((uni) =>
+    uni.id === 'nwu'
+      ? { ...uni, verificationYear: undefined, verificationSource: undefined }
+      : uni,
+  )
+  const parentIssues = validateCourseCatalogue([base], missingInstitutionEvidence)
+  assert.ok(parentIssues.some((issue) => /institution APS method to have a four-digit verification year/.test(issue.message)))
+  assert.ok(parentIssues.some((issue) => /institution APS method to have an HTTPS official source/.test(issue.message)))
 })
 
 test('UJ remains unverified because its live calculator does not publish the points conversion', () => {
