@@ -71,7 +71,7 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       res.total = res.counted.reduce((sum, subject) => sum + subject.points, 0);
       res.calculated = true
       res.notes.push('The general APS is separate from each qualification’s required subjects and minimum marks. Check the exact qualification rules before applying.');
-      res.notes.push('This is the academic APS only. UNISA’s 2027 selection process also considers an individual points score and available spaces, so meeting a minimum does not guarantee an offer.');
+      res.notes.push('This is the academic APS only. UNISA also applies qualification-specific admission requirements and a minimum points score; offers depend on available spaces, so meeting a minimum does not guarantee an offer.');
       return res;
     }
     case 'uct': {
