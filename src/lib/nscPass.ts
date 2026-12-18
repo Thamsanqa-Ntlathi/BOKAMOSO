@@ -49,12 +49,12 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
       sourceUrl: NSC_SOURCE_URL,
     }
   }
-  if (homeLanguages.length !== 1) {
+  if (homeLanguages.length === 0) {
     return {
       type: 'Review required',
       aps: 0,
       qualifies: false,
-      detail: 'Identify exactly one official-language subject taken at Home Language level before checking the NSC certificate pattern.',
+      detail: 'Identify at least one official-language subject taken at Home Language level before checking the NSC certificate pattern. Learners may offer more than one Home Language.',
       sourceUrl: NSC_SOURCE_URL,
     }
   }
@@ -64,12 +64,16 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
     .slice(0, 6)
     .reduce((sum, mark) => sum + band7(mark.mark), 0)
 
-  const homeLanguage = homeLanguages[0]
-  const otherSubjects = enteredMarks.filter((mark) => mark !== homeLanguage)
-  const homeLanguageOk = homeLanguage.mark >= 40
+  // The NSC rules require at least one official-language Home Language at 40%.
+  // A learner may offer more than one Home Language, so test every eligible HL
+  // rather than assuming the first language row is the one that meets the rule.
+  const qualifyingHomeLanguage = homeLanguages.find((mark) => mark.mark >= 40)
+  const otherSubjects = qualifyingHomeLanguage
+    ? enteredMarks.filter((mark) => mark !== qualifyingHomeLanguage)
+    : []
   const otherAt40 = otherSubjects.filter((mark) => mark.mark >= 40).length
   const allAtLeast30 = enteredMarks.filter((mark) => mark.mark >= 30).length
-  const threeAt40IncludingHomeLanguage = homeLanguageOk && otherAt40 >= 2
+  const threeAt40IncludingHomeLanguage = Boolean(qualifyingHomeLanguage) && otherAt40 >= 2
   const atLeastSixSubjectsPassed = allAtLeast30 >= 6
 
   if (!threeAt40IncludingHomeLanguage || !atLeastSixSubjectsPassed) {
