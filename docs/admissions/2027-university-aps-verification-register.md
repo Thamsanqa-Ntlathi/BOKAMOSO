@@ -89,9 +89,9 @@ Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027
 
 A code-level count of `src/data/universities.ts` finds 26 institutions: 8 currently have a configured AP/APS method and 18 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 8 configured institutions has been completely verified.
 
-This register contains an initial evidence review for 13 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence, CPUT's three qualification-specific APS methods and CUT's current points table with an unconfirmed 2027 subject basket. The other 5 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
+This register contains an initial evidence review for 15 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence, CPUT's three qualification-specific APS methods, CUT's current points table with an unconfirmed 2027 subject basket, UMP's BEd-specific subject basket and SMU's separate school-level admission scores. The other 3 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
 
-## Thirteen pending institutions with evidence notes
+## Fifteen pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
@@ -198,6 +198,15 @@ Official sources:
 - CUT Admission Points (current AP scale, LO maximum and programme selection caveats): https://www.cut.ac.za/admission-points-ap
 - CUT Calendar 2026, section 8.1 (best six plus LO): https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf#page=137
 - CUT 2027 application cycle: https://www.cut.ac.za/application-process
+
+## University of Mpumalanga (UMP)
+
+**Status: pending — the BEd Foundation Phase method is confirmed, but it is programme-specific.** UMP's official BEd Foundation Phase Teaching page requires seven prescribed subject components. It says Life Orientation's achievement rating is divided by two, and where more than three electives appear on the NSC, the four compulsory components and three best electives are used. The required categories include the language of teaching and learning, another recognised language, Mathematics or Mathematical Literacy, Life Orientation, and three further subjects. The page gives the standard NSC 1–7 achievement conversion and indicates a minimum APS of 26 with Mathematics or 27 with Mathematical Literacy.
+
+This is sufficient evidence for that particular BEd programme, not for a single university-wide UMP calculator. Bokamoso keeps UMP pending until programme-specific subject baskets and requirements are mapped across the other qualifications.
+
+Official source:
+- UMP Bachelor of Education in Foundation Phase Teaching, “Admission Requirements”: https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Early-Childhood-Education/Bachelor-of-Education-in-Foundation-Phase-Teaching.aspx
 
 ## Decision rule
 
