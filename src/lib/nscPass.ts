@@ -6,7 +6,11 @@ export interface NscPassEstimate {
   aps: number
   qualifies: boolean
   detail: string
+  /** Official DBE explanation of the national NSC certification threshold. */
+  sourceUrl: string
 }
+
+const NSC_SOURCE_URL = 'https://www.education.gov.za/Curriculum/NationalSeniorCertificate%28NSC%29Examinations/FAQsonExams.aspx'
 
 const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
@@ -28,6 +32,7 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
       aps: 0,
       qualifies: false,
       detail: validation.errors.join(' '),
+    sourceUrl: NSC_SOURCE_URL,
     }
   }
 
@@ -41,6 +46,7 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
       aps: 0,
       qualifies: false,
       detail: 'Enter all 7 NSC subject results. The national certificate pattern is based on the approved seven-subject package; this estimate cannot infer missing subjects.',
+    sourceUrl: NSC_SOURCE_URL,
     }
   }
   if (homeLanguages.length !== 1) {
@@ -49,6 +55,7 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
       aps: 0,
       qualifies: false,
       detail: 'Identify exactly one official-language subject taken at Home Language level before checking the NSC certificate pattern.',
+    sourceUrl: NSC_SOURCE_URL,
     }
   }
 
@@ -71,6 +78,7 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
       aps: aps6,
       qualifies: false,
       detail: 'The marks entered do not currently show 40% in the Home Language and two other subjects, with at least six of the seven subjects at 30% or higher. This is an estimate only; confirm the current DBE rules, any applicable condonation or concession, and the final result with your school.',
+    sourceUrl: NSC_SOURCE_URL,
     }
   }
 
@@ -80,6 +88,7 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
       aps: aps6,
       qualifies: false,
       detail: 'The mark pattern is close to the NSC certificate requirement, but one subject is below 30%. The DBE rule requires the SBA component to be submitted for a failed subject. BOKAMOSO cannot verify SBA evidence, condonation or concessions, so it will not confirm a pass from marks alone.',
+    sourceUrl: NSC_SOURCE_URL,
     }
   }
 
@@ -88,5 +97,6 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
     aps: aps6,
     qualifies: true,
     detail: 'Estimated NSC certificate pattern met: at least 40% in the Home Language and two other subjects, and at least 30% in three other subjects. This does not establish Higher Certificate, Diploma or Bachelor admission. Those categories have additional subject and institution language-of-learning requirements. The final NSC certificate is issued after official assessment and SBA checks.',
+  sourceUrl: NSC_SOURCE_URL,
   }
 }
