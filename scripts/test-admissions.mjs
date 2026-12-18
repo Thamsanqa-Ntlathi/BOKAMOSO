@@ -411,6 +411,8 @@ try {
   // current formula, and the pending-method guard must keep every route unscored.
   const spu = UNIVERSITY_MAP.spu
   const spuCourses = COURSES.filter((course) => course.uni === 'spu')
+  const spuHistoricalCourses = spuCourses.filter((course) => course.sourceYear === 2026)
+  const spuCurrentPageLeads = spuCourses.filter((course) => course.sourceYear === undefined)
   assert.equal(spu.method, 'pending', 'SPU must remain pending until its full scoring method is verified')
   assert.equal(spu.max, 0, 'SPU must not advertise a provisional APS maximum')
   assert.ok(spu.methodNote.includes('third-party host') && spu.methodNote.includes('2026') &&
@@ -431,10 +433,12 @@ try {
       'spu-diploma-ict-applications-development-2026',
       'spu-bachelor-of-science-data-science-2026',
       'spu-bachelor-of-environmental-science-2026',
+      'spu-bcom-tourism-management-current-page',
+      'spu-bachelor-of-public-administration-current-page',
     ].sort(),
-    'SPU catalogue should contain only the ten deliberately transcribed 2026 routes',
+    'SPU catalogue should contain ten historical routes and two separate undated current-page leads',
   )
-  assert.ok(spuCourses.every((course) =>
+  assert.ok(spuHistoricalCourses.length === 10 && spuHistoricalCourses.every((course) =>
     course.sourceYear === 2026 &&
     course.minAps > 0 &&
     course.programmeSourceUrl?.startsWith('https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=') &&
@@ -451,6 +455,8 @@ try {
     'spu-diploma-agriculture-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
     'spu-bachelor-of-science-data-science-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
     'spu-bachelor-of-environmental-science-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    'spu-bcom-tourism-management-current-page': 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    'spu-bachelor-of-public-administration-current-page': 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
   }
   for (const [id, url] of Object.entries(spuCurrentPageSources)) {
     const course = spuCourses.find((item) => item.id === id)
@@ -458,8 +464,32 @@ try {
       source.url === url && source.label.includes('intake year not stated'),
     ), `SPU historical route ${id} must retain the current faculty page as a clearly undated cross-check`)
   }
-  assert.ok(spuCourses.every((course) => course.sourceYear === 2026),
-    'Adding current faculty cross-checks must not retag the ten primary 2026 source records as 2027')
+  assert.ok(spuHistoricalCourses.every((course) => course.sourceYear === 2026) &&
+    spuCurrentPageLeads.length === 2 &&
+    spuCurrentPageLeads.every((course) => course.sourceYear === undefined),
+    'Historical SPU records must retain sourceYear 2026 while undated current leads must remain yearless')
+
+  assert.equal(spuCurrentPageLeads.length, 2,
+    'SPU must keep exactly two undated EMS programme research leads separate from historical 2026 records')
+  const spuTourism = spuCurrentPageLeads.find((course) => course.id === 'spu-bcom-tourism-management-current-page')
+  assert.ok(spuTourism?.minAps === 30 && spuTourism.nscEndorsement === 'bachelor' &&
+    spuTourism.programmeSourceLabel?.includes('intake year not stated') &&
+    spuTourism.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.minimumBySubject?.maths === 40) &&
+    spuTourism.requirements.some((requirement) => requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 60) &&
+    spuTourism.requirements.some((requirement) => requirement.anyOf.includes('english-hl') && requirement.min === 50) &&
+    spuTourism.note.includes('English HL/FAL Level 4'),
+    'SPU Tourism must retain the current-page English Level 4 and Maths 3 / Maths Literacy 5 conditions without claiming a 2027 intake')
+  const spuPublicAdmin = spuCurrentPageLeads.find((course) => course.id === 'spu-bachelor-of-public-administration-current-page')
+  assert.ok(spuPublicAdmin?.minAps === 30 && spuPublicAdmin.nscEndorsement === 'bachelor' &&
+    spuPublicAdmin.programmeSourceLabel?.includes('intake year not stated') &&
+    spuPublicAdmin.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.minimumBySubject?.maths === 40) &&
+    spuPublicAdmin.requirements.some((requirement) => requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 50),
+    'SPU Public Administration must retain the current-page Maths 3 / Maths Literacy 4 requirements as an undated lead')
+  assert.ok(spuCurrentPageLeads.every((course) =>
+    course.admissionReview?.includes('does not identify an intake year') &&
+    course.admissionReview?.includes('no learner APS') &&
+    course.programmeSourceUrl === 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+  ), 'Undated SPU EMS leads must visibly disclose year uncertainty and remain unscored')
 
   assert.deepEqual(
     Object.fromEntries(spuCourses.map((course) => [course.id, course.minAps])),
@@ -474,6 +504,8 @@ try {
       'spu-diploma-agriculture-2026': 25,
       'spu-bachelor-of-science-data-science-2026': 30,
       'spu-bachelor-of-environmental-science-2026': 30,
+      'spu-bcom-tourism-management-current-page': 30,
+      'spu-bachelor-of-public-administration-current-page': 30,
     },
     'SPU historic minimums must match the 2026 prospectus routes',
   )
@@ -505,7 +537,7 @@ try {
   assert.deepEqual(spuIctMathsRoute?.minimumBySubject, { maths: 40, 'maths-lit': 60 },
     'SPU ICT diploma must preserve Mathematics Level 3 vs Mathematical Literacy Level 5')
   const spuMatches = matchesForUniversity(spu, highMarksPendingProfile)
-  assert.equal(spuMatches.length, 10, 'All ten historical SPU routes must appear in learner results')
+  assert.equal(spuMatches.length, 12, 'All ten historical and two undated SPU programme references must appear in learner results')
   assert.ok(spuMatches.every((match) =>
     match.status === 'review' &&
     match.aps.total === 0 &&
