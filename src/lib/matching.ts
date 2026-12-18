@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
-import { coursesFor } from '@/data/courses'
-import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { coursesFor } from '../data/courses.ts'
+import { subjectLabel } from '../data/subjects.ts'
+import { bestIn, computeAps } from './aps.ts'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -20,7 +20,8 @@ export function evaluateCourse(
   // A missing subject basket is not an APS score; never describe it as zero points.
   const apsShort = result.calculated ? Math.max(0, Math.ceil(course.minAps - result.total)) : 0
   if (result.calculated && apsShort > 0) {
-    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+    const scoreName = uni.method === 'maties' ? 'NSC average' : 'APS'
+    gaps.push(`${uni.short} ${scoreName} ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   } else if (!result.calculated) {
     const scoreName = uni.method === 'maties' ? 'NSC average' : 'APS'
     gaps.push(`${uni.short} ${scoreName} not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
