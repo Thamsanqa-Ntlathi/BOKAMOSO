@@ -198,6 +198,10 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     className="min-w-0 flex-1 cursor-pointer rounded-lg border bg-white px-3 py-2.5 text-sm outline-none sm:text-base"
                     style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
                   >
+                    <option value="">Choose a subject…</option>
+                    {!SUBJECTS.some((s) => s.key === row.subject) && row.subject !== '' && (
+                      <option value={row.subject}>{row.subject} (not recognized)</option>
+                    )}
                     {SUBJECTS.filter(
                       (s) => s.key === row.subject || !profile.subjects.some((r, j) => j !== i && r.subject === s.key),
                     ).map((s) => (
@@ -212,7 +216,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                       min={0}
                       max={100}
                       aria-label={`${subjectLabel(row.subject)} mark`}
-                      value={typeof row.mark === 'number' ? row.mark : 0}
+                      value={typeof row.mark === 'number' && Number.isFinite(row.mark) ? Math.min(100, Math.max(0, row.mark)) : 0}
                       onChange={(e) => setSubject(i, { mark: Number(e.target.value) })}
                       className="w-32 accent-[#47A0A0] sm:w-40"
                     />
@@ -222,7 +226,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         min={0}
                         max={100}
                         aria-label={`${subjectLabel(row.subject)} mark in percent`}
-                        value={row.mark === '' ? '' : row.mark}
+                        value={row.mark === '' || (typeof row.mark === 'number' && !Number.isFinite(row.mark)) ? '' : row.mark}
                         placeholder="—"
                         onChange={(e) => {
                           const v = e.target.value
