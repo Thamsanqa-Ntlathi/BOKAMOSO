@@ -8,14 +8,17 @@ export interface NscPassEstimate {
   detail: string
 }
 
-const isLifeOrientation = (subject: string) => subject === 'life-orientation'
 const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
 /**
- * Estimate the national NSC certificate subject pattern only.
- * Higher-education access also depends on each institution's language-of-learning
- * rule and programme requirements, so English is never assumed to be the LoLT.
+ * Estimate the national NSC certificate pattern only.
+ *
+ * The basic NSC pass rule is distinct from Higher Certificate, Diploma and
+ * Bachelor's admission. The DBE requires 40% in three subjects (including an
+ * official-language Home Language) and 30% in three other subjects, subject
+ * to the SBA requirement for any failed subject. This tool cannot verify SBA
+ * evidence, condonation, concessions, or the final Umalusi certificate.
  */
 export function matricPassType(profile: LearnerProfile): NscPassEstimate {
   const validation = validateProfile(profile)
@@ -32,61 +35,58 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
     (row): row is { subject: string; mark: number } => typeof row.mark === 'number',
   )
   const homeLanguages = enteredMarks.filter((mark) => mark.subject.endsWith('-hl'))
-  if (enteredMarks.length > 7) {
+  if (enteredMarks.length !== 7) {
     return {
       type: 'Review required',
       aps: 0,
       qualifies: false,
-      detail: 'More than seven subject marks are entered. Confirm the official seven-subject NSC package before estimating a pass level; no estimate is shown.',
+      detail: 'Enter all 7 NSC subject results. The national certificate pattern is based on the approved seven-subject package; this estimate cannot infer missing subjects.',
     }
   }
-  if (homeLanguages.length > 1) {
+  if (homeLanguages.length !== 1) {
     return {
       type: 'Review required',
       aps: 0,
       qualifies: false,
-      detail: 'More than one Home Language subject is entered. Choose the Home Language used for your NSC pass pattern before estimating access.',
+      detail: 'Identify exactly one official-language subject taken at Home Language level before checking the NSC certificate pattern.',
     }
   }
 
-  const pool = enteredMarks.filter((mark) => !isLifeOrientation(mark.subject))
-  const aps6 = [...pool]
+  const aps6 = [...enteredMarks]
     .sort((a, b) => b.mark - a.mark)
     .slice(0, 6)
     .reduce((sum, mark) => sum + band7(mark.mark), 0)
 
-  if (enteredMarks.length < 7) {
+  const homeLanguage = homeLanguages[0]
+  const otherSubjects = enteredMarks.filter((mark) => mark !== homeLanguage)
+  const homeLanguageOk = homeLanguage.mark >= 40
+  const otherAt40 = otherSubjects.filter((mark) => mark.mark >= 40).length
+  const allAtLeast30 = enteredMarks.filter((mark) => mark.mark >= 30).length
+  const threeAt40IncludingHomeLanguage = homeLanguageOk && otherAt40 >= 2
+  const atLeastSixSubjectsPassed = allAtLeast30 >= 6
+
+  if (!threeAt40IncludingHomeLanguage || !atLeastSixSubjectsPassed) {
     return {
-      type: '7 subjects needed',
+      type: 'Not yet meeting NSC pass pattern',
       aps: aps6,
       qualifies: false,
-      detail: `Enter all 7 subject results to estimate your NSC pass level. You have entered ${enteredMarks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
+      detail: 'The marks entered do not currently show 40% in the Home Language and two other subjects, with at least six of the seven subjects at 30% or higher. This is an estimate only; confirm the current DBE rules, any applicable condonation or concession, and the final result with your school.',
     }
   }
 
-  const homeLanguage = homeLanguages[0]
-  const otherSubjects = enteredMarks.filter(
-    (mark) => !isLifeOrientation(mark.subject) && mark !== homeLanguage,
-  )
-  const homeLanguageOk = (homeLanguage?.mark ?? 0) >= 40
-  const atLeastSix = enteredMarks.filter((mark) => mark.mark >= 30).length >= 6
-  const otherAt40 = otherSubjects.filter((mark) => mark.mark >= 40).length
-  const otherAt30 = otherSubjects.filter((mark) => mark.mark >= 30).length
-
-  const qualifies = homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix
-  let type = 'Not yet meeting NSC pass criteria'
-  let detail = 'The entered marks do not currently meet the estimated NSC certificate subject pattern. Check every subject result and the official rules.'
-
-  if (qualifies) {
-    type = 'NSC pass-pattern met'
-    detail = 'Estimated NSC certificate pattern: at least 40% in a Home Language, at least 40% in two other subjects, at least 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher. This is not a Higher Certificate, Diploma or Bachelor admission decision. Each institution may also require a minimum in its own language of learning and teaching and programme-specific subjects.'
+  if (allAtLeast30 < 7) {
+    return {
+      type: 'Review SBA evidence',
+      aps: aps6,
+      qualifies: false,
+      detail: 'The mark pattern is close to the NSC certificate requirement, but one subject is below 30%. The DBE rule requires the SBA component to be submitted for a failed subject. BOKAMOSO cannot verify SBA evidence, condonation or concessions, so it will not confirm a pass from marks alone.',
+    }
   }
 
-  if (!homeLanguage) {
-    detail += ' Add or identify the subject you took at Home Language level; the app cannot infer it from a First Additional Language result.'
-  } else if (!homeLanguageOk) {
-    detail += ' Your Home Language mark is below 40%.'
+  return {
+    type: 'NSC pass pattern met',
+    aps: aps6,
+    qualifies: true,
+    detail: 'Estimated NSC certificate pattern met: at least 40% in the Home Language and two other subjects, and at least 30% in the remaining four subjects. This does not establish Higher Certificate, Diploma or Bachelor admission. Those categories have additional subject and institution language-of-learning requirements. The final NSC certificate is issued after official assessment and SBA checks.',
   }
-
-  return { type, aps: aps6, qualifies, detail }
 }
