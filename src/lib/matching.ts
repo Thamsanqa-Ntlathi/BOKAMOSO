@@ -13,12 +13,12 @@ export function evaluateCourse(
   course: Course,
   uni: University,
   profile: LearnerProfile,
-  aps?: ApsResult,
+  _cachedAps?: ApsResult,
 ): CourseMatch {
-  // Never trust a caller-supplied cached APS result to bypass current input validation.
-  // The matching boundary must fail closed even when invoked outside the normal UI flow.
-  const profileIsValid = validateProfile(profile).valid
-  const result = profileIsValid && aps ? aps : computeAps(uni, profile)
+  // Cached APS values are not bound to a profile fingerprint or institution.
+  // Recompute at this boundary so stale or cross-institution results cannot
+  // create a false eligibility match after marks or the selected institution change.
+  const result = computeAps(uni, profile)
   const gaps: string[] = []
 
   if (result.readiness !== 'ready') {
