@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { UNIVERSITIES } from '../src/data/universities.ts'
 import { computeAps } from '../src/lib/aps.ts'
+import { matchesForUniversity } from '../src/lib/matching.ts'
 
 const university = (id) => {
   const result = UNIVERSITIES.find((item) => item.id === id)
@@ -225,4 +226,26 @@ test('generic eight-point template uses the best six recognised subjects and exc
   assert.equal(result.total, 33)
   assert.equal(result.counted.length, 6)
   assert.equal(result.excluded.some((item) => item.subject === 'life-orientation'), true)
+})
+
+
+test('UCT course matcher passes compulsory subjects into its APS basket', () => {
+  const profile = learner([
+    ['english-hl', 80],
+    ['maths', 90],
+    ['physical-sciences', 45],
+    ['life-sciences', 85],
+    ['accounting', 80],
+    ['geography', 75],
+    ['history', 70],
+    ['life-orientation', 100],
+  ])
+  const match = matchesForUniversity(university('uct'), profile)
+    .find((item) => item.course.id === 'uct-bsceng')
+
+  assert.ok(match)
+  assert.equal(match.aps.calculated, true)
+  assert.equal(match.aps.counted.some((item) => item.subject === 'physical-sciences'), true)
+  assert.equal(match.status, 'miss')
+  assert.match(match.gaps.join(' '), /Physical Sciences: 45% vs 50% needed/)
 })
