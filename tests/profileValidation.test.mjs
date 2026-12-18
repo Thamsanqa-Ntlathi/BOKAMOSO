@@ -1005,5 +1005,15 @@ test('UWC Foundation Phase BEd remains review-required where the source subject 
   assert.ok(course)
   assert.equal(course.verificationStatus, 'review-required')
   assert.equal(course.verificationYear, '2027')
-  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, profile()).status, 'review-required')
+  const completeUwcProfile = profile([
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'sepedi-fal', mark: 70 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 70 },
+    { subject: 'geography', mark: 70 },
+    { subject: 'life-orientation', mark: 80 },
+  ])
+  assert.equal(getApsReadiness(UNIVERSITY_MAP.uwc, completeUwcProfile).status, 'ready')
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, completeUwcProfile).status, 'review-required')
 })
