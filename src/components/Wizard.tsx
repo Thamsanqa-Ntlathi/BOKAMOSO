@@ -3,7 +3,7 @@ import type { LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
 import { UNIVERSITIES } from '@/data/universities'
 import { validateProfile } from '@/lib/profileValidation'
-import { canNavigateToStep } from '@/lib/wizardNavigation'
+import { canContinueFromMarks, canNavigateToStep } from '@/lib/wizardNavigation'
 
 interface Props {
   profile: LearnerProfile
@@ -25,7 +25,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return profileValidation.completedSubjects.length >= 6 && hasEnglish && profileValidation.valid
+    if (step === 1) return canContinueFromMarks(profileValidation.completedSubjects.length, hasEnglish, profileValidation.valid)
     return selected.length > 0
   }, [step, hasEnglish, profileValidation.completedSubjects.length, profileValidation.valid, selected.length])
 
