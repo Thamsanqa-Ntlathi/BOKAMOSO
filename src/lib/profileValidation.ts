@@ -154,6 +154,15 @@ export function getApsReadiness(uni: University, profile: unknown): {
     }
   }
 
+  if (uni.method === 'uct') {
+    return {
+      status: 'review-required',
+      messages: [
+        'UCT 2027 requires English and each programme-required subject to occupy APS slots. Faculty Points Scores also differ: Health Sciences adds NBT scores, while Science weights Mathematics and Physical Sciences. BOKAMOSO does not yet calculate these programme-specific variations, so it will not show a single institution-wide UCT score.',
+      ],
+    }
+  }
+
   // Existing formulas do not yet carry an institution source, intake year, and
   // programme-level verification record. Do not turn an estimate into admission advice.
   const admissionYear = (profile as Record<string, unknown>).admissionYear
