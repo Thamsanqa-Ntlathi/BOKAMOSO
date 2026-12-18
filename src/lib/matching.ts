@@ -2,6 +2,7 @@ import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, Unive
 import { coursesFor } from '@/data/courses'
 import { subjectLabel } from '@/data/subjects'
 import { bestIn, computeAps } from './aps'
+import { hasVerifiedSourceForYear } from './profileValidation'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -27,12 +28,12 @@ export function evaluateCourse(
     }
   }
 
-  if (
-    course.verificationStatus !== 'verified' ||
-    !course.verificationYear ||
-    course.verificationYear !== profile.admissionYear ||
-    !course.verificationSource
-  ) {
+  if (!hasVerifiedSourceForYear(
+    course.verificationStatus,
+    course.verificationYear,
+    course.verificationSource,
+    profile.admissionYear,
+  )) {
     return {
       course,
       aps: result,
