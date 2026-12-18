@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
 import { UNIVERSITIES } from '@/data/universities'
+import { validateProfile } from '@/lib/profileValidation'
 
 interface Props {
   profile: LearnerProfile
@@ -16,16 +17,17 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
-  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && s.mark >= 0).length
+  const profileValidation = validateProfile(profile)
+  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100).length
   const hasEnglish = profile.subjects.some(
-    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark >= 0,
+    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
   )
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return marksCount >= 2 && hasEnglish
+    if (step === 1) return marksCount >= 2 && hasEnglish && profileValidation.valid
     return selected.length > 0
-  }, [step, marksCount, hasEnglish, selected.length])
+  }, [step, marksCount, hasEnglish, profileValidation.valid, selected.length])
 
   const setSubject = (index: number, patch: Partial<SubjectMark>) => {
     const subjects = profile.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s))
@@ -224,7 +226,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         placeholder="—"
                         onChange={(e) => {
                           const v = e.target.value
-                          setSubject(i, { mark: v === '' ? '' : Math.min(100, Math.max(0, Number(v))) })
+                          setSubject(i, { mark: v === '' ? '' : Number(v) })
                         }}
                         className="w-full rounded-lg border bg-white px-3 py-2.5 text-center text-sm outline-none"
                         style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
@@ -247,6 +249,14 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 </div>
               ))}
             </div>
+            {!profileValidation.valid && (
+              <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm" style={{ color: 'var(--ok-coral)' }}>
+                <p className="font-semibold">Please correct these marks before continuing:</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {profileValidation.errors.map((error) => <li key={error}>{error}</li>)}
+                </ul>
+              </div>
+            )}
             {profile.subjects.length < SUBJECTS.length && (
               <button
                 onClick={addSubject}
