@@ -23,7 +23,7 @@ The listed 2027 undergraduate application closing date was **31 October 2026**, 
 
 The official PDF is linked directly by UFH's admissions page and hosted on the university's own domain:
 
-https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
+https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 
 It records programme titles, ITS programme codes, SAQA IDs, specific subject requirements, minimum NSC levels and programme APS thresholds. Examples include:
 
@@ -65,7 +65,23 @@ The calculator's seven labelled fields are Home Language, First Additional Langu
 
 ## Existing programme leads
 
-Bokamoso currently records **41 source-linked 2027 programme leads** in src/data/courses.ts across Management and Commerce, Law, Health Sciences, Science and Agriculture, and Social Science and Humanities. The records preserve programme codes, SAQA IDs and programme thresholds published in the 2027 guide. Mainstream and Extended Curriculum routes are kept separate. The guide does not assign every qualification to a specific campus, so no campus is fabricated. Speech Language Pathology remains tagged for faculty availability confirmation. The guide states that international applicants are not eligible for the listed extended programmes.
+Bokamoso currently records **43 source-linked 2027 programme leads** in src/data/courses.ts across Management and Commerce, Law, Health Sciences, Science and Agriculture, and Social Science and Humanities. The records preserve programme codes, SAQA IDs and programme thresholds published in the 2027 guide. Mainstream and Extended Curriculum routes are kept separate. The guide does not assign every qualification to a specific campus, so no campus is fabricated. Speech Language Pathology remains tagged for faculty availability confirmation. The guide states that international applicants are not eligible for the listed extended programmes.
+
+## Newly transcribed BCom Accounting routes — 18 December 2026
+
+A closer page-by-page transcription of the official 2027 Study Guide identified two Management and Commerce routes that were not yet present in the catalogue:
+
+| Route | Programme code | SAQA ID | 2027 APS | Subject requirements in the guide |
+|---|---:|---:|---:|---|
+| BCom in Accounting | 60001 | 17394 | 32 | English 60%, Mathematics 60%, two other subjects at 60%, two further other subjects at 50%, Life Orientation 50% |
+| BCom in Accounting (Extended Curriculum Programme) | 60006 | 17394 | 28 | English 50%, Mathematics 50%, two other subjects at 60%, two further other subjects at 50%, Life Orientation 50% |
+
+Implementation keeps the mainstream and extended qualifications as separate records. The four other-subject requirements are represented as two distinct two-subject groups, so a single subject cannot be reused to satisfy both the 60% and 50% bands. Both records retain the official programme code, SAQA ID, source year and direct source link.
+
+These additions bring the UFH research-lead count from 41 to **43**. They do not enable the UFH calculator: both records remain review-only because the current 2027 institution-wide subject-selection and cross-faculty Life Orientation rules are still unresolved.
+
+Source: UFH, *Study Guide 2027*, Management and Commerce section, official PDF:
+https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 
 These data are useful for discovery, but they do not make the overall APS formula computable.
 
@@ -83,5 +99,5 @@ Before enabling a university-wide APS calculation, UFH must confirm the selectio
 ## Official sources
 
 - Live 2027 admissions page and APS calculator: https://dev.ufh.ac.za/admission/
-- Official 2027 Undergraduate Study Guide: https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
+- Official 2027 Undergraduate Study Guide: https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 - Official 2026 General Prospectus (historical conversion table and LO cap): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
