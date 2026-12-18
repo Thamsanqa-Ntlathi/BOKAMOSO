@@ -8828,6 +8828,50 @@ COURSES.push(
     careers: ['Environmental scientist', 'Environmental consultant', 'Environmental impact analyst', 'Conservation specialist'],
     note: 'The 2026 prospectus gives a 30-point minimum, English HL Level 4 or FAL Level 5, Mathematics Level 4 (Mathematical Literacy not accepted), Physical Sciences Level 4 and Life Sciences Level 4. The current NAS web page omits the numeric science thresholds, so the 2026 prospectus remains the only complete source for this subject bundle. Historical 2026 requirements only; not confirmed for 2027.',
   },
+const SPU_CURRENT_PAGE_ADMISSION_REVIEW =
+  'Current SPU departmental webpage evidence only; the page does not identify an intake year. These requirements are recorded as undated programme research leads, not confirmed 2027 conditions. SPU’s institution-wide APS method remains unverified, so no learner APS, points deficit or eligibility decision is calculated. Confirm the current intake requirements, programme availability and selection conditions directly with SPU.'
+  
+COURSES.push(
+  {
+    id: 'spu-bcom-tourism-management-current-page',
+    uni: 'spu',
+    name: 'Bachelor of Commerce in Tourism Management',
+    faculty: 'Economic and Management Sciences',
+    minAps: 30,
+    programmeSourceUrl: 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    programmeSourceLabel: 'Current SPU EMS programme page — intake year not stated',
+    admissionReview: SPU_CURRENT_PAGE_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      {
+        anyOf: ENGLISH,
+        min: 50,
+        label: 'English Home Language or First Additional Language, Level 4 (as published on the current page)',
+      },
+      spuMathsLevel(40, 60, 'Mathematics Level 3 (40%) or Mathematical Literacy Level 5 (60%)'),
+    ],
+    careers: ['Tourism manager', 'Tour guide', 'Travel consultant', 'Hotel manager', 'Event coordinator', 'Tourism marketing specialist'],
+    note: 'The current SPU EMS page lists a Bachelor’s degree NSC admission, English HL/FAL Level 4, Mathematics Level 3 or Mathematical Literacy Level 5, and a 30-point minimum APS. The page does not state an intake year. This is a current-page research lead, not a verified 2027 requirement.',
+  },
+  {
+    id: 'spu-bachelor-of-public-administration-current-page',
+    uni: 'spu',
+    name: 'Bachelor of Public Administration',
+    faculty: 'Economic and Management Sciences',
+    minAps: 30,
+    programmeSourceUrl: 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+    programmeSourceLabel: 'Current SPU EMS programme page — intake year not stated',
+    admissionReview: SPU_CURRENT_PAGE_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [
+      SPU_ENGLISH,
+      spuMathsLevel(40, 50, 'Mathematics Level 3 (40%) or Mathematical Literacy Level 4 (50%)'),
+    ],
+    careers: ['Public administration officer', 'District officer', 'Government planner', 'Governance officer', 'Policy analyst'],
+    note: 'The current SPU EMS page lists a Bachelor’s degree NSC admission, English HL Level 4 or FAL Level 5, Mathematics Level 3 or Mathematical Literacy Level 4, and a 30-point minimum APS. The page does not state an intake year. This is a current-page research lead, not a verified 2027 requirement.',
+  },
+)
+
 )
 
 
