@@ -31,7 +31,7 @@ export function validateProfile(input: unknown): ProfileValidation {
   if (input.grade !== '11' && input.grade !== '12' && input.grade !== 'matriculated') {
     errors.push('Choose a valid grade or results type.')
   }
-  if (typeof input.admissionYear !== 'string' || !/^\\d{4}$/.test(input.admissionYear)) {
+  if (typeof input.admissionYear !== 'string' || !/^\d{4}$/.test(input.admissionYear)) {
     errors.push('Choose a valid four-digit intended intake year.')
   }
   if (typeof input.name !== 'string' || typeof input.province !== 'string') {
