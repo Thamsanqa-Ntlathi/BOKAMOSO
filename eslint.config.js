@@ -6,7 +6,9 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // This is an older duplicate app snapshot, not part of the root Vite build.
+  // It is maintained separately and must not be linted as part of this package.
+  globalIgnores(['dist', 'Bokamoso_Updated_Project 2/**']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -18,6 +20,14 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+    },
+  },
+  {
+    // UI primitives intentionally export their CVA variant helpers alongside
+    // components; those stable named exports are consumed by other UI modules.
+    files: ['src/components/ui/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 ])
