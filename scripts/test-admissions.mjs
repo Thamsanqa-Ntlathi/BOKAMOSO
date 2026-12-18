@@ -2345,6 +2345,7 @@ try {
   assert.ok(vut.methodNote.includes('0–29% = 1') && vut.methodNote.includes('90–100% = 8') &&
     vut.methodNote.includes('six academic examination components plus LO') &&
     vut.methodNote.includes('does not explicitly say whether that list defines the APS subject set') &&
+    vut.methodNote.includes('named bonuses stack with the category bonuses') &&
     vut.methodNote.includes('six-subject cap is explicit only for IT and Extended IT') &&
     vut.methodNote.includes('seven-best-subject rule') &&
     vut.methodNote.includes("'Max 3'") &&
