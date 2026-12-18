@@ -11,6 +11,7 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
     .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
 
 const isEnglish = (s: string) => ENGLISH.includes(s)
+const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 
