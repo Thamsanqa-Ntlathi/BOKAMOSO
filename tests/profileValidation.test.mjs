@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.ts'
+import { calculateUpAps } from '../src/lib/upAps.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -120,6 +121,37 @@ test('Wits and UWC require seven subjects, English and Mathematics', () => {
   assert.equal(getApsReadiness(wits, profile(sevenSubjects.slice(0, 6))).status, 'incomplete')
   assert.equal(getApsReadiness(verified('uwc'), profile(sevenSubjects)).status, 'ready')
   assert.equal(getApsReadiness(wits, profile([...sevenSubjects, { subject: 'accounting', mark: 70 }])).status, 'review-required')
+})
+
+test('UP APS selects the six highest eligible subjects regardless of input order', () => {
+  const result = calculateUpAps([
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'english-hl', mark: 70 },
+    { subject: 'maths', mark: 60 },
+    { subject: 'physical-sciences', mark: 50 },
+    { subject: 'life-sciences', mark: 40 },
+    { subject: 'geography', mark: 30 },
+    { subject: 'accounting', mark: 100 },
+    { subject: 'life-orientation', mark: 100 },
+    { subject: 'ap-mathematics', mark: 100 },
+  ])
+  assert.deepEqual(result.counted.map((row) => row.subject), [
+    'accounting', 'sepedi-hl', 'english-hl', 'maths', 'physical-sciences', 'life-sciences',
+  ])
+  assert.equal(result.total, 32)
+  assert.deepEqual(result.excluded.map((row) => row.subject).sort(), [
+    'ap-mathematics', 'geography', 'life-orientation',
+  ])
+})
+
+test('UP APS excludes Life Orientation and cannot exceed 42 points', () => {
+  const result = calculateUpAps([
+    ...Array.from({ length: 7 }, (_, index) => ({ subject: `subject-${index}`, mark: 100 })),
+    { subject: 'life-orientation', mark: 100 },
+  ])
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.total, 42)
+  assert.equal(result.excluded.some((row) => row.subject === 'life-orientation'), true)
 })
 
 test('UCT stays review-required until programme-specific slots and faculty FPS are implemented', () => {
