@@ -1,0 +1,93 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { evaluateCourse } from '../src/lib/matching.ts'
+
+const uni = {
+  id: 'up',
+  name: 'University of Pretoria',
+  short: 'UP',
+  city: 'Pretoria',
+  province: 'Gauteng',
+  method: 'up',
+  methodNote: 'Six best recognised subjects',
+  scaleLabel: 'out of 42',
+  max: 42,
+  website: 'https://www.up.ac.za',
+  vibe: 'academic',
+  verificationStatus: 'verified',
+  verificationYear: '2027',
+  verificationSource: 'https://www.up.ac.za',
+}
+
+const course = {
+  id: 'test-course',
+  uni: 'up',
+  name: 'Test programme',
+  faculty: 'Test faculty',
+  minAps: 1,
+  requirements: [],
+  careers: [],
+  verificationStatus: 'verified',
+  verificationYear: '2027',
+  verificationSource: 'https://www.up.ac.za',
+}
+
+const forgedReadyAps = {
+  uni,
+  readiness: 'ready',
+  total: 42,
+  max: 42,
+  counted: [],
+  excluded: [],
+  notes: [],
+}
+
+const baseProfile = {
+  name: 'Learner',
+  grade: '12',
+  admissionYear: '2027',
+  province: 'Gauteng',
+  interests: [],
+  subjects: [
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'maths', mark: 80 },
+    { subject: 'physical-sciences', mark: 80 },
+    { subject: 'life-sciences', mark: 80 },
+    { subject: 'geography', mark: 80 },
+    { subject: 'accounting', mark: 80 },
+  ],
+}
+
+test('course matching rejects duplicate subjects even when passed a cached ready APS result', () => {
+  const profile = {
+    ...baseProfile,
+    subjects: [...baseProfile.subjects, { subject: 'maths', mark: 99 }],
+  }
+  const result = evaluateCourse(course, uni, profile, forgedReadyAps)
+  assert.equal(result.status, 'invalid')
+  assert.match(result.gaps.join(' '), /appears more than once/)
+})
+
+test('course matching rejects out-of-range marks even when passed a cached ready APS result', () => {
+  const profile = {
+    ...baseProfile,
+    subjects: baseProfile.subjects.map((row) =>
+      row.subject === 'maths' ? { ...row, mark: 101 } : row,
+    ),
+  }
+  const result = evaluateCourse(course, uni, profile, forgedReadyAps)
+  assert.equal(result.status, 'invalid')
+  assert.match(result.gaps.join(' '), /number from 0 to 100/)
+})
+
+test('course matching rejects unknown subject keys even when passed a cached ready APS result', () => {
+  const profile = {
+    ...baseProfile,
+    subjects: baseProfile.subjects.map((row) =>
+      row.subject === 'maths' ? { ...row, subject: 'made-up-subject' } : row,
+    ),
+  }
+  const result = evaluateCourse(course, uni, profile, forgedReadyAps)
+  assert.equal(result.status, 'invalid')
+  assert.match(result.gaps.join(' '), /not recognized/)
+})
