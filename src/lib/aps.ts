@@ -269,26 +269,22 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     }
 
     case 'standard8': {
-      // NWU's published calculator presents two language fields, Maths, and
-      // three additional subject fields; Life Orientation is excluded.
+      // Reusable 8-point template for institutions whose own current prospectus
+      // explicitly confirms this six-subject, Life-Orientation-excluded method.
       const recognised = new Set(SUBJECTS.map((subject) => subject.key))
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject))
-      const languages = selectDistinctLanguageSubjects(pool, LANGUAGES, 2)
-      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
-      const fixed = [...languages, ...(maths ? [maths] : [])]
-      const other = selectBestOtherSubjects(pool, fixed, 3)
-      if (languages.length !== 2) res.notes.push('NWU’s published calculator requires two language results.')
-      if (!maths) res.notes.push('NWU’s published calculator requires Mathematics or Mathematical Literacy.')
-      if (other.length !== 3) res.notes.push(`NWU requires three additional subjects; you currently have ${other.length}.`)
-      if (languages.length !== 2 || !maths || other.length !== 3) return res
-      const chosen = [...fixed, ...other]
+      const chosen = pool.slice(0, 6)
+      if (chosen.length !== 6) {
+        res.notes.push(`${uni.short} requires six recognised subjects for its 8-point APS. You currently have ${chosen.length} eligible result(s).`)
+        return res
+      }
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       res.calculated = true
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded' : 'Outside the six calculator components' })
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded' : 'Outside the six selected subjects' })
       }
-      res.notes.push('The NWU calculator uses two language fields, a Mathematics field, and three other subject fields. Life Orientation is excluded; each subject is scored on the NSC 8-point scale.')
+      res.notes.push('This reusable method is appropriate only where the institution’s current prospectus confirms the 8-point conversion and six-best-subject rule.')
       return res
     }
   }
