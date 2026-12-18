@@ -46,8 +46,10 @@ export interface SubjectRequirement {
   minimumBySubject?: Record<string, number>
   /** Minimum number of distinct subjects from anyOf that must meet the threshold. Defaults to one. */
   minSubjects?: number
-  /** Minimum combined institution-specific APS points for the selected minSubjects, when published. */
+  /** Minimum combined institution-specific points for the selected minSubjects, when published. */
   minTotalPoints?: number
+  /** Exact source wording for thresholds that are not a single percentage value. */
+  publishedThresholdText?: string
   /** Require distinct subjects from earlier requirements in the same programme. */
   distinctFromPrevious?: boolean
   /** Exclude subjects already allocated to named institutional APS categories. */
