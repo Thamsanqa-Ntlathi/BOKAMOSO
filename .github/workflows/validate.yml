@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: APS point-scale tests
+        run: node --experimental-strip-types --test tests/aps-scales.test.mjs
+
       - name: Lint
         run: npm run lint
 
