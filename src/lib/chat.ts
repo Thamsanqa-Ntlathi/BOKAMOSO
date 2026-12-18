@@ -203,7 +203,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on your best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), and Stellenbosch simply averages your best 6 subjects. Your results below show all of them side by side.',
+        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on their best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), Stellenbosch uses an average percentage, and UNISA uses the 1–7 scale across six recognised 20-credit subjects (Life Orientation excluded; max 42). UNISA's 2027 selection also considers factors beyond this academic APS and available spaces. Your results below show the applicable methods side by side.',
     }
 
   return {
