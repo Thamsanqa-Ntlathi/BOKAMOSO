@@ -244,3 +244,23 @@ test('NSC estimate requires the national Home Language result and the seven-subj
   assert.equal(missingHomeLanguage.qualifies, false)
   assert.match(missingHomeLanguage.detail, /Home Language/)
 })
+
+test('UKZN 2027 remains review-required because its prospectus point scale is internally inconsistent', () => {
+  const { UNIVERSITY_MAP } = require('../src/data/universities.ts')
+  const ukzn = UNIVERSITY_MAP.ukzn
+  assert.equal(ukzn.verificationStatus, 'review-required')
+  assert.equal(ukzn.verificationYear, '2027')
+  assert.equal(ukzn.max, 0)
+  assert.match(ukzn.methodNote, /under review/)
+  const completeUkzn = profile([
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'maths', mark: 75 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 65 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'history', mark: 55 },
+    { subject: 'life-orientation', mark: 85 },
+  ])
+  const result = getApsReadiness(ukzn, completeUkzn)
+  assert.equal(result.status, 'review-required')
+})
