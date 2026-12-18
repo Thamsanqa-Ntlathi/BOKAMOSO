@@ -1,6 +1,6 @@
 # 2027 university APS verification register — 2027 intake
 
-Checked: 17 December 2026  
+Checked: 18 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
 ## Completed source review: University of Cape Town (UCT) — 2027 programme routes
@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-Current development-branch snapshot (18 December 2026): the university catalogue contains **501 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
+Current development-branch snapshot (18 December 2026): the university catalogue contains **503 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
 
 ## Completed in this change: University of South Africa (UNISA)
 
