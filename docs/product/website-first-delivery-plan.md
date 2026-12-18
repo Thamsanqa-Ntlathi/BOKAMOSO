@@ -130,3 +130,8 @@ This is a delivery baseline, not a claim that any gate has passed or that either
 - Drafted the transport-neutral APS calculation contract v1 at `docs/product/aps-calculation-contract-v1.md`. It defines request fields, readiness states, the rule that blocked scores serialize as null, official-source evidence, and the separation between institution APS and programme eligibility.
 - Added portable 2027 UP and NWU calculation vectors at `contracts/aps/aps-test-vectors.json`. The root website's Node regression suite reads the same JSON fixture and asserts the totals, counted points, and excluded subjects against the TypeScript calculators.
 - This is a contract and regression-test foundation only. There is no backend endpoint or native Android/iOS application yet.
+
+
+## Production HTTP smoke gate — 18 December 2026
+
+The root CI workflow now starts Vite's production preview after the build and runs `npm run smoke:web`. The smoke test confirms HTTP 200 for the production HTML, bundled JavaScript and stylesheet, PWA manifest, all declared manifest icons, and the service worker, and checks key HTML/manifest markers. The exact-head run #268 passed this gate. This increases confidence in the built artifact's static delivery but does not replace real browser interaction, responsive/mobile acceptance, or a post-deployment check against GitHub Pages.
