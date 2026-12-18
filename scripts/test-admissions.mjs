@@ -484,11 +484,15 @@ try {
   const spuDataScience = spuCourses.find((course) => course.id === 'spu-bachelor-of-science-data-science-2026')
   assert.equal(spuDataScience?.saqaId, '96105',
     'SPU Data Science must use the SAQA-verified Data Science identifier rather than the conflicting 97908 printed on the detailed prospectus page')
-  assert.ok(spuDataScience?.note.includes('detailed programme page instead prints 97908') &&
-    spuDataScience.note.includes('SAQA register identifies the general Bachelor of Science') &&
-    spuDataScience.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 60) &&
-    !spuDataScience.requirements.some((requirement) => requirement.anyOf.includes('maths-lit')),
-    'SPU Data Science must preserve Level 5 pure Mathematics, reject Mathematical Literacy and disclose the official prospectus ID discrepancy')
+  assert.ok(spuDataScience?.note.includes('detailed programme page instead prints 97908'),
+    'SPU Data Science note must disclose the conflicting SAQA ID printed on the detailed programme page')
+  assert.ok(spuDataScience?.note.includes('SAQA register identifies the general Bachelor of Science'),
+    'SPU Data Science note must explain that 97908 is the general Bachelor of Science qualification')
+  assert.ok(spuDataScience?.requirements.some((requirement) =>
+    requirement.anyOf.includes('maths') && requirement.min === 60),
+    'SPU Data Science must require Mathematics at 60% (Level 5)')
+  assert.ok(!spuDataScience?.requirements.some((requirement) => requirement.anyOf.includes('maths-lit')),
+    'SPU Data Science must not accept Mathematical Literacy')
   const spuEnvironmental = spuCourses.find((course) => course.id === 'spu-bachelor-of-environmental-science-2026')
   assert.ok(spuEnvironmental?.minAps === 30 &&
     spuEnvironmental.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 50) &&
