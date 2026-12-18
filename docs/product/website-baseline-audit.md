@@ -156,3 +156,16 @@ The current official UWC APS calculator describes a seven-subject profile: Engli
 Sources:
 - https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
 - https://www.uwc.ac.za/admission-and-financial-aid/admission-support-services
+
+
+### NWU 2027: corrected a previously incorrect generic eight-point mapping
+
+The earlier catalogue mapped NWU to `standard8`, incorrectly implying the general NSC APS awards eight points for marks of 90% or above and requires English plus Mathematics/Mathematical Literacy in its general APS slots. The official NWU 2027 Grade 12 Prospectus says the APS is the six best Grade 11 or 12 subjects, excluding Life Orientation, and its published example totals 36 from six subject points (72→6, 69→5, 85→7, 82→7, 69→5, 76→6). Its bachelor requirements separately state the NSC must meet bachelor access, at least 50% in four 20-credit subjects, and faculty subject-specific requirements including language of learning and teaching at 50%.
+
+The product branch now has a dedicated `nwu` method using the NSC 1–7 scale, six best subjects, and no universal English/Mathematics APS slot. The NWU university record is marked verified for 2027 from the official prospectus and the result panel links to that source. Programme thresholds and compulsory subject rules remain unverified until each course has its own dated official source record.
+
+Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (pages 5–6).
+
+### Browser-storage fallback
+
+The profile hook now distinguishes unavailable browser storage from corrupt saved JSON: when `localStorage.getItem` throws, BOKAMOSO starts with an empty in-memory profile and keeps working; when saved JSON is malformed, it creates a visible invalid row so the learner can correct it. Writes remain guarded as well. This is code-inspected and type/build-checked, but browser tests for private mode, disabled storage, quota errors, and malformed legacy records are still outstanding.
