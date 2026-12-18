@@ -61,7 +61,7 @@ The 2026 prospectus gives programme-level examples, including a minimum APS 30 f
 
 ## Historical 2026 programme-reference tranche
 
-Eight programme routes from SPU's official 2026 Undergraduate Prospectus have been transcribed into the university course catalogue. Every row carries `sourceYear: 2026`, a direct official PDF page link and a learner-facing warning that the requirements are historical and not verified for 2027:
+Ten programme routes from SPU's official 2026 Undergraduate Prospectus have been transcribed into the university course catalogue. Every row carries `sourceYear: 2026`, a direct official PDF page link and a learner-facing warning that the requirements are historical and not verified for 2027:
 
 | 2026 programme reference | Published minimum APS | Key published subject/entry requirements |
 | --- | ---: | --- |
@@ -73,8 +73,9 @@ Eight programme routes from SPU's official 2026 Undergraduate Prospectus have be
 | BEd Intermediate Phase — Languages, Social Sciences and Life Skills (EDU724; SAQA 99722) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Afrikaans, Setswana or isiXhosa HL/FAL 4; Geography 4 or History 4. |
 | Diploma in ICT: Applications Development (SAQA 93728) | 25 | Diploma endorsement; English HL 4 / FAL 5; Mathematics 3 or Mathematical Literacy 5. CAT or IT is recommended, not compulsory. |
 | Diploma in Agriculture (SAQA 120923) | 25 | Diploma endorsement; English HL 4 / FAL 5; Mathematics 3 or Mathematical Literacy 5; Physical Sciences 3; Life Sciences 3 or Agricultural Sciences 3. |
+| Bachelor of Science in Data Science (SAQA 96105) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 5; Mathematical Literacy is not accepted. The overview table lists SAQA 96105, while the detailed programme page prints 97908; the SAQA register confirms 96105 as the Data Science qualification and 97908 as the general BSc. |n| Bachelor of Environmental Science (SAQA 123429) | 30 | Bachelor's endorsement; English HL 4 / FAL 5; Mathematics 4; Physical Sciences 4; Life Sciences 4. Mathematical Literacy is not accepted. |
 
-These are catalogue references, not 2027 requirements or admission forecasts. The source prospectus is explicitly the 2026 edition. The SPU 2027 application page's listed closing date of **31 October 2026** has passed, and the official prospectus index still linked the 2026 undergraduate prospectus on the 16 December 2026 recheck. The catalogue deliberately omits a live application status, a current closing date and campus availability for these historical rows.
+These are catalogue references, not 2027 requirements or admission forecasts. The source prospectus is explicitly the 2026 edition. The SPU 2027 application page's listed closing date of **31 October 2026** has passed, and the official prospectus index still links to an unlabelled short URL on the 18 December 2026 recheck. The catalogue deliberately omits a live application status, a current closing date and campus availability for these historical rows.
 
 The general APS calculator remains disabled. The 2026 programme minima are displayed only as dated source information; the app still returns **review / not assessed**, with zero calculated APS, zero score maximum and zero points deficit. Complex alternatives such as BCom Accounting's Mathematics 5 OR Mathematics 4 plus Accounting 3 are preserved in the route notes instead of being flattened into an inaccurate single prerequisite rule.
 
@@ -85,6 +86,10 @@ Official programme references:
 - [Bachelor of Arts](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=18)
 - [Diploma in ICT: Applications Development](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=25)
 - [Diploma in Agriculture](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=27)
+- [BSc in Data Science](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=23)
+- [Bachelor of Environmental Science](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=24)
+- [SAQA registered Data Science qualification, ID 96105](https://allqs.saqa.org.za/showQualification.php?id=96105)
+- [SAQA general Bachelor of Science qualification, ID 97908](https://regqs.saqa.org.za/viewQualification.php?id=97908)
 
 ## Current SPU faculty-page cross-checks — 18 December 2026
 
@@ -96,6 +101,8 @@ The current official faculty pages were rechecked as undated web evidence. They 
 - **BEd Intermediate Phase:** the current Education page gives a general AP minimum of 30 and English Level 4 / FAL Level 5, but directs applicants to programme-specific subject access rules and the faculty rulebook. It does not reproduce the full EDU723/EDU724 subject baskets in the 2026 prospectus.
 - **Diploma in Agriculture:** the NAS page currently lists Diploma endorsement, English HL 4 / FAL 5, Mathematics Level 3 or Mathematical Literacy Level 5, Physical Sciences Level 3, Life Sciences or Agricultural Sciences Level 3, and APS 25. This matches the 2026 prospectus route.
 - **Diploma in ICT: Applications Development:** the current NAS page confirms the programme and says applicants need reasonably strong first-language/English and Mathematics or Mathematical Literacy results; CAT/IT is recommended. It does not publish numeric subject levels or an APS floor, so the 2026 numeric thresholds remain sourced only to the 2026 prospectus.
+- **BSc in Data Science:** the current NAS page confirms English HL 4 / FAL 5, Mathematics Level 5 (no Mathematical Literacy) and APS 30. The official SAQA register lists the Data Science qualification as ID 96105. The 2026 prospectus overview also lists 96105, but its detailed programme page prints 97908; SAQA identifies 97908 as the general Bachelor of Science, so Bokamoso records the discrepancy and keeps 96105 for the Data Science route.
+- **Bachelor of Environmental Science:** the current NAS page confirms APS 30 and that Mathematical Literacy is not accepted, but it omits the detailed Level 4 Mathematics, Physical Sciences and Life Sciences conditions. Those three minimums are therefore sourced from the 2026 prospectus only.
 
 These pages are now linked to the relevant historic course cards as supporting sources with explicit “intake year not stated” labels. The primary programme source and sourceYear 2026 remain unchanged. The current pages are not promoted into 2027 requirement records and do not activate SPU's APS calculator.
 
