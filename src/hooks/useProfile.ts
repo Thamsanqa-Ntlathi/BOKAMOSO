@@ -18,10 +18,20 @@ export const emptyProfile: LearnerProfile = {
 }
 
 function load(): LearnerProfile {
-  const invalidStoredSubject = { subject: '', mark: Number.NaN }
+  const invalidStoredSubject: SubjectMark = { subject: '', mark: Number.NaN }
+  let raw: string | null
+
+  // Storage being unavailable should not be confused with corrupt saved data.
+  // In that case, start with an empty in-memory profile and let the app continue.
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return emptyProfile
+    raw = localStorage.getItem(KEY)
+  } catch {
+    return emptyProfile
+  }
+
+  if (!raw) return emptyProfile
+
+  try {
     const parsed: unknown = JSON.parse(raw)
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
       return { ...emptyProfile, subjects: [invalidStoredSubject] }
@@ -47,6 +57,7 @@ function load(): LearnerProfile {
       subjects,
     }
   } catch {
+    // Keep malformed JSON visible as a correction row; never cast it as a valid profile.
     return { ...emptyProfile, subjects: [invalidStoredSubject] }
   }
 }
