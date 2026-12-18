@@ -1,11 +1,15 @@
 import type { Course } from '@/types'
-import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './subjects'
+import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY, LANGUAGES } from './subjects'
 
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
 const pureMaths = (min: number) => ({ anyOf: MATHS_PURE, min, label: 'Mathematics' })
 const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sciences' })
 const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
+const HOME_LANGUAGES = LANGUAGES.filter((subject) => subject.endsWith('-hl'))
+const FIRST_ADDITIONAL_LANGUAGES = LANGUAGES.filter((subject) => subject.endsWith('-fal'))
+const ENGLISH_OR_AFRIKAANS = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
+const NWU_2027_PROSPECTUS = 'https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf'
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -411,73 +415,156 @@ COURSES.push(
     name: 'BHSc (Nursing)',
     faculty: 'Health Sciences',
     minAps: 28,
-    requirements: [eng(40), maths(40), lifeSci(40)],
-    careers: ['Professional nurse', 'Midwife', 'Community health nurse', 'Nurse educator'],
-  },
-  {
-    id: 'ukzn-ba',
-    uni: 'ukzn',
-    name: 'BA (Humanities & Social Sciences)',
-    faculty: 'Humanities',
-    minAps: 26,
-    requirements: [eng(40)],
-    careers: ['Journalist', 'Social worker (with further study)', 'Historian', 'Communications officer'],
-  },
-)
-
-// ─── NWU (scale /42) ──────────────────────────────────────────────────────
+    requirements: [e// ─── NWU (2027 NSC 1–7 APS, maximum 42) ────────────────────────────────────
 COURSES.push(
   {
     id: 'nwu-beng',
     uni: 'nwu',
-    name: 'BEng — all engineering programmes',
+    name: 'BEng (Engineering)',
     faculty: 'Engineering',
     minAps: 34,
-    requirements: [eng(50), pureMaths(60), science(60)],
-    careers: ['Chemical engineer', 'Electrical engineer', 'Mechanical engineer', 'Mining engineer'],
+    requirements: [
+      { anyOf: ['maths'], min: 70, label: 'Mathematics' },
+      { anyOf: ['physical-sciences'], min: 70, label: 'Physical Sciences' },
+      { anyOf: ENGLISH_OR_AFRIKAANS, min: 60, label: 'Afrikaans or English' },
+    ],
+    careers: ['Chemical engineer', 'Electrical engineer', 'Mechanical engineer', 'Industrial engineer', 'Mechatronic engineer'],
+    campuses: ['Potchefstroom'],
+    verificationStatus: 'verified',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'The 2027 prospectus lists six BEng fields at Potchefstroom. The final Grade 12 minimums are 70% Mathematics, 70% Physical Sciences and 60% Afrikaans or English (HL or FAL).',
   },
   {
     id: 'nwu-llb',
     uni: 'nwu',
     name: 'LLB (Law)',
     faculty: 'Law',
-    minAps: 30,
-    requirements: [eng(50)],
+    minAps: 34,
+    requirements: [
+      { anyOf: HOME_LANGUAGES, min: 60, label: 'Home Language' },
+      { anyOf: FIRST_ADDITIONAL_LANGUAGES, min: 60, label: 'First Additional Language' },
+      {
+        anyOf: ['maths'],
+        min: 40,
+        label: 'Mathematics or Mathematical Literacy',
+        alternatives: [{ anyOf: ['maths-lit'], min: 60 }],
+      },
+      { anyOf: ENGLISH, min: 50, label: 'English (language of instruction)' },
+    ],
     careers: ['Attorney', 'Advocate', 'State prosecutor', 'Legal consultant'],
+    campuses: ['Mahikeng', 'Potchefstroom'],
+    verificationStatus: 'verified',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'The standard four-year LLB has capacity-limited placement. The prospectus requires both Home Language and First Additional Language at 60%, plus Mathematics at 40% or Mathematical Literacy at 60%.',
   },
   {
     id: 'nwu-bcom-acc',
     uni: 'nwu',
-    name: 'BCom (Accounting & Chartered Accountancy streams)',
+    name: 'BCom (Accounting)',
     faculty: 'Economic & Management Sciences',
-    minAps: 30,
-    requirements: [eng(50), maths(50)],
-    careers: ['Chartered accountant (CA) track', 'Auditor', 'Tax specialist', 'Financial controller'],
+    minAps: 24,
+    requirements: [
+      { anyOf: ['maths'], min: 40, label: 'Mathematics' },
+      { anyOf: ENGLISH, min: 50, label: 'English' },
+    ],
+    careers: ['Accountant', 'Auditor', 'Financial administrator', 'Tax practitioner'],
+    campuses: ['Vanderbijlpark'],
+    verificationStatus: 'verified',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'This is the three-year BCom in Accounting listed for Vanderbijlpark. Do not confuse it with the separate Chartered Accountancy stream.',
+  },
+  {
+    id: 'nwu-bcom-ca',
+    uni: 'nwu',
+    name: 'BCom (Chartered Accountancy)',
+    faculty: 'Economic & Management Sciences',
+    minAps: 32,
+    requirements: [
+      {
+        anyOf: ['maths'],
+        min: 65,
+        label: 'Mathematics',
+        alternatives: [{ anyOf: ['maths'], min: 60, when: { subject: 'accounting', present: true } }],
+      },
+      { anyOf: ENGLISH_OR_AFRIKAANS, min: 50, label: 'Language of study at selected campus' },
+    ],
+    careers: ['Chartered accountant', 'Auditor', 'Financial controller', 'Tax specialist'],
+    campuses: ['Mahikeng', 'Potchefstroom', 'Vanderbijlpark'],
+    verificationStatus: 'review-required',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'The Maths threshold is conditional: 60% if Grade 12 Accounting was taken, otherwise 65%. The language minimum depends on the selected campus. BOKAMOSO does not yet ask the learner to select an NWU campus, so it will not confirm eligibility for this grouped record.',
   },
   {
     id: 'nwu-bcom',
     uni: 'nwu',
-    name: 'BCom (General & named streams)',
+    name: 'BCom (Other Economic & Management Sciences streams)',
     faculty: 'Economic & Management Sciences',
-    minAps: 28,
-    requirements: [eng(50), maths(50)],
-    careers: ['Business analyst', 'Marketing manager', 'HR officer', 'Entrepreneur'],
+    minAps: 0,
+    requirements: [],
+    careers: ['Business analyst', 'Marketing manager', 'Human resources practitioner', 'Entrepreneur'],
+    verificationStatus: 'review-required',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'This catalogue placeholder groups several programmes with different APS, Mathematics/Mathematical Literacy and campus-language requirements. It is not used for eligibility matching until split into exact programme records.',
   },
   {
     id: 'nwu-bsc',
     uni: 'nwu',
-    name: 'BSc (Natural & Mathematical Sciences)',
+    name: 'BSc (Computer Science and Mathematics)',
     faculty: 'Natural & Agricultural Sciences',
-    minAps: 28,
-    requirements: [eng(50), maths(50), { anyOf: ['physical-sciences', 'life-sciences'], min: 50, label: 'Physical or Life Sciences' }],
-    careers: ['Data scientist', 'Biochemist', 'Statistician', 'Environmental consultant'],
+    minAps: 26,
+    requirements: [
+      { anyOf: ['maths'], min: 60, label: 'Mathematics' },
+      { anyOf: ['physical-sciences'], min: 50, label: 'Physical Sciences' },
+      { anyOf: ENGLISH, min: 50, label: 'English' },
+    ],
+    careers: ['Software developer', 'Data scientist', 'Systems analyst', 'Research scientist'],
+    campuses: ['Mahikeng', 'Potchefstroom', 'Vanderbijlpark'],
+    verificationStatus: 'verified',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'This is the specific three-year Computer Science and Mathematics BSc row, not a generic threshold for every NWU BSc specialisation.',
   },
   {
     id: 'nwu-bed',
     uni: 'nwu',
-    name: 'BEd (Senior Phase & FET)',
+    name: 'BEd (Senior and FET: Economics, History, Business Studies or Geography)',
     faculty: 'Education',
-    minAps: 24,
+    minAps: 26,
+    requirements: [
+      { anyOf: HOME_LANGUAGES, min: 50, label: 'Home Language' },
+      { anyOf: FIRST_ADDITIONAL_LANGUAGES, min: 50, label: 'First Additional Language' },
+    ],
+    careers: ['High school teacher', 'Subject head', 'Education researcher'],
+    campuses: ['Mahikeng', 'Potchefstroom', 'Vanderbijlpark', 'Distance'],
+    verificationStatus: 'review-required',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'The listed specialisations have an APS of 26 and require HL and FAL at 50%. Other BEd specialisations add different subject or campus-language rules; campus-specific LoLT matching is not yet implemented.',
+  },
+  {
+    id: 'nwu-ba',
+    uni: 'nwu',
+    name: 'BA (Social Sciences and Humanities — selected fields)',
+    faculty: 'Humanities',
+    minAps: 22,
+    requirements: [
+      { anyOf: ['afrikaans-hl', 'english-hl', 'setswana-hl', 'sesotho-hl'], min: 50, label: 'Approved Home Language' },
+      { anyOf: ['afrikaans-fal', 'english-fal', 'setswana-fal', 'sesotho-fal'], min: 50, label: 'Approved First Additional Language' },
+    ],
+    careers: ['Communications specialist', 'Psychologist (via honours)', 'Sociologist', 'Language practitioner'],
+    campuses: ['Mahikeng', 'Potchefstroom', 'Vanderbijlpark'],
+    verificationStatus: 'review-required',
+    verificationYear: '2027',
+    verificationSource: NWU_2027_PROSPECTUS,
+    note: 'The 2027 prospectus lists different language combinations by field and campus. This combined catalogue record remains under review until the campus and language route are selected.',
+  },
+)
+
     requirements: [eng(40), maths(40)],
     careers: ['High school teacher', 'Subject head', 'Education researcher'],
   },
