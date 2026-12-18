@@ -433,7 +433,14 @@ same(witsResult.counted.length, 7, 'Wits score uses six academic subjects plus L
 same(witsResult.total, 42, 'Wits seven-subject fixture stays within its published 56-point scale')
 same(witsResult.max, 56, 'Wits retains its published maximum')
 
-check(subjects.SUBJECTS.some((subject) => subject.key === 'ap-further-studies-physics'), 'Further Studies Physics is available in the learner subject selector')
+for (const key of [
+  'ap-further-studies-afrikaans',
+  'ap-further-studies-english',
+  'ap-further-studies-mathematics',
+  'ap-further-studies-physics',
+]) {
+  check(subjects.SUBJECTS.some((subject) => subject.key === key), `IEB Further Studies subject "${key}" is available in the learner subject selector`)
+}
 const witsEightResult = computeAps(wits, profile({
   'english-hl': 70,
   maths: 70,
