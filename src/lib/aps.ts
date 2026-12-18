@@ -86,7 +86,7 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       }
       res.total = res.counted.reduce((sum, subject) => sum + subject.points, 0);
       res.notes.push('UNISA’s general APS does not force English or Mathematics into the six-subject total; check the chosen qualification for its own subject requirements and minimum marks.');
-      res.notes.push('This is the academic APS only. UNISA’s 2027 selection process also considers an individual selection score and available spaces, so meeting a minimum does not guarantee an offer.');
+      res.notes.push('This is the academic APS only. UNISA’s 2027 selection process also considers an individual points score and available spaces, so meeting a minimum does not guarantee an offer.');
       return res;
     }
     case 'uct': {
