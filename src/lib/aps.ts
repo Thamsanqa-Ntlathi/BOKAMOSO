@@ -1,4 +1,4 @@
-import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
+import type { ApsResult, LearnerProfile, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '../data/subjects.ts'
 import { band7, band8, ufsScale, witsScale, uwcScale } from './aps-scales.ts'
 import { selectBestOtherSubjects, selectDistinctLanguageSubjects } from './aps-baskets.ts'
