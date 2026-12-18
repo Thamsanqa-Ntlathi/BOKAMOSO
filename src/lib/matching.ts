@@ -22,7 +22,8 @@ export function evaluateCourse(
   if (result.calculated && apsShort > 0) {
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   } else if (!result.calculated) {
-    gaps.push(`${uni.short} APS not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
+    const scoreName = uni.method === 'maties' ? 'NSC average' : 'APS'
+    gaps.push(`${uni.short} ${scoreName} not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
   }
 
   // Subject requirements
@@ -57,8 +58,8 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return coursesFor(uni.id)
     .map((course) => {
-      // Wits requires course-specific subjects to be included in its best-seven APS.
-      const requiredSubjectKeys = uni.method === 'wits'
+      // UCT and Wits require programme-specific subjects in their counted baskets.
+      const requiredSubjectKeys = uni.method === 'wits' || uni.method === 'uct'
         ? course.requirements
             .map((requirement) => bestIn(profile, requirement.anyOf)?.subject)
             .filter((key): key is string => Boolean(key))
