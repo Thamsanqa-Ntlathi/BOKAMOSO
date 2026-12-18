@@ -18,11 +18,10 @@ export function evaluateCourse(
   const gaps: string[] = []
 
   // A missing subject basket is not an APS score; never describe it as zero points.
-  const basketRequired = uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'unisa'
   const apsShort = result.calculated ? Math.max(0, Math.ceil(course.minAps - result.total)) : 0
   if (result.calculated && apsShort > 0) {
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
-  } else if (basketRequired && !result.calculated) {
+  } else if (!result.calculated) {
     gaps.push(`${uni.short} APS not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
   }
 
@@ -59,9 +58,11 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
   return coursesFor(uni.id)
     .map((course) => {
       // Wits requires course-specific subjects to be included in its best-seven APS.
-      const requiredSubjectKeys = course.requirements
-        .map((requirement) => bestIn(profile, requirement.anyOf)?.subject)
-        .filter((key): key is string => Boolean(key))
+      const requiredSubjectKeys = uni.method === 'wits'
+        ? course.requirements
+            .map((requirement) => bestIn(profile, requirement.anyOf)?.subject)
+            .filter((key): key is string => Boolean(key))
+        : []
       const aps = computeAps(uni, profile, requiredSubjectKeys)
       return evaluateCourse(course, uni, profile, aps)
     })
