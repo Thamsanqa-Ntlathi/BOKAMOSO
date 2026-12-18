@@ -1,5 +1,5 @@
 import type { Course } from '@/types'
-import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './subjects'
+import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './subjects.ts'
 
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
