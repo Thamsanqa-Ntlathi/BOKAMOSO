@@ -71,13 +71,14 @@ export const UNIVERSITIES: University[] = [
     province: 'KwaZulu-Natal',
     method: 'standard8',
     methodNote:
-      'The UKZN 2027 prospectus confirms six subjects excluding Life Orientation, but its introductory text says 90–100% earns 8 points while the published points table assigns 7 points to 80–100%. The scale is under review and no APS score is shown until UKZN clarifies this discrepancy.',
+      'The UKZN 2027 prospectus confirms six subjects excluding Life Orientation. However, its introductory text says 90–100% earns 8 points while its published table assigns 7 points to 80–100%. For more than seven subjects, it specifies English plus Mathematics or Mathematical Literacy plus the best four other subjects. An official faculty calculator shows an 8-point scale but warns that it is in testing. The overall 2027 scale remains under review; no APS score is shown.',
     scaleLabel: 'official scale under review',
     max: 0,
     website: 'https://www.ukzn.ac.za',
     vibe: 'KZN’s biggest university — includes the BSc Augmented extended-degree route',
     verificationStatus: 'review-required',
     verificationYear: '2027',
+    verificationSource: 'https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf',
   },
   {
     id: 'nwu',
