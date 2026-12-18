@@ -112,13 +112,14 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'uwc',
     methodNote:
-      'UWC’s live calculator specifies seven slots: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the three best other subjects. English and pure Mathematics have dedicated columns (up to 15 points); Mathematical Literacy is scored as an other subject, Life Orientation earns up to 3, and other subjects up to 8. The live calculator does not identify a 2027 source year, so the method remains under intake-year review.',
-    scaleLabel: 'out of 65 (intake-year review)',
+      'For the 2027 intake, UWC’s official admissions criteria publish the weighted points table: English and pure Mathematics receive up to 15 points each, Life Orientation up to 3, and other subjects up to 8. UWC’s live official calculator specifies the seven slots as English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the three best other subjects. Mathematical Literacy is scored in the other-subject column. Programme-specific minimums, language requirements and selection criteria are checked separately.',
+    scaleLabel: 'out of 65',
     max: 65,
     website: 'https://www.uwc.ac.za',
     vibe: 'Weighted score with programme-specific minimums and a competitive selection process',
-    verificationStatus: 'review-required',
-    verificationSource: 'https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator',
+    verificationStatus: 'verified',
+    verificationYear: '2027',
+    verificationSource: 'https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf',
   },
   {
     id: 'maties',
