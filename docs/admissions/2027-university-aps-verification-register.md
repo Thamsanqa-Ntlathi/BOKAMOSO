@@ -10,14 +10,14 @@ Scope: public-university NSC scoring methods only. This register distinguishes a
 UNISA's official 2027 general-admission information says its APS is based on six recognised 20-credit subjects, excludes Life Orientation because it is a 10-credit subject, and uses the NSC achievement levels: 80–100 = 7; 70–79 = 6; 60–69 = 5; 50–59 = 4; 40–49 = 3; 30–39 = 2; 0–29 = 1. Maximum = 42.
 
 - General method source: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements
-- FAQ with the APS band table: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/FAQs
-- 2027 selection and capacity caveat: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Whats-new-for-2027
+- Current undergraduate FAQ with the APS band table and the qualification-level minimum-points / spaces explanation: https://unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/FAQs
+- General admission requirements for the 2027 academic year: https://unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements
 
 Implementation notes:
 - Added a dedicated `unisa` method using the published 1–7 bands; Life Orientation is excluded, and only supported NSC subject keys are eligible.
 - The calculator returns a score only when exactly six eligible 20-credit results are entered. With fewer than six, it asks for the missing results. With more than six, it withholds the score because the official general-method text does not state which six to select. This avoids silently inventing a best-six rule.
 - English and Mathematics are not forced into UNISA's general APS total. Required subjects and minimum percentages belong to each qualification's own admission rules.
-- The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual points score and available spaces; meeting a stated minimum does not guarantee an offer.
+- The APS display is labelled as an academic score only. UNISA's official 2027 FAQ says qualification offers depend on statutory/academic admission requirements, the qualification's minimum points score and the number of available spaces; meeting a stated minimum does not guarantee an offer.
 - The automated suite contains 21 Node test cases and runs in pull-request CI before lint/build. It covers 1–7 and 8-point band boundaries; Wits/UWC weighted columns; distinct-language and other-subject basket selection; `computeAps` flows for UNISA, UP, UJ, Wits, UWC, UCT and Stellenbosch; and guarded pending states for NWU/UKZN. It also exercises the real UCT BSc Engineering matcher to confirm that Physical Sciences is forced into the programme-specific six-subject basket, plus the one-band `close` boundary. These are regression checks, not exhaustive validation of every programme rule or every possible mark combination.
 
 ## Subject catalogue coverage
