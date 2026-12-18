@@ -100,6 +100,20 @@ test('a complete six-subject standard profile is ready only with dated source me
   assert.equal(getApsReadiness(insecureSource, profile(complete)).status, 'review-required')
 })
 
+test('UP 2027 uses six marked non-LO subjects without reserving English or Maths APS slots', () => {
+  const upSubjects = [
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'maths', mark: 75 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 65 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'accounting', mark: 55 },
+    { subject: 'life-orientation', mark: 90 },
+  ]
+  const result = getApsReadiness(verified('up'), profile(upSubjects))
+  assert.equal(result.status, 'ready')
+})
+
 test('Wits and UWC require seven subjects, English and Mathematics', () => {
   const wits = verified('wits')
   assert.equal(getApsReadiness(wits, profile(sevenSubjects)).status, 'ready')
