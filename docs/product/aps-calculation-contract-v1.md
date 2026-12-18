@@ -82,7 +82,7 @@ Programme match states must remain distinct from APS readiness: `qualify`, `clos
 
 `contracts/aps/aps-test-vectors.json` is the language-neutral regression fixture. The website runs it against the TypeScript calculators. Android and iOS must run the same fixture (or a lossless generated representation of it) against their adapters/calculation service before either native app is released.
 
-The current vectors cover the official 2027 NWU prospectus worked example and UP's six-subject selection, including Life Orientation/AP exclusions and score boundaries. These vectors test only the general institution APS calculation. They do not test programme-specific admission thresholds.
+The current vectors cover the official 2027 NWU prospectus worked example, UP's six-subject selection including Life Orientation/AP exclusions, and UWC's seven-slot maximum weighted score. These vectors test only the general institution APS calculation. They do not test programme-specific admission thresholds.
 
 ## Security and privacy
 
