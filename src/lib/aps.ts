@@ -190,6 +190,14 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
       return res
     }
+    default: {
+      res.readiness = 'unverified'
+      res.total = 0
+      res.counted = []
+      res.excluded = []
+      res.notes = ['This institution has an unsupported APS method configuration. No score or eligibility decision is shown until its method is reviewed.']
+      return res
+    }
   }
 }
 
