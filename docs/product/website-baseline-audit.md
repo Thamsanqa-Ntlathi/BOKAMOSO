@@ -195,3 +195,10 @@ The official UKZN 2027 Undergraduate Prospectus confirms that Life Orientation i
 Source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf (printed prospectus pages 15–17; especially page 17).
 
 **Decision:** UKZN remains `review-required`; its scale label is now “official scale under review” and its catalogue max is unset. Do not promote the current 8-point formula to verified until the discrepancy is clarified against an official, authoritative correction or directly confirmed by UKZN. The broader programme-specific requirements also remain separately unverified.
+
+
+### UKZN source cross-check — no promotion based on a testing calculator
+
+UKZN's official 2027 prospectus page 17 contains the 7-versus-8-point discrepancy described above. UKZN's current College of Agriculture, Engineering and Science APS calculator displays an eight-point scale (90–100% = 8), but the calculator itself warns that it is in a testing phase and may not yet be accurate. It is faculty-scoped and cannot safely be used as a universal correction to the 2027 prospectus. The code now stores the official 2027 prospectus URL as a source under review, exposes that link with an explicit “method under review” label, and continues to suppress the numeric APS. No learner-facing result is inferred from the test calculator.
+
+Reference: https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
