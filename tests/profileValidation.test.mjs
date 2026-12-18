@@ -11,6 +11,7 @@ import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../
 import { validateCourseCatalogue } from '../src/lib/catalogueValidation.ts'
 import { restoreLearnerProfile, saveLearnerProfile } from '../src/lib/profileStorage.ts'
 import { COURSES } from '../src/data/courses.ts'
+import { evaluateCourse } from '../src/lib/matching.ts'
 import { SUBJECTS } from '../src/data/subjects.ts'
 
 const sevenSubjects = [
@@ -806,4 +807,33 @@ test('UP course records verified against the 2027 admissions table carry dated o
     assert.match(course.verificationSource, /^https:\/\//, course.id)
   }
   assert.deepEqual(validateCourseCatalogue(COURSES, UNIVERSITIES), [])
+})
+
+
+test('UP 2027 BEng requires all three published subject minimums before a confirmed match', () => {
+  const beng = COURSES.find((item) => item.id === 'up-beng')
+  assert.ok(beng)
+  const strong = profile([
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'maths', mark: 80 },
+    { subject: 'physical-sciences', mark: 80 },
+    { subject: 'life-sciences', mark: 80 },
+    { subject: 'geography', mark: 80 },
+    { subject: 'accounting', mark: 80 },
+    { subject: 'life-orientation', mark: 100 },
+  ])
+  assert.equal(evaluateCourse(beng, UNIVERSITY_MAP.up, strong).status, 'qualify')
+
+  const lowPhysicalSciences = profile([
+    { subject: 'english-hl', mark: 90 },
+    { subject: 'maths', mark: 90 },
+    { subject: 'physical-sciences', mark: 69 },
+    { subject: 'life-sciences', mark: 100 },
+    { subject: 'geography', mark: 90 },
+    { subject: 'accounting', mark: 90 },
+    { subject: 'life-orientation', mark: 100 },
+  ])
+  const rejected = evaluateCourse(beng, UNIVERSITY_MAP.up, lowPhysicalSciences)
+  assert.equal(rejected.status, 'miss')
+  assert.match(rejected.gaps.join(' '), /Physical Sciences 69% vs 70% needed/)
 })
