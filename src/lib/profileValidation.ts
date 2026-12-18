@@ -73,6 +73,8 @@ export function validateProfile(input: unknown): ProfileValidation {
 const hasOneOf = (subjects: string[], options: string[]) =>
   subjects.some((subject) => options.includes(subject))
 
+const MATIES_LOLT = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
+
 /** Evidence is usable only when it is secure and matches the requested intake. */
 export function hasVerifiedSourceForYear(
   status: string | undefined,
@@ -148,8 +150,8 @@ export function getApsReadiness(uni: University, profile: unknown): {
   if (['standard7', 'standard8'].includes(uni.method) && !mathsPresent) {
     missing.push('Enter Mathematics or Mathematical Literacy.')
   }
-  if (uni.method === 'maties' && !hasOneOf(marked, LANGUAGES)) {
-    missing.push('Enter a language mark for this configured method.')
+  if (uni.method === 'maties' && !hasOneOf(marked, MATIES_LOLT)) {
+    missing.push('Enter English or Afrikaans (Home Language or First Additional Language) as your language of learning and teaching.')
   }
 
   if (missing.length > 0) return { status: 'incomplete', messages: missing }
