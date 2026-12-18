@@ -58,3 +58,23 @@ export function evaluateSubjectRequirement(
     gap: `${requirement.label}: ${subjectLabel(closest.best.subject)} ${closest.best.mark}% vs ${closest.option.min}% needed`,
   }
 }
+
+
+export function evaluateSubjectCountRequirement(
+  requirement: import('../types/index.ts').SubjectCountRequirement,
+  subjects: SubjectMark[],
+): SubjectRequirementEvaluation {
+  const excluded = new Set(requirement.exclude ?? [])
+  const eligible = subjects.filter(
+    (row): row is SubjectMark & { mark: number } =>
+      typeof row.mark === 'number' && !excluded.has(row.subject),
+  )
+  const achieved = eligible.filter((row) => row.mark >= requirement.minMark).length
+  if (achieved >= requirement.count) return { met: true }
+
+  const needed = requirement.count - achieved
+  return {
+    met: false,
+    gap: `${requirement.label}: ${achieved} of ${requirement.count} subjects are at ${requirement.minMark}% or higher; ${needed} more needed`,
+  }
+}
