@@ -1,6 +1,6 @@
 # Sol Plaatje University (SPU) — 2027 APS verification audit
 
-**Checked:** 16 December 2026  
+**Checked:** 18 December 2026  
 **Decision:** pending — do not calculate an SPU score for the 2027 intake.
 
 ## Scope
@@ -12,6 +12,13 @@ This audit checks whether a complete official source supports a reusable SPU NSC
 SPU's official undergraduate application page says the 2027 application period was open until **31 October 2026**. The date had passed by this audit.
 
 The official prospectus index says “download the latest” undergraduate prospectus but exposes only a short-link download; the destination did not resolve to a readable document during this recheck. The separate official admission-requirements page states that its minimum academic requirements are for **2026**. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
+
+### Official-source recheck — 18 December 2026
+
+The SPU prospectus index still describes its download as the “latest” undergraduate prospectus but links through a short URL rather than naming an edition on the index page. The current short-link could not be inspected through this research session, so it does not establish that an SPU-hosted 2027 prospectus is available. The directly retrievable SPU-controlled prospectus remains the 2026 PDF. The separate admission-requirements webpage is titled “Admission requirements for 2025”, while its body explicitly says the programme minimum requirements are for **2026**; this page-title/body mismatch is recorded rather than using the title alone to date its content.
+
+The 2027 application page explicitly says applications were open until **31 October 2026**. That date has passed as at 18 December 2026. This is a published closing date, not a claim about any later reopening.
+
 
 ## Additional 2027 prospectus lead — not yet primary-source verified
 
@@ -45,6 +52,9 @@ On the admission-requirements page (prospectus page 2), SPU publishes these poin
 
 The prospectus also says that all academic programmes require English Home Language at NSC Level 4 or English First Additional Language at Level 5. It notes that the additional language points apply to any official language taken as Home Language.
 
+The rendered page (prospectus page 2) shows one column labelled **“Additional Points for Mathematics And Language (HL)”**. It is a single combined column, not separate Mathematics and Home Language columns. The explanatory sentence says additional language points apply to any official languages taken as the HL. The source does not explain whether the displayed +2 / +1 is awarded once or independently to Mathematics and each eligible Home Language, how multiple Home Languages are treated, or how the separately displayed Life Orientation points are incorporated into a final APS total. Bokamoso does not split the combined column into assumed per-subject bonuses or add an assumed LO amount.
+
+
 The prospectus text does not provide enough information in this table to safely infer the full subject-selection procedure, the exact number of subjects to aggregate, the handling/cap of additional points, or every programme-specific exception. The 2026 PDF text was searched for “six best” and “best six”; neither phrase was found. These are material calculator inputs, not cosmetic details.
 
 The 2026 prospectus gives programme-level examples, including a minimum APS 30 for the BSc and APS 25 for the Higher Certificate in Court Interpreting. Those are dated 2026 thresholds and are not represented as confirmed 2027 requirements.
@@ -75,6 +85,24 @@ Official programme references:
 - [Bachelor of Arts](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=18)
 - [Diploma in ICT: Applications Development](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=25)
 - [Diploma in Agriculture](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=27)
+
+## Current SPU faculty-page cross-checks — 18 December 2026
+
+The current official faculty pages were rechecked as undated web evidence. They are useful corroboration for some of the historical 2026 records, but none of these pages identifies a governing 2027 prospectus edition:
+
+- **BCom Accounting:** the EMS page currently lists English HL Level 4 / FAL Level 5; Mathematics Level 5, or Mathematics Level 4 with Accounting Level 3; and minimum APS 30. This matches the 2026 prospectus route.
+- **BCom Economics:** the EMS page currently lists English HL Level 4 / FAL Level 5, Mathematics Level 4 and APS 30. This matches the 2026 prospectus route.
+- **BEd Foundation Phase:** the Education page currently lists English HL 4 / FAL 5, Afrikaans/Setswana/isiXhosa Level 4, Mathematics Level 3 or Mathematical Literacy Level 4, and APS 30. This matches the 2026 prospectus route.
+- **BEd Intermediate Phase:** the current Education page gives a general AP minimum of 30 and English Level 4 / FAL Level 5, but directs applicants to programme-specific subject access rules and the faculty rulebook. It does not reproduce the full EDU723/EDU724 subject baskets in the 2026 prospectus.
+- **Diploma in Agriculture:** the NAS page currently lists Diploma endorsement, English HL 4 / FAL 5, Mathematics Level 3 or Mathematical Literacy Level 5, Physical Sciences Level 3, Life Sciences or Agricultural Sciences Level 3, and APS 25. This matches the 2026 prospectus route.
+- **Diploma in ICT: Applications Development:** the current NAS page confirms the programme and says applicants need reasonably strong first-language/English and Mathematics or Mathematical Literacy results; CAT/IT is recommended. It does not publish numeric subject levels or an APS floor, so the 2026 numeric thresholds remain sourced only to the 2026 prospectus.
+
+These pages are now linked to the relevant historic course cards as supporting sources with explicit “intake year not stated” labels. The primary programme source and sourceYear 2026 remain unchanged. The current pages are not promoted into 2027 requirement records and do not activate SPU's APS calculator.
+
+Official current pages checked:
+- EMS: https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/
+- Education: https://www.spu.ac.za/index.php/faculty-of-edu-programmes/
+- Natural and Applied Sciences: https://www.spu.ac.za/index.php/spu-nas-programmes/
 
 ## Source handling
 
