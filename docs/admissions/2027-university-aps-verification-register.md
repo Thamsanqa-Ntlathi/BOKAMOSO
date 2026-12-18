@@ -421,3 +421,22 @@ Official references reviewed:
 - [Stellenbosch University — Admission and selection requirements](https://www.su.ac.za/en/apply/undergrad/apply-0/admission-and-selection-requirements)
 
 These formulas remain planning estimates. Faculty/course prerequisites, selection limits and the live prospectus still take precedence.
+
+
+### Wits Further Studies input and NSC separation (18 December 2026)
+
+The learner subject selector now includes the four IEB Further Studies courses named by the IEB: Afrikaans, English, Mathematics and Physics. These are explicitly labelled as non-NSC subjects. Wits' current entry page says Further Studies (formerly Advanced Programme) subjects are included in its seven-subject APS, while the IEB confirms they are not registered NSC subjects and are issued on a separate statement/certificate.
+
+Implementation safeguards:
+- Wits may include an entered Further Studies result in its seven-subject APS basket.
+- Standard 7-point/8-point NSC calculators exclude Further Studies from their NSC subject basket.
+- The NSC certificate-pass estimator filters Further Studies results before counting the seven NSC subjects. This prevents a Further Studies result from displacing an NSC result or inflating an NSC Bachelor endorsement estimate.
+- The learner wizard requires at least two NSC results (including English) before advancing; Further Studies marks alone cannot satisfy the NSC subject-count gate.
+- Regression tests cover a Further Studies result entered before the seven NSC results, and check that Wits can count Further Studies without changing the certificate-pass estimate.
+
+Official sources:
+- [Wits — Undergraduate entry requirements and APS](https://www.wits.ac.za/undergraduate/entry-requirements/)
+- [IEB — Categories of Achievement in the NSC (Further Studies note)](https://www.ieb.co.za/assessment/high-schools/national-senior-certificate/categories-of-achievement-in-the-nsc)
+- [DBE — Subject choice and career pathing](https://www.education.gov.za/lnformationfor/Leamers/SubjectChoiceandCareerPathing/tabid/980/Default.aspx)
+
+The IEB says Further Studies Afrikaans, English, Mathematics and Physics are not registered NSC subjects. The implementation therefore keeps their effect confined to institutional score formulas that explicitly permit them. This does not change the NSC pass rules or other universities' score baskets.
