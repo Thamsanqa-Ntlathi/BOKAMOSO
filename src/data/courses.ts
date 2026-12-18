@@ -544,7 +544,7 @@ COURSES.push(
     verificationYear: '2027',
     verificationSource: NWU_2027_PROSPECTUS,
     note: 'The NWU 2027 prospectus lists this BEng field at Potchefstroom. Final Grade 12 minimums: 70% Mathematics, 70% Physical Sciences and 60% Afrikaans or English (HL or FAL). The common bachelor admission rule also requires at least four 20-credit subjects at 50%, excluding Life Orientation.',
-  }
+  },
   {
     id: 'nwu-llb',
     uni: 'nwu',
