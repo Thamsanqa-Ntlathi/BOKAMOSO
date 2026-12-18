@@ -87,6 +87,6 @@ export function matricPassType(profile: LearnerProfile): NscPassEstimate {
     type: 'NSC pass pattern met',
     aps: aps6,
     qualifies: true,
-    detail: 'Estimated NSC certificate pattern met: at least 40% in the Home Language and two other subjects, and at least 30% in the remaining four subjects. This does not establish Higher Certificate, Diploma or Bachelor admission. Those categories have additional subject and institution language-of-learning requirements. The final NSC certificate is issued after official assessment and SBA checks.',
+    detail: 'Estimated NSC certificate pattern met: at least 40% in the Home Language and two other subjects, and at least 30% in three other subjects. This does not establish Higher Certificate, Diploma or Bachelor admission. Those categories have additional subject and institution language-of-learning requirements. The final NSC certificate is issued after official assessment and SBA checks.',
   }
 }
