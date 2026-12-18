@@ -8,9 +8,11 @@ import { HowItWorks, TvetSection, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { UNIVERSITY_MAP } from '@/data/universities'
 
+const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj']
+
 export default function App() {
   const { profile, update, reset } = useProfile()
-  const [selected, setSelected] = useState<string[]>(['uct', 'wits', 'up', 'uj'])
+  const [selected, setSelected] = useState<string[]>(DEFAULT_SELECTED)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatSession, setChatSession] = useState(0)
   const [showResults, setShowResults] = useState(false)
@@ -50,7 +52,9 @@ export default function App() {
           <button
             onClick={() => {
               reset()
+              setSelected(DEFAULT_SELECTED)
               setShowResults(false)
+              setChatOpen(false)
               window.setTimeout(() => scrollTo('wizard'), 60)
             }}
             className="cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-white"
