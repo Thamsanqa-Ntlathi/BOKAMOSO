@@ -26,6 +26,20 @@ The learner subject picker now includes all 11 languages listed for Home Languag
 
 Source: https://www.education.gov.za/Curriculum/NCSGradesR12/CAPSFET/tabid/570/Default.aspx
 
+## APS method corrections — Wits and UWC (18 December 2026)
+
+**Wits:** The live official entry-requirements page says the score uses the best seven subjects, including Life Orientation; course/faculty-specific subjects must be included; Further Studies subjects are also included. The point table distinguishes English and Mathematics from Life Orientation and other subjects. Bokamoso now uses Life Orientation plus the six highest-scoring eligible subjects, allows Further Studies candidates into the pool, and forces known course-required subjects into the basket when evaluating an individual course. If the learner has fewer than seven eligible subjects, the APS is withheld.
+
+Official source: https://www.wits.ac.za/undergraduate/entry-requirements/
+
+**UWC:** The official 2027 APS calculator defines seven components: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the three best other subjects. Its current points table gives English and Mathematics their weighted column, Life Orientation its own column, and Mathematical Literacy the other-subject column. Bokamoso now uses those seven components, selects one additional language and three best remaining subjects, and withholds the total if a required component is missing.
+
+Official sources:
+- https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
+- https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf
+
+The previous implementation summed every subject entered for Wits and UWC, which could overstate a learner's score when more than seven subjects were supplied. The updated implementation avoids that overcount and makes the incomplete state explicit.
+
 ## Catalogue-wide audit coverage snapshot (18 December 2026)
 
 A code-level count of `src/data/universities.ts` finds 26 institutions: 9 currently have a configured APS method and 17 remain marked `pending`. This is a configuration count, not a claim that every programme-specific rule at the 9 configured institutions has been completely verified.
