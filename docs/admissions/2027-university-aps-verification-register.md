@@ -14,15 +14,15 @@ UNISA's official 2027 general-admission information says its APS is based on six
 - 2027 selection and capacity caveat: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Whats-new-for-2027
 
 Implementation notes:
-- Added a dedicated `unisa` method using the published 1–7 bands; Life Orientation and Advanced Programme subjects are excluded.
+- Added a dedicated `unisa` method using the published 1–7 bands; Life Orientation is excluded, and only supported NSC subject keys are eligible.
 - The calculator returns a score only when exactly six eligible 20-credit results are entered. With fewer than six, it asks for the missing results. With more than six, it withholds the score because the official general-method text does not state which six to select. This avoids silently inventing a best-six rule.
 - English and Mathematics are not forced into UNISA's general APS total. Required subjects and minimum percentages belong to each qualification's own admission rules.
 - The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual points score and available spaces; meeting a stated minimum does not guarantee an offer.
-- The application currently has no automated APS unit-test framework. Verify the six eligible subject path, 0–29 and each band transition (39/40, 49/50, 59/60, 69/70, 79/80), Life Orientation exclusion, and the fewer-than-six / more-than-six guard before treating this as fully validated.
+- The application currently has no automated APS unit-test framework. Verify the six eligible subject path, 0–29 and each band transition (39/40, 49/50, 59/60, 69/70, 79/80), Life Orientation exclusion, supported-subject filtering, and the fewer-than-six / more-than-six guard before treating this as fully validated.
 
 ## Subject catalogue coverage
 
-The learner subject picker now includes all 11 languages listed for Home Language and First Additional Language in the Department of Basic Education's FET subject material. These subject keys are also included by the shared language grouping used in APS calculations.
+The learner subject picker now includes all 11 languages listed for Home Language and First Additional Language, plus the non-language subjects listed in the Department of Basic Education's FET subject material. These subject keys are available to APS calculations. One older subject option, History, remains in the catalogue as well.
 
 Source: https://www.education.gov.za/Curriculum/NCSGradesR12/CAPSFET/tabid/570/Default.aspx
 
