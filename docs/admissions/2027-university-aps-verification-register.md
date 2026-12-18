@@ -18,7 +18,7 @@ Implementation notes:
 - The calculator returns a score only when exactly six eligible 20-credit results are entered. With fewer than six, it asks for the missing results. With more than six, it withholds the score because the official general-method text does not state which six to select. This avoids silently inventing a best-six rule.
 - English and Mathematics are not forced into UNISA's general APS total. Required subjects and minimum percentages belong to each qualification's own admission rules.
 - The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual points score and available spaces; meeting a stated minimum does not guarantee an offer.
-- The application currently has no automated APS unit-test framework. Verify the six eligible subject path, 0–29 and each band transition (39/40, 49/50, 59/60, 69/70, 79/80), Life Orientation exclusion, supported-subject filtering, and the fewer-than-six / more-than-six guard before treating this as fully validated.
+- Regression tests now cover the 1–7 and 8-point band boundaries and Wits/UWC weighted point columns, alongside helper tests for distinct-language baskets and other-subject selection. Full integration tests for the complete `computeAps` institution flows (including UNISA exactly-six and more/less-than-six cases) remain outstanding.
 
 ## Subject catalogue coverage
 
@@ -50,11 +50,12 @@ Official source: https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-t
 
 Official source: https://ulink.uj.ac.za/apscalc/index.html
 
-**North-West University (NWU) — configured from the official calculator and prospectus.** NWU's official calculator presents two language fields, a Mathematics field and three other-subject fields. Its prospectus confirms a maximum of six subjects, excludes Life Orientation, and publishes the 8-point NSC conversion (90–100% = 8). Bokamoso now follows those six slots and withholds the total if a slot is missing.
+**North-West University (NWU) — configured using the current 2027 Grade 12 prospectus.** The 2027 prospectus states explicitly that the APS uses the six best Grade 11 or Grade 12 subjects, excluding Life Orientation. Its worked South African NSC example maps 72% to 6 points, 69% to 5, and 85%/82% to 7, consistent with the standard NSC 1–7 scale. The older prospectus described an 8-point NSC scale, but the current 2027 prospectus's worked South African NSC example supports the 1–7 method. Bokamoso now uses the six highest eligible recognised subjects, excludes Life Orientation, and caps the score at 42. Faculty-specific subject and minimum-mark requirements are evaluated separately.
 
 Official sources:
-- https://studies.nwu.ac.za/studies/aps-calculator
-- https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/Grade-12-prospectus.pdf
+- 2027 Grade 12 prospectus, APS section (printed page 6): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf
+- Current APS calculator page: https://studies.nwu.ac.za/studies/aps-calculator
+- 2027 programme requirements: https://studies.nwu.ac.za/undergraduate-studies/economic-and-management-sciences-2027
 
 **University of KwaZulu-Natal (UKZN) — moved back to pending clarification.** The 2027 prospectus says in prose that a subject at 90–100% earns eight points, but the adjacent table assigns seven points to the 80–100% band and contains no separate 8-point row. The same prospectus says the ordinary APS adds the other six subjects excluding Life Orientation and provides a different basket when more than seven subjects were taken. Because the official points information is internally inconsistent, Bokamoso deliberately does not calculate or display a UKZN score until the university clarifies the 90–100% value. The previously configured generic eight-point formula was removed rather than silently trusting one conflicting line.
 
