@@ -105,8 +105,8 @@ test('course matching recalculates APS when a cached result is stale for changed
 test('course matching does not reuse an APS result calculated for a different institution', () => {
   const otherUni = { ...uni, id: 'pending-institution', short: 'Other', method: 'pending' }
   const result = evaluateCourse(course, otherUni, baseProfile, forgedReadyAps)
-  assert.equal(result.status, 'unverified')
-  assert.equal(result.aps.total, 0)
+  assert.equal(result.status, 'review-required')
+  assert.match(result.gaps.join(' '), /not associated with the selected institution/)
 })
 
 test('course matching refuses a course record attached to a different university', () => {
