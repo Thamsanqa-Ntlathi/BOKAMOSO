@@ -73,6 +73,21 @@ export function validateProfile(input: unknown): ProfileValidation {
 const hasOneOf = (subjects: string[], options: string[]) =>
   subjects.some((subject) => options.includes(subject))
 
+/** Evidence is usable only when it is secure and matches the requested intake. */
+export function hasVerifiedSourceForYear(
+  status: string | undefined,
+  sourceYear: string | undefined,
+  sourceUrl: string | undefined,
+  intakeYear: unknown,
+): boolean {
+  if (status !== 'verified' || !sourceYear || sourceYear !== intakeYear || !sourceUrl) return false
+  try {
+    return new URL(sourceUrl).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
 /** Check the input minimum implied by the currently configured calculation. */
 export function getApsReadiness(uni: University, profile: unknown): {
   status: ApsReadiness
@@ -139,12 +154,12 @@ export function getApsReadiness(uni: University, profile: unknown): {
   // Existing formulas do not yet carry an institution source, intake year, and
   // programme-level verification record. Do not turn an estimate into admission advice.
   const admissionYear = (profile as Record<string, unknown>).admissionYear
-  if (
-    uni.verificationStatus !== 'verified' ||
-    !uni.verificationYear ||
-    !uni.verificationSource ||
-    uni.verificationYear !== admissionYear
-  ) {
+  if (!hasVerifiedSourceForYear(
+    uni.verificationStatus,
+    uni.verificationYear,
+    uni.verificationSource,
+    admissionYear,
+  )) {
     return {
       status: 'review-required',
       messages: [
