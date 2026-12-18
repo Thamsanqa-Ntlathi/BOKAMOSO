@@ -51,7 +51,7 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
   // Only fully entered profiles may be calculated. A review-required method may
   // be calculated internally for QA, but the UI and matching layer must not
   // expose its number as an admissions decision.
-  if (inputState.status === 'invalid' || inputState.status === 'incomplete' || inputState.status === 'unverified') {
+  if (inputState.status !== 'ready') {
     return res
   }
 
