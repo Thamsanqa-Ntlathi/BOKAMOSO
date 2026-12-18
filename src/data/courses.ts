@@ -579,19 +579,6 @@ COURSES.push(
   },
 )
 
-    requirements: [eng(40), maths(40)],
-    careers: ['High school teacher', 'Subject head', 'Education researcher'],
-  },
-  {
-    id: 'nwu-ba',
-    uni: 'nwu',
-    name: 'BA (Humanities & Social Sciences)',
-    faculty: 'Humanities',
-    minAps: 26,
-    requirements: [eng(50)],
-    careers: ['Communications specialist', 'Psychologist (via honours)', 'Sociologist', 'Language practitioner'],
-  },
-)
 
 // ─── UWC (scale /65) ──────────────────────────────────────────────────────
 COURSES.push(
