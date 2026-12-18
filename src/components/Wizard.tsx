@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { LearnerProfile, SubjectMark, University } from '@/types'
-import { SUBJECTS, PROVINCES, INTERESTS, subjectLabel } from '@/data/subjects'
+import { SUBJECTS, PROVINCES, INTERESTS, LANGUAGES, subjectLabel } from '@/data/subjects'
 import { UNIVERSITIES } from '@/data/universities'
 
 interface Props {
@@ -17,15 +17,20 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
   const [step, setStep] = useState(0)
 
   const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && s.mark >= 0).length
-  const hasEnglish = profile.subjects.some(
-    (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark >= 0,
-  )
+  const languageRows = profile.subjects.filter((row) => LANGUAGES.includes(row.subject))
+  const homeLanguageRows = languageRows.filter((row) => row.subject.endsWith('-hl'))
+  const homeLanguageValue = homeLanguageRows.some((row) => row.subject === profile.homeLanguageSubject)
+    ? profile.homeLanguageSubject ?? ''
+    : ''
+  const languageOfLearningValue = languageRows.some((row) => row.subject === profile.languageOfLearning)
+    ? profile.languageOfLearning ?? ''
+    : ''
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return marksCount >= 2 && hasEnglish
+    if (step === 1) return marksCount >= 2
     return selected.length > 0
-  }, [step, marksCount, hasEnglish, selected.length])
+  }, [step, marksCount, selected.length])
 
   const setSubject = (index: number, patch: Partial<SubjectMark>) => {
     const subjects = profile.subjects.map((s, i) => (i === index ? { ...s, ...patch } : s))
@@ -181,7 +186,8 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
           <div className="animate-rise mt-10">
             <p className="max-w-2xl" style={{ color: 'var(--ok-ink-soft)' }}>
               Enter your subject percentages as they appear on your report. Include Life Orientation — some
-              universities count it. English is required for every calculation.
+              universities count it. Each institution uses a different subject combination, so Bokamoso will
+              show when a required language or subject result is missing.
             </p>
             <div className="mt-6 space-y-3">
               {profile.subjects.map((row, i) => (
@@ -247,6 +253,52 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 </div>
               ))}
             </div>
+            <div className="mt-7 grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl bg-white/70 p-4">
+                <label htmlFor="w-home-language" className="label-caps">
+                  Home Language on your NSC
+                </label>
+                <select
+                  id="w-home-language"
+                  value={homeLanguageValue}
+                  onChange={(e) => update({ homeLanguageSubject: e.target.value })}
+                  className="mt-2 w-full cursor-pointer rounded-lg border bg-white px-3 py-2.5 text-sm outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  <option value="">Choose your Home Language (HL)…</option>
+                  {homeLanguageRows.map((row) => (
+                    <option key={row.subject} value={row.subject}>
+                      {subjectLabel(row.subject)}{typeof row.mark === 'number' ? ` — ${row.mark}%` : ''}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Choose the exact language you registered at Home Language level, not simply your strongest language mark.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/70 p-4">
+                <label htmlFor="w-lolt" className="label-caps">
+                  Institution language of learning and teaching
+                </label>
+                <select
+                  id="w-lolt"
+                  value={languageOfLearningValue}
+                  onChange={(e) => update({ languageOfLearning: e.target.value })}
+                  className="mt-2 w-full cursor-pointer rounded-lg border bg-white px-3 py-2.5 text-sm outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  <option value="">Choose the language used by your intended institution…</option>
+                  {languageRows.map((row) => (
+                    <option key={row.subject} value={row.subject}>
+                      {subjectLabel(row.subject)}{typeof row.mark === 'number' ? ` — ${row.mark}%` : ''}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                  This choice is used only for the NSC access-level estimate. Language requirements can differ by institution and programme.
+                </p>
+              </div>
+            </div>
             {profile.subjects.length < SUBJECTS.length && (
               <button
                 onClick={addSubject}
@@ -258,7 +310,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
             )}
             {!canNext && (
               <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
-                Add English plus at least one more subject mark to continue.
+                Add at least two subject marks to continue. English is not a universal requirement for every institution's general APS calculation.
               </p>
             )}
           </div>

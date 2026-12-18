@@ -10,6 +10,10 @@ export interface LearnerProfile {
   grade: '11' | '12' | 'matriculated'
   province: string
   interests: string[]
+  /** Exact subject entered at Home Language level on the NSC. */
+  homeLanguageSubject?: string
+  /** Subject result corresponding to the intended institution's language of learning and teaching. */
+  languageOfLearning?: string
   subjects: SubjectMark[]
 }
 

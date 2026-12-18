@@ -360,69 +360,103 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
     .filter((m) => keys.includes(m.subject))
     .sort((a, b) => b.mark - a.mark)[0]
 
-/** NSC pass type from the standard-scale APS (English + Maths gates applied) */
+/**
+ * Estimate NSC certificate / higher-education access patterns from the seven
+ * entered NSC subjects. Home Language and the intended HEI's LOLT are selected
+ * explicitly; the app must not assume that either language is English.
+ */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
   const enteredMarks = validMarks(profile)
   const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
-  const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-  const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
   const aps6 = pool
     .sort((a, b) => b.mark - a.mark)
     .slice(0, 6)
-    .reduce((s, m) => s + band7(m.mark), 0)
+    .reduce((sum, mark) => sum + band7(mark.mark), 0)
+  const extraSubjectsNote = enteredMarks.length > 7
+    ? ' Only the first seven entered subject rows are used for this estimate; make sure these are the seven subjects on your NSC record.'
+    : ''
 
   if (marks.length < 7) {
     return {
       type: '7 subjects needed',
       aps: aps6,
       qualifies: false,
-      detail: `Enter all 7 subject results to estimate your NSC pass level. You have entered ${marks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
+      detail: `Enter all 7 NSC subject results to estimate your access level. You have entered ${marks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
     }
   }
 
-  const otherSubjects = marks.filter((m) => !isLO(m.subject) && m !== homeLanguage)
-  const homeLanguageOk = (homeLanguage?.mark ?? 0) >= 40
-  const loltOk = (english?.mark ?? 0) >= 30
-  const atLeastSix = marks.filter((m) => m.mark >= 30).length >= 6
-  const otherAt40 = otherSubjects.filter((m) => m.mark >= 40).length
-  const otherAt50 = otherSubjects.filter((m) => m.mark >= 50).length
-  const otherAt30 = otherSubjects.filter((m) => m.mark >= 30).length
+  const homeLanguageKey = profile.homeLanguageSubject
+  const homeLanguage = homeLanguageKey
+    ? marks.find((mark) => mark.subject === homeLanguageKey)
+    : undefined
+  if (!homeLanguageKey || !homeLanguageKey.endsWith('-hl') || !homeLanguage) {
+    return {
+      type: 'Choose Home Language',
+      aps: aps6,
+      qualifies: false,
+      detail: 'Select the exact subject you took at Home Language level (HL) and make sure its result is entered. Bokamoso will not guess this from the first language in your list.' + extraSubjectsNote,
+    }
+  }
 
-  let type = 'Not yet meeting NSC pass criteria'
-  let detail = 'The entered marks do not currently meet the minimum NSC certificate pass pattern. Check every subject result and the official rules.'
-  let qualifies = false
+  const otherSubjects = marks.filter((mark) => !isLO(mark.subject) && mark.subject !== homeLanguage.subject)
+  const atLeastSix = marks.filter((mark) => mark.mark >= 30).length >= 6
+  const otherAt40 = otherSubjects.filter((mark) => mark.mark >= 40).length
+  const otherAt50 = otherSubjects.filter((mark) => mark.mark >= 50).length
+  const otherAt30 = otherSubjects.filter((mark) => mark.mark >= 30).length
+  const homeLanguageOk = homeLanguage.mark >= 40
+  const nscCertificatePattern = homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix
+
+  if (!nscCertificatePattern) {
+    let detail = 'The entered results do not currently meet the NSC certificate pass pattern. Check the seven subject results and the official rules.'
+    if (!homeLanguageOk) detail += ' Your selected Home Language result is below 40%.'
+    if (!atLeastSix) detail += ' At least six of the seven subjects need marks of 30% or higher.'
+    if (otherAt40 < 2) detail += ' At least two other subjects need marks of 40% or higher.'
+    if (otherAt30 < 3) detail += ' At least three other subjects need marks of 30% or higher.'
+    return { type: 'Not yet meeting NSC pass criteria', aps: aps6, qualifies: false, detail: detail + extraSubjectsNote }
+  }
+
+  const languageOfLearningKey = profile.languageOfLearning
+  const languageOfLearning = languageOfLearningKey
+    ? marks.find((mark) => mark.subject === languageOfLearningKey)
+    : undefined
+
+  if (!languageOfLearning) {
+    return {
+      type: 'National Senior Certificate',
+      aps: aps6,
+      qualifies: true,
+      detail: 'Your entered results meet the NSC certificate pass pattern. To estimate Higher Certificate, Diploma or Bachelor’s degree access, select the intended institution’s language of learning and teaching from the language subjects you entered.' + extraSubjectsNote,
+    }
+  }
+
+  if (languageOfLearning.mark < 30) {
+    return {
+      type: 'National Senior Certificate',
+      aps: aps6,
+      qualifies: true,
+      detail: `Your entered results meet the NSC certificate pass pattern, but ${subjectLabel(languageOfLearning.subject)} is below the 30% language-of-learning minimum used for higher-education access. Check the institution’s exact rules.` + extraSubjectsNote,
+    }
+  }
+
+  let type = 'National Senior Certificate'
+  let detail = 'Your results meet the NSC certificate pass pattern. The selected language-of-learning result also meets 30%, but the higher education access thresholds below are not yet met.'
+  const qualifies = true
 
   if (homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
-    type = 'National Senior Certificate'
-    detail = 'Estimated NSC pass pattern: 40% in a Home Language, 40% in two other subjects, 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
     type = 'Higher Certificate access'
-    detail = 'Estimated minimum pattern: NSC pass, 30% in English (used here as the language-of-learning proxy), 40% in two other subjects and 30% in three other subjects.'
-    qualifies = true
+    detail = 'Estimated Higher Certificate access pattern: at least 40% in Home Language, 40% in two other subjects, 30% in three other subjects, at least 30% in the selected language of learning and teaching, and at least 6 of 7 subjects passed.'
   }
-
-  if (homeLanguageOk && loltOk && otherAt40 >= 3 && otherAt30 >= 4 && atLeastSix) {
+  if (homeLanguageOk && otherAt40 >= 3 && otherAt30 >= 4 && atLeastSix) {
     type = 'Diploma access'
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 40% in three other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
-    qualifies = true
+    detail = 'Estimated Diploma access pattern: at least 40% in Home Language, 40% in three other subjects, 30% in one additional subject, at least 30% in the selected language of learning and teaching, and at least 6 of 7 subjects passed.'
   }
-
-  if (homeLanguageOk && loltOk && otherAt50 >= 4 && otherAt30 >= 5 && atLeastSix) {
+  if (homeLanguageOk && otherAt50 >= 4 && otherAt30 >= 5 && atLeastSix) {
     type = "Bachelor's Degree access"
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 50% in four other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
-    qualifies = true
+    detail = 'Estimated Bachelor’s degree access pattern: at least 40% in Home Language, 50% in four other subjects excluding Life Orientation, 30% in one additional subject, at least 30% in the selected language of learning and teaching, and at least 6 of 7 subjects passed.'
   }
 
-  if (!homeLanguage) detail += ' Add/identify the subject you took at Home Language level; the app cannot infer it from an FAL result.'
-  else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
-  if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
-
-  if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
-  return { type, aps: aps6, qualifies, detail }
+  return { type, aps: aps6, qualifies, detail: detail + extraSubjectsNote }
 }
 
 export const hasAnyMarks = (profile: LearnerProfile): boolean => validMarks(profile).length > 0

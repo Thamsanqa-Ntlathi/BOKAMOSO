@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { UNIVERSITIES } from '../src/data/universities.ts'
-import { computeAps } from '../src/lib/aps.ts'
+import { computeAps, matricPassType } from '../src/lib/aps.ts'
 import { evaluateCourse, matchesForUniversity } from '../src/lib/matching.ts'
 
 const university = (id) => {
@@ -369,4 +369,42 @@ test('duplicate and non-finite subject entries cannot inflate the UCT APS basket
   assert.equal(new Set(result.counted.map((item) => item.subject)).size, 6)
   assert.equal(result.counted.find((item) => item.subject === 'english-hl').mark, 100)
   assert.equal(result.total, 250)
+})
+
+
+test('NSC access estimate uses the selected Home Language and LOLT instead of assuming English', () => {
+  const profile = learner([
+    ['sepedi-hl', 60],
+    ['afrikaans-fal', 80],
+    ['maths', 70],
+    ['physical-sciences', 70],
+    ['life-sciences', 60],
+    ['geography', 50],
+    ['life-orientation', 60],
+  ])
+  profile.homeLanguageSubject = 'sepedi-hl'
+  profile.languageOfLearning = 'sepedi-hl'
+
+  const result = matricPassType(profile)
+  assert.equal(result.type, "Bachelor's Degree access")
+  assert.equal(result.qualifies, true)
+  assert.match(result.detail, /selected language of learning and teaching/)
+})
+
+test('NSC access estimate does not silently use English when the institution LOLT is unknown', () => {
+  const profile = learner([
+    ['sepedi-hl', 60],
+    ['afrikaans-fal', 80],
+    ['maths', 70],
+    ['physical-sciences', 70],
+    ['life-sciences', 60],
+    ['geography', 50],
+    ['life-orientation', 60],
+  ])
+  profile.homeLanguageSubject = 'sepedi-hl'
+
+  const result = matricPassType(profile)
+  assert.equal(result.type, 'National Senior Certificate')
+  assert.equal(result.qualifies, true)
+  assert.match(result.detail, /select the intended institution's language of learning/)
 })
