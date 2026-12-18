@@ -297,3 +297,19 @@ test('NSC estimate pauses when a failed subject needs SBA evidence not collected
   assert.equal(result.qualifies, false)
   assert.match(result.detail, /SBA component to be submitted/)
 })
+
+test('NSC estimator does not use university APS rules or the six-subject APS subtotal as a pass decision', () => {
+  const result = matricPassType(profile([
+    { subject: 'english-hl', mark: 40 },
+    { subject: 'sepedi-fal', mark: 40 },
+    { subject: 'maths', mark: 40 },
+    { subject: 'physical-sciences', mark: 30 },
+    { subject: 'life-sciences', mark: 30 },
+    { subject: 'geography', mark: 30 },
+    { subject: 'life-orientation', mark: 30 },
+  ]))
+  assert.equal(result.type, 'NSC pass pattern met')
+  assert.equal(result.qualifies, true)
+  assert.match(result.detail, /30% in three other subjects/)
+  assert.doesNotMatch(result.detail, /Bachelor's Degree access|Higher Certificate access/)
+})
