@@ -284,3 +284,55 @@ test('a subject short by one 10-point band is close, not a larger or missing req
   assert.equal(moreThanOneBand.status, 'miss')
   assert.equal(missing.status, 'miss')
 })
+
+
+test('UFS calculates six best academic subjects and a separate LO bonus point', () => {
+  const result = computeAps(university('ufs'), learner([
+    ['english-hl', 95],
+    ['sepedi-hl', 80],
+    ['maths', 70],
+    ['physical-sciences', 60],
+    ['life-sciences', 50],
+    ['accounting', 40],
+    ['geography', 30],
+    ['life-orientation', 60],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.counted.find((item) => item.subject === 'english-hl').points, 8)
+  assert.equal(result.counted.find((item) => item.subject === 'life-orientation').points, 1)
+  assert.equal(result.excluded.some((item) => item.subject === 'geography'), true)
+  assert.equal(result.total, 27)
+})
+
+test('UFS Life Orientation bonus is zero below 60%, but the AP score can still be calculated', () => {
+  const result = computeAps(university('ufs'), learner([
+    ['english-hl', 80],
+    ['sepedi-hl', 70],
+    ['maths', 60],
+    ['physical-sciences', 50],
+    ['life-sciences', 40],
+    ['accounting', 30],
+    ['life-orientation', 59],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.find((item) => item.subject === 'life-orientation').points, 0)
+  assert.equal(result.total, 22)
+})
+
+test('UFS withholds the score when fewer than six academic subjects or no LO mark is present', () => {
+  const fiveSubjects = learner([
+    ['english-hl', 80], ['sepedi-hl', 70], ['maths', 60],
+    ['physical-sciences', 50], ['life-sciences', 40],
+    ['life-orientation', 80],
+  ])
+  const noLifeOrientation = learner([
+    ['english-hl', 80], ['sepedi-hl', 70], ['maths', 60],
+    ['physical-sciences', 50], ['life-sciences', 40], ['accounting', 30],
+  ])
+
+  assert.equal(computeAps(university('ufs'), fiveSubjects).calculated, false)
+  assert.equal(computeAps(university('ufs'), noLifeOrientation).calculated, false)
+})
