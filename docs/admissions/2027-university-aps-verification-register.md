@@ -91,7 +91,7 @@ A code-level count of `src/data/universities.ts` finds 26 institutions: 8 curren
 
 This register contains an initial evidence review for 11 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale and Rhodes' older faculty evidence. The other 7 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
 
-## Ten pending institutions with evidence notes
+## Eleven pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
@@ -164,6 +164,17 @@ The official 2027 minimum-admission-requirements PDF publishes programme-specifi
 Sources:
 - https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
 - https://vut.ac.za/en_gb/how-to-apply/
+
+## Rhodes University (RU)
+
+**Status: pending — 2026 formula evidence found, but a 2027 institution-wide confirmation is still needed.** The Rhodes 2026 Faculty of Commerce information booklet describes a percentage-divided-by-ten calculation across six subjects, excluding Life Orientation and including English and any programme-required subjects. Marks below 40% do not earn points; Mathematics Paper 3 is not counted in that faculty's example. The current online Entry Requirements page still labels the minimum faculty entry requirements as applying to 2024. The 2027 prospectus link is available on the admission gateway, but the public current-year material reviewed here does not confirm that the 2026 formula and subject rules remain unchanged for all faculties in 2027.
+
+Bokamoso therefore keeps Rhodes marked `pending` rather than presenting a 2026 Faculty of Commerce formula as a verified 2027 university-wide rule. The Commerce booklet is useful evidence for follow-up, not sufficient authority for a live 2027 calculator method.
+
+Official sources:
+- 2026 Faculty of Commerce Undergraduate Information Booklet, “How to calculate your admission point score”: https://www.ru.ac.za/media/rhodesuniversity/content/facultyofcommerce/documents/Undergraduate_information_booklet_2026.pdf#page=16
+- Current admission gateway Entry Requirements page (note its text still refers to 2024): https://www.ru.ac.za/admissiongateway/application/entryrequirements/
+- Rhodes Admission Gateway links the 2027 undergraduate prospectus: https://www.ru.ac.za/admissiongateway/
 
 ## Decision rule
 
