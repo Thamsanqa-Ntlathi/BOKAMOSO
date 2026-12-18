@@ -31,6 +31,9 @@ export function validateProfile(input: unknown): ProfileValidation {
   if (input.grade !== '11' && input.grade !== '12' && input.grade !== 'matriculated') {
     errors.push('Choose a valid grade or results type.')
   }
+  if (typeof input.admissionYear !== 'string' || !/^\\d{4}$/.test(input.admissionYear)) {
+    errors.push('Choose a valid four-digit intended intake year.')
+  }
   if (typeof input.name !== 'string' || typeof input.province !== 'string') {
     errors.push('Learner details are invalid. Please review your profile.')
   }
@@ -135,14 +138,18 @@ export function getApsReadiness(uni: University, profile: unknown): {
 
   // Existing formulas do not yet carry an institution source, intake year, and
   // programme-level verification record. Do not turn an estimate into admission advice.
+  const admissionYear = (profile as Record<string, unknown>).admissionYear
   if (
     uni.verificationStatus !== 'verified' ||
     !uni.verificationYear ||
-    !uni.verificationSource
+    !uni.verificationSource ||
+    uni.verificationYear !== admissionYear
   ) {
     return {
       status: 'review-required',
-      messages: ['The APS formula has not been verified against a dated official source for a specific intake year. No eligibility decision is shown.'],
+      messages: [
+        `The APS formula has not been verified against a dated official source for the ${String(admissionYear)} intake. No eligibility decision is shown.`,
+      ],
     }
   }
 
