@@ -709,18 +709,20 @@ test('shared APS vectors produce the same subject-point outcomes for native clie
     'utf8',
   ))
   assert.equal(fixture.schemaVersion, '1.0.0')
-  assert.equal(fixture.vectors.length, 2)
+  assert.equal(fixture.vectors.length, 3)
 
   for (const vector of fixture.vectors) {
     const result = vector.institutionId === 'nwu'
       ? calculateNwuAps(vector.inputs)
       : vector.institutionId === 'up'
         ? calculateUpAps(vector.inputs)
-        : null
+        : vector.institutionId === 'uwc'
+          ? computeAps(UNIVERSITY_MAP.uwc, profile(vector.inputs))
+          : null
 
     assert.ok(result, `unsupported shared APS vector: ${vector.id}`)
     assert.equal(result.total, vector.expected.total, vector.id)
-    assert.equal(vector.expected.maximum, 42, vector.id)
+    assert.equal(result.max ?? vector.expected.maximum, vector.expected.maximum, vector.id)
     assert.deepEqual(
       Object.fromEntries(result.counted.map((row) => [row.subject, row.points])),
       vector.expected.countedPoints,
