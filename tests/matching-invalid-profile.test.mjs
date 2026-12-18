@@ -115,3 +115,15 @@ test('course matching refuses a course record attached to a different university
   assert.equal(result.status, 'review-required')
   assert.match(result.gaps.join(' '), /not associated with the selected institution/)
 })
+
+
+test('course matching never presents a qualifying or failing outcome for a two-mark profile', () => {
+  const partialProfile = {
+    ...baseProfile,
+    subjects: baseProfile.subjects.slice(0, 2),
+  }
+  const result = evaluateCourse(course, uni, partialProfile, forgedReadyAps)
+  assert.equal(result.status, 'incomplete')
+  assert.equal(result.aps.total, 0)
+  assert.match(result.gaps.join(' '), /Enter at least 6 marked subjects/)
+})
