@@ -84,25 +84,20 @@ export function getApsReadiness(uni: University, profile: unknown): {
   const mathsPresent = hasOneOf(marked, MATHS_ANY)
   let requiredCount = 6
   let eligibleCount = nonLifeOrientation.length
-  let requirements: string[] = []
 
   switch (uni.method as ApsMethod) {
     case 'uct':
       eligibleCount = marked.filter((subject) => subject !== 'life-orientation' && !subject.startsWith('ap-')).length
-      requirements = ['English', 'six marked subjects excluding Life Orientation and AP subjects']
       break
     case 'maties':
-      requirements = ['one marked language', 'six marked subjects excluding Life Orientation']
       break
     case 'wits':
     case 'uwc':
       requiredCount = 7
       eligibleCount = marked.length
-      requirements = ['seven marked subjects', 'English', 'Mathematics']
       break
     case 'standard7':
     case 'standard8':
-      requirements = ['English', 'Mathematics or Mathematical Literacy', 'six marked subjects excluding Life Orientation']
       break
     case 'pending':
       return {
@@ -129,7 +124,7 @@ export function getApsReadiness(uni: University, profile: unknown): {
     missing.push('Enter a language mark for this configured method.')
   }
 
-  if (missing.length > 0) return { status: 'incomplete', messages: [...requirements, ...missing] }
+  if (missing.length > 0) return { status: 'incomplete', messages: missing }
 
   if ((uni.method === 'wits' || uni.method === 'uwc') && marked.length !== 7) {
     return {
