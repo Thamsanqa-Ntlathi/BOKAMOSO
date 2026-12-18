@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { UNIVERSITIES } from '../src/data/universities.ts'
+import { computeAps } from '../src/lib/aps.ts'
+
+const university = (id) => {
+  const result = UNIVERSITIES.find((item) => item.id === id)
+  assert.ok(result, `missing university fixture: ${id}`)
+  return result
+}
+
+const learner = (entries) => ({
+  subjects: entries.map(([subject, mark]) => ({ subject, mark })),
+})
+
+test('UNISA calculates exactly six recognised 20-credit subjects and excludes LO', () => {
+  const result = computeAps(university('unisa'), learner([
+    ['english-hl', 90],
+    ['sepedi-hl', 80],
+    ['maths', 70],
+    ['physical-sciences', 60],
+    ['life-sciences', 50],
+    ['accounting', 40],
+    ['life-orientation', 100],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.total, 32)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.excluded.some((item) => item.subject === 'life-orientation'), true)
+})
+
+test('UNISA withholds totals for fewer than six or more than six eligible results', () => {
+  const five = learner([
+    ['english-hl', 90], ['sepedi-hl', 80], ['maths', 70],
+    ['physical-sciences', 60], ['life-sciences', 50],
+  ])
+  const seven = learner([
+    ['english-hl', 90], ['sepedi-hl', 80], ['maths', 70],
+    ['physical-sciences', 60], ['life-sciences', 50],
+    ['accounting', 40], ['geography', 30],
+  ])
+
+  for (const profile of [five, seven]) {
+    const result = computeAps(university('unisa'), profile)
+    assert.equal(result.calculated, false)
+    assert.equal(result.counted.length, 0)
+    assert.equal(result.total, 0)
+  }
+})
+
+test('UP general APS takes six recognised subjects without forcing English or Mathematics', () => {
+  const result = computeAps(university('up'), learner([
+    ['sepedi-hl', 90],
+    ['geography', 85],
+    ['history', 80],
+    ['accounting', 70],
+    ['life-sciences', 60],
+    ['business-studies', 50],
+    ['physical-sciences', 40],
+    ['life-orientation', 100],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.total, 36)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.counted.some((item) => item.subject === 'physical-sciences'), false)
+  assert.equal(result.excluded.some((item) => item.subject === 'life-orientation'), true)
+})
+
+test('UJ requires two distinct language families, Mathematics/Maths Literacy and three other subjects', () => {
+  const result = computeAps(university('uj'), learner([
+    ['english-hl', 90],
+    ['afrikaans-fal', 70],
+    ['maths', 75],
+    ['physical-sciences', 80],
+    ['life-sciences', 70],
+    ['accounting', 50],
+    ['geography', 10],
+    ['life-orientation', 100],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.total, 36)
+  assert.equal(result.excluded.some((item) => item.subject === 'geography' && item.reason.includes('10% or lower')), true)
+})
+
+test('Wits includes LO and can force a course-required subject into its six other slots', () => {
+  const profile = learner([
+    ['life-orientation', 80],
+    ['english-hl', 80],
+    ['maths', 80],
+    ['physical-sciences', 90],
+    ['life-sciences', 85],
+    ['accounting', 70],
+    ['history', 60],
+    ['geography', 30],
+  ])
+  const result = computeAps(university('wits'), profile, ['geography'])
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.counted.some((item) => item.subject === 'life-orientation'), true)
+  assert.equal(result.counted.some((item) => item.subject === 'geography'), true)
+  assert.equal(result.total, 42)
+})
+
+test('Wits withholds a score when Life Orientation or one of the other six subjects is missing', () => {
+  const noLo = learner([
+    ['english-hl', 80], ['maths', 80], ['physical-sciences', 90],
+    ['life-sciences', 85], ['accounting', 70], ['history', 60],
+  ])
+  const fiveOther = learner([
+    ['life-orientation', 80], ['english-hl', 80], ['maths', 80],
+    ['physical-sciences', 90], ['life-sciences', 85], ['accounting', 70],
+  ])
+
+  assert.equal(computeAps(university('wits'), noLo).calculated, false)
+  assert.equal(computeAps(university('wits'), fiveOther).calculated, false)
+})
+
+test('UWC calculates its seven fixed categories with the correct weighted columns', () => {
+  const result = computeAps(university('uwc'), learner([
+    ['english-hl', 80],
+    ['afrikaans-fal', 70],
+    ['maths', 60],
+    ['life-orientation', 80],
+    ['physical-sciences', 90],
+    ['life-sciences', 80],
+    ['accounting', 50],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.length, 7)
+  assert.equal(result.total, 50)
+  assert.equal(result.counted.find((item) => item.subject === 'english-hl').points, 13)
+  assert.equal(result.counted.find((item) => item.subject === 'maths').points, 9)
+})
+
+test('UCT requires English and six subjects, and turns a counted mark below 40% into zero', () => {
+  const result = computeAps(university('uct'), learner([
+    ['english-fal', 70],
+    ['maths', 70],
+    ['physical-sciences', 50],
+    ['geography', 45],
+    ['life-sciences', 40],
+    ['accounting', 30],
+    ['life-orientation', 100],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.total, 275)
+  assert.equal(result.counted.find((item) => item.subject === 'accounting').points, 0)
+  assert.equal(result.excluded.some((item) => item.subject === 'life-orientation'), true)
+})
+
+test('Stellenbosch requires a language and six subjects for its average', () => {
+  const result = computeAps(university('maties'), learner([
+    ['english-hl', 80],
+    ['maths', 70],
+    ['physical-sciences', 60],
+    ['life-sciences', 50],
+    ['accounting', 40],
+    ['geography', 30],
+    ['life-orientation', 100],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.total, 55)
+  assert.equal(result.counted.length, 6)
+})
