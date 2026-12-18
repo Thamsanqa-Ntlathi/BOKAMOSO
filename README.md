@@ -36,7 +36,7 @@ This is an active development project, not a completed admissions service.
 - Native Android and native iOS projects have not yet been built.
 - The production GitHub Pages workflow deploys the repository root from main. Changes on a feature branch are not live until reviewed, merged, and successfully deployed.
 
-See the website delivery plan and baseline audit for implementation gates and outstanding work.
+See the website delivery plan and baseline audit for implementation gates and outstanding work. The draft cross-client APS contract is in `docs/product/aps-calculation-contract-v1.md`; its portable 2027 regression vectors are in `contracts/aps/aps-test-vectors.json`. These define a shared interface and test data, not a deployed API.
 
 ## Run locally
 
@@ -64,7 +64,8 @@ The root web-quality GitHub Actions workflow runs these checks on the product de
 - src/lib/ — APS, profile validation, matching and guide logic
 - src/hooks/ — profile state and browser persistence
 - tests/ — regression tests for profile validation, APS readiness, and subject-point calculations
-- docs/product/ — product decisions, delivery plan, and audit trail
+- docs/product/ — product decisions, delivery plan, API contract, and audit trail
+- contracts/aps/ — portable APS test vectors for web, Android and iOS
 - .github/workflows/ — quality checks and GitHub Pages deployment
 
 ## Admissions disclaimer
