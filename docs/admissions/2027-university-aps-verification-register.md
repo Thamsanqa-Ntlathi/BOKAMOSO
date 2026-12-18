@@ -452,3 +452,24 @@ Official references rechecked:
 - [CUT — Admission Points](https://www.cut.ac.za/admission-points-ap)
 - [CUT — Course Calculator (45 programme entries)](https://www.cut.ac.za/Course-calculator)
 - [CUT — Academic and Institutional Calendars (2026 Calendar)](https://www.cut.ac.za/calendar/)
+
+
+### NSC certificate endorsement logic re-audited against current DBE sources (18 December 2026)
+
+The certificate-pass helper was rechecked against the DBE's current NSC examination FAQ and the 2025 National Senior Certificate Examination Report, Table 3.7.2. The calculator now separates the seven-subject NSC pass pattern from the additional Higher Certificate, Diploma and Bachelor's language/subject thresholds.
+
+- The general NSC estimate checks 40% in three subjects, including one official Home Language, 30% in three other subjects, and at least six of seven results at 30% or above.
+- Higher Certificate access adds the minimum 30% in the intended institution's language of learning and teaching.
+- Diploma access checks four academic subjects at 40% or above (including Home Language), the remaining academic subjects at 30% or above, and the language-of-learning threshold. Life Orientation is excluded from these academic subject counts.
+- Bachelor's access checks four academic subjects at 50% or above (excluding Life Orientation), at least 40% in Home Language, the language-of-learning threshold, and the NSC pass pattern. The four 50% subjects may include Home Language, as the DBE's table states four subjects excluding LO and lists Home Language separately at its 40% minimum.
+- IEB Further Studies results are excluded from all NSC certificate and endorsement counts.
+- Profiles containing more than seven NSC subject results are no longer truncated to the first seven entered marks. The helper asks the learner to confirm the certified seven-subject set instead of choosing a basket based on UI entry order.
+
+Regression tests cover the 2025 DBE subject pattern, the Home Language being one of the four 50% subjects, a Diploma case that must not pass where one of the additional academic subjects is below 30%, Further Studies exclusion and ambiguous eight-subject profiles.
+
+Official references:
+- [DBE — FAQs on NSC Examinations](https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/FAQsonExams.aspx) (accessed 18 December 2026)
+- [DBE — 2025 National Senior Certificate Examination Report, Table 3.7.2](https://www.education.gov.za/Portals/0/Documents/Reports/2025%20NSC%20Examination%20Report.pdf#page=29)
+- [DBE — 2025 NSC Director-General Technical Briefing](https://www.education.gov.za/Portals/0/Documents/Reports/2025%20DG%20Technical%20Briefing%20NSC.pdf?ver=2026-01-12-191524-000#page=44)
+
+This remains an estimate from marks entered by the learner, not a replacement for the Umalusi-certified statement of results or an institution's own admission decision. The LoLT value uses English as a default proxy and must be checked against the chosen institution/programme.
