@@ -252,6 +252,7 @@ test('UKZN 2027 remains review-required because its prospectus point scale is in
   assert.equal(ukzn.verificationYear, '2027')
   assert.equal(ukzn.max, 0)
   assert.match(ukzn.methodNote, /under review/)
+  assert.equal(ukzn.verificationSource, 'https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf')
   const completeUkzn = profile([
     { subject: 'english-hl', mark: 80 },
     { subject: 'maths', mark: 75 },
