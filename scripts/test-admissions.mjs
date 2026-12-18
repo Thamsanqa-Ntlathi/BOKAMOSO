@@ -2474,10 +2474,10 @@ try {
   const vutAnalyticalOtherSubjects = vutAnalytical?.requirements.find((requirement) => requirement.label === 'Any other three subjects')
   assert.ok(vutAnalyticalOtherSubjects &&
     vutAnalyticalOtherSubjects.minSubjects === 3 &&
-    vutAnalyticalOtherSubjects.minTotalPoints === 9 &&
+    vutAnalyticalOtherSubjects.publishedTotalPoints === 9 &&
     vutAnalyticalOtherSubjects.publishedThresholdText === 'Combined total of at least 9 VUT points across the three subjects' &&
     !vutAnalyticalOtherSubjects.anyOf.includes('life-orientation'),
-  'VUT Analytical Chemistry must preserve the published combined 9-point requirement for any three other subjects, not impose a separate 40% floor on each')
+  'VUT Analytical Chemistry must preserve the published combined 9-point requirement for any three other subjects without enabling calculation, not impose a separate 40% floor on each')
   const vutBiotech = COURSES.find((course) => course.id === 'vut-dip-biotechnology')
   const vutNdt = COURSES.find((course) => course.id === 'vut-dip-non-destructive-testing')
   assert.ok(vutAnalytical?.note.includes('Engineering Mathematics at 60%') &&
