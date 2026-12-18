@@ -201,7 +201,7 @@ test('NWU and UKZN remain uncalculated while their current official conversion r
     ['english-hl', 90], ['sepedi-hl', 80], ['maths', 70],
     ['physical-sciences', 60], ['life-sciences', 50], ['accounting', 40],
   ])
-  for (const id of ['nwu', 'ukzn']) {
+  for (const id of ['nwu', 'ukzn', 'cput', 'cut', 'spu', 'ump', 'smu', 'ru']) {
     const result = computeAps(university(id), completeMarks)
     assert.equal(result.calculated, false)
     assert.equal(result.total, 0)
