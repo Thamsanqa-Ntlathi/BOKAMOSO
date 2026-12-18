@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { CourseMatch, LearnerProfile, University } from '@/types'
+import type { ApsResult, CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { matricPassType, computeAps } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
@@ -57,6 +57,16 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
   invalid: { label: 'Fix your marks', bg: 'rgba(255,210,210,0.75)', fg: 'var(--ok-coral)' },
   unverified: { label: 'Method not verified', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
   'review-required': { label: 'Official source check required', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+}
+
+function apsReadinessLabel(readiness: ApsResult['readiness']): string {
+  switch (readiness) {
+    case 'ready': return 'Ready'
+    case 'incomplete': return 'More marks needed'
+    case 'invalid': return 'Fix your marks'
+    case 'unverified': return 'Method not verified'
+    case 'review-required': return 'Review required'
+  }
 }
 
 function MatchCard({ match }: { match: CourseMatch }) {
@@ -200,9 +210,19 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                     {uni.scaleLabel}
                   </span>
                 </div>
-                <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                <p
+                  className="font-display mt-3 text-2xl font-semibold"
+                  style={{ color: aps.readiness === 'ready' ? 'var(--ok-teal-deep)' : 'var(--ok-ink-soft)' }}
+                >
+                  {aps.readiness === 'ready'
+                    ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />
+                    : apsReadinessLabel(aps.readiness)}
                 </p>
+                {aps.readiness !== 'ready' && (
+                  <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                    {aps.notes[0] ?? 'No numeric score is available until the required checks are complete.'}
+                  </p>
+                )}
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
                     How {uni.short} counts this
@@ -257,7 +277,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your APS: {aps.readiness === 'ready' ? `${aps.total} ${uni.scaleLabel}` : apsReadinessLabel(aps.readiness)}
                   </span>
                 </h3>
                 <a
@@ -305,7 +325,12 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && blocked.length === 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              {uni.method !== 'pending' && blocked.length === 0 && matches.length === 0 && (
+                <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Programme listings for {uni.short} have not been added to this catalogue yet. Check the institution’s official prospectus for available courses and entry requirements.
+                </p>
+              )}
+              {uni.method !== 'pending' && blocked.length === 0 && matches.length > 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
