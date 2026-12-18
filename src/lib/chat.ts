@@ -1,6 +1,7 @@
 import type { ChatMessage, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { allMatches, findAlternatives } from './matching'
+import { computeAps } from './aps'
 
 interface ChatContext {
   profile: LearnerProfile
@@ -34,54 +35,52 @@ function uniMentioned(input: string): University | undefined {
 
 function matchSummary(ctx: ChatContext, limit = 5): string {
   const matches = allMatches(ctx.profile, ctx.selectedUnis)
+  const paused = ctx.selectedUnis
+    .map((uni) => ({ uni, result: computeAps(uni, ctx.profile) }))
+    .filter(({ result }) => result.readiness !== 'ready')
+
   if (matches.length === 0) {
-    const pending = ctx.selectedUnis.filter((u) => u.method === 'pending')
-    if (pending.length) {
-      return `I cannot safely confirm course eligibility for ${pending.map((u) => u.short).join(', ')} yet because their current APS and course rules have not been verified in this app. That does not mean you do not qualify. Open the official prospectus and check the exact programme requirements. I can still calculate your score for institutions whose method is currently configured.`
+    if (paused.length > 0) {
+      const names = paused.map(({ uni }) => uni.short).join(', ')
+      const reason = paused[0].result.notes[0] ?? 'required profile or official-source checks are incomplete'
+      return 'I cannot confirm course eligibility for ' + names + ' yet because BOKAMOSO has paused those calculations: ' + reason + ' This does not mean you do not qualify or have been rejected. Check the exact programme requirements in the institution’s official prospectus; the app will not turn an incomplete or unverified check into a negative decision.'
     }
-    return (
-      'Based on the course requirements currently in the app, I could not find a programme where all listed minimums are met. This is not a rejection or a final admission decision. Let’s check the exact subject gaps and compare other routes. Ask me "what are my alternatives" or "how do I improve my APS".'
-    )
+    return 'There are no confirmed course matches in the programme records currently available. This is not a rejection or a final admission decision, and the catalogue may not contain every programme. Let’s check the exact subject requirements and compare other routes. Ask me "what are my alternatives" or "how do I improve my APS".'
   }
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
     const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    return flag + ' ' + m.course.name + ' — ' + uni.short + ' (APS ' + m.course.minAps + ' ' + uni.scaleLabel + ')'
   })
-  const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
-  return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
+  const more = matches.length > limit ? '\n…plus ' + (matches.length - limit) + ' more in your results below.' : ''
+  const pausedNote = paused.length > 0
+    ? '\n\nI could not confirm results for ' + paused.map(({ uni }) => uni.short).join(', ') + ' because their calculations are paused for profile or official-source checks. That does not mean you do not qualify there.'
+    : ''
+  return 'Here’s where you currently stand:\n' + lines.join('\n') + more + pausedNote
 }
-
 function improveTips(ctx: ChatContext, input: string): string {
   const uni = uniMentioned(' ' + input.toLowerCase() + ' ') ?? ctx.selectedUnis[0]
   if (uni) {
+    const aps = computeAps(uni, ctx.profile)
+    if (aps.readiness !== 'ready') {
+      return 'I cannot safely give institution-specific APS band advice for ' + uni.short + ' yet. BOKAMOSO has paused this calculation because ' + (aps.notes[0] ?? 'the method or programme rules are not verified for your selected intake') + '. I can still help you review your marks and interpret an official prospectus, but I will not guess how that institution counts them.'
+    }
     switch (uni.method) {
+      case 'up':
+      case 'nwu':
+        return uni.short + '’s verified 2027 method counts the six highest eligible subjects, excluding Life Orientation, on the NSC 1–7 scale. A mark crossing 30%, 40%, 50%, 60%, 70% or 80% moves up one subject point. Programme-specific subject minimums are separate, so use this score as a calculation—not an admission guarantee.'
       case 'pending':
-        return `${uni.short} is in the institution directory, but its current APS formula has not been verified in this app. I will not guess how your marks are counted. Check the official prospectus and share the exact course requirements if you want help interpreting them.`
+        return uni.short + ' is in the institution directory, but its current APS formula has not been verified in this app. I will not guess how your marks are counted. Check the official prospectus and share the exact course requirements if you want help interpreting them.'
       case 'standard7':
-        return `${uni.short} uses the standard 7-point scale on your best 6 subjects (excluding LO). Band boundaries are everything: 49→50%, 59→60%, 69→70% and 79→80% each buy a full point for far less effort than raising a 71% to 78%. Hunt the marks sitting just below a boundary.`
+        return uni.short + ' uses a verified standard 7-point scale on its best six subjects. Review the official subject-slot rules for your programme before relying on a band strategy; marks at 49%, 59%, 69% and 79% are close to the next band.'
       case 'standard8':
-        return `${uni.short} uses an extended 8-point scale: 90%+ earns an 8th point. Same band-hunting as the standard scale (50/60/70/80 boundaries), plus anything at 88–89% is one mark away from an extra point.`
-      case 'wits':
-        return 'At Wits the single most valuable mark in the whole system is 60% in English or Mathematics: it jumps from 4 points to 7 (the bonus only applies to pure Maths). Life Orientation is also worth up to 4 points — an easy handful most students ignore. All 7 subjects count.'
-      case 'uwc':
-        return 'At UWC, English and Mathematics carry up to 15 points each — far more than any other subject. Pushing either from 69% to 70% is worth 2 points, and LO quietly adds up to 3.'
-      case 'uct':
-        return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
-      case 'maties':
-        return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+        return uni.short + ' uses a verified eight-point scale for this intake. Check the official rules to confirm which six subjects are counted and how 90%+ is treated before using a band strategy.'
+      default:
+        return 'The formula for ' + uni.short + ' is ready for this intake, but detailed subject-by-subject advice still depends on the exact programme requirements. Share the official prospectus requirement and I can help interpret it.'
     }
   }
-  return (
-    'General APS strategy:\n' +
-    '• Standard-scale universities (UP, UJ): hunt the band boundaries — 49→50%, 59→60%, 69→70%, 79→80% each buy a full point.\n' +
-    '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
-    '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
-    '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
-    '• Stellenbosch: no boundaries — raise your average; LO never counts.'
-  )
+  return 'APS rules differ by institution and intake year, so do not assume one band strategy applies everywhere. For UP and NWU, whose 2027 six-subject NSC 1–7 methods are verified in this version, the subject-point boundaries are 30%, 40%, 50%, 60%, 70% and 80%; Life Orientation is excluded. Programme-specific subject minimums still apply. For another university, check its current official prospectus before relying on a particular formula.'
 }
-
 function alternatives(input: string, ctx: ChatContext): string {
   const field = FIELD_WORDS.find((f) => input.includes(f)) ?? ''
   const alts = findAlternatives(field || 'engineering', ctx.profile, ctx.selectedUnis, 4)
