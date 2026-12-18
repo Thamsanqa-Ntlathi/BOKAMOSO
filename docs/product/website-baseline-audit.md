@@ -202,3 +202,18 @@ Source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergra
 UKZN's official 2027 prospectus page 17 contains the 7-versus-8-point discrepancy described above. UKZN's current College of Agriculture, Engineering and Science APS calculator displays an eight-point scale (90–100% = 8), but the calculator itself warns that it is in a testing phase and may not yet be accurate. It is faculty-scoped and cannot safely be used as a universal correction to the 2027 prospectus. The code now stores the official 2027 prospectus URL as a source under review, exposes that link with an explicit “method under review” label, and continues to suppress the numeric APS. No learner-facing result is inferred from the test calculator.
 
 Reference: https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
+
+
+### NSC threshold correction — basic certificate pass versus higher-education endorsement
+
+A further source check of the DBE's 2025 National Senior Certificate Examination Report, Table 3.7.2 (printed page 29), showed that the NSC certificate column is lower than the Higher Certificate admission column. The basic certificate pattern is 40% in three subjects, one being an official-language Home Language, and 30% in three other subjects, with a pass in at least six subjects and the stated SBA condition for a failed subject. The 2025 report separately lists Higher Certificate, Diploma and Bachelor's thresholds, and specifies institution Language of Learning and Teaching (LoLT) for higher-education access.
+
+The estimator was corrected accordingly:
+- It reports only an estimated NSC certificate pattern, never Higher Certificate/Diploma/Bachelor eligibility.
+- It requires seven entered results and exactly one Home Language entry.
+- If a mark is below 30%, it returns “Review SBA evidence” instead of confirming a pass, because the app does not collect SBA submission evidence or verify condonation/concessions.
+- It no longer infers an institution's LoLT from English.
+
+Sources:
+- DBE FAQ: https://www.education.gov.za/Curriculum/NationalSeniorCertificate%28NSC%29Examinations/FAQsonExams.aspx
+- DBE 2025 NSC Examination Report, Table 3.7.2, printed page 29: https://www.education.gov.za/Portals/0/Documents/Reports/2025%20NSC%20Examination%20Report.pdf
