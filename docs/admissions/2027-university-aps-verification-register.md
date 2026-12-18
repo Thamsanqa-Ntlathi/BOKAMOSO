@@ -125,13 +125,16 @@ Sources:
 - https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
 
 ### Sol Plaatje University (SPU)
-**Status: pending — current programme minimums surfaced; common scoring formula not fully verified.**
+**Status: pending — the 2026 points table is clear, but the published intake requirements are still labelled 2026 and the subject basket is not specified in the current source.**
 
-The official site publishes programme information and a 2027 application page. A 2026 official prospectus search result shows programme-specific minimum APS and subject thresholds, but a current 2027 source defining the common score conversion and subject-counting method is still required. Do not treat an individual programme's minimum as the institution's scoring formula.
+The official 2026 undergraduate prospectus publishes an NSC conversion table of 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4, 40–49% = 3, 30–39% = 2 and 0–29% = 1. It adds subject-specific bonuses for Mathematics and an official-language Home Language (up to +2 per eligible subject) and a separate Life Orientation contribution (0–4 depending on the mark). The same table explains the component scales, but does not specify how many subjects are counted, how subject slots are selected, or how double-counting should be prevented.
+
+The current SPU admissions page still states that its published minimum requirements apply to 2026. Although the score-conversion graphic remains visible, no 2027 prospectus or 2027-specific selection-basket rule has been confirmed in the materials reviewed. Bokamoso keeps SPU pending rather than guessing the subject basket or carrying the 2026 rules into a new intake without confirmation.
 
 Sources:
-- https://www.spu.ac.za/index.php/how-to-apply/
-- https://www.spu.ac.za/
+- 2026 Undergraduate Prospectus, “How to Calculate the SPU Admission Point Score” (printed page 2): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=4
+- Current SPU admissions requirements page (explicitly says the requirements are for 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
+- The admissions page's score table graphic: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
 
 ### Tshwane University of Technology (TUT)
 **Status: pending — programme-specific APS and LO exclusion evidenced; general formula needs a complete official source audit.**
