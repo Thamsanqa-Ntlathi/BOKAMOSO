@@ -197,7 +197,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending'
+                    ? 'Not verified'
+                    : uni.method === 'unisa' && aps.counted.length !== 6
+                      ? 'Not calculated'
+                      : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -206,6 +210,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {aps.notes.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                      {aps.notes.map((note) => <li key={note}>• {note}</li>)}
+                    </ul>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
@@ -233,7 +242,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your APS: {uni.method === 'pending'
+                      ? 'not verified'
+                      : uni.method === 'unisa' && aps.counted.length !== 6
+                        ? 'not calculated'
+                        : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
@@ -250,6 +263,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {uni.method === 'pending' ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
+                </div>
+              ) : matches.length === 0 ? (
+                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  The university’s APS method is available, but its programme requirements are not yet in Bokamoso’s course catalogue. Check the official qualification page before applying.
                 </div>
               ) : qualifying.length > 0 && (
                 <>
@@ -275,7 +292,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              {uni.method !== 'pending' && matches.length > 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
