@@ -241,7 +241,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'unisa',
     methodNote:
-      'UNISA’s general APS uses the NSC 1–7 scale across six recognised 20-credit subjects and excludes Life Orientation. This academic score is separate from qualification-specific requirements and UNISA’s 2027 selection process.',
+      'UNISA’s general APS uses the NSC 1–7 scale across six recognised 20-credit subjects and excludes Life Orientation. Qualification-specific admission rules and minimum points scores still apply, and offers depend on available spaces.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.unisa.ac.za',
