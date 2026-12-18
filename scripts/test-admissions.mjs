@@ -2195,12 +2195,14 @@ try {
     'MUT must not expose an APS scale while the university-wide conversion and subject rules remain unresolved')
   assert.ok(
     mut.methodNote.includes('best five') &&
+    mut.methodNote.includes('intake year not stated') &&
     mut.methodNote.includes('0–39%') &&
+    mut.methodNote.includes('2026 edition') &&
     mut.methodNote.includes('best six excluding LO') &&
-    mut.methodNote.includes('24 points mainstream') &&
-    mut.methodNote.includes('23 ECP') &&
-    mut.methodNote.includes('25/23 points'),
-    'MUT learner guidance must surface the current best-five/best-six and 2026/current IT threshold conflicts without calculating a score',
+    mut.methodNote.includes('25/23 points') &&
+    mut.methodNote.includes('current ICT page says 24/23') &&
+    mut.methodNote.includes('historical, not a verified 2027 policy'),
+    'MUT learner guidance must distinguish the undated best-five page, 2026 prospectus, current ICT figures and historical-only six-subject rule without calculating a score',
   )
   assert.equal(mut2027Courses.length, 19,
     'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
