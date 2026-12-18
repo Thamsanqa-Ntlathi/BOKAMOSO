@@ -30,10 +30,6 @@ const uwcMath40OrMathLit60 = {
   anyOf: ['maths'], min: 40, label: 'Mathematics or Mathematical Literacy',
   alternatives: [{ anyOf: ['maths-lit'], min: 60 }],
 }
-const uwcMath50OrMathLit60 = {
-  anyOf: ['maths'], min: 50, label: 'Mathematics or Mathematical Literacy',
-  alternatives: [{ anyOf: ['maths-lit'], min: 60 }],
-}
 const uwcMath50OrMathLit70 = {
   anyOf: ['maths'], min: 50, label: 'Mathematics or Mathematical Literacy',
   alternatives: [{ anyOf: ['maths-lit'], min: 70 }],
