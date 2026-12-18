@@ -50,7 +50,7 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Meets minimum', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
@@ -58,7 +58,10 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
 function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
-  const st = STATUS_STYLE[match.status]
+  const st = !match.aps.calculated
+    ? { label: 'Add results', bg: 'rgba(71,160,160,0.14)', fg: 'var(--ok-teal-deep)' }
+    : STATUS_STYLE[match.status]
+  const scoreName = uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
@@ -77,7 +80,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · needs {scoreName} {match.course.minAps} {uni.scaleLabel}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -93,6 +96,29 @@ function MatchCard({ match }: { match: CourseMatch }) {
       </button>
       {open && (
         <div className="animate-rise border-t px-5 pt-4 pb-5" style={{ borderColor: 'rgba(0,0,0,0.07)' }}>
+          {match.aps.calculated ? (
+            <div className="rounded-xl p-4" style={{ background: 'rgba(71,160,160,0.08)' }}>
+              <p className="label-caps">
+                {scoreName}: {match.aps.total} {uni.scaleLabel}
+              </p>
+              <ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2" style={{ color: 'var(--ok-ink-soft)' }}>
+                {match.aps.counted.map((item) => (
+                  <li key={item.subject}>
+                    {subjectLabel(item.subject)}: {item.mark}%{uni.method === 'maties' ? ' included in average' : ` → ${item.points} pts`}
+                  </li>
+                ))}
+              </ul>
+              {match.aps.excluded.length > 0 && (
+                <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Not counted: {match.aps.excluded.map((item) => subjectLabel(item.subject)).join(', ')}.
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="rounded-xl p-4 text-sm" style={{ background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink-soft)' }}>
+              {match.aps.notes[0] ?? 'Add the required subject marks before this score can be calculated.'}
+            </p>
+          )}
           {match.gaps.length > 0 && (
             <ul className="space-y-1 text-sm" style={{ color: 'var(--ok-coral)' }}>
               {match.gaps.map((g) => (
@@ -166,7 +192,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: pass.type === "Bachelor's Degree access" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
@@ -197,7 +223,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending'
+                    ? 'Not verified'
+                    : !aps.calculated
+                      ? 'Not calculated'
+                      : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -206,6 +236,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {aps.notes.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                      {aps.notes.map((note) => <li key={note}>• {note}</li>)}
+                    </ul>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
@@ -233,7 +268,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'}: {uni.method === 'pending'
+                      ? 'not verified'
+                      : !aps.calculated
+                        ? 'not calculated'
+                        : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
@@ -250,6 +289,10 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {uni.method === 'pending' ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
+                </div>
+              ) : matches.length === 0 ? (
+                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  The university’s APS method is available, but its programme requirements are not yet in Bokamoso’s course catalogue. Check the official qualification page before applying.
                 </div>
               ) : qualifying.length > 0 && (
                 <>
@@ -275,14 +318,20 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
-                score —{' '}
-                <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
-                  ask the guide
-                </button>{' '}
-                for routes around them.
-              </p>}
+              {uni.method !== 'pending' && matches.length > 0 && !aps.calculated && (
+                <p className="mt-6 rounded-xl border border-dashed bg-white/70 p-4 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  Complete the missing {uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'} subject components above before Bokamoso can assess these programme matches. No eligibility decision has been made yet.
+                </p>
+              )}
+              {uni.method !== 'pending' && matches.length > 0 && aps.calculated && (
+                <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes have additional APS or subject requirements not yet met —{' '}
+                  <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                    ask the guide
+                  </button>{' '}
+                  for routes around them.
+                </p>
+              )}
             </div>
           )
         })}

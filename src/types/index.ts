@@ -10,10 +10,14 @@ export interface LearnerProfile {
   grade: '11' | '12' | 'matriculated'
   province: string
   interests: string[]
+  /** Exact subject entered at Home Language level on the NSC. */
+  homeLanguageSubject?: string
+  /** Subject result corresponding to the intended institution's language of learning and teaching. */
+  languageOfLearning?: string
   subjects: SubjectMark[]
 }
 
-export type ApsMethod = 'standard7' | 'standard8' | 'wits' | 'uwc' | 'uct' | 'maties' | 'pending'
+export type ApsMethod = 'standard7' | 'standard8' | 'uj' | 'wits' | 'uwc' | 'uct' | 'maties' | 'unisa' | 'ufs' | 'pending'
 
 export interface University {
   id: string
@@ -64,6 +68,8 @@ export interface ApsResult {
   uni: University
   total: number
   max: number
+  /** False when a required subject basket is incomplete and no APS should be shown. */
+  calculated: boolean
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]

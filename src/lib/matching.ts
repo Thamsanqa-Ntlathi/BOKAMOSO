@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
-import { coursesFor } from '@/data/courses'
-import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { coursesFor } from '../data/courses.ts'
+import { subjectLabel } from '../data/subjects.ts'
+import { bestIn, computeAps } from './aps.ts'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -17,14 +17,20 @@ export function evaluateCourse(
   const result = aps ?? computeAps(uni, profile)
   const gaps: string[] = []
 
-  // APS gap
-  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
-  if (apsShort > 0) {
-    gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+  // A missing subject basket is not an APS score; never describe it as zero points.
+  const apsShort = result.calculated ? Math.max(0, Math.ceil(course.minAps - result.total)) : 0
+  if (result.calculated && apsShort > 0) {
+    const scoreName = uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'
+    const unit = uni.method === 'maties' ? 'percentage points' : uni.method === 'ufs' ? 'AP points' : 'APS points'
+    gaps.push(`${uni.short} ${scoreName} ${result.total} vs ${course.minAps} needed (${apsShort} ${unit} short)`)
+  } else if (!result.calculated) {
+    const scoreName = uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'
+    gaps.push(`${uni.short} ${scoreName} not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
   }
 
   // Subject requirements
   let missedSubjects = 0
+  let withinOneBandSubjects = 0
   for (const req of course.requirements) {
     const best = bestIn(profile, req.anyOf)
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
@@ -33,14 +39,15 @@ export function evaluateCourse(
       gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
     } else if (best.mark < req.min) {
       missedSubjects += 1
+      if (req.min - best.mark <= 10) withinOneBandSubjects += 1
       gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
     }
   }
 
   let status: MatchStatus
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (result.calculated && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
+  } else if (result.calculated && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1 && withinOneBandSubjects === 1))) {
     // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
     status = 'close'
   } else {
@@ -52,10 +59,18 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const aps = computeAps(uni, profile)
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((course) => {
+      // UCT and Wits require programme-specific subjects in their counted baskets.
+      const requiredSubjectKeys = uni.method === 'wits' || uni.method === 'uct'
+        ? course.requirements
+            .map((requirement) => bestIn(profile, requirement.anyOf)?.subject)
+            .filter((key): key is string => Boolean(key))
+        : []
+      const aps = computeAps(uni, profile, requiredSubjectKeys)
+      return evaluateCourse(course, uni, profile, aps)
+    })
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
