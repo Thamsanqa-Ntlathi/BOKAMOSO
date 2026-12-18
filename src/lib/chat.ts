@@ -80,7 +80,7 @@ function improveTips(ctx: ChatContext, input: string): string {
     'General APS strategy:\n' +
     '• UP: six recognised 20-credit subjects on the standard 1–7 scale; check programme subject rules separately.\n' +
     '• UJ: two languages, Maths/Maths Literacy and three other subjects; marks of 10% or lower are not counted.\n' +
-    '• NWU: six best recognised subjects, excluding Life Orientation; the 2027 prospectus example follows the standard 1–7 NSC bands.\n' +
+    '• NWU: 2027 prospectus confirms six best subjects excluding Life Orientation, but the current percentage-to-point table needs clarification before a score is shown.\n' +
     '• UKZN: its 2027 prospectus contains conflicting 90–100% point values, so Bokamoso does not guess.\n' +
     '• Wits/UWC: weighted subject columns make the chosen subject and band important.\n' +
     '• UCT: every percentage point counts, but a subject below 40% scores zero. Stellenbosch uses an average, not band points.'
