@@ -274,11 +274,11 @@ Sources (official SMU pages checked 18 December 2026; source year is stated wher
 - Science and Technology programme list: https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/
 
 ### Sol Plaatje University (SPU)
-**Status: pending — the latest official undergraduate prospectus located remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 16 December 2026.**
+**Status: pending — the latest directly retrievable official undergraduate prospectus remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 18 December 2026.**
 
 The official SPU application page states that applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed.
 
-The official undergraduate prospectus index says to download the “latest” undergraduate prospectus, but exposes only a short-link. The redirect destination was not readable during this recheck. SPU's separate official admission-requirements page explicitly states that its minimum academic requirements are for **2026**. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
+The official undergraduate prospectus index says to download the “latest” undergraduate prospectus, but exposes only a short-link. The redirect destination was not readable during the 18 December recheck. SPU's separate official admission-requirements page has a title referring to 2025 while its body explicitly says that minimum academic requirements are for **2026**; this title/body mismatch is not treated as 2027 evidence. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
 
 A document titled **Sol Plaatje University Undergraduate Prospectus 2027** has surfaced on a third-party host:
 https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
@@ -287,19 +287,19 @@ Its cover identifies it as the 2027 edition, and its admission-requirements page
 
 The 2026 prospectus does publish a weighted points table:
 - NSC score: 90–100% = 8; 80–89% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
-- The same table has a separate additional-points column headed **Mathematics and Language (HL)**: +2 for 60–100%, +1 for 40–59%, and 0 below 40%.
-- Life Orientation has its own separate points column: 4 at 90–100%, 3 at 80–89%, 2 at 70–79%, 1 at 60–69%, and 0 below 60%.
+- One combined additional-points column is headed **Mathematics and Language (HL)**: +2 for 60–100%, +1 for 40–59%, and 0 below 40%. It is not presented as two separate columns or as a clear per-subject multiplication rule.
+- Life Orientation has its own separate points column: 4 at 90–100%, 3 at 80–89%, 2 at 70–79%, 1 at 60–69%, and 0 below 60%. The source does not explain how this LO column is incorporated into the final total or capped.
 - The prospectus states English Home Language at NSC Level 4 or English First Additional Language at Level 5 as the language minimum, and says the language bonus applies to any official Home Language.
 
 This evidence is not enough to configure a reusable calculator for 2027. The official 2026 table is historical for the 2027 intake; the published table does not, by itself, fully define the number and selection of subjects to sum, the treatment/cap of the additional points, or all programme-specific exceptions. The PDF was checked for an explicit “six best” / “best six” rule and none was found in the prospectus text. Programme minima from the 2026 PDF (for example, BSc APS 30 and Higher Certificate in Court Interpreting APS 25) are not promoted as verified 2027 thresholds.
 
-**Historical programme-reference tranche added to the catalogue (16 December 2026):** eight programme rows have been transcribed from the official 2026 Undergraduate Prospectus: BA (APS 30), BCom Accounting (30), BCom Economics (30), BEd Foundation Phase / EDU720 (30), BEd Intermediate Phase / EDU723 (30), BEd Intermediate Phase / EDU724 (30), Diploma in ICT: Applications Development (25) and Diploma in Agriculture (25). All eight are tagged with source year 2026, linked to the official prospectus PDF page, and display an explicit historical-only warning. The source-backed subject conditions are represented where they can be modelled without flattening alternatives; BCom Accounting's Mathematics 5 OR Mathematics 4 plus Accounting 3 remains in the route note. These eight rows increase the registry to **459 university programme records across 26 programme-bearing institutions**. They do not establish 2027 requirements, a live intake or campus availability. SPU remains pending, and every route is review / not assessed with no learner APS, maximum or points deficit.
+**Historical programme-reference tranche expanded (18 December 2026):** ten programme rows are now transcribed from the official 2026 Undergraduate Prospectus: BA (APS 30), BCom Accounting (30), BCom Economics (30), BEd Foundation Phase / EDU720 (30), BEd Intermediate Phase / EDU723 (30), BEd Intermediate Phase / EDU724 (30), Diploma in ICT: Applications Development (25), Diploma in Agriculture (25), BSc Data Science (30) and Bachelor of Environmental Science (30). All ten are tagged with source year 2026, linked to the official prospectus PDF page, and display an explicit historical-only warning. Current undated EMS, Education and NAS faculty pages are linked as secondary cross-checks where they add evidence, but do not overwrite the primary source year. The Data Science overview table lists SAQA ID 96105 while the detailed programme page prints 97908; the SAQA register verifies 96105 as Data Science and 97908 as the general BSc, so the course record preserves 96105 and visibly notes the prospectus discrepancy. The BEnvSc current page omits detailed Level 4 science thresholds, which remain sourced to the 2026 prospectus only. The ten 2026 rows do not establish 2027 requirements, a live intake or campus availability. They increase the working registry to **505 programme records across all 26 public universities**. SPU remains pending, and every route is review / not assessed with no learner APS, maximum or points deficit.
 
 The third-party-hosted 2027 prospectus copy is recorded above as a discovery lead. Its scoring table matches the official 2026 matrix, but the copy's provenance and its subject-slot/bonus aggregation rules are not confirmed through an SPU-controlled source. It is not used to activate the calculator.
 
 **Implementation decision:** keep SPU pending, with maximum 0 and no calculated learner score. Do not copy the 2026 score table into a 2027 method or infer subject-selection and weighting rules from programme APS thresholds. Recheck when SPU publishes a verifiable 2027 prospectus or a complete official admissions calculator specification.
 
-Sources (official SPU pages; reviewed 16 December 2026):
+Sources (official SPU pages; reviewed 18 December 2026):
 - 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
 - Official prospectus index (latest undergraduate prospectus link): https://www.spu.ac.za/index.php/prospectus-2026/
 - Official 2026 Undergraduate Prospectus, admission scoring table (PDF page 2): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
