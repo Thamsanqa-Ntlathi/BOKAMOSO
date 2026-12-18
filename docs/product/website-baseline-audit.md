@@ -426,3 +426,12 @@ A second code audit found that the old matcher labelled a course "Within reach" 
 A further edge case was identified during the NSC rule review: the previous implementation required exactly one Home Language row and therefore blocked learners who legitimately offer more than one official language at Home Language level. The estimate now requires at least one Home Language and checks whether any such subject reaches 40%, while still requiring two other subjects at 40% and the remaining three subjects at 30% or higher. Regression tests cover multiple Home Languages, reordered subject rows, a Home Language below 40%, and a profile with no Home Language identified.
 
 This follows the DBE's published NSC minimum pattern and the National Curriculum Statement regulations, which explicitly address candidates offering more than one official language at Home Language level. This remains a marks-based estimate only; BOKAMOSO cannot verify SBA submission, condonation, concessions, or the final Umalusi certificate. Official references: [DBE NSC FAQs](https://www.education.gov.za/Curriculum/NationalSeniorCertificate%28NSC%29Examinations/FAQsonExams.aspx) and [NCS Regulations, Grade R–12](https://www.education.gov.za/Portals/0/Documents/Policies/Regulations%20Pertaining%20to%20the%20National%20Curriculum%20Statement%20Grade%20R%20to%2012%20Nov%202015.pdf).
+
+
+## Unsupported APS configuration hardening — 18 December 2026
+
+A further fail-closed review identified a runtime edge case: the TypeScript APS method union protects normal compile-time records, but it cannot protect against malformed runtime institution data or a future method key being introduced before its calculator is implemented. The APS readiness gate and calculation switch now explicitly return `unverified` with a zeroed, empty result for unsupported method values. This prevents an unknown method from falling through to an apparently ready state or an undefined calculation result.
+
+A dedicated regression test supplies an unsupported method at runtime and asserts that readiness is `unverified`, the numeric total remains zero, and no subjects are counted. This is an additional guard; it does not verify any new university formula or enable any previously blocked institution.
+
+The latest CI run for this addition is tracked on the exact PR head. Merge and deployment remain blocked until the full quality workflow completes successfully and the remaining P0 acceptance work is reviewed.
