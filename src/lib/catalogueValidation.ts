@@ -94,7 +94,7 @@ export function validateCourseCatalogue(
       if (university && university.verificationStatus !== 'verified') {
         issues.push({ path, message: 'Programme cannot be verified while its institution APS method is not verified.' })
       }
-      if (university && (!university.verificationYear || !/^\\d{4}$/.test(university.verificationYear))) {
+      if (university && (!university.verificationYear || !/^\d{4}$/.test(university.verificationYear))) {
         issues.push({ path, message: 'Verified programme requires its institution APS method to have a four-digit verification year.' })
       }
       if (university && (!university.verificationSource || !isHttpsUrl(university.verificationSource))) {
