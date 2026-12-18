@@ -1261,6 +1261,29 @@ const diplomaPass = matricPassType(profile({
   geography: 30,
   'life-orientation': 20,
 }))
-same(diplomaPass.type, 'Diploma access', 'NSC Diploma endorsement recognises the three-subject 40% pattern')
+same(diplomaPass.type, 'Diploma access', 'NSC Diploma endorsement recognises four academic subjects at 40% and the remaining academic subjects at 30%')
+
+const diplomaMissingSecondOther30 = matricPassType(profile({
+  'sepedi-hl': 40,
+  maths: 50,
+  'physical-sciences': 50,
+  accounting: 40,
+  geography: 20,
+  'english-fal': 30,
+  'life-orientation': 30,
+}))
+same(diplomaMissingSecondOther30.type, 'Higher Certificate access', 'A learner with only one further academic subject at 30% is not incorrectly labelled Diploma endorsed')
+
+const bachelorWithHomeLanguageAt50 = matricPassType(profile({
+  'sepedi-hl': 50,
+  'english-fal': 30,
+  maths: 50,
+  accounting: 50,
+  'physical-sciences': 50,
+  geography: 20,
+  'life-orientation': 30,
+}))
+same(bachelorWithHomeLanguageAt50.type, "Bachelor's Degree access", 'The four 50% academic subjects may include Home Language under the DBE 2025 table')
+
 
 console.log(`Admissions logic checks passed: ${assertions} assertions, including subject-key validation and full-profile smoke tests across ${UNIVERSITIES.length} universities and ${COURSES.length} programmes.`)
