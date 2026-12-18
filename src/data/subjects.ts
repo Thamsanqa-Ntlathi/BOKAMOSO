@@ -1,4 +1,8 @@
-/** Canonical CAPS subject keys used across the app */
+/** Canonical CAPS subject keys used across the app.
+ * The DBE's FET subject list includes all 11 official languages at Home and
+ * First Additional levels (NCS Regulations, Annexure D, Table A1).
+ * https://www.education.gov.za/Portals/0/Documents/Policies/Regulations%20NCS%2005%20Feb%202021.pdf
+ */
 export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'english-hl', label: 'English Home Language' },
   { key: 'english-fal', label: 'English First Additional Language' },
@@ -10,6 +14,18 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'isixhosa-fal', label: 'isiXhosa First Additional Language' },
   { key: 'sesotho-hl', label: 'Sesotho Home Language' },
   { key: 'sesotho-fal', label: 'Sesotho First Additional Language' },
+  { key: 'isindebele-hl', label: 'isiNdebele Home Language' },
+  { key: 'isindebele-fal', label: 'isiNdebele First Additional Language' },
+  { key: 'sepedi-hl', label: 'Sepedi Home Language' },
+  { key: 'sepedi-fal', label: 'Sepedi First Additional Language' },
+  { key: 'setswana-hl', label: 'Setswana Home Language' },
+  { key: 'setswana-fal', label: 'Setswana First Additional Language' },
+  { key: 'siswati-hl', label: 'siSwati Home Language' },
+  { key: 'siswati-fal', label: 'siSwati First Additional Language' },
+  { key: 'tshivenda-hl', label: 'Tshivenda Home Language' },
+  { key: 'tshivenda-fal', label: 'Tshivenda First Additional Language' },
+  { key: 'itsonga-hl', label: 'itsonga Home Language' },
+  { key: 'itsonga-fal', label: 'itsonga First Additional Language' },
   { key: 'maths', label: 'Mathematics' },
   { key: 'maths-lit', label: 'Mathematical Literacy' },
   { key: 'tech-maths', label: 'Technical Mathematics' },
