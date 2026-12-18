@@ -638,8 +638,8 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
     }
   }
   // IEB Further Studies / Advanced Programme results can contribute to Wits
-  // APS, but they are not NSC subjects and cannot replace one of the seven
-  // results used to estimate an NSC certificate endorsement.
+  // APS, but they are not registered NSC subjects and do not count towards
+  // NSC certificate or endorsement thresholds.
   // Additional NSC subjects may be offered when the learner meets the
   // three-year programme and internal-assessment conditions. Count all
   // registered NSC results supplied; Further Studies remain separate.
@@ -661,10 +661,10 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
     }
   }
 
-  // The DBE's 2025 NSC results table distinguishes the basic NSC pass
-  // pattern from each higher-education endorsement. LO is part of the
-  // seven-subject pass count, but is excluded from the 20-credit subject
-  // counts used for Diploma and Bachelor's entry.
+  // The DBE's 2025 NSC results table distinguishes the baseline NSC pass
+  // pattern from each higher-education endorsement. Life Orientation can
+  // contribute to the general pass count but is excluded from 20-credit
+  // academic-subject counts for Diploma and Bachelor's entry.
   const otherSubjects = marks.filter((m) => m !== homeLanguage)
   const academicSubjects = marks.filter((m) => !isLO(m.subject))
   const homeLanguageOk = (homeLanguage?.mark ?? 0) >= 40
@@ -709,6 +709,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
   if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
   if (enteredMarks.some((m) => isAP(m.subject))) detail += ' Further Studies / Advanced Programme results are excluded from the NSC certificate-pass estimate.'
+  detail += ' This mark-only estimate cannot verify subject registration, three-year SBA evidence, practical assessment, condonation or final Umalusi certification.'
 
   return { type, aps: aps6, qualifies, detail }
 }
