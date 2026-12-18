@@ -93,7 +93,11 @@ test('course matching rejects unknown subject keys even when passed a cached rea
 })
 
 test('course matching recalculates APS when a cached result is stale for changed marks', () => {
-  const result = evaluateCourse({ ...course, minAps: 42 }, uni, baseProfile, forgedReadyAps)
+  const changedProfile = {
+    ...baseProfile,
+    subjects: baseProfile.subjects.map((row) => ({ ...row, mark: 40 })),
+  }
+  const result = evaluateCourse({ ...course, minAps: 42 }, uni, changedProfile, forgedReadyAps)
   assert.notEqual(result.aps.total, forgedReadyAps.total)
   assert.equal(result.status, 'miss')
 })
