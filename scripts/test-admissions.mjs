@@ -2375,8 +2375,8 @@ try {
   const uzuluAdditionalCaoLeads = uzuluCourses.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/download/New_Programmes.html',
   )
-  assert.equal(uzuluCourses.length, 19,
-    'UNIZULU should expose nine detailed CAO Handbook routes and ten additional 2027 CAO Education listings while its institutional calculator remains disabled')
+  assert.equal(uzuluCourses.length, 22,
+    'UNIZULU should expose nine detailed CAO Handbook routes, ten additional 2027 CAO Education listings and three undated Computer Science programme-page leads while its institutional calculator remains disabled')
   assert.equal(uzuluHandbookCourses.length, 9,
     'Nine UNIZULU CAO Handbook routes must retain their detailed published minimums')
   assert.ok(uzuluHandbookCourses.every((course) =>
