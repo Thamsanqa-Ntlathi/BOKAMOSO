@@ -1,0 +1,108 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.ts'
+
+const sevenSubjects = [
+  { subject: 'english-hl', mark: 80 },
+  { subject: 'maths', mark: 75 },
+  { subject: 'physical-sciences', mark: 70 },
+  { subject: 'life-sciences', mark: 65 },
+  { subject: 'geography', mark: 60 },
+  { subject: 'history', mark: 55 },
+  { subject: 'life-orientation', mark: 85 },
+]
+
+const profile = (subjects = sevenSubjects) => ({
+  name: '',
+  grade: '12',
+  province: '',
+  interests: [],
+  subjects,
+})
+
+const verified = (method = 'standard7') => ({
+  id: 'test-university',
+  name: 'Test University',
+  short: 'Test',
+  city: 'Test',
+  province: 'Gauteng',
+  method,
+  methodNote: '',
+  scaleLabel: 'out of 42',
+  max: 42,
+  website: 'https://example.edu',
+  vibe: '',
+  verificationStatus: 'verified',
+  verificationYear: '2027',
+  verificationSource: 'https://example.edu/official-2027-prospectus',
+})
+
+test('accepts 0% and 100% as valid boundary marks', () => {
+  const result = validateProfile(profile([
+    { subject: 'english-hl', mark: 0 },
+    { subject: 'maths', mark: 100 },
+  ]))
+  assert.equal(result.valid, true)
+  assert.equal(result.completedSubjects.length, 2)
+})
+
+for (const mark of [-1, 101, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+  test(`rejects invalid mark ${String(mark)}`, () => {
+    const result = validateProfile(profile([
+      { subject: 'english-hl', mark },
+    ]))
+    assert.equal(result.valid, false)
+    assert.match(result.errors.join(' '), /0 to 100/)
+  })
+}
+
+test('rejects unknown subject keys and duplicate subject entries', () => {
+  const unknown = validateProfile(profile([{ subject: 'made-up-subject', mark: 70 }]))
+  assert.equal(unknown.valid, false)
+  assert.match(unknown.errors.join(' '), /not recognized/)
+
+  const duplicate = validateProfile(profile([
+    { subject: 'english-hl', mark: 70 },
+    { subject: 'english-hl', mark: 80 },
+  ]))
+  assert.equal(duplicate.valid, false)
+  assert.match(duplicate.errors.join(' '), /more than once/)
+})
+
+test('empty, one-mark and two-mark profiles remain incomplete', () => {
+  const uni = verified('standard7')
+  for (const subjects of [
+    [],
+    [{ subject: 'english-hl', mark: 80 }],
+    [{ subject: 'english-hl', mark: 80 }, { subject: 'maths', mark: 70 }],
+  ]) {
+    assert.equal(getApsReadiness(uni, profile(subjects)).status, 'incomplete')
+  }
+})
+
+test('a complete six-subject standard profile is ready only with dated source metadata', () => {
+  const complete = sevenSubjects.filter((row) => row.subject !== 'life-orientation')
+  const result = getApsReadiness(verified('standard7'), profile(complete))
+  assert.equal(result.status, 'ready')
+
+  const noSource = { ...verified('standard7'), verificationStatus: undefined }
+  assert.equal(getApsReadiness(noSource, profile(complete)).status, 'review-required')
+})
+
+test('Wits and UWC require seven subjects, English and Mathematics', () => {
+  const wits = verified('wits')
+  assert.equal(getApsReadiness(wits, profile(sevenSubjects)).status, 'ready')
+  assert.equal(getApsReadiness(wits, profile(sevenSubjects.slice(0, 6))).status, 'incomplete')
+  assert.equal(getApsReadiness(verified('uwc'), profile(sevenSubjects)).status, 'ready')
+  assert.equal(getApsReadiness(wits, profile([...sevenSubjects, { subject: 'accounting', mark: 70 }])).status, 'review-required')
+})
+
+test('institutions with pending APS methods stay unverified', () => {
+  assert.equal(getApsReadiness({ ...verified('pending'), verificationStatus: undefined }, profile()).status, 'unverified')
+})
+
+test('malformed profile containers are rejected', () => {
+  assert.equal(validateProfile(null).valid, false)
+  assert.equal(validateProfile({ ...profile(), subjects: null }).valid, false)
+  assert.equal(validateProfile({ ...profile(), interests: 'not-an-array' }).valid, false)
+})
