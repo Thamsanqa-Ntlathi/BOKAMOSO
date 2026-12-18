@@ -239,12 +239,13 @@ export const UNIVERSITIES: University[] = [
     short: 'UNISA',
     city: 'Pretoria',
     province: 'Gauteng',
-    method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
-    scaleLabel: 'official method pending',
-    max: 0,
+    method: 'unisa',
+    methodNote:
+      'UNISA’s 2027 general APS uses the NSC 1–7 scale across six recognised 20-credit subjects. Life Orientation is excluded. This is the academic APS only: qualification-specific subject requirements and UNISA’s wider selection process still apply.',
+    scaleLabel: 'out of 42',
+    max: 42,
     website: 'https://www.unisa.ac.za',
-    vibe: 'Official university prospectus and programme requirements should be checked before applying',
+    vibe: 'Distance-learning university with qualification-specific admission requirements and selection',
   },
   {
     id: 'ufs',
