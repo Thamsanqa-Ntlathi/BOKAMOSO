@@ -43,6 +43,8 @@ export interface SubjectRequirementOption {
   anyOf: string[]
   /** Minimum percentage for this option. */
   min: number
+  /** Optional applicability condition based on whether a subject was taken. */
+  when?: { subject: string; present: boolean }
 }
 
 export interface SubjectRequirement extends SubjectRequirementOption {
