@@ -406,7 +406,7 @@ try {
   }
 
 
-  // SPU's eight added catalogue entries are strictly historical 2026 references.
+  // SPU's ten added catalogue entries are strictly historical 2026 references.
   // The institution-wide score remains disabled until SPU publishes a complete
   // current formula, and the pending-method guard must keep every route unscored.
   const spu = UNIVERSITY_MAP.spu
