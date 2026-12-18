@@ -14,7 +14,10 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile, course.apsSubjectGroups ?? [], Boolean(course.includeLifeOrientationInAps), course.cputApsMethod ?? 'method1')
+  const requiredApsGroups = uni.method === 'wits'
+    ? [...course.requirements.map((requirement) => requirement.anyOf), ...(course.apsSubjectGroups ?? [])]
+    : course.apsSubjectGroups ?? []
+  const result = aps ?? computeAps(uni, profile, requiredApsGroups, Boolean(course.includeLifeOrientationInAps), course.cputApsMethod ?? 'method1')
   const gaps: string[] = []
 
   // A score based on fewer subjects than the institution requires is only provisional.
