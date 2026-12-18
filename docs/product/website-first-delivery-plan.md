@@ -135,3 +135,12 @@ This is a delivery baseline, not a claim that any gate has passed or that either
 ## Production HTTP smoke gate — 18 December 2026
 
 The root CI workflow now starts Vite's production preview after the build and runs `npm run smoke:web`. The smoke test confirms HTTP 200 for the production HTML, bundled JavaScript and stylesheet, PWA manifest, all declared manifest icons, and the service worker, and checks key HTML/manifest markers. The exact-head run #268 passed this gate. This increases confidence in the built artifact's static delivery but does not replace real browser interaction, responsive/mobile acceptance, or a post-deployment check against GitHub Pages.
+
+
+### Dependency security gate — completed 18 December 2026
+
+- Production dependency audit: zero findings after patching Lodash to 4.18.1 and Zod to 4.6.7.
+- Full dependency tree: zero low, moderate, high and critical findings after updating the TypeScript ESLint toolchain to 8.76.0 and applying semver-compatible lockfile fixes without a force upgrade.
+- Exact PR head `38bc11f16aa538447661b2f936c651ee58def5eb`: push run #297 and pull-request run #298 passed; 49/49 tests, lint, type-check/build, production HTTP smoke and both dependency audits passed.
+- Temporary one-time remediation workflows were removed; the ongoing quality workflow retains production and full-tree audit reporting.
+- Keep the audit gate active because dependency advisory databases change over time.
