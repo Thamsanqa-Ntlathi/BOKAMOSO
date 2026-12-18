@@ -10,3 +10,12 @@ export function canNavigateToStep(
   if (targetStep !== currentStep + 1) return false
   return canAdvance
 }
+
+/** Six distinct marks including English are the minimum to enter institution selection. */
+export function canContinueFromMarks(
+  completedSubjectCount: number,
+  hasEnglish: boolean,
+  profileValid: boolean,
+): boolean {
+  return profileValid && hasEnglish && Number.isInteger(completedSubjectCount) && completedSubjectCount >= 6
+}
