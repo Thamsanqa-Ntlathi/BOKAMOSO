@@ -429,8 +429,10 @@ try {
       'spu-bed-intermediate-edu724-2026',
       'spu-diploma-agriculture-2026',
       'spu-diploma-ict-applications-development-2026',
+      'spu-bachelor-of-science-data-science-2026',
+      'spu-bachelor-of-environmental-science-2026',
     ].sort(),
-    'SPU catalogue should contain only the eight deliberately transcribed 2026 routes',
+    'SPU catalogue should contain only the ten deliberately transcribed 2026 routes',
   )
   assert.ok(spuCourses.every((course) =>
     course.sourceYear === 2026 &&
@@ -447,6 +449,8 @@ try {
     'spu-bed-intermediate-edu724-2026': 'https://www.spu.ac.za/index.php/faculty-of-edu-programmes/',
     'spu-diploma-ict-applications-development-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
     'spu-diploma-agriculture-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    'spu-bachelor-of-science-data-science-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    'spu-bachelor-of-environmental-science-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
   }
   for (const [id, url] of Object.entries(spuCurrentPageSources)) {
     const course = spuCourses.find((item) => item.id === id)
@@ -455,7 +459,7 @@ try {
     ), `SPU historical route ${id} must retain the current faculty page as a clearly undated cross-check`)
   }
   assert.ok(spuCourses.every((course) => course.sourceYear === 2026),
-    'Adding current faculty cross-checks must not retag the eight primary 2026 source records as 2027')
+    'Adding current faculty cross-checks must not retag the ten primary 2026 source records as 2027')
 
   assert.deepEqual(
     Object.fromEntries(spuCourses.map((course) => [course.id, course.minAps])),
@@ -468,6 +472,8 @@ try {
       'spu-bed-intermediate-edu724-2026': 30,
       'spu-diploma-ict-applications-development-2026': 25,
       'spu-diploma-agriculture-2026': 25,
+      'spu-bachelor-of-science-data-science-2026': 30,
+      'spu-bachelor-of-environmental-science-2026': 30,
     },
     'SPU historic minimums must match the 2026 prospectus routes',
   )
@@ -475,12 +481,27 @@ try {
     ?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))
   assert.deepEqual(spuBaMathsRoute?.minimumBySubject, { maths: 30, 'maths-lit': 40 },
     'SPU BA must preserve the distinct Mathematics Level 2 and Mathematical Literacy Level 3 thresholds')
+  const spuDataScience = spuCourses.find((course) => course.id === 'spu-bachelor-of-science-data-science-2026')
+  assert.equal(spuDataScience?.saqaId, '96105',
+    'SPU Data Science must use the SAQA-verified Data Science identifier rather than the conflicting 97908 printed on the detailed prospectus page')
+  assert.ok(spuDataScience?.note.includes('detailed programme page instead prints 97908') &&
+    spuDataScience.note.includes('SAQA register identifies the general Bachelor of Science') &&
+    spuDataScience.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 60) &&
+    !spuDataScience.requirements.some((requirement) => requirement.anyOf.includes('maths-lit')),
+    'SPU Data Science must preserve Level 5 pure Mathematics, reject Mathematical Literacy and disclose the official prospectus ID discrepancy')
+  const spuEnvironmental = spuCourses.find((course) => course.id === 'spu-bachelor-of-environmental-science-2026')
+  assert.ok(spuEnvironmental?.minAps === 30 &&
+    spuEnvironmental.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.min === 50) &&
+    spuEnvironmental.requirements.some((requirement) => requirement.anyOf.includes('physical-sciences') && requirement.min === 50) &&
+    spuEnvironmental.requirements.some((requirement) => requirement.anyOf.includes('life-sciences') && requirement.min === 50) &&
+    !spuEnvironmental.requirements.some((requirement) => requirement.anyOf.includes('maths-lit')),
+    'SPU Environmental Science must preserve its Level 4 Mathematics, Physical Sciences and Life Sciences conditions, with no Mathematical Literacy route')
   const spuIctMathsRoute = spuCourses.find((course) => course.id === 'spu-diploma-ict-applications-development-2026')
     ?.requirements.find((requirement) => requirement.anyOf.includes('maths-lit'))
   assert.deepEqual(spuIctMathsRoute?.minimumBySubject, { maths: 40, 'maths-lit': 60 },
     'SPU ICT diploma must preserve Mathematics Level 3 vs Mathematical Literacy Level 5')
   const spuMatches = matchesForUniversity(spu, highMarksPendingProfile)
-  assert.equal(spuMatches.length, 8, 'All eight historical SPU routes must appear in learner results')
+  assert.equal(spuMatches.length, 10, 'All ten historical SPU routes must appear in learner results')
   assert.ok(spuMatches.every((match) =>
     match.status === 'review' &&
     match.aps.total === 0 &&
