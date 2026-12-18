@@ -200,8 +200,12 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
         {step === 1 && (
           <div className="animate-rise mt-10">
             <p className="max-w-2xl" style={{ color: 'var(--ok-ink-soft)' }}>
-              Enter your subject percentages as they appear on your report. Include Life Orientation — some
-              universities count it. English is required for every calculation.
+              Enter your NSC subject percentages as they appear on your report. Include Life Orientation — some
+              universities count it. English is required for the university comparisons.
+            </p>
+            <p className="mt-2 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              IEB Further Studies results (Afrikaans, English, Mathematics or Physics) are separate from your seven NSC subjects.
+              They may count towards Wits APS, but they never replace an NSC subject or count towards your NSC certificate-pass estimate.
             </p>
             <div className="mt-6 space-y-3">
               {profile.subjects.map((row, i) => (
