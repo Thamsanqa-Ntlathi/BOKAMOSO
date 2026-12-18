@@ -375,3 +375,27 @@ Official sources:
 - UP Faculty of Law 2027 infographic (BA Law): https://drupalwebprod-files.up.ac.za/Public/2026-02/UP_Law%202027_infographic_How%20to%20choose_web.pdf?VersionId=_2hLza01KEwN_L9uT7e4eOyphwM0lLkp
 
 Four new regression tests now check the converted programme minimums, the special foundation/extended pathways, strict Physical Sciences versus Life Sciences treatment, and source-backed BEng programme matching. The website catalogue validator also checks that a “verified” programme has a secure 2027 source and a verified matching institutional APS method.
+
+
+## UWC 2027 APS and programme catalogue verification — 18 December 2026
+
+The official UWC 2027 admissions criteria publish a dated weighted APS table and the live official calculator specifies the seven subject slots. The university-level method is now source-verified for the 2027 intake in the code: English and pure Mathematics use the dedicated 0–15 points column, Life Orientation uses the 0–3 column, and the remaining subjects use the 0–8 column. Mathematical Literacy is placed in the other-subject column rather than the pure Mathematics column. The seven slots are English, another language, Mathematics or Mathematical Literacy, Life Orientation, and the best three other subjects. The computed maximum is 65.
+
+The older UWC course catalogue contained broad and undated thresholds and a Medicine entry not listed in the UWC 2027 admissions criteria. Those records were replaced with 22 named 2027 programme entries from the official admissions criteria. The entries distinguish separate qualifications and routes and carry the 2027 official source URL/year. Encoded requirements now use alternative subject routes (for example Mathematics 50% **or** Maths Literacy 70%), explicit Life/Physical Sciences minima, faculty language criteria, and conditional Accounting rules where the source permits Mathematics 60% in place of Accounting 60%.
+
+Selected programme examples from the 2027 source:
+- Social Work: 34 UWC points; English HL 50% or FAL 60%; another language 50%; Mathematics 40% or Maths Literacy 50%.
+- Community Development: 30 points with the same listed language and maths alternatives.
+- Physiotherapy: 39 points; Mathematics 50% or Maths Literacy 70%; Life Sciences and Physical Sciences both 50%.
+- Nursing: 30 points; Mathematics 50% or Maths Literacy 70%; Life Sciences 50%.
+- BCom Accounting (three-year): Mathematics 50% and Accounting 60%, with Accounting waived where Mathematics is at least 60%.
+- LLB and BA Law: 37 points, subject to the faculty language and maths/maths-literacy alternatives.
+- Pharmacy: 38 points; Mathematics, Physical Sciences and Life Sciences each 50%.
+- Dental Surgery: 40 points; Mathematics, Physical Sciences and Life Sciences each 50%.
+- Oral Health: 33 points; Mathematics 40% or Maths Literacy 50%; Life Sciences 50%.
+
+Source: https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf. The general points conversion is also exposed through UWC's official calculator: https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator.
+
+The shared language-neutral APS contract now includes a UWC 2027 seven-subject maximum vector alongside the UP and NWU vectors. This gives the future Android and iOS calculators a common UWC test case instead of reimplementing the weighted table independently. New tests check the UWC maximum score, the Math Literacy points column, the 22 catalogue records and their source metadata, Social Work alternative entry thresholds, the Accounting/Mathematics conditional rule, and the separate Life/Physical Sciences requirements for Physiotherapy.
+
+A source-backed programme minimum is not an admission guarantee; selection, capacity, campus, deadlines, and any additional faculty requirements remain controlled by UWC. The catalogue currently records the general entry criteria explicitly shown in the 2027 admissions document and does not infer unstated selection extras.
