@@ -860,6 +860,13 @@ test('UP 2027 BEng requires all three published subject minimums before a confir
   assert.equal(nearMiss.status, 'close')
   assert.notEqual(nearMiss.status, 'qualify')
   assert.match(nearMiss.gaps.join(' '), /Physical Sciences 69% vs 70% needed/)
+
+  const largerGap = profile(lowPhysicalSciences.subjects.map((row) =>
+    row.subject === 'physical-sciences' ? { ...row, mark: 59 } : row,
+  ))
+  const notClose = evaluateCourse(beng, UNIVERSITY_MAP.up, largerGap)
+  assert.equal(notClose.status, 'miss')
+  assert.match(notClose.gaps.join(' '), /Physical Sciences 59% vs 70% needed/)
 })
 
 
@@ -895,6 +902,11 @@ test('UWC 2027 Social Work accepts English FAL 60%, another language 50%, and Ma
     row.subject === 'maths-lit' ? { ...row, mark: 49 } : row,
   ))
   assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, belowMathsLiteracyMinimum).status, 'close')
+
+  const farBelowMathsLiteracyMinimum = profile(eligible.subjects.map((row) =>
+    row.subject === 'maths-lit' ? { ...row, mark: 30 } : row,
+  ))
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, farBelowMathsLiteracyMinimum).status, 'miss')
 })
 
 test('UWC 2027 BCom Accounting applies the Mathematics 60% exception to the Accounting 60% rule', () => {
