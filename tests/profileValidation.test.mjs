@@ -477,8 +477,8 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
       true,
     )
   }
-  assert.equal(getApsReadiness(UNIVERSITY_MAP.nwu, profile(marks)).status, 'ready')
-  assert.equal(calculateNwuAps(marks).total >= mahikeng.minAps, true)
+  assert.equal(getApsReadiness(UNIVERSITY_MAP.nwu, marks).status, 'ready')
+  assert.equal(calculateNwuAps(marks.subjects).total >= mahikeng.minAps, true)
 
   const potchefstroomProfile = profile([
     { subject: 'english-fal', mark: 40 },
