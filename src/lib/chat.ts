@@ -134,28 +134,21 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'Money should never be the reason you don’t apply. In South Africa:\n' +
-        '• NSFAS funds tuition, accommodation and a living allowance for eligible students at public universities and TVET colleges — apply at nsfas.org.za as soon as applications open.\n' +
-        '• Universities award their own merit bursaries, often automatically from your marks.\n' +
-        '• Check the Sector Education and Training Authorities (SETAs) for learnerships in your field.',
+        'Funding rules and application windows can change, and eligibility depends on your circumstances and chosen institution. NSFAS provides financial assistance to eligible students at public universities and TVET colleges; check the current eligibility criteria, allowance rules and application status on the official NSFAS website. Also check the official bursary and financial-aid page for each institution and relevant SETA opportunities. Do not rely on an agent who promises guaranteed funding or admission.',
     }
 
   if (has(input, ['apply', 'application', 'deadline', 'when do', 'open', 'closing']))
     return {
       role: 'assistant',
       text:
-        'Timing matters more than most families realise:\n' +
-        '• Universities make provisional offers on your final Grade 11 results — apply during Grade 11, not after matric.\n' +
-        '• Most universities open applications around April–June and close between June and September; medicine and health sciences close earlier.\n' +
-        '• You can apply to several universities through their own portals — application fees are roughly R100–R300 each (waived for NSFAS applicants at some).\n' +
-        '• Write the NBTs early if your universities ask for them.',
+        'Application dates and fees are not the same across South African institutions. They can differ by intake year, qualification, campus and programme, and selection programmes may close earlier than the general application period. For each course, check the institution’s current official admissions portal and prospectus for: the opening and closing dates, campus, required documents, application fee, any fee waiver rules, and extra selection steps. Some institutions use Grade 11 results for provisional assessment, but the current programme rules decide this and final selection normally depends on final results. Do not use a date or fee quoted for another university as a substitute.',
     }
 
   if (has(input, ['nbt']))
     return {
       role: 'assistant',
       text:
-        'The National Benchmark Tests (NBTs) measure academic readiness — the AQL (language & quantitative literacy) and MAT (mathematics). Several universities fold NBT results into selection (Wits medicine, UCT health sciences, Stellenbosch law, UP health sciences). Book them early in the year at nbt.ac.za; you write them once and results go to the universities you choose.',
+        'The National Benchmark Tests assess academic readiness. The AQL assesses academic and quantitative literacy, while MAT assesses mathematics. Whether you need one or both depends on the exact institution and programme. Check the current official course requirements and NBT registration information for the applicable test, dates, result-sharing rules and fees before booking. BOKAMOSO will not assume that every programme requires an NBT.',
     }
 
   if (has(input, ['improve', 'boost', 'upgrade', 'increase', 'raise', 'better marks', 'push my']))
@@ -198,12 +191,31 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
   if (has(input, ['qualify', 'options', 'what can i study', 'what can i do', 'matches', 'stand', 'eligible', 'courses for me']))
     return { role: 'assistant', text: matchSummary(ctx), chips: ['How do I improve my APS?', 'What if I just miss the cut-off?', 'How do applications work?'] }
 
-  if (has(input, ['aps', 'how is it calculated', 'how does', 'points score', 'what is aps', 'explain']))
+  if (has(input, ['aps', 'how is it calculated', 'how does', 'points score', 'what is aps', 'explain'])) {
+    if (ctx.selectedUnis.length === 0) {
+      return {
+        role: 'assistant',
+        text: 'APS means Admission Point Score. South African institutions do not all use the same formula. Select the institutions you want to compare, then BOKAMOSO will either show a score from a method verified for your intake year or explain why the calculation is paused. Programme subject minimums and selection steps are checked separately.',
+      }
+    }
+
+    const institutionLines = ctx.selectedUnis.map((uni) => {
+      const result = computeAps(uni, ctx.profile)
+      if (result.readiness === 'ready') {
+        return `• ${uni.short}: ${result.total} ${uni.scaleLabel} (method source checked for the ${ctx.profile.admissionYear} intake)`
+      }
+      const reason = result.notes[0] ?? 'The profile or official source check is incomplete.'
+      return `• ${uni.short}: no score shown — ${reason}`
+    })
+
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on your best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), and Stellenbosch simply averages your best 6 subjects. Your results below show all of them side by side.',
+        'APS is a university-specific score, not a national formula. Here is the current status for the institutions you selected:\\n' +
+        institutionLines.join('\\n') +
+        '\\n\\nA ready APS calculation is not a programme admission decision. Each course can have its own subject minimums, campus/language rules, NBTs, portfolios, selection steps and capacity limits. A paused calculation does not mean you do not qualify.',
     }
+  }
 
   return {
     role: 'assistant',
