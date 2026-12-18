@@ -38,13 +38,16 @@ export const UNIVERSITIES: University[] = [
     short: 'UP',
     city: 'Pretoria',
     province: 'Gauteng',
-    method: 'standard7',
+    method: 'up',
     methodNote:
-      'The classic APS: your six best subjects excluding Life Orientation, scored on the standard 7-point scale (80%+ = 7). English and Mathematics (or Maths Literacy) must be included. Max 42.',
+      'For 2027, UP uses the six highest recognised 20-credit subjects on the NSC 1–7 scale. Life Orientation is a 10-credit subject and is excluded. English, Mathematics and science achievement requirements are checked separately for each programme. Max 42.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.up.ac.za',
     vibe: 'Large, full-service university — strong in law, engineering, veterinary and health sciences',
+    verificationStatus: 'verified',
+    verificationYear: '2027',
+    verificationSource: 'https://drupalwebprod-files.up.ac.za/Public/2026-03/Undergraduate%20Brochure%202027%20-%20Theology%20and%20Religion_Feb%202026.pdf?VersionId=jN5SNgQmWWHdv4wnGOFpyV0846V0dTMB',
   },
   {
     id: 'uj',
