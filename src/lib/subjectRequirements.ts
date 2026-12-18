@@ -65,10 +65,21 @@ export function evaluateSubjectCountRequirement(
   subjects: SubjectMark[],
 ): SubjectRequirementEvaluation {
   const excluded = new Set(requirement.exclude ?? [])
-  const eligible = subjects.filter(
-    (row): row is SubjectMark & { mark: number } =>
-      typeof row.mark === 'number' && !excluded.has(row.subject),
-  )
+  const seen = new Set<string>()
+  const eligible: (SubjectMark & { mark: number })[] = []
+
+  for (const row of subjects) {
+    if (typeof row.mark !== 'number' || excluded.has(row.subject)) continue
+    if (seen.has(row.subject)) {
+      return {
+        met: false,
+        gap: `${requirement.label}: duplicate subject entries were found; correct your marks before this requirement can be checked`,
+      }
+    }
+    seen.add(row.subject)
+    eligible.push(row as SubjectMark & { mark: number })
+  }
+
   const achieved = eligible.filter((row) => row.mark >= requirement.minMark).length
   if (achieved >= requirement.count) return { met: true }
 
