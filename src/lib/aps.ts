@@ -1,7 +1,7 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '@/data/subjects'
-import { band7, band8, witsScale, uwcScale } from './aps-scales'
-import { selectBestOtherSubjects, selectDistinctLanguageSubjects } from './aps-baskets'
+import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '../data/subjects.ts'
+import { band7, band8, witsScale, uwcScale } from './aps-scales.ts'
+import { selectBestOtherSubjects, selectDistinctLanguageSubjects } from './aps-baskets.ts'
 
 type Mark = { subject: string; mark: number }
 
