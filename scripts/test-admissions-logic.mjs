@@ -433,6 +433,7 @@ same(witsResult.counted.length, 7, 'Wits score uses six academic subjects plus L
 same(witsResult.total, 42, 'Wits seven-subject fixture stays within its published 56-point scale')
 same(witsResult.max, 56, 'Wits retains its published maximum')
 
+check(subjects.SUBJECTS.some((subject) => subject.key === 'ap-further-studies-physics'), 'Further Studies Physics is available in the learner subject selector')
 const witsEightResult = computeAps(wits, profile({
   'english-hl': 70,
   maths: 70,
@@ -448,6 +449,34 @@ same(witsEightResult.counted.length, 7, 'Wits caps the score at the best seven s
 same(witsEightResult.total, 46, 'Wits counts a high Further Studies result within the best seven without adding an eighth subject')
 check(witsEightResult.counted.some((item) => item.subject === 'ap-physics'), 'Wits includes an eligible Further Studies subject in the seven-subject basket')
 same(witsEightResult.complete, true, 'Wits can calculate a complete score from more than seven entered results')
+
+const diplomaWithFurtherStudiesFirst = matricPassType(profile({
+  'ap-further-studies-mathematics': 100,
+  'sepedi-hl': 40,
+  'english-fal': 30,
+  maths: 50,
+  accounting: 50,
+  'physical-sciences': 50,
+  geography: 40,
+  'life-orientation': 20,
+}))
+same(diplomaWithFurtherStudiesFirst.type, 'Diploma access', 'Further Studies results do not replace NSC subjects or inflate a Bachelor pass estimate')
+check(diplomaWithFurtherStudiesFirst.detail.includes('excluded from the NSC certificate-pass estimate'), 'The certificate-pass explanation identifies Further Studies as non-NSC')
+
+const standard7WithFurtherStudies = computeAps(UNIVERSITIES.find((item) => item.id === 'up'), profile({
+  'ap-further-studies-mathematics': 100,
+  'english-hl': 60,
+  maths: 60,
+  'physical-sciences': 50,
+  'life-sciences': 50,
+  geography: 50,
+  accounting: 50,
+  history: 50,
+  'life-orientation': 90,
+}))
+same(standard7WithFurtherStudies.counted.length, 6, 'Standard 7-point universities do not count IEB Further Studies as NSC APS subjects')
+check(!standard7WithFurtherStudies.counted.some((item) => item.subject.startsWith('ap-')), 'Standard 7-point APS excludes Further Studies subjects')
+
 
 const witsRequiredSubjectResult = computeAps(wits, profile({
   'english-hl': 70,
