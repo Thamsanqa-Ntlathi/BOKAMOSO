@@ -456,20 +456,21 @@ Official references rechecked:
 
 ### NSC certificate endorsement logic re-audited against current DBE sources (18 December 2026)
 
-The certificate-pass helper was rechecked against the DBE's current NSC examination FAQ and the 2025 National Senior Certificate Examination Report, Table 3.7.2. The calculator now separates the seven-subject NSC pass pattern from the additional Higher Certificate, Diploma and Bachelor's language/subject thresholds.
+The certificate-pass helper was rechecked against the DBE's current NSC examination FAQ and the 2025 National Senior Certificate Examination Report, Table 3.7.2. It separates the baseline NSC pass estimate from Higher Certificate, Diploma and Bachelor's admission thresholds.
 
-- The general NSC estimate checks 40% in three subjects, including one official Home Language, 30% in three other subjects, and at least six of seven results at 30% or above.
-- Higher Certificate access adds the minimum 30% in the intended institution's language of learning and teaching.
-- Diploma access checks four academic subjects at 40% or above (including Home Language), the remaining academic subjects at 30% or above, and the language-of-learning threshold. Life Orientation is excluded from these academic subject counts.
-- Bachelor's access checks four academic subjects at 50% or above (excluding Life Orientation), at least 40% in Home Language, the language-of-learning threshold, and the NSC pass pattern. The four 50% subjects may include Home Language, as the DBE's table states four subjects excluding LO and lists Home Language separately at its 40% minimum.
-- IEB Further Studies results are excluded from all NSC certificate and endorsement counts.
-- Profiles containing more than seven NSC subject results are no longer truncated to the first seven entered marks. The helper asks the learner to confirm the certified seven-subject set instead of choosing a basket based on UI entry order.
+- The baseline estimate checks a Home Language result at 40%, two other subjects at 40%, and at least six passed NSC subjects.
+- Higher Certificate access adds at least 30% in the intended institution's language of learning and teaching.
+- Diploma access checks at least four 20-credit academic subjects at 40% or above (including Home Language), at least six academic subjects at 30% or above, and the language-of-learning threshold. Life Orientation is excluded from these academic counts.
+- Bachelor's access checks at least four academic subjects at 50% or above (excluding Life Orientation), at least 40% in Home Language, and at least 30% in the language of learning and teaching.
+- All registered NSC results supplied by the learner are considered; the estimator no longer truncates at seven or relies on the order in which results were entered. The DBE policy permits additional subjects where they have been offered across Grades 10–12 and the applicable internal-assessment requirements are met. Bokamoso cannot independently verify those conditions.
+- IEB Further Studies results are excluded from NSC certificate and endorsement counts, even though Wits may include them in its own APS.
+- The LoLT value uses English as a default proxy and must be checked against the learner's actual language of learning and teaching. The mark-only estimate cannot verify SBA evidence, subject registration, condonation, practical components or final Umalusi certification.
 
-Regression tests cover the 2025 DBE subject pattern, the Home Language being one of the four 50% subjects, a Diploma case that must not pass where one of the additional academic subjects is below 30%, Further Studies exclusion and ambiguous eight-subject profiles.
+Regression tests cover the DBE thresholds, use of additional registered subjects, the Home Language boundary, Diploma subject counts and Further Studies exclusion.
 
 Official references:
 - [DBE — FAQs on NSC Examinations](https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/FAQsonExams.aspx) (accessed 18 December 2026)
 - [DBE — 2025 National Senior Certificate Examination Report, Table 3.7.2](https://www.education.gov.za/Portals/0/Documents/Reports/2025%20NSC%20Examination%20Report.pdf#page=29)
-- [DBE — 2025 NSC Director-General Technical Briefing](https://www.education.gov.za/Portals/0/Documents/Reports/2025%20DG%20Technical%20Briefing%20NSC.pdf?ver=2026-01-12-191524-000#page=44)
+- [DBE — Policy for the National Senior Certificate, additional-subject conditions](https://www.education.gov.za/Portals/0/DoE%20Branches/FET/FET%20Policies/NationalSeniorCertNQF4.pdf#page=13)
 
-This remains an estimate from marks entered by the learner, not a replacement for the Umalusi-certified statement of results or an institution's own admission decision. The LoLT value uses English as a default proxy and must be checked against the chosen institution/programme.
+This remains an estimate from marks entered by the learner, not a replacement for the Umalusi-certified statement of results or an institution's own admission decision.
