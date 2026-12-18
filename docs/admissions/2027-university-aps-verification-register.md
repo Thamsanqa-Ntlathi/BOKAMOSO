@@ -89,9 +89,9 @@ Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027
 
 A code-level count of `src/data/universities.ts` finds 26 institutions: 8 currently have a configured AP/APS method and 18 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 8 configured institutions has been completely verified.
 
-This register contains an initial evidence review for 12 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence and CPUT's three qualification-specific APS methods. The other 6 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
+This register contains an initial evidence review for 13 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence, CPUT's three qualification-specific APS methods and CUT's current points table with an unconfirmed 2027 subject basket. The other 5 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
 
-## Twelve pending institutions with evidence notes
+## Thirteen pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
@@ -189,6 +189,15 @@ The 2027 qualification table specifies the method option against each programme.
 Official sources:
 - 2027 CPUT Prospectus, “Calculating the APS Score” and programme admission table (prospectus pages 3 and 15 onward): https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf
 - Official CPUT page linking the 2027 undergraduate prospectus: https://www.cput.ac.za/study-at-cput/undergraduate/apply
+
+## Central University of Technology (CUT)
+
+**Status: pending — current points table found; current-year subject basket still needs confirmation.** CUT's current Admission Points page gives the NSC conversion as 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4, 40–49% = 3 and 30–39% = 2. It states that Life Orientation contributes at most one point and says applicants generally need 27 points, with subject requirements varying by programme. The official 2026 Calendar explicitly states that the calculation uses the best six academic subjects plus one Life Orientation point. The current AP web page reviewed does not restate the six-subject selection rule for the 2027 intake. Bokamoso records the current conversion and LO weighting but keeps CUT's result pending until the academic basket is confirmed for the current admission cycle.
+
+Official sources:
+- CUT Admission Points (current AP scale, LO maximum and programme selection caveats): https://www.cut.ac.za/admission-points-ap
+- CUT Calendar 2026, section 8.1 (best six plus LO): https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf#page=137
+- CUT 2027 application cycle: https://www.cut.ac.za/application-process
 
 ## Decision rule
 
