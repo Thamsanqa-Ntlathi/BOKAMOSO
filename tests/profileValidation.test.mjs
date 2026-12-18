@@ -11,6 +11,7 @@ import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../
 import { validateCourseCatalogue } from '../src/lib/catalogueValidation.ts'
 import { restoreLearnerProfile, saveLearnerProfile } from '../src/lib/profileStorage.ts'
 import { COURSES } from '../src/data/courses.ts'
+import { SUBJECTS } from '../src/data/subjects.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -708,5 +709,22 @@ test('shared APS vectors produce the same subject-point outcomes for native clie
       [...vector.expected.excludedSubjectKeys].sort(),
       vector.id,
     )
+  }
+})
+
+
+test('recognizes the additional DBE FET subjects required for national subject coverage', () => {
+  const additionalKeys = [
+    'agricultural-management-practices',
+    'agricultural-technology',
+    'dance-studies',
+    'design',
+    'equine-studies',
+    'hospitality-studies',
+  ]
+  for (const subject of additionalKeys) {
+    assert.ok(SUBJECTS.some((item) => item.key === subject), `missing DBE subject key: ${subject}`)
+    const result = validateProfile(profile([{ subject, mark: 50 }]))
+    assert.equal(result.valid, true, `subject should be accepted by profile validation: ${subject}`)
   }
 })
