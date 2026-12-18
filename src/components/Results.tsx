@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { matricPassType, computeAps } from '@/lib/aps'
+import { matricPassType, computeAps, apsDisplayDecimals } from '@/lib/aps'
 import { matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 
@@ -50,8 +50,9 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Academic minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  pending: { label: 'APS not verified', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -59,6 +60,12 @@ function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
+  const publishedMinimumText = match.course.publishedApsMinimum === undefined
+    ? 'institutional score not verified; subject checks only'
+    : `published ${uni.scoreLabel ?? 'APS'} minimum ${match.course.publishedApsMinimum}${match.course.publishedApsAlternativeMinimum ? `; ${match.course.publishedApsAlternativeMinimum.label}: ${match.course.publishedApsAlternativeMinimum.minimum}` : ''}; your score not calculated`
+  const statusLabel = match.course.minAps === undefined && match.status === 'qualify'
+    ? 'Published subject requirements met'
+    : st.label
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
@@ -73,11 +80,11 @@ function MatchCard({ match }: { match: CourseMatch }) {
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-display text-lg leading-snug font-semibold">{match.course.name}</h4>
             <span className="rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>
-              {st.label}
+              {statusLabel}
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · {match.status === 'pending' ? publishedMinimumText : `${match.aps.complete ? 'your' : 'partial'} ${uni.scoreLabel ?? 'APS'} ${match.aps.total} ${match.course.apsScaleLabel ?? uni.scaleLabel} · ${match.course.minAps === undefined ? 'no numeric minimum published' : `minimum ${match.course.minAps}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -100,10 +107,38 @@ function MatchCard({ match }: { match: CourseMatch }) {
               ))}
             </ul>
           )}
+          {match.course.selectionNote && (
+            <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              Selection information: {match.course.selectionNote}
+            </p>
+          )}
           {match.course.note && (
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {match.course.sourceUrl && (
+            <a
+              href={match.course.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-xs font-semibold underline underline-offset-4"
+              style={{ color: 'var(--ok-indigo)' }}
+            >
+              Open official programme requirements ↗
+            </a>
+          )}
+          {match.status !== 'pending' && match.aps.counted.length > 0 && (
+            <div className="mt-4 rounded-xl p-3" style={{ background: 'rgba(0,0,0,0.035)' }}>
+              <p className="label-caps">Subjects used in this score</p>
+              <ul className="mt-2 grid gap-1 sm:grid-cols-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                {match.aps.counted.map((item) => (
+                  <li key={item.subject}>
+                    {subjectLabel(item.subject)}: {item.mark}% → {item.points} {uni.scoreLabel === 'AP' ? 'AP' : 'pts'}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -140,7 +175,15 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
   if (unis.length === 0) return null
 
   const totalQualifying = unis.reduce(
-    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify').length,
+    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify' && m.course.minAps !== undefined).length,
+    0,
+  )
+  const totalSubjectOnly = unis.reduce(
+    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify' && m.course.minAps === undefined).length,
+    0,
+  )
+  const totalPendingRoutes = unis.reduce(
+    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'pending').length,
     0,
   )
 
@@ -166,7 +209,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: pass.type === "Bachelor's Degree access" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
@@ -179,8 +222,16 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
             {pass.detail}
             {totalQualifying > 0
-              ? ` You meet the indicative minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' Course requirements remain separate from the national pass level — check the routes below.'}
+              ? ` You meet the published numeric score and subject minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
+              : totalSubjectOnly > 0
+                ? ' The published subject requirements are met for the route(s) below; those programmes do not publish a numeric score cut-off.'
+                : ' Course requirements remain separate from the national pass level — check the routes below.'}
+            {totalQualifying > 0 && totalSubjectOnly > 0
+              ? ` An additional ${totalSubjectOnly} route${totalSubjectOnly === 1 ? '' : 's'} meets its published subject requirements but has no numeric score cut-off; selection may still apply.`
+              : ''}
+            {totalPendingRoutes > 0
+              ? ` ${totalPendingRoutes} selected route${totalPendingRoutes === 1 ? '' : 's'} have subject checks available, but the institution's score method is not verified; these are not qualification matches.`
+              : ''}
           </p>
         </div>
 
@@ -197,7 +248,13 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending'
+                    ? 'Not verified'
+                    : uni.method === 'ul' || uni.method === 'cput'
+                      ? 'Programme-specific'
+                      : !aps.complete
+                        ? 'Incomplete'
+                        : <CountUp target={aps.total} decimals={apsDisplayDecimals(uni.method)} />}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -205,12 +262,23 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </summary>
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
+                    {uni.method === 'ul'
+                      ? ' The APS shown on each programme card below is recalculated using that faculty’s required six-subject basket; this summary card does not substitute one universal UL APS.'
+                      : uni.method === 'cput'
+                        ? ' CPUT uses three different programme-specific formulas. The score shown on each programme card uses that qualification’s selected formula; this summary card does not substitute one universal CPUT APS.'
+                        : ''}
                   </p>
-                  {aps.counted.length > 0 && (
+                  {uni.method === 'ul' || uni.method === 'cput' ? (
+                    <p className="mt-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                      {uni.method === 'ul'
+                        ? "UL's six-subject score is specific to each faculty programme. Open a programme card to see its required subject basket and your calculated score."
+                        : 'CPUT applies Method 1, 2 or 3 according to the qualification. Open a programme card to see the selected method and your calculated score.'}
+                    </p>
+                  ) : aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                      {aps.counted.map((c) => (
-                        <li key={c.subject}>
-                          {subjectLabel(c.subject)}: {c.mark}% → {c.points} pts
+                      {aps.counted.map((item) => (
+                        <li key={item.subject}>
+                          {subjectLabel(item.subject)}: {item.mark}% → {item.points} pts
                         </li>
                       ))}
                     </ul>
@@ -225,15 +293,17 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {unis.map((uni) => {
           const matches = matchesByUni.get(uni.id) ?? []
           const aps = apsByUni.get(uni.id)!
-          const qualifying = matches.filter((m) => m.status === 'qualify')
+          const qualifying = matches.filter((m) => m.status === 'qualify' && m.course.minAps !== undefined)
+          const subjectOnly = matches.filter((m) => m.status === 'qualify' && m.course.minAps === undefined)
           const close = matches.filter((m) => m.status === 'close')
+          const pendingScoreMatches = matches.filter((m) => m.status === 'pending')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.scoreLabel ?? 'APS'}: {uni.method === 'pending' ? 'not verified' : uni.method === 'ul' || uni.method === 'cput' ? 'programme-specific' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : `incomplete (partial: ${aps.total} ${uni.scaleLabel})`}
                   </span>
                 </h3>
                 <a
@@ -248,14 +318,43 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               </div>
 
               {uni.method === 'pending' ? (
+                <>
+                  <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                    {pendingScoreMatches.length > 0
+                      ? 'The selected routes below show published subject conditions and score thresholds where available. The institutional score calculation is not verified, so Bokamoso cannot confirm overall eligibility.'
+                      : 'Course-level checks for this university will appear as official programme requirements are verified. For now, use the official site above to confirm the latest prospectus.'}
+                  </div>
+                  {pendingScoreMatches.length > 0 && (
+                    <>
+                      <p className="label-caps mt-6">Selected programme routes — subject checks only; score not verified</p>
+                      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                        {pendingScoreMatches.map((m) => (
+                          <MatchCard key={m.course.id} match={m} />
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </>
+              ) : matches.length === 0 ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
-                  Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
+                  The scoring method is verified, but the current programme entry requirements have not yet been added to Bokamoso. Check the official prospectus before making an application decision.
                 </div>
               ) : qualifying.length > 0 && (
                 <>
-                  <p className="label-caps mt-6">You meet the published minimum for</p>
+                  <p className="label-caps mt-6">You meet the published numeric score and subject minimums for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {subjectOnly.length > 0 && (
+                <>
+                  <p className="label-caps mt-6">Published subject requirements met — no numeric score cut-off</p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {subjectOnly.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>
@@ -275,7 +374,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              {uni.method !== 'pending' && matches.length > 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>

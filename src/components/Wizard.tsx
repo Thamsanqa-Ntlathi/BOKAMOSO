@@ -16,7 +16,11 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
-  const marksCount = profile.subjects.filter((s) => typeof s.mark === 'number' && s.mark >= 0).length
+  const marksCount = new Set(
+    profile.subjects
+      .filter((s) => !s.subject.startsWith('ap-') && typeof s.mark === 'number' && s.mark >= 0)
+      .map((s) => s.subject),
+  ).size
   const hasEnglish = profile.subjects.some(
     (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark >= 0,
   )
@@ -142,6 +146,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
               </div>
             </div>
             <div>
+              <div className="mt-6">
+                <label htmlFor="w-school-quintile" className="label-caps">
+                  Public school quintile (optional)
+                </label>
+                <select
+                  id="w-school-quintile"
+                  value={profile.schoolQuintile ?? ''}
+                  onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
+                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                >
+                  <option value="">Not sure / prefer not to say</option>
+                  {(['1', '2', '3', '4', '5'] as const).map((q) => (
+                    <option key={q} value={q}>Quintile {q}</option>
+                  ))}
+                </select>
+                <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Only used for university calculations that publish a school-quintile adjustment. You can leave this blank.
+                </p>
+              </div>
               <span className="label-caps">What excites you? (pick any)</span>
               <div className="mt-3 flex flex-wrap gap-2">
                 {INTERESTS.map((interest) => {
@@ -180,8 +204,12 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
         {step === 1 && (
           <div className="animate-rise mt-10">
             <p className="max-w-2xl" style={{ color: 'var(--ok-ink-soft)' }}>
-              Enter your subject percentages as they appear on your report. Include Life Orientation — some
-              universities count it. English is required for every calculation.
+              Enter every NSC subject result shown on your official statement, including any additional registered NSC subjects.
+              Include Life Orientation — some universities count it. English is required for the university comparisons.
+            </p>
+            <p className="mt-2 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              IEB Further Studies results (Afrikaans, English, Mathematics or Physics) are separate from NSC subjects.
+              They may count towards Wits APS, but are excluded from NSC certificate-pass estimates and other universities' NSC score baskets.
             </p>
             <div className="mt-6 space-y-3">
               {profile.subjects.map((row, i) => (

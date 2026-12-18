@@ -46,7 +46,10 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
     const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    const scoreText = m.course.minAps === undefined
+      ? `no numeric score minimum published; ${m.course.selectionNote ?? 'subject requirements shown'}`
+      : `${uni.scoreLabel ?? 'APS'} ${m.course.minAps} ${uni.scaleLabel}`
+    return `${flag} ${m.course.name} — ${uni.short} (${scoreText})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
@@ -92,7 +95,9 @@ function alternatives(input: string, ctx: ChatContext): string {
   if (alts.length > 0) {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
-      const flag = m.status === 'qualify' ? '✓ you already qualify' : '~ within reach'
+      const flag = m.status === 'qualify'
+        ? m.course.minAps === undefined ? '✓ published subject requirements met' : '✓ published minimums met'
+        : '~ within reach'
       return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (

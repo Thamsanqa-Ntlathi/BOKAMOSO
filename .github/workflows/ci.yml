@@ -1,0 +1,52 @@
+name: BOKAMOSO CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+      - 'admissions/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bokamoso-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate university and programme data
+        run: npm run check:admissions
+
+      - name: Test admissions scoring and matching logic
+        run: npm run test:admissions-logic
+
+      - name: Lint admissions and matching modules
+        run: >-
+          npx eslint
+          src/components/Results.tsx
+          src/data/courses.ts
+          src/data/universities.ts
+          src/lib/aps.ts
+          src/lib/matching.ts
+          src/types/index.ts
+
+      - name: Type-check and build
+        run: npm run build
