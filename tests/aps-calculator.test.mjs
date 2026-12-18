@@ -155,20 +155,43 @@ test('UCT requires English and six subjects, and turns a counted mark below 40% 
   assert.equal(result.excluded.some((item) => item.subject === 'life-orientation'), true)
 })
 
-test('Stellenbosch requires a language and six subjects for its average', () => {
+test('Stellenbosch NSC average uses six best subjects without forcing a language mark', () => {
   const result = computeAps(university('maties'), learner([
-    ['english-hl', 80],
-    ['maths', 70],
-    ['physical-sciences', 60],
-    ['life-sciences', 50],
-    ['accounting', 40],
-    ['geography', 30],
+    ['maths', 90],
+    ['physical-sciences', 80],
+    ['life-sciences', 70],
+    ['accounting', 60],
+    ['geography', 50],
+    ['history', 40],
+    ['sepedi-hl', 30],
     ['life-orientation', 100],
   ]))
 
   assert.equal(result.calculated, true)
-  assert.equal(result.total, 55)
+  assert.equal(result.total, 65)
   assert.equal(result.counted.length, 6)
+  assert.equal(result.counted.some((item) => item.subject === 'sepedi-hl'), false)
+  assert.match(result.notes.join(' '), /not a universal selection score/)
+})
+
+test('UCT forces a programme-required subject into the counted six before filling remaining slots', () => {
+  const result = computeAps(university('uct'), learner([
+    ['english-hl', 80],
+    ['maths', 90],
+    ['physical-sciences', 35],
+    ['life-sciences', 85],
+    ['accounting', 80],
+    ['geography', 75],
+    ['history', 70],
+    ['life-orientation', 100],
+  ]), ['physical-sciences'])
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.counted.some((item) => item.subject === 'physical-sciences'), true)
+  assert.equal(result.counted.find((item) => item.subject === 'physical-sciences').points, 0)
+  assert.equal(result.counted.some((item) => item.subject === 'history'), false)
+  assert.equal(result.total, 390)
 })
 
 
