@@ -91,3 +91,16 @@ test('course matching rejects unknown subject keys even when passed a cached rea
   assert.equal(result.status, 'invalid')
   assert.match(result.gaps.join(' '), /not recognized/)
 })
+
+test('course matching recalculates APS when a cached result is stale for changed marks', () => {
+  const result = evaluateCourse({ ...course, minAps: 42 }, uni, baseProfile, forgedReadyAps)
+  assert.notEqual(result.aps.total, forgedReadyAps.total)
+  assert.equal(result.status, 'miss')
+})
+
+test('course matching does not reuse an APS result calculated for a different institution', () => {
+  const otherUni = { ...uni, id: 'pending-institution', short: 'Other', method: 'pending' }
+  const result = evaluateCourse(course, otherUni, baseProfile, forgedReadyAps)
+  assert.equal(result.status, 'unverified')
+  assert.equal(result.aps.total, 0)
+})
