@@ -217,7 +217,7 @@ test('malformed profile containers are rejected', () => {
 
 test('NSC estimate does not assume English is the institution language of learning and teaching', () => {
   const marks = [
-    { subject: 'english-fal', mark: 25 },
+    { subject: 'english-fal', mark: 35 },
     { subject: 'sepedi-hl', mark: 60 },
     { subject: 'maths', mark: 55 },
     { subject: 'physical-sciences', mark: 50 },
@@ -226,9 +226,9 @@ test('NSC estimate does not assume English is the institution language of learni
     { subject: 'life-orientation', mark: 70 },
   ]
   const result = matricPassType(profile(marks))
-  assert.equal(result.type, 'NSC pass-pattern met')
+  assert.equal(result.type, 'NSC pass pattern met')
   assert.equal(result.qualifies, true)
-  assert.match(result.detail, /not a Higher Certificate, Diploma or Bachelor admission decision/)
+  assert.match(result.detail, /does not establish Higher Certificate, Diploma or Bachelor admission/)
   assert.doesNotMatch(result.detail, /English is used as the language-of-learning proxy/)
 })
 
@@ -264,4 +264,36 @@ test('UKZN 2027 remains review-required because its prospectus point scale is in
   ])
   const result = getApsReadiness(ukzn, completeUkzn)
   assert.equal(result.status, 'review-required')
+})
+
+test('NSC estimate does not call the certificate pattern a Higher Certificate or Bachelor admission outcome', () => {
+  const marks = [
+    { subject: 'english-fal', mark: 35 },
+    { subject: 'sepedi-hl', mark: 45 },
+    { subject: 'maths', mark: 40 },
+    { subject: 'physical-sciences', mark: 35 },
+    { subject: 'life-sciences', mark: 33 },
+    { subject: 'geography', mark: 32 },
+    { subject: 'life-orientation', mark: 30 },
+  ]
+  const result = matricPassType(profile(marks))
+  assert.equal(result.type, 'NSC pass pattern met')
+  assert.equal(result.qualifies, true)
+  assert.match(result.detail, /does not establish Higher Certificate, Diploma or Bachelor admission/)
+})
+
+test('NSC estimate pauses when a failed subject needs SBA evidence not collected by the app', () => {
+  const marks = [
+    { subject: 'english-fal', mark: 25 },
+    { subject: 'sepedi-hl', mark: 60 },
+    { subject: 'maths', mark: 55 },
+    { subject: 'physical-sciences', mark: 50 },
+    { subject: 'life-sciences', mark: 45 },
+    { subject: 'geography', mark: 40 },
+    { subject: 'life-orientation', mark: 70 },
+  ]
+  const result = matricPassType(profile(marks))
+  assert.equal(result.type, 'Review SBA evidence')
+  assert.equal(result.qualifies, false)
+  assert.match(result.detail, /SBA component to be submitted/)
 })
