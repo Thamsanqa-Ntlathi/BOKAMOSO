@@ -1993,8 +1993,8 @@ try {
     'UFH directory note must preserve the exact older 2026 APS scale and explicitly prevent it being treated as verified for 2027',
   )
   const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
-  assert.equal(ufhCourses.length, 41,
-    'UFH should expose 41 source-linked 2027 programme routes as research leads')
+  assert.equal(ufhCourses.length, 43,
+    'UFH should expose 43 source-linked 2027 programme routes as research leads')
   assert.ok(ufhCourses.every((course) =>
     course.sourceYear === 2027 &&
     course.programmeSourceUrl?.includes('Study-Guide-2027.pdf') &&
@@ -2002,6 +2002,50 @@ try {
     Boolean(course.saqaId) &&
     Boolean(course.admissionReview),
   ), 'Every UFH research lead must carry its 2027 official source, qualification code, SAQA ID and method-review warning')
+  const ufhAccounting = COURSES.find((course) => course.id === 'ufh-bcom-accounting')
+  assert.ok(ufhAccounting && ufhAccounting.minAps === 32 &&
+    ufhAccounting.programmeCode === '60001' && ufhAccounting.saqaId === '17394',
+  'UFH BCom Accounting must retain its official 2027 code, SAQA ID and APS 32 threshold')
+  assert.equal(ufhAccounting.requirements.find((requirement) => requirement.label.includes('English'))?.min, 60,
+    'UFH BCom Accounting must require English at 60%')
+  assert.equal(ufhAccounting.requirements.find((requirement) => requirement.label === 'Mathematics 60%')?.min, 60,
+    'UFH BCom Accounting must require Mathematics at 60%')
+  assert.deepEqual(
+    ufhAccounting.requirements.filter((requirement) => requirement.label.includes('other subjects'))
+      .map((requirement) => ({ min: requirement.min, minSubjects: requirement.minSubjects })),
+    [{ min: 60, minSubjects: 2 }, { min: 50, minSubjects: 2 }],
+    'UFH BCom Accounting must require two distinct other subjects at 60% and two further subjects at 50%',
+  )
+  const ufhAccountingExtended = COURSES.find((course) => course.id === 'ufh-bcom-accounting-extended')
+  assert.ok(ufhAccountingExtended?.pathway && ufhAccountingExtended.minAps === 28 &&
+    ufhAccountingExtended.programmeCode === '60006' && ufhAccountingExtended.saqaId === '17394',
+  'UFH BCom Accounting ECP must be a distinct APS 28 route with the published code')
+  assert.equal(ufhAccountingExtended.requirements.find((requirement) => requirement.label.includes('English'))?.min, 50,
+    'UFH BCom Accounting ECP must require English at 50%')
+  assert.equal(ufhAccountingExtended.requirements.find((requirement) => requirement.label === 'Mathematics 50%')?.min, 50,
+    'UFH BCom Accounting ECP must require Mathematics at 50%')
+  assert.deepEqual(
+    ufhAccountingExtended.requirements.filter((requirement) => requirement.label.includes('other subjects'))
+      .map((requirement) => ({ min: requirement.min, minSubjects: requirement.minSubjects })),
+    [{ min: 60, minSubjects: 2 }, { min: 50, minSubjects: 2 }],
+    'UFH BCom Accounting ECP must preserve the four-subject 60%/50% split',
+  )
+  const ufhAccountingLead = evaluateCourse(ufhAccounting, ufh, profile([
+    ['english-hl', 85], ['maths', 85], ['accounting', 80], ['geography', 80],
+    ['history', 75], ['life-sciences', 75], ['life-orientation', 80],
+  ]))
+  const ufhAccountingExtendedLead = evaluateCourse(ufhAccountingExtended, ufh, profile([
+    ['english-hl', 75], ['maths', 75], ['accounting', 80], ['geography', 80],
+    ['history', 65], ['life-sciences', 65], ['life-orientation', 80],
+  ]))
+  for (const lead of [ufhAccountingLead, ufhAccountingExtendedLead]) {
+    assert.equal(lead.status, 'review',
+      'UFH Accounting routes must remain review-only while the institutional APS method is pending')
+    assert.equal(lead.aps.total, 0,
+      'UFH Accounting routes must not calculate a provisional APS total')
+    assert.equal(lead.apsShort, 0,
+      'UFH Accounting routes must not infer an APS deficit from the pending method')
+  }
   const ufhNursing = COURSES.find((course) => course.id === 'ufh-bachelor-nursing')
   assert.ok(ufhNursing && ufhNursing.minAps === 28 && ufhNursing.minApsBySubject?.['maths-lit'] === 29,
     'UFH Nursing must preserve the published APS 28 / APS 29 Mathematical Literacy threshold')
