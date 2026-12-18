@@ -162,7 +162,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Umlazi, Durban',
     province: 'KwaZulu-Natal',
     method: 'pending',
-    methodNote: "MUT’s general admissions page says best five, but its NSC table omits 0–39% and gives no university-wide Life Orientation rule. The current ICT page instead uses best six excluding LO (24 points mainstream; 23 ECP); other departments publish their own subject baskets and exclusions. The 2026 prospectus lists IT at 25/23 points, unlike the current 24/23 page. These pages do not establish one 2027 method; MUT remains unscored.",
+    methodNote: "MUT’s current general admissions page (intake year not stated) says best five, but its NSC table omits 0–39% and gives no university-wide Life Orientation rule. The First-Year Prospectus currently linked by MUT is the 2026 edition: its general section gives a 25-point baseline but no universal subject basket. Only the IT and IT ECP programme rows specify best six excluding LO (25/23 points in that prospectus); the current ICT page says 24/23. The six-subject LO-excluded rule in the 2026 regulations is historical, not a verified 2027 policy. MUT remains unscored.",
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.mut.ac.za',
