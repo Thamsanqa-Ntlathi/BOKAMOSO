@@ -455,8 +455,6 @@ try {
     'spu-diploma-agriculture-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
     'spu-bachelor-of-science-data-science-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
     'spu-bachelor-of-environmental-science-2026': 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
-    'spu-bcom-tourism-management-current-page': 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
-    'spu-bachelor-of-public-administration-current-page': 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
   }
   for (const [id, url] of Object.entries(spuCurrentPageSources)) {
     const course = spuCourses.find((item) => item.id === id)
