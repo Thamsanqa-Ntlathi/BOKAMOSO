@@ -17,10 +17,13 @@ export function evaluateCourse(
   const result = aps ?? computeAps(uni, profile)
   const gaps: string[] = []
 
-  // APS gap
-  const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
-  if (apsShort > 0) {
+  // A missing subject basket is not an APS score; never describe it as zero points.
+  const basketRequired = uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'unisa'
+  const apsShort = result.calculated ? Math.max(0, Math.ceil(course.minAps - result.total)) : 0
+  if (result.calculated && apsShort > 0) {
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
+  } else if (basketRequired && !result.calculated) {
+    gaps.push(`${uni.short} APS not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
   }
 
   // Subject requirements
@@ -38,9 +41,9 @@ export function evaluateCourse(
   }
 
   let status: MatchStatus
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (result.calculated && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
+  } else if (result.calculated && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1))) {
     // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
     status = 'close'
   } else {
@@ -52,10 +55,16 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const aps = computeAps(uni, profile)
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((course) => {
+      // Wits requires course-specific subjects to be included in its best-seven APS.
+      const requiredSubjectKeys = course.requirements
+        .map((requirement) => bestIn(profile, requirement.anyOf)?.subject)
+        .filter((key): key is string => Boolean(key))
+      const aps = computeAps(uni, profile, requiredSubjectKeys)
+      return evaluateCourse(course, uni, profile, aps)
+    })
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
