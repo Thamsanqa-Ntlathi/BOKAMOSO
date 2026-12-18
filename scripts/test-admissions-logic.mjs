@@ -485,6 +485,18 @@ const additionalSubjectForBachelor = matricPassType(profile({
 }))
 same(additionalSubjectForBachelor.type, "Bachelor's Degree access", 'An additional registered NSC subject can contribute to the four 50% subjects for Bachelor access')
 
+const multipleHomeLanguageResults = matricPassType(profile({
+  'sepedi-hl': 30,
+  'afrikaans-hl': 40,
+  'english-fal': 30,
+  maths: 50,
+  accounting: 50,
+  'physical-sciences': 50,
+  geography: 50,
+  'life-orientation': 20,
+}))
+same(multipleHomeLanguageResults.type, "Bachelor's Degree access", 'The highest entered official-language Home Language-level result is used when more than one HL subject is reported')
+
 const diplomaWithFurtherStudiesFirst = matricPassType(profile({
   'ap-further-studies-mathematics': 100,
   'sepedi-hl': 40,
