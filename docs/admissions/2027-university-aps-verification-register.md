@@ -89,9 +89,9 @@ Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027
 
 A code-level count of `src/data/universities.ts` finds 26 institutions: 8 currently have a configured AP/APS method and 18 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 8 configured institutions has been completely verified.
 
-This register contains an initial evidence review for 11 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale and Rhodes' older faculty evidence. The other 7 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
+This register contains an initial evidence review for 12 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale, Rhodes' older faculty evidence and CPUT's three qualification-specific APS methods. The other 6 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
 
-## Eleven pending institutions with evidence notes
+## Twelve pending institutions with evidence notes
 
 ### Mangosuthu University of Technology (MUT)
 **Status: pending — partial official method, unresolved scoring details.**
@@ -175,6 +175,20 @@ Official sources:
 - 2026 Faculty of Commerce Undergraduate Information Booklet, “How to calculate your admission point score”: https://www.ru.ac.za/media/rhodesuniversity/content/facultyofcommerce/documents/Undergraduate_information_booklet_2026.pdf#page=16
 - Current admission gateway Entry Requirements page (note its text still refers to 2024): https://www.ru.ac.za/admissiongateway/application/entryrequirements/
 - Rhodes Admission Gateway links the 2027 undergraduate prospectus: https://www.ru.ac.za/admissiongateway/
+
+## Cape Peninsula University of Technology (CPUT)
+
+**Status: pending — official 2027 methods verified, but each qualification uses a designated method.** The 2027 prospectus confirms that Life Orientation is excluded and that applicants must meet both the programme's individual subject requirements and the relevant APS minimum. It defines three distinct calculation methods:
+
+- **Method 1:** the six highest-scoring subjects, including any required subjects, excluding Life Orientation; add the six raw percentage marks and divide by 10.
+- **Method 2:** English and the next required subject, with Mathematics and Physical Sciences doubled; exclude Life Orientation, then divide the weighted total by 10.
+- **Method 3:** English and the next three subjects, with Mathematics and Accounting doubled; exclude Life Orientation, then divide the weighted total by 10.
+
+The 2027 qualification table specifies the method option against each programme. Therefore, CPUT cannot safely be represented by one university-wide formula in Bokamoso's current data model. Its university-wide score remains disabled until each listed programme is mapped to its official method and subject requirements. The same prospectus explicitly warns that meeting the minimum does not guarantee admission.
+
+Official sources:
+- 2027 CPUT Prospectus, “Calculating the APS Score” and programme admission table (prospectus pages 3 and 15 onward): https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf
+- Official CPUT page linking the 2027 undergraduate prospectus: https://www.cput.ac.za/study-at-cput/undergraduate/apply
 
 ## Decision rule
 
