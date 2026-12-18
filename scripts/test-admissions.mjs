@@ -2071,13 +2071,15 @@ try {
   assert.ok(smu.methodNote.includes('APS minimums (38 and 37)') &&
     smu.methodNote.includes('pre-selection scores (29 and 23)'),
   'SMU card must distinguish the Medicine/Dentistry APS minima from their separate pre-selection scores')
+  assert.ok(smu.methodNote.includes('32-point MBChB-ECP I table') && smu.methodNote.includes('BMCA01'),
+    'SMU card must preserve the distinct Medicine ECP threshold and programme code')
   assert.ok(smu.methodNote.includes('50–100%') && smu.methodNote.includes('BPRA01/BPHA01'),
     'SMU card must preserve Pharmacy’s incomplete conversion table and programme-code conflict')
   assert.ok(smu.methodNote.includes('combined first-four score 16') &&
     smu.methodNote.includes('programme-specific constructions'),
   'SMU card must preserve the Health Care Sciences route variation')
-  assert.equal(smuCourses.length, 19,
-    'SMU should expose 19 source-linked programme research leads while withholding the unverified Medicine ECP threshold')
+  assert.equal(smuCourses.length, 20,
+    'SMU should expose 20 source-linked programme research leads including the distinct, review-only Medicine ECP route')
   assert.ok(smuCourses.every((course) =>
     course.sourceYear === 2026 &&
     Boolean(course.programmeSourceUrl?.startsWith('https://www.smu.ac.za/')) &&
@@ -2092,7 +2094,7 @@ try {
     ['life-orientation', 95], ['it', 95], ['tourism', 95],
   ])
   const smuLeads = matchesForUniversity(smu, smuTestProfile)
-  assert.equal(smuLeads.length, 19,
+  assert.equal(smuLeads.length, 20,
     'SMU research leads must be discoverable through the university results workflow')
   assert.ok(smuLeads.every((match) =>
     match.status === 'review' &&
@@ -2121,8 +2123,21 @@ try {
     'SMU Pharmacy qualification code must remain unset while official admission and programme pages disagree')
   assert.ok(smuPharmacy?.admissionReview?.includes('BPRA01') && smuPharmacy.admissionReview.includes('BPHA01'),
     'SMU Pharmacy code conflict must remain visible for institutional confirmation')
-  assert.equal(COURSES.some((course) => course.id === 'smu-mbchb-ecp'), false,
-    'SMU MBChB ECP must not be presented with an inferred entry threshold that the current admissions page does not publish')
+  const smuMedicineEcp = COURSES.find((course) => course.id === 'smu-mbchb-ecp')
+  assert.equal(smuMedicineEcp?.programmeCode, 'BMCA01',
+    'SMU MBChB ECP must use the code published by the School of Medicine programme list')
+  assert.equal(smuMedicineEcp?.minAps, 32,
+    'SMU MBChB ECP must preserve its separately published 32-point table')
+  assert.equal(smuMedicineEcp?.pathway, true,
+    'SMU MBChB ECP must remain a distinct extended pathway, not be merged into mainstream MBChB')
+  assert.ok(smuMedicineEcp?.requirements.some((requirement) => requirement.anyOf.includes('life-orientation')),
+    'SMU MBChB ECP must retain its separately listed Life Orientation Level 4 condition')
+  assert.equal(smuMedicineEcp?.requirements.filter((requirement) =>
+    requirement.label.includes('Two additional NSC subjects'),
+  ).length, 1,
+  'SMU MBChB ECP must preserve two additional subjects as a distinct subject-count requirement')
+  assert.ok(smuMedicineEcp?.admissionReview?.includes('does not identify the applicable intake year'),
+    'SMU MBChB ECP must remain review-only until its intake-year applicability is confirmed')
 
 
 
@@ -2797,7 +2812,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 19 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 20 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }

@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-Current development-branch snapshot (17 December 2026): the university catalogue contains **500 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
+Current development-branch snapshot (18 December 2026): the university catalogue contains **501 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
 
 ## Completed in this change: University of South Africa (UNISA)
 
@@ -243,12 +243,12 @@ Sources (official UFH material rechecked 16 December 2026):
 - Official 2026 General Prospectus, APS conversion and LO cap (historical reference only): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
 
 ### Sefako Makgatho Health Sciences University (SMU)
-**Status: pending — current live school pages confirm several distinct scoring constructions, not one common 2027 institutional APS method. Rechecked 16 December 2026.**
+**Status: pending — current live school pages confirm several distinct scoring constructions, not one common 2027 institutional APS method. Rechecked 18 December 2026.**
 
 The official Undergraduate Students page links a **2026/2027 Undergraduate Prospectus** and lists 2026 school calendars for Medicine, Dentistry, Pharmacy and Science and Technology; the linked Health Care Sciences calendar is 2025. The online application page says 2027 undergraduate applications opened 1 April 2026 and closed 31 July 2026. The school admission pages reviewed are live but do not consistently identify the intake year.
 
 Current official pages show important scoring differences:
-- **Medicine:** MBChB publishes an NSC 1–7 conversion (0–29%=1; 30–39%=2; 40–49%=3; 50–59%=4; 60–69%=5; 70–79%=6; 80–100%=7). Its Grade 11 pre-selection table gives APS 38: English, Mathematics, Physical Sciences and Life Sciences at 6 each, two additional subjects at 5 and 4, and LO at 5. The same table separately lists an SMU Admission Score of 29 for pre-selection (the four core subjects at 6 plus LO at 5); this is not the 38-point APS and must not be merged with it.
+- **Medicine:** MBChB publishes an NSC 1–7 conversion (0–29%=1; 30–39%=2; 40–49%=3; 50–59%=4; 60–69%=5; 70–79%=6; 80–100%=7). Its Grade 11 pre-selection table gives APS 38: English, Mathematics, Physical Sciences and Life Sciences at 6 each, two additional subjects at 5 and 4, and LO at 5. The same table separately lists an SMU Admission Score of 29 for pre-selection (the four core subjects at 6 plus LO at 5); this is not the 38-point APS and must not be merged with it. The same live page now gives a separate MBChB-ECP I table at 32 points (four core subjects at 5, LO 4 and two additional subjects at 4); the programme list identifies BMCA01. English 4 may be considered if the overall score remains competitive. This ECP route is recorded separately and remains review-only because the page does not state its intake year. The live page also gives B Rad APS 25 and a separate pre-selection score of 19; do not merge those measures.
 - **Dentistry:** BDS publishes the same 1–7 conversion but a different basket and APS 37: English 5, Mathematics 6, Physical Sciences 6, Life Sciences 6, additional subjects 5 and 4, and LO 5. Its separate pre-selection Admission Score is 23. Dental Therapy and Oral Hygiene use distinct routes; Oral Hygiene differentiates Mathematics and Mathematical Literacy.
 - **Pharmacy:** the BPharm admissions page says code **BPRA01**, requires 32 points, and publishes a different 8-point conversion only for 50–100% (50–59%=4 through 90–100%=8). It says nothing about 0–49%. The programme list labels BPharm **BPHA01**. Do not fill the missing bands using the Medicine/Dentistry conversion.
 - **Health Care Sciences:** the live page publishes programme-specific subject-point tables rather than a common percentage-to-point conversion. Examples include Dietetics 25 points, Nursing and Midwifery APS 25 or a combined first-four score of 16, Occupational Therapy 25, and Physiotherapy 28. Nursing's separate programme page describes a different 21-point route plus Computer Literacy at NQF Level 3.
@@ -256,14 +256,15 @@ Current official pages show important scoring differences:
 
 These are current official page findings, but the pages do not consistently state that each rule governs the 2027 intake. The school rules are also subject to amendment. A single calculator would incorrectly conflate the 1–7 Medicine/Dentistry conversion, Pharmacy's incomplete 8-point table, and Health Care Sciences' programme-specific point constructions. The separate Medicine and Dentistry pre-selection scores are selection-stage metrics, not substitute APS totals.
 
-**Programme data remains separate from calculator logic:** 19 source-linked SMU programme leads are present across Medicine, Dentistry, Pharmacy, Health Care Sciences and Science and Technology. Where official codes conflict or are absent, the code remains blank; no campus or intake availability is inferred. The MBChB ECP does not receive an inferred NSC entry threshold.
+**Programme data remains separate from calculator logic:** 20 source-linked SMU programme leads are present across Medicine, Dentistry, Pharmacy, Health Care Sciences and Science and Technology. The MBChB-ECP I has its own published 32-point table and is stored as a separate review-only route (BMCA01); the live admissions page does not identify its intake year. CEMC01 and DEMC01 are listed on the official School of Medicine programme page but are not yet in the registry; their NC(V)/NSC subject-rating routes require separate modelling. Where official codes conflict or are absent, the code remains blank; no campus or intake availability is inferred.
 
-**Learner-facing implementation decision:** keep SMU's university-wide APS method as `pending`. All 19 leads remain review / not assessed, with no APS total, points deficit or eligibility decision. Do not choose between BPRA01/BPHA01, fill Pharmacy's missing 0–49% bands, or resolve the Nursing mismatch by assumption. A future feature may need explicit school/programme-level score models rather than one SMU institution-wide score.
+**Learner-facing implementation decision:** keep SMU's university-wide APS method as `pending`. All 20 leads remain review / not assessed, with no APS total, points deficit or eligibility decision. Do not choose between BPRA01/BPHA01, fill Pharmacy's missing 0–49% bands, or resolve the Nursing mismatch by assumption. A future feature may need explicit school/programme-level score models rather than one SMU institution-wide score.
 
-Sources (official SMU pages checked 16 December 2026; source year is stated where supplied):
+Sources (official SMU pages checked 18 December 2026; source year is stated where supplied):
 - Undergraduate Students page, 2026/2027 prospectus link and school calendars: https://www.smu.ac.za/students/apply/undergraduate-students/
 - 2027 online application cycle: https://www.smu.ac.za/students/apply/online-application/
-- Medicine admission requirements (APS and separate pre-selection score): https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
+- Medicine admission requirements (mainstream MBChB, MBChB-ECP I, B Rad and Emergency Medical Care routes): https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
+- School of Medicine undergraduate programme list (BMC01, BDR01, BMCA01, CEMC01 and DEMC01): https://www.smu.ac.za/schools/medicine/school-of-medicine-undergraduate-programmes/
 - Dentistry admission requirements (BDS APS and separate pre-selection score): https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/
 - Pharmacy admission requirements (BPRA01; incomplete 8-point conversion): https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
 - Pharmacy programme list (BPHA01): https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/
