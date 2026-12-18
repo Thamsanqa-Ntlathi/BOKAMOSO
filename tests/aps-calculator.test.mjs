@@ -406,5 +406,5 @@ test('NSC access estimate does not silently use English when the institution LOL
   const result = matricPassType(profile)
   assert.equal(result.type, 'National Senior Certificate')
   assert.equal(result.qualifies, true)
-  assert.match(result.detail, /select the intended institution's language of learning/)
+  assert.match(result.detail, /language of learning and teaching/)
 })
