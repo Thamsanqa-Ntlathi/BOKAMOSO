@@ -92,6 +92,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
             {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.campuses?.length ? ` · ${match.course.campuses.join(', ')}` : ''}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -119,6 +120,19 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.note}
             </p>
           )}
+          {match.course.verificationStatus === 'verified' &&
+            match.course.verificationYear &&
+            match.course.verificationSource && (
+              <a
+                href={match.course.verificationSource}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-block text-xs font-semibold underline underline-offset-2"
+                style={{ color: 'var(--ok-indigo)' }}
+              >
+                Official programme source · {match.course.verificationYear} intake ↗
+              </a>
+            )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {match.course.careers.map((c) => (
@@ -315,8 +329,27 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   {blocked.length > 0 && (
                     <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                       <p className="font-semibold" style={{ color: 'var(--ok-ink)' }}>Some eligibility decisions are paused for accuracy.</p>
-                      <p className="mt-2">{blocked[0].gaps.join(' ')}</p>
-                      <p className="mt-2">A paused or unverified programme is not a rejection. BOKAMOSO will only show a confirmed match after its APS method and programme requirements have dated official-source verification.</p>
+                      <ul className="mt-3 space-y-2">
+                        {blocked.slice(0, 4).map((item) => (
+                          <li key={item.course.id}>
+                            <span>{item.course.name}: {item.gaps[0] ?? 'programme-specific checks remain incomplete'}</span>
+                            {item.course.verificationSource && item.course.verificationYear && (
+                              <a
+                                href={item.course.verificationSource}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="ml-2 inline-block text-xs font-semibold underline underline-offset-2"
+                                style={{ color: 'var(--ok-indigo)' }}
+                              >
+                                {item.course.verificationStatus === 'review-required'
+                                  ? `Official source under review · ${item.course.verificationYear} ↗`
+                                  : `Official source · ${item.course.verificationYear} ↗`}
+                              </a>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3">A paused or unverified programme is not a rejection. BOKAMOSO will only show a confirmed match after its APS method, the programme rules and any required campus-specific conditions have dated official-source verification.</p>
                     </div>
                   )}
                   {qualifying.length > 0 && (
