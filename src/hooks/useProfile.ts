@@ -41,7 +41,7 @@ function load(): LearnerProfile {
     return {
       name: typeof record.name === 'string' ? record.name : '',
       grade: record.grade === '11' || record.grade === '12' || record.grade === 'matriculated' ? record.grade : '12',
-      admissionYear: typeof record.admissionYear === 'string' && /^\\d{4}$/.test(record.admissionYear) ? record.admissionYear : DEFAULT_ADMISSION_YEAR,
+      admissionYear: typeof record.admissionYear === 'string' && /^\d{4}$/.test(record.admissionYear) ? record.admissionYear : DEFAULT_ADMISSION_YEAR,
       province: typeof record.province === 'string' ? record.province : '',
       interests: Array.isArray(record.interests) ? record.interests.filter((item): item is string => typeof item === 'string') : [],
       subjects,
