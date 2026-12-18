@@ -75,14 +75,26 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res;
     }
     case 'uct': {
-      // UCT uses six subjects, with English included; LO and AP subjects are excluded.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      // UCT requires English plus six subjects; programme-required subjects
+      // must be forced into the six, not merely checked as a separate hurdle.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && recognised.has(m.subject))
       const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
       const chosen: Mark[] = []
       if (english) chosen.push(english)
+      const required = [...new Set(requiredSubjectKeys)]
+        .map((key) => pool.find((m) => m.subject === key))
+        .filter((m): m is Mark => Boolean(m))
+      if (required.length > 5) {
+        res.notes.push('More than five additional programme-required subjects were passed to the UCT APS calculation. Check the faculty rules manually; Bokamoso will not exceed the six-subject basket.')
+        return res
+      }
+      for (const m of required) {
+        if (!chosen.some((item) => item.subject === m.subject)) chosen.push(m)
+      }
       for (const m of pool) {
         if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
+        if (chosen.some((item) => item.subject === m.subject)) continue
         chosen.push(m)
       }
       if (!english || chosen.length !== 6) {
@@ -194,26 +206,21 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
     }
 
     case 'maties': {
-      // Best recognised language + five best other 20-credit subjects, excluding LO.
-      const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.filter((m) => LANGUAGES.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      if (language) chosen.push(language)
-      for (const m of noLO) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
-      if (!language || chosen.length !== 6) {
-        if (!language) res.notes.push('Stellenbosch requires an eligible language mark for its average.')
-        if (chosen.length !== 6) res.notes.push(`Stellenbosch uses six subjects for this estimate. You currently have ${chosen.length} eligible subject result(s).`)
+      // SU's general NSC average uses the six best recognised subjects and
+      // excludes Life Orientation. Language and Maths thresholds are programme-specific.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject))
+      const chosen = pool.slice(0, 6)
+      if (chosen.length !== 6) {
+        res.notes.push(`Stellenbosch requires six recognised subjects for the NSC average. You currently have ${chosen.length} eligible subject result(s).`)
         return res
       }
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
       const sum = chosen.reduce((s, c) => s + c.mark, 0)
       res.total = Math.round((sum / chosen.length) * 10) / 10
       res.calculated = true
-      res.notes.push('Stellenbosch uses an average percentage — there are no band boundaries.')
+      res.notes.push('Stellenbosch’s general NSC average uses the six best subjects and excludes Life Orientation.')
+      res.notes.push('This is not a universal selection score. Some programmes add weighted subject scores or apply additional subject minimums; check the exact programme.')
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at Stellenbosch' : 'Outside the selected six subjects' })
       }
