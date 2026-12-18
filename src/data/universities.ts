@@ -203,7 +203,8 @@ export const UNIVERSITIES: University[] = [
     city: 'Ga-Rankuwa, Pretoria',
     province: 'Gauteng',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote:
+      'SMU publishes programme-specific APS rules: MBChB pre-selection uses seven listed subject components and a separate admission score, while Science programmes publish their own APS and subject minimums. These are not one institution-wide formula, so Bokamoso keeps the general score disabled.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.smu.ac.za',
@@ -296,7 +297,8 @@ export const UNIVERSITIES: University[] = [
     city: 'Mbombela',
     province: 'Mpumalanga',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote:
+      'UMP’s Bachelor of Education in Foundation Phase Teaching prescribes a seven-subject basket, including four compulsory subject categories, the three best electives and Life Orientation at half its achievement rating. University-wide rules for other qualifications have not been verified, so Bokamoso does not show a generic UMP score.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.ump.ac.za',
