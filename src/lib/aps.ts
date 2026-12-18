@@ -640,24 +640,10 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   // IEB Further Studies / Advanced Programme results can contribute to Wits
   // APS, but they are not NSC subjects and cannot replace one of the seven
   // results used to estimate an NSC certificate endorsement.
-  const nscResults = enteredMarks.filter((m) => !isAP(m.subject))
-  let marks = nscResults
-  if (nscResults.length > 7) {
-    const selectedIds = new Set(profile.nscCertificateSubjects ?? [])
-    const selectedMarks = nscResults.filter((m) => selectedIds.has(m.subject))
-    if (selectedIds.size !== 7 || selectedMarks.length !== 7) {
-      const furtherStudiesNote = enteredMarks.some((m) => isAP(m.subject))
-        ? ' Further Studies / Advanced Programme results are separate and are not NSC subjects.'
-        : ''
-      return {
-        type: 'Confirm NSC subject set',
-        aps: 0,
-        qualifies: false,
-        detail: `You have entered ${nscResults.length} NSC subjects. Select the seven subjects that form your certified NSC package before using a certificate-pass estimate. Extra subjects remain available for university scoring where an institution permits them.${furtherStudiesNote}`,
-      }
-    }
-    marks = selectedMarks
-  }
+  // Additional NSC subjects may be offered when the learner meets the
+  // three-year programme and internal-assessment conditions. Count all
+  // registered NSC results supplied; Further Studies remain separate.
+  const marks = enteredMarks.filter((m) => !isAP(m.subject))
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
   const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
@@ -698,7 +684,7 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
 
   if (nscPass) {
     type = 'National Senior Certificate'
-    detail = 'Estimated NSC pass pattern: 40% in three subjects, including a Home Language, 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher.'
+    detail = 'Estimated NSC pass pattern: 40% in three subjects, including a Home Language, at least 30% in the required other subjects, and a pass in at least six subjects.'
     qualifies = true
   }
 
@@ -708,9 +694,9 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
     qualifies = true
   }
 
-  if (nscPass && loltOk && academicAt40 >= 4 && academicAt30 === 6) {
+  if (nscPass && loltOk && academicAt40 >= 4 && academicAt30 >= 6) {
     type = 'Diploma access'
-    detail = 'Estimated minimum pattern: at least 40% in four academic subjects (including Home Language), at least 30% in the other academic subjects including the language of learning and teaching, plus the NSC six-of-seven pass requirement.'
+    detail = 'Estimated minimum pattern: at least 40% in four academic subjects (including Home Language), at least 30% in six academic subjects including the language of learning and teaching, plus the NSC pass requirement.'
     qualifies = true
   }
 
