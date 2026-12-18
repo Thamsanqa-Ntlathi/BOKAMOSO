@@ -1,6 +1,7 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '@/data/subjects'
 import { band7, band8, witsScale, uwcScale } from './aps-scales'
+import { selectBestOtherSubjects, selectDistinctLanguageSubjects } from './aps-baskets'
 
 type Mark = { subject: string; mark: number }
 
@@ -243,18 +244,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       // three other subjects. Marks at or below 10% are not included.
       const recognised = new Set(SUBJECTS.map((subject) => subject.key))
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject) && m.mark > 10)
-      const languages: Mark[] = []
-      const languageFamilies = new Set<string>()
-      for (const m of pool.filter((item) => LANGUAGES.includes(item.subject))) {
-        const family = m.subject.replace(/-(hl|fal)$/, '')
-        if (languageFamilies.has(family)) continue
-        languages.push(m)
-        languageFamilies.add(family)
-        if (languages.length === 2) break
-      }
+      const languages = selectDistinctLanguageSubjects(pool, LANGUAGES, 2)
       const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
       const fixed = [...languages, ...(maths ? [maths] : [])]
-      const other = pool.filter((m) => !fixed.some((item) => item.subject === m.subject)).slice(0, 3)
+      const other = selectBestOtherSubjects(pool, fixed, 3)
       if (languages.length !== 2) res.notes.push('UJ’s calculator requires two language results. Add two different languages with marks above 10%.')
       if (!maths) res.notes.push('UJ’s calculator requires Mathematics or Mathematical Literacy with a mark above 10%.')
       if (other.length !== 3) res.notes.push(`UJ requires three other eligible subjects; you currently have ${other.length}.`)
@@ -279,18 +272,10 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       // three additional subject fields; Life Orientation is excluded.
       const recognised = new Set(SUBJECTS.map((subject) => subject.key))
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject))
-      const languages: Mark[] = []
-      const languageFamilies = new Set<string>()
-      for (const m of pool.filter((item) => LANGUAGES.includes(item.subject))) {
-        const family = m.subject.replace(/-(hl|fal)$/, '')
-        if (languageFamilies.has(family)) continue
-        languages.push(m)
-        languageFamilies.add(family)
-        if (languages.length === 2) break
-      }
+      const languages = selectDistinctLanguageSubjects(pool, LANGUAGES, 2)
       const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
       const fixed = [...languages, ...(maths ? [maths] : [])]
-      const other = pool.filter((m) => !fixed.some((item) => item.subject === m.subject)).slice(0, 3)
+      const other = selectBestOtherSubjects(pool, fixed, 3)
       if (languages.length !== 2) res.notes.push('NWU’s published calculator requires two language results.')
       if (!maths) res.notes.push('NWU’s published calculator requires Mathematics or Mathematical Literacy.')
       if (other.length !== 3) res.notes.push(`NWU requires three additional subjects; you currently have ${other.length}.`)
