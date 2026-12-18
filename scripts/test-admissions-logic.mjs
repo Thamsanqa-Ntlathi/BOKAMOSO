@@ -474,6 +474,31 @@ same(ambiguousEightSubjectSet.type, 'Confirm NSC subject set', 'Eight NSC result
 same(ambiguousEightSubjectSet.qualifies, false, 'An ambiguous eight-subject NSC profile cannot be represented as a confirmed endorsement')
 check(ambiguousEightSubjectSet.detail.includes('will not choose the first seven in entry order'), 'The NSC certificate helper explains why an over-seven profile needs confirmation')
 
+const confirmedEightSubjectSet = matricPassType(profile({
+  'sepedi-hl': 60,
+  'english-fal': 60,
+  maths: 60,
+  accounting: 60,
+  'physical-sciences': 60,
+  geography: 60,
+  history: 60,
+  'life-orientation': 60,
+}, '12', ['sepedi-hl', 'english-fal', 'maths', 'accounting', 'physical-sciences', 'geography', 'life-orientation']))
+same(confirmedEightSubjectSet.type, "Bachelor's Degree access", 'A learner-confirmed seven-subject NSC package can produce a certificate endorsement estimate')
+same(confirmedEightSubjectSet.qualifies, true, 'The confirmed NSC package is evaluated using only its seven selected results')
+
+const incompleteCertificateSelection = matricPassType(profile({
+  'sepedi-hl': 60,
+  'english-fal': 60,
+  maths: 60,
+  accounting: 60,
+  'physical-sciences': 60,
+  geography: 60,
+  history: 60,
+  'life-orientation': 60,
+}, '12', ['sepedi-hl', 'english-fal', 'maths', 'accounting', 'physical-sciences', 'geography']))
+same(incompleteCertificateSelection.type, 'Confirm NSC subject set', 'Six selected subjects are insufficient for a seven-subject NSC package')
+
 const diplomaWithFurtherStudiesFirst = matricPassType(profile({
   'ap-further-studies-mathematics': 100,
   'sepedi-hl': 40,
