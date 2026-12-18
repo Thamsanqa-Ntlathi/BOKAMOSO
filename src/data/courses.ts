@@ -7855,7 +7855,16 @@ COURSES.push(
     programmeSourceLabel: '2027 VUT Faculty of Applied & Computer Sciences Prospectus',
     admissionReview: VUT_ADMISSION_REVIEW,
     nscEndorsement: 'diploma',
-    requirements: [eng(50), vutMathsOrTech(50), physicalScience(60), vutOther(40, 'Three other subjects at 40% or higher', 3)],
+    requirements: [
+      eng(50),
+      vutMathsOrTech(50),
+      physicalScience(60),
+      {
+        ...vutOther(0, 'Any other three subjects', 3),
+        minTotalPoints: 9,
+        publishedThresholdText: 'Combined total of at least 9 VUT points across the three subjects',
+      },
+    ],
     careers: ["Analytical chemistry technician","Laboratory analyst","Quality-control technician"],
     note: "For the NSC route, the 2027 table lists English Level 4, Mathematics or Technical Mathematics Level 4, Physical Sciences Level 5 (60%), and any other three subjects totalling at least nine NSC points; programme total 21 excluding Life Orientation. The prospectus separately lists TVET N4 alternatives: Engineering Mathematics at 60% and Engineering Science at 60%. Its bonus note awards one point each for Pure Mathematics Level 5 and Physical Sciences Level 5, and one point each for Vocational Mathematics or Engineering Science at 70% or higher. These TVET N4 marks are not NSC subjects and are not assessed by this learner-profile route.",
   },
