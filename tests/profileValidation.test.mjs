@@ -8,6 +8,7 @@ import { UNIVERSITY_MAP } from '../src/data/universities.ts'
 import { UNIVERSITIES } from '../src/data/universities.ts'
 import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../src/lib/subjectRequirements.ts'
 import { validateCourseCatalogue } from '../src/lib/catalogueValidation.ts'
+import { restoreLearnerProfile, saveLearnerProfile } from '../src/lib/profileStorage.ts'
 import { COURSES } from '../src/data/courses.ts'
 
 const sevenSubjects = [
@@ -511,4 +512,56 @@ test('Stellenbosch requires an English or Afrikaans LoLT mark and holds the 2027
     { subject: 'life-sciences', mark: 60 },
     { subject: 'geography', mark: 55 },
   ])).status, 'incomplete')
+})
+
+test('profile storage restores valid saved data without trusting its TypeScript shape', () => {
+  const saved = {
+    name: 'Learner',
+    grade: '12',
+    admissionYear: '2027',
+    province: 'Gauteng',
+    interests: ['Engineering & Technology', 42],
+    subjects: [{ subject: 'maths', mark: 76 }],
+  }
+  const restored = restoreLearnerProfile(() => JSON.stringify(saved), profile(), '2027')
+  assert.equal(restored.name, 'Learner')
+  assert.deepEqual(restored.interests, ['Engineering & Technology'])
+  assert.equal(restored.subjects[0].mark, 76)
+  assert.equal(validateProfile(restored).valid, true)
+})
+
+test('malformed saved JSON becomes a visible invalid correction row', () => {
+  const restored = restoreLearnerProfile(() => '{broken json', profile(), '2027')
+  assert.equal(restored.subjects.length, 1)
+  assert.equal(restored.subjects[0].subject, '')
+  assert.equal(Number.isNaN(restored.subjects[0].mark), true)
+  assert.equal(validateProfile(restored).valid, false)
+})
+
+test('out-of-range marks in saved JSON are preserved for correction and rejected by validation', () => {
+  const saved = JSON.stringify({
+    name: '',
+    grade: '12',
+    admissionYear: '2027',
+    province: '',
+    interests: [],
+    subjects: [{ subject: 'maths', mark: 101 }],
+  })
+  const restored = restoreLearnerProfile(() => saved, profile(), '2027')
+  assert.equal(restored.subjects[0].mark, 101)
+  assert.equal(validateProfile(restored).valid, false)
+})
+
+test('unavailable local storage falls back to the in-memory empty profile', () => {
+  const fallback = profile()
+  const restored = restoreLearnerProfile(() => { throw new Error('storage blocked') }, fallback, '2027')
+  assert.equal(restored, fallback)
+})
+
+test('profile save reports unavailable storage without breaking the learner session', () => {
+  const sample = profile()
+  let saved = ''
+  assert.equal(saveLearnerProfile((value) => { saved = value }, sample), true)
+  assert.deepEqual(JSON.parse(saved), sample)
+  assert.equal(saveLearnerProfile(() => { throw new Error('quota exceeded') }, sample), false)
 })
