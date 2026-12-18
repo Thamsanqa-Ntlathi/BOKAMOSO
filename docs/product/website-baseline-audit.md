@@ -435,3 +435,15 @@ A further fail-closed review identified a runtime edge case: the TypeScript APS 
 A dedicated regression test supplies an unsupported method at runtime and asserts that readiness is `unverified`, the numeric total remains zero, and no subjects are counted. This is an additional guard; it does not verify any new university formula or enable any previously blocked institution.
 
 The latest CI run for this addition is tracked on the exact PR head. Merge and deployment remain blocked until the full quality workflow completes successfully and the remaining P0 acceptance work is reviewed.
+
+## 18 December 2026 — learner wizard navigation acceptance follow-up
+
+A further UI-level bypass was identified while reviewing the learner journey: the progress indicators were clickable tabs that changed the wizard step directly. This allowed a learner to jump from the introductory step to institution selection without visiting the marks step, bypassing the intended wizard validation gate.
+
+The development branch now:
+- Allows progress navigation backwards, or forwards by only one step at a time.
+- Disables future progress tabs unless the current step's validation permits advancing.
+- Requires six distinct, valid, marked subjects including English before leaving the marks step. Institutions with a seven-subject requirement still report their own additional missing-input state.
+- Adds pure navigation tests for backward movement, sequential advancement, validation blocking, and invalid step indexes.
+
+This closes the progress-tab route around the wizard's marks gate at code level. It does not replace the independent calculation-boundary checks, nor does it complete browser interaction testing with keyboard, touch, reload, localStorage-disabled, and quota-error scenarios.
