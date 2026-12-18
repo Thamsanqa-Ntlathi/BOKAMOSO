@@ -641,7 +641,18 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   // APS, but they are not NSC subjects and cannot replace one of the seven
   // results used to estimate an NSC certificate endorsement.
   const nscResults = enteredMarks.filter((m) => !isAP(m.subject))
-  const marks = nscResults.slice(0, 7)
+  if (nscResults.length > 7) {
+    const furtherStudiesNote = enteredMarks.some((m) => isAP(m.subject))
+      ? ' Further Studies / Advanced Programme results are separate and have not been counted as NSC subjects.'
+      : ''
+    return {
+      type: 'Confirm NSC subject set',
+      aps: 0,
+      qualifies: false,
+      detail: `You have entered ${nscResults.length} NSC subjects. Bokamoso will not choose the first seven in entry order or guess which results form the certified seven-subject NSC package. Confirm the subject set shown on your final statement of results before using a certificate-pass estimate.${furtherStudiesNote}`,
+    }
+  }
+  const marks = nscResults
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
   const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
