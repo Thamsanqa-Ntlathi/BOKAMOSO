@@ -1,6 +1,6 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '../data/subjects.ts'
-import { band7, band8, witsScale, uwcScale } from './aps-scales.ts'
+import { band7, band8, ufsScale, witsScale, uwcScale } from './aps-scales.ts'
 import { selectBestOtherSubjects, selectDistinctLanguageSubjects } from './aps-baskets.ts'
 
 type Mark = { subject: string; mark: number }
@@ -225,6 +225,53 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at Stellenbosch' : 'Outside the selected six subjects' })
       }
+      return res
+    }
+
+    case 'ufs': {
+      // UFS 2027: six academic subjects, plus one LO point from 60%.
+      // The 2027 NAS rulebook confirms the best six are used when more
+      // than the required subjects are supplied.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key))
+      const academic = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject))
+      const lifeOrientation = marks.find((m) => isLO(m.subject))
+
+      for (const m of marks.filter((item) => !isLO(item.subject) && !recognised.has(item.subject))) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: 'This subject is not in Bokamoso’s currently supported NSC subject catalogue',
+        })
+      }
+
+      if (!lifeOrientation) {
+        res.notes.push('UFS adds one AP point when Life Orientation is at 60% or higher. Add your Life Orientation result to calculate the AP score.')
+        return res
+      }
+      if (academic.length < 6) {
+        res.notes.push(`UFS requires six recognised academic subjects plus Life Orientation. You currently have ${academic.length} eligible academic result(s).`)
+        return res
+      }
+
+      const chosen = academic.slice(0, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: ufsScale(m.mark) })
+      }
+      const loPoints = lifeOrientation.mark >= 60 ? 1 : 0
+      res.counted.push({ subject: lifeOrientation.subject, mark: lifeOrientation.mark, points: loPoints })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.calculated = true
+
+      for (const m of academic.filter((item) => !chosen.includes(item)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: 'Outside the six best academic subjects',
+        })
+      }
+      res.notes.push('UFS 2027 counts the six best academic subjects. Marks below 30% receive zero AP points.')
+      res.notes.push('Life Orientation adds one AP point at 60% or higher; it does not replace an academic subject.')
+      res.notes.push('UFS selection ranks applicants by AP score and available programme spaces. Meeting a minimum does not guarantee admission.')
       return res
     }
 
