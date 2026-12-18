@@ -3,6 +3,17 @@
 Checked: 18 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
+## University of the Free State (UFS)
+
+**Status: configured from the 2027 undergraduate prospectus, with current faculty rulebook cross-check.** UFS names this an Admission Point (AP) score. Its 2027 undergraduate prospectus says points are awarded for six academic subjects and none below 30%; Life Orientation contributes one additional point at 60% or higher. The conversion is 90–100% = 8, 80–89% = 7, 70–79% = 6, 60–69% = 5, 50–59% = 4, 40–49% = 3, 30–39% = 2, and 0–29% = 0. Maximum general AP = 49.
+
+The 2027 Faculty of Natural and Agricultural Sciences rulebook expressly states that when more than the required seven subjects are presented, the best six plus Life Orientation are selected. Bokamoso applies the six-best-plus-LO basket to the UFS general AP, while programme-specific subject requirements and faculty selection criteria remain separate. A complete AP is withheld if fewer than six recognised academic results or no Life Orientation result is supplied.
+
+Official sources:
+- 2027 Undergraduate Prospectus, “Calculation of your Admission Point (AP) Score” (PDF page 50): https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf#page=50
+- 2027 Faculty of Natural and Agricultural Sciences Rule Book, Table 5 (PDF page 27): https://www.ufs.ac.za/docs/librariesprovider22/rulebooks/nas-rule-book-2027.pdf?Status=Master#page=27
+- UFS 2027 admissions section confirms highest AP applicants are prioritised and programme availability is limited.
+
 ## University of South Africa (UNISA)
 
 **Status: configured with a guarded subject-count check.** The published general APS bands and exclusions are explicit; the source does not explain how to choose among more than six eligible results.
@@ -76,9 +87,9 @@ Official source: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027
 
 ## Catalogue-wide audit coverage snapshot (18 December 2026)
 
-A code-level count of `src/data/universities.ts` finds 26 institutions: 7 currently have a configured APS method and 19 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 7 configured institutions has been completely verified.
+A code-level count of `src/data/universities.ts` finds 26 institutions: 8 currently have a configured AP/APS method and 18 remain marked `pending`. UKZN remains pending because its 2027 prospectus has conflicting point values. NWU's 2027 prospectus confirms the six-best-subject basket and excludes Life Orientation but omits the full NSC point-conversion table; older NWU material uses an 8-point scale, so the current 90%+ point treatment is not yet confirmed. This is a configuration count, not a claim that every programme-specific rule at the 7 configured institutions has been completely verified.
 
-This register contains an initial evidence review for 10 of the 19 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict and NWU's incomplete current-year scale. The other 9 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
+This register contains an initial evidence review for 11 of the 18 pending institutions: eight partial/uncertain institution reviews, plus UKZN's points conflict, NWU's incomplete current-year scale and Rhodes' older faculty evidence. The other 7 pending institutions are not yet covered by institution-by-institution evidence notes. Keep them pending until the complete official method and programme exceptions are captured.
 
 ## Ten pending institutions with evidence notes
 
