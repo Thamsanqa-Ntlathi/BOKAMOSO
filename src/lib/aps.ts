@@ -1,5 +1,5 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
@@ -60,15 +60,18 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
     }
     case 'unisa': {
       // UNISA defines six recognised 20-credit subjects, excludes 10-credit LO,
-      // and publishes the NSC 1–7 bands. Do not guess which subjects to use
-      // when more than six eligible results have been entered.
-      const eligible = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject));
+      // and publishes the NSC 1–7 bands. Use only supported NSC subject keys;
+      // do not infer how to select when more than six are entered.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key));
+      const eligible = sortedByMark.filter((m) => recognised.has(m.subject) && !isLO(m.subject));
 
-      for (const m of marks.filter((m) => isLO(m.subject) || isAP(m.subject))) {
+      for (const m of marks.filter((m) => isLO(m.subject) || !recognised.has(m.subject))) {
         res.excluded.push({
           subject: m.subject,
           mark: m.mark,
-          reason: isLO(m.subject) ? 'Life Orientation is a 10-credit subject and is excluded by UNISA' : 'Advanced Programme subject is outside the six recognised 20-credit NSC subjects',
+          reason: isLO(m.subject)
+            ? 'Life Orientation is a 10-credit subject and is excluded by UNISA'
+            : 'This subject is not in Bokamoso’s currently supported NSC subject catalogue',
         });
       }
 
@@ -85,7 +88,7 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
         res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) });
       }
       res.total = res.counted.reduce((sum, subject) => sum + subject.points, 0);
-      res.notes.push('UNISA’s general APS does not force English or Mathematics into the six-subject total; check the chosen qualification for its own subject requirements and minimum marks.');
+      res.notes.push('The general APS is separate from each qualification’s required subjects and minimum marks. Check the exact qualification rules before applying.');
       res.notes.push('This is the academic APS only. UNISA’s 2027 selection process also considers an individual points score and available spaces, so meeting a minimum does not guarantee an offer.');
       return res;
     }
