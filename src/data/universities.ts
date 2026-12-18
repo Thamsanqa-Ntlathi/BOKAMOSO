@@ -217,7 +217,8 @@ export const UNIVERSITIES: University[] = [
     city: 'Kimberley',
     province: 'Northern Cape',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote:
+      'SPU’s 2026 prospectus lists an 8-point NSC scale, bonuses for Mathematics and an official-language Home Language, and a separate Life Orientation contribution. The current admissions page still states 2026 requirements and does not define the subject-counting basket, so Bokamoso keeps the calculator pending until a current-year formula is confirmed.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.spu.ac.za',
