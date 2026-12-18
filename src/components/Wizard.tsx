@@ -16,26 +16,14 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
-  const markedNscSubjects = profile.subjects.filter(
-    (s) => !s.subject.startsWith('ap-') && typeof s.mark === 'number' && s.mark >= 0,
-  )
-  const marksCount = new Set(markedNscSubjects.map((s) => s.subject)).size
-  const selectedNscCertificateSubjects = new Set(
-    (profile.nscCertificateSubjects ?? []).filter((key) => markedNscSubjects.some((s) => s.subject === key)),
-  )
+  const marksCount = new Set(
+    profile.subjects
+      .filter((s) => !s.subject.startsWith('ap-') && typeof s.mark === 'number' && s.mark >= 0)
+      .map((s) => s.subject),
+  ).size
   const hasEnglish = profile.subjects.some(
     (s) => (s.subject === 'english-hl' || s.subject === 'english-fal') && typeof s.mark === 'number' && s.mark >= 0,
   )
-
-  const toggleNscCertificateSubject = (key: string) => {
-    const next = new Set(selectedNscCertificateSubjects)
-    if (next.has(key)) {
-      next.delete(key)
-    } else if (next.size < 7) {
-      next.add(key)
-    }
-    update({ nscCertificateSubjects: Array.from(next) })
-  }
 
   const canNext = useMemo(() => {
     if (step === 0) return true
@@ -216,12 +204,12 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
         {step === 1 && (
           <div className="animate-rise mt-10">
             <p className="max-w-2xl" style={{ color: 'var(--ok-ink-soft)' }}>
-              Enter your NSC subject percentages as they appear on your report. Include Life Orientation — some
-              universities count it. English is required for the university comparisons.
+              Enter every NSC subject result shown on your official statement, including any additional registered NSC subjects.
+              Include Life Orientation — some universities count it. English is required for the university comparisons.
             </p>
             <p className="mt-2 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              IEB Further Studies results (Afrikaans, English, Mathematics or Physics) are separate from your seven NSC subjects.
-              They may count towards Wits APS, but they never replace an NSC subject or count towards your NSC certificate-pass estimate.
+              IEB Further Studies results (Afrikaans, English, Mathematics or Physics) are separate from NSC subjects.
+              They may count towards Wits APS, but are excluded from NSC certificate-pass estimates and other universities' NSC score baskets.
             </p>
             <div className="mt-6 space-y-3">
               {profile.subjects.map((row, i) => (
@@ -287,40 +275,6 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                 </div>
               ))}
             </div>
-            {markedNscSubjects.length > 7 && (
-              <div className="mt-6 rounded-2xl border bg-white/75 p-5" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
-                <p className="label-caps">Confirm your NSC certificate subjects</p>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-                  You entered {markedNscSubjects.length} NSC subjects. Select the seven subjects registered for your NSC certificate package.
-                  Additional subjects can still be considered by universities where their published scoring rules allow them.
-                </p>
-                <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {markedNscSubjects.map((subject) => {
-                    const checked = selectedNscCertificateSubjects.has(subject.subject)
-                    const atLimit = selectedNscCertificateSubjects.size >= 7
-                    return (
-                      <label key={subject.subject} className="flex cursor-pointer items-center gap-3 rounded-xl bg-white px-3 py-2.5 text-sm">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          disabled={!checked && atLimit}
-                          onChange={() => toggleNscCertificateSubject(subject.subject)}
-                          className="h-4 w-4 accent-[#47A0A0]"
-                        />
-                        <span className="flex-1">{subjectLabel(subject.subject)}</span>
-                        <span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{subject.mark}%</span>
-                      </label>
-                    )
-                  })}
-                </div>
-                <p className="mt-3 text-sm font-semibold" style={{ color: selectedNscCertificateSubjects.size === 7 ? 'var(--ok-teal-deep)' : 'var(--ok-coral)' }}>
-                  {selectedNscCertificateSubjects.size} of 7 certificate subjects selected
-                </p>
-                <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                  Select exactly the seven on your official NSC registration or statement of results. Bokamoso will not guess the certificate package.
-                </p>
-              </div>
-            )}
             {profile.subjects.length < SUBJECTS.length && (
               <button
                 onClick={addSubject}
