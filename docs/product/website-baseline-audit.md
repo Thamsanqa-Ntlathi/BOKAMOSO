@@ -217,3 +217,12 @@ The estimator was corrected accordingly:
 Sources:
 - DBE FAQ: https://www.education.gov.za/Curriculum/NationalSeniorCertificate%28NSC%29Examinations/FAQsonExams.aspx
 - DBE 2025 NSC Examination Report, Table 3.7.2, printed page 29: https://www.education.gov.za/Portals/0/Documents/Reports/2025%20NSC%20Examination%20Report.pdf
+
+
+### NWU bachelor entry: general four-subject rule is now separate from programme minima
+
+The NWU 2027 Grade 12 prospectus states that Bachelor admission requires a National Senior Certificate with Bachelor's Degree endorsement, at least 50% in any four NSC 20-credit subjects, and the programme/faculty-specific subject requirements. The six-subject NWU APS (excluding Life Orientation) is a separate calculation; it does not replace those additional Bachelor entry conditions.
+
+The matching engine now supports subject-count requirements. NWU degree records have the four-subject-at-50% rule as an additional check, excluding Life Orientation. Regression tests cover a profile with only three qualifying subjects (even when LO is 100%) and a profile with four. This is an additional academic gate; it does not verify capacity limits, final selection ranking, or any campus-specific language-of-learning rule. Records still marked review-required remain blocked from confirmed matches.
+
+Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (2027 prospectus, general Bachelor's admission section, pp. 5–6).
