@@ -858,3 +858,86 @@ test('UP 2027 BEng requires all three published subject minimums before a confir
   assert.equal(rejected.status, 'miss')
   assert.match(rejected.gaps.join(' '), /Physical Sciences 69% vs 70% needed/)
 })
+
+
+test('UWC 2027 programme catalogue is source-backed and no longer invents MBChB', () => {
+  const uwcCourses = COURSES.filter((item) => item.uni === 'uwc')
+  assert.equal(uwcCourses.length, 22)
+  assert.equal(uwcCourses.some((item) => item.id === 'uwc-mbchb'), false)
+  assert.ok(uwcCourses.some((item) => item.id === 'uwc-bds'))
+  assert.ok(uwcCourses.some((item) => item.id === 'uwc-bpharm'))
+  for (const course of uwcCourses) {
+    assert.equal(course.verificationStatus, 'verified', course.id)
+    assert.equal(course.verificationYear, '2027', course.id)
+    assert.equal(course.verificationSource, UNIVERSITY_MAP.uwc.verificationSource, course.id)
+  }
+  assert.deepEqual(validateCourseCatalogue(COURSES, UNIVERSITIES), [])
+})
+
+test('UWC 2027 Social Work accepts English FAL 60%, another language 50%, and Maths Literacy 50%', () => {
+  const course = COURSES.find((item) => item.id === 'uwc-social-work')
+  assert.ok(course)
+  const eligible = profile([
+    { subject: 'english-fal', mark: 60 },
+    { subject: 'sepedi-hl', mark: 50 },
+    { subject: 'maths-lit', mark: 50 },
+    { subject: 'physical-sciences', mark: 80 },
+    { subject: 'life-sciences', mark: 80 },
+    { subject: 'geography', mark: 80 },
+    { subject: 'life-orientation', mark: 90 },
+  ])
+  const match = evaluateCourse(course, UNIVERSITY_MAP.uwc, eligible)
+  assert.equal(match.status, 'qualify')
+  const belowMathsLiteracyMinimum = profile(eligible.subjects.map((row) =>
+    row.subject === 'maths-lit' ? { ...row, mark: 49 } : row,
+  ))
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, belowMathsLiteracyMinimum).status, 'close')
+})
+
+test('UWC 2027 BCom Accounting applies the Mathematics 60% exception to the Accounting 60% rule', () => {
+  const course = COURSES.find((item) => item.id === 'uwc-bcom-accounting-three-year')
+  assert.ok(course)
+  const base = [
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'sepedi-hl', mark: 70 },
+    { subject: 'maths', mark: 50 },
+    { subject: 'accounting', mark: 60 },
+    { subject: 'physical-sciences', mark: 80 },
+    { subject: 'geography', mark: 80 },
+    { subject: 'life-orientation', mark: 90 },
+  ]
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, profile(base)).status, 'qualify')
+
+  const mathsException = base.map((row) =>
+    row.subject === 'maths' ? { ...row, mark: 60 } :
+      row.subject === 'accounting' ? { ...row, mark: 40 } : row,
+  )
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, profile(mathsException)).status, 'qualify')
+
+  const neitherThreshold = base.map((row) =>
+    row.subject === 'accounting' ? { ...row, mark: 59 } : row,
+  )
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, profile(neitherThreshold)).status, 'close')
+})
+
+test('UWC 2027 Physiotherapy requires both Life Sciences and Physical Sciences', () => {
+  const course = COURSES.find((item) => item.id === 'uwc-bsc-physiotherapy')
+  assert.ok(course)
+  const marks = profile([
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'sepedi-hl', mark: 70 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'life-sciences', mark: 70 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'geography', mark: 80 },
+    { subject: 'life-orientation', mark: 90 },
+  ])
+  assert.equal(evaluateCourse(course, UNIVERSITY_MAP.uwc, marks).status, 'qualify')
+
+  const missingPhysical = profile(marks.subjects.map((row) =>
+    row.subject === 'physical-sciences' ? { ...row, mark: 49 } : row,
+  ))
+  const result = evaluateCourse(course, UNIVERSITY_MAP.uwc, missingPhysical)
+  assert.equal(result.status, 'close')
+  assert.match(result.gaps.join(' '), /Physical Sciences 49% vs 50% needed/)
+})
