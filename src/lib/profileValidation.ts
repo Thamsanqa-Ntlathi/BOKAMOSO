@@ -1,5 +1,5 @@
 import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS } from '../data/subjects.ts'
-import type { ApsMethod, LearnerProfile, University } from '../types'
+import type { ApsMethod, University } from '../types'
 
 export type ApsReadiness = 'ready' | 'incomplete' | 'invalid' | 'unverified' | 'review-required'
 
