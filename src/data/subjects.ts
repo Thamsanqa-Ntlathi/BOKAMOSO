@@ -1,4 +1,4 @@
-/** Canonical CAPS subject keys used across the app */
+/** Canonical NSC subject keys plus separately identified IEB Further Studies keys. */
 export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'english-hl', label: 'English Home Language' },
   { key: 'english-fal', label: 'English First Additional Language' },
