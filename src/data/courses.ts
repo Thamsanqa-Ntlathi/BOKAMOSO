@@ -5629,7 +5629,7 @@ COURSES.push(
  * Keep these as source-backed programme leads only; no learner score or
  * eligibility result is generated.
  */
-const UFH_PROGRAMME_SOURCE = 'https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf'
+const UFH_PROGRAMME_SOURCE = 'https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf'
 const UFH_ADMISSION_REVIEW =
   'UFH publishes this programme threshold and subject requirements in its 2027 Study Guide. Its live 2027 calculator confirms an NSC seven-point scale and seven named input fields, while the 2027 guide explicitly caps Life Orientation at Level 4 only for Management and Commerce degrees. Bokamoso lists this as an official-source research lead only because the selection of the three additional fields for learners with more subjects and a common LO rule across faculties are not verified; no UFH APS or eligibility decision is calculated.'
 const UFH_OTHER_SUBJECTS = SUBJECTS
@@ -8982,3 +8982,50 @@ COURSES.push(
   },
 )
 
+
+// Additional 2027 Management and Commerce routes transcribed from the official UFH Study Guide.
+COURSES.push(
+  {
+    id: 'ufh-bcom-accounting',
+    uni: 'ufh',
+    name: 'Bachelor of Commerce in Accounting',
+    faculty: 'Management and Commerce',
+    minAps: 32,
+    programmeCode: '60001',
+    saqaId: '17394',
+    sourceYear: 2027,
+    programmeSourceUrl: UFH_PROGRAMME_SOURCE,
+    admissionReview: UFH_ADMISSION_REVIEW,
+    requirements: [
+      { anyOf: [...ENGLISH], min: 60, label: 'English Home Language or First Additional Language 60%' },
+      { anyOf: ['maths'], min: 60, label: 'Mathematics 60%' },
+      ufhOther(60, 2, 'Two other subjects 60%'),
+      ufhOther(50, 2, 'Two further other subjects 50%'),
+      ufhLo,
+    ],
+    careers: ['Chartered accountant (with further professional training)', 'Management accountant', 'Auditor', 'Financial analyst'],
+    note: '2027 guide: APS 32; English and Mathematics 60%; of four other subjects, two must be at 60% and two at 50%; Life Orientation 50%.',
+  },
+  {
+    id: 'ufh-bcom-accounting-extended',
+    uni: 'ufh',
+    name: 'Bachelor of Commerce in Accounting (Extended Curriculum Programme)',
+    faculty: 'Management and Commerce',
+    minAps: 28,
+    pathway: true,
+    programmeCode: '60006',
+    saqaId: '17394',
+    sourceYear: 2027,
+    programmeSourceUrl: UFH_PROGRAMME_SOURCE,
+    admissionReview: UFH_ADMISSION_REVIEW,
+    requirements: [
+      { anyOf: [...ENGLISH], min: 50, label: 'English Home Language or First Additional Language 50%' },
+      { anyOf: ['maths'], min: 50, label: 'Mathematics 50%' },
+      ufhOther(60, 2, 'Two other subjects 60%'),
+      ufhOther(50, 2, 'Two further other subjects 50%'),
+      ufhLo,
+    ],
+    careers: ['Chartered accountant (with further professional training)', 'Management accountant', 'Auditor', 'Financial analyst'],
+    note: '2027 guide: separate extended route; APS 28; English and Mathematics 50%; of four other subjects, two must be at 60% and two at 50%; Life Orientation 50%.',
+  },
+)
