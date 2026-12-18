@@ -71,11 +71,13 @@ export const UNIVERSITIES: University[] = [
     province: 'KwaZulu-Natal',
     method: 'standard8',
     methodNote:
-      'Six best subjects excluding Life Orientation, on an extended 8-point scale: 90%+ earns 8 points (A+). English and Maths or Maths Literacy must be included. Max 48.',
-    scaleLabel: 'out of 48',
-    max: 48,
+      'The UKZN 2027 prospectus confirms six subjects excluding Life Orientation, but its introductory text says 90–100% earns 8 points while the published points table assigns 7 points to 80–100%. The scale is under review and no APS score is shown until UKZN clarifies this discrepancy.',
+    scaleLabel: 'official scale under review',
+    max: 0,
     website: 'https://www.ukzn.ac.za',
     vibe: 'KZN’s biggest university — includes the BSc Augmented extended-degree route',
+    verificationStatus: 'review-required',
+    verificationYear: '2027',
   },
   {
     id: 'nwu',
