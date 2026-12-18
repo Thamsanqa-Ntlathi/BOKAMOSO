@@ -494,7 +494,7 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
   assert.ok(potchefstroom.requirements.every((requirement) =>
     evaluateSubjectRequirement(requirement, potchefstroomProfile.subjects).met,
   ))
-  assert.match(potchefstroom.note, /under review/)
+  assert.match(potchefstroom.note, /pauses eligibility confirmation pending clarification/)
 })
 
 test('every source-backed NWU bachelor programme has the general four-at-50 admission gate', () => {
