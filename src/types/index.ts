@@ -53,6 +53,16 @@ export interface SubjectRequirement extends SubjectRequirementOption {
   alternatives?: SubjectRequirementOption[]
 }
 
+export interface SubjectCountRequirement {
+  /** Minimum mark required for an individual subject to count. */
+  minMark: number
+  /** Number of distinct eligible subjects that must reach minMark. */
+  count: number
+  label: string
+  /** Subject keys that do not contribute to this count, such as Life Orientation. */
+  exclude?: string[]
+}
+
 export interface Course {
   id: string
   uni: string
@@ -61,6 +71,8 @@ export interface Course {
   /** Minimum APS in that university's own scale */
   minAps: number
   requirements: SubjectRequirement[]
+  /** Additional rules such as a minimum number of subjects at a threshold. */
+  subjectCountRequirements?: SubjectCountRequirement[]
   careers: string[]
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
