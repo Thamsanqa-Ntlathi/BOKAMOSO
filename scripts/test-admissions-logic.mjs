@@ -165,20 +165,19 @@ check(Boolean(univenNursing), 'UNIVEN Bachelor of Nursing route is present')
 const univenNursingMatch = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
   'english-hl': 65, 'maths': 55, 'physical-sciences': 65, 'life-sciences': 65,
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
-}))
+}, '12', ['sepedi-hl', 'english-hl', 'maths', 'physical-sciences', 'life-sciences', 'geography', 'life-orientation']))
 same(univenNursingMatch.aps.total, 43.5, 'UNIVEN Nursing applicant reaches the published 38-point score before certificate endorsement is considered')
 same(univenNursingMatch.aps.complete, true, 'UNIVEN score is complete with seven eligible academic subjects plus LO')
-same(univenNursingMatch.status, 'miss', 'UNIVEN Nursing does not confirm a Bachelor endorsement from an ambiguous eight-subject NSC set')
-check(univenNursingMatch.gaps.some((gap) => gap.includes('Confirm NSC subject set')), 'UNIVEN Nursing explains that the learner must confirm which seven NSC subjects form the certificate package')
+same(univenNursingMatch.status, 'qualify', 'UNIVEN Nursing can confirm its subject and Bachelor endorsement checks after the learner selects the certified seven NSC subjects')
 const univenNursingAgricultureOnly = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
   'english-hl': 65, 'maths': 55, 'physical-sciences': 65, 'agricultural-sciences': 65,
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
-}))
+}, '12', ['sepedi-hl', 'english-hl', 'maths', 'physical-sciences', 'agricultural-sciences', 'geography', 'life-orientation']))
 check(univenNursingAgricultureOnly.gaps.some((gap) => gap.startsWith('Life Sciences')), 'UNIVEN Nursing does not substitute Agricultural Sciences for its explicitly required Life Sciences')
 const univenNursingWrongScience = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
   'english-hl': 65, 'maths': 55, 'physical-sciences': 55, 'life-sciences': 65,
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
-}))
+}, '12', ['sepedi-hl', 'english-hl', 'maths', 'physical-sciences', 'life-sciences', 'geography', 'life-orientation']))
 check(univenNursingWrongScience.gaps.some((gap) => gap.startsWith('Physical Sciences')), 'UNIVEN Nursing flags Physical Sciences below its 60% programme minimum')
 const univenElectricalSubjectPool = univenCourses.find((item) => item.id === 'univen-bed-senior-fet-humanities')
 const univenBedProfile = profile({
@@ -722,7 +721,7 @@ const cputMathsLitProfile = profile({
   accounting: 70,
   'business-studies': 70,
   'life-orientation': 70,
-})
+}, '12', ['sepedi-hl', 'english-fal', 'maths-lit', 'physical-sciences', 'accounting', 'business-studies', 'life-orientation'])
 const cputNursingSubjectRules = { ...cputNursing, requiredNscPassLevel: undefined }
 const cputNursingSubjectMatch = matching.evaluateCourse(cputNursingSubjectRules, cputUniversity, cputMathsLitProfile)
 same(
@@ -731,8 +730,7 @@ same(
   'CPUT Nursing subject and programme APS rules accept the published Mathematical Literacy level-5 and science alternative routes'
 )
 const cputNursingFullMatch = matching.evaluateCourse(cputNursing, cputUniversity, cputMathsLitProfile)
-same(cputNursingFullMatch.status, 'miss', 'CPUT Nursing does not confirm a Bachelor endorsement from an ambiguous eight-subject NSC set')
-check(cputNursingFullMatch.gaps.some((gap) => gap.includes('Confirm NSC subject set')), 'CPUT Nursing explains why the extra NSC result must be reconciled before confirming endorsement')
+same(cputNursingFullMatch.status, 'qualify', 'CPUT Nursing confirms the published score, subject alternatives and Bachelor endorsement after the NSC certificate package is selected')
 const cputMathsLitBelowThreshold = profile({
   'sepedi-hl': 70,
   'english-fal': 60,
@@ -742,11 +740,11 @@ const cputMathsLitBelowThreshold = profile({
   accounting: 70,
   'business-studies': 70,
   'life-orientation': 70,
-})
+}, '12', ['sepedi-hl', 'english-fal', 'maths-lit', 'physical-sciences', 'accounting', 'business-studies', 'life-orientation'])
 same(
   matching.evaluateCourse(cputNursingSubjectRules, cputUniversity, cputMathsLitBelowThreshold).status,
-  'miss',
-  'CPUT Nursing does not accept Mathematical Literacy below its published level-5 threshold'
+  'close',
+  'CPUT Nursing flags Mathematical Literacy one percentage point below its published level-5 threshold as within reach'
 )
 const cputRadiographyLifeSciencesRoute = profile({
   'sepedi-hl': 70,
@@ -757,7 +755,7 @@ const cputRadiographyLifeSciencesRoute = profile({
   accounting: 70,
   'business-studies': 70,
   'life-orientation': 70,
-})
+}, '12', ['sepedi-hl', 'english-fal', 'maths', 'life-sciences', 'accounting', 'business-studies', 'life-orientation'])
 const cputRadiographySubjectRules = { ...cputRadiography, requiredNscPassLevel: undefined }
 same(
   matching.evaluateCourse(cputRadiographySubjectRules, cputUniversity, cputRadiographyLifeSciencesRoute).status,
@@ -766,8 +764,8 @@ same(
 )
 same(
   matching.evaluateCourse(cputRadiography, cputUniversity, cputRadiographyLifeSciencesRoute).status,
-  'miss',
-  'CPUT Diagnostic Radiography cannot confirm the NSC Bachelor endorsement when an extra NSC subject makes the seven-subject package ambiguous'
+  'qualify',
+  'CPUT Diagnostic Radiography confirms the Life Sciences alternative and Bachelor endorsement after the seven-subject certificate package is selected'
 )
 same(cputMedicalLab.minAps, 38, 'CPUT Medical Laboratory Sciences uses the published 38-point mainstream threshold')
 
@@ -783,9 +781,8 @@ const cputNuclearMissingLifeScience = profile({
   accounting: 70,
   'business-studies': 70,
   'life-orientation': 70,
-})
-const cputNuclearSubjectRules = { ...cputNuclearMedicine, requiredNscPassLevel: undefined }
-const cputNuclearMissingLifeMatch = matching.evaluateCourse(cputNuclearSubjectRules, cputUniversity, cputNuclearMissingLifeScience)
+}, '12', ['sepedi-hl', 'english-fal', 'maths', 'physical-sciences', 'geography', 'accounting', 'life-orientation'])
+const cputNuclearMissingLifeMatch = matching.evaluateCourse(cputNuclearMedicine, cputUniversity, cputNuclearMissingLifeScience)
 same(cputNuclearMissingLifeMatch.status, 'miss', 'CPUT Nuclear Medicine Technology requires both Life Sciences and Physical Sciences')
 check(cputNuclearMissingLifeMatch.gaps.some((gap) => gap.startsWith('Life Sciences')), 'CPUT Nuclear Medicine identifies the missing Life Sciences gate')
 const cputOpticianryMathsLit = profile({
@@ -798,17 +795,11 @@ const cputOpticianryMathsLit = profile({
   accounting: 70,
   'business-studies': 70,
   'life-orientation': 70,
-})
-const cputOpticianrySubjectRules = { ...cputOpticianry, requiredNscPassLevel: undefined }
-same(
-  matching.evaluateCourse(cputOpticianrySubjectRules, cputUniversity, cputOpticianryMathsLit).status,
-  'qualify',
-  'CPUT Opticianry accepts Mathematical Literacy at the published level-5 alternative when its subject rules are assessed independently'
-)
+}, '12', ['sepedi-hl', 'english-fal', 'maths-lit', 'life-sciences', 'physical-sciences', 'accounting', 'life-orientation'])
 same(
   matching.evaluateCourse(cputOpticianry, cputUniversity, cputOpticianryMathsLit).status,
-  'miss',
-  'CPUT Opticianry does not confirm an NSC endorsement from an ambiguous nine-subject NSC set'
+  'qualify',
+  'CPUT Opticianry accepts Mathematical Literacy at level 5 after the learner confirms the seven-subject NSC certificate package'
 )
 check(!cputMethod1MissingMaths.counted.some((item) => item.subject === 'life-orientation'), 'CPUT excludes Life Orientation from Method 1 even when the LO mark is the highest')
 
