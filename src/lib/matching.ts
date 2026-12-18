@@ -1,5 +1,5 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
-import { coursesFor } from '@/data/courses'
+import { coursesFor } from '../data/courses.ts'
 import { computeAps } from './aps'
 import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from './subjectRequirements'
 import { hasVerifiedSourceForYear } from './profileValidation'
