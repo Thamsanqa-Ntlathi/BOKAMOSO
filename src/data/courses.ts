@@ -8782,6 +8782,52 @@ COURSES.push(
     careers: ['Agricultural technician', 'Farm manager', 'Agricultural advisor', 'Agricultural entrepreneur'],
     note: 'The 2026 prospectus lists Physical Sciences at Level 3 and Life Sciences or Agricultural Sciences at Level 3, with English, the Mathematics/Mathematical Literacy alternative, Diploma endorsement and APS 25.',
   },
+  {
+    id: 'spu-bachelor-of-science-data-science-2026',
+    uni: 'spu',
+    name: 'Bachelor of Science in Data Science',
+    faculty: 'Natural and Applied Sciences',
+    minAps: 30,
+    saqaId: '96105',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=23',
+    programmeSourceLabel: '2026 SPU Undergraduate Prospectus — Data Science route',
+    supportingSources: [
+      {
+        label: 'Current SPU NAS programme page — intake year not stated; current cross-check',
+        url: 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+      },
+      {
+        label: 'SAQA registered qualification — Bachelor of Science in Data Science (ID 96105)',
+        url: 'https://allqs.saqa.org.za/showQualification.php?id=96105',
+      },
+    ],
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [SPU_ENGLISH, pureMaths(60)],
+    careers: ['Data scientist', 'Data analyst', 'Data engineer', 'Data architect', 'Intelligence analyst'],
+    note: 'The 2026 prospectus gives a 30-point minimum, English HL Level 4 or FAL Level 5, and Mathematics Level 5; Mathematical Literacy is not accepted. The prospectus overview lists SAQA ID 96105, which matches the SAQA register for the Data Science qualification. The detailed programme page instead prints 97908, which the SAQA register identifies as the general Bachelor of Science; Bokamoso retains the matching Data Science ID 96105 and records the prospectus inconsistency. Historical 2026 requirements only; not confirmed for 2027.',
+  },
+  {
+    id: 'spu-bachelor-of-environmental-science-2026',
+    uni: 'spu',
+    name: 'Bachelor of Environmental Science',
+    faculty: 'Natural and Applied Sciences',
+    minAps: 30,
+    saqaId: '123429',
+    sourceYear: 2026,
+    programmeSourceUrl: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf#page=24',
+    programmeSourceLabel: '2026 SPU Undergraduate Prospectus — Environmental Science route',
+    supportingSources: [{
+      label: 'Current SPU NAS programme page — intake year not stated; incomplete admission cross-check',
+      url: 'https://www.spu.ac.za/index.php/spu-nas-programmes/',
+    }],
+    admissionReview: SPU_2026_ADMISSION_REVIEW,
+    nscEndorsement: 'bachelor',
+    requirements: [SPU_ENGLISH, pureMaths(50), physicalScience(50), lifeScienceOnly(50)],
+    careers: ['Environmental scientist', 'Environmental consultant', 'Environmental impact analyst', 'Conservation specialist'],
+    note: 'The 2026 prospectus gives a 30-point minimum, English HL Level 4 or FAL Level 5, Mathematics Level 4 (Mathematical Literacy not accepted), Physical Sciences Level 4 and Life Sciences Level 4. The current NAS web page omits the numeric science thresholds, so the 2026 prospectus remains the only complete source for this subject bundle. Historical 2026 requirements only; not confirmed for 2027.',
+  },
 )
 
 
