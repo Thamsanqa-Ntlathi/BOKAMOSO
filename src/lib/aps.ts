@@ -2,6 +2,7 @@ import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University }
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 import { getApsReadiness, validateProfile } from './profileValidation'
 import { calculateUpAps } from './upAps'
+import { calculateNwuAps } from './nwuAps'
 
 type Mark = { subject: string; mark: number }
 
@@ -146,21 +147,10 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
     }
 
     case 'nwu': {
-      // NWU 2027 prospectus: six best subjects; Life Orientation excluded.
-      const chosen = sortedByMark
-        .filter((mark) => !isLO(mark.subject) && !isAP(mark.subject))
-        .slice(0, 6)
-      for (const mark of chosen) {
-        res.counted.push({ subject: mark.subject, mark: mark.mark, points: band7(mark.mark) })
-      }
-      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      for (const mark of marks.filter((item) => !chosen.includes(item))) {
-        res.excluded.push({
-          subject: mark.subject,
-          mark: mark.mark,
-          reason: isLO(mark.subject) ? 'Life Orientation is excluded from NWU APS' : 'Outside the six highest subjects',
-        })
-      }
+      const result = calculateNwuAps(marks)
+      res.counted.push(...result.counted)
+      res.excluded.push(...result.excluded)
+      res.total = result.total
       res.notes.push('NWU 2027 calculates APS from the six best subjects, excluding Life Orientation. Programme-specific subject minimums are checked separately.')
       return res
     }
