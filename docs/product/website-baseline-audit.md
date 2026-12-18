@@ -399,3 +399,23 @@ Source: https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf
 The shared language-neutral APS contract now includes a UWC 2027 seven-subject maximum vector alongside the UP and NWU vectors. This gives the future Android and iOS calculators a common UWC test case instead of reimplementing the weighted table independently. New tests check the UWC maximum score, the Math Literacy points column, the 22 catalogue records and their source metadata, Social Work alternative entry thresholds, the Accounting/Mathematics conditional rule, and the separate Life/Physical Sciences requirements for Physiotherapy.
 
 A source-backed programme minimum is not an admission guarantee; selection, capacity, campus, deadlines, and any additional faculty requirements remain controlled by UWC. The catalogue currently records the general entry criteria explicitly shown in the 2027 admissions document and does not infer unstated selection extras.
+
+
+### UWC 2027 catalogue expansion and ambiguous-route handling
+
+The UWC 2027 source was used to add a further ten programme/route records: BAdmin, four-year BCom Accounting, BA/BTh, BLIS, and six Education routes. The current UWC catalogue therefore contains 32 grouped programme/route records, not an assertion that every major or specialisation offered by UWC is individually listed.
+
+Newly encoded rows follow the official 2027 table:
+- BAdmin three-year: 30 UWC points; English 50%; another language 40%; Mathematics 40% or Maths Literacy 60%.
+- BCom Accounting four-year: 30 points; English and another language 40%; Mathematics 40% and Accounting 50%, with Accounting waived at Mathematics 50%.
+- BA/BTh: 35 points; English 50% and another NSC subject 50%.
+- BLIS: the BA/BTh baseline plus Mathematics 40% or Maths Literacy 50%.
+- Education: 33 points; separate subject and language minima encoded for Accounting/EMS/Maths, Maths/Maths Literacy/Natural Science, Languages with Life Orientation, Languages with Mathematics, and Languages with Social Sciences.
+
+The official PDF's Foundation Phase BEd row contains ambiguous Mathematics/Maths Literacy wording in the text extraction ("Maths AND Maths Code 3 OR Maths Literacy Code 5"). BOKAMOSO includes the programme as a 2027 source-backed entry but marks its programme rule as review-required, so it cannot be presented as a confirmed match until the original table notation is manually resolved. This is intentionally not inferred from the neighbouring Education rows.
+
+The test suite now checks the four-year BCom Accounting exception, BA/BTh and BLIS subject rules, and the Foundation Phase review state. The UWC catalogue count test also enforces that only that ambiguous route is held for review while the other source-checked records remain verified.
+
+### Near-miss labels tightened to a measurable rule
+
+A second code audit found that the old matcher labelled a course "Within reach" whenever exactly one subject requirement was missed, even if the mark was far below the published minimum. The matcher now records the actual mark shortfall: it only treats an entered subject requirement as a near miss when it is no more than 10 percentage points below the threshold. For subject-count requirements, a near miss requires exactly one additional qualifying subject and the best remaining subject to be within 10 points of the minimum. Missing subjects and larger gaps remain "Not yet" rather than "Within reach". The APS-only near-miss rule remains a maximum of two APS points short with all subject requirements met.
