@@ -22,6 +22,7 @@ BOKAMOSO is a South African post-school planning tool. It helps learners explore
 4. Distinguish an academic-minimum estimate from an offer of admission. Capacity, selection, portfolios, interviews, and application deadlines can still apply.
 5. Link programme records to their official sources and label selected/incomplete catalogues honestly.
 6. Treat Grade 11 estimates as provisional. A final offer depends on the institution's final assessment and certified results.
+7. Treat NSC certificate endorsements as estimates only: IEB Further Studies are excluded, and profiles with more than seven NSC results require confirmation of the certified subject set.
 
 The detailed evidence and unresolved questions are tracked in [the 2027 university APS verification register](docs/admissions/2027-university-aps-verification-register.md).
 
