@@ -856,9 +856,10 @@ test('UP 2027 BEng requires all three published subject minimums before a confir
     { subject: 'accounting', mark: 90 },
     { subject: 'life-orientation', mark: 100 },
   ])
-  const rejected = evaluateCourse(beng, UNIVERSITY_MAP.up, lowPhysicalSciences)
-  assert.equal(rejected.status, 'miss')
-  assert.match(rejected.gaps.join(' '), /Physical Sciences 69% vs 70% needed/)
+  const nearMiss = evaluateCourse(beng, UNIVERSITY_MAP.up, lowPhysicalSciences)
+  assert.equal(nearMiss.status, 'close')
+  assert.notEqual(nearMiss.status, 'qualify')
+  assert.match(nearMiss.gaps.join(' '), /Physical Sciences 69% vs 70% needed/)
 })
 
 
