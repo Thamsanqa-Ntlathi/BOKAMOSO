@@ -460,3 +460,55 @@ test('course catalogue validator catches duplicate ids, invalid marks and insecu
   assert.ok(issues.some((issue) => /non-negative/.test(issue.message)))
   assert.ok(issues.some((issue) => /HTTPS official source/.test(issue.message)))
 })
+
+test('UJ remains unverified because its live calculator does not publish the points conversion', () => {
+  const uj = UNIVERSITY_MAP.uj
+  assert.equal(uj.method, 'pending')
+  assert.equal(uj.max, 0)
+  assert.equal(uj.verificationStatus, 'review-required')
+  assert.equal(uj.verificationSource, 'https://ulink.uj.ac.za/apscalc/index.html')
+  assert.equal(getApsReadiness(uj, profile()).status, 'unverified')
+})
+
+test('UCT and Wits stay review-required with their official APS guidance linked', () => {
+  const uct = UNIVERSITY_MAP.uct
+  const wits = UNIVERSITY_MAP.wits
+  assert.equal(uct.verificationYear, '2027')
+  assert.equal(uct.verificationStatus, 'review-required')
+  assert.equal(uct.verificationSource, 'https://diploma.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf')
+  assert.equal(getApsReadiness(uct, profile(sevenSubjects)).status, 'review-required')
+  assert.equal(wits.verificationStatus, 'review-required')
+  assert.equal(wits.verificationSource, 'https://www.wits.ac.za/undergraduate/entry-requirements/')
+  assert.equal(getApsReadiness(wits, profile(sevenSubjects)).status, 'review-required')
+})
+
+test('UWC has a live source but no dated 2027 conversion record, so its score stays paused', () => {
+  const uwc = UNIVERSITY_MAP.uwc
+  assert.equal(uwc.verificationStatus, 'review-required')
+  assert.equal(uwc.verificationYear, undefined)
+  assert.equal(uwc.verificationSource, 'https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator')
+  assert.equal(getApsReadiness(uwc, profile([
+    { subject: 'english-hl', mark: 80 },
+    { subject: 'sepedi-hl', mark: 75 },
+    { subject: 'maths-lit', mark: 70 },
+    { subject: 'physical-sciences', mark: 65 },
+    { subject: 'life-sciences', mark: 60 },
+    { subject: 'geography', mark: 55 },
+    { subject: 'life-orientation', mark: 80 },
+  ])).status, 'review-required')
+})
+
+test('Stellenbosch requires an English or Afrikaans LoLT mark and holds the 2027 average under review', () => {
+  const maties = UNIVERSITY_MAP.maties
+  assert.equal(maties.verificationStatus, 'review-required')
+  assert.equal(maties.verificationYear, undefined)
+  assert.equal(maties.max, 0)
+  assert.equal(getApsReadiness(maties, profile([
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'setswana-fal', mark: 75 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'physical-sciences', mark: 65 },
+    { subject: 'life-sciences', mark: 60 },
+    { subject: 'geography', mark: 55 },
+  ])).status, 'incomplete')
+})
