@@ -38,12 +38,17 @@ export interface University {
   verificationSource?: string
 }
 
-export interface SubjectRequirement {
-  /** Matches one or more canonical subject keys */
+export interface SubjectRequirementOption {
+  /** One or more equivalent subject keys accepted for this option. */
   anyOf: string[]
-  /** Minimum percentage required */
+  /** Minimum percentage for this option. */
   min: number
+}
+
+export interface SubjectRequirement extends SubjectRequirementOption {
   label: string
+  /** Alternative subject/threshold combinations; any one option satisfies the requirement. */
+  alternatives?: SubjectRequirementOption[]
 }
 
 export interface Course {
@@ -58,6 +63,8 @@ export interface Course {
   note?: string
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
+  /** Campuses at which this exact programme/entry rule is offered, when source specifies them. */
+  campuses?: string[]
   /** Programme threshold and subject rules need their own dated official source. */
   verificationStatus?: 'verified' | 'review-required'
   verificationYear?: string
