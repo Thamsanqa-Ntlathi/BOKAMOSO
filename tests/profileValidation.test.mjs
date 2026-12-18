@@ -5,6 +5,7 @@ import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 import { matricPassType } from '../src/lib/nscPass.ts'
 import { UNIVERSITY_MAP } from '../src/data/universities.ts'
+import { evaluateSubjectRequirement } from '../src/lib/subjectRequirements.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -312,4 +313,33 @@ test('NSC estimator does not use university APS rules or the six-subject APS sub
   assert.equal(result.qualifies, true)
   assert.match(result.detail, /30% in three other subjects/)
   assert.doesNotMatch(result.detail, /Bachelor's Degree access|Higher Certificate access/)
+})
+
+test('alternative subject thresholds use the correct minimum for each route', () => {
+  const requirement = {
+    anyOf: ['maths'],
+    min: 40,
+    label: 'Mathematics or Mathematical Literacy',
+    alternatives: [{ anyOf: ['maths-lit'], min: 60 }],
+  }
+  assert.deepEqual(
+    evaluateSubjectRequirement(requirement, [{ subject: 'maths', mark: 40 }]),
+    { met: true },
+  )
+  assert.deepEqual(
+    evaluateSubjectRequirement(requirement, [{ subject: 'maths-lit', mark: 60 }]),
+    { met: true },
+  )
+  const failed = evaluateSubjectRequirement(requirement, [{ subject: 'maths-lit', mark: 59 }])
+  assert.equal(failed.met, false)
+  assert.match(failed.gap, /59% vs 60% needed/)
+})
+
+test('separate Home Language and First Additional Language requirements are both enforced', () => {
+  const home = { anyOf: ['english-hl', 'sepedi-hl'], min: 60, label: 'Home Language' }
+  const fal = { anyOf: ['english-fal', 'sepedi-fal'], min: 60, label: 'First Additional Language' }
+  const onlyHome = [{ subject: 'sepedi-hl', mark: 65 }]
+  assert.equal(evaluateSubjectRequirement(home, onlyHome).met, true)
+  assert.equal(evaluateSubjectRequirement(fal, onlyHome).met, false)
+  assert.match(evaluateSubjectRequirement(fal, onlyHome).gap, /First Additional Language/)
 })
