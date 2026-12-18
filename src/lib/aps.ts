@@ -1,12 +1,13 @@
-import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
+import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import { getApsReadiness, validateProfile } from './profileValidation'
 
 type Mark = { subject: string; mark: number }
 
 const validMarks = (profile: LearnerProfile): Mark[] =>
   profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number')
+    .map((s) => ({ subject: s.subject, mark: s.mark }))
 
 /** Standard NSC 7-point band */
 export const band7 = (pct: number): number =>
@@ -34,8 +35,8 @@ const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 
-function baseResult(uni: University): ApsResult {
-  return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
+function baseResult(uni: University, readiness: ApsReadiness): ApsResult {
+  return { uni, readiness, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
 }
 
 /**
@@ -43,9 +44,18 @@ function baseResult(uni: University): ApsResult {
  * following that university's published method.
  */
 export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
-  const marks = validMarks(profile)
-  const res = baseResult(uni)
+  const inputState = getApsReadiness(uni, profile)
+  const res = baseResult(uni, inputState.status)
+  res.notes.push(...inputState.messages)
 
+  // Only fully entered profiles may be calculated. A review-required method may
+  // be calculated internally for QA, but the UI and matching layer must not
+  // expose its number as an admissions decision.
+  if (inputState.status === 'invalid' || inputState.status === 'incomplete' || inputState.status === 'unverified') {
+    return res
+  }
+
+  const marks = validMarks(profile)
   if (marks.length === 0) {
     res.notes.push('Add your subject marks to see a score.')
     return res
@@ -170,6 +180,16 @@ export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefine
 
 /** NSC pass type from the standard-scale APS (English + Maths gates applied) */
 export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
+  const validation = validateProfile(profile)
+  if (!validation.valid) {
+    return {
+      type: 'Check your marks',
+      aps: 0,
+      qualifies: false,
+      detail: validation.errors.join(' '),
+    }
+  }
+
   const enteredMarks = validMarks(profile)
   const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
@@ -233,4 +253,4 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   return { type, aps: aps6, qualifies, detail }
 }
 
-export const hasAnyMarks = (profile: LearnerProfile): boolean => validMarks(profile).length > 0
+export const hasAnyMarks = (profile: LearnerProfile): boolean => validateProfile(profile).valid && validMarks(profile).length > 0
