@@ -336,3 +336,18 @@ test('UFS withholds the score when fewer than six academic subjects or no LO mar
   assert.equal(computeAps(university('ufs'), fiveSubjects).calculated, false)
   assert.equal(computeAps(university('ufs'), noLifeOrientation).calculated, false)
 })
+
+test('UFS maximum AP score is 49 when all six academic subjects earn 8 and LO earns its bonus', () => {
+  const result = computeAps(university('ufs'), learner([
+    ['english-hl', 90],
+    ['sepedi-hl', 90],
+    ['maths', 90],
+    ['physical-sciences', 90],
+    ['life-sciences', 90],
+    ['accounting', 90],
+    ['life-orientation', 60],
+  ]))
+
+  assert.equal(result.calculated, true)
+  assert.equal(result.total, 49)
+})
