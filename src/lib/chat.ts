@@ -61,7 +61,11 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'standard7':
         return `${uni.short} uses the standard 7-point scale on your best 6 subjects (excluding LO). Band boundaries are everything: 49→50%, 59→60%, 69→70% and 79→80% each buy a full point for far less effort than raising a 71% to 78%. Hunt the marks sitting just below a boundary.`
       case 'standard8':
-        return `${uni.short} uses an extended 8-point scale: 90%+ earns an 8th point. Same band-hunting as the standard scale (50/60/70/80 boundaries), plus anything at 88–89% is one mark away from an extra point.`
+        return `${uni.short} uses six calculator components: two language subjects, Mathematics or Mathematical Literacy, and three other subjects. Life Orientation is excluded; 90%+ earns the eighth point.`
+      case 'uj':
+        return 'UJ’s calculator uses two language results, Mathematics or Mathematical Literacy, and three other subjects. It ignores marks of 10% or lower. Keep the six slots distinct, and check the chosen programme’s separate subject requirements.'
+      case 'unisa':
+        return 'UNISA uses six recognised 20-credit subjects on the NSC 1–7 scale and excludes Life Orientation. Its 2027 selection also considers qualification-specific rules, an individual points score and available spaces. Bokamoso withholds the general score when the entered subject count is not exactly six.'
       case 'wits':
         return 'At Wits the single most valuable mark in the whole system is 60% in English or Mathematics: it jumps from 4 points to 7 (the bonus only applies to pure Maths). Life Orientation is also worth up to 4 points — an easy handful most students ignore. All 7 subjects count.'
       case 'uwc':
@@ -74,11 +78,12 @@ function improveTips(ctx: ChatContext, input: string): string {
   }
   return (
     'General APS strategy:\n' +
-    '• Standard-scale universities (UP, UJ): hunt the band boundaries — 49→50%, 59→60%, 69→70%, 79→80% each buy a full point.\n' +
-    '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
-    '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
-    '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
-    '• Stellenbosch: no boundaries — raise your average; LO never counts.'
+    '• UP: six recognised 20-credit subjects on the standard 1–7 scale; check programme subject rules separately.\n' +
+    '• UJ: two languages, Maths/Maths Literacy and three other subjects; marks of 10% or lower are not counted.\n' +
+    '• NWU: two languages, Maths and three other subjects; 90%+ earns 8 points.\n' +
+    '• UKZN: its 2027 prospectus contains conflicting 90–100% point values, so Bokamoso does not guess.\n' +
+    '• Wits/UWC: weighted subject columns make the chosen subject and band important.\n' +
+    '• UCT: every percentage point counts, but a subject below 40% scores zero. Stellenbosch uses an average, not band points.'
   )
 }
 
