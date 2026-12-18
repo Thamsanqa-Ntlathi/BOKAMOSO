@@ -470,10 +470,10 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
     assert.equal(course.verificationYear, '2027')
     assert.equal(course.verificationStatus, 'verified')
     assert.ok(course.requirements.every((requirement) =>
-      evaluateSubjectRequirement(requirement, marks).met,
+      evaluateSubjectRequirement(requirement, marks.subjects).met,
     ))
     assert.equal(
-      evaluateSubjectCountRequirement(course.subjectCountRequirements[0], marks).met,
+      evaluateSubjectCountRequirement(course.subjectCountRequirements[0], marks.subjects).met,
       true,
     )
   }
@@ -492,7 +492,7 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
   assert.equal(potchefstroom.verificationStatus, 'review-required')
   assert.equal(potchefstroom.verificationYear, '2027')
   assert.ok(potchefstroom.requirements.every((requirement) =>
-    evaluateSubjectRequirement(requirement, potchefstroomProfile).met,
+    evaluateSubjectRequirement(requirement, potchefstroomProfile.subjects).met,
   ))
   assert.match(potchefstroom.note, /under review/)
 })
