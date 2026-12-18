@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.ts'
 import { calculateUpAps } from '../src/lib/upAps.ts'
+import { calculateNwuAps } from '../src/lib/nwuAps.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -134,6 +135,35 @@ test('UWC requires English, an additional language, Maths or Maths Literacy, LO 
   ]
   assert.equal(getApsReadiness(verified('uwc'), profile(uwcSubjects)).status, 'ready')
   assert.equal(getApsReadiness(verified('uwc'), profile(sevenSubjects)).status, 'incomplete')
+})
+
+test('NWU 2027 counts the six best subjects excluding Life Orientation', () => {
+  const marks = [
+    { subject: 'setswana-hl', mark: 72 },
+    { subject: 'english-hl', mark: 69 },
+    { subject: 'dramatic-arts', mark: 85 },
+    { subject: 'maths', mark: 82 },
+    { subject: 'accounting', mark: 69 },
+    { subject: 'business-studies', mark: 76 },
+    { subject: 'life-orientation', mark: 99 },
+  ]
+  const result = calculateNwuAps(marks)
+  assert.equal(result.total, 36)
+  assert.equal(result.counted.length, 6)
+  assert.equal(result.excluded[0].subject, 'life-orientation')
+})
+
+test('NWU APS uses six best subjects and does not reserve English or Mathematics slots', () => {
+  const marks = [
+    { subject: 'sepedi-hl', mark: 80 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 65 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'history', mark: 55 },
+    { subject: 'accounting', mark: 50 },
+  ]
+  assert.equal(getApsReadiness(verified('nwu'), profile(marks)).status, 'ready')
+  assert.equal(calculateNwuAps(marks).counted.length, 6)
 })
 
 test('UP APS selects the six highest eligible subjects regardless of input order', () => {
