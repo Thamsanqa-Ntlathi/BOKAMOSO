@@ -191,6 +191,23 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   }
 
   const enteredMarks = validMarks(profile)
+  const homeLanguages = enteredMarks.filter((mark) => mark.subject.endsWith('-hl'))
+  if (enteredMarks.length > 7) {
+    return {
+      type: 'Review required',
+      aps: 0,
+      qualifies: false,
+      detail: 'More than seven subject marks are entered. Confirm the official seven-subject NSC package before estimating a pass level; no estimate is shown.',
+    }
+  }
+  if (homeLanguages.length > 1) {
+    return {
+      type: 'Review required',
+      aps: 0,
+      qualifies: false,
+      detail: 'More than one Home Language subject is entered. Choose the Home Language used for your NSC pass pattern before estimating access.',
+    }
+  }
   const marks = enteredMarks.slice(0, 7)
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
