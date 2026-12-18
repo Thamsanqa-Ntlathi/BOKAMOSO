@@ -24,7 +24,7 @@
           "mark": 69
         },
         {
-          "subject": "dramatic-arts",
+          "subject": "dance-studies",
           "mark": 85
         },
         {
@@ -48,12 +48,12 @@
         "total": 36,
         "maximum": 42,
         "countedPoints": {
-          "dramatic-arts": 7,
           "maths": 7,
           "business-studies": 6,
           "setswana-hl": 6,
           "english-hl": 5,
-          "accounting": 5
+          "accounting": 5,
+          "dance-studies": 7
         },
         "excludedSubjectKeys": [
           "life-orientation"
