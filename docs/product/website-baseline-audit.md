@@ -120,3 +120,26 @@ The following safeguards have now been added on this branch. They are not yet on
 - Added Node regression tests and connected them to the root web quality workflow.
 
 **Remaining P0 work:** validate the localStorage behavior in a browser, test unavailable/disabled storage, add source-freshness checks against an explicitly selected intake year, attach official source/year records to every supported institution formula and programme, and complete browser end-to-end acceptance tests. Do not treat a green build as proof that admissions data is accurate.
+
+
+## APS source verification checkpoint — 18 December 2026
+
+### University of Pretoria (UP): 2027 method verified
+
+The official UP Faculty of Theology and Religion 2027 brochure states that the NSC/IEB APS uses the NSC 1–7 scale, counts six recognised 20-credit subjects, has a maximum of 42, and excludes Life Orientation because it is a 10-credit subject. Programme-specific subject achievement requirements are listed separately. The product branch now has a dedicated `up` calculation that selects six recognised non-LO subjects, and the UP record carries the 2027 source URL and year. The results panel displays that evidence link beside the numeric score.
+
+Source: https://drupalwebprod-files.up.ac.za/Public/2026-03/Undergraduate%20Brochure%202027%20-%20Theology%20and%20Religion_Feb%202026.pdf?VersionId=jN5SNgQmWWHdv4wnGOFpyV0846V0dTMB
+
+### University of Cape Town (UCT): formula identified, implementation deliberately blocked
+
+UCT's official 2027 NSC guidelines state that the six-subject APS includes English and any other subject(s) required for the specific programme, excludes Life Orientation and Advanced Programme subjects, and gives no APS score for a subject mark below 40%. The same 2027 guide says Faculty Points Score rules also differ by faculty: Health Sciences adds NBT scores; Science doubles Mathematics and Physical Sciences; several other faculties use APS as FPS. A single institution-wide six-best-subject calculation is therefore insufficient.
+
+The branch now keeps UCT in `review-required` and returns no numeric APS until course-required APS slots and faculty-specific FPS/NBT logic are implemented and tested. This avoids treating the old generic UCT formula as a verified 2027 calculation.
+
+Sources:
+- https://diploma.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf
+- https://connect.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
+
+### Scope boundary
+
+Only UP's general 2027 APS conversion method is now marked verified in the catalogue. That does **not** verify UP course thresholds. All UP programme records still need their own official 2027 source metadata before a course can show `qualify` or `close`. No blanket verification has been applied to Wits, UWC, Stellenbosch, UJ, or the remaining universities.
