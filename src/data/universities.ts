@@ -40,7 +40,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'standard7',
     methodNote:
-      'The classic APS: your six best subjects excluding Life Orientation, scored on the standard 7-point scale (80%+ = 7). English and Mathematics (or Maths Literacy) must be included. Max 42.',
+      'Six recognised 20-credit subjects count, including non-designated subjects. Life Orientation is excluded. English and Mathematics requirements are assessed separately for each programme. Max 42.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.up.ac.za',
@@ -52,9 +52,9 @@ export const UNIVERSITIES: University[] = [
     short: 'UJ',
     city: 'Johannesburg',
     province: 'Gauteng',
-    method: 'standard7',
+    method: 'uj',
     methodNote:
-      'Standard 7-point scale on your six best subjects excluding Life Orientation, max 42. UJ also offers many diplomas and extended programmes that open doors at lower APS scores.',
+      'UJ’s official calculator uses six fields: first language, second language, Mathematics or Mathematical Literacy, and three other subjects. Marks of 10% or lower are not included. Life Orientation is not one of the six fields. Max 42.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.uj.ac.za',
@@ -66,9 +66,9 @@ export const UNIVERSITIES: University[] = [
     short: 'UKZN',
     city: 'Durban & Pietermaritzburg',
     province: 'KwaZulu-Natal',
-    method: 'standard8',
+    method: 'pending',
     methodNote:
-      'Six best subjects excluding Life Orientation, on an extended 8-point scale: 90%+ earns 8 points (A+). English and Maths or Maths Literacy must be included. Max 48.',
+      'The 2027 prospectus contains a scoring conflict: its prose says 90–100% earns 8 points, while the adjacent APS table assigns 7 points to 80–100%. The selection rule for six versus more than seven subjects is described, but the points conflict is unresolved. Bokamoso withholds the score pending clarification from UKZN.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.ukzn.ac.za',
@@ -82,7 +82,7 @@ export const UNIVERSITIES: University[] = [
     province: 'North West',
     method: 'standard8',
     methodNote:
-      'Six best subjects excluding Life Orientation on the extended 8-point scale (90%+ = 8 points), max 48. English and Maths or Maths Literacy must be included.',
+      'NWU’s published APS calculator provides two language fields, a Mathematics field, and three other subject fields. Life Orientation is excluded. NSC results use the 8-point scale (90%+ = 8). Max 48.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.nwu.ac.za',
