@@ -258,7 +258,6 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                       </a>
                     )}
                   {uni.verificationStatus === 'review-required' &&
-                    uni.verificationYear === profile.admissionYear &&
                     uni.verificationSource && (
                       <a
                         href={uni.verificationSource}
@@ -267,17 +266,21 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                         className="mt-2 inline-block text-xs font-semibold underline underline-offset-2"
                         style={{ color: 'var(--ok-coral)' }}
                       >
-                        Official source · method under review · {uni.verificationYear} ↗
+                        {uni.verificationYear === profile.admissionYear
+                          ? `Official source · method under review · ${uni.verificationYear} ↗`
+                          : 'Official source · intake-year or scoring review required ↗'}
                       </a>
                     )}
-                  {uni.verificationStatus !== 'verified' ||
-                    uni.verificationYear !== profile.admissionYear ? (
+                  {(uni.verificationStatus !== 'verified' ||
+                    uni.verificationYear !== profile.admissionYear) && (
                       <p className="mt-2 text-xs" style={{ color: 'var(--ok-coral)' }}>
-                        {uni.verificationStatus === 'review-required' && uni.verificationYear === profile.admissionYear
-                          ? 'The official source is available, but its scoring rules are under review. No numeric APS is shown.'
+                        {uni.verificationStatus === 'review-required' && uni.verificationSource
+                          ? uni.verificationYear === profile.admissionYear
+                            ? 'The official source is available, but the APS rule or programme slots are under review. No numeric APS is shown.'
+                            : 'The official page is available, but it does not verify the selected intake year or a complete institution-wide scoring method. No numeric APS is shown.'
                           : `No official APS source is verified for the ${profile.admissionYear} intake.`}
                       </p>
-                    ) : null}
+                    )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
