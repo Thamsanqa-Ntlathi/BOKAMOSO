@@ -273,7 +273,7 @@ test('NSC estimate does not call the certificate pattern a Higher Certificate or
     { subject: 'english-fal', mark: 35 },
     { subject: 'sepedi-hl', mark: 45 },
     { subject: 'maths', mark: 40 },
-    { subject: 'physical-sciences', mark: 35 },
+    { subject: 'physical-sciences', mark: 40 },
     { subject: 'life-sciences', mark: 33 },
     { subject: 'geography', mark: 32 },
     { subject: 'life-orientation', mark: 30 },
