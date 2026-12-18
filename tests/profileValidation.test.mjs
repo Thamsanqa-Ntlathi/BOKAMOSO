@@ -122,6 +122,12 @@ test('Wits and UWC require seven subjects, English and Mathematics', () => {
   assert.equal(getApsReadiness(wits, profile([...sevenSubjects, { subject: 'accounting', mark: 70 }])).status, 'review-required')
 })
 
+test('UCT stays review-required until programme-specific slots and faculty FPS are implemented', () => {
+  const result = getApsReadiness(verified('uct'), profile(sevenSubjects))
+  assert.equal(result.status, 'review-required')
+  assert.match(result.messages.join(' '), /programme-required subject/)
+})
+
 test('institutions with pending APS methods stay unverified', () => {
   assert.equal(getApsReadiness({ ...verified('pending'), verificationStatus: undefined }, profile()).status, 'unverified')
 })
