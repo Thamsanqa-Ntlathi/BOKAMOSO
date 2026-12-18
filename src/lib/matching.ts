@@ -122,6 +122,11 @@ export function evaluateCourse(
     })
     if (!met) {
       missedSubjects += 1
+      const hasNearAlternative = course.oneOfRequirements.some((req) => {
+        const best = bestIn(profile, req.anyOf)
+        return Boolean(best && best.mark < req.min && req.min - best.mark <= 10)
+      })
+      if (hasNearAlternative) nearSubjectMisses += 1
       const alternatives = course.oneOfRequirements.map((req) => {
         const best = bestIn(profile, req.anyOf)
         return best
@@ -140,6 +145,11 @@ export function evaluateCourse(
     })
     if (!met) {
       missedSubjects += 1
+      const hasNearAlternative = alternatives.some((req) => {
+        const best = bestIn(profile, req.anyOf)
+        return Boolean(best && best.mark < req.min && req.min - best.mark <= 10)
+      })
+      if (hasNearAlternative) nearSubjectMisses += 1
       const options = alternatives.map((req) => {
         const best = bestIn(profile, req.anyOf)
         return best
