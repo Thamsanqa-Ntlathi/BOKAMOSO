@@ -123,7 +123,8 @@ export const UNIVERSITIES: University[] = [
     city: 'Cape Town',
     province: 'Western Cape',
     method: 'pending',
-    methodNote: 'This institution is included in the national directory. Its current APS or selection formula has not yet been verified against the official prospectus, so this calculator will not guess a score.',
+    methodNote:
+      'CPUT’s 2027 prospectus defines three different APS methods and assigns a method per qualification. Bokamoso must map each programme to Method 1, 2 or 3 before it can calculate a reliable score, so no generic CPUT score is shown yet.',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.cput.ac.za',
