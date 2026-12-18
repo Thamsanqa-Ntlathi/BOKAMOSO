@@ -343,3 +343,28 @@ test('separate Home Language and First Additional Language requirements are both
   assert.equal(evaluateSubjectRequirement(fal, onlyHome).met, false)
   assert.match(evaluateSubjectRequirement(fal, onlyHome).gap, /First Additional Language/)
 })
+
+test('conditional subject thresholds depend on whether the learner took Accounting', () => {
+  const requirement = {
+    anyOf: ['maths'],
+    min: 65,
+    label: 'Mathematics',
+    alternatives: [{
+      anyOf: ['maths'],
+      min: 60,
+      when: { subject: 'accounting', present: true },
+    }],
+  }
+  assert.equal(evaluateSubjectRequirement(requirement, [
+    { subject: 'maths', mark: 60 },
+    { subject: 'accounting', mark: '' },
+  ]).met, true)
+  const noAccounting = evaluateSubjectRequirement(requirement, [
+    { subject: 'maths', mark: 60 },
+  ])
+  assert.equal(noAccounting.met, false)
+  assert.match(noAccounting.gap, /60% vs 65% needed/)
+  assert.equal(evaluateSubjectRequirement(requirement, [
+    { subject: 'maths', mark: 65 },
+  ]).met, true)
+})
