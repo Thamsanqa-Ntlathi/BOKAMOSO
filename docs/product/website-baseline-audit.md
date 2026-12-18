@@ -142,7 +142,7 @@ Sources:
 
 ### Scope boundary
 
-Only UP's general 2027 APS conversion method is now marked verified in the catalogue. That does **not** verify UP course thresholds. All UP programme records still need their own official 2027 source metadata before a course can show `qualify` or `close`. No blanket verification has been applied to Wits, UWC, Stellenbosch, UJ, or the remaining universities.
+Only UP's and NWU's general 2027 APS conversion methods are currently marked verified in the catalogue. That does **not** verify every programme threshold or compulsory subject rule. Each programme must have its own dated official source record before it can show `qualify` or `close`. UCT and Wits remain blocked for programme-aware APS slot/FPS handling; UKZN remains under review because its official 2027 prospectus has a scoring-table contradiction. No blanket verification has been applied to UWC, Stellenbosch, UJ, or the remaining universities.
 
 
 ### Wits and UWC follow-up checks
@@ -226,3 +226,21 @@ The NWU 2027 Grade 12 prospectus states that Bachelor admission requires a Natio
 The matching engine now supports subject-count requirements. NWU degree records have the four-subject-at-50% rule as an additional check, excluding Life Orientation. Regression tests cover a profile with only three qualifying subjects (even when LO is 100%) and a profile with four. This is an additional academic gate; it does not verify capacity limits, final selection ranking, or any campus-specific language-of-learning rule. Records still marked review-required remain blocked from confirmed matches.
 
 Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (2027 prospectus, general Bachelor's admission section, pp. 5–6).
+
+
+### NWU 2027 programme-source subset
+
+The official NWU 2027 Grade 12 prospectus has now been used to replace the previous generic NWU catalogue rows with narrower programme records. These are the only NWU programme rows currently marked verified in this branch:
+
+| Programme record | Minimum NWU APS | Source-backed programme subject minima | Campus |
+| --- | ---: | --- | --- |
+| BEng (Engineering) | 34 | Mathematics 70%, Physical Sciences 70%, Afrikaans or English 60% | Potchefstroom |
+| LLB | 34 | Home Language 60%, First Additional Language 60%, Mathematics 40% or Mathematical Literacy 60%, English LoLT 50% | Mahikeng, Potchefstroom |
+| BCom (Accounting) | 24 | Mathematics 40%, English 50% | Vanderbijlpark |
+| BSc (Computer Science and Mathematics) | 26 | Mathematics 60%, Physical Sciences 50%, English 50% | Mahikeng, Potchefstroom, Vanderbijlpark |
+
+All NWU bachelor records also carry the prospectus's general requirement of at least four NSC 20-credit subjects at 50% or higher, separately from the six-subject APS calculation and programme-specific marks. Life Orientation is excluded from that subject count. The new matcher supports both alternate subject thresholds (for example Maths 40% or Maths Literacy 60%) and multi-subject count rules.
+
+The BCom Chartered Accountancy record remains review-required because its Mathematics threshold depends on whether Grade 12 Accounting was taken and its language minimum depends on the chosen campus. Other grouped BCom, BEd and BA catalogue rows also remain review-required where programme/campus/language combinations have not yet been split into exact records. The catalogue therefore does not claim to cover every programme offered by NWU.
+
+Source: https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf (general bachelor entry pp. 5–6; programme-specific faculty tables).
