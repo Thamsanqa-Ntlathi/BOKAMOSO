@@ -17,6 +17,30 @@ export function evaluateCourse(
   const result = aps ?? computeAps(uni, profile)
   const gaps: string[] = []
 
+  if (result.readiness !== 'ready') {
+    return {
+      course,
+      aps: result,
+      status: result.readiness,
+      gaps: result.notes.length ? result.notes : ['Eligibility cannot be confirmed from the current profile and source records.'],
+      apsShort: 0,
+    }
+  }
+
+  if (
+    course.verificationStatus !== 'verified' ||
+    !course.verificationYear ||
+    !course.verificationSource
+  ) {
+    return {
+      course,
+      aps: result,
+      status: 'review-required',
+      gaps: ['This programme’s minimum APS and subject requirements have not been verified against a dated official source for a specific intake year.'],
+      apsShort: 0,
+    }
+  }
+
   // APS gap
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
   if (apsShort > 0) {
@@ -53,7 +77,9 @@ export function evaluateCourse(
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
   const aps = computeAps(uni, profile)
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = {
+    qualify: 0, close: 1, 'review-required': 2, incomplete: 3, invalid: 4, unverified: 5, miss: 6,
+  }
   return coursesFor(uni.id)
     .map((c) => evaluateCourse(c, uni, profile, aps))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
