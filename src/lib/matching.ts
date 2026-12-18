@@ -95,6 +95,8 @@ export function evaluateCourse(
   profile: LearnerProfile,
   _cachedAps?: ApsResult,
 ): CourseMatch {
+  // Keep the optional parameter for backwards compatibility; never trust it.
+  void _cachedAps
   const result = computeAps(uni, profile)
   if (course.uni !== uni.id) {
     return {
