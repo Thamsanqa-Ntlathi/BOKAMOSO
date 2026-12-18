@@ -1,6 +1,6 @@
 # 2027 university APS verification — outstanding institutions
 
-Checked: 13 December 2026  
+Checked: 18 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
 ## University of South Africa (UNISA)
@@ -17,7 +17,7 @@ Implementation notes:
 - Added a dedicated `unisa` method using the published 1–7 bands; Life Orientation and Advanced Programme subjects are excluded.
 - The calculator returns a score only when exactly six eligible 20-credit results are entered. With fewer than six, it asks for the missing results. With more than six, it withholds the score because the official general-method text does not state which six to select. This avoids silently inventing a best-six rule.
 - English and Mathematics are not forced into UNISA's general APS total. Required subjects and minimum percentages belong to each qualification's own admission rules.
-- The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual selection score and available spaces; meeting a stated minimum does not guarantee an offer.
+- The APS display is labelled as an academic score only. UNISA's 2027 selection process also uses an individual points score and available spaces; meeting a stated minimum does not guarantee an offer.
 - The application currently has no automated APS unit-test framework. Verify the six eligible subject path, 0–29 and each band transition (39/40, 49/50, 59/60, 69/70, 79/80), Life Orientation exclusion, and the fewer-than-six / more-than-six guard before treating this as fully validated.
 
 ## Remaining eight institutions — evidence review
