@@ -51,10 +51,12 @@ export function evaluateCourse(
 
   // Subject requirements
   let missedSubjects = 0
+  let allMissedSubjectGapsAreNear = true
   for (const req of course.requirements) {
     const evaluation = evaluateSubjectRequirement(req, profile.subjects)
     if (!evaluation.met) {
       missedSubjects += 1
+      allMissedSubjectGapsAreNear = allMissedSubjectGapsAreNear && evaluation.nearMiss === true
       gaps.push(evaluation.gap ?? `${req.label}: required subject threshold not met`)
     }
   }
@@ -63,6 +65,7 @@ export function evaluateCourse(
     const evaluation = evaluateSubjectCountRequirement(req, profile.subjects)
     if (!evaluation.met) {
       missedSubjects += 1
+      allMissedSubjectGapsAreNear = allMissedSubjectGapsAreNear && evaluation.nearMiss === true
       gaps.push(evaluation.gap ?? `${req.label}: subject count requirement not met`)
     }
   }
@@ -70,8 +73,11 @@ export function evaluateCourse(
   let status: MatchStatus
   if (apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
-    // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
+  } else if (
+    (apsShort > 0 && apsShort <= 2 && missedSubjects === 0) ||
+    (apsShort === 0 && missedSubjects === 1 && allMissedSubjectGapsAreNear)
+  ) {
+    // near miss: APS within 2 with subject rules met, or APS met with one subject gap of at most 10%.
     status = 'close'
   } else {
     status = 'miss'
