@@ -145,6 +145,26 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
       return res
     }
 
+    case 'nwu': {
+      // NWU 2027 prospectus: six best subjects; Life Orientation excluded.
+      const chosen = sortedByMark
+        .filter((mark) => !isLO(mark.subject) && !isAP(mark.subject))
+        .slice(0, 6)
+      for (const mark of chosen) {
+        res.counted.push({ subject: mark.subject, mark: mark.mark, points: band7(mark.mark) })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      for (const mark of marks.filter((item) => !chosen.includes(item))) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject) ? 'Life Orientation is excluded from NWU APS' : 'Outside the six highest subjects',
+        })
+      }
+      res.notes.push('NWU 2027 calculates APS from the six best subjects, excluding Life Orientation. Programme-specific subject minimums are checked separately.')
+      return res
+    }
+
     case 'up': {
       const result = calculateUpAps(marks)
       res.counted.push(...result.counted)
