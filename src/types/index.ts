@@ -8,8 +8,6 @@ export interface SubjectMark {
 export interface LearnerProfile {
   /** Optional school quintile, used only where an institution explicitly awards a quintile bonus. */
   schoolQuintile?: '1' | '2' | '3' | '4' | '5' | ''
-  /** Explicit seven-subject NSC certificate package when more than seven NSC results are entered. */
-  nscCertificateSubjects?: string[]
   name: string
   grade: '11' | '12' | 'matriculated'
   province: string
