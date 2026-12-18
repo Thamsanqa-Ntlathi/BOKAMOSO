@@ -37,6 +37,12 @@ const verified = (method = 'standard7') => ({
   verificationSource: 'https://example.edu/official-2027-prospectus',
 })
 
+test('recognizes Sepedi and the expanded South African Home Language list', () => {
+  const result = validateProfile(profile([{ subject: 'sepedi-hl', mark: 82 }]));
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.completedSubjects, ['sepedi-hl']);
+});
+
 test('accepts 0% and 100% as valid boundary marks', () => {
   const result = validateProfile(profile([
     { subject: 'english-hl', mark: 0 },
