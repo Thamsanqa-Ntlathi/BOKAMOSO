@@ -10,7 +10,6 @@ import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from '../
 import { validateCourseCatalogue } from '../src/lib/catalogueValidation.ts'
 import { restoreLearnerProfile, saveLearnerProfile } from '../src/lib/profileStorage.ts'
 import { COURSES } from '../src/data/courses.ts'
-import { evaluateCourse } from '../src/lib/matching.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -467,8 +466,19 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
     { subject: 'history', mark: 60 },
     { subject: 'life-orientation', mark: 100 },
   ])
-  assert.equal(evaluateCourse(mahikeng, UNIVERSITY_MAP.nwu, marks).status, 'qualify')
-  assert.equal(evaluateCourse(vanderbijlpark, UNIVERSITY_MAP.nwu, marks).status, 'qualify')
+  for (const course of [mahikeng, vanderbijlpark]) {
+    assert.equal(course.verificationYear, '2027')
+    assert.equal(course.verificationStatus, 'verified')
+    assert.ok(course.requirements.every((requirement) =>
+      evaluateSubjectRequirement(requirement, marks).met,
+    ))
+    assert.equal(
+      evaluateSubjectCountRequirement(course.subjectCountRequirements[0], marks).met,
+      true,
+    )
+  }
+  assert.equal(getApsReadiness(UNIVERSITY_MAP.nwu, profile(marks)).status, 'ready')
+  assert.equal(calculateNwuAps(marks).total >= mahikeng.minAps, true)
 
   const potchefstroomProfile = profile([
     { subject: 'english-fal', mark: 40 },
@@ -479,9 +489,12 @@ test('NWU BSc Computer Science and Mathematics is split by campus language requi
     { subject: 'geography', mark: 60 },
     { subject: 'life-orientation', mark: 100 },
   ])
-  const potchefstroomMatch = evaluateCourse(potchefstroom, UNIVERSITY_MAP.nwu, potchefstroomProfile)
-  assert.equal(potchefstroomMatch.status, 'review-required')
-  assert.match(potchefstroomMatch.gaps.join(' '), /under review/)
+  assert.equal(potchefstroom.verificationStatus, 'review-required')
+  assert.equal(potchefstroom.verificationYear, '2027')
+  assert.ok(potchefstroom.requirements.every((requirement) =>
+    evaluateSubjectRequirement(requirement, potchefstroomProfile).met,
+  ))
+  assert.match(potchefstroom.note, /under review/)
 })
 
 test('every source-backed NWU bachelor programme has the general four-at-50 admission gate', () => {
