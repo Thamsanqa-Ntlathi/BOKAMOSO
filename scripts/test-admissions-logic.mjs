@@ -73,13 +73,14 @@ same(apsDisplayDecimals('dut'), 0, 'DUT integer-based APS is displayed without u
 same(apsDisplayDecimals('ufs'), 0, 'Integer-based UFS AP is displayed without unnecessary decimals')
 same(apsDisplayDecimals('pending'), 0, 'Pending score precision is irrelevant and remains integer default')
 
-function profile(markEntries, grade = '12') {
+function profile(markEntries, grade = '12', nscCertificateSubjects) {
   return {
     name: 'Test learner',
     grade,
     province: 'Limpopo',
     interests: [],
     subjects: Object.entries(markEntries).map(([subject, mark]) => ({ subject, mark })),
+    ...(nscCertificateSubjects ? { nscCertificateSubjects } : {}),
   }
 }
 
