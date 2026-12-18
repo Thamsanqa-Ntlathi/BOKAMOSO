@@ -641,18 +641,23 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   // APS, but they are not NSC subjects and cannot replace one of the seven
   // results used to estimate an NSC certificate endorsement.
   const nscResults = enteredMarks.filter((m) => !isAP(m.subject))
+  let marks = nscResults
   if (nscResults.length > 7) {
-    const furtherStudiesNote = enteredMarks.some((m) => isAP(m.subject))
-      ? ' Further Studies / Advanced Programme results are separate and have not been counted as NSC subjects.'
-      : ''
-    return {
-      type: 'Confirm NSC subject set',
-      aps: 0,
-      qualifies: false,
-      detail: `You have entered ${nscResults.length} NSC subjects. Bokamoso will not choose the first seven in entry order or guess which results form the certified seven-subject NSC package. Confirm the subject set shown on your final statement of results before using a certificate-pass estimate.${furtherStudiesNote}`,
+    const selectedIds = new Set(profile.nscCertificateSubjects ?? [])
+    const selectedMarks = nscResults.filter((m) => selectedIds.has(m.subject))
+    if (selectedIds.size !== 7 || selectedMarks.length !== 7) {
+      const furtherStudiesNote = enteredMarks.some((m) => isAP(m.subject))
+        ? ' Further Studies / Advanced Programme results are separate and are not NSC subjects.'
+        : ''
+      return {
+        type: 'Confirm NSC subject set',
+        aps: 0,
+        qualifies: false,
+        detail: `You have entered ${nscResults.length} NSC subjects. Select the seven subjects that form your certified NSC package before using a certificate-pass estimate. Extra subjects remain available for university scoring where an institution permits them.${furtherStudiesNote}`,
+      }
     }
+    marks = selectedMarks
   }
-  const marks = nscResults
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
   const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
