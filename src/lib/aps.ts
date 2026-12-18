@@ -1,5 +1,5 @@
-import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import type { ApsReadiness, ApsResult, LearnerProfile, SubjectMark, University } from '../types/index.ts'
+import { ENGLISH, MATHS_ANY, subjectLabel } from '../data/subjects.ts'
 import { getApsReadiness, validateProfile } from './profileValidation'
 import { calculateUpAps } from './upAps'
 import { calculateNwuAps } from './nwuAps'
