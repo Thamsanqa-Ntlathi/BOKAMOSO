@@ -1,6 +1,6 @@
 /** Canonical CAPS subject keys used across the app */
 export const SUBJECTS: { key: string; label: string }[] = [
-  // DBE FET subject options: all 11 official languages at Home Language / First Additional Language level.
+  // DBE FET subject options: all 11 languages at Home Language / First Additional Language level, plus listed non-language subjects.
   { key: 'english-hl', label: 'English Home Language' },
   { key: 'english-fal', label: 'English First Additional Language' },
   { key: 'afrikaans-hl', label: 'Afrikaans Home Language' },
@@ -30,6 +30,16 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'tech-sciences', label: 'Technical Sciences' },
   { key: 'life-sciences', label: 'Life Sciences' },
   { key: 'agricultural-sciences', label: 'Agricultural Sciences' },
+  { key: 'agricultural-management-practices', label: 'Agricultural Management Practices' },
+  { key: 'agricultural-technology', label: 'Agricultural Technology' },
+  { key: 'dance-studies', label: 'Dance Studies' },
+  { key: 'design-studies', label: 'Design Studies' },
+  { key: 'equine-studies', label: 'Equine Studies' },
+  { key: 'hospitality-studies', label: 'Hospitality Studies' },
+  { key: 'marine-sciences', label: 'Marine Sciences' },
+  { key: 'maritime-economics', label: 'Maritime Economics' },
+  { key: 'nautical-science', label: 'Nautical Science' },
+  { key: 'sport-exercise-science', label: 'Sport and Exercise Science' },
   { key: 'accounting', label: 'Accounting' },
   { key: 'business-studies', label: 'Business Studies' },
   { key: 'economics', label: 'Economics' },
@@ -48,6 +58,9 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'civil-tech', label: 'Civil Technology' },
   { key: 'mechanical-tech', label: 'Mechanical Technology' },
   { key: 'electrical-tech', label: 'Electrical Technology' },
+  { key: 'technical-civil-tech', label: 'Technical: Civil Technology' },
+  { key: 'technical-electrical-tech', label: 'Technical: Electrical Technology' },
+  { key: 'technical-mechanical-tech', label: 'Technical: Mechanical Technology' },
 ]
 
 export const subjectLabel = (key: string): string =>
