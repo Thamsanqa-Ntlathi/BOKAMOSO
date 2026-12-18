@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.ts'
 import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
+import { matricPassType } from '../src/lib/nscPass.ts'
 
 const sevenSubjects = [
   { subject: 'english-hl', mark: 80 },
@@ -211,4 +212,35 @@ test('malformed profile containers are rejected', () => {
   assert.equal(validateProfile(null).valid, false)
   assert.equal(validateProfile({ ...profile(), subjects: null }).valid, false)
   assert.equal(validateProfile({ ...profile(), interests: 'not-an-array' }).valid, false)
+})
+
+test('NSC estimate does not assume English is the institution language of learning and teaching', () => {
+  const marks = [
+    { subject: 'english-fal', mark: 25 },
+    { subject: 'sepedi-hl', mark: 60 },
+    { subject: 'maths', mark: 55 },
+    { subject: 'physical-sciences', mark: 50 },
+    { subject: 'life-sciences', mark: 45 },
+    { subject: 'geography', mark: 40 },
+    { subject: 'life-orientation', mark: 70 },
+  ]
+  const result = matricPassType(profile(marks))
+  assert.equal(result.type, 'NSC pass-pattern met')
+  assert.equal(result.qualifies, true)
+  assert.match(result.detail, /not a Higher Certificate, Diploma or Bachelor admission decision/)
+  assert.doesNotMatch(result.detail, /English is used as the language-of-learning proxy/)
+})
+
+test('NSC estimate requires the national Home Language result and the seven-subject profile', () => {
+  const missingHomeLanguage = matricPassType(profile([
+    { subject: 'english-fal', mark: 80 },
+    { subject: 'maths', mark: 70 },
+    { subject: 'physical-sciences', mark: 70 },
+    { subject: 'life-sciences', mark: 60 },
+    { subject: 'geography', mark: 60 },
+    { subject: 'history', mark: 50 },
+    { subject: 'life-orientation', mark: 80 },
+  ]))
+  assert.equal(missingHomeLanguage.qualifies, false)
+  assert.match(missingHomeLanguage.detail, /Home Language/)
 })
