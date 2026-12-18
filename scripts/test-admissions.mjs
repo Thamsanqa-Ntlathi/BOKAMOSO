@@ -486,7 +486,7 @@ try {
     'SPU Data Science must use the SAQA-verified Data Science identifier rather than the conflicting 97908 printed on the detailed prospectus page')
   assert.ok(spuDataScience?.note.includes('The detailed programme page instead prints 97908'),
     'SPU Data Science note must disclose the conflicting SAQA ID printed on the detailed programme page')
-  assert.ok(spuDataScience?.note.includes('SAQA register identifies the general Bachelor of Science'),
+  assert.ok(spuDataScience?.note.includes('SAQA register identifies as the general Bachelor of Science'),
     'SPU Data Science note must explain that 97908 is the general Bachelor of Science qualification')
   assert.ok(spuDataScience?.requirements.some((requirement) =>
     requirement.anyOf.includes('maths') && requirement.min === 60),
