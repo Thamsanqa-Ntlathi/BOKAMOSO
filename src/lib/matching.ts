@@ -2,7 +2,7 @@ import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, Unive
 import { coursesFor } from '../data/courses.ts'
 import { computeAps } from './aps.ts'
 import { evaluateSubjectRequirement, evaluateSubjectCountRequirement } from './subjectRequirements.ts'
-import { hasVerifiedSourceForYear } from './profileValidation.ts'
+import { hasVerifiedSourceForYear, validateProfile } from './profileValidation.ts'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -15,7 +15,10 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile)
+  // Never trust a caller-supplied cached APS result to bypass current input validation.
+  // The matching boundary must fail closed even when invoked outside the normal UI flow.
+  const profileIsValid = validateProfile(profile).valid
+  const result = profileIsValid && aps ? aps : computeAps(uni, profile)
   const gaps: string[] = []
 
   if (result.readiness !== 'ready') {
