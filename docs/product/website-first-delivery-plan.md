@@ -95,6 +95,7 @@ The three clients should use one authoritative source of admissions data and con
 - Decide which operations require a server and which need offline/local support.
 - Keep the same official-source evidence and academic-year metadata across all channels.
 - Maintain shared, language-neutral APS test vectors covering boundary marks, subject selection, Life Orientation, bonuses, and pending methods. Run equivalent tests in each client or against the authoritative calculation service.
+- Use `docs/product/aps-calculation-contract-v1.md` as the current transport-neutral v1 draft and `contracts/aps/aps-test-vectors.json` as the initial common fixtures. This is not yet a deployed HTTP API.
 - Never allow separate clients to silently drift into different eligibility rules.
 
 ### Gate 5 — Security, privacy and release
@@ -123,3 +124,9 @@ Security/privacy review, data minimization, access control, retention/deletion b
 6. Complete independent release gates for each product channel.
 
 This is a delivery baseline, not a claim that any gate has passed or that either native app has been implemented.
+
+## Contract and cross-client test foundation — 18 December 2026
+
+- Drafted the transport-neutral APS calculation contract v1 at `docs/product/aps-calculation-contract-v1.md`. It defines request fields, readiness states, the rule that blocked scores serialize as null, official-source evidence, and the separation between institution APS and programme eligibility.
+- Added portable 2027 UP and NWU calculation vectors at `contracts/aps/aps-test-vectors.json`. The root website's Node regression suite reads the same JSON fixture and asserts the totals, counted points, and excluded subjects against the TypeScript calculators.
+- This is a contract and regression-test foundation only. There is no backend endpoint or native Android/iOS application yet.
