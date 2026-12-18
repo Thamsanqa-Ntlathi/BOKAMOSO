@@ -53,6 +53,10 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
   qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
+  incomplete: { label: 'More marks needed', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  invalid: { label: 'Fix your marks', bg: 'rgba(255,210,210,0.75)', fg: 'var(--ok-coral)' },
+  unverified: { label: 'Method not verified', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
+  'review-required': { label: 'Official source check required', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
 }
 
 function MatchCard({ match }: { match: CourseMatch }) {
@@ -166,7 +170,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: pass.type === "Bachelor's Degree access" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
@@ -227,6 +231,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const blocked = matches.filter((m) => ['incomplete', 'invalid', 'unverified', 'review-required'].includes(m.status))
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -250,6 +255,12 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {uni.method === 'pending' ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
+                </div>
+              ) : blocked.length > 0 ? (
+                <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  <p className="font-semibold" style={{ color: 'var(--ok-ink)' }}>Eligibility decisions are paused for accuracy.</p>
+                  <p className="mt-2">{blocked[0].gaps.join(' ')}</p>
+                  <p className="mt-2">BOKAMOSO will only show a confirmed match after the APS method and this programme’s entry requirements have dated official-source verification.</p>
                 </div>
               ) : qualifying.length > 0 && (
                 <>
@@ -275,7 +286,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              {uni.method !== 'pending' && blocked.length === 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
