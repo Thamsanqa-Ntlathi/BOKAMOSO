@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { getApsReadiness, validateProfile } from '../src/lib/profileValidation.ts'
 import { calculateUpAps } from '../src/lib/upAps.ts'
 import { calculateNwuAps } from '../src/lib/nwuAps.ts'
@@ -663,4 +664,36 @@ test('Stellenbosch LoLT slot accepts English or Afrikaans, not an unrelated Home
     { subject: 'geography', mark: 55 },
   ])
   assert.equal(getApsReadiness(maties, withLoLT).status, 'review-required')
+})
+
+
+test('shared APS vectors produce the same subject-point outcomes for native clients', () => {
+  const fixture = JSON.parse(readFileSync(
+    new URL('../contracts/aps/aps-test-vectors.json', import.meta.url),
+    'utf8',
+  ))
+  assert.equal(fixture.schemaVersion, '1.0.0')
+  assert.equal(fixture.vectors.length, 2)
+
+  for (const vector of fixture.vectors) {
+    const result = vector.institutionId === 'nwu'
+      ? calculateNwuAps(vector.inputs)
+      : vector.institutionId === 'up'
+        ? calculateUpAps(vector.inputs)
+        : null
+
+    assert.ok(result, `unsupported shared APS vector: ${vector.id}`)
+    assert.equal(result.total, vector.expected.total, vector.id)
+    assert.equal(vector.expected.maximum, 42, vector.id)
+    assert.deepEqual(
+      Object.fromEntries(result.counted.map((row) => [row.subject, row.points])),
+      vector.expected.countedPoints,
+      vector.id,
+    )
+    assert.deepEqual(
+      result.excluded.map((row) => row.subject).sort(),
+      [...vector.expected.excludedSubjectKeys].sort(),
+      vector.id,
+    )
+  }
 })
