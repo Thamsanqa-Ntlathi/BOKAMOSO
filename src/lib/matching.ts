@@ -20,11 +20,11 @@ export function evaluateCourse(
   // A missing subject basket is not an APS score; never describe it as zero points.
   const apsShort = result.calculated ? Math.max(0, Math.ceil(course.minAps - result.total)) : 0
   if (result.calculated && apsShort > 0) {
-    const scoreName = uni.method === 'maties' ? 'NSC average' : 'APS'
-    const unit = uni.method === 'maties' ? 'percentage points' : 'APS points'
+    const scoreName = uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'
+    const unit = uni.method === 'maties' ? 'percentage points' : uni.method === 'ufs' ? 'AP points' : 'APS points'
     gaps.push(`${uni.short} ${scoreName} ${result.total} vs ${course.minAps} needed (${apsShort} ${unit} short)`)
   } else if (!result.calculated) {
-    const scoreName = uni.method === 'maties' ? 'NSC average' : 'APS'
+    const scoreName = uni.method === 'maties' ? 'NSC average' : uni.method === 'ufs' ? 'AP score' : 'APS'
     gaps.push(`${uni.short} ${scoreName} not calculated: ${result.notes[0] ?? 'required subject results are missing'}`)
   }
 
