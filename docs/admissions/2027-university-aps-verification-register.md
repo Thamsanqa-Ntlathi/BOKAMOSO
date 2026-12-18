@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-Current development-branch snapshot (18 December 2026): the university catalogue contains **505 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
+Current development-branch snapshot (18 December 2026): the university catalogue contains **507 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
 
 ## Completed in this change: University of South Africa (UNISA)
 
