@@ -121,6 +121,57 @@
           "life-orientation"
         ]
       }
+    },
+    {
+      "id": "UWC-2027-seven-subject-maximum",
+      "institutionId": "uwc",
+      "methodId": "uwc-seven-slots-weighted-points-english-mathematics-lo-and-other",
+      "academicYear": "2027",
+      "sourceUrl": "https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf",
+      "inputs": [
+        {
+          "subject": "english-hl",
+          "mark": 90
+        },
+        {
+          "subject": "sepedi-fal",
+          "mark": 90
+        },
+        {
+          "subject": "maths",
+          "mark": 90
+        },
+        {
+          "subject": "physical-sciences",
+          "mark": 90
+        },
+        {
+          "subject": "life-sciences",
+          "mark": 90
+        },
+        {
+          "subject": "geography",
+          "mark": 90
+        },
+        {
+          "subject": "life-orientation",
+          "mark": 90
+        }
+      ],
+      "expected": {
+        "total": 65,
+        "maximum": 65,
+        "countedPoints": {
+          "english-hl": 15,
+          "sepedi-fal": 8,
+          "maths": 15,
+          "physical-sciences": 8,
+          "life-sciences": 8,
+          "geography": 8,
+          "life-orientation": 3
+        },
+        "excludedSubjectKeys": []
+      }
     }
   ]
 }
