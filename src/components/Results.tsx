@@ -199,7 +199,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
                   {uni.method === 'pending'
                     ? 'Not verified'
-                    : uni.method === 'unisa' && aps.counted.length !== 6
+                    : !aps.calculated
                       ? 'Not calculated'
                       : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
                 </p>
@@ -244,7 +244,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
                     your APS: {uni.method === 'pending'
                       ? 'not verified'
-                      : uni.method === 'unisa' && aps.counted.length !== 6
+                      : !aps.calculated
                         ? 'not calculated'
                         : `${aps.total} ${uni.scaleLabel}`}
                   </span>
