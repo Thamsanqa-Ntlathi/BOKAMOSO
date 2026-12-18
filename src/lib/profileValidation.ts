@@ -128,6 +128,11 @@ export function getApsReadiness(uni: University, profile: unknown): {
         status: 'unverified',
         messages: ['This institution’s APS method has not been verified. No score or eligibility decision is shown.'],
       }
+    default:
+      return {
+        status: 'unverified',
+        messages: ['This institution has an unsupported APS method configuration. No score or eligibility decision is shown until its method is reviewed.'],
+      }
   }
 
   const missing: string[] = []
