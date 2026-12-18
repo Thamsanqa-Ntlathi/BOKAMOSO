@@ -243,10 +243,25 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                         Official APS source · {uni.verificationYear} intake ↗
                       </a>
                     )}
+                  {uni.verificationStatus === 'review-required' &&
+                    uni.verificationYear === profile.admissionYear &&
+                    uni.verificationSource && (
+                      <a
+                        href={uni.verificationSource}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-block text-xs font-semibold underline underline-offset-2"
+                        style={{ color: 'var(--ok-coral)' }}
+                      >
+                        Official source · method under review · {uni.verificationYear} ↗
+                      </a>
+                    )}
                   {uni.verificationStatus !== 'verified' ||
                     uni.verificationYear !== profile.admissionYear ? (
                       <p className="mt-2 text-xs" style={{ color: 'var(--ok-coral)' }}>
-                        No official APS source is verified for the {profile.admissionYear} intake.
+                        {uni.verificationStatus === 'review-required' && uni.verificationYear === profile.admissionYear
+                          ? 'The official source is available, but its scoring rules are under review. No numeric APS is shown.'
+                          : `No official APS source is verified for the ${profile.admissionYear} intake.`}
                       </p>
                     ) : null}
                   {aps.counted.length > 0 && (
