@@ -1,5 +1,6 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
 import { ENGLISH, LANGUAGES, MATHS_ANY, SUBJECTS, subjectLabel } from '@/data/subjects'
+import { band7, band8, witsScale, uwcScale } from './aps-scales'
 
 type Mark = { subject: string; mark: number }
 
@@ -8,29 +9,7 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
     .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
     .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
 
-/** Standard NSC 7-point band */
-export const band7 = (pct: number): number =>
-  pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
-
-/** Extended 8-point band used by UKZN & NWU (A+ for 90%+) */
-export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
-
-const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
-  if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
-  if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
-  // English & Maths: base band +2 bonus from 60% up (Maths Lit does not get the bonus)
-  const base = pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
-  return pct >= 60 ? base + 2 : base
-}
-
-const uwcScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
-  if (kind === 'lo') return pct >= 90 ? 3 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 2 : pct >= 50 ? 2 : pct >= 40 ? 1 : pct >= 30 ? 1 : pct >= 20 ? 1 : 0
-  if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : pct >= 20 ? 1 : 0
-  return pct >= 90 ? 15 : pct >= 80 ? 13 : pct >= 70 ? 11 : pct >= 60 ? 9 : pct >= 50 ? 7 : pct >= 40 ? 5 : pct >= 30 ? 3 : pct >= 20 ? 1 : 0
-}
-
 const isEnglish = (s: string) => ENGLISH.includes(s)
-const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 
@@ -239,34 +218,91 @@ export function computeAps(uni: University, profile: LearnerProfile, requiredSub
       return res
     }
 
-    case 'standard7':
-    case 'standard8': {
-      const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      for (const must of [english, mathsAny]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
-      }
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
-      if (!english || !mathsAny || chosen.length !== 6) {
-        if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in its APS calculation.`)
-        if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in its APS calculation.`)
-        if (chosen.length !== 6) res.notes.push(`${uni.short} uses six eligible subjects; you currently have ${chosen.length} available for the calculation.`)
+    case 'standard7': {
+      // University of Pretoria: any six recognised 20-credit subjects count;
+      // English/Mathematics requirements are checked separately per programme.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject))
+      const chosen = pool.slice(0, 6)
+      if (chosen.length !== 6) {
+        res.notes.push(` ${uni.short} requires six recognised 20-credit subjects for its general APS. You currently have ${chosen.length} eligible result(s).`.trim())
         return res
       }
-      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
-      res.total = res.counted.reduce((s, c) => s + c.points, 0)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       res.calculated = true
       for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation does not count here' : 'Outside the best six subjects' })
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is a 10-credit subject and is excluded' : 'Outside the six selected recognised subjects' })
       }
-      if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+.`)
+      res.notes.push('Programme-specific English, Mathematics and other subject requirements are assessed separately from this general APS.')
+      return res
+    }
+
+    case 'uj': {
+      // UJ's calculator uses two language results, Maths/Maths Literacy and
+      // three other subjects. Marks at or below 10% are not included.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject) && m.mark > 10)
+      const languages: Mark[] = []
+      const languageFamilies = new Set<string>()
+      for (const m of pool.filter((item) => LANGUAGES.includes(item.subject))) {
+        const family = m.subject.replace(/-(hl|fal)$/, '')
+        if (languageFamilies.has(family)) continue
+        languages.push(m)
+        languageFamilies.add(family)
+        if (languages.length === 2) break
+      }
+      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
+      const fixed = [...languages, ...(maths ? [maths] : [])]
+      const other = pool.filter((m) => !fixed.some((item) => item.subject === m.subject)).slice(0, 3)
+      if (languages.length !== 2) res.notes.push('UJ’s calculator requires two language results. Add two different languages with marks above 10%.')
+      if (!maths) res.notes.push('UJ’s calculator requires Mathematics or Mathematical Literacy with a mark above 10%.')
+      if (other.length !== 3) res.notes.push(`UJ requires three other eligible subjects; you currently have ${other.length}.`)
+      if (languages.length !== 2 || !maths || other.length !== 3) return res
+      const chosen = [...fixed, ...other]
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.calculated = true
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is not one of UJ’s six calculator components' : m.mark <= 10 ? 'UJ’s calculator excludes marks of 10% or lower' : 'Outside the required six calculator components',
+        })
+      }
+      res.notes.push('This reproduces UJ’s six calculator fields: first language, second language, Mathematics/Mathematical Literacy, and three other subjects. Course-specific conditions still apply.')
+      return res
+    }
+
+    case 'standard8': {
+      // NWU's published calculator presents two language fields, Maths, and
+      // three additional subject fields; Life Orientation is excluded.
+      const recognised = new Set(SUBJECTS.map((subject) => subject.key))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && recognised.has(m.subject))
+      const languages: Mark[] = []
+      const languageFamilies = new Set<string>()
+      for (const m of pool.filter((item) => LANGUAGES.includes(item.subject))) {
+        const family = m.subject.replace(/-(hl|fal)$/, '')
+        if (languageFamilies.has(family)) continue
+        languages.push(m)
+        languageFamilies.add(family)
+        if (languages.length === 2) break
+      }
+      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
+      const fixed = [...languages, ...(maths ? [maths] : [])]
+      const other = pool.filter((m) => !fixed.some((item) => item.subject === m.subject)).slice(0, 3)
+      if (languages.length !== 2) res.notes.push('NWU’s published calculator requires two language results.')
+      if (!maths) res.notes.push('NWU’s published calculator requires Mathematics or Mathematical Literacy.')
+      if (other.length !== 3) res.notes.push(`NWU requires three additional subjects; you currently have ${other.length}.`)
+      if (languages.length !== 2 || !maths || other.length !== 3) return res
+      const chosen = [...fixed, ...other]
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      res.calculated = true
+      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded' : 'Outside the six calculator components' })
+      }
+      res.notes.push('The NWU calculator uses two language fields, a Mathematics field, and three other subject fields. Life Orientation is excluded; each subject is scored on the NSC 8-point scale.')
       return res
     }
   }
