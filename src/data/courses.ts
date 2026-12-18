@@ -1,5 +1,5 @@
 import type { Course } from '@/types'
-import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY, LANGUAGES } from './subjects.ts'
+import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY, LANGUAGES, SUBJECTS } from './subjects.ts'
 
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
 const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
@@ -15,6 +15,7 @@ const UP_2027_ADMISSION_TABLES = 'https://drupalwebprod-files.up.ac.za/Public/20
 const UP_2027_LAW_INFOGRAPHIC = 'https://drupalwebprod-files.up.ac.za/Public/2026-02/UP_Law%202027_infographic_How%20to%20choose_web.pdf?VersionId=_2hLza01KEwN_L9uT7e4eOyphwM0lLkp'
 
 const OTHER_LANGUAGE_KEYS = LANGUAGES.filter((subject) => !subject.startsWith('english-'))
+const OTHER_NSC_SUBJECT_KEYS = SUBJECTS.map((subject) => subject.key).filter((subject) => !ENGLISH.includes(subject))
 const UWC_2027_ADMISSIONS = 'https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf'
 const uwc2027Source = {
   verificationStatus: 'verified' as const,
@@ -1224,6 +1225,155 @@ COURSES.push(
     ...uwc2027Source,
   },
 )
+// Additional UWC 2027 programme groups published in the same admissions criteria.
+COURSES.push(
+  {
+    id: 'uwc-badmin-three-year',
+    uni: 'uwc',
+    name: 'BAdmin (three-year stream)',
+    faculty: 'Economic and Management Sciences',
+    minAps: 30,
+    requirements: [eng(50), uwcOtherLanguage, uwcMath40OrMathLit60],
+    careers: ['Public administrator', 'Policy analyst', 'Municipal manager', 'Programme officer'],
+    note: 'UWC 2027 criteria: English Code 4 (50%), another language Code 3 (40%), and Mathematics Code 3 (40%) or Maths Literacy Code 5 (60%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bcom-accounting-four-year',
+    uni: 'uwc',
+    name: 'BCom Accounting (four-year stream)',
+    faculty: 'Economic and Management Sciences',
+    minAps: 30,
+    requirements: [
+      { anyOf: ENGLISH, min: 40, label: 'English' },
+      { anyOf: OTHER_LANGUAGE_KEYS, min: 40, label: 'Another language' },
+      { anyOf: ['maths'], min: 40, label: 'Mathematics' },
+      { anyOf: ['accounting'], min: 50, label: 'Accounting', alternatives: [{ anyOf: ['maths'], min: 50 }] },
+    ],
+    careers: ['Chartered accountant pathway', 'Management accountant', 'Auditor'],
+    pathway: true,
+    note: 'UWC 2027 criteria: English Code 3 (40%), another language Code 3 (40%), Mathematics Code 3 (40%) and Accounting Code 4 (50%); Accounting is not required if Mathematics is at least Code 4 (50%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-ba-bth',
+    uni: 'uwc',
+    name: 'BA or Bachelor of Theology',
+    faculty: 'Arts and Humanities',
+    minAps: 35,
+    requirements: [
+      eng(50),
+      { anyOf: OTHER_NSC_SUBJECT_KEYS, min: 50, label: 'Another NSC subject' },
+    ],
+    careers: ['Researcher', 'Policy analyst', 'Community development practitioner', 'Language practitioner'],
+    note: 'UWC 2027 criteria: 35 UWC points, English Code 4 (50%) and Code 4 (50%) in another subject on the NSC subject list.',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-blis',
+    uni: 'uwc',
+    name: 'Bachelor of Library and Information Studies',
+    faculty: 'Arts and Humanities',
+    minAps: 35,
+    requirements: [
+      eng(50),
+      { anyOf: OTHER_NSC_SUBJECT_KEYS, min: 50, label: 'Another NSC subject' },
+      uwcMath40OrMathLit50,
+    ],
+    careers: ['Librarian', 'Information specialist', 'Knowledge manager', 'Records manager'],
+    note: 'UWC 2027 criteria: 35 UWC points, English Code 4 (50%), Code 4 in another NSC subject, and Mathematics Code 3 (40%) or Maths Literacy Code 4 (50%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bed-accounting-ems-maths',
+    uni: 'uwc',
+    name: 'BEd Accounting (FET), Economic and Management Sciences (SP), or Mathematics (SP)',
+    faculty: 'Education',
+    minAps: 33,
+    requirements: [
+      eng(50), uwcOtherLanguage, uwcMath50OrMathLit70,
+      { anyOf: ['accounting', 'business-studies', 'economics'], min: 50, label: 'Accounting, Business Studies or Economics' },
+    ],
+    careers: ['Accounting teacher', 'Business Studies teacher', 'Mathematics teacher'],
+    note: 'UWC 2027 criteria: 33 UWC points; English Code 4 (50%), another language Code 3 (40%), Mathematics Code 4 (50%) or Maths Literacy Code 6 (70%), and Accounting, Business Studies or Economics Code 4 (50%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bed-maths-literacy-natural-science',
+    uni: 'uwc',
+    name: 'BEd Mathematics (SP), Mathematical Literacy (SP/FET), or Natural Science (SP)',
+    faculty: 'Education',
+    minAps: 33,
+    requirements: [eng(50), uwcOtherLanguage, uwcMath30OrMathLit70],
+    careers: ['Mathematics teacher', 'Mathematical Literacy teacher', 'Natural Sciences teacher'],
+    note: 'UWC 2027 criteria: 33 UWC points; English Code 4 (50%), another language Code 3 (40%), and Mathematics Code 2 (30%) or Maths Literacy Code 6 (70%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bed-languages-life-orientation',
+    uni: 'uwc',
+    name: 'BEd Languages (SP/FET) and Life Orientation (SP)',
+    faculty: 'Education',
+    minAps: 33,
+    requirements: [
+      uwcEnglishHome50OrFal60,
+      { anyOf: OTHER_LANGUAGE_KEYS, min: 50, label: 'Another language' },
+      uwcMath40OrMathLit60,
+      { anyOf: ['life-orientation'], min: 50, label: 'Life Orientation' },
+    ],
+    careers: ['Language teacher', 'Life Orientation teacher', 'Curriculum specialist'],
+    note: 'UWC 2027 criteria: 33 UWC points; English HL Code 4 (50%) or FAL Code 5 (60%); another language Code 4 (50%); Mathematics Code 3 (40%) or Maths Literacy Code 5 (60%); Life Orientation Code 4 (50%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bed-languages-mathematics',
+    uni: 'uwc',
+    name: 'BEd Languages (SP/FET) and Mathematics (SP)',
+    faculty: 'Education',
+    minAps: 33,
+    requirements: [
+      uwcEnglishHome50OrFal60,
+      { anyOf: OTHER_LANGUAGE_KEYS, min: 50, label: 'Another language' },
+      uwcMath50OrMathLit70,
+    ],
+    careers: ['Language teacher', 'Mathematics teacher', 'Curriculum specialist'],
+    note: 'UWC 2027 criteria: 33 UWC points; English HL Code 4 (50%) or FAL Code 5 (60%); another language Code 4 (50%); Mathematics Code 4 (50%) or Maths Literacy Code 6 (70%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bed-languages-social-sciences',
+    uni: 'uwc',
+    name: 'BEd Languages (SP/FET) and Social Sciences (SP)',
+    faculty: 'Education',
+    minAps: 33,
+    requirements: [
+      uwcEnglishHome50OrFal60,
+      { anyOf: OTHER_LANGUAGE_KEYS, min: 50, label: 'Another language' },
+      uwcMath40OrMathLit60,
+      { anyOf: ['history', 'geography'], min: 50, label: 'History or Geography' },
+    ],
+    careers: ['Language teacher', 'Social Sciences teacher', 'Curriculum specialist'],
+    note: 'UWC 2027 criteria: 33 UWC points; English HL Code 4 (50%) or FAL Code 5 (60%); another language Code 4 (50%); Mathematics Code 3 (40%) or Maths Literacy Code 5 (60%); History or Geography Code 4 (50%).',
+    ...uwc2027Source,
+  },
+  {
+    id: 'uwc-bed-foundation-phase',
+    uni: 'uwc',
+    name: 'BEd Foundation Phase Teaching',
+    faculty: 'Education',
+    minAps: 33,
+    requirements: [
+      eng(50),
+      { anyOf: OTHER_LANGUAGE_KEYS, min: 50, label: 'Another language' },
+    ],
+    careers: ['Foundation Phase teacher', 'Early literacy teacher', 'Education specialist'],
+    note: 'The official UWC 2027 table states English Code 4 and another language Code 4. Its Mathematics/Maths Literacy notation is ambiguous in the published text extraction, so the additional numeracy rule is held for manual source review and no confirmed match is enabled.',
+    verificationStatus: 'review-required',
+    verificationYear: '2027',
+    verificationSource: UWC_2027_ADMISSIONS,
+  },
+)
+
 // ─── Stellenbosch (scale /100 = average %) ────────────────────────────────
 COURSES.push(
   {
