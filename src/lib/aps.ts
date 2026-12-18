@@ -646,7 +646,9 @@ export function matricPassType(profile: LearnerProfile): { type: string; aps: nu
   const marks = enteredMarks.filter((m) => !isAP(m.subject))
   const pool = marks.filter((m) => !isLO(m.subject))
   const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-  const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
+  const homeLanguage = marks
+    .filter((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
+    .sort((left, right) => right.mark - left.mark)[0]
   const aps6 = pool
     .sort((a, b) => b.mark - a.mark)
     .slice(0, 6)
