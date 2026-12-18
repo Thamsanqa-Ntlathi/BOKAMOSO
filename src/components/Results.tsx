@@ -136,9 +136,9 @@ function MatchCard({ match }: { match: CourseMatch }) {
               <p className="font-semibold">Published subject requirements (reference only)</p>
               <ul className="mt-2 space-y-1">
                 {match.course.requirements.map((requirement, index) => {
-                  const threshold = requirement.minimumBySubject
+                  const threshold = requirement.publishedThresholdText ?? (requirement.minimumBySubject
                     ? Object.entries(requirement.minimumBySubject).map(([subject, minimum]) => `${subjectLabel(subject)} ${minimum}%`).join(' or ')
-                    : `${requirement.min}%`
+                    : `${requirement.min}%`)
                   const count = requirement.minSubjects ? ` · ${requirement.minSubjects} distinct subjects` : ''
                   return <li key={`${requirement.label}-${index}`}>— {requirement.label}: {threshold}{count}</li>
                 })}
