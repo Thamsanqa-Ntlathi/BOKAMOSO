@@ -292,14 +292,21 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
-              {uni.method !== 'pending' && matches.length > 0 && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
-                score —{' '}
-                <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
-                  ask the guide
-                </button>{' '}
-                for routes around them.
-              </p>}
+              {uni.method !== 'pending' && matches.length > 0 && !aps.calculated && (
+                <p className="mt-6 rounded-xl border border-dashed bg-white/70 p-4 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  Complete the missing APS subject components above before Bokamoso can assess these programme matches. No eligibility decision has been made yet.
+                </p>
+              )}
+              {uni.method !== 'pending' && matches.length > 0 && aps.calculated && (
+                <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
+                  score —{' '}
+                  <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                    ask the guide
+                  </button>{' '}
+                  for routes around them.
+                </p>
+              )}
             </div>
           )
         })}
