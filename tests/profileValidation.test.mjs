@@ -423,10 +423,10 @@ test('NWU bachelor admission counts four 50% subjects separately from APS and ex
   const failed = evaluateSubjectCountRequirement(requirement, threeAt50)
   assert.equal(failed.met, false)
   assert.match(failed.gap, /3 of 4 subjects are at 50% or higher/)
-  assert.equal(evaluateSubjectCountRequirement(requirement, [
-    ...threeAt50,
-    { subject: 'life-sciences', mark: 50 },
-  ].filter((row, index, rows) => rows.findIndex((candidate) => candidate.subject === row.subject) === index)).met, true)
+  const fourAt50 = threeAt50.map((row) =>
+    row.subject === 'life-sciences' ? { ...row, mark: 50 } : row,
+  )
+  assert.equal(evaluateSubjectCountRequirement(requirement, fourAt50).met, true)
 })
 
 test('every source-backed NWU bachelor programme has the general four-at-50 admission gate', () => {
