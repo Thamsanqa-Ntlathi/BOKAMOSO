@@ -30,6 +30,7 @@ export function evaluateCourse(
   if (
     course.verificationStatus !== 'verified' ||
     !course.verificationYear ||
+    course.verificationYear !== profile.admissionYear ||
     !course.verificationSource
   ) {
     return {
