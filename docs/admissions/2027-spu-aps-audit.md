@@ -33,7 +33,7 @@ This is useful discovery evidence, but the third-party host does not establish t
 
 The official 2026 calculator image also confirms the scoring columns, but not the complete subject-selection procedure: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
 
-Until the 2027 document can be obtained from an SPU-controlled destination or confirmed by the university, keep the 2027 copy as a research lead only. Do not retag the eight historical course rows as 2027 or activate a calculator.
+Until the 2027 document can be obtained from an SPU-controlled destination or confirmed by the university, keep the 2027 copy as a research lead only. Do not retag the ten historical course rows as 2027 or activate a calculator.
 
 ## What the official 2026 prospectus says
 
