@@ -165,7 +165,10 @@ const univenNursingMatch = evaluateCourse(univenNursing, UNIVERSITIES.find((item
   'english-hl': 65, 'maths': 55, 'physical-sciences': 65, 'life-sciences': 65,
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
 }))
-same(univenNursingMatch.status, 'qualify', 'UNIVEN Nursing requires its published 38-point score and all four subject thresholds')
+same(univenNursingMatch.aps.total, 43.5, 'UNIVEN Nursing applicant reaches the published 38-point score before certificate endorsement is considered')
+same(univenNursingMatch.aps.complete, true, 'UNIVEN score is complete with seven eligible academic subjects plus LO')
+same(univenNursingMatch.status, 'miss', 'UNIVEN Nursing does not confirm a Bachelor endorsement from an ambiguous eight-subject NSC set')
+check(univenNursingMatch.gaps.some((gap) => gap.includes('Confirm NSC subject set')), 'UNIVEN Nursing explains that the learner must confirm which seven NSC subjects form the certificate package')
 const univenNursingAgricultureOnly = evaluateCourse(univenNursing, UNIVERSITIES.find((item) => item.id === 'univen'), profile({
   'english-hl': 65, 'maths': 55, 'physical-sciences': 65, 'agricultural-sciences': 65,
   'geography': 60, 'accounting': 55, 'sepedi-hl': 70, 'life-orientation': 90,
