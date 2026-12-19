@@ -416,6 +416,9 @@ try {
   assert.equal(spu.method, 'pending', 'SPU must remain pending until its full scoring method is verified')
   assert.equal(spu.max, 0, 'SPU must not advertise a provisional APS maximum')
   assert.ok(spu.methodNote.includes('third-party host') && spu.methodNote.includes('2026') &&
+    spu.methodNote.includes('Prospectus 2026') &&
+    spu.methodNote.includes('2027 Prospectus') &&
+    spu.methodNote.includes('version-label conflict') &&
     spu.methodNote.includes('one combined') &&
     spu.methodNote.includes('counted-subject set') &&
     spu.methodNote.includes('31 October 2026 has passed'),
