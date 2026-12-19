@@ -46,8 +46,14 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
   }
   const lines = matches.slice(0, limit).map((m) => {
     const uni = UNIVERSITY_MAP[m.course.uni]
-    const flag = m.status === 'qualify' ? '✓' : '~'
-    return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
+    const flag = m.status === 'qualify' ? '✓' : m.status === 'close' ? '~' : '!'
+    const assessment = m.status === 'review'
+      ? 'listed minimums met; further selection checks remain'
+      : m.status === 'close'
+        ? 'close to listed minimum'
+        : 'listed minimums met'
+    const score = m.course.minAps > 0 ? `; APS minimum ${m.course.minAps} ${uni.scaleLabel}` : ''
+    return `${flag} ${m.course.name} — ${uni.short} (${assessment}${score})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
   const pending = ctx.selectedUnis.filter((u) => u.method === 'pending')
@@ -99,7 +105,11 @@ function alternatives(input: string, ctx: ChatContext): string {
   if (alts.length > 0) {
     const lines = alts.map((m) => {
       const uni = UNIVERSITY_MAP[m.course.uni]
-      const flag = m.status === 'qualify' ? '✓ you already qualify' : '~ within reach'
+      const flag = m.status === 'qualify'
+        ? '✓ listed minimums met'
+        : m.status === 'close'
+          ? '~ within reach'
+          : '! further selection checks required'
       return `• ${m.course.name} — ${uni.short} (${flag})${m.course.note ? ` — ${m.course.note}` : ''}`
     })
     return (
@@ -188,7 +198,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
   if (has(input, ['electrical engineering', 'mechanical engineering', 'civil engineering'])) {
     const matches = findAlternatives('engineer', ctx.profile, ctx.selectedUnis, 6)
     const lines = matches.length
-      ? matches.map((m) => `• ${m.course.name} — ${UNIVERSITY_MAP[m.course.uni].short}: ${m.status === 'qualify' ? 'published minimums currently met' : 'close to the published minimum'}`)
+      ? matches.map((m) => `• ${m.course.name} — ${UNIVERSITY_MAP[m.course.uni].short}: ${m.status === 'qualify' ? 'listed minimums met' : m.status === 'close' ? 'close to the listed minimum' : 'additional selection checks required'}`)
       : ['• Compare university engineering degrees with engineering diplomas and TVET engineering studies. The entry requirements and qualification outcomes are different, so check the exact route before deciding.']
     return {
       role: 'assistant',
