@@ -128,6 +128,19 @@ Official live-page links:
 - Human Sciences prospectus landing page: https://vut.ac.za/prospectus-faculty-of-human-sciences/
 - Current 2027 application status: https://vut.ac.za/how-to-apply/
 
+## Historical Human Sciences cross-check — 19 December 2026
+
+A further official VUT source search located the **16th-edition 2026 Faculty of Human Sciences Prospectus**, hosted on VUT's own website. This is an additional historical source; it does not replace the 2027 Undergraduate Minimum Admission Requirements brochure or establish a 2027 Human Sciences APS rule.
+
+The 2026 prospectus repeats a complete NSC point conversion table and states that Life Orientation is excluded from points and bonus points. For the **BEd Senior Phase and FET Teaching** route specifically, it says that **six prescribed school subjects** are used in the APS calculation, excluding LO. It gives historical 2026 totals of **23 points with Mathematics** or **26 with Mathematical Literacy**.
+
+The current 2027 general minimum-requirements brochure gives the BEd route **22 points with Mathematics/Technical Mathematics or 24 with Mathematical Literacy**, with the 2027 subject conditions and Bachelor endorsement. The older 2026 programme totals are therefore not copied into the 2027 route. The 2026 six-prescribed-subject statement is retained as historical context only; it is not treated as an official 2027 confirmation. It also applies to this BEd route in the 2026 prospectus, not automatically to all Human Sciences programmes.
+
+This improves the source trail but does not close the VUT release gate. The 2026 Human Sciences material is not a current 2027 faculty prospectus, and it does not establish one subject-selection and bonus-aggregation rule across VUT faculties. VUT remains pending and all 46 routes remain review-only.
+
+Official historical source:
+- [VUT Faculty of Human Sciences Prospectus, 16th Edition (2026)](https://vut.ac.za/wp-content/uploads/2026/01/Faculty-of-Human-Sciences-Prospectus-info-2026.pdf) — Table 1, printed page 7; BEd Senior Phase and FET Teaching, printed page 9.
+
 ## Data limitations
 
 The PDF does not provide qualification codes, SAQA IDs, or a complete campus mapping for these routes. Those fields remain unset. TVET N4 / NC(V) alternatives are not converted into CAPS NSC subjects. Portfolio, interview, job-shadowing and placement-test conditions remain visible in course notes where the source states them. The VUT document says that meeting stated minima does not guarantee acceptance.
