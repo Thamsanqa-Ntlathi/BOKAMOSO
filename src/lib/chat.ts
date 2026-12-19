@@ -59,26 +59,30 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'pending':
         return `${uni.short} is in the institution directory, but its current APS formula has not been verified in this app. I will not guess how your marks are counted. Check the official prospectus and share the exact course requirements if you want help interpreting them.`
       case 'standard7':
-        return `${uni.short} uses the standard 7-point scale on your best 6 subjects (excluding LO). Band boundaries are everything: 49→50%, 59→60%, 69→70% and 79→80% each buy a full point for far less effort than raising a 71% to 78%. Hunt the marks sitting just below a boundary.`
+        return `${uni.short} uses the standard NSC 1–7 scale on six recognised 20-credit subjects, excluding Life Orientation. Programme-specific compulsory subjects and minimum marks are checked separately, so use the exact qualification page as well as the general APS.`
       case 'standard8':
-        return `${uni.short} uses an extended 8-point scale: 90%+ earns an 8th point. Same band-hunting as the standard scale (50/60/70/80 boundaries), plus anything at 88–89% is one mark away from an extra point.`
+        return `${uni.short} has no currently verified institution-specific 8-point calculation enabled in BOKAMOSO. I will not display a score until its current official formula and required subject set are confirmed.`
       case 'wits':
-        return 'At Wits the single most valuable mark in the whole system is 60% in English or Mathematics: it jumps from 4 points to 7 (the bonus only applies to pure Maths). Life Orientation is also worth up to 4 points — an easy handful most students ignore. All 7 subjects count.'
+        return 'Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics receive the weighted points column, with a two-point bonus from 60%; Mathematical Literacy is scored in the other-subject column. Life Orientation contributes up to four points. Faculty-specific compulsory subjects must also be included.'
       case 'uwc':
-        return 'At UWC, English and Mathematics carry up to 15 points each — far more than any other subject. Pushing either from 69% to 70% is worth 2 points, and LO quietly adds up to 3.'
+        return 'UWC uses a fixed seven-subject set: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the best three other subjects. English and Mathematics use the higher points columns (up to 15); Mathematical Literacy is scored with other subjects, and Life Orientation contributes up to 3.'
       case 'uct':
-        return 'At UCT every percentage point counts — there are no bands. But a subject below 40% scores zero, so rescuing your weakest counted subject from the 30s to above 40% is worth more than polishing a 75% to 80%.'
+        return 'UCT uses six subjects, with English and the programme-required subjects included. Life Orientation and Advanced Programme subjects are excluded, and a mark below 40% contributes zero. A course-specific APS can differ from the general six-subject estimate, so check the exact qualification rules and NBT requirements.'
+      case 'unisa':
+        return 'UNISA uses six recognised 20-credit NSC subjects and the standard 1–7 achievement scale. Life Orientation is excluded. The qualification may add its own required subjects, APS threshold or selection conditions, so check the exact programme entry page.'
+      case 'ukzn':
+        return 'UKZN’s 2027 prospectus describes English, Mathematics or Mathematical Literacy, and the best four other subjects, excluding Life Orientation and Maths Paper 3. However, its text and points table conflict on the 90–100% band, so BOKAMOSO has disabled this score until the university clarifies it.'
       case 'maties':
-        return 'Stellenbosch averages your best language plus your 5 best subjects — no band boundaries at all. Steady improvement everywhere pays; LO never counts, so spend that energy on counted subjects.'
+        return 'Stellenbosch selection scores are qualification-specific. The BEng formula, for example, is not the same as a general six-subject average. BOKAMOSO keeps the universal score disabled until the relevant programme formula is modelled.'
     }
   }
   return (
-    'General APS strategy:\n' +
-    '• Standard-scale universities (UP, UJ): hunt the band boundaries — 49→50%, 59→60%, 69→70%, 79→80% each buy a full point.\n' +
-    '• UKZN & NWU: same, plus 89→90% earns an 8th point.\n' +
-    '• Wits: 60% in English or Maths jumps 4→7 points; LO counts too (up to 4).\n' +
-    '• UCT: every % counts, but below 40% a subject scores zero — rescue your weakest subject first.\n' +
-    '• Stellenbosch: no boundaries — raise your average; LO never counts.'
+    'APS strategy depends on the institution:\\n' +
+    '• UP and UNISA: six recognised 20-credit subjects, excluding Life Orientation, on the NSC 1–7 scale.\\n' +
+    '• Wits: best seven including Life Orientation; English and pure Mathematics use a weighted points column, while Maths Literacy uses the other-subject column.\\n' +
+    '• UWC: a fixed seven-subject set, not simply the seven highest marks.\\n' +
+    '• UCT: six subjects including English and programme-required subjects; below 40% contributes zero.\\n' +
+    '• UJ, UKZN, NWU and Stellenbosch are held pending where the current or course-specific formula is not yet fully confirmed.'
   )
 }
 
@@ -203,7 +207,7 @@ export function getReply(rawInput: string, ctx: ChatContext): ChatMessage {
     return {
       role: 'assistant',
       text:
-        'APS means Admission Point Score — the mark-based score universities use to rank applicants. There is no single national formula, which is exactly why Bokamoso exists: UCT adds your actual percentages (max 600, below 40% = 0), Wits and UWC weight English and Maths and count all 7 subjects, UP and UJ use the classic 7-point scale on your best 6 (max 42), UKZN and NWU add an 8th point for 90%+ (max 48), and Stellenbosch simply averages your best 6 subjects. Your results below show all of them side by side.',
+        'APS means Admission Point Score. There is no single national formula. BOKAMOSO currently calculates the verified methods for UCT, Wits, UP, UWC and UNISA. UCT uses six percentage-based subjects with course-required subjects included; Wits uses a weighted seven-subject calculation including Life Orientation; UP and UNISA use six recognised subjects on the NSC 1–7 scale excluding Life Orientation; and UWC uses a fixed seven-subject set. UJ, UKZN, NWU and Stellenbosch remain visibly pending until the current rules or qualification-specific formulas are fully verified. An APS estimate is not an admission guarantee.',
     }
 
   return {
