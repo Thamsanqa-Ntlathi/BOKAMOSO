@@ -13,6 +13,22 @@ interface Props {
 
 const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 
+// Add commonly used NSC subjects before the expanded language list. Learners can
+// still choose any subject from the full selector after a row has been added.
+const ADD_SUBJECT_PRIORITY = [
+  'physical-sciences', 'life-sciences', 'geography', 'accounting',
+  'business-studies', 'economics', 'agricultural-sciences', 'history',
+  'cat', 'it', 'egd', 'tourism', 'dramatic-arts', 'visual-arts', 'music',
+  'consumer-studies', 'religion-studies', 'civil-tech', 'mechanical-tech',
+  'electrical-tech', 'maths-lit', 'tech-maths',
+  'afrikaans-hl', 'afrikaans-fal', 'english-fal',
+  'isindebele-hl', 'isindebele-fal', 'isixhosa-hl', 'isixhosa-fal',
+  'isizulu-hl', 'isizulu-fal', 'sepedi-hl', 'sepedi-fal',
+  'sesotho-hl', 'sesotho-fal', 'setswana-hl', 'setswana-fal',
+  'siswati-hl', 'siswati-fal', 'tshivenda-hl', 'tshivenda-fal',
+  'xitsonga-hl', 'xitsonga-fal',
+] as const
+
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
   const [step, setStep] = useState(0)
 
@@ -34,8 +50,10 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
 
   const addSubject = () => {
     const used = new Set(profile.subjects.map((s) => s.subject))
-    const next = SUBJECTS.find((s) => !used.has(s.key))
-    if (next) update({ subjects: [...profile.subjects, { subject: next.key, mark: '' }] })
+    const mathsAlreadySelected = ['maths', 'maths-lit', 'tech-maths'].some((key) => used.has(key))
+    const priority = ADD_SUBJECT_PRIORITY.filter((key) => !(mathsAlreadySelected && ['maths-lit', 'tech-maths'].includes(key)))
+    const nextKey = priority.find((key) => !used.has(key)) ?? SUBJECTS.find((subject) => !used.has(subject.key))?.key
+    if (nextKey) update({ subjects: [...profile.subjects, { subject: nextKey, mark: '' }] })
   }
 
   const removeSubject = (index: number) => {
