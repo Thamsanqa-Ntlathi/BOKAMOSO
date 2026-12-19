@@ -14,8 +14,11 @@ export function evaluateCourse(
   profile: LearnerProfile,
   aps?: ApsResult,
 ): CourseMatch {
-  const result = aps ?? computeAps(uni, profile)
+  const result = aps ?? computeAps(uni, profile, course.requirements.map((req) => req.anyOf))
   const gaps: string[] = []
+
+  // An incomplete subject set must never be presented as a qualifying APS.
+  if (!result.complete) gaps.push('APS estimate incomplete: enter the institution’s compulsory subjects and enough results to fill every APS slot.')
 
   // APS gap
   const apsShort = Math.max(0, Math.ceil(course.minAps - result.total))
@@ -38,9 +41,9 @@ export function evaluateCourse(
   }
 
   let status: MatchStatus
-  if (apsShort === 0 && missedSubjects === 0) {
+  if (result.complete && apsShort === 0 && missedSubjects === 0) {
     status = 'qualify'
-  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
+  } else if (result.complete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1))) {
     // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
     status = 'close'
   } else {
@@ -52,10 +55,9 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const aps = computeAps(uni, profile)
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
   return coursesFor(uni.id)
-    .map((c) => evaluateCourse(c, uni, profile, aps))
+    .map((c) => evaluateCourse(c, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
