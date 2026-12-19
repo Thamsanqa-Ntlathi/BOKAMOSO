@@ -22,6 +22,21 @@ The separate admission-requirements webpage is titled “Admission requirements 
 The 2027 application page explicitly says applications were open until **31 October 2026**. That published date has passed as at 19 December 2026. It is not a statement that the institution has or has not subsequently reopened applications.
 
 
+### Official prospectus-index reconciliation — 19 December 2026
+
+A further check of SPU's official undergraduate prospectus index found a source-label conflict that should remain visible in the audit:
+
+- The official index page is titled **“Prospectus 2026”** and its page path is `/prospectus-2026/`. Its text calls the linked file the “latest” undergraduate prospectus, but the Download link points to the same `https://bit.ly/42LY3gF` short URL advertised as **“2027 Prospectus”** in the Study@SPU menu.
+- The official all-faculty page does expose that **“2027 Prospectus”** menu label, but the short-link target could not be retrieved or inspected. The label therefore confirms how SPU advertises the link, not the contents, edition date or scoring rules of the file behind it.
+- The separate official admission-requirements page explicitly says its programme requirements are for **2026**. It still does not confirm a 2027 APS method.
+
+The same official short URL appearing under differently dated official page labels is an unresolved publication/version-control issue. Do not interpret the “2027 Prospectus” menu label as proof that the 2027 document's APS table is accessible or unchanged from 2026; equally, do not assume the 2026-branded index proves that its Download target is a 2026 file. The file itself must be inspected before either conclusion can be drawn. SPU remains pending and no historic or third-party scoring table is promoted into the 2027 calculator.
+
+Official pages checked:
+- Prospectus index, titled “Prospectus 2026”: https://www.spu.ac.za/index.php/prospectus-2026/
+- Study@SPU menu, including “2027 Prospectus”: https://www.spu.ac.za/index.php/all-faculty-programmes/
+- Admission requirements, which explicitly identifies 2026: https://www.spu.ac.za/index.php/admission-requirements-2/
+
 ## Additional 2027 prospectus lead — not yet primary-source verified
 
 A complete document titled **Sol Plaatje University Undergraduate Prospectus: General Information and Admission Requirements 2027** has surfaced on a third-party prospectus-hosting domain:
