@@ -68,7 +68,7 @@ Reviewed 19 December 2026. Changes are on the review branch `aps-audit-2026-12-1
 
 The TypeScript/Vite production build has passed after the scoring implementation changes. The repository-wide lint command currently reports existing violations in the duplicated legacy application tree and shared UI components; CI therefore lints the seven application files touched by this review, while full repository lint cleanup remains separate technical debt.
 
-Dependency note: the `npm ci` install step reports 18 known package vulnerabilities (1 low, 4 moderate, 11 high and 2 critical). This review did not apply automatic dependency upgrades because their compatibility and impact have not yet been assessed; a separate dependency remediation pass is required.
+Dependency note: the original lockfile reported 18 npm audit findings (2 critical, 11 high, 4 moderate and 1 low). A non-forced, semver-compatible lockfile update was committed on this review branch, upgrading affected Vite, PostCSS, Zod, cross-spawn and transitive packages without changing declared package ranges. CI then reported 0 critical, 0 high and 7 moderate findings, all in the TypeScript ESLint tooling chain. A separate `npm audit --omit=dev` step has been added to verify the production dependency tree independently; its result is being checked by the latest workflow run.
 
 ## Addendum — programme-level selection checks and current 2027 rules
 
