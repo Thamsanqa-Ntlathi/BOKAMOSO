@@ -110,7 +110,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Western Cape',
     method: 'pending',
     methodNote:
-      'Stellenbosch selection scores are programme/faculty-specific and cannot safely be represented by one universal APS. For example, BEng uses Mathematics %, Physical Sciences %, and six times the matric average (excluding Life Orientation and Maths Literacy). This calculator remains disabled until each qualification's formula is modelled.',
+      'Stellenbosch selection scores are programme/faculty-specific and cannot safely be represented by one universal APS. For example, BEng uses Mathematics %, Physical Sciences %, and six times the matric average (excluding Life Orientation and Maths Literacy). This calculator remains disabled until each qualification’s formula is modelled.',
     scaleLabel: 'programme-specific score pending',
     max: 0,
     website: 'https://www.sun.ac.za',
