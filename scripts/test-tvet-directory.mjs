@@ -80,8 +80,8 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 15,
-    'The source-backed college-page tranche must span fifteen public TVET colleges')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 16,
+    'The source-backed college-page tranche must span sixteen public TVET colleges after the 2027 Tshwane North occupational addition')
 
 
   const cjc = offeringsForCollege('Central Johannesburg TVET College')
