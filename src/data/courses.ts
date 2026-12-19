@@ -8372,10 +8372,16 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
-    supportingSources: [{
-      label: 'VUT Human Sciences prospectus (download filename says 2025; edition history says 2026) — historical BEd cross-check only',
-      url: 'https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf#page=9',
-    }],
+    supportingSources: [
+      {
+        label: 'VUT Faculty of Human Sciences official page — current Prospectus link',
+        url: 'https://vut.ac.za/faculty-of-human-sciences/',
+      },
+      {
+        label: 'VUT Human Sciences prospectus (download filename says 2025; edition history says 2026) — historical BEd cross-check only',
+        url: 'https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf#page=9',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":22,"tech-maths":22,"maths-lit":24},
     nscEndorsement: 'bachelor',
