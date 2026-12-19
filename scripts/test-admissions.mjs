@@ -1733,6 +1733,30 @@ try {
   assert.equal(upProvisionalMatch.status, 'review',
     'A potentially affected UP result must remain under review even when the provisional score is below the APS floor')
 
+  // UP's general six-subject APS and its course-specific subject minima are
+  // separate checks. A BEng applicant can meet English/Maths/Physics minimums
+  // while those lower marks are not among the six highest APS subjects.
+  const upBeng = COURSES.find((course) => course.id === 'up-beng')
+  assert.ok(upBeng, 'The 2027 UP BEng route must remain in the course catalogue')
+  const upBengSeparateRequirements = profile([
+    ['english-fal', 60], ['maths', 70], ['physical-sciences', 70],
+    ['life-sciences', 100], ['accounting', 100], ['history', 100],
+    ['geography', 100], ['business-studies', 100], ['economics', 100],
+    ['life-orientation', 100],
+  ])
+  const upBengSeparateMatch = evaluateCourse(upBeng, up, upBengSeparateRequirements)
+  assert.equal(upBengSeparateMatch.aps.total, 42,
+    'UP must calculate its provisional APS from the six highest recognised 20-credit subjects, not force course prerequisites into the six')
+  assert.deepEqual(
+    upBengSeparateMatch.aps.counted.map((item) => item.subject).sort(),
+    ['accounting', 'business-studies', 'economics', 'geography', 'history', 'life-sciences'].sort(),
+    'UP BEng English, Mathematics and Physical Sciences minima must be checked separately rather than displacing the six higher APS subjects',
+  )
+  assert.equal(upBengSeparateMatch.gaps.length, 0,
+    'The UP BEng subject prerequisites must still pass independently when their separate mark thresholds are met')
+  assert.equal(upBengSeparateMatch.status, 'review',
+    'UP must retain review status for a profile with more than six APS-eligible subjects while highest-six selection remains unconfirmed')
+
   const uj = UNIVERSITY_MAP.uj
   assert.ok(uj && uj.method === 'standard7' && uj.max === 42,
     'UJ must use its published six-subject, 42-point NSC APS method')

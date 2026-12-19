@@ -1,6 +1,6 @@
 # University of Pretoria 2027 APS audit
 
-**Checked:** 16 December 2026  
+**Checked:** 19 December 2026  
 **Current programme source:** [UP 2027 undergraduate admission requirements tables](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf)  
 **APS method cross-checks:** [UP Undergraduate Prospectus 2026 — NSC/IEB](https://www.up.ac.za/media/shared/368/2025/up_ug-prospectus-2026_nsc-ieb_devv4_web.zp260601.pdf) and [UP student recruitment explainer](https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-tuks-student.zp70841.pdf)
 
@@ -26,6 +26,8 @@ The official sources define the score as six recognised 20-credit subjects, but 
 
 Bokamoso's normal NSC profile has six eligible 20-credit subjects plus Life Orientation, so the standard six-subject calculation is not affected. When more than six eligible marks are entered, the app provisionally selects the six highest but adds an institutional-review warning. The programme match is kept at **Confirm with institution**, even if the provisional score would otherwise show a miss. This avoids presenting the selection assumption as an official rule.
 
+The programme's subject-level minimums are a separate admission gate from the general APS. In particular, the general six-subject score must not silently reserve a lower-mark English, Mathematics or Physical Sciences prerequisite in place of one of the six higher recognised 20-credit marks unless the official programme rule expressly says that it must. Bokamoso checks those programme subject thresholds independently.
+
 ## Regression coverage added
 
 The admission test suite checks:
@@ -33,7 +35,8 @@ The admission test suite checks:
 - Life Orientation exclusion;
 - the no-warning case when exactly six eligible subjects are entered;
 - the provisional highest-six display with more than six eligible subjects; and
-- review status for an affected result even when the provisional score is below a programme APS floor.
+- review status for an affected result even when the provisional score is below a programme APS floor; and
+- separation of UP BEng subject prerequisites from the provisional six-subject APS, using a high-mark profile where the required English, Mathematics and Physical Sciences marks are not among the six highest.
 
 ## Scope and limitations
 
