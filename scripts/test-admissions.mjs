@@ -2113,6 +2113,7 @@ try {
     ufh.methodNote.includes('four subjects at Level 4 or higher') &&
     ufh.methodNote.includes('one subject at Level 2 or higher') &&
     ufh.methodNote.includes('APS 26 or higher') &&
+    ufh.methodNote.includes('does not clarify whether its separate English Level 4 requirement may count') &&
     ufh.methodNote.includes('31 October 2026 undergraduate closing date'),
     'UFH directory note must preserve the production calculator fields, seven-field distinction and general Bachelor entry baseline/date caveat')
   assert.ok(ufh.methodNote.includes('Management and Commerce') && ufh.methodNote.includes('Level 4'),
