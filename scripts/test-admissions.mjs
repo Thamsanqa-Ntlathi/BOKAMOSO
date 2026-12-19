@@ -2558,6 +2558,9 @@ try {
     vutBed.minApsBySubject?.maths === 22 &&
     vutBed.minApsBySubject?.['maths-lit'] === 24 &&
     vutBed.supportingSources?.some((source) =>
+      source.url === 'https://vut.ac.za/faculty-of-human-sciences/' &&
+      source.label.includes('current Prospectus link')) &&
+    vutBed.supportingSources?.some((source) =>
       source.url === 'https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf#page=9' &&
       source.label.includes('download filename says 2025') &&
       source.label.includes('historical BEd cross-check only')) &&
