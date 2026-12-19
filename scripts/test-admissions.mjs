@@ -2108,8 +2108,13 @@ try {
     ufh.methodNote.includes('three further subject dropdowns') &&
     ufh.methodNote.includes('Select 1') &&
     ufh.methodNote.includes('development-site copy') &&
-    ufh.methodNote.includes('Subject 5–7'),
-    'UFH directory note must preserve the production calculator fields and differently labelled official development-site copy')
+    ufh.methodNote.includes('Subject 5–7') &&
+    ufh.methodNote.includes('general Bachelor-entry baseline') &&
+    ufh.methodNote.includes('four subjects at Level 4 or higher') &&
+    ufh.methodNote.includes('one subject at Level 2 or higher') &&
+    ufh.methodNote.includes('APS 26 or higher') &&
+    ufh.methodNote.includes('31 October 2026 undergraduate closing date'),
+    'UFH directory note must preserve the production calculator fields, seven-field distinction and general Bachelor entry baseline/date caveat')
   assert.ok(ufh.methodNote.includes('Management and Commerce') && ufh.methodNote.includes('Level 4'),
     'UFH directory note must scope the explicitly published 2027 LO cap to Management and Commerce')
   assert.ok(
