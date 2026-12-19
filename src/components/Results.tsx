@@ -243,7 +243,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    {(uni.method === 'uct' || uni.method === 'wits') ? 'general APS estimate: ' : 'your APS: '}{uni.method === 'pending' ? 'not verified' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : 'incomplete'}
                   </span>
                 </h3>
                 <a
