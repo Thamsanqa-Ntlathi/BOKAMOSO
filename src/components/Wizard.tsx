@@ -52,7 +52,9 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
     const used = new Set(profile.subjects.map((s) => s.subject))
     const mathsAlreadySelected = ['maths', 'maths-lit', 'tech-maths'].some((key) => used.has(key))
     const priority = ADD_SUBJECT_PRIORITY.filter((key) => !(mathsAlreadySelected && ['maths-lit', 'tech-maths'].includes(key)))
-    const nextKey = priority.find((key) => !used.has(key)) ?? SUBJECTS.find((subject) => !used.has(subject.key))?.key
+    const nextKey = priority.find((key) => !used.has(key)) ?? SUBJECTS.find((subject) =>
+      !used.has(subject.key) && !(mathsAlreadySelected && ['maths', 'maths-lit', 'tech-maths'].includes(subject.key)),
+    )?.key
     if (nextKey) update({ subjects: [...profile.subjects, { subject: nextKey, mark: '' }] })
   }
 
