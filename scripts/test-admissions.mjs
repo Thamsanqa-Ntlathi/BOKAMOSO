@@ -2678,16 +2678,23 @@ try {
   )
   assert.ok(vutEnvironmentalOtherSubjects?.minSubjects === 3 &&
     vutEnvironmentalOtherSubjects.publishedTotalPoints === 9 &&
+    vutEnvironmentalOtherSubjects.distinctFromPrevious === true &&
+    !vutEnvironmentalOtherSubjects.anyOf.includes('life-orientation') &&
     vutEnvironmentalOtherSubjects.publishedThresholdText === 'Combined total of at least 9 VUT points across the three subjects',
-    'VUT Environmental Science must preserve the three-other-subject combined nine-point requirement')
+    'VUT Environmental Science must preserve the three distinct other-subject combined nine-point requirement excluding LO')
   const vutMls = COURSES.find((course) => course.id === 'vut-bhsc-medical-laboratory-science')
   const vutMlsOtherSubjects = vutMls?.requirements.find((requirement) =>
     requirement.label === 'Any other two subjects',
   )
   assert.ok(vutMlsOtherSubjects?.minSubjects === 2 &&
     vutMlsOtherSubjects.publishedTotalPoints === 10 &&
+    vutMlsOtherSubjects.distinctFromPrevious === true &&
+    !vutMlsOtherSubjects.anyOf.includes('life-orientation') &&
     vutMlsOtherSubjects.publishedThresholdText === 'Combined total of at least 10 VUT points across the two subjects',
-    'VUT Medical Laboratory Science must preserve the two-other-subject combined ten-point requirement')
+    'VUT Medical Laboratory Science must preserve the two distinct other-subject combined ten-point requirement excluding LO')
+  assert.ok(vutMls?.requirements.every((requirement) => !requirement.anyOf.includes('maths-lit')) &&
+    vutMls.note.includes('Mathematical Literacy is not accepted'),
+    'VUT Medical Laboratory Science must not accidentally offer a Mathematical Literacy route')
   assert.ok(vutMls?.note.includes("Life Orientation row marked 'Max 3'") &&
     vutMls.note.includes('does not add those points to the published 27 total'),
     'VUT Medical Laboratory Science must preserve the separate LO Max 3 row without adding it to the 27-point total that explicitly excludes LO')
