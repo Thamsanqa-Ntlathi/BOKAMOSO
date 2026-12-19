@@ -178,6 +178,7 @@ export function computeAps(
             : 'other'
         return uwcScale(m.mark, kind)
       })
+      res.complete = Boolean(english && otherLanguage && maths && lifeOrientation) && chosen.length === 7
       res.notes.push('UWC uses seven specified subject slots: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and the best three other subjects. Mathematical Literacy is scored in the other-subject column.')
       return res
     }
