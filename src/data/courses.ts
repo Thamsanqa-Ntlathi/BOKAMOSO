@@ -127,7 +127,6 @@ const VUT_SOURCE_YEAR = 2027
 const VUT_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf'
 const VUT_FACS_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf'
 const VUT_FMS_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf'
-const VUT_HUMAN_SCIENCES_2026_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/01/Faculty-of-Human-Sciences-Prospectus-info-2026.pdf'
 const VUT_ADMISSION_REVIEW = 'VUT publishes faculty- and programme-specific requirements. The 2027 Management Sciences prospectus defines full NSC points and bonus bands for that faculty; the 2027 Applied & Computer Sciences prospectus explicitly limits six-subject scoring to IT and Extended IT. No common university-wide subject aggregation rule has been verified across all faculties. This route is a research lead, not an APS or eligibility assessment.'
 const VUT_OTHER_LANGUAGES = [
   'afrikaans-hl', 'afrikaans-fal', 'isizulu-hl', 'isizulu-fal',
@@ -8374,15 +8373,15 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     supportingSources: [{
-      label: '2026 VUT Faculty of Human Sciences Prospectus — historical BEd subject-count cross-check only',
-      url: `${VUT_HUMAN_SCIENCES_2026_SOURCE_URL}#page=9`,
+      label: 'VUT Human Sciences prospectus (download filename says 2025; edition history says 2026) — historical BEd cross-check only',
+      url: 'https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf#page=9',
     }],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":22,"tech-maths":22,"maths-lit":24},
     nscEndorsement: 'bachelor',
     requirements: [{ anyOf: [...HOME_LANGUAGES, ...FIRST_ADDITIONAL_LANGUAGES], min: 50, label: 'Language of Teaching and Learning' }, { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 50, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 50, 'tech-maths': 50, 'maths-lit': 70 } }, science(40)],
     careers: ["Senior phase teacher","Further education teacher","Education specialist"],
-    note: "The 2027 table requires the Language of Teaching and Learning at Level 4, Mathematics/Technical Mathematics Level 4 or Mathematical Literacy Level 6, and Physical/Technical Sciences Level 3. APS 22 / 24 excluding Life Orientation; a Bachelor admission endorsement is required. A separate official 2026 Human Sciences prospectus historically stated that six prescribed school subjects were used for this BEd APS, excluding LO, and gave older totals of 23 (Mathematics) / 26 (Mathematical Literacy). Those 2026 figures and the six-subject statement are retained only as historical context; Bokamoso does not assume that the 2026 counting rule carries forward to 2027 or use the older totals.",
+    note: "The 2027 table requires the Language of Teaching and Learning at Level 4, Mathematics/Technical Mathematics Level 4 or Mathematical Literacy Level 6, and Physical/Technical Sciences Level 3. APS 22 / 24 excluding Life Orientation; a Bachelor admission endorsement is required. The official Human Sciences prospectus currently linked by VUT has a download filename containing '2025', but its edition history identifies the sixteenth edition as 2026. In its BEd section, a general admission paragraph states 23 points with Mathematics or 26 with Mathematical Literacy and says six prescribed school subjects (excluding LO) are used; the detailed BEd qualification table immediately afterwards instead states 22 / 24 points. This is an internal inconsistency in the historical source. VUT's 2027 general minimum-requirements brochure gives the detailed-route totals of 22 / 24, which Bokamoso records for 2027. The six-subject rule remains 2026-only evidence and is not assumed to govern the 2027 route.",
   },
   {
     id: "vut-bachelor-communication-studies",
