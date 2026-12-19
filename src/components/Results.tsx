@@ -286,8 +286,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               )}
 
               {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
-                score —{' '}
+                {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes are not yet matched by the entered marks or still need required subject results —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
                   ask the guide
                 </button>{' '}
