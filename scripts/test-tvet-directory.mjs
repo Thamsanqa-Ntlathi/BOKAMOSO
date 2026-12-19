@@ -288,7 +288,7 @@ try {
   assert.equal(ewc.filter((offering) => offering.system === 'Occupational qualification').length, 0,
     'The generic Occupational Ministerial Programmes heading must not be converted into named qualification listings')
   const ewcPartTime = ewc.find((offering) => offering.id === 'ewc-nated-part-time-engineering')
-  assert.ok(ewcPartTime?.statusNote?.includes('N4–N6') && ewcPartTime.statusNote.includes('N2–N6'),
+  assert.ok(ewcPartTime?.statusNote?.includes('N4–N6') && ewcPartTime.statusNote.includes('N2–N6') && ewcPartTime.statusSourceUrl === 'https://www.ewc.edu.za/programmes.html',
     'The Part-Time Engineering programme index / linked-stage conflict must remain visible to learners')
   assert.ok(ewc.some((offering) => offering.programme === 'Mechatronics' && offering.campus === 'Germiston Campus'),
     'Ekurhuleni West must retain the Mechatronics campus')
