@@ -77,7 +77,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · APS estimate {match.aps.total} / {uni.max} · needs {match.course.minAps} {uni.scaleLabel}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -104,6 +104,11 @@ function MatchCard({ match }: { match: CourseMatch }) {
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {match.aps.notes.length > 0 && (
+            <div className="mt-3 rounded-xl bg-black/[0.035] p-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+              {match.aps.notes.map((note) => <p key={note}>• {note}</p>)}
+            </div>
           )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -197,7 +202,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending' ? 'Not verified' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Incomplete'}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -206,6 +211,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {!aps.complete && uni.method !== 'pending' && (
+                    <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-coral)' }}>
+                      The entered marks do not fill every required APS subject slot yet.
+                    </p>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
