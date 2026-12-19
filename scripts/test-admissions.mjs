@@ -406,7 +406,7 @@ try {
   }
 
 
-  // SPU's ten added catalogue entries are strictly historical 2026 references.
+  // SPU's ten historical 2026 entries stay separate from three undated current-page leads.
   // The institution-wide score remains disabled until SPU publishes a complete
   // current formula, and the pending-method guard must keep every route unscored.
   const spu = UNIVERSITY_MAP.spu
@@ -435,8 +435,9 @@ try {
       'spu-bachelor-of-environmental-science-2026',
       'spu-bcom-tourism-management-current-page',
       'spu-bachelor-of-public-administration-current-page',
+      'spu-diploma-retail-business-management-current-page',
     ].sort(),
-    'SPU catalogue should contain ten historical routes and two separate undated current-page leads',
+    'SPU catalogue should contain ten historical routes and three separate undated current-page leads',
   )
   assert.ok(spuHistoricalCourses.length === 10 && spuHistoricalCourses.every((course) =>
     course.sourceYear === 2026 &&
@@ -463,12 +464,12 @@ try {
     ), `SPU historical route ${id} must retain the current faculty page as a clearly undated cross-check`)
   }
   assert.ok(spuHistoricalCourses.every((course) => course.sourceYear === 2026) &&
-    spuCurrentPageLeads.length === 2 &&
+    spuCurrentPageLeads.length === 3 &&
     spuCurrentPageLeads.every((course) => course.sourceYear === undefined),
     'Historical SPU records must retain sourceYear 2026 while undated current leads must remain yearless')
 
-  assert.equal(spuCurrentPageLeads.length, 2,
-    'SPU must keep exactly two undated EMS programme research leads separate from historical 2026 records')
+  assert.equal(spuCurrentPageLeads.length, 3,
+    'SPU must keep exactly three undated official faculty-page programme leads separate from historical 2026 records')
   const spuTourism = spuCurrentPageLeads.find((course) => course.id === 'spu-bcom-tourism-management-current-page')
   assert.ok(spuTourism?.minAps === 30 && spuTourism.nscEndorsement === 'bachelor' &&
     spuTourism.programmeSourceLabel?.includes('intake year not stated') &&
@@ -486,8 +487,23 @@ try {
   assert.ok(spuCurrentPageLeads.every((course) =>
     course.admissionReview?.includes('does not identify an intake year') &&
     course.admissionReview?.includes('no learner APS') &&
-    course.programmeSourceUrl === 'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
-  ), 'Undated SPU EMS leads must visibly disclose year uncertainty and remain unscored')
+    [
+      'https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/',
+      'https://www.spu.ac.za/index.php/all-faculty-programmes/',
+    ].includes(course.programmeSourceUrl ?? ''),
+  ), 'Undated SPU faculty-page leads must visibly disclose year uncertainty and remain unscored')
+
+  const spuRetail = spuCurrentPageLeads.find((course) => course.id === 'spu-diploma-retail-business-management-current-page')
+  assert.ok(spuRetail?.minAps === 25 && spuRetail.nscEndorsement === 'diploma' &&
+    spuRetail.sourceYear === undefined &&
+    spuRetail.programmeSourceLabel?.includes('intake year not stated') &&
+    spuRetail.programmeSourceUrl === 'https://www.spu.ac.za/index.php/all-faculty-programmes/' &&
+    spuRetail.requirements.some((requirement) => requirement.anyOf.includes('english-hl') && requirement.minimumBySubject?.['english-hl'] === 50) &&
+    spuRetail.requirements.some((requirement) => requirement.anyOf.includes('english-fal') && requirement.minimumBySubject?.['english-fal'] === 60) &&
+    spuRetail.requirements.some((requirement) => requirement.anyOf.includes('maths') && requirement.minimumBySubject?.maths === 40) &&
+    spuRetail.requirements.some((requirement) => requirement.anyOf.includes('maths-lit') && requirement.minimumBySubject?.['maths-lit'] === 60) &&
+    spuRetail.note.includes('three-year diploma') && spuRetail.note.includes('not a confirmed 2027 requirement'),
+    'SPU Retail Business Management must retain its undated diploma route, 25-point threshold and official English/Maths alternatives')
 
   assert.deepEqual(
     Object.fromEntries(spuCourses.map((course) => [course.id, course.minAps])),
@@ -504,6 +520,7 @@ try {
       'spu-bachelor-of-environmental-science-2026': 30,
       'spu-bcom-tourism-management-current-page': 30,
       'spu-bachelor-of-public-administration-current-page': 30,
+      'spu-diploma-retail-business-management-current-page': 25,
     },
     'SPU historic minimums must match the 2026 prospectus routes',
   )
@@ -535,7 +552,7 @@ try {
   assert.deepEqual(spuIctMathsRoute?.minimumBySubject, { maths: 40, 'maths-lit': 60 },
     'SPU ICT diploma must preserve Mathematics Level 3 vs Mathematical Literacy Level 5')
   const spuMatches = matchesForUniversity(spu, highMarksPendingProfile)
-  assert.equal(spuMatches.length, 12, 'All ten historical and two undated SPU programme references must appear in learner results')
+  assert.equal(spuMatches.length, 13, 'All ten historical and three undated SPU programme references must appear in learner results')
   assert.ok(spuMatches.every((match) =>
     match.status === 'review' &&
     match.aps.total === 0 &&
@@ -3010,7 +3027,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 8 historical 2026 programme routes remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 20 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 10 historical 2026 routes plus three undated current-page leads remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 20 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }

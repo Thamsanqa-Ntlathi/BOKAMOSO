@@ -1,6 +1,6 @@
 # Sol Plaatje University (SPU) — 2027 APS verification audit
 
-**Checked:** 18 December 2026  
+**Checked:** 19 December 2026  
 **Decision:** pending — do not calculate an SPU score for the 2027 intake.
 
 ## Scope
@@ -11,13 +11,15 @@ This audit checks whether a complete official source supports a reusable SPU NSC
 
 SPU's official undergraduate application page says the 2027 application period was open until **31 October 2026**. The date had passed by this audit.
 
-The official prospectus index says “download the latest” undergraduate prospectus but exposes only a short-link download; the destination did not resolve to a readable document during this recheck. The separate official admission-requirements page states that its minimum academic requirements are for **2026**. The latest directly verifiable prospectus hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
+The official all-faculty programme index now explicitly lists a **“2027 Prospectus”** item in the Study@SPU menu. The linked destination is the short URL `https://bit.ly/42LY3gF`; it did not resolve to a readable document during this source check. SPU's official LinkedIn announcement for 2027 applications also links that same short URL as the undergraduate prospectus. This confirms that the short URL is the university's advertised 2027 prospectus link, but it does not expose the document's contents or verify its APS formula. The separate official admission-requirements page still states that its minimum academic requirements are for **2026**. The latest directly retrievable prospectus PDF on SPU's own domain remains the **2026 Undergraduate Prospectus**.
 
 ### Official-source recheck — 18 December 2026
 
-The SPU prospectus index still describes its download as the “latest” undergraduate prospectus but links through a short URL rather than naming an edition on the index page. The current short-link could not be inspected through this research session, so it does not establish that an SPU-hosted 2027 prospectus is available. The directly retrievable SPU-controlled prospectus remains the 2026 PDF. The separate admission-requirements webpage is titled “Admission requirements for 2025”, while its body explicitly says the programme minimum requirements are for **2026**; this page-title/body mismatch is recorded rather than using the title alone to date its content.
+The official all-faculty programme index now exposes a menu item titled **“2027 Prospectus”**. Its link is `https://bit.ly/42LY3gF`, and SPU's official university LinkedIn post also advertises that exact short URL as its undergraduate prospectus download. The redirect target remained unreadable during this check. This is stronger primary-source evidence that SPU is advertising a 2027 prospectus than the earlier index wording alone, but it still does not allow the underlying table or rules to be inspected. No formula has been transcribed from the third-party copy.
 
-The 2027 application page explicitly says applications were open until **31 October 2026**. That date has passed as at 18 December 2026. This is a published closing date, not a claim about any later reopening.
+The separate admission-requirements webpage is titled “Admission requirements for 2025”, while its body explicitly says the programme minimum requirements are for **2026**; this page-title/body mismatch is recorded rather than using the title alone to date its content.
+
+The 2027 application page explicitly says applications were open until **31 October 2026**. That published date has passed as at 19 December 2026. It is not a statement that the institution has or has not subsequently reopened applications.
 
 
 ## Additional 2027 prospectus lead — not yet primary-source verified
@@ -33,7 +35,7 @@ This is useful discovery evidence, but the third-party host does not establish t
 
 The official 2026 calculator image also confirms the scoring columns, but not the complete subject-selection procedure: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
 
-Until the 2027 document can be obtained from an SPU-controlled destination or confirmed by the university, keep the 2027 copy as a research lead only. Do not retag the ten historical course rows as 2027 or activate a calculator.
+Until the 2027 document behind SPU's official short URL can be retrieved and its complete scoring method checked, keep any third-party copy as a research lead only. Do not retag the ten historical course rows as 2027 or activate a calculator.
 
 ## What the official 2026 prospectus says
 
@@ -92,11 +94,12 @@ Official programme references:
 - [SAQA registered Data Science qualification, ID 96105](https://allqs.saqa.org.za/showQualification.php?id=96105)
 - [SAQA general Bachelor of Science qualification, ID 97908](https://regqs.saqa.org.za/viewQualification.php?id=97908)
 
-## Current SPU faculty-page cross-checks — 18 December 2026
+## Current SPU faculty-page cross-checks — 19 December 2026
 
 The current official faculty pages were rechecked as undated web evidence. They are useful corroboration for some of the historical 2026 records, but none of these pages identifies a governing 2027 prospectus edition:
 
 - **BCom Accounting:** the EMS page currently lists English HL Level 4 / FAL Level 5; Mathematics Level 5, or Mathematics Level 4 with Accounting Level 3; and minimum APS 30. This matches the 2026 prospectus route.
+- **Diploma in Retail Business Management:** the current official all-faculty page lists a three-year diploma requiring an NSC Diploma pass, English HL Level 4 or FAL Level 5, Mathematics Level 3 or Mathematical Literacy Level 5, and minimum APS 25. The page does not state an intake year, so the route is stored separately as an undated research lead rather than a confirmed 2027 programme.
 - **BCom Economics:** the EMS page currently lists English HL Level 4 / FAL Level 5, Mathematics Level 4 and APS 30. This matches the 2026 prospectus route.
 - **BEd Foundation Phase:** the Education page currently lists English HL 4 / FAL 5, Afrikaans/Setswana/isiXhosa Level 4, Mathematics Level 3 or Mathematical Literacy Level 4, and APS 30. This matches the 2026 prospectus route.
 - **BEd Intermediate Phase:** the current Education page gives a general AP minimum of 30 and English Level 4 / FAL Level 5, but directs applicants to programme-specific subject access rules and the faculty rulebook. It does not reproduce the full EDU723/EDU724 subject baskets in the 2026 prospectus.
@@ -107,9 +110,11 @@ The current official faculty pages were rechecked as undated web evidence. They 
 - **BCom Tourism Management:** the current EMS page lists a 30-point minimum, a Bachelor's NSC admission, English HL/FAL Level 4, and Mathematics Level 3 or Mathematical Literacy Level 5. The page does not state an intake year; it is retained as a separate undated research lead.
 - **Bachelor of Public Administration:** the current EMS page lists a 30-point minimum, a Bachelor's NSC admission, English HL Level 4 / FAL Level 5, and Mathematics Level 3 or Mathematical Literacy Level 4. The page does not state an intake year; it is retained as a separate undated research lead.
 
-These pages are linked to the relevant historic 2026 course cards as supporting sources with explicit “intake year not stated” labels. The primary programme source and sourceYear 2026 remain unchanged. Two additional routes — BCom Tourism Management and Bachelor of Public Administration — are separately stored as undated current-page research leads, without a `sourceYear`; their source labels and review warnings make clear that they are not verified 2027 requirements. All twelve SPU records remain review-only while the institutional APS formula is pending.
+These pages are linked to the relevant historic 2026 course cards as supporting sources with explicit “intake year not stated” labels. The primary programme source and sourceYear 2026 remain unchanged. Three additional routes — BCom Tourism Management, Bachelor of Public Administration and Diploma in Retail Business Management — are separately stored as undated current-page research leads, without a `sourceYear`; their source labels and review warnings make clear that they are not verified 2027 requirements. All thirteen SPU records remain review-only while the institutional APS formula is pending.
 
 Official current pages checked:
+- All faculties / current Retail diploma requirements: https://www.spu.ac.za/index.php/all-faculty-programmes/
+- Official SPU LinkedIn announcement advertising the 2027 undergraduate prospectus short URL: https://www.linkedin.com/posts/sol-plaatje-university_study-at-spu-in-2027-undergraduate-and-postgraduate-activity-7459990029462007808-NFXz
 - EMS: https://www.spu.ac.za/index.php/spu-economic-and-management-sciences/
 - Education: https://www.spu.ac.za/index.php/faculty-of-edu-programmes/
 - Natural and Applied Sciences: https://www.spu.ac.za/index.php/spu-nas-programmes/
@@ -120,11 +125,13 @@ A third-party-hosted copy titled 2027 Undergraduate Prospectus is now recorded a
 
 ## Product decision
 
-Keep SPU's directory method as pending, its score maximum at 0, and its learner-facing result as review / not assessed. Do not convert the historical table into a live 2027 calculator until SPU supplies a complete official source describing subject selection and bonus handling.
+Keep SPU's directory method as pending, its score maximum at 0, and all thirteen programme records as review / not assessed. Do not convert the historical table into a live 2027 calculator until SPU supplies a complete official source describing subject selection and bonus handling.
 
 ## Official sources
 
 - 2027 application page and closing date: https://www.spu.ac.za/index.php/how-to-apply/
-- Official prospectus index (latest prospectus is exposed through a short-link): https://www.spu.ac.za/index.php/prospectus-2026/
+- Official all-faculty programme index (includes the menu link labelled “2027 Prospectus” and current Retail diploma requirements): https://www.spu.ac.za/index.php/all-faculty-programmes/
+- Official SPU 2027 undergraduate prospectus short URL (target not readable in this check): https://bit.ly/42LY3gF
+- Official prospectus index: https://www.spu.ac.za/index.php/prospectus-2026/
 - 2026 Undergraduate Prospectus, page 2: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
 - Current SPU admission-requirements page (states that programme requirements apply to 2026): https://www.spu.ac.za/index.php/admission-requirements-2/

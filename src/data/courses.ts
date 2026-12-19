@@ -8969,6 +8969,23 @@ COURSES.push(
     careers: ['Public administration officer', 'District officer', 'Government planner', 'Governance officer', 'Policy analyst'],
     note: 'The current SPU EMS page lists a Bachelor’s degree NSC admission, English HL Level 4 or FAL Level 5, Mathematics Level 3 or Mathematical Literacy Level 4, and a 30-point minimum APS. The page does not state an intake year. This is a current-page research lead, not a verified 2027 requirement.',
   },
+  {
+    id: 'spu-diploma-retail-business-management-current-page',
+    uni: 'spu',
+    name: 'Diploma in Retail Business Management',
+    faculty: 'Economic and Management Sciences',
+    minAps: 25,
+    programmeSourceUrl: 'https://www.spu.ac.za/index.php/all-faculty-programmes/',
+    programmeSourceLabel: 'Current SPU official faculty programme page — intake year not stated',
+    admissionReview: SPU_CURRENT_PAGE_ADMISSION_REVIEW,
+    nscEndorsement: 'diploma',
+    requirements: [
+      SPU_ENGLISH,
+      spuMathsLevel(40, 60, 'Mathematics Level 3 (40%) or Mathematical Literacy Level 5 (60%)'),
+    ],
+    careers: ['Retail manager', 'Retail buyer', 'Merchandiser', 'Store operations supervisor', 'Stock-control coordinator'],
+    note: 'The current official SPU faculty page lists this as a three-year diploma requiring an NSC Diploma pass, English HL Level 4 or FAL Level 5, Mathematics Level 3 or Mathematical Literacy Level 5, and a minimum APS of 25. The page does not state an intake year. This is an undated current-page research lead, not a confirmed 2027 requirement; check current programme availability and admission conditions with SPU.',
+  },
 )
 
 
