@@ -4,7 +4,7 @@
 
 This review covers the institutional NSC subject-mark calculations in BOKAMOSO. It does not certify every programme threshold, faculty exception, selection score, NBT condition, or course record in the catalogue. Programme-level requirements remain a separate data-quality task.
 
-Scores are intentionally held back where official material is incomplete or contradictory. Knowing a general institutional formula does not automatically make a course-specific calculator safe to enable.
+Scores are intentionally held back where official material is incomplete or contradictory. Knowing a general institutional formula does not automatically make a course-specific calculator safe to enable. The subject selector now includes Home Language and First Additional Language entries for all 11 official South African languages, as set out in the DBE CAPS FET language documents.
 
 ## Methods currently enabled
 
@@ -47,6 +47,7 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 
 ## Primary sources checked
 
+- DBE CAPS FET language levels and official languages: https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20HOME%20_%20ENGLISH%20GR%2010-12%20_%20WEB_5478.pdf
 - UCT eligibility and APS rules: https://uct.ac.za/students/applications-admission-requirements/eligibility-admission
 - Wits entry requirements and APS table: https://www.wits.ac.za/undergraduate/entry-requirements/
 - UP 2027 programme information: https://www.up.ac.za/uponline/pdf/generator/study_programmes/67497
@@ -62,3 +63,7 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 ## Review status
 
 Reviewed 19 December 2026. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
+
+## Build and lint status
+
+The TypeScript/Vite production build has passed after the scoring implementation changes. The repository-wide lint command currently reports existing violations in the duplicated legacy application tree and shared UI components; CI therefore lints the seven application files touched by this review, while full repository lint cleanup remains separate technical debt.
