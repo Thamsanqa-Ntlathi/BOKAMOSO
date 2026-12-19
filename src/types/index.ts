@@ -50,6 +50,8 @@ export interface Course {
   requirements: SubjectRequirement[]
   careers: string[]
   note?: string
+  /** Additional selection criteria the app cannot calculate (NBTs, portfolios, interviews, etc.). */
+  additionalChecks?: string[]
   /** A non-degree pathway (diploma/extended) shown as an alternative route */
   pathway?: boolean
 }
@@ -71,7 +73,7 @@ export interface ApsResult {
   notes: string[]
 }
 
-export type MatchStatus = 'qualify' | 'close' | 'miss'
+export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
 
 export interface CourseMatch {
   course: Course
