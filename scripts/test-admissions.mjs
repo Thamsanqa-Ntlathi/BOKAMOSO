@@ -2694,8 +2694,13 @@ try {
     'UNIZULU must remain unscored while the 2026 faculty handbooks show differing NSC scoring methods')
   assert.ok(unizulu.methodNote.includes('8-point') && unizulu.methodNote.includes('1–7'),
     'UNIZULU directory warning must explain the cross-faculty conversion conflict')
-  assert.ok(unizulu.methodNote.includes('28 vs 30') && unizulu.methodNote.includes('50% vs 60%'),
-    'UNIZULU directory warning must surface the current Computer Science page discrepancies')
+  assert.ok(unizulu.methodNote.includes('six best NSC subjects') &&
+    unizulu.methodNote.includes('edition not stated') &&
+    unizulu.methodNote.includes('exact 80% boundary unstated') &&
+    unizulu.methodNote.includes('published 2019, updated 2020') &&
+    unizulu.methodNote.includes('30 points and Mathematics 50%') &&
+    unizulu.methodNote.includes('30 points and Mathematics 60%'),
+    'UNIZULU directory warning must preserve the faculty-scoped FSAE method and the current parent-page vs dated route-page Computer Science conflict')
   const unizuluProgrammeRoutes = COURSES.filter((course) => course.uni === 'uzulu')
   const unizuluHandbookRoutes = unizuluProgrammeRoutes.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
@@ -2722,7 +2727,7 @@ try {
   ), 'Additional UNIZULU CAO routes must not infer undisplayed entry rules or points thresholds')
 
   const unizuluCurrentCsLeads = unizuluProgrammeRoutes.filter((course) =>
-    course.programmeSourceLabel === 'Current UNIZULU departmental programme page — intake year not stated',
+    course.programmeSourceLabel === 'UNIZULU Computer Science programme page — published 14 May 2019, updated 9 May 2020; 2027 intake not stated',
   )
   assert.equal(unizuluCurrentCsLeads.length, 3,
     'The three named Computer Science routes must remain identifiable as undated leads')
@@ -2734,11 +2739,14 @@ try {
     course.minAps === 0 &&
     course.requirements.length === 0 &&
     course.nscEndorsement === 'bachelor' &&
-    course.thresholdDescription?.includes('28 or 30') &&
-    course.thresholdDescription.includes('50% or 60%') &&
-    course.supportingSources?.length === 3 &&
+    course.thresholdDescription?.includes('28 points and Mathematics 60%') &&
+    course.thresholdDescription.includes('30 points and Mathematics 50%') &&
+    course.programmeSourceLabel?.includes('published 14 May 2019') &&
+    course.programmeSourceLabel.includes('updated 9 May 2020') &&
+    course.supportingSources?.length === 4 &&
+    course.supportingSources.some((source) => source.url === 'https://www.science.unizulu.ac.za/undergraduate-studies/') &&
     Boolean(course.admissionReview),
-  ), 'Conflicting yearless pages must not produce an invented points floor or selected subject thresholds')
+  ), 'UNIZULU CS leads must retain the 2019/2020 page metadata and faculty-source link without an invented threshold')
   const unizuluCsMatches = matchesForUniversity(unizulu, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
     ['physical-sciences', 100], ['life-sciences', 100], ['it', 100],
