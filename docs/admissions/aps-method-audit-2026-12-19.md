@@ -69,3 +69,25 @@ Reviewed 19 December 2026. Changes are on the review branch `aps-audit-2026-12-1
 The TypeScript/Vite production build has passed after the scoring implementation changes. The repository-wide lint command currently reports existing violations in the duplicated legacy application tree and shared UI components; CI therefore lints the seven application files touched by this review, while full repository lint cleanup remains separate technical debt.
 
 Dependency note: the `npm ci` install step reports 18 known package vulnerabilities (1 low, 4 moderate, 11 high and 2 critical). This review did not apply automatic dependency upgrades because their compatibility and impact have not yet been assessed; a separate dependency remediation pass is required.
+
+## Addendum — programme-level selection checks and current 2027 rules
+
+Further review of the official 2027 UCT prospectus exposed important differences between the simple six-subject APS and faculty selection scores. The calculator must not present a raw APS as a final admission prediction:
+
+- UCT's general APS uses six subject percentages, excludes Life Orientation and AP subjects, and includes English plus programme-required subjects. Technical Mathematics and Technical Science are not substitutes for Mathematics and Physical Sciences.
+- UCT Health Sciences calculates an FPS out of 900: the six-subject APS plus up to 300 NBT points. MBChB also requires Mathematics and Physical Sciences at 70%, English at 65%, and 70% in the next three best subjects excluding Life Orientation; a 450 APS subminimum applies. NBT performance and the relevant admission band are additional requirements.
+- UCT Physiotherapy, Occupational Therapy, Audiology and Speech-Language Pathology have different subject thresholds and NBT conditions. The course records now hold their 2027 subject minimums and APS subminimums, while marking NBT/FPS/WPS conditions as further checks.
+- UCT Engineering 2027 thresholds differ by stream and admission band. The catalogue's former generic engineering cut-off was removed; the combined catalogue entry is explicitly marked for manual stream and FPS/WPS verification. NBTs must be written for the faculty but are not used to select Engineering applicants.
+- UCT Architecture requires a portfolio score and NBT tests in addition to academic results, so marks alone cannot produce an unconditional qualify result.
+- Wits MBChB does not use the general seven-subject APS as its sole selection measure. Its Health Sciences Composite Index combines a five-subject academic result (75%) and NBT performance (25%). The course card is now held for further selection checks rather than automatically saying “You qualify”.
+- The UP MBChB record now uses pure Mathematics and Physical Sciences requirements and retains its provisional-selection checks as additional criteria.
+
+The matching engine now supports per-subject minimums, so programmes with different Mathematics and Mathematical Literacy thresholds can be assessed without treating them as interchangeable at one percentage. It also has a separate “Further checks required” status for courses with NBT, portfolio, interview or other external selection components.
+
+**Additional official sources checked:**
+- UCT 2027 Undergraduate Prospectus: https://www.student.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf (APS/FPS/WPS methods and 2027 faculty admission bands).
+- UCT 2027 NSC admission guidelines: https://degree.uct.ac.za/sites/default/files/media/documents/2027-national-senior-certificate-nsc-guidelines-for-admissions.pdf
+- Wits Medicine and Surgery 2027 course requirements: https://www.wits.ac.za/course-finder/undergraduate/health/medicine-and-surgery/
+- UP 2027 MBChB requirements: https://www.up.ac.za/department-enrolment-and-student-administration/pdf/generator/study_programmes/67624
+
+These updates improve the selected UCT and Wits programme records only; the remaining catalogue still requires course-by-course official prospectus verification.
