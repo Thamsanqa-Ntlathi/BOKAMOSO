@@ -2645,7 +2645,10 @@ try {
     requirement.anyOf.includes('physical-sciences'),
   )
   assert.equal(vutAnalyticalPhysicalScience?.min, 50,
-    'VUT Analytical Chemistry requires Physical Sciences Level 4 (50%), not the separate Level 5 bonus threshold')
+    'VUT Analytical Chemistry requires Physical Sciences or Technical Sciences Level 4 (50%)')
+  assert.ok(vutAnalyticalPhysicalScience?.anyOf.includes('physical-sciences') &&
+    vutAnalyticalPhysicalScience.anyOf.includes('tech-sciences'),
+    'VUT Analytical Chemistry must accept both NSC Physical Sciences and Technical Sciences')
   assert.ok(vutAnalyticalOtherSubjects &&
     vutAnalyticalOtherSubjects.minSubjects === 3 &&
     vutAnalyticalOtherSubjects.publishedTotalPoints === 9 &&
@@ -2654,7 +2657,7 @@ try {
   'VUT Analytical Chemistry must preserve the published combined 9-point requirement for any three other subjects without enabling calculation, not impose a separate 40% floor on each')
   const vutBiotech = COURSES.find((course) => course.id === 'vut-dip-biotechnology')
   const vutNdt = COURSES.find((course) => course.id === 'vut-dip-non-destructive-testing')
-  assert.ok(vutAnalytical?.note.includes('Physical Sciences Level 4 (50%)') &&
+  assert.ok(vutAnalytical?.note.includes('Physical Sciences or Technical Sciences Level 4 (50%)') &&
     vutAnalytical.note.includes('Engineering Mathematics at 60%') &&
     vutAnalytical.note.includes('one point each for Pure Mathematics Level 5 and Physical Sciences Level 5') &&
     vutAnalytical.note.includes('not assessed by this learner-profile route'),
