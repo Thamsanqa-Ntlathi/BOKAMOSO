@@ -16,17 +16,18 @@ const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 // Add commonly used NSC subjects before the expanded language list. Learners can
 // still choose any subject from the full selector after a row has been added.
 const ADD_SUBJECT_PRIORITY = [
+  // Most learners need at least two language results for university APS methods.
+  'english-fal', 'afrikaans-hl', 'afrikaans-fal',
+  'sepedi-hl', 'sepedi-fal', 'sesotho-hl', 'sesotho-fal',
+  'setswana-hl', 'setswana-fal', 'isizulu-hl', 'isizulu-fal',
+  'isixhosa-hl', 'isixhosa-fal', 'isindebele-hl', 'isindebele-fal',
+  'siswati-hl', 'siswati-fal', 'tshivenda-hl', 'tshivenda-fal',
+  'xitsonga-hl', 'xitsonga-fal',
   'physical-sciences', 'life-sciences', 'geography', 'accounting',
   'business-studies', 'economics', 'agricultural-sciences', 'history',
   'cat', 'it', 'egd', 'tourism', 'dramatic-arts', 'visual-arts', 'music',
   'consumer-studies', 'religion-studies', 'civil-tech', 'mechanical-tech',
   'electrical-tech', 'maths-lit', 'tech-maths',
-  'afrikaans-hl', 'afrikaans-fal', 'english-fal',
-  'isindebele-hl', 'isindebele-fal', 'isixhosa-hl', 'isixhosa-fal',
-  'isizulu-hl', 'isizulu-fal', 'sepedi-hl', 'sepedi-fal',
-  'sesotho-hl', 'sesotho-fal', 'setswana-hl', 'setswana-fal',
-  'siswati-hl', 'siswati-fal', 'tshivenda-hl', 'tshivenda-fal',
-  'xitsonga-hl', 'xitsonga-fal',
 ] as const
 
 export default function Wizard({ profile, update, selected, setSelected, onComplete }: Props) {
