@@ -42,9 +42,18 @@ function baseResult(uni: University): ApsResult {
  * Compute the APS for one university from the learner's marks,
  * following that university's published method.
  */
-export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
+export function computeAps(
+  uni: University,
+  profile: LearnerProfile,
+  requiredSubjectGroups: string[][] = [],
+): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
+
+  if (uni.method === 'pending') {
+    res.notes.push('This institution or qualification-specific calculation is not enabled yet. The app will not guess an APS; check the current official prospectus.')
+    return res
+  }
 
   if (marks.length === 0) {
     res.notes.push('Add your subject marks to see a score.')
@@ -52,111 +61,178 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
   }
 
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
+  const bestInGroup = (group: string[]) => sortedByMark.find((m) => group.includes(m.subject))
+  const addRequiredGroups = (chosen: Mark[], limit: number) => {
+    for (const group of requiredSubjectGroups) {
+      const required = bestInGroup(group)
+      if (!required) {
+        res.notes.push(`Required subject not entered: ${group.map(subjectLabel).join(' or ')}.`)
+      } else if (!chosen.includes(required)) {
+        if (chosen.length < limit) chosen.push(required)
+        else res.notes.push(`${subjectLabel(required.subject)} is required for this programme but the APS subject limit is already full. Check the institution's programme rules.`)
+      }
+    }
+  }
+  const fillFromBest = (chosen: Mark[], pool: Mark[], limit: number) => {
+    for (const mark of pool) {
+      if (chosen.length >= limit) break
+      if (!chosen.includes(mark)) chosen.push(mark)
+    }
+  }
+  const record = (chosen: Mark[], pointsFor: (mark: Mark) => number) => {
+    for (const mark of chosen) {
+      res.counted.push({ subject: mark.subject, mark: mark.mark, points: pointsFor(mark) })
+    }
+    res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+    for (const mark of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
+      res.excluded.push({
+        subject: mark.subject,
+        mark: mark.mark,
+        reason: isLO(mark.subject) ? 'Life Orientation is excluded from this institution’s APS' : 'Not selected in the institution’s APS subject set',
+      })
+    }
+  }
 
   switch (uni.method) {
-    case 'pending': {
-      res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
-      return res;
-    }
     case 'uct': {
-      // 6 best excluding LO and AP subjects; <40% counts as 0; English must be included
+      // UCT uses six subjects. English and the programme's required subjects
+      // must be included; Life Orientation and Advanced Programme subjects are excluded.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+      const english = pool.find((m) => isEnglish(m.subject))
       const chosen: Mark[] = []
       if (english) chosen.push(english)
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
+      else res.notes.push('UCT requires English in the APS subject set. Add English HL or FAL for a complete calculation.')
+      addRequiredGroups(chosen, 6)
+      fillFromBest(chosen, pool, 6)
+      record(chosen, (m) => (m.mark >= 40 ? m.mark : 0))
+      if (chosen.some((m) => m.mark < 40)) {
+        res.notes.push('At UCT, a subject below 40% contributes 0 to the APS.')
       }
-      for (const m of chosen) {
-        const pts = m.mark >= 40 ? m.mark : 0
-        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
-        if (m.mark < 40) res.notes.push(`${subjectLabel(m.subject)} is below 40% and scores 0 at UCT — rescuing it above 40% is your biggest win.`)
-      }
-      const excludedPool = marks.filter((m) => !chosen.includes(m))
-      for (const m of excludedPool.slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at UCT' : 'Outside your best 6' })
-      }
-      res.total = res.counted.reduce((s, c) => s + c.points, 0)
-      if (!english) res.notes.push('UCT requires English — add your English mark.')
-      res.notes.push('At UCT every percentage point counts; some faculties double-count Maths & Physical Sciences or add NBTs.')
+      res.notes.push(
+        requiredSubjectGroups.length > 0
+          ? 'This course estimate includes the recorded programme subject requirements in the six-subject APS set. Confirm any additional faculty rules and NBT requirements.'
+          : 'This is a general six-subject estimate. A course-specific UCT APS may differ when the programme requires particular subjects to be included.',
+      )
       return res
     }
 
     case 'wits': {
-      // All 7 subjects count. English + Maths get the weighted column (Maths Lit = other).
-      let total = 0
-      for (const m of sortedByMark) {
-        const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
-        const pts = witsScale(m.mark, kind)
-        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
-        total += pts
-      }
-      res.total = total
-      res.notes.push('English and Mathematics get bonus points from 60% up at Wits — a 59%→60% jump is worth 3 points.')
-      res.notes.push('Life Orientation counts for up to 4 points at Wits (unlike most universities).')
+      // Wits uses the best seven, including English and Life Orientation.
+      // Faculty-specific required subjects must also be included where applicable.
+      const english = sortedByMark.find((m) => isEnglish(m.subject))
+      const lifeOrientation = sortedByMark.find((m) => isLO(m.subject))
+      const chosen: Mark[] = []
+      if (english) chosen.push(english)
+      else res.notes.push('Wits requires English HL or FAL. Add the English mark for a complete APS calculation.')
+      if (lifeOrientation) chosen.push(lifeOrientation)
+      else res.notes.push('Life Orientation is one of Wits’s seven APS subjects. Add its mark for a complete calculation.')
+      const targetCount = 7 - (english ? 0 : 1) - (lifeOrientation ? 0 : 1)
+      addRequiredGroups(chosen, targetCount)
+      fillFromBest(chosen, sortedByMark, targetCount)
+      record(chosen, (m) => {
+        const kind = isEnglish(m.subject) || isMaths(m.subject)
+          ? 'core'
+          : isLO(m.subject)
+            ? 'lo'
+            : 'other'
+        return witsScale(m.mark, kind)
+      })
+      res.notes.push('Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics use the weighted column; Mathematical Literacy uses the other-subject column.')
+      res.notes.push(
+        requiredSubjectGroups.length > 0
+          ? 'Recorded programme subject requirements are included in this course-specific seven-subject estimate. Check the current faculty entry rules for any further compulsory subjects.'
+          : 'This is a general seven-subject estimate. Faculty-specific required subjects can change which seven marks must be counted.',
+      )
       return res
     }
 
     case 'uwc': {
-      let total = 0
-      for (const m of sortedByMark) {
-        const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
-        const pts = uwcScale(m.mark, kind)
-        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
-        total += pts
+      // UWC specifies a fixed seven-subject structure, not the seven highest marks:
+      // English + another language + Maths/Maths Lit + LO + the best three other subjects.
+      const english = sortedByMark.find((m) => isEnglish(m.subject))
+      const otherLanguage = sortedByMark.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
+      const maths = sortedByMark.find((m) => MATHS_ANY.includes(m.subject))
+      const lifeOrientation = sortedByMark.find((m) => isLO(m.subject))
+      const chosen: Mark[] = []
+      for (const required of [english, otherLanguage, maths, lifeOrientation]) {
+        if (required && !chosen.includes(required)) chosen.push(required)
       }
-      res.total = total
-      res.notes.push('English and Mathematics are weighted up to 15 points each at UWC.')
+      if (!english) res.notes.push('UWC requires an English mark in the fixed APS subject set.')
+      if (!otherLanguage) res.notes.push('UWC requires an additional-language mark in the fixed APS subject set.')
+      if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy for UWC’s fixed APS subject set.')
+      if (!lifeOrientation) res.notes.push('Add Life Orientation for UWC’s fixed APS subject set.')
+      fillFromBest(chosen, sortedByMark.filter((m) => !chosen.includes(m)), chosen.length + 3)
+      record(chosen, (m) => {
+        const kind = isEnglish(m.subject) || isMaths(m.subject)
+          ? 'core'
+          : isLO(m.subject)
+            ? 'lo'
+            : 'other'
+        return uwcScale(m.mark, kind)
+      })
+      res.notes.push('UWC uses seven specified subject slots: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and the best three other subjects. Mathematical Literacy is scored in the other-subject column.')
+      return res
+    }
+
+    case 'ukzn': {
+      // UKZN uses English + Mathematics/Maths Literacy + four other subjects;
+      // LO and Maths Paper 3 are excluded. The 2027 prospectus awards 8 points at 90%+.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && m.subject !== 'maths-paper-3')
+      const english = pool.find((m) => isEnglish(m.subject))
+      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
+      const chosen: Mark[] = []
+      if (english) chosen.push(english)
+      else res.notes.push('UKZN requires English HL or FAL in its six-subject APS.')
+      if (maths) chosen.push(maths)
+      else res.notes.push('UKZN requires Mathematics or Mathematical Literacy in its six-subject APS.')
+      const targetCount = 6 - (english ? 0 : 1) - (maths ? 0 : 1)
+      addRequiredGroups(chosen, targetCount)
+      fillFromBest(chosen, pool, targetCount)
+      record(chosen, (m) => band8(m.mark))
+      res.notes.push('UKZN’s 2027 prospectus uses English, Mathematics or Mathematical Literacy, and the best four other subjects; Life Orientation is excluded. A 90–100% mark earns 8 points.')
+      return res
+    }
+
+    case 'unisa': {
+      // UNISA's 2027 general method uses six recognised 20-credit NSC subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const chosen = pool.slice(0, 6)
+      record(chosen, (m) => band7(m.mark))
+      if (chosen.length < 6) {
+        res.notes.push(`Enter six recognised 20-credit NSC subjects for a complete UNISA APS. ${chosen.length} of 6 are currently available.`)
+      }
+      res.notes.push('UNISA uses the NSC 1–7 achievement scale for six recognised 20-credit subjects. Life Orientation is excluded; qualification prerequisites are checked separately.')
+      return res
+    }
+
+    case 'standard7': {
+      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const chosen: Mark[] = []
+      const english = pool.find((m) => isEnglish(m.subject))
+      const mathsAny = pool.find((m) => MATHS_ANY.includes(m.subject))
+      for (const must of [english, mathsAny]) {
+        if (must && !chosen.includes(must)) chosen.push(must)
+      }
+      fillFromBest(chosen, pool, 6)
+      record(chosen, (m) => band7(m.mark))
+      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) — add it.`)
+      if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy — add it.`)
+      res.notes.push('Subject-level prerequisites remain separate from the general APS calculation.')
+      return res
+    }
+
+    case 'standard8': {
+      // Retained for future verified institutions; do not map NWU here because
+      // its three compulsory subjects are qualification-specific.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const chosen = pool.slice(0, 6)
+      record(chosen, (m) => band8(m.mark))
+      res.notes.push('This generic eight-point estimate must not be used for an institution whose compulsory subject set differs by qualification.')
       return res
     }
 
     case 'maties': {
-      // Best language + 5 best other 20-credit subjects, excluding LO. Result = average %.
-      const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.filter((m) => LANGUAGES.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      if (language) chosen.push(language)
-      for (const m of noLO) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
-      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
-      const sum = chosen.reduce((s, c) => s + c.mark, 0)
-      res.total = chosen.length ? Math.round((sum / chosen.length) * 10) / 10 : 0
-      if (!language) res.notes.push('Stellenbosch requires your best language mark (English or Afrikaans HL).')
-      res.notes.push('Stellenbosch uses your average percentage — there are no band boundaries, so steady improvement everywhere pays.')
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at Stellenbosch' : 'Outside the best 6' })
-      }
-      return res
-    }
-
-    case 'standard7':
-    case 'standard8': {
-      const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      for (const must of [english, mathsAny]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
-      }
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
-      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
-      res.total = res.counted.reduce((s, c) => s + c.points, 0)
-      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in your APS — add it.`)
-      if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in your APS — add it.`)
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation does not count here' : 'Outside the best 6' })
-      }
-      if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
+      res.notes.push('Stellenbosch selection scores are programme/faculty-specific. A single general six-subject average is not a verified universal APS; no score is shown until each qualification formula is modelled.')
       return res
     }
   }
