@@ -28,6 +28,10 @@ jobs:
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node .github/scripts/summarise-npm-audit.mjs /tmp/npm-audit.json
+      - name: Audit production dependencies separately
+        run: |
+          npm audit --omit=dev --json > /tmp/npm-production-audit.json || true
+          node .github/scripts/summarise-npm-audit.mjs /tmp/npm-production-audit.json
       - name: Type-check and build
         run: npm run build
       - name: Lint changed application files
