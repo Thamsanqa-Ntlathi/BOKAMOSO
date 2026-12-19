@@ -64,6 +64,18 @@ The 17th-edition 2027 Faculty of Applied & Computer Sciences prospectus (printed
 
 The code and regression test now preserve this distinction. VUT remains pending because the full subject-selection and bonus-stacking formula is not verified across faculties; this correction does not enable a VUT APS calculation or eligibility decision. Source: [2027 VUT Faculty of Applied & Computer Sciences Prospectus](https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf), printed page 39.
 
+
+## FACS subject-group requirements cross-check — 19 December 2026
+
+A route-by-route pass through the 2027 FACS prospectus found two source-published aggregate subject groups that should be retained separately from compulsory subject-level checks:
+
+- **Diploma in Environmental Science** (printed page 43): English Level 4, Mathematics Level 4, Physical Science Level 4, and any other three subjects totalling nine points; programme total 21 excluding LO. The data now stores the three-subject aggregate as reference metadata instead of silently omitting it.
+- **Bachelor of Health Sciences in Medical Laboratory Sciences** (printed page 24): English, Mathematics and Physical Sciences Level 4; Life Sciences Level 5; any other two subjects totalling 10 points; total 27 excluding LO. The separate Life Orientation row says “Max 3”, but the total expressly excludes LO, so the possible purpose of that row remains a confirmation item, not an added score.
+
+The Agricultural Management page (printed page 29) also lists Business Studies, Economics, Computer Studies and Geography at Level 3 as **recommended** subjects. These are not compulsory entry requirements and are stored as a plain-language note, not eligibility checks. All 2027 VUT routes remain review-only until the institution-wide subject-selection and bonus-aggregation method is confirmed.
+
+Source: [2027 VUT Faculty of Applied & Computer Sciences Prospectus](https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf), printed pages 24, 29 and 43.
+
 ## Programme coverage
 
 | Faculty | Routes |
