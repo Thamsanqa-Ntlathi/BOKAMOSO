@@ -12,7 +12,7 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
-/** Extended 8-point band used by UKZN & NWU (A+ for 90%+) */
+/** Extended 8-point band used by UKZN (90%+ receives 8 points). */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
@@ -216,19 +216,16 @@ export function computeAps(
     }
 
     case 'standard7': {
+      // UP's published general formula is six recognised 20-credit subjects;
+      // Life Orientation is 10 credits and excluded. Programme subject gates are separate.
       const pool = sortedByMark.filter((m) => !isLO(m.subject))
-      const chosen: Mark[] = []
-      const english = pool.find((m) => isEnglish(m.subject))
-      const mathsAny = pool.find((m) => MATHS_ANY.includes(m.subject))
-      for (const must of [english, mathsAny]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
-      }
-      fillFromBest(chosen, pool, 6)
+      const chosen = pool.slice(0, 6)
       record(chosen, (m) => band7(m.mark))
-      res.complete = Boolean(english && mathsAny) && chosen.length === 6
-      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) — add it.`)
-      if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy — add it.`)
-      res.notes.push('Subject-level prerequisites remain separate from the general APS calculation.')
+      res.complete = chosen.length === 6
+      if (chosen.length < 6) {
+        res.notes.push(`Enter six recognised 20-credit NSC subjects for a complete ${uni.short} APS. ${chosen.length} of 6 are currently available.`)
+      }
+      res.notes.push('This is the general six-subject APS. Check the programme page separately for compulsory subjects, minimum levels and selection criteria.')
       return res
     }
 
