@@ -52,7 +52,7 @@ export const UNIVERSITIES: University[] = [
     short: 'UJ',
     city: 'Johannesburg',
     province: 'Gauteng',
-    method: 'pending',
+    method: 'uj',
     methodNote:
       'A 2022 UJ APS calculator documents a six-subject NSC/IEB score excluding Life Orientation. BOKAMOSO is holding the live score until that formula and current 2027 programme rules are rechecked against the latest official UJ material.',
     scaleLabel: 'current-cycle verification pending',
@@ -80,7 +80,7 @@ export const UNIVERSITIES: University[] = [
     short: 'NWU',
     city: 'Potchefstroom, Mahikeng & Vanderbijlpark',
     province: 'North West',
-    method: 'pending',
+    method: 'nwu',
     methodNote:
       'NWU uses three qualification-specific compulsory 20-credit NSC subjects plus the next best three, excluding Life Orientation. The formula is verified, but the compulsory subject trio is not fully mapped for every listed qualification, so BOKAMOSO does not display an estimated score.',
     scaleLabel: 'qualification-specific APS pending',
