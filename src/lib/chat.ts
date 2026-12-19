@@ -25,6 +25,7 @@ function uniMentioned(input: string): University | undefined {
     nwu: 'nwu', 'north-west': 'nwu', 'north west': 'nwu', 'potchefstroom': 'nwu',
     uwc: 'uwc', 'western cape': 'uwc',
     stellenbosch: 'maties', 'maties': 'maties', 'sun ': 'maties',
+    unisa: 'unisa', 'university of south africa': 'unisa',
   }
   for (const [alias, id] of Object.entries(aliases)) {
     if (input.includes(alias)) return UNIVERSITY_MAP[id]
@@ -49,7 +50,9 @@ function matchSummary(ctx: ChatContext, limit = 5): string {
     return `${flag} ${m.course.name} — ${uni.short} (APS ${m.course.minAps} ${uni.scaleLabel})`
   })
   const more = matches.length > limit ? `\n…plus ${matches.length - limit} more in your results below.` : ''
-  return `Here’s where you currently stand:\n${lines.join('\n')}${more}`
+  const pending = ctx.selectedUnis.filter((u) => u.method === 'pending')
+  const pendingNote = pending.length ? `\n\nNot yet scored: ${pending.map((u) => u.short).join(', ')}. BOKAMOSO is withholding these estimates until their current official formulas are fully verified.` : ''
+  return `Here’s where you currently stand:\n${lines.join('\n')}${more}${pendingNote}`
 }
 
 function improveTips(ctx: ChatContext, input: string): string {
@@ -77,11 +80,11 @@ function improveTips(ctx: ChatContext, input: string): string {
     }
   }
   return (
-    'APS strategy depends on the institution:\\n' +
-    '• UP and UNISA: six recognised 20-credit subjects, excluding Life Orientation, on the NSC 1–7 scale.\\n' +
-    '• Wits: best seven including Life Orientation; English and pure Mathematics use a weighted points column, while Maths Literacy uses the other-subject column.\\n' +
-    '• UWC: a fixed seven-subject set, not simply the seven highest marks.\\n' +
-    '• UCT: six subjects including English and programme-required subjects; below 40% contributes zero.\\n' +
+    'APS strategy depends on the institution:\n' +
+    '• UP and UNISA: six recognised 20-credit subjects, excluding Life Orientation, on the NSC 1–7 scale.\n' +
+    '• Wits: best seven including Life Orientation; English and pure Mathematics use a weighted points column, while Maths Literacy uses the other-subject column.\n' +
+    '• UWC: a fixed seven-subject set, not simply the seven highest marks.\n' +
+    '• UCT: six subjects including English and programme-required subjects; below 40% contributes zero.\n' +
     '• UJ, UKZN, NWU and Stellenbosch are held pending where the current or course-specific formula is not yet fully confirmed.'
   )
 }
