@@ -2097,8 +2097,16 @@ try {
   const ufh = UNIVERSITY_MAP.ufh
   assert.equal(ufh.method, 'pending',
     'UFH must stay unscored until its seven 2027 calculator fields and faculty-specific LO treatment are fully defined')
-  assert.ok(ufh.methodNote.includes('seven fields') && ufh.methodNote.includes('Subject 5–7'),
-    'UFH directory note must accurately describe the seven fields shown on its live 2027 calculator')
+  assert.equal(ufh.max, 0,
+    'UFH must not advertise an APS maximum while its 2027 seven-field scoring method is incomplete')
+  assert.ok(ufh.methodNote.includes('seven-point scale') &&
+    ufh.methodNote.includes('First Language 1') &&
+    ufh.methodNote.includes('Second Language 1') &&
+    ufh.methodNote.includes('three further subject dropdowns') &&
+    ufh.methodNote.includes('Select 1') &&
+    ufh.methodNote.includes('development-site copy') &&
+    ufh.methodNote.includes('Subject 5–7'),
+    'UFH directory note must preserve the production calculator fields and differently labelled official development-site copy')
   assert.ok(ufh.methodNote.includes('Management and Commerce') && ufh.methodNote.includes('Level 4'),
     'UFH directory note must scope the explicitly published 2027 LO cap to Management and Commerce')
   assert.ok(
@@ -3027,7 +3035,7 @@ try {
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 10 historical 2026 routes plus three undated current-page leads remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 41 and SMU 20 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: UCT 28 2027 faculty programme routes remain selection-review only; SPU 10 historical 2026 routes plus three undated current-page leads remain review-only; TUT 47 routes; DUT 32 dated 2027 routes use the verified top-six NSC method, Screen Arts and three undated legacy-page references remain separately unscored; UNIZULU cross-faculty 2026 scoring differences remain pending; VUT 46, UFH 43 and SMU 20 pending-method leads remain unscored; UFH 2027 seven-field NSC calculator evidence is covered without enabling an incomplete general APS; UNISA six-subject APS and 9 qualification routes; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
 } finally {
   await server.close()
 }

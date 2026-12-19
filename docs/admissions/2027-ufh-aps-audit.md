@@ -1,14 +1,16 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-**Reviewed:** 18 December 2026  
+**Reviewed:** 19 December 2026  
 **Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
 **Decision:** keep the UFH score calculator disabled and all programme rows review-only.
 
 ## Current official 2027 admissions page
 
-UFH's official admissions page is labelled **2027 Applications** and links the official 2027 Undergraduate Study Guide. Its APS Calculator is described as using the **National Senior Certificate seven-point scale**. The visible calculator has seven labelled inputs: Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7.
+UFH's official production admissions page at `www.ufh.ac.za/admission` is labelled **2027 Applications** and links the official 2027 Undergraduate Study Guide. Its APS Calculator says it uses the **National Senior Certificate seven-point scale**. On the production page, the seven visible input pairs are labelled **First Language 1**, **Second Language 1**, **Mathematics 1**, **LO**, and three further subject dropdowns, each initially labelled **Select 1**. Each input has a separate percentage selector.
 
-The page calls the calculated score an estimate and says final admission depends on programme-specific entry requirements. It identifies the scale as the NSC seven-point scale, but does not provide a separate UFH percentage-to-point table or explain how the three general Subject 5–7 fields should be selected when an applicant has more than seven NSC subjects. The seven fields are labelled categories; they are not described as seven interchangeable free-choice subjects.
+The official development-site copy at `dev.ufh.ac.za/admission/` uses different field labels: Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7. Both official page versions expose seven fields and identify the NSC seven-point scale, but their wording is not identical. Bokamoso records the source-specific labels rather than assuming a one-to-one mapping between “First Language 1” / “Second Language 1” and Home Language / First Additional Language.
+
+Both pages call the result an estimate and say final admission depends on programme entry requirements. The current production page does not provide a complete independent percentage-to-point table or explain how the three variable subject slots should be selected when a learner has more eligible subjects. The slots are not described as a “best three” rule or as arbitrary free-choice fields. No such rule is inferred.
 
 The same page gives the general Bachelor entry baseline:
 - English Home Language or English First Additional Language at Level 4 or above (50–59%).
@@ -17,7 +19,7 @@ The same page gives the general Bachelor entry baseline:
 - Life Orientation at Level 4 or above.
 - General APS stated as 26 or higher, with higher faculty/programme-specific requirements possible.
 
-The listed 2027 undergraduate application closing date was **31 October 2026**, which had passed by this review.
+The production page still carries a banner saying **“2027 Applications Now Open”**, but its published undergraduate closing date is **31 October 2026**, which had passed by the 19 December 2026 review. The banner and displayed closing date are therefore inconsistent; the banner alone is not treated as proof that applications have reopened.
 
 ## Official 2027 Undergraduate Study Guide
 
@@ -42,7 +44,7 @@ These are programme admission thresholds, not enough to implement the general sc
 
 ### Life Orientation
 
-The 2027 guide lists LO Level 4 as an entry requirement in many programme rows. The Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 for APS calculation for all degrees in that faculty. The current admissions calculator also includes a dedicated LO input. This establishes the cap for Management and Commerce; it does not establish that the same cap applies to every other faculty. Bokamoso should not generalise it without confirmation.
+The 2027 guide lists LO Level 4 as an entry requirement in many programme rows. The Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 for APS calculation for all degrees in that faculty. The production calculator has a dedicated LO input, but the guide does not state a general cross-faculty APS cap. This establishes the cap for Management and Commerce only; it does not establish that the same cap applies to every other faculty. Bokamoso should not generalise it without confirmation.
 
 ## 2026 conversion retained as historical evidence only
 
@@ -61,7 +63,7 @@ The official 2026 General Prospectus published a different UFH-specific Universi
 
 That prospectus also says LO is capped at 4 for all undergraduate academic programmes. It is a 2026 source and is retained only as historical evidence. The current 2027 page explicitly describes its calculator as using the NSC seven-point scale; this is the current 2027 statement and the 2026 University APS conversion must not be substituted for it. However, the current sources still do not document how the seven calculator fields should be populated where more than seven subjects are available, or confirm a universal LO cap for faculties other than Management and Commerce. The 2027 Study Guide supplies programme thresholds and subject requirements, not a full institution-wide calculator specification.
 
-The calculator's seven labelled fields are Home Language, First Additional Language, Mathematics, Life Orientation and three further subjects. The page does not explain whether the final three are selected by the applicant, chosen as the best remaining marks, or restricted by another rule. This matters for learners who have more than three subjects remaining after the named fields; Bokamoso cannot silently choose a “best seven” formula.
+The production calculator's seven labels are First Language 1, Second Language 1, Mathematics 1, LO and three “Select 1” dropdowns. The official development-site copy uses Home Language, First Additional Language, Mathematics, LO and Subject 5–7. Neither page explains whether the three variable slots are selected by the applicant, chosen as the best remaining marks, or restricted by faculty/programme rules. This matters for learners who have more than three subjects remaining after the named fields; Bokamoso cannot silently choose a “best seven” formula.
 
 ## Existing programme leads
 
@@ -98,6 +100,7 @@ Before enabling a university-wide APS calculation, UFH must confirm the selectio
 
 ## Official sources
 
-- Live 2027 admissions page and APS calculator: https://dev.ufh.ac.za/admission/
+- Live 2027 production admissions page and APS calculator: https://www.ufh.ac.za/admission
+- Official development-site copy of the admissions page and seven-field APS calculator: https://dev.ufh.ac.za/admission/
 - Official 2027 Undergraduate Study Guide: https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 - Official 2026 General Prospectus (historical conversion table and LO cap): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
