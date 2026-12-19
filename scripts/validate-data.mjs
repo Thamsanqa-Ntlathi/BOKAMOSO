@@ -147,6 +147,7 @@ const courseRows = courseObjects.map((object) => ({
   programmeSourceUrl: resolvedStringValue(getProperty(object, 'programmeSourceUrl', courseSource), courseSource),
   programmeSourceLabel: resolvedStringValue(getProperty(object, 'programmeSourceLabel', courseSource), courseSource),
   supportingSources: getProperty(object, 'supportingSources', courseSource),
+  admissionAlternatives: getProperty(object, 'admissionAlternatives', courseSource),
   admissionReview: resolvedStringValue(getProperty(object, 'admissionReview', courseSource), courseSource),
   requirements: getProperty(object, 'requirements', courseSource),
   nscEndorsement: stringValue(getProperty(object, 'nscEndorsement', courseSource)),
@@ -213,6 +214,18 @@ for (const row of courseRows) {
       assert(Boolean(label && label.trim().length >= 8), `Course ${row.id} has a supporting source without a useful label.`)
       assert(Boolean(url && /^https:\/\//.test(url)), `Course ${row.id} has a supporting source that is missing or not HTTPS.`)
       assert(url !== row.programmeSourceUrl, `Course ${row.id} repeats its primary programme source as a supporting source.`)
+    }
+  }
+  if (row.admissionAlternatives) {
+    const alternatives = resolvedArrayElements(row.admissionAlternatives, courseSource)
+    assert(alternatives.length > 0, `Course ${row.id} has an empty admission-alternatives list.`)
+    for (const alternative of alternatives) {
+      const label = resolvedStringValue(getProperty(alternative, 'label', courseSource), courseSource)
+      const description = resolvedStringValue(getProperty(alternative, 'description', courseSource), courseSource)
+      const sourceUrl = resolvedStringValue(getProperty(alternative, 'sourceUrl', courseSource), courseSource)
+      assert(Boolean(label && label.trim().length >= 8), `Course ${row.id} has an admission alternative without a useful label.`)
+      assert(Boolean(description && description.trim().length >= 40), `Course ${row.id} has an admission alternative without a clear source description.`)
+      assert(Boolean(sourceUrl && /^https:\/\//.test(sourceUrl)), `Course ${row.id} has an admission alternative without an official HTTPS source.`)
     }
   }
   if (row.admissionReview) {

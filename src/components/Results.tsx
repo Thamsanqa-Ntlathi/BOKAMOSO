@@ -146,6 +146,23 @@ function MatchCard({ match }: { match: CourseMatch }) {
               <p className="mt-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>These are transcribed entry requirements, not an eligibility decision. Confirm any alternatives and subject-count rules with the institution.</p>
             </div>
           )}
+          {match.course.admissionAlternatives && match.course.admissionAlternatives.length > 0 && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">Separately published admission routes</p>
+              <ul className="mt-2 space-y-3">
+                {match.course.admissionAlternatives.map((route, index) => (
+                  <li key={`${route.label}-${index}`}>
+                    <p className="font-semibold">{route.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{route.description}</p>
+                    <a href={route.sourceUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex text-xs font-semibold underline decoration-2 underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                      Official route source →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>These routes are listed separately because their source rules differ. Bokamoso does not combine their requirements or calculate a route-specific score; confirm the applicable route with the institution.</p>
+            </div>
+          )}
           {(match.course.admissionReview || match.aps.reviewNotes?.length) && (
             <div
               role="note"

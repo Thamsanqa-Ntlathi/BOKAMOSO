@@ -2201,11 +2201,12 @@ try {
   assert.equal(smuCourses.length, 20,
     'SMU should expose 20 source-linked programme research leads including the distinct, review-only Medicine ECP route')
   assert.ok(smuCourses.every((course) =>
-    course.sourceYear === 2026 &&
+    course.sourceYear === undefined &&
+    course.programmeSourceLabel?.includes('intake year not stated') &&
     Boolean(course.programmeSourceUrl?.startsWith('https://www.smu.ac.za/')) &&
     Boolean(course.admissionReview) &&
     course.minAps > 0,
-  ), 'Every SMU programme lead must carry an official SMU HTTPS source, evidence year, published threshold and explicit review warning')
+  ), 'Every SMU lead must retain its official source and review warning without inventing an intake year')
   const smuTestProfile = profile([
     ['english-fal', 95], ['sepedi-hl', 95], ['maths', 95],
     ['maths-lit', 95], ['physical-sciences', 95], ['life-sciences', 95],
@@ -2222,6 +2223,16 @@ try {
     match.apsShort === 0 &&
     match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
   ), 'No SMU programme lead may produce an APS score, a points deficit or an eligibility decision while its method remains pending')
+  const smuPointBasedCourses = smuCourses.filter((course) => ['School of Health Care Sciences', 'School of Science and Technology'].includes(course.faculty))
+  assert.ok(smuPointBasedCourses.every((course) => course.requirements.length > 0 && course.requirements.every((requirement) => requirement.min === 0 && requirement.publishedThresholdText?.includes('SMU points'))),
+    'SMU Health Care Sciences and Science/Technology subject points must not be converted into unsupported NSC percentages')
+  const smuNursing = COURSES.find((course) => course.id === 'smu-nursing-midwifery')
+  assert.equal(smuNursing?.programmeCode, undefined, 'SMU Nursing abbreviation BNAM must not be promoted to a qualification code')
+  assert.ok(smuNursing?.thresholdDescription?.includes('APS 25') && smuNursing.thresholdDescription.includes('21-point'), 'SMU Nursing must disclose both conflicting NSC constructions')
+  assert.equal(smuNursing?.admissionAlternatives?.length, 2, 'SMU Nursing must display both NSC routes separately')
+  assert.ok(smuNursing?.admissionAlternatives?.[0].description.includes('combined score of at least 16'), 'SMU Nursing must preserve the admissions-page combined-score alternative')
+  assert.ok(smuNursing?.admissionAlternatives?.[1].description.includes('21 NSC points') && smuNursing.admissionAlternatives[1].description.includes('NQF Level 3'), 'SMU Nursing must preserve the 21-point route and Computer Literacy condition')
+  assert.ok(smuNursing?.supportingSources?.some((source) => source.url === 'https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/'), 'SMU Nursing must link the separate official programme-page evidence')
   const smuMedicine = COURSES.find((course) => course.id === 'smu-mbchb')
   assert.equal(smuMedicine?.minAps, 38,
     'SMU MBChB must preserve the published minimum total of 38')

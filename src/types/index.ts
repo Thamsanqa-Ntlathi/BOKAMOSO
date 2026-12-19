@@ -58,6 +58,15 @@ export interface SubjectRequirement {
   excludeApsCategories?: Array<'category1' | 'category2' | 'category3'>
 }
 
+export interface AdmissionAlternative {
+  /** Short label that distinguishes this independently published entry route. */
+  label: string
+  /** Source-faithful summary of the route; never treated as an automatic scoring formula. */
+  description: string
+  /** Official page that publishes this route. */
+  sourceUrl: string
+}
+
 export interface Course {
   id: string
   uni: string
@@ -90,6 +99,8 @@ export interface Course {
   programmeSourceLabel?: string
   /** Additional official pages that corroborate, supplement or qualify the primary programme source. */
   supportingSources?: { label: string; url: string }[]
+  /** Distinct official entry routes shown separately; the matcher never combines or scores them. */
+  admissionAlternatives?: AdmissionAlternative[]
   /** Non-computational admission ambiguity that must be confirmed with the institution. */
   admissionReview?: string
   requirements: SubjectRequirement[]

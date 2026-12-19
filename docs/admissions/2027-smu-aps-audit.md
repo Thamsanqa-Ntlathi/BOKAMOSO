@@ -1,6 +1,6 @@
 # Sefako Makgatho Health Sciences University (SMU) — 2027 APS verification audit
 
-**Review date:** 18 December 2026  
+**Review date:** 19 December 2026  
 **Institution:** Sefako Makgatho Health Sciences University  
 **Calculator status:** Pending — do not calculate a university-wide SMU score.
 
@@ -48,11 +48,11 @@ Sources:
 
 The current official Health Care Sciences admissions page uses programme-specific subject-point tables. Examples include:
 - **Dietetics:** Mathematics 4, Physical Sciences 4, English 4, Life Sciences 4, LO 3 and two additional subjects at 3 each; total 25.
-- **Nursing and Midwifery:** APS at least 25 **or** a combined score of 16 on the first four listed subjects (Life Sciences, Mathematics, Physical Sciences and English); the page also lists two additional subjects at 3 each and LO at 3.
+- **Nursing and Midwifery:** the live admissions page requires bachelor-degree NSC endorsement and states APS at least 25 **or** a combined score of 16 on the first four listed subjects (Life Sciences, Mathematics, Physical Sciences and English); the same table lists two additional subjects at 3 each and LO at 3. The separate Health Care Sciences programme page states a different 21-point NSC construction plus Computer Literacy at NQF Level 3. Neither page states an intake year.
 - **Occupational Therapy:** a 25-point subject construction with English, Mathematics, Physical Sciences and Life Sciences at 4 each, LO at 3 and two additional subjects at 3 each.
 - **Physiotherapy:** a different total of 28, with Life Sciences, Mathematics, Physical Sciences and English at 4 each, LO at 4 and two additional subjects at 4 each.
 
-The live Health Care Sciences page does not publish a complete general NSC percentage-to-point conversion table alongside these programme constructions. Nursing and Midwifery is especially important: its admissions page gives APS 25 or a combined score of 16 on the first four subjects, while the separate programme page describes an alternative 21-point construction plus Computer Literacy at NQF Level 3.
+The live Health Care Sciences admissions page does not publish a complete general NSC percentage-to-point conversion table alongside these programme constructions. Nursing and Midwifery has two unreconciled NSC descriptions: the admissions page states APS 25 or a combined score of 16 on the first four subjects, while the separate programme page states 21 points from any two of Life Sciences/Biology, Mathematics and Physical Sciences (8), English at NQF Level 4 (4), and three additional subjects at 3 each (9), plus Computer Literacy at NQF Level 3. The programme page also describes a separate pre-NSC matriculation-certificate route. These are recorded as distinct source options, not merged into one requirement set.
 
 **Decision:** preserve the differences and mark the route for reconciliation. Do not infer a general SMU band conversion from individual programme tables or choose one Nursing route by assumption.
 
@@ -62,9 +62,11 @@ Sources:
 
 ### Science and Technology
 
-The official page gives:
-- normal BSc: APS 25; English 4, Mathematics 5, Life Science 4, Physical Science 4 and two other NSC subjects at 4 each;
+The live official page gives:
+- normal BSc: APS 25; English 4, Mathematics 5, Life Science 4, Physical Science 4 and two other NSC subjects at 4 each; stream selection then requires the relevant major subject at 5;
 - BSc Extended Curriculum Programme: APS 24; English, Mathematics, Life Science and Physical Science at 4 each plus two other NSC subjects at 4 each; four-year curriculum.
+
+These are NSC subject-point requirements. The current page does not publish an NSC percentage-to-points conversion alongside them. The Senior Certificate Higher/Standard Grade table on the page is a separate pre-2008 route and is not an NSC conversion. Bokamoso now displays these requirements as published SMU point text rather than inferred percentages.
 
 These are school-specific constructions and cannot be assumed to govern Medicine, Dentistry, Pharmacy or Health Care Sciences.
 
@@ -74,7 +76,7 @@ Source: https://www.smu.ac.za/schools/science-and-technology/science-and-technol
 
 - The official Undergraduate Students page links the **2026/2027 Undergraduate Prospectus** and lists 2026 calendars for Medicine, Dentistry, Pharmacy and Science and Technology; the Health Care Sciences calendar linked there is 2025.
 - The official online application page states that 2027 undergraduate applications opened 1 April 2026 and closed 31 July 2026.
-- The live admissions pages reviewed on 16 December 2026 do not consistently label their requirements as 2027. Their content is current on the live university site but does not by itself establish the governing 2027 intake edition. SMU states that school rules are subject to amendment.
+- The live admissions and programme pages rechecked on 19 December 2026 do not identify an intake year. The university links a 2026/2027 prospectus, but that establishes publication context only; it does not date each undated school page or prove that its live requirements govern 2027. SMU states that school rules are subject to amendment.
 
 Sources:
 - https://www.smu.ac.za/students/apply/undergraduate-students/
@@ -107,15 +109,32 @@ The same Medicine admissions page keeps two other measures distinct:
 
 The School of Medicine programme list also names **Higher Certificate in Emergency Medical Care (CEMC01)** and **Diploma in Emergency Medical Care (DEMC01)**. The current admissions page describes separate NC(V), Senior Certificate and NSC subject-rating routes for these qualifications rather than a common APS table. They are not yet included in the 20-record programme tranche; they should be transcribed as separate qualification-system routes, not converted into an invented APS.
 
+## Nursing and Midwifery route reconciliation — 19 December 2026
+
+The current official [Health Care Sciences admissions page](https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/) and separate [Health Care Sciences programme page](https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/) publish different NSC entry constructions for Bachelor Nursing and Midwifery:
+
+| Source | Published NSC construction | Additional condition |
+|---|---|---|
+| Admissions requirements page | Bachelor endorsement; APS at least 25 **or** a combined score of at least 16 across Life Sciences, Mathematics, Physical Sciences and English. The same table lists those four subjects at 4 points each, two additional subjects at 3 each and Life Orientation at 3. | Selection is competitive; the page does not publish a complete NSC percentage-to-points conversion or identify an intake year. |
+| Programme page | 21 points: any two of Life Sciences/Biology, Mathematics and Physical Sciences = 8; English as language of learning at NQF Level 4 = 4; three additional subjects at 3 each = 9. | Computer Literacy at NQF Level 3. The page also lists a separate pre-NSC matriculation-certificate route. |
+
+The 25-point / first-four alternative and the 21-point construction must not be combined: the pages do not explain whether one supersedes the other or whether they apply to different applicant groups. Bokamoso now presents them as two separately sourced review-only options on the Nursing programme card; neither is calculated or used to make an eligibility decision.
+
+The programme page uses “BNAM” in its heading, but does not explicitly label it as a qualification code. The programmeCode field is therefore left unset rather than treating the abbreviation as a verified code. Both source pages are live and undated; the 2026/2027 prospectus link on the university's undergraduate page is not treated as proof that these rules are for 2027.
+
+## SMU subject-point display correction — 19 December 2026
+
+The live Health Care Sciences and Science and Technology pages publish NSC subject-point requirements but do not publish the percentage conversion needed to turn those points into NSC mark thresholds. The Senior Certificate HG/SG table on the Science and Technology page is explicitly a separate pre-2008 route. Bokamoso now preserves the published 3-, 4- and 5-point subject requirements as source text (publishedThresholdText) and does not invent 40%, 50% or 60% equivalents for those schools.
+
 ## Data and learner-safety decision
 
-The application currently contains 20 source-linked SMU programme leads across the five schools, including the separate BMCA01 MBChB-ECP route. These are discovery records, not eligibility determinations. Keep all marked **not assessed** while the institutional method remains pending. Leave absent or conflicting qualification codes blank. Do not infer campus or intake availability from a prospectus or programme list.
+The application contains 20 source-linked SMU programme leads across the five schools, including the separate BMCA01 MBChB-ECP route. The live school pages do not identify an intake year, so these records have no sourceYear and are labelled as current official pages with intake year not stated. The Health Care Sciences and Science and Technology NSC subject-point tables are stored as point text, not percentage thresholds. The Nursing record keeps its two conflicting NSC routes in a separate, source-linked admissionAlternatives list; its BNAM abbreviation is not stored as a qualification code. These are discovery records, not eligibility determinations. Keep all marked **not assessed** while the institutional method remains pending. Leave absent or conflicting qualification codes blank. Do not infer campus or intake availability from a prospectus or programme list.
 
 ## Clarifications needed from SMU
 
 1. Are the Medicine/Dentistry 1–7 conversion and Pharmacy 1–8 partial conversion intentionally school-specific, or is there an approved common 2027 NSC scoring scale?
 2. What are Pharmacy's points for marks below 50%, and which BPharm qualification code is authoritative (BPRA01 or BPHA01)?
-3. For Nursing and Midwifery, which route is current: APS 25 / combined first-four score 16, or the separate 21-point route with Computer Literacy?
+3. For Nursing and Midwifery, which NSC construction governs the relevant intake: the admissions page's APS 25 / first-four combined score 16, or the programme page's 21-point route plus Computer Literacy NQF Level 3? Do these apply to different applicant groups?
 4. Are the Health Care Sciences subject-point constructions complete and current for 2027, including the different Dietetics, Occupational Therapy and Physiotherapy totals?
 5. Which versions of each school admission rule are approved for the 2027 intake, and how should pre-selection scores be distinguished from APS minima?
 
