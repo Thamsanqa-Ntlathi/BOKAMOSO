@@ -35,7 +35,7 @@ const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 
 function baseResult(uni: University): ApsResult {
-  return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
+  return { uni, complete: false, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
 }
 
 /**
@@ -62,16 +62,22 @@ export function computeAps(
 
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
   const bestInGroup = (group: string[]) => sortedByMark.find((m) => group.includes(m.subject))
-  const addRequiredGroups = (chosen: Mark[], limit: number) => {
+  const addRequiredGroups = (chosen: Mark[], limit: number): boolean => {
+    let complete = true
     for (const group of requiredSubjectGroups) {
       const required = bestInGroup(group)
       if (!required) {
+        complete = false
         res.notes.push(`Required subject not entered: ${group.map(subjectLabel).join(' or ')}.`)
       } else if (!chosen.includes(required)) {
         if (chosen.length < limit) chosen.push(required)
-        else res.notes.push(`${subjectLabel(required.subject)} is required for this programme but the APS subject limit is already full. Check the institution's programme rules.`)
+        else {
+          complete = false
+          res.notes.push(`${subjectLabel(required.subject)} is required for this programme but the APS subject limit is already full. Check the institution's programme rules.`)
+        }
       }
     }
+    return complete
   }
   const fillFromBest = (chosen: Mark[], pool: Mark[], limit: number) => {
     for (const mark of pool) {
@@ -102,9 +108,10 @@ export function computeAps(
       const chosen: Mark[] = []
       if (english) chosen.push(english)
       else res.notes.push('UCT requires English in the APS subject set. Add English HL or FAL for a complete calculation.')
-      addRequiredGroups(chosen, 6)
+      const requiredComplete = addRequiredGroups(chosen, 6)
       fillFromBest(chosen, pool, 6)
       record(chosen, (m) => (m.mark >= 40 ? m.mark : 0))
+      res.complete = Boolean(english) && requiredComplete && chosen.length === 6
       if (chosen.some((m) => m.mark < 40)) {
         res.notes.push('At UCT, a subject below 40% contributes 0 to the APS.')
       }
@@ -127,7 +134,7 @@ export function computeAps(
       if (lifeOrientation) chosen.push(lifeOrientation)
       else res.notes.push('Life Orientation is one of Wits’s seven APS subjects. Add its mark for a complete calculation.')
       const targetCount = 7 - (english ? 0 : 1) - (lifeOrientation ? 0 : 1)
-      addRequiredGroups(chosen, targetCount)
+      const requiredComplete = addRequiredGroups(chosen, targetCount)
       fillFromBest(chosen, sortedByMark, targetCount)
       record(chosen, (m) => {
         const kind = isEnglish(m.subject) || isMaths(m.subject)
@@ -137,6 +144,7 @@ export function computeAps(
             : 'other'
         return witsScale(m.mark, kind)
       })
+      res.complete = Boolean(english && lifeOrientation) && requiredComplete && chosen.length === 7
       res.notes.push('Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics use the weighted column; Mathematical Literacy uses the other-subject column.')
       res.notes.push(
         requiredSubjectGroups.length > 0
@@ -186,9 +194,10 @@ export function computeAps(
       if (maths) chosen.push(maths)
       else res.notes.push('UKZN requires Mathematics or Mathematical Literacy in its six-subject APS.')
       const targetCount = 6 - (english ? 0 : 1) - (maths ? 0 : 1)
-      addRequiredGroups(chosen, targetCount)
+      const requiredComplete = addRequiredGroups(chosen, targetCount)
       fillFromBest(chosen, pool, targetCount)
       record(chosen, (m) => band8(m.mark))
+      res.complete = Boolean(english && maths) && requiredComplete && chosen.length === 6
       res.notes.push('UKZN’s 2027 prospectus uses English, Mathematics or Mathematical Literacy, and the best four other subjects; Life Orientation is excluded. A 90–100% mark earns 8 points.')
       return res
     }
@@ -198,6 +207,7 @@ export function computeAps(
       const pool = sortedByMark.filter((m) => !isLO(m.subject))
       const chosen = pool.slice(0, 6)
       record(chosen, (m) => band7(m.mark))
+      res.complete = chosen.length === 6
       if (chosen.length < 6) {
         res.notes.push(`Enter six recognised 20-credit NSC subjects for a complete UNISA APS. ${chosen.length} of 6 are currently available.`)
       }
@@ -215,6 +225,7 @@ export function computeAps(
       }
       fillFromBest(chosen, pool, 6)
       record(chosen, (m) => band7(m.mark))
+      res.complete = Boolean(english && mathsAny) && chosen.length === 6
       if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) — add it.`)
       if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy — add it.`)
       res.notes.push('Subject-level prerequisites remain separate from the general APS calculation.')
@@ -227,6 +238,7 @@ export function computeAps(
       const pool = sortedByMark.filter((m) => !isLO(m.subject))
       const chosen = pool.slice(0, 6)
       record(chosen, (m) => band8(m.mark))
+      res.complete = chosen.length === 6
       res.notes.push('This generic eight-point estimate must not be used for an institution whose compulsory subject set differs by qualification.')
       return res
     }
