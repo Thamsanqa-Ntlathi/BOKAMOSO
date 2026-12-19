@@ -26,6 +26,10 @@ export function evaluateCourse(
     gaps.push(`${uni.short} APS ${result.total} vs ${course.minAps} needed (${apsShort} points short)`)
   }
 
+  if (course.additionalChecks?.length) {
+    gaps.push(...course.additionalChecks.map((check) => `Further selection check: ${check}`))
+  }
+
   // Subject requirements
   let missedSubjects = 0
   for (const req of course.requirements) {
@@ -42,7 +46,9 @@ export function evaluateCourse(
 
   let status: MatchStatus
   if (result.complete && apsShort === 0 && missedSubjects === 0) {
-    status = 'qualify'
+    // A learner may meet the known academic minimums while still needing
+    // NBTs, a portfolio, an interview or another externally assessed criterion.
+    status = course.additionalChecks?.length ? 'review' : 'qualify'
   } else if (result.complete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1))) {
     // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
     status = 'close'
@@ -55,7 +61,7 @@ export function evaluateCourse(
 
 /** All matches for one university, best first: qualify → close → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, review: 2, miss: 3 }
   return coursesFor(uni.id)
     .map((c) => evaluateCourse(c, uni, profile))
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
@@ -65,7 +71,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
-  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, miss: 2 }
+  const order: Record<MatchStatus, number> = { qualify: 0, close: 1, review: 2, miss: 3 }
   return out
     .filter((m) => m.status !== 'miss')
     .sort((a, b) => order[a.status] - order[b.status] || a.course.minAps - b.course.minAps)
