@@ -128,18 +128,27 @@ Official live-page links:
 - Human Sciences prospectus landing page: https://vut.ac.za/prospectus-faculty-of-human-sciences/
 - Current 2027 application status: https://vut.ac.za/how-to-apply/
 
-## Historical Human Sciences cross-check — 19 December 2026
+## Historical Human Sciences source and BEd consistency check — 19 December 2026
 
-A further official VUT source search located the **16th-edition 2026 Faculty of Human Sciences Prospectus**, hosted on VUT's own website. This is an additional historical source; it does not replace the 2027 Undergraduate Minimum Admission Requirements brochure or establish a 2027 Human Sciences APS rule.
+A further check of the official VUT Faculty of Human Sciences page found that its current Prospectus link downloads:
 
-The 2026 prospectus repeats a complete NSC point conversion table and states that Life Orientation is excluded from points and bonus points. For the **BEd Senior Phase and FET Teaching** route specifically, it says that **six prescribed school subjects** are used in the APS calculation, excluding LO. It gives historical 2026 totals of **23 points with Mathematics** or **26 with Mathematical Literacy**.
+`https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf`
 
-The current 2027 general minimum-requirements brochure gives the BEd route **22 points with Mathematics/Technical Mathematics or 24 with Mathematical Literacy**, with the 2027 subject conditions and Bachelor endorsement. The older 2026 programme totals are therefore not copied into the 2027 route. The 2026 six-prescribed-subject statement is retained as historical context only; it is not treated as an official 2027 confirmation. It also applies to this BEd route in the 2026 prospectus, not automatically to all Human Sciences programmes.
+The file name contains **2025**, but the document's own edition history lists the **16th Edition as 2026** (printed front matter, PDF page 1). Bokamoso links to the file currently exposed by the faculty page and records the filename/edition mismatch rather than silently renaming the source.
 
-This improves the source trail but does not close the VUT release gate. The 2026 Human Sciences material is not a current 2027 faculty prospectus, and it does not establish one subject-selection and bonus-aggregation rule across VUT faculties. VUT remains pending and all 46 routes remain review-only.
+The source has two relevant pieces of evidence for the BEd Senior Phase and FET Teaching route, and they do not agree:
 
-Official historical source:
-- [VUT Faculty of Human Sciences Prospectus, 16th Edition (2026)](https://vut.ac.za/wp-content/uploads/2026/01/Faculty-of-Human-Sciences-Prospectus-info-2026.pdf) — Table 1, printed page 7; BEd Senior Phase and FET Teaching, printed page 9.
+- In the BEd admission-requirements paragraph, the prospectus states a total APS of **23 with Mathematics or 26 with Mathematical Literacy**, followed by the statement that **six prescribed school subjects** are used in the APS calculation, excluding Life Orientation.
+- In the detailed BEd qualification table immediately below, the same prospectus instead states **22 with Mathematics or Technical Mathematics, or 24 with Mathematical Literacy**, excluding LO. The detailed table also lists the required Language of Teaching and Learning, Mathematics/Technical Mathematics/Mathematical Literacy, and Physical/Technical Sciences levels.
+
+This is an internal inconsistency in the 2026 source, not two separate confirmed routes. The six-subject sentence appears in the BEd admission section, but it is historical 2026 wording only. It does not prove that VUT carries that subject-counting rule into the 2027 intake.
+
+For 2027, the general *Undergraduate Minimum Admission Requirements* brochure lists the BEd route at **22 points with Mathematics/Technical Mathematics or 24 with Mathematical Literacy**, alongside the 2027 subject thresholds and Bachelor endorsement. Bokamoso therefore retains the 2027 **22 / 24** values and requirements; it does not import the 2026 23 / 26 paragraph. The historic 2026 table's 22 / 24 values happen to match the 2027 brochure, but that does not eliminate the source's internal discrepancy or independently verify 2027 subject selection.
+
+The 2026 prospectus's general NSC score-conversion table is printed on page 6 and says Life Orientation is excluded from point and bonus calculations. The BEd discussion is printed on page 8. These facts help describe the historical source, but they do not close the institution-wide VUT method gap: the current 2027 source set still does not establish a single cross-faculty counted-subject and bonus-aggregation rule. VUT remains pending and all 46 programme records remain review-only.
+
+Official current faculty-page link:
+- [VUT Faculty of Human Sciences prospectus download (filename says 2025; internal edition history says 2026)](https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf) — edition history, front matter; Table 1, printed page 6; BEd admission and qualification table, printed page 8.
 
 ## Data limitations
 
