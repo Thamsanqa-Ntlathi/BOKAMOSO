@@ -62,6 +62,8 @@ export interface CountedSubject {
 
 export interface ApsResult {
   uni: University
+  /** False when compulsory subject slots or the full APS subject count are missing. */
+  complete: boolean
   total: number
   max: number
   counted: CountedSubject[]
