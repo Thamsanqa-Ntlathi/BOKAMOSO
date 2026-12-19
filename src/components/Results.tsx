@@ -50,8 +50,9 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'You meet the listed minimums', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  review: { label: 'Further checks required', bg: 'rgba(71,160,160,0.14)', fg: 'var(--ok-teal-deep)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -77,7 +78,8 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · APS estimate {match.aps.total} / {uni.max} · needs {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · APS estimate {match.aps.complete ? match.aps.total : 'incomplete'} / {uni.max}
+            {match.course.minAps > 0 ? ` · published minimum ${match.course.minAps} ${uni.scaleLabel}` : ''}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -237,6 +239,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const review = matches.filter((m) => m.status === 'review')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -279,6 +282,19 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {review.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-teal-deep)' }}>
+                    Further selection checks — more than marks may be assessed
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {review.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>
