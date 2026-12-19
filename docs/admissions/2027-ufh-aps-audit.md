@@ -16,6 +16,8 @@ The same page gives the general Bachelor entry baseline:
 - English Home Language or English First Additional Language at Level 4 or above (50–59%).
 - Four subjects at Level 4 or above.
 - One subject at Level 2 or above.
+
+The webpage lists English Level 4 separately from the four Level 4 subjects but does not say whether English may count as one of those four or must be additional. Bokamoso preserves the wording as published and does not resolve that overlap.
 - Life Orientation at Level 4 or above.
 - General APS stated as 26 or higher, with higher faculty/programme-specific requirements possible.
 
