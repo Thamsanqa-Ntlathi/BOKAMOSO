@@ -2488,7 +2488,10 @@ try {
     vut.methodNote.includes('six-subject cap is explicit only for IT and Extended IT') &&
     vut.methodNote.includes('seven-best-subject rule') &&
     vut.methodNote.includes("'Max 3'") &&
-    vut.methodNote.includes('route-level Human Sciences and Engineering & Technology thresholds'),
+    vut.methodNote.includes('route-level Human Sciences and Engineering & Technology thresholds') &&
+    vut.methodNote.includes('separate official 2026 Human Sciences prospectus') &&
+    vut.methodNote.includes('historical totals of 23/26') &&
+    vut.methodNote.includes('2027 general brochure now gives 22/24'),
     'VUT institution card must state the FMS NSC subject-list gap, separate N3/N4 method, FACS IT-only six-subject cap and Medical Laboratory LO caveat')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
@@ -2544,6 +2547,18 @@ try {
   'VUT mainstream Mechanical Engineering must preserve its 24-point minimum and compulsory subject thresholds')
   assert.ok(vutMechanicalExtended?.pathway && vutMechanicalExtended.minAps === 22,
     'VUT four-year extended Mechanical Engineering must remain a separate 22-point pathway')
+  const vutBed = COURSES.find((course) => course.id === 'vut-bed-senior-phase-fet')
+  assert.ok(vutBed?.sourceYear === 2027 &&
+    vutBed.minApsBySubject?.maths === 22 &&
+    vutBed.minApsBySubject?.['maths-lit'] === 24 &&
+    vutBed.supportingSources?.some((source) =>
+      source.url === 'https://vut.ac.za/wp-content/uploads/2026/01/Faculty-of-Human-Sciences-Prospectus-info-2026.pdf#page=9' &&
+      source.label.includes('historical') &&
+      source.label.includes('subject-count cross-check')) &&
+    vutBed.note.includes('six prescribed school subjects') &&
+    vutBed.note.includes('historical context') &&
+    vutBed.note.includes('not assume that the 2026 counting rule carries forward to 2027'),
+  'VUT BEd must retain the 2027 22/24 thresholds while clearly isolating the 2026 six-subject rule and 23/26 totals as historical-only evidence')
   const vutFis = COURSES.find((course) => course.id === "vut-dip-financial-information-systems")
   const vutFisMaths = vutFis?.requirements.find((requirement) => requirement.minimumBySubject)
   assert.equal(vutFisMaths?.minimumBySubject?.maths, 40,
