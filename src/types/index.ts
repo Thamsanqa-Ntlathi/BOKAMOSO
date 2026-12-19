@@ -35,8 +35,10 @@ export interface University {
 export interface SubjectRequirement {
   /** Matches one or more canonical subject keys */
   anyOf: string[]
-  /** Minimum percentage required */
+  /** Minimum percentage required when all alternatives share one threshold */
   min: number
+  /** Optional per-subject thresholds when alternatives have different minimums. */
+  minBySubject?: Record<string, number>
   label: string
 }
 
