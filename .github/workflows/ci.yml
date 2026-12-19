@@ -30,6 +30,7 @@ jobs:
         run: >-
           npx eslint
           src/components/Results.tsx
+          src/components/Wizard.tsx
           src/data/subjects.ts
           src/data/universities.ts
           src/lib/aps.ts
