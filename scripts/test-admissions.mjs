@@ -2641,6 +2641,11 @@ try {
   }
   const vutAnalytical = COURSES.find((course) => course.id === 'vut-dip-analytical-chemistry')
   const vutAnalyticalOtherSubjects = vutAnalytical?.requirements.find((requirement) => requirement.label === 'Any other three subjects')
+  const vutAnalyticalPhysicalScience = vutAnalytical?.requirements.find((requirement) =>
+    requirement.anyOf.includes('physical-sciences'),
+  )
+  assert.equal(vutAnalyticalPhysicalScience?.min, 50,
+    'VUT Analytical Chemistry requires Physical Sciences Level 4 (50%), not the separate Level 5 bonus threshold')
   assert.ok(vutAnalyticalOtherSubjects &&
     vutAnalyticalOtherSubjects.minSubjects === 3 &&
     vutAnalyticalOtherSubjects.publishedTotalPoints === 9 &&
@@ -2649,10 +2654,11 @@ try {
   'VUT Analytical Chemistry must preserve the published combined 9-point requirement for any three other subjects without enabling calculation, not impose a separate 40% floor on each')
   const vutBiotech = COURSES.find((course) => course.id === 'vut-dip-biotechnology')
   const vutNdt = COURSES.find((course) => course.id === 'vut-dip-non-destructive-testing')
-  assert.ok(vutAnalytical?.note.includes('Engineering Mathematics at 60%') &&
+  assert.ok(vutAnalytical?.note.includes('Physical Sciences Level 4 (50%)') &&
+    vutAnalytical.note.includes('Engineering Mathematics at 60%') &&
     vutAnalytical.note.includes('one point each for Pure Mathematics Level 5 and Physical Sciences Level 5') &&
     vutAnalytical.note.includes('not assessed by this learner-profile route'),
-    'VUT Analytical Chemistry must preserve N4 alternatives, published 2027 bonus details and the separate NSC-profile limitation')
+    'VUT Analytical Chemistry must distinguish the compulsory Level 4 Physical Sciences threshold from the separate Level 5 bonus and preserve the N4 alternatives')
   assert.ok(vutBiotech?.note.includes('Engineering Mathematics at 60%') &&
     vutBiotech.note.includes('Engineering Science at 60%') &&
     vutBiotech.note.includes('higher than Level 4') &&
