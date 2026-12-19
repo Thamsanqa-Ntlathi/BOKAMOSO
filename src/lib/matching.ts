@@ -1,7 +1,7 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
 import { coursesFor } from '@/data/courses'
 import { subjectLabel } from '@/data/subjects'
-import { bestIn, computeAps } from './aps'
+import { computeAps } from './aps'
 
 /**
  * Evaluate one course against the learner's marks + that university's APS.
@@ -33,17 +33,29 @@ export function evaluateCourse(
   // Subject requirements
   let missedSubjects = 0
   for (const req of course.requirements) {
-    const best = bestIn(profile, req.anyOf)
     const label = req.label || req.anyOf.map(subjectLabel).join(' or ')
-    if (!best) {
+    const options = profile.subjects
+      .filter((mark) => req.anyOf.includes(mark.subject) && typeof mark.mark === 'number')
+      .map((mark) => ({
+        subject: mark.subject,
+        mark: mark.mark as number,
+        minimum: req.minBySubject?.[mark.subject] ?? req.min,
+      }))
+    const passing = options
+      .filter((option) => option.mark >= option.minimum)
+      .sort((x, y) => y.mark - x.mark)
+    const closest = [...options].sort((x, y) =>
+      (x.minimum - x.mark) - (y.minimum - y.mark) || y.mark - x.mark,
+    )[0]
+    const selected = passing[0] ?? closest
+    if (!selected) {
       missedSubjects += 1
-      gaps.push(`${label}: subject not entered (needs ${req.min}%)`)
-    } else if (best.mark < req.min) {
+      gaps.push(`${label}: subject not entered (minimum ${req.min}% or the subject-specific threshold)`) 
+    } else if (selected.mark < selected.minimum) {
       missedSubjects += 1
-      gaps.push(`${label}: ${best.mark}% vs ${req.min}% needed`)
+      gaps.push(`${label}: ${subjectLabel(selected.subject)} ${selected.mark}% vs ${selected.minimum}% needed`)
     }
   }
-
   let status: MatchStatus
   if (result.complete && apsShort === 0 && missedSubjects === 0) {
     // A learner may meet the known academic minimums while still needing
