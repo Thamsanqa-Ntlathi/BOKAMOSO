@@ -1,6 +1,6 @@
 # VUT 2027 programme requirements audit
 
-**Evidence checked:** 18 December 2026  
+**Evidence checked:** 19 December 2026  
 **Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
 **Implementation:** 46 programme research leads; institution APS remains pending.
 
@@ -57,6 +57,13 @@ The VUT institution-wide APS method remains pending. The new FMS source resolves
 
 Bokamoso therefore keeps all 46 VUT programme records as review-only research leads. A learner cannot receive a VUT APS total, shortfall, or eligibility outcome from these entries. No university-wide scoring method has been inferred from the FMS table or the IT-only six-subject rule.
 
+
+## Analytical Chemistry subject-level and bonus distinction — 19 December 2026
+
+The 17th-edition 2027 Faculty of Applied & Computer Sciences prospectus (printed page 39) confirms that the NSC route requires Physical Sciences at **Level 4 (50–59%)**, not Level 5. The one-point award for Physical Sciences at Level 5 (60–69%) appears separately in the bonus row. These are two different conditions: the course-card compulsory subject minimum is now 50%, while the Level 5 bonus remains a source note only. The separate N4 Engineering Science alternative is 60%; it must not be conflated with the NSC Physical Sciences requirement. The three additional NSC subjects remain a combined total of nine points, not three individual percentage floors.
+
+The code and regression test now preserve this distinction. VUT remains pending because the full subject-selection and bonus-stacking formula is not verified across faculties; this correction does not enable a VUT APS calculation or eligibility decision. Source: [2027 VUT Faculty of Applied & Computer Sciences Prospectus](https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf), printed page 39.
+
 ## Programme coverage
 
 | Faculty | Routes |
@@ -76,7 +83,7 @@ The Engineering and Technology group has nine mainstream three-year diplomas and
 - Diploma in Information Technology: 26 points with Mathematics / Technical Mathematics or 28 with Mathematical Literacy; English Level 4, Mathematics / Technical Mathematics Level 4 or Mathematical Literacy Level 6; the PDF explicitly limits calculation to six subjects excluding LO for this IT route.
 - Extended IT: 24 / 26 points for Mathematics / Mathematical Literacy, with the same stated subject levels.
 - Medical Laboratory Science: 27 points; English, Mathematics and Physical Sciences Level 4, Life Sciences Level 5.
-- Analytical Chemistry: 21 points; English Level 4, Mathematics / Technical Mathematics Level 4, Physical Sciences 60%, plus three other subjects totalling nine points.
+- Analytical Chemistry: 21 points; English Level 4, Mathematics / Technical Mathematics Level 4, Physical Sciences Level 4 (50%), plus any other three subjects totalling nine points. The Level 5 Physical Sciences threshold is a separate bonus condition, not the compulsory subject minimum.
 - Accountancy: separate minimum totals apply to Financial Information Systems, Cost and Management Accounting, and Internal Auditing; Mathematical Literacy has a higher total for the published routes.
 
 
