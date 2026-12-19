@@ -15,7 +15,10 @@ try {
 }
 
 const summary = report.metadata?.vulnerabilities ?? {}
-const total = Object.values(summary).reduce((count, value) => count + Number(value || 0), 0)
+const total = Number(summary.total ?? (
+  Number(summary.critical || 0) + Number(summary.high || 0) +
+  Number(summary.moderate || 0) + Number(summary.low || 0) + Number(summary.info || 0)
+))
 console.log(`npm audit findings: ${total} total`)
 console.log(`Critical: ${summary.critical ?? 0}; high: ${summary.high ?? 0}; moderate: ${summary.moderate ?? 0}; low: ${summary.low ?? 0}`)
 
