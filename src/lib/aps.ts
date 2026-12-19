@@ -183,6 +183,49 @@ export function computeAps(
       return res
     }
 
+    case 'uj': {
+      // UJ's 2027 NSC prospectus uses six school subjects and excludes LO.
+      // Its official calculator presents two language slots, Mathematics/Maths Lit,
+      // and the best three remaining subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const languages = pool.filter((m) => LANGUAGES.includes(m.subject)).slice(0, 2)
+      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
+      const chosen: Mark[] = [...languages]
+      if (maths) chosen.push(maths)
+      if (languages.length < 2) {
+        res.notes.push('UJ requires two recognised language results in its six-subject calculator structure. Enter both the language of learning and teaching and an additional recognised language.')
+      }
+      if (!maths) res.notes.push('UJ requires Mathematics or Mathematical Literacy in its calculator structure.')
+      fillFromBest(chosen, pool, 6)
+      record(chosen, (m) => band7(m.mark))
+      res.complete = languages.length === 2 && Boolean(maths) && chosen.length === 6
+      if (chosen.some((m) => m.mark <= 10)) {
+        res.notes.push('UJ’s online calculator states that only marks above 10% are included. Confirm low or missing marks with UJ before relying on this estimate.')
+      }
+      res.notes.push('UJ’s 2027 prospectus uses six school subjects, the NSC 1–7 achievement scale, and excludes Life Orientation. The example and online calculator structure are two languages, Mathematics/Mathematical Literacy, and three other subjects. Ensure the two language rows represent the correct school language roles.')
+      return res
+    }
+
+    case 'nwu': {
+      // NWU Council-approved Admissions Policy (13 March 2025), Appendix 2:
+      // two official languages + Mathematics/Maths Literacy are the three
+      // compulsory 20-credit subjects; add the next best three 20-credit subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const languages = pool.filter((m) => LANGUAGES.includes(m.subject)).slice(0, 2)
+      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
+      const chosen: Mark[] = [...languages]
+      if (maths) chosen.push(maths)
+      if (languages.length < 2) {
+        res.notes.push('NWU requires two official language subjects in its three compulsory NSC slots. Enter two language results.')
+      }
+      if (!maths) res.notes.push('NWU requires Mathematics or Mathematical Literacy in its three compulsory NSC slots.')
+      fillFromBest(chosen, pool, 6)
+      record(chosen, (m) => band8(m.mark))
+      res.complete = languages.length === 2 && Boolean(maths) && chosen.length === 6
+      res.notes.push('NWU’s Council-approved 2025 Admissions Policy specifies two official languages and Mathematics/Mathematical Literacy as compulsory NSC subjects, plus the next best three 20-credit subjects. Life Orientation is a 10-credit subject and is excluded. The maximum is 48 points; programme-specific minimum marks and selection criteria remain separate.')
+      return res
+    }
+
     case 'ukzn': {
       // UKZN uses English + Mathematics/Maths Literacy + four other subjects;
       // LO and Maths Paper 3 are excluded. The 2027 prospectus awards 8 points at 90%+.
