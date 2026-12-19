@@ -1,11 +1,22 @@
 import type { Course } from '@/types'
-import { ENGLISH, LIFE_SCIENCE, MATHS_ANY, MATHS_PURE, SCIENCE_ANY } from './subjects'
+import { ENGLISH, MATHS_PURE } from './subjects'
 
 const eng = (min: number) => ({ anyOf: ENGLISH, min, label: 'English' })
-const maths = (min: number) => ({ anyOf: MATHS_ANY, min, label: 'Mathematics or Maths Literacy' })
+const maths = (min: number) => ({ anyOf: ['maths', 'maths-lit'], min, label: 'Mathematics or Mathematical Literacy' })
+const mathsOrLit = (mathsMin: number, mathsLitMin: number) => ({
+  anyOf: ['maths', 'maths-lit'],
+  min: Math.min(mathsMin, mathsLitMin),
+  minBySubject: { maths: mathsMin, 'maths-lit': mathsLitMin },
+  label: 'Mathematics or Mathematical Literacy',
+})
 const pureMaths = (min: number) => ({ anyOf: MATHS_PURE, min, label: 'Mathematics' })
-const science = (min: number) => ({ anyOf: SCIENCE_ANY, min, label: 'Physical Sciences' })
-const lifeSci = (min: number) => ({ anyOf: LIFE_SCIENCE, min, label: 'Life Sciences' })
+const science = (min: number) => ({ anyOf: ['physical-sciences'], min, label: 'Physical Sciences' })
+const lifeSci = (min: number) => ({ anyOf: ['life-sciences'], min, label: 'Life Sciences' })
+const scienceOrLifeSci = (min: number) => ({
+  anyOf: ['physical-sciences', 'life-sciences'],
+  min,
+  label: 'Physical Sciences or Life Sciences',
+})
 
 /**
  * Indicative minimums drawn from published institutional admission information.
@@ -20,19 +31,29 @@ export const COURSES: Course[] = [
     name: 'MBChB (Medicine)',
     faculty: 'Health Sciences',
     minAps: 450,
-    requirements: [eng(60), maths(60), science(60), lifeSci(60)],
+    requirements: [eng(65), pureMaths(70), science(70)],
     careers: ['Medical doctor', 'Surgeon', 'Public health specialist', 'Medical researcher'],
-    note: 'Selection uses a weighted score plus NBT results — far more competitive than the minimum suggests.',
+    note: 'The 2027 minimum also requires 70% in each of the next three best subjects, excluding Life Orientation.',
+    additionalChecks: [
+      'UCT Health Sciences uses an FPS made from the six-subject APS plus NBT results (up to 300 extra points).',
+      'MBChB applicants need NBT results in the Intermediate or Proficient range; admission bands also specify higher NBT and FPS/WPS thresholds.',
+      'BOKAMOSO does not calculate NBT scores, WPS or the three-next-best-subject rule yet. Check the official programme page before treating this as an admission outcome.',
+    ],
   },
   {
     id: 'uct-bsceng',
     uni: 'uct',
     name: 'BSc (Eng) — all engineering programmes',
     faculty: 'Engineering & the Built Environment',
-    minAps: 480,
-    requirements: [eng(60), pureMaths(60), science(50)],
+    minAps: 0,
+    requirements: [pureMaths(80), science(70)],
     careers: ['Civil engineer', 'Electrical engineer', 'Mechanical engineer', 'Software engineer'],
-    note: 'Maths at 60%+ and Physical Sciences at 50%+ are hard requirements.',
+    note: 'The 2027 prospectus sets 80% Mathematics and at least 70% Physical Sciences for the civil stream; several other engineering streams require 75% Physical Sciences.',
+    additionalChecks: [
+      'UCT Engineering thresholds and FPS/WPS admission bands differ by specialisation. This catalogue entry groups several degrees, so the exact stream must be checked.',
+      'The Faculty requires NBT Mathematics, Academic Literacy and Quantitative Literacy to be written, but does not use those NBT results for Engineering admission.',
+      'BOKAMOSO does not calculate the programme-specific FPS/WPS bands; this is a subject-screening result only.',
+    ],
   },
   {
     id: 'uct-bbussc',
@@ -58,73 +79,108 @@ export const COURSES: Course[] = [
     uni: 'uct',
     name: 'BSc (Geomatics)',
     faculty: 'Engineering & the Built Environment',
-    minAps: 432,
-    requirements: [eng(50), pureMaths(60), science(50)],
+    minAps: 0,
+    requirements: [pureMaths(75), science(70)],
     careers: ['Land surveyor', 'GIS specialist', 'Drone mapping analyst', 'Town planning support'],
+    additionalChecks: [
+      'The 2027 Geomatics admission bands specify 75% Mathematics and 70% Physical Sciences, with different FPS/WPS thresholds for the admission bands.',
+      'NBT Mathematics, Academic Literacy and Quantitative Literacy must be written. BOKAMOSO does not calculate the FPS/WPS bands.',
+    ],
   },
   {
     id: 'uct-bas',
     uni: 'uct',
     name: 'Bachelor of Architectural Studies',
     faculty: 'Engineering & the Built Environment',
-    minAps: 432,
-    requirements: [eng(50), maths(50)],
+    minAps: 0,
+    requirements: [eng(50), pureMaths(50)],
     careers: ['Architect', 'Urban designer', 'Set designer', '3D visualisation artist'],
-    note: 'Selection includes a portfolio and interview.',
+    note: 'The 2027 selection bands require a portfolio score as well as academic results.',
+    additionalChecks: [
+      'The 2027 prospectus specifies a portfolio threshold and NBT Mathematics, Academic Literacy and Quantitative Literacy tests.',
+      'Admission bands use FPS or WPS values; BOKAMOSO does not calculate the portfolio score or WPS.',
+    ],
   },
   {
     id: 'uct-construction',
     uni: 'uct',
     name: 'BSc (Construction Studies)',
     faculty: 'Engineering & the Built Environment',
-    minAps: 432,
-    requirements: [eng(50), maths(50)],
+    minAps: 0,
+    requirements: [pureMaths(65), science(60)],
     careers: ['Quantity surveyor', 'Construction manager', 'Project manager', 'Cost consultant'],
+    additionalChecks: [
+      'The 2027 prospectus sets separate FPS/WPS admission bands and requires NBT Mathematics, Academic Literacy and Quantitative Literacy to be written. The NBT scores are not used for Engineering & Built Environment admission.',
+      'BOKAMOSO does not yet calculate WPS or all admission bands.',
+    ],
   },
   {
     id: 'uct-property',
     uni: 'uct',
     name: 'BSc (Property Studies)',
     faculty: 'Engineering & the Built Environment',
-    minAps: 432,
-    requirements: [eng(50), maths(50)],
+    minAps: 0,
+    requirements: [pureMaths(65)],
     careers: ['Property valuer', 'Real estate analyst', 'Property developer', 'Asset manager'],
+    additionalChecks: [
+      'The 2027 prospectus uses separate FPS/WPS admission bands and requires NBT Mathematics, Academic Literacy and Quantitative Literacy to be written.',
+      'BOKAMOSO does not yet calculate WPS or all admission bands.',
+    ],
   },
   {
     id: 'uct-physio',
     uni: 'uct',
     name: 'BSc (Physiotherapy)',
     faculty: 'Health Sciences',
-    minAps: 480,
-    requirements: [eng(60), maths(50), science(50), lifeSci(50)],
+    minAps: 360,
+    requirements: [eng(65), pureMaths(60), scienceOrLifeSci(65)],
     careers: ['Physiotherapist', 'Sports therapist', 'Rehabilitation specialist'],
+    additionalChecks: [
+      'The 2027 Health Sciences prospectus requires 60% for the next three best subjects excluding Life Orientation.',
+      'Applicants need NBT results in the Intermediate or Proficient range. The admission bands also use FPS/WPS and NBT results, which BOKAMOSO does not calculate.',
+    ],
   },
   {
     id: 'uct-ot',
     uni: 'uct',
     name: 'BSc (Occupational Therapy)',
     faculty: 'Health Sciences',
-    minAps: 480,
-    requirements: [eng(60), maths(50), science(50), lifeSci(50)],
+    minAps: 340,
+    requirements: [eng(65), mathsOrLit(60, 70), scienceOrLifeSci(65)],
     careers: ['Occupational therapist', 'Community health therapist', 'Paediatric therapist'],
+    additionalChecks: [
+      'The 2027 prospectus requires 60% for the next three best subjects excluding Life Orientation.',
+      'Applicants need the required NBT Academic and Quantitative Literacy results; Mathematics NBT rules differ for Mathematical Literacy applicants.',
+      'BOKAMOSO does not calculate the FPS/WPS admission bands or NBT score.',
+    ],
   },
   {
     id: 'uct-audiology',
     uni: 'uct',
     name: 'BSc (Audiology)',
     faculty: 'Health Sciences',
-    minAps: 480,
-    requirements: [eng(60), maths(50), science(50), lifeSci(50)],
+    minAps: 340,
+    requirements: [eng(65), mathsOrLit(60, 70), scienceOrLifeSci(65)],
     careers: ['Audiologist', 'Hearing-care specialist', 'Speech and hearing clinician'],
+    additionalChecks: [
+      'The 2027 prospectus requires 60% for the next three best subjects excluding Life Orientation.',
+      'Applicants need the required NBT Academic and Quantitative Literacy results; Mathematics NBT rules differ for Mathematical Literacy applicants.',
+      'BOKAMOSO does not calculate the FPS/WPS admission bands or NBT score.',
+    ],
   },
   {
     id: 'uct-slp',
     uni: 'uct',
     name: 'BSc (Speech-Language Pathology)',
     faculty: 'Health Sciences',
-    minAps: 480,
-    requirements: [eng(60), maths(50), science(50), lifeSci(50)],
+    minAps: 340,
+    requirements: [eng(65), mathsOrLit(60, 70), scienceOrLifeSci(65)],
     careers: ['Speech therapist', 'Language clinician', 'Communication specialist'],
+    additionalChecks: [
+      'The 2027 prospectus requires 60% for the next three best subjects excluding Life Orientation.',
+      'Applicants need NBT results in the Intermediate or Proficient range. Applicants with Mathematical Literacy are assessed individually.',
+      'BOKAMOSO does not calculate the FPS/WPS admission bands or NBT score.',
+    ],
   },
 
   // ─── Wits (scale /56) ─────────────────────────────────────────────────────
@@ -133,10 +189,14 @@ export const COURSES: Course[] = [
     uni: 'wits',
     name: 'MBChB (Medicine)',
     faculty: 'Health Sciences',
-    minAps: 42,
-    requirements: [eng(60), pureMaths(70), science(70), lifeSci(60)],
+    minAps: 0,
+    requirements: [eng(60), pureMaths(60), { anyOf: ['life-sciences', 'physical-sciences'], min: 60, label: 'Life Sciences or Physical Sciences' }],
     careers: ['Medical doctor', 'Specialist physician', 'Medical researcher'],
-    note: 'Uses a composite of matric results and NBT scores — one of the most competitive programmes in the country.',
+    note: 'Wits uses a five-subject academic result and an NBT-based Composite Index for Health Sciences selection.',
+    additionalChecks: [
+      'The Wits Health Sciences Composite Index combines 75% academic results for five subjects (English, Mathematics, the better of Life Sciences/Physical Sciences, and two other subjects) with 25% NBT results.',
+      'The NBT must be written in person. BOKAMOSO does not calculate the five-subject Composite Index or NBT component.',
+    ],
   },
   {
     id: 'wits-eng',
@@ -201,9 +261,12 @@ export const COURSES: Course[] = [
     name: 'MBChB (Medicine)',
     faculty: 'Health Sciences',
     minAps: 35,
-    requirements: [eng(60), maths(60), science(60)],
+    requirements: [eng(60), pureMaths(70), science(60)],
     careers: ['Medical doctor', 'Specialist', 'Public health doctor'],
-    note: 'Provisional selection uses Grade 11 results plus the NBT and a value-add questionnaire.',
+    note: 'The 2027 minimums are English level 5, Mathematics level 6, Physical Sciences level 5 and APS 35.',
+    additionalChecks: [
+      'Provisional selection also uses Grade 11 results, NBT results and a value-add questionnaire. BOKAMOSO does not assess these selection components.',
+    ],
   },
   {
     id: 'up-beng',
