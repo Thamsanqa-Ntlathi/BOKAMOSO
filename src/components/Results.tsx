@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { matricPassType, computeAps } from '@/lib/aps'
-import { matchesForUniversity } from '@/lib/matching'
+import { computeAps, getProfileInputIssue } from '@/lib/aps'
+import { getApsCompletionWarning, hasPublishedApsFloor, matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
+import { getApplicationDeadlineStatus } from '@/lib/deadlines'
 
 interface Props {
   profile: LearnerProfile
@@ -50,8 +51,9 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'Listed minimums met', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  review: { label: 'Confirm with institution', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -59,6 +61,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
+  const hasApsFloor = hasPublishedApsFloor(match.course)
   return (
     <div
       className="rounded-2xl border bg-white/80 transition-shadow hover:shadow-md"
@@ -77,7 +80,17 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · {match.course.scoreType === 'not-calculated'
+              ? `${match.course.thresholdDescription ?? 'Separate faculty selection method'} · not scored`
+              : uni.method === 'pending'
+                ? (match.course.thresholdDescription
+                ? `${match.course.thresholdDescription} · not scored`
+                : match.course.minApsBySubject
+                  ? `published minimums by subject: ${Object.entries(match.course.minApsBySubject).map(([subject, points]) => `${subjectLabel(subject)} ${points}`).join(' / ')} · not scored`
+                    : `published threshold APS ${match.requiredAps} · not scored`)
+                : !hasApsFloor
+                  ? 'no numeric APS total stated · institutional score shown for context only'
+                  : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : uni.method === 'uwc' ? ` out of ${match.aps.max}` : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -100,10 +113,113 @@ function MatchCard({ match }: { match: CourseMatch }) {
               ))}
             </ul>
           )}
+          {uni.method === 'nmu' && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">NMU Applicant Score (AS): {match.aps.total} / {match.aps.max}</p>
+              {match.aps.bonusPoints ? <p className="mt-1 text-xs">Includes the separate +{match.aps.bonusPoints} Quintile 1–3 Life Orientation bonus.</p> : null}
+              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>This is a raw-percentage score from six 20-credit subjects, not a points-band APS.</p>
+            </div>
+          )}
+          {uni.method === 'cput' && match.aps.formulaLabel && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">This programme's CPUT APS: {match.aps.total.toFixed(1)} / {match.aps.max}</p>
+              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{match.aps.formulaLabel}. The score is calculated using this qualification's published formula.</p>
+            </div>
+          )}
           {match.course.note && (
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {uni.method === 'pending' && match.course.requirements.length > 0 && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.22)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">Published subject requirements (reference only)</p>
+              <ul className="mt-2 space-y-1">
+                {match.course.requirements.map((requirement, index) => {
+                  const threshold = requirement.publishedThresholdText ?? (requirement.minimumBySubject
+                    ? Object.entries(requirement.minimumBySubject).map(([subject, minimum]) => `${subjectLabel(subject)} ${minimum}%`).join(' or ')
+                    : `${requirement.min}%`)
+                  const count = requirement.minSubjects ? ` · ${requirement.minSubjects} distinct subjects` : ''
+                  return <li key={`${requirement.label}-${index}`}>— {requirement.label}: {threshold}{count}</li>
+                })}
+              </ul>
+              <p className="mt-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>These are transcribed entry requirements, not an eligibility decision. Confirm any alternatives and subject-count rules with the institution.</p>
+            </div>
+          )}
+          {match.course.admissionAlternatives && match.course.admissionAlternatives.length > 0 && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">Separately published admission routes</p>
+              <ul className="mt-2 space-y-3">
+                {match.course.admissionAlternatives.map((route, index) => (
+                  <li key={`${route.label}-${index}`}>
+                    <p className="font-semibold">{route.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{route.description}</p>
+                    <a href={route.sourceUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex text-xs font-semibold underline decoration-2 underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
+                      Official route source →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>These routes are listed separately because their source rules differ. Bokamoso does not combine their requirements or calculate a route-specific score; confirm the applicable route with the institution.</p>
+            </div>
+          )}
+          {(match.course.admissionReview || match.aps.reviewNotes?.length) && (
+            <div
+              role="note"
+              className="mt-3 rounded-xl border p-3 text-sm"
+              style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}
+            >
+              <p className="font-semibold">Admissions verification needed</p>
+              {match.course.admissionReview && <p className="mt-1 leading-relaxed">{match.course.admissionReview}</p>}
+              {match.aps.reviewNotes?.map((note) => <p key={note} className="mt-1 leading-relaxed">{note}</p>)}
+            </div>
+          )}
+          {match.course.programmeSourceUrl && (
+            <a
+              href={match.course.programmeSourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-sm font-semibold underline decoration-2 underline-offset-4"
+              style={{ color: 'var(--ok-indigo)' }}
+            >
+              {match.course.programmeSourceLabel ?? 'Official programme/admission source'} →
+            </a>
+          )}
+          {match.course.supportingSources && match.course.supportingSources.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {match.course.supportingSources.map((source) => (
+                <a
+                  key={source.url}
+                  href={source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-semibold underline decoration-2 underline-offset-4"
+                  style={{ color: 'var(--ok-indigo)' }}
+                >
+                  {source.label} →
+                </a>
+              ))}
+            </div>
+          )}
+          {(match.course.programmeCode || match.course.saqaId || match.course.campuses?.length || match.course.sourceYear || match.course.applicationDeadline) && (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+              {match.course.programmeCode && <span>Qualification code: {match.course.programmeCode}</span>}
+              {match.course.saqaId && <span>SAQA ID: {match.course.saqaId}</span>}
+              {match.course.sourceYear && <span>Prospectus: {match.course.sourceYear}</span>}
+              {match.course.applicationDeadline && (() => {
+                const status = getApplicationDeadlineStatus(match.course.applicationDeadline)
+                const dateLabel = new Date(`${match.course.applicationDeadline}T00:00:00`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+                const statusLabel = status === 'passed'
+                  ? ' · published date has passed; check for an official extension or reopening'
+                  : status === 'today'
+                    ? ' · published date is today'
+                    : status === 'upcoming'
+                      ? ' · published date has not yet passed; confirm current application status'
+                      : ' · confirm date with the institution'
+                return <span>Published application deadline: {dateLabel}{statusLabel}</span>
+              })()}
+              {match.course.campuses?.length && <span>Listed campus: {match.course.campuses.join(', ')}</span>}
+            </div>
           )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -124,8 +240,8 @@ function MatchCard({ match }: { match: CourseMatch }) {
 }
 
 export default function Results({ profile, selected, onChat, onEdit }: Props) {
+  const profileInputIssue = getProfileInputIssue(profile)
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
-  const pass = matricPassType(profile)
   const matchesByUni = useMemo(
     () => new Map(unis.map((u) => [u.id, matchesForUniversity(u, profile)])),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -139,13 +255,8 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
 
   if (unis.length === 0) return null
 
-  const totalQualifying = unis.reduce(
-    (s, u) => s + (matchesByUni.get(u.id) ?? []).filter((m) => m.status === 'qualify').length,
-    0,
-  )
-
   return (
-    <section id="results" className="scroll-mt-6">
+    <section className="scroll-mt-6">
       <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -163,42 +274,52 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           </button>
         </div>
 
-        {/* Matric pass banner */}
-        <div
-          className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
-        >
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
-              National Senior Certificate pass level
-            </p>
-            <p className="font-display text-2xl font-semibold" style={{ color: 'var(--ok-ink)' }}>
-              {pass.type}
-            </p>
-          </div>
-          <p className="max-w-md text-sm font-medium" style={{ color: 'var(--ok-ink)' }}>
-            {pass.detail}
-            {totalQualifying > 0
-              ? ` You meet the indicative minimums for ${totalQualifying} course${totalQualifying === 1 ? '' : 's'} below.`
-              : ' Course requirements remain separate from the national pass level — check the routes below.'}
+        {/* Clear distinction between guidance and an official admission decision */}
+        <div className="mt-8 rounded-2xl border p-5" style={{ borderColor: 'rgba(0,0,0,0.09)', background: 'rgba(255,255,255,0.72)' }}>
+          <p className="font-semibold">A planning estimate — not an admission decision</p>
+          <p className="mt-2 max-w-4xl text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+            Each score uses the selected institution's configured APS method. Course matches also check the
+            subject requirements currently listed in Bokamoso. Meeting these minimums does not guarantee
+            an offer, and this score is not an NSC certificate endorsement. Final selection may include
+            additional rules, selection tests, NBTs, portfolios or capacity limits. Always confirm the
+            current prospectus and official programme page before applying.
           </p>
         </div>
+
+        {profileInputIssue && (
+          <div role="alert" className="mt-5 rounded-2xl border p-4 text-sm" style={{ borderColor: 'rgba(180,70,50,0.35)', background: 'rgba(220,90,70,0.08)', color: 'var(--ok-ink)' }}>
+            <p className="font-semibold">Correct your subject marks before using these results</p>
+            <p className="mt-1 leading-relaxed">{profileInputIssue} APS totals and programme comparisons are paused until this is corrected. A mark of 0% is valid; leave a field blank only when you have not entered that result.</p>
+          </div>
+        )}
 
         {/* APS cards */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {unis.map((uni) => {
             const aps = apsByUni.get(uni.id)!
+            const completionWarning = uni.method === 'cput' || uni.method === 'pending'
+              ? undefined
+              : getApsCompletionWarning(matchesByUni.get(uni.id) ?? [])
             return (
               <div key={uni.id} className="rounded-2xl bg-white/80 p-5 shadow-sm">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-xl font-semibold">{uni.short}</span>
                   <span className="text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {uni.scaleLabel}
+                    {profileInputIssue ? 'score paused' : uni.method === 'uwc' ? `out of ${aps.max}` : uni.scaleLabel}
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : aps.max === 0 ? 'Fix marks' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
                 </p>
+                {completionWarning && (
+                  <p
+                    role="note"
+                    className="mt-2 rounded-lg px-3 py-2 text-xs leading-relaxed"
+                    style={{ background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink-soft)' }}
+                  >
+                    {uni.method === 'ufs' ? 'Partial AP' : 'Partial APS'} — {completionWarning.replace(/^(?:APS|UFS AP) incomplete:\s*/, '')}
+                  </p>
+                )}
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
                     How {uni.short} counts this
@@ -206,11 +327,26 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {uni.method === 'cput' && aps.formulaLabel && (
+                    <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
+                      {aps.formulaLabel} is shown as a general preview only; each course card below uses its own published CPUT method.
+                    </p>
+                  )}
+                  {aps.bonusPoints ? (
+                    <p className="mt-2 rounded-lg px-3 py-2 text-xs font-semibold" style={{ background: 'rgba(71,160,160,0.12)', color: 'var(--ok-teal-deep)' }}>
+                      {aps.bonusLabel}: +{aps.bonusPoints} Applicant Score points
+                    </p>
+                  ) : null}
+                  {aps.notes.length > 0 && (
+                    <ul className="mt-2 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--ok-coral)' }}>
+                      {aps.notes.map((note) => <li key={note}>• {note}</li>)}
+                    </ul>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
                         <li key={c.subject}>
-                          {subjectLabel(c.subject)}: {c.mark}% → {c.points} pts
+                          {subjectLabel(c.subject)}: {c.mark}%{c.weight && c.weight > 1 ? ` ×${c.weight}` : ''} → {c.points} pts{c.category ? ` · ${c.category === 'category1' ? 'Category 1 language' : c.category === 'category2' ? 'Category 2 subject' : 'Category 3 subject'}` : ''}
                         </li>
                       ))}
                     </ul>
@@ -227,13 +363,14 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const review = matches.filter((m) => m.status === 'review')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : aps.max === 0 ? 'not calculated — correct marks' : uni.method === 'nmu' || uni.method === 'uwc' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
@@ -243,13 +380,15 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   className="text-sm font-semibold underline decoration-2 underline-offset-4"
                   style={{ color: 'var(--ok-indigo)' }}
                 >
-                  Official site →
+                  {uni.method === 'wsu' || uni.method === 'univen' || uni.method === 'nmu' ? `${uni.short} 2027 prospectus →` : 'Official site →'}
                 </a>
               </div>
 
               {uni.method === 'pending' ? (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
-                  Course matching for this university will appear once its official APS formula and programme entry requirements have been checked. For now, use the official site above to confirm the latest prospectus.
+                  {matches.length > 0
+                    ? 'The entries below are transcribed from an official programme guide. They are unscored research leads, not eligibility matches: Bokamoso does not calculate an APS or compare your marks while this university’s scoring method remains unverified.'
+                    : 'Programme matching will appear once this university’s official APS formula and programme entry requirements have been verified. For now, use the official site above to confirm the latest prospectus.'}
                 </div>
               ) : qualifying.length > 0 && (
                 <>
@@ -269,6 +408,26 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {review.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
+                    {profileInputIssue ? 'Correct your subject marks' : uni.method === 'pending' ? 'Published programme requirements — not assessed' : `Confirm these programme rules with ${uni.short}`}
+                  </p>
+                  <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                    {profileInputIssue
+                      ? 'Correct the subject entry shown on the results before Bokamoso calculates an APS or compares programme requirements.'
+                      : uni.method === 'pending'
+                        ? (uni.id === 'vut' ? uni.methodNote : 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.')
+                        : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {review.map((m) => (
                       <MatchCard key={m.course.id} match={m} />
                     ))}
                   </div>
