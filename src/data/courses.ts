@@ -7956,7 +7956,7 @@ COURSES.push(
     requirements: [
       eng(50),
       vutMathsOrTech(50),
-      physicalScience(60),
+      physicalScience(50),
       {
         anyOf: [
           'english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal',
@@ -7980,7 +7980,7 @@ COURSES.push(
       },
     ],
     careers: ["Analytical chemistry technician","Laboratory analyst","Quality-control technician"],
-    note: "For the NSC route, the 2027 table lists English Level 4, Mathematics or Technical Mathematics Level 4, Physical Sciences Level 5 (60%), and any other three subjects totalling at least nine NSC points; programme total 21 excluding Life Orientation. The prospectus separately lists TVET N4 alternatives: Engineering Mathematics at 60% and Engineering Science at 60%. Its bonus note awards one point each for Pure Mathematics Level 5 and Physical Sciences Level 5, and one point each for Vocational Mathematics or Engineering Science at 70% or higher. These TVET N4 marks are not NSC subjects and are not assessed by this learner-profile route.",
+    note: "For the NSC route, the 2027 table lists English Level 4, Mathematics or Technical Mathematics Level 4, Physical Sciences Level 4 (50%), and any other three subjects totalling at least nine NSC points; programme total 21 excluding Life Orientation. The prospectus separately lists TVET N4 alternatives: Engineering Mathematics at 60% and Engineering Science at 60%. Its bonus note awards one point each for Pure Mathematics Level 5 and Physical Sciences Level 5, and one point each for Vocational Mathematics or Engineering Science at 70% or higher. These TVET N4 marks are not NSC subjects and are not assessed by this learner-profile route.",
   },
   {
     id: "vut-dip-biotechnology",
