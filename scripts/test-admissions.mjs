@@ -2672,10 +2672,28 @@ try {
     vutNdt.note.includes('3–5 years of relevant industrial experience') &&
     vutNdt.note.includes('not evaluated from this NSC marks profile'),
     'VUT NDT must disclose its alternative entry routes without treating them as an NSC APS match')
+  const vutEnvironmental = COURSES.find((course) => course.id === 'vut-dip-environmental-science')
+  const vutEnvironmentalOtherSubjects = vutEnvironmental?.requirements.find((requirement) =>
+    requirement.label === 'Any other three subjects',
+  )
+  assert.ok(vutEnvironmentalOtherSubjects?.minSubjects === 3 &&
+    vutEnvironmentalOtherSubjects.publishedTotalPoints === 9 &&
+    vutEnvironmentalOtherSubjects.publishedThresholdText === 'Combined total of at least 9 VUT points across the three subjects',
+    'VUT Environmental Science must preserve the three-other-subject combined nine-point requirement')
   const vutMls = COURSES.find((course) => course.id === 'vut-bhsc-medical-laboratory-science')
+  const vutMlsOtherSubjects = vutMls?.requirements.find((requirement) =>
+    requirement.label === 'Any other two subjects',
+  )
+  assert.ok(vutMlsOtherSubjects?.minSubjects === 2 &&
+    vutMlsOtherSubjects.publishedTotalPoints === 10 &&
+    vutMlsOtherSubjects.publishedThresholdText === 'Combined total of at least 10 VUT points across the two subjects',
+    'VUT Medical Laboratory Science must preserve the two-other-subject combined ten-point requirement')
   assert.ok(vutMls?.note.includes("Life Orientation row marked 'Max 3'") &&
     vutMls.note.includes('does not add those points to the published 27 total'),
     'VUT Medical Laboratory Science must preserve the separate LO Max 3 row without adding it to the 27-point total that explicitly excludes LO')
+  const vutAgriculture = COURSES.find((course) => course.id === 'vut-dip-agricultural-management')
+  assert.ok(vutAgriculture?.note.includes('Business Studies, Economics, Computer Studies and Geography at Level 3 are recommended, not compulsory'),
+    'VUT Agricultural Management recommendations must not be promoted to compulsory requirements')
   const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
   assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
     'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
