@@ -2489,9 +2489,10 @@ try {
     vut.methodNote.includes('seven-best-subject rule') &&
     vut.methodNote.includes("'Max 3'") &&
     vut.methodNote.includes('route-level Human Sciences and Engineering & Technology thresholds') &&
-    vut.methodNote.includes('separate official 2026 Human Sciences prospectus') &&
-    vut.methodNote.includes('historical totals of 23/26') &&
-    vut.methodNote.includes('2027 general brochure now gives 22/24'),
+    vut.methodNote.includes('official Human Sciences prospectus currently linked by VUT') &&
+    vut.methodNote.includes('internal inconsistency in the historical source') &&
+    vut.methodNote.includes('23/26 points and six prescribed subjects') &&
+    vut.methodNote.includes('2027 general brochure gives 22/24'),
     'VUT institution card must state the FMS NSC subject-list gap, separate N3/N4 method, FACS IT-only six-subject cap and Medical Laboratory LO caveat')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
@@ -2552,13 +2553,15 @@ try {
     vutBed.minApsBySubject?.maths === 22 &&
     vutBed.minApsBySubject?.['maths-lit'] === 24 &&
     vutBed.supportingSources?.some((source) =>
-      source.url === 'https://vut.ac.za/wp-content/uploads/2026/01/Faculty-of-Human-Sciences-Prospectus-info-2026.pdf#page=9' &&
-      source.label.includes('historical') &&
-      source.label.includes('subject-count cross-check')) &&
+      source.url === 'https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf#page=9' &&
+      source.label.includes('download filename says 2025') &&
+      source.label.includes('historical BEd cross-check only')) &&
     vutBed.note.includes('six prescribed school subjects') &&
-    vutBed.note.includes('historical context') &&
-    vutBed.note.includes('not assume that the 2026 counting rule carries forward to 2027'),
-  'VUT BEd must retain the 2027 22/24 thresholds while clearly isolating the 2026 six-subject rule and 23/26 totals as historical-only evidence')
+    vutBed.note.includes('23 points with Mathematics or 26 with Mathematical Literacy') &&
+    vutBed.note.includes('detailed BEd qualification table immediately afterwards instead states 22 / 24 points') &&
+    vutBed.note.includes('internal inconsistency in the historical source') &&
+    vutBed.note.includes('2027 route'),
+  'VUT BEd must retain the current 2027 22/24 requirement, cite the live linked 2026 edition despite its 2025 filename, and disclose the 2026 source internal conflict')
   const vutFis = COURSES.find((course) => course.id === "vut-dip-financial-information-systems")
   const vutFisMaths = vutFis?.requirements.find((requirement) => requirement.minimumBySubject)
   assert.equal(vutFisMaths?.minimumBySubject?.maths, 40,
