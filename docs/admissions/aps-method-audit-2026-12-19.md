@@ -67,3 +67,5 @@ Reviewed 19 December 2026. Changes are on the review branch `aps-audit-2026-12-1
 ## Build and lint status
 
 The TypeScript/Vite production build has passed after the scoring implementation changes. The repository-wide lint command currently reports existing violations in the duplicated legacy application tree and shared UI components; CI therefore lints the seven application files touched by this review, while full repository lint cleanup remains separate technical debt.
+
+Dependency note: the `npm ci` install step reports 18 known package vulnerabilities (1 low, 4 moderate, 11 high and 2 critical). This review did not apply automatic dependency upgrades because their compatibility and impact have not yet been assessed; a separate dependency remediation pass is required.
