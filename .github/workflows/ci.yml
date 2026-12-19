@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-and-lint:
@@ -28,9 +28,6 @@ jobs:
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node .github/scripts/summarise-npm-audit.mjs /tmp/npm-audit.json
-      - name: Apply non-breaking security updates
-        run: npm audit fix
-        continue-on-error: true
       - name: Type-check and build
         run: npm run build
       - name: Lint changed application files
@@ -44,14 +41,4 @@ jobs:
           src/lib/chat.ts
           src/lib/matching.ts
           src/types/index.ts
-      - name: Save compatible lockfile updates on the review branch
-        run: |
-          if git diff --quiet -- package.json package-lock.json; then
-            echo "No dependency lockfile changes to commit."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package.json package-lock.json
-            git commit -m "chore: apply compatible dependency security updates"
-            git push
-          fi
+          src/data/courses.ts
