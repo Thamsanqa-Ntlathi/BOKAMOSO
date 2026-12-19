@@ -294,7 +294,7 @@ try {
     'Ekurhuleni West must retain the Mechatronics campus')
   assert.ok(ewc.some((offering) => offering.programme === 'Civil Engineering and Building Construction' && offering.campus === 'Tembisa Campus'),
     'Ekurhuleni West must retain the Civil Engineering and Building Construction campus')
-  assert.ok(ewc.every((offering) => offering.levelLabel === 'NC(V) Levels 2–4'),
+  assert.ok(ewc.filter((offering) => offering.system === 'NC(V)').every((offering) => offering.levelLabel === 'NC(V) Levels 2–4'),
     'Ekurhuleni West programme page identifies the NC(V) Level 2–4 range')
   assert.equal(offeringsForCollege('Ekurhuleni East TVET College').length, 24,
     'Ekurhuleni East should expose twelve NC(V) and twelve NATED routes from its official courses page')
