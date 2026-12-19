@@ -1,5 +1,4 @@
 /** Canonical CAPS subject keys used across the app */
-/** Canonical CAPS subject keys used across the app */
 export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'afrikaans-hl', label: 'Afrikaans Home Language' },
   { key: 'afrikaans-fal', label: 'Afrikaans First Additional Language' },
@@ -21,7 +20,7 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'siswati-fal', label: 'siSwati First Additional Language' },
   { key: 'tshivenda-hl', label: 'Tshivenda Home Language' },
   { key: 'tshivenda-fal', label: 'Tshivenda First Additional Language' },
-  { key: 'xitsonga-hl', label: 'itsonga Home Language' },
+  { key: 'itsonga-hl', label: 'itsonga Home Language' },
   { key: 'itsonga-fal', label: 'itsonga First Additional Language' },
   { key: 'maths', label: 'Mathematics' },
   { key: 'maths-lit', label: 'Mathematical Literacy' },
