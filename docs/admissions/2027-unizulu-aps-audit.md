@@ -1,6 +1,6 @@
 # University of Zululand (UNIZULU) — APS verification audit
 
-**Reviewed:** 18 December 2026  
+**Reviewed:** 19 December 2026  
 **Decision:** pending — no common 2027 university-wide method is verified.
 
 ## Executive finding
@@ -32,7 +32,9 @@ The same handbook says meeting minimum programme requirements does not guarantee
 
 ### Faculty of Science, Agriculture and Engineering (FSAE)
 
-The 2026 FSAE Undergraduate Prospectus describes a different NSC method for its BSc routes:
+The current official FSAE Undergraduate Studies webpage separately states that, for qualifications in that faculty, post-2008 NSC applicants are scored using the six best subjects excluding Life Orientation. It gives a 1–7 scale: Level 7 is stated as above 80%; Level 6 is 70–79%; Level 5 is 60–69%; Level 4 is 50–59%; Level 3 is 40–49%; Level 2 is 30–39%; and Level 1 is below 30%. The page does not identify an edition or intake year. Its wording leaves the exact 80% boundary unspecified. This is useful faculty-scoped method evidence, not a verified university-wide 2027 APS rule.
+
+The 2026 FSAE Undergraduate Prospectus also describes a six-best, LO-excluded NSC method for its BSc routes:
 - Use six best subjects and exclude Life Orientation.
 - If more than seven subjects were taken, only the best six are considered.
 - NSC level 7 is above 80%=7; Level 6 is 70–79%=6; Level 5 is 60–69%=5; Level 4 is 50–59%=4; Level 3 is 40–49%=3; Level 2 is 30–39%=2; Level 1 below 30%=1.
@@ -47,23 +49,24 @@ The 2026 FHSS Handbook says faculty rules supersede departmental rules. For bach
 
 The general 2026 brochure's NSC table shows 80–100%=7. Its worked example assigns 8 points to a 90% additional-language row and zero to Life Orientation at 68%. The source does not explain the category logic clearly enough to infer a universal language bonus or LO formula. It should not be used to resolve the faculty-level differences by guesswork.
 
-## 2. Current Computer Science pages disagree
+## 2. Computer Science source hierarchy and programme-page age
 
-Reviewed 18 December 2026; the pages do not consistently label their entry rules as a 2027 intake:
+Rechecked 19 December 2026. The two current parent department pages now display the same mainstream thresholds, but the individually coded route pages carry old publication/update metadata and a different Mathematics threshold:
 
-| Official page | Published minimum | Mathematics | Other published core thresholds |
+| Official page/source | Published minimum | Mathematics | Other published core thresholds / scope |
 |---|---:|---:|---|
-| Department Apply Now | 30 points | 50% | English 50%; Information Technology or Physical Sciences 50% |
-| Department Undergrad Programmes | 28 points | 60% | English 50%; Physical Sciences 50% |
-| Computer Science and Mathematics (SBSC21) | 30 points | 60% | English 50%; Physical Sciences or IT 50% |
-| Computer Science and Physics (SBSC22) | 30 points | 60% | English 50%; Physical Sciences 50% |
-| Computer Science and Statistics (SBSC23) | 30 points | 60% | English 50%; Physical Sciences or IT 50% |
+| Department Apply Now (parent page; intake year not stated) | 30 points | 50% | English 50%; Information Technology or Physical Sciences 50% |
+| Department Undergrad Programmes (parent page; intake year not stated) | 30 points | 50% | English 50%; Information Technology or Physical Sciences 50% |
+| Computer Science and Mathematics (SBSC21; published 14 May 2019, updated 9 May 2020) | 30 points | 60% | English 50%; Physical Sciences or IT 50% |
+| Computer Science and Physics (SBSC22; published 14 May 2019, updated 9 May 2020) | 30 points | 60% | English 50%; Physical Sciences 50% |
+| Computer Science and Statistics (SBSC23; published 14 May 2019, updated 9 May 2020) | 30 points | 60% | English 50%; Physical Sciences or IT 50% |
+| 2026 FSAE Undergraduate Prospectus (several CS combinations) | 28 points | 60% | English 50%; programme combination-specific Physical Sciences/IT requirements |
 
-The 2026 FSAE prospectus separately gives 28 points and Mathematics 60% for several Computer Science BSc combinations. This creates a published minimum-total discrepancy (28 versus 30); the top-level Apply Now page also gives a lower Mathematics threshold (50% versus 60%). The calculator must not choose between these without written clarification from UNIZULU.
+The current parent pages, when directly opened on 19 December 2026, agree with one another at 30 points and Mathematics 50%. The three individual route pages carry metadata showing publication on 14 May 2019 and update on 9 May 2020; they state Mathematics 60%. The 2026 FSAE handbook has a lower 28-point threshold and 60% Mathematics for several combinations. These sources do not identify one confirmed 2027 hierarchy. The 2026 FSAE handbook must not be treated as proof of 2027 requirements, and the older individually coded programme pages are not labelled as a 2027 intake. Bokamoso continues to store the three leads without any encoded APS floor or subject requirement.
 
-## Current Computer Science programme-page leads — 18 December 2026
+## Individually coded Computer Science page leads — metadata rechecked 19 December 2026
 
-A fresh check of the three named programme pages confirms that they are useful current discovery sources, but none states an intake year. Bokamoso now stores these as **three undated, review-only programme leads**, distinct from the nine detailed CAO 2027 Handbook records and the ten CAO index-only Education listings.
+The three individual programme pages are accessible but their page metadata shows they were published on **14 May 2019** and updated on **9 May 2020**. They do not identify a 2027 intake. Bokamoso therefore stores them as three legacy-page discovery leads with an explicit 2019/2020 source label, no sourceYear, no numeric APS floor and no subject thresholds. They remain separate from the nine detailed CAO 2027 Handbook records and ten CAO index-only Education listings.
 
 | Current programme-page lead | Programme code | Named page's published route details | Catalogue treatment |
 |---|---|---|---|
@@ -71,7 +74,7 @@ A fresh check of the three named programme pages confirms that they are useful c
 | BSc Computer Science with Physics | SBSC22 | 30 points; Mathematics 60%; English 50%; Physical Sciences 50% | Undated; no numeric points floor or subject threshold encoded |
 | BSc Computer Science with Statistics | SBSC23 | 30 points; Mathematics 60%; English 50%; Physical Sciences or Information Technology 50% | Undated; no numeric points floor or subject threshold encoded |
 
-The named pages do not resolve the discrepancy with their own parent pages: the departmental **Apply Now** page says 30 points and Mathematics 50%, while the departmental **Undergrad Programmes** page says 28 points and Mathematics 60%. The 2026 FSAE Handbook also gives 28 points and Mathematics 60% for several Computer Science combinations. These pages do not state a common applicable 2027 intake, and the exact programme-specific threshold hierarchy is not published clearly enough to select one set of numbers.
+The two parent department pages, when opened and checked on 19 December 2026, both state 30 points, Mathematics 50%, English 50%, and Information Technology or Physical Sciences 50%. The individually coded 2019/2020 route pages instead state 30 points and Mathematics 60%, with route-specific Physical Sciences/IT alternatives. The 2026 FSAE Handbook also lists 28 points and Mathematics 60% for several Computer Science combinations. This is a source-age and threshold-hierarchy problem, not a disagreement between the two currently rendered parent pages. No single 2027 route requirement is selected.
 
 For that reason, each of the three records has a zero placeholder APS floor, an explicit descriptive warning, no encoded subject requirement, no source year, and an admission-review flag. The exact route page is stored as the primary source; the two conflicting parent department pages and the 2026 FSAE Handbook are retained as supporting sources. All three remain review-only and cannot produce an APS, points deficit or eligibility decision.
 
@@ -126,6 +129,7 @@ https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 - Faculty of Education 2026 Undergraduate Handbook: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf
 - Faculty of Commerce, Administration and Law 2026 Handbook, section 6.2: https://www.fcal.unizulu.ac.za/wp-content/uploads/2026/01/FCAL-Handbook-2026.pdf
 - Faculty of Science, Agriculture and Engineering 2026 Undergraduate Prospectus: https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FSAE-Undergraduate-Handbook-2026.cleaned.pdf
+- Current FSAE Faculty Undergraduate Studies page (six-best, LO-excluded NSC method; no edition/intake year stated): https://www.science.unizulu.ac.za/undergraduate-studies/
 - Faculty of Humanities and Social Sciences 2026 Undergraduate Handbook: https://reg.unizulu.ac.za/wp-content/uploads/2026/01/FHSS-Undergrad-Handbook-2026.pdf
 - General 2026 Undergraduate Programmes brochure: https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf
 - Current Computer Science Apply Now page: https://www.science.unizulu.ac.za/cs/apply-now/
