@@ -22,18 +22,21 @@ try {
   assert.equal(TVET_COLLEGES.length, 50, 'The national public-college directory must contain all 50 colleges')
   assert.ok(TVET_COLLEGES.every((college) => college.website?.startsWith('https://')),
     'Every public college must have a direct HTTPS website link')
+  const tshwaneNorthDirectoryEntry = TVET_COLLEGES.find((college) => college.name === 'Tshwane North TVET College')
+  assert.equal(tshwaneNorthDirectoryEntry?.website, 'https://www.tnc.edu.za',
+    'Tshwane North must link to its current official .edu.za college website')
   const lephalale = TVET_COLLEGES.find((college) => college.name === 'Lephalale TVET College')
   assert.equal(lephalale?.website, 'https://www.dhet.gov.za/SitePages/L.aspx',
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 336,
-    'The current college-page catalogue must contain 321 source-linked programme listings across fifteen colleges')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 345,
+    'The current college-page catalogue must contain 345 source-linked programme listings across sixteen colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') &&
     offering.sourceCheckedAt === (
       offering.college === 'Sedibeng TVET College' ? '2026-12-16'
-        : offering.college === 'Ekurhuleni West TVET College' ? '2026-12-19'
+        : ['Ekurhuleni West TVET College', 'Tshwane North TVET College'].includes(offering.college) ? '2026-12-19'
           : ['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town', 'False Bay TVET College', 'Northlink TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'
     ),
   ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
@@ -50,6 +53,20 @@ try {
     'Waterberg College should expose the 22 entries grouped by official centre/campus pages')
   assert.equal(offeringsForCollege('Sekhukhune TVET College').length, 19,
     'Sekhukhune College should expose the 19 current NC(V) and NATED entries transcribed from its programme pages')
+  const tshwaneNorth = offeringsForCollege('Tshwane North TVET College')
+  assert.equal(tshwaneNorth.length, 9,
+    'Tshwane North should expose the nine occupational qualifications explicitly listed for 2027')
+  assert.ok(tshwaneNorth.every((offering) =>
+    offering.system === 'Occupational qualification' &&
+    offering.sourceUrl === 'https://www.tnc.edu.za/programmes' &&
+    offering.sourceCheckedAt === '2026-12-19',
+  ), 'Tshwane North 2027 routes must remain occupational-only and link to the official page with the source-check date')
+  assert.ok(tshwaneNorth.some((offering) => offering.programme === 'OC: Welder' && offering.campus === 'Mamelodi Campus' && offering.levelLabel === 'NQF Level 4 · 373 credits'),
+    'TNC Welder must preserve the 2027 NQF level, credits and Mamelodi campus')
+  assert.ok(tshwaneNorth.some((offering) => offering.programme === 'OC: FITTER & TURNER' && offering.campus === 'Temba Campus' && offering.levelLabel === 'NQF Level 4 · 548 credits'),
+    'TNC Fitter and Turner must preserve the published Temba campus and credits')
+  assert.ok(tshwaneNorth.some((offering) => offering.programme === 'OC: Plumbing' && offering.campus === 'Soshanguve North Campus'),
+    'TNC Plumbing must preserve the published Soshanguve North campus')
   assert.equal(offeringsForCollege('Buffalo City TVET College').length, 0,
     'An untranscribed college must not receive invented NC(V) or NATED programme listings')
   assert.equal(offeringsForCollege('Letaba TVET College').length, 13,
@@ -417,7 +434,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 public college destinations; 336 college-page programme listings across fifteen colleges including Ekurhuleni West (13 NC(V), 10 NATED) and Sedibeng (9 NC(V), 17 occupational routes); 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 public college destinations; 345 college-page programme listings across sixteen colleges including Tshwane North (9 2027 occupational routes), Ekurhuleni West (13 NC(V), 10 NATED) and Sedibeng (9 NC(V), 17 occupational routes); 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }

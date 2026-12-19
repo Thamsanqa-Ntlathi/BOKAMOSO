@@ -20,7 +20,7 @@ export const TVET_COLLEGES: TvetCollege[] = [
   { name: "Ekurhuleni West TVET College", province: "Gauteng" , website: 'https://www.ewc.edu.za' },
   { name: "Sedibeng TVET College", province: "Gauteng" , website: 'https://www.sedcol.co.za' },
   { name: "South West Gauteng TVET College", province: "Gauteng" , website: 'https://www.swgc.co.za' },
-  { name: "Tshwane North TVET College", province: "Gauteng" , website: 'https://www.tnc4fet.co.za' },
+  { name: "Tshwane North TVET College", province: "Gauteng" , website: 'https://www.tnc.edu.za' },
   { name: "Tshwane South TVET College", province: "Gauteng" , website: 'https://www.tsc.edu.za' },
   { name: "Western TVET College", province: "Gauteng" , website: 'https://www.westcol.co.za' },
   { name: "Capricorn TVET College", province: "Limpopo" , website: 'https://capricornonline.co.za' },
@@ -336,6 +336,7 @@ const FALSE_BAY_SOURCE_CHECK_DATE = '2026-12-15'
 const NORTHLINK_SOURCE_CHECK_DATE = '2026-12-15'
 const SEDIBENG_SOURCE_CHECK_DATE = '2026-12-16'
 const EWC_SOURCE_CHECK_DATE = '2026-12-19'
+const TNC_SOURCE_CHECK_DATE = '2026-12-19'
 
 const collegeOffering = (
   id: string,
@@ -727,6 +728,15 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   collegeOffering("sedcol-occupational-conference-event-organiser", "Sedibeng TVET College", "Occupational Certificate: Conference and Event Organiser", "Occupational qualification", "NQF Level 5", "https://www.sedcol.co.za/programmes.aspx", "Vanderbijlpark Campus", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
   collegeOffering("sedcol-occupational-marketing-coordinator", "Sedibeng TVET College", "Occupational Certificate: Marketing Coordinator", "Occupational qualification", "NQF Level 5", "https://www.sedcol.co.za/programmes.aspx", "Vanderbijlpark and Sebokeng Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
   collegeOffering("sedcol-occupational-office-administrator", "Sedibeng TVET College", "Occupational Certificate: Office Administrator", "Occupational qualification", "NQF Level 5", "https://www.sedcol.co.za/programmes.aspx", "Sebokeng and Heidelberg Campuses", undefined, undefined, SEDIBENG_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-welder", "Tshwane North TVET College", "OC: Welder", "Occupational qualification", "NQF Level 4 · 373 credits", "https://www.tnc.edu.za/programmes", "Mamelodi Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-solar-photovoltaic", "Tshwane North TVET College", "OC: Solar PhotoVolTaic", "Occupational qualification", "NQF Level 4 · 344 credits", "https://www.tnc.edu.za/programmes", "Mamelodi Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-ecd-practitioner", "Tshwane North TVET College", "OC: ECDP", "Occupational qualification", "NQF Level 4 · 131 credits", "https://www.tnc.edu.za/programmes", "Pretoria Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-chef", "Tshwane North TVET College", "OC: CHEF", "Occupational qualification", "NQF Level 5 · 558 credits", "https://www.tnc.edu.za/programmes", "Pretoria Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-hairdresser", "Tshwane North TVET College", "OC: HAIRDRESSER", "Occupational qualification", "NQF Level 5 · 540 credits", "https://www.tnc.edu.za/programmes", "Pretoria Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-fitter-turner", "Tshwane North TVET College", "OC: FITTER & TURNER", "Occupational qualification", "NQF Level 4 · 548 credits", "https://www.tnc.edu.za/programmes", "Temba Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-electrician", "Tshwane North TVET College", "OC: Electrician", "Occupational qualification", "NQF Level 4 · 360 credits", "https://www.tnc.edu.za/programmes", "Rosslyn Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-automotive-motor-mechanics", "Tshwane North TVET College", "OC: Automotive Motor Mechanics", "Occupational qualification", "NQF Level 4 · 540 credits", "https://www.tnc.edu.za/programmes", "Rosslyn Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
+  collegeOffering("tnc-2027-oc-plumbing", "Tshwane North TVET College", "OC: Plumbing", "Occupational qualification", "NQF Level 4 · 360 credits", "https://www.tnc.edu.za/programmes", "Soshanguve North Campus", undefined, undefined, TNC_SOURCE_CHECK_DATE),
 ]
 
 function canonicalCollegeName(collegeName: string): string {
