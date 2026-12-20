@@ -424,7 +424,7 @@ try {
           match.aps.total === 0 &&
           match.aps.max === 0 &&
           match.apsShort === 0 &&
-          match.requiredAps === 0 &&
+          match.requiredAps === course.minAps &&
           match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated'))
       }), `${university.short} programme leads must remain review-only for the ${scenario}-marks profile`)
     }
