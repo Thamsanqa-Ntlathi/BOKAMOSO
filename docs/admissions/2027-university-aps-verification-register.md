@@ -198,6 +198,8 @@ The current official [ICT department page](https://www.mut.ac.za/faculty-of-appl
 - Four-year IT ECP: **23 points from the best six**, also excluding LO and including English plus Mathematics or Mathematical Literacy; English HL/FAL Level 3; Mathematics Level 2 or Mathematical Literacy Level 3.
 - The department reserves selection through ranking and/or entrance testing; minimums do not guarantee a place. The page does not identify an intake year.
 
+The current official site navigation was also followed through on 20 December 2026. Its “University Calendar 2027” target is an institutional calendar, while “Information, Regulations and University Calendar” resolves to the **2026 General Rules and Regulations Handbook** dated 14 January 2026. The canonical “MUT First Year Prospectus” link still resolves to the 2026 prospectus. These 2027 calendar and 2026 policy documents are not interchangeable: no official 2027 general admissions/rules edition was verified in this check. The 2026 prospectus page 7 repeats the 90–100%=8 through 40–49%=3 table but has no published row below 40%, and it does not define a general LO or counted-subject rule. The 2027 calendar is not used as admissions evidence.
+
 The currently linked official [2026 First-Year Prospectus](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) gives 25 points for mainstream IT and 23 for ECP, so the live department's mainstream 24-point threshold conflicts with the prospectus's 25-point figure. The 2026 prospectus is not a confirmed 2027 replacement policy.
 
 Other live department pages reinforce the route differences: Marketing has its own subject combination and excludes LO and achievement levels 1–2; Public Management explicitly describes 25 points excluding LO; Accounting and Law has its own subject and three-additional-subject requirements. The 2026 prospectus also prints different programme-specific subject baskets for Marketing, Office Management & Technology and Public Management. These conditions must not be collapsed into the general best-five method or used to infer a universal subject count.
@@ -209,6 +211,8 @@ Sources (all accessed/rechecked 20 December 2026; source year explicitly stated 
 - Apply page and faculty subject requirements (current; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
 - ICT department admission rules (current; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
 - First-Year Prospectus 2026 (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
+- 2026 General Rules and Regulations Handbook (dated 14 January 2026; not a 2027 rules edition): https://www.mut.ac.za/wp-content/uploads/2026/01/2026-General-Rules-and-Regulation-Handbook-14-Jan-2026.pdf
+- University Calendar 2027 (institutional calendar, not APS policy): https://www.mut.ac.za/wp-content/uploads/2026/12/Institutional-Calendar-2027.pdf
 - Marketing department requirements (current; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
 - Public Administration and Economics department requirements (current; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-public-administration-and-economics/
 - Accounting and Law department requirements (current; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/

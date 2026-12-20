@@ -6,6 +6,20 @@
 
 ## Live official-source recheck — 20 December 2026
 
+## 2027 rules, calendar and prospectus link-target reconciliation — 20 December 2026
+
+A further click-through review of MUT's own current faculty navigation distinguishes the documents labelled or linked as “2027” from the actual admissions-policy material:
+
+- The current Faculty of Engineering navigation exposes **University Calendar 2027**, which resolves to the university's 2027 institutional calendar: https://www.mut.ac.za/wp-content/uploads/2026/12/Institutional-Calendar-2027.pdf. This is a calendar, not a replacement APS/admissions policy.
+- The site’s **Information, Regulations and University Calendar** link resolves to the **2026 General Rules and Regulations Handbook**, dated 14 January 2026: https://www.mut.ac.za/wp-content/uploads/2026/01/2026-General-Rules-and-Regulation-Handbook-14-Jan-2026.pdf. The linked PDF is explicitly the 2026 rules edition. It cannot establish the 2027 admissions formula.
+- The current official **MUT First Year Prospectus** link still resolves to the **2026 First-Year Prospectus**, not a 2027 first-year prospectus: https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf.
+- The 2026 prospectus page headed “How to calculate your points for admission” shows 90–100%=8, 80–89%=7, 70–79%=6, 60–69%=5, 50–59%=4 and 40–49%=3. The score table supplies no row below 40%; it does not state a general LO rule or the general five-subject selection pool. Its general section says programme requirements vary and that a minimum of 25 points is generally required.
+
+The link labels therefore must not be interpreted as proof that a 2027 admissions/rules handbook is available. At this recheck, the documents directly reachable from the official navigation are a 2027 institutional calendar, a 2026 general rules handbook and a 2026 first-year prospectus. This strengthens the year-scope warning: there is still no verified, inspectable 2027 MUT source that fills the lower point bands, establishes the university-wide LO treatment or resolves best-five versus route-specific best-six counting.
+
+**Decision:** retain the pending calculator state. Do not label the 2026 rulebook or prospectus as 2027 policy, and do not use the 2027 calendar as evidence of an admissions formula.
+
+
 The current official [Admission Requirements page](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) was opened again on 20 December. It still states that each faculty's points aggregate uses the **best five subjects** and displays NSC values only from 40–49%=3 through 90–100%=8. It does not publish a 0–39% conversion, name an intake year, or define a university-wide Life Orientation rule. The page footer carries a 2025 copyright notice; this is not an intake-year or prospectus-edition statement.
 
 The canonical live [ICT department page](https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/) gives a more specific, route-scoped construction:
