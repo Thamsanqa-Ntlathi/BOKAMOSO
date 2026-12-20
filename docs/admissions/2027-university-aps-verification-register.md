@@ -287,18 +287,20 @@ Sources (official SMU pages rechecked 20 December 2026; live school pages do not
 - Science and Technology programme list: https://www.smu.ac.za/schools/science-and-technology/school-of-science-and-technology-undergraduate-programmes/
 
 ### Sol Plaatje University (SPU)
-**Status: pending — the latest directly retrievable official undergraduate prospectus remains the 2026 edition; no complete 2027 scoring specification has been verified. Rechecked 18 December 2026.**
+**Status: pending — a 2027-labelled third-party prospectus copy has now been inspected, but the official SPU short-link remains unreadable and the copy does not define subject selection or bonus/LO aggregation. Rechecked 20 December 2026.**
 
 The official SPU application page states that applications for the **2027 academic year** were open until **31 October 2026**. That deadline has passed.
 
 The official all-faculty programme index explicitly lists a “2027 Prospectus” menu item, and SPU's official university LinkedIn post advertises the same undergraduate prospectus short URL, `https://bit.ly/42LY3gF`. The redirect target was not readable during the 19 December recheck, so the linked document's contents and scoring rules remain unverified. SPU's separate official admission-requirements page has a title referring to 2025 while its body explicitly says that minimum academic requirements are for **2026**; this title/body mismatch is not treated as 2027 evidence. The latest directly retrievable prospectus PDF hosted on SPU's own domain remains the **2026 Undergraduate Prospectus**.
 
-A document titled **Sol Plaatje University Undergraduate Prospectus 2027** has surfaced on a third-party host:
+A document titled **Sol Plaatje University Undergraduate Prospectus 2027** has now been opened and inspected on a third-party host:
 https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
 
-Its cover identifies it as the 2027 edition, and its admission-requirements page reproduces the same points table as SPU's official 2026 prospectus and official calculator image. This is useful discovery evidence, but the third-party host does not establish the PDF's provenance or prove that it is the copy linked by SPU. The table is not enough to verify the full subject-slot selection or bonus aggregation rule. The 2027 copy therefore remains a research lead, not an authoritative source for enabling the calculator.
+Its cover identifies it as the 2027 edition. Printed page 2 gives the full base NSC bands (0–29%=1 through 90–100%=8), one combined “Mathematics And Language (HL)” bonus column (+2 for 60–100%, +1 for 40–59%, 0 below 40%) and a separate LO column (4, 3, 2, 1, then 0 below 60%). It says English HL Level 4 or FAL Level 5 is required and that the language bonus applies to any official Home Language. However, it does not state how many academic subjects count, how they are selected, whether the combined bonus is applied once or per eligible subject, or how LO is incorporated/capped.
 
-The 2026 prospectus does publish a weighted points table:
+The official SPU prospectus index still links the short URL `https://bit.ly/42LY3gF`, which remains unreadable in this inspection; its page title is “Prospectus 2026”, while the official all-faculty menu labels the same link “2027 Prospectus”. A second third-party mirror says it was downloaded from MyCourses, but does not authenticate the source file. The 2027-labelled copy also lists PGCE SAQA ID 119076, compared with 119074 in SPU's official 2026 prospectus. This identifier difference is unresolved. The table matches the official 2026 score matrix, which corroborates the content but cannot establish provenance or a complete 2027 method. The copy is now an inspected secondary source, not primary evidence for activating a calculator.
+
+The official 2026 prospectus and the inspected third-party 2027-labelled copy both publish the same weighted points table:
 - NSC score: 90–100% = 8; 80–89% = 7; 70–79% = 6; 60–69% = 5; 50–59% = 4; 40–49% = 3; 30–39% = 2; 0–29% = 1.
 - One combined additional-points column is headed **Mathematics and Language (HL)**: +2 for 60–100%, +1 for 40–59%, and 0 below 40%. It is not presented as two separate columns or as a clear per-subject multiplication rule.
 - Life Orientation has its own separate points column: 4 at 90–100%, 3 at 80–89%, 2 at 70–79%, 1 at 60–69%, and 0 below 60%. The source does not explain how this LO column is incorporated into the final total or capped.
@@ -323,7 +325,8 @@ Sources (official SPU pages; reviewed 19 December 2026):
 - Official 2026 Undergraduate Prospectus, admission scoring table (PDF page 2): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
 - Official SPU admission-requirements page (states its requirements are for 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
 - Official SPU APS scoring-table image: https://www.spu.ac.za/wp-content/uploads/2018/11/SPU-Admission-calculator-295x300.png
-- Third-party 2027 prospectus copy (discovery lead only; not used as a primary source): https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
+- Third-party 2027-labelled prospectus copy (inspected secondary evidence only; provenance not authenticated): https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
+- Second third-party mirror identifying MyCourses as its download source: https://schoolhive.co.za/wp-content/uploads/2026/04/Sol-Plaatje-University-SPU-Prospectus-1_compressed.pdf
 
 ### University of Zululand (UNIZULU)
 **Status: pending — 2026 faculty frameworks differ; an undated FSAE faculty page clarifies only that faculty's six-best method, the 2027-labelled external-host booklet is not a verified university publication, and the old coded CS pages conflict with the current parent pages. Rechecked 20 December 2026.**

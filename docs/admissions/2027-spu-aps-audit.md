@@ -52,6 +52,40 @@ The official 2026 calculator image also confirms the scoring columns, but not th
 
 Until the 2027 document behind SPU's official short URL can be retrieved and its complete scoring method checked, keep any third-party copy as a research lead only. Do not retag the ten historical course rows as 2027 or activate a calculator.
 
+### Full inspection of the third-party-hosted 2027 prospectus copy — 20 December 2026
+
+The PDF at the MyCourses-hosted URL was opened and its first admission-requirements page inspected, rather than relying on search snippets. It is explicitly titled **Sol Plaatje University — Undergraduate Prospectus 2027: General Information and Admission Requirements** on its cover and the APS table appears on printed page 2 (PDF page 3 in the parsed viewer).
+
+The 2027-labelled copy prints the following complete NSC base-point conversion and two additional columns:
+
+| NSC percentage | Base SPU points | Combined “Mathematics And Language (HL)” bonus column | Separate LO points column |
+|---|---:|---:|---:|
+| 90–100% | 8 | +2 | 4 |
+| 80–89% | 7 | +2 | 3 |
+| 70–79% | 6 | +2 | 2 |
+| 60–69% | 5 | +2 | 1 |
+| 50–59% | 4 | +1 | 0 |
+| 40–49% | 3 | +1 | 0 |
+| 30–39% | 2 | 0 | 0 |
+| 0–29% | 1 | 0 | 0 |
+
+The same page says all programmes require English HL Level 4 or English FAL Level 5, and that additional language points apply to any official language taken as Home Language. The table still does **not** define the counted-subject basket, how many academic subjects are summed, whether the combined bonus is applied once or separately for Mathematics and each eligible Home Language, or how the separate LO points enter/cap the final total. The document therefore does not yet supply a complete implementable algorithm.
+
+**Provenance checks and conflicts:**
+- The official SPU prospectus index still points to `https://bit.ly/42LY3gF`, but that short-link destination remains inaccessible to this web inspection. The official page is titled “Prospectus 2026”, while the separate all-faculty menu calls the link “2027 Prospectus”.
+- A second third-party mirror of the 2027-labelled PDF identifies its download source as `www.mycourses.co.za`, corroborating that the MyCourses file is a circulating copy, but not proving it is the exact file currently linked by SPU.
+- The 2027-labelled copy's programme overview prints PGCE SAQA ID **119076**, whereas SPU's official 2026 prospectus prints **119074**. This may reflect an edition correction or a copy/version discrepancy; without an SPU-controlled 2027 file, it is unresolved and should not be silently reconciled.
+- The 2027 table's point bands and bonus columns match the official 2026 scoring table. That consistency is useful corroboration, but does not authenticate the copy or prove that the complete scoring/selection rules are unchanged for 2027.
+
+**Decision:** this advances the third-party item from an uninspected lead to an inspected, 2027-labelled secondary copy. It does not become primary evidence. Keep SPU pending; do not enable a calculator or re-label the ten 2026 course records as 2027. The three undated current-page leads also remain undated.
+
+Sources:
+- 2027-labelled MyCourses-hosted PDF, cover and APS table (printed page 2): https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
+- Second mirror showing “Downloaded from: www.mycourses.co.za”: https://schoolhive.co.za/wp-content/uploads/2026/04/Sol-Plaatje-University-SPU-Prospectus-1_compressed.pdf
+- Official SPU prospectus index and short-link: https://www.spu.ac.za/index.php/prospectus-2026/
+- Official all-faculty page with “2027 Prospectus” menu label: https://www.spu.ac.za/index.php/all-faculty-programmes/
+- Official 2026 Undergraduate Prospectus (PGCE identifier cross-check and prior-year APS table): https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
+
 ## What the official 2026 prospectus says
 
 On the admission-requirements page (prospectus page 2), SPU publishes these point bands:
