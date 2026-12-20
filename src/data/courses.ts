@@ -8255,6 +8255,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":21,"tech-maths":21,"maths-lit":22},
     nscEndorsement: 'diploma',
@@ -8271,6 +8277,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
@@ -8287,12 +8299,18 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
     requirements: [eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 50, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 50, 'tech-maths': 50, 'maths-lit': 50 } }, { anyOf: ['tourism', 'geography', 'business-studies', 'history'], min: 50, label: 'One listed Tourism subject' }],
     careers: ["Tourism officer","Tour operator","Destination management coordinator"],
-    note: "The 2027 table requires English Level 4, Mathematics/Technical Mathematics or Mathematical Literacy Level 4, and one of Tourism, Geography, Business Studies or History at Level 4. APS 20 / 21 excluding Life Orientation; a mature-age employment-based exemption is described separately.",
+    note: "The 2027 table requires English Level 4, Mathematics/Technical Mathematics or Mathematical Literacy Level 4, and one of Tourism, Geography, Business Studies or History at Level 4. APS 20 / 21 excluding Life Orientation; a mature-age employment-based exemption is described separately. The current undated Human Sciences programme page instead lists Mathematics/Technical Mathematics at Level 3 (40%) or Mathematical Literacy at Level 4 (50%). Because the live page does not identify an intake year and conflicts with the official 2027 brochure, the 2027 brochure value is retained; confirm this subject threshold with VUT.",
   },
   {
     id: "vut-dip-public-relations-management",
@@ -8303,12 +8321,18 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
     requirements: [eng(50), { anyOf: ['maths', 'tech-maths', 'maths-lit'], min: 40, label: 'Mathematics / Technical Mathematics or Mathematical Literacy', minimumBySubject: { maths: 40, 'tech-maths': 40, 'maths-lit': 40 } }, vutOtherLanguage(50)],
     careers: ["Public relations officer","Communications assistant","Media liaison coordinator"],
-    note: "The 2027 table requires English Level 4, Mathematics/Technical Mathematics or Mathematical Literacy Level 3, and another language at Level 4. APS 20 / 21 excluding Life Orientation.",
+    note: "The 2027 table requires English Level 4, Mathematics/Technical Mathematics or Mathematical Literacy Level 3, and another language at Level 4. APS 20 / 21 excluding Life Orientation. The current undated Human Sciences programme page instead lists Mathematical Literacy at Level 4 (50%), while retaining Mathematics/Technical Mathematics at Level 3. Because the live page does not identify an intake year and conflicts with the official 2027 brochure, the 2027 brochure value is retained; confirm this subject threshold with VUT.",
   },
   {
     id: "vut-dip-ecotourism-management",
@@ -8319,6 +8343,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
@@ -8335,6 +8365,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":23,"tech-maths":23,"maths-lit":24},
     nscEndorsement: 'diploma',
@@ -8351,6 +8387,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":23,"tech-maths":23,"maths-lit":24},
     nscEndorsement: 'diploma',
@@ -8367,6 +8409,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":21,"tech-maths":21,"maths-lit":22},
     nscEndorsement: 'diploma',
@@ -8383,6 +8431,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'diploma',
@@ -8400,6 +8454,10 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
       {
         label: 'VUT Faculty of Human Sciences official page — current Prospectus link',
         url: 'https://vut.ac.za/faculty-of-human-sciences/',
@@ -8425,6 +8483,12 @@ COURSES.push(
     sourceYear: VUT_SOURCE_YEAR,
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
+    supportingSources: [
+      {
+        label: 'VUT current Human Sciences programme page — intake year not stated; cross-check only',
+        url: 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/',
+      },
+    ],
     admissionReview: VUT_ADMISSION_REVIEW,
     minApsBySubject: {"maths":20,"tech-maths":20,"maths-lit":21},
     nscEndorsement: 'bachelor',
