@@ -1,6 +1,6 @@
 # VUT 2027 programme requirements audit
 
-**Evidence checked:** 19 December 2026  
+**Evidence checked:** 20 December 2026  
 **Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
 **Implementation:** 46 programme research leads; institution APS remains pending.
 
@@ -168,6 +168,25 @@ The 2026 prospectus's general NSC score-conversion table is printed on page 6 an
 
 Official current faculty-page link:
 - [VUT Faculty of Human Sciences prospectus download (filename says 2025; internal edition history says 2026)](https://vut.ac.za/wp-content/uploads/2026/03/Prospectus-Faculty-of-Human-Sciences-2025.pdf) — edition history, front matter; Table 1, printed page 6; BEd admission and qualification table, printed page 8.
+
+## Current live Human Sciences programme-page cross-check — 20 December 2026
+
+The current official [Human Sciences programmes page](https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/) was checked directly. It publishes 11 programme cards and provides route-specific subject levels, APS totals, and selection notes. The 11 cards correspond to the 11 Human Sciences records already held in the 2027 catalogue: Fashion / Photography / Graphic Design / Fine Art; Food Service Management; Tourism Management; Public Relations Management; Ecotourism Management; Legal Assistance; Labour Law; Safety Management; Policing; BEd Senior Phase & FET Teaching; and Bachelor of Communication Studies.
+
+The page is a current live university source, but it does **not** state the intake year. Its global navigation says “Apply for 2027” and its footer is copyright 2026, but neither establishes that every admission value on this page is a confirmed 2027 rule. The records therefore retain the dated 2027 *Undergraduate Minimum Admission Requirements* brochure as their primary source and link this live page only as an undated cross-check. No 2027 source year has been inferred from the page itself.
+
+### Two route-level discrepancies preserved for manual confirmation
+
+- **Diploma in Tourism Management:** the 2027 general requirements brochure lists Mathematics / Technical Mathematics or Mathematical Literacy at Level 4. The current live page lists Mathematics / Technical Mathematics at Level 3 (40%) or Mathematical Literacy at Level 4 (50%). The 2027 brochure requirement remains the stored primary threshold; the current-page difference is now visible in the course note. Do not silently lower the 2027 Mathematics threshold.
+- **Diploma in Public Relations Management:** the 2027 general requirements brochure lists Mathematics / Technical Mathematics or Mathematical Literacy at Level 3. The current live page lists Mathematics / Technical Mathematics at Level 3 but Mathematical Literacy at Level 4 (50%). The 2027 brochure requirement remains the stored primary threshold; the current-page difference is now visible in the course note. Do not silently raise or replace the 2027 Mathematical Literacy threshold.
+
+For the other nine routes, the live page's visible subject levels and published point totals align with the 2027 brochure at the level shown. The live page also confirms the Fashion route's practical interview and portfolio submission, and the BEd 22 / 24 totals that match the 2027 brochure rather than the inconsistent 2026 BEd paragraph.
+
+The live page describes a mature-age employment-based exemption for several diploma routes: applicants aged 23 with Grade 12 who do not meet the listed requirements may submit proof of permanent employment in a related field. Because the page does not state an intake year or define the full scope/approval conditions of this alternative, Bokamoso records it as an audit finding only and does not present it as a confirmed 2027 route.
+
+All 11 Human Sciences records now link to the live page with an explicit “intake year not stated; cross-check only” label. This adds no new programme records and does not resolve VUT's institution-wide APS method. The 2027 subject-selection, category-bonus stacking and faculty-scope questions remain open. The page does not provide campus mappings, official qualification codes or SAQA IDs, so none have been inferred.
+
+Source checked: [VUT Human Sciences programmes page](https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/) (live page, accessed 20 December 2026; intake year not stated). Primary comparison: [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf).
 
 ## Data limitations
 
