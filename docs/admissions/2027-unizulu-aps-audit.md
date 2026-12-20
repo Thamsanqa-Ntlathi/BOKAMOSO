@@ -1,13 +1,40 @@
 # University of Zululand (UNIZULU) — APS verification audit
 
-**Reviewed:** 19 December 2026  
+**Reviewed:** 20 December 2026  
 **Decision:** pending — no common 2027 university-wide method is verified.
 
 ## Executive finding
 
 UNIZULU's available official sources contain several materially different faculty admission constructions. In addition, the current Computer Science departmental pages do not agree on the minimum points total or Mathematics threshold for mainstream Computer Science. These differences are sufficient reason to keep the calculator disabled. A programme threshold or a 2026 faculty rule is not a substitute for a complete 2027 institution-wide formula.
 
-## 1. 2026 faculty scoring rules are not interchangeable
+## 1. 2027-labelled booklet discovered on an external host — 20 December 2026
+
+A publication titled **“compressed Final Undergrad Programmes 2027”** is visible on FlipHTML5. The platform page attributes it to a publisher account labelled **“UNIZULU Official”** and gives a publication date of **4 March 2026**. This is a useful new discovery lead, but the copy is hosted at `fliphtml5.com`, not on a UNIZULU-controlled `.ac.za` domain. This review did not verify a matching downloadable 2027 booklet on the university's own domain or independently authenticate the external copy's provenance.
+
+The booklet's admission-points table displays this NSC conversion:
+
+| NSC percentage | Displayed points |
+|---|---:|
+| 90–100% | 8 |
+| 80–89% | 7 |
+| 70–79% | 6 |
+| 60–69% | 5 |
+| 50–59% | 4 |
+| 40–49% | 3 |
+| 30–39% | 2 |
+| 10–29% | 1 |
+
+**No 0–9% band is displayed.** Do not extend the 1-point band to 0–9% or borrow a lower band from a different faculty document.
+
+The worked example lists English Home Language 75% = 6, another language 90% = 8, Mathematics 80% = 7, Life Sciences 62% = 5, Physical Sciences 72% = 6, and Life Orientation 68% = 0, for a displayed total of 32. This shows how one example treats one LO mark; it does not by itself establish a universal LO exclusion or explain how many academic subjects are counted, whether the highest subjects are selected, or how language rows are selected when a learner has additional subjects. The booklet's table and worked example therefore do not define a complete reusable calculator algorithm.
+
+There is also an internal date-quality warning: the booklet says the 2027 application cycle opens on **1 March 2026**, while multiple faculty sections display **31 October 2025** closing dates; another duplicated faculty section displays **31 October 2026**. The inconsistent dates reinforce that the external copy must be confirmed against a university-hosted final edition before it can govern a 2027 calculation.
+
+**Decision:** record the conversion and worked example as discovery evidence only. Keep `UNIZULU.method = 'pending'`, maximum 0, and every route unscored. The 2026 official faculty-specific differences and the unresolved Computer Science source hierarchy remain material blockers.
+
+Source reviewed: https://fliphtml5.com/prrgi/jzqr/ (external-hosted item titled “compressed Final Undergrad Programmes 2027”, publisher label “UNIZULU Official”, platform publication date 4 March 2026).
+
+## 2. 2026 faculty scoring rules are not interchangeable
 
 ### Faculty of Education
 
@@ -49,7 +76,7 @@ The 2026 FHSS Handbook says faculty rules supersede departmental rules. For bach
 
 The general 2026 brochure's NSC table shows 80–100%=7. Its worked example assigns 8 points to a 90% additional-language row and zero to Life Orientation at 68%. The source does not explain the category logic clearly enough to infer a universal language bonus or LO formula. It should not be used to resolve the faculty-level differences by guesswork.
 
-## 2. Computer Science source hierarchy and programme-page age
+## 3. Computer Science source hierarchy and programme-page age
 
 Rechecked 19 December 2026. The two current parent department pages now display the same mainstream thresholds, but the individually coded route pages carry old publication/update metadata and a different Mathematics threshold:
 
@@ -80,7 +107,7 @@ For that reason, each of the three records has a zero placeholder APS floor, an 
 
 The UNIZULU catalogue now contains **22 references**: nine detailed 2027 CAO Handbook routes, ten 2027 CAO index-only Education listings, and three undated Computer Science departmental-page leads. This is programme discovery, not confirmation that these three routes are open for the 2027 intake.
 
-## 3. Product and data decision
+## 4. Product and data decision
 
 - Keep `UNIZULU.method = 'pending'` and maximum score 0.
 - Continue showing no calculated APS, points deficit or eligibility outcome for UNIZULU.
@@ -89,7 +116,7 @@ The UNIZULU catalogue now contains **22 references**: nine detailed 2027 CAO Han
 - Do not apply the FCAL 8-point conversion to FSAE or FHSS.
 - Do not treat the current CS departmental pages as one consistent admission rule.
 
-## 4. What would resolve the blocker
+## 5. What would resolve the blocker
 
 UNIZULU should provide one current 2027 rule set or written confirmation covering:
 1. percentage-to-point mapping for each relevant faculty;
@@ -124,7 +151,7 @@ All nine entries in `src/data/courses.ts` carry source year 2027, the official C
 Official 2027 source:
 https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 
-## 5. Official source register
+## 6. Official source register
 
 - Faculty of Education 2026 Undergraduate Handbook: https://www.unizulu.ac.za/wp-content/uploads/2026/01/FEDU-Undergraduate-Handbook-2026.pdf
 - Faculty of Commerce, Administration and Law 2026 Handbook, section 6.2: https://www.fcal.unizulu.ac.za/wp-content/uploads/2026/01/FCAL-Handbook-2026.pdf
@@ -137,6 +164,7 @@ https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 - Current Computer Science and Mathematics (SBSC21): https://www.science.unizulu.ac.za/cs/computer-science-and-mathematics-sbsc21/
 - Current Computer Science and Physics (SBSC22): https://www.science.unizulu.ac.za/cs/computer-science-and-physics-sbsc22/
 - Current Computer Science and Statistics (SBSC23): https://www.science.unizulu.ac.za/cs/computer-science-and-statistics-sbsc23/
+- External-hosted 2027-labelled FlipHTML5 discovery lead (publisher label “UNIZULU Official”; provenance and final edition not independently confirmed): https://fliphtml5.com/prrgi/jzqr/
 
 ## Additional CAO 2027 Education listings
 

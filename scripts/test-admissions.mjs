@@ -2786,7 +2786,14 @@ try {
     unizulu.methodNote.includes('30 points and Mathematics 50%') &&
     unizulu.methodNote.includes('30 points and Mathematics 60%'),
     'UNIZULU directory warning must preserve the faculty-scoped FSAE method and the current parent-page vs dated route-page Computer Science conflict')
-  const unizuluProgrammeRoutes = COURSES.filter((course) => course.uni === 'uzulu')
+  assert.ok(unizulu.methodNote.includes('FlipHTML5') &&
+     unizulu.methodNote.includes('0–9% band') &&
+     unizulu.methodNote.includes('unconfirmed provenance') &&
+     unizulu.methodNote.includes('universal LO treatment'),
+     'UNIZULU must disclose the external-host 2027 booklet limits instead of silently treating it as verified')
+   assert.equal(unizulu.max, 0,
+     'The external-host booklet must not enable a provisional university-wide UNIZULU APS maximum')
+   const unizuluProgrammeRoutes = COURSES.filter((course) => course.uni === 'uzulu')
   const unizuluHandbookRoutes = unizuluProgrammeRoutes.filter((course) =>
     course.programmeSourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
   )

@@ -316,9 +316,11 @@ Sources (official SPU pages; reviewed 19 December 2026):
 - Third-party 2027 prospectus copy (discovery lead only; not used as a primary source): https://studies.mycourses.co.za/assets/uploads/prospectuses/sol-plaatje-university-prospectus.pdf
 
 ### University of Zululand (UNIZULU)
-**Status: pending — 2026 faculty frameworks differ; an undated FSAE faculty page clarifies only that faculty's six-best method, and the old coded CS pages conflict with the current parent pages. Rechecked 19 December 2026.**
+**Status: pending — 2026 faculty frameworks differ; an undated FSAE faculty page clarifies only that faculty's six-best method, the 2027-labelled external-host booklet is not a verified university publication, and the old coded CS pages conflict with the current parent pages. Rechecked 20 December 2026.**
 
 The current official source set still does not establish one common university-wide NSC score method. The 2026 documents are useful evidence for faculty-specific research, but are not a substitute for an official 2027-wide specification. The official FSAE Undergraduate Studies webpage adds a current but undated faculty-scoped description of the six-best NSC method, excluding LO and using a 1–7 scale; it does not apply to the other faculties.
+
+**New discovery check — 20 December 2026:** a 2027-labelled booklet is visible on FlipHTML5 under a publisher account labelled “UNIZULU Official” (platform publication date 4 March 2026). Its table gives 8 points for 90–100% down to 1 point for 10–29%, with no 0–9% band. A worked example gives 0 points for a 68% Life Orientation mark, but does not state a universal LO rule or a counted-subject selection method. Multiple faculty sections show 31 October 2025 closing dates despite the booklet's statement that the 2027 cycle opens on 1 March 2026; one duplicated section shows 31 October 2026. The copy is externally hosted and its final official provenance is not independently confirmed. It is discovery evidence only and does not resolve the 2027-wide method. See the UNIZULU audit for the full distinction.
 
 **Faculty evidence (all documents explicitly identify themselves as 2026):**
 
@@ -351,6 +353,7 @@ Sources (official UNIZULU pages and publications; source year stated above):
 - Current Computer Science and Mathematics (SBSC21) page: https://www.science.unizulu.ac.za/cs/computer-science-and-mathematics-sbsc21/
 - Current Computer Science and Physics (SBSC22) page: https://www.science.unizulu.ac.za/cs/computer-science-and-physics-sbsc22/
 - Current Computer Science and Statistics (SBSC23) page: https://www.science.unizulu.ac.za/cs/computer-science-and-statistics-sbsc23/
+- External-hosted 2027-labelled FlipHTML5 discovery lead (not independently authenticated as a university-hosted final publication): https://fliphtml5.com/prrgi/jzqr/
 
 ### Vaal University of Technology (VUT)
 **Status: pending — 46 official 2027 programme research leads transcribed; the general APS calculator remains disabled. Rechecked 17 December 2026.**
