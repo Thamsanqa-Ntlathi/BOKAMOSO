@@ -392,12 +392,27 @@ try {
   const partialMarksPendingProfile = profile([
     ['english-fal', 75], ['maths', 68],
   ])
+  // Unverified institutions must remain unscored even when saved/imported data
+  // contains duplicate, unknown or out-of-range entries. The pending-method
+  // guard is intentionally independent of learner-input validation.
+  const duplicateSubjectPendingProfile = profile([
+    ['english-fal', 75], ['english-fal', 88], ['maths', 68],
+  ])
+  const invalidMarkPendingProfile = profile([
+    ['english-fal', 101], ['maths', -1],
+  ])
+  const unknownSubjectPendingProfile = profile([
+    ['not-a-real-subject', 99],
+  ])
   const pendingProfileScenarios = [
     ['high', highMarksPendingProfile],
     ['low', lowMarksPendingProfile],
     ['mixed', mixedMarksPendingProfile],
     ['partial', partialMarksPendingProfile],
     ['empty', profile([])],
+    ['duplicate-subject', duplicateSubjectPendingProfile],
+    ['invalid-mark', invalidMarkPendingProfile],
+    ['unknown-subject', unknownSubjectPendingProfile],
   ]
   for (const university of pendingUniversities) {
     for (const [scenario, learnerProfile] of pendingProfileScenarios) {
