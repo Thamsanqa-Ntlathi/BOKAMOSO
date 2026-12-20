@@ -122,6 +122,21 @@ The 25-point / first-four alternative and the 21-point construction must not be 
 
 The programme page uses “BNAM” in its heading, but does not explicitly label it as a qualification code. The programmeCode field is therefore left unset rather than treating the abbreviation as a verified code. Both source pages are live and undated; the 2026/2027 prospectus link on the university's undergraduate page is not treated as proof that these rules are for 2027.
 
+## Pharmacy conversion and qualification-code cross-check — 20 December 2026
+
+A fresh direct check of the current official [Pharmacy Undergraduate Admission Requirements](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/) and [School of Pharmacy Undergraduate Programmes](https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/) confirms that the two unresolved Pharmacy issues are present on the university's own pages:
+
+- The admissions page labels the route **B PHARM PROGRAMME (BPRA01)**, gives a 32-point subject construction, and publishes NSC bands only from 50–59%=4 through 90–100%=8. The construction explicitly includes Life Orientation at 4, alongside Life Sciences, Mathematics, Physical Sciences, English and two additional subjects at 4 each. It does not publish a score for any mark below 50%.
+- The official undergraduate programme list labels BPharm **BPHA01**, not BPRA01. Both pages are SMU-controlled, but neither explains the code discrepancy.
+- The official *SMU Prospectus 2025/2026* (page 15) publishes a different, complete 1–7 table for the BPharm applicant route: 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6 and 80–100%=7. This is dated historical material and must not be silently used to fill the lower bands missing from the current live Pharmacy page. It also conflicts at the top end with the live page's 8-point 90–100% band.
+
+This is a material cross-source inconsistency, not a basis to infer that Pharmacy shares the Medicine/Dentistry conversion or that the older prospectus remains current. The live page has no intake-year label; the university's 2026/2027 prospectus link does not date this individual school rule. The 2027 applicability of the current 8-point scale, the missing 0–49% bands and the authoritative qualification code all still require SMU confirmation. Pharmacy remains review-only and no Pharmacy APS is calculated.
+
+Sources checked:
+- Current live Pharmacy admissions page (intake year not stated): https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
+- Current live Pharmacy undergraduate programme list (intake year not stated): https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/
+- *SMU Prospectus 2025/2026*, page 15 (historical Pharmacy table): https://www.smu.ac.za/wp-content/uploads/2025/04/SMu-Prospectus-2025_2026.pdf
+
 ## SMU subject-point display correction — 19 December 2026
 
 The live Health Care Sciences and Science and Technology pages publish NSC subject-point requirements but do not publish the percentage conversion needed to turn those points into NSC mark thresholds. The Senior Certificate HG/SG table on the Science and Technology page is explicitly a separate pre-2008 route. Bokamoso now preserves the published 3-, 4- and 5-point subject requirements as source text (publishedThresholdText) and does not invent 40%, 50% or 60% equivalents for those schools.
