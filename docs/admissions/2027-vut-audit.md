@@ -188,6 +188,20 @@ All 11 Human Sciences records now link to the live page with an explicit “inta
 
 Source checked: [VUT Human Sciences programmes page](https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/) (live page, accessed 20 December 2026; intake year not stated). Primary comparison: [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf).
 
+## Current live Applied & Computer Sciences and Management Sciences cross-check — 20 December 2026
+
+The current official [Applied & Computer Sciences programme page](https://vut.ac.za/applied-and-computer-sciences-programme/) was checked as an undated cross-reference. It repeats the maximum-six-subject calculation excluding LO for mainstream and Extended Information Technology, consistent with the 17th-edition 2027 FACS prospectus. It also displays the same maximum-six/LO-excluded wording on the Non-Destructive Testing card (published total 19). The 2027 FACS prospectus's NDT route section, however, states 19 points excluding LO without expressly repeating a six-subject cap. Because the live programme page does not state an intake year, this is recorded as a scope question, not as proof that the cap applies to the 2027 NDT route. The dated 2027 faculty prospectus remains the primary source.
+
+The undated live [Management Sciences programme page](https://vut.ac.za/management-sciences-programmes-vaal-university-of-technology/) repeats the exclusion of LO on programme-level APS minimums and shows a partial point key from 40–49%=3 through 90–99%=8. It does not show the 0–39% bands or explain which subjects are counted or how its displayed programme thresholds are aggregated. The Senate-approved 17th-edition 2027 FMS prospectus provides the complete conversion (0–29%=1 through 90–100%=8), but its counted-subject and bonus-order questions remain unresolved.
+
+Neither live page supplies an intake-year label that can override the dated 2027 prospectuses. The cross-check adds two confirmation tasks: establish whether the NDT six-subject cap shown on the undated page is also the 2027 rule, and confirm whether the live Management Sciences point key is superseded by the complete 2027 FMS table. VUT remains pending; no learner score is calculated.
+
+Sources checked:
+- [Applied & Computer Sciences live programme page](https://vut.ac.za/applied-and-computer-sciences-programme/) (current page; intake year not stated).
+- [Management Sciences live programme page](https://vut.ac.za/management-sciences-programmes-vaal-university-of-technology/) (current page; intake year not stated).
+- [2027 FACS prospectus, 17th edition](https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf).
+- [2027 FMS prospectus, 17th edition](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf).
+
 ## Data limitations
 
 The PDF does not provide qualification codes, SAQA IDs, or a complete campus mapping for these routes. Those fields remain unset. TVET N4 / NC(V) alternatives are not converted into CAPS NSC subjects. Portfolio, interview, job-shadowing and placement-test conditions remain visible in course notes where the source states them. The VUT document says that meeting stated minima does not guarantee acceptance.
