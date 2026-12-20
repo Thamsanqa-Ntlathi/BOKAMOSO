@@ -184,31 +184,34 @@ Programme rules remain separate from this general score:
 The DUT catalogue contains 35 records: 32 dated 2027 programme routes and three undated current-page references. This verification enables the general institutional NSC calculation, not every route-specific selection score or live availability decision.
 
 ### Mangosuthu University of Technology (MUT)
-**Status: pending — rechecked against the current official general admissions and application pages on 16 December 2026; important calculator inputs remain unspecified.**
+**Status: pending — rechecked against the current canonical official admissions, application and ICT department pages on 20 December 2026; the general conversion and counted-subject rules remain incomplete.**
 
-The official general admissions page says faculty aggregates use the best five subjects. Its NSC matrix publishes 40–49% = 3, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It still publishes no value for 0–39%, and it does not state a general Life Orientation rule. The page says faculty minimums are programme-specific and points applicants to the CAO handbook.
+The current official [general admissions page](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) says that faculty aggregates use the best five subjects. Its NSC matrix publishes 40–49%=3 through 90–100%=8, but no 0–39% value, and it does not define university-wide Life Orientation handling. The live page does not identify an intake year; its copyright footer is not a source-year label.
 
-A fresh check of MUT's official **Apply** page adds faculty-specific requirements but does not close those gaps:
-- **Management Sciences:** the page states a minimum of 25 points for all programmes and lists English, Mathematics and Accounting at 50% or above, with further departmental screening. It does not define how these named requirements interact with the general best-five aggregate or publish a complete 2027 scoring table.
-- **Engineering:** English, Mathematics and Physics are listed at 50% or above, with further departmental screening; the page does not publish a faculty-wide numeric points floor or a complete subject-counting formula.
-- **Applied and Health Sciences:** English, Mathematics, Physical Science, Agricultural Science and Life Sciences are listed at 50% or above, with further departmental screening; no complete faculty-wide points formula is supplied on this page.
+The current official [Apply page](https://www.mut.ac.za/prospective-students/apply/) adds faculty requirements without supplying a complete common scoring specification:
+- **Management Sciences:** 25-point minimum stated for all programmes; English, Mathematics and Accounting at 50% or above; further departmental screening.
+- **Engineering:** English, Mathematics and Physics at 50% or above; further screening; no complete faculty points formula on the page.
+- **Applied and Health Sciences:** English, Mathematics, Physical Science, Agricultural Science and Life Sciences at 50% or above; further screening; no complete faculty points formula on the page.
 
-The official department pages also demonstrate programme-level differences:
-- Information and Communication Technology states a minimum of 23 points from the **best six subjects excluding Life Orientation**, including English and Mathematics or Mathematical Literacy. It warns that final placement can use ranking and/or an entrance test.
-- Accounting and Law lists a 25-point minimum and specific English, Accounting, Mathematics/Mathematical Literacy and three-additional-subject requirements; the additional subjects are explicitly excluding Life Orientation.
-- Marketing lists a 25-point total, requires English plus Mathematics, Mathematical Literacy or Accounting and four other subjects, and explicitly excludes Life Orientation and subjects at achievement levels 1 or 2 from selection.
+The current official [ICT department page](https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/) is route-specific and more explicit:
+- Mainstream Diploma in Information Technology: **24 points from the best six**, excluding LO and including English plus Mathematics or Mathematical Literacy; English HL/FAL Level 3; Mathematics Level 3 or Mathematical Literacy Level 5.
+- Four-year IT ECP: **23 points from the best six**, also excluding LO and including English plus Mathematics or Mathematical Literacy; English HL/FAL Level 3; Mathematics Level 2 or Mathematical Literacy Level 3.
+- The department reserves selection through ranking and/or entrance testing; minimums do not guarantee a place. The page does not identify an intake year.
 
-The official 2026 First-Year Prospectus repeats the 40–100% points bands and a general 25-point minimum, but it is a **2026** publication and does not fill the missing 0–39% bands or establish a universal Life Orientation rule for 2027. The current Apply page does not identify a complete replacement 2027 scoring specification. These programme/faculty requirements must not be combined into a fabricated university-wide calculator.
+The currently linked official [2026 First-Year Prospectus](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) gives 25 points for mainstream IT and 23 for ECP, so the live department's mainstream 24-point threshold conflicts with the prospectus's 25-point figure. The 2026 prospectus is not a confirmed 2027 replacement policy.
 
-**Implementation decision:** retain `pending`. Do not encode a generic five-subject calculator: the general page leaves the lower bands and LO treatment unresolved, while official faculty and programme pages publish different subject baskets and exclusions. Programme-specific admission requirements may be recorded separately only with their own source year and pathway; they do not resolve the institution-wide calculator.
+Other live department pages reinforce the route differences: Marketing has its own subject combination and excludes LO and achievement levels 1–2; Public Management explicitly describes 25 points excluding LO; Accounting and Law has its own subject and three-additional-subject requirements. The 2026 prospectus also prints different programme-specific subject baskets for Marketing, Office Management & Technology and Public Management. These conditions must not be collapsed into the general best-five method or used to infer a universal subject count.
 
-Sources (official MUT pages; rechecked 16 December 2026, with source year stated where published):
-- General admissions requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
-- Official application page and faculty minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
-- Official 2026 First-Year Prospectus (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
-- ICT department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
-- Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
-- Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
+**Implementation decision:** retain `pending`. No generic MUT calculator can safely handle the missing 0–39% bands and unstated general LO treatment, while the best-five general statement conflicts with route-specific best-six and other programme-specific requirements. The live ICT method may be a candidate for a future separately scoped route calculation, but its intake year and the mainstream 24-versus-25 threshold conflict must first be resolved; no route-scoped APS is enabled now.
+
+Sources (all accessed/rechecked 20 December 2026; source year explicitly stated where known):
+- General admissions requirements and points matrix (current; intake year not stated): https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/
+- Apply page and faculty subject requirements (current; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
+- ICT department admission rules (current; intake year not stated): https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/
+- First-Year Prospectus 2026 (2026): https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf
+- Marketing department requirements (current; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
+- Public Administration and Economics department requirements (current; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-public-administration-and-economics/
+- Accounting and Law department requirements (current; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
 
 **New programme coverage from the official CAO Handbook Entry 2027:** 19 MUT NSC-facing route records are included in the programme registry. Eleven routes have explicit CAO points minima (22–34); eight engineering routes publish subject-level entry requirements without a numeric point total. The source includes the programme-specific Office Management & Technology note excluding LO and achievement levels 1 and 2 from selection, but that note is not a general MUT scoring rule. Three additional current MUT departmental webpage leads are also in the registry (Diploma in Human Resource Management, Diploma in Marketing and Diploma in Public Management); none of the pages identifies an intake year, so these are stored without a 2027 source-year tag and remain separate from the dated CAO tranche. The Public Management record omits the programme code because the department page title and the separate faculty index's Public Administration code are not reconciled. The Office Management & Technology CAO route now includes the current departmental page as a supplementary source. All 22 records remain review-only because the general points conversion is still incomplete and faculty-specific subject baskets are not interchangeable.
 

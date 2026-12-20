@@ -1,20 +1,24 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 19 December 2026  
+**Review date:** 20 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
-## Live official-source recheck — 19 December 2026
+## Live official-source recheck — 20 December 2026
 
-The live official [Admission Requirements page](https://www.mut.ac.za/admission-requirements/) was checked again on 19 December. It still says each faculty's points aggregate is based on the **best five subjects**, and its NSC conversion remains incomplete: 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8, with no published 0–39% row. The page does not state an intake year or a general Life Orientation rule.
+The current official [Admission Requirements page](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) was opened again on 20 December. It still states that each faculty's points aggregate uses the **best five subjects** and displays NSC values only from 40–49%=3 through 90–100%=8. It does not publish a 0–39% conversion, name an intake year, or define a university-wide Life Orientation rule. The page footer carries a 2025 copyright notice; this is not an intake-year or prospectus-edition statement.
 
-The live ICT department page was also checked directly. It is more specific than the older search-result summary: the mainstream Diploma in Information Technology requires 24 points from the **best six subjects excluding Life Orientation**, including English and Mathematics or Mathematical Literacy; the separate four-year ECP route requires 23 points on its own best-six/LO-excluded basket. These are programme-specific department rules, not a basis to replace the university's general best-five statement.
+The canonical live [ICT department page](https://www.mut.ac.za/faculty-of-applied-and-health-sciences/department-of-information-and-communication-technology/) gives a more specific, route-scoped construction:
+- Mainstream Diploma in Information Technology: **24 points**, calculated from the best six subjects excluding Life Orientation and including English plus Mathematics or Mathematical Literacy. English HL/FAL Level 3 is accepted; Mathematics Level 3 or Mathematical Literacy Level 5 is required.
+- Diploma in Information Technology — Extended Curriculum Programme: **23 points**, with its own best-six basket excluding Life Orientation and including English plus Mathematics or Mathematical Literacy. English HL/FAL Level 3 is accepted; Mathematics Level 2 or Mathematical Literacy Level 3 is required.
 
-The ICT page's exact published NSC subject requirements also differ by route. Mainstream Diploma: English FAL Level 3 or HL Level 3; Mathematics Level 3 or Mathematical Literacy Level 5. ECP: English FAL Level 3 or HL Level 3; Mathematics Level 2 or Mathematical Literacy Level 3. Both pages say selection may use ranking and/or entrance testing and that meeting the minimum requirements does not guarantee a place. The page does not identify an intake year.
+The ICT page says selection may use Grade 12 ranking and/or an entrance test, and meeting the minimum does not guarantee a place. It does not identify an intake year. The linked official [First-Year Prospectus](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) is the **2026** edition and gives 25 points for mainstream IT and 23 for the ECP. The live ICT page's 24-point mainstream threshold therefore conflicts with the 2026 prospectus's 25-point value; neither source is a confirmed 2027 rule.
 
-The institution's official First-Year Prospectus link still resolves to the **2026 First-Year Prospectus**. That edition gives 25 points for mainstream IT and 23 for the ECP, while the live ICT page gives 24 and 23 respectively. The 2026 General Rules and Regulations Handbook separately says six recognised NSC 20-credit subjects at Level 3 or above are required for general admission and excludes Life Orientation, but explicitly marks itself valid for 2026 only. That general entry requirement must not be silently converted into either the current website's best-five aggregate or a confirmed 2027 APS subject-selection rule.
+The official 2026 prospectus's Management Sciences table adds more route-specific structures. Marketing requires English, one of Mathematics/Mathematical Literacy/Accounting, and four other subjects, with a 25-point minimum and subject-specific point values. The current Marketing department page explicitly excludes Life Orientation and achievement levels 1–2 from selection. Office Management & Technology has a separate 25-point condition and a different subject list; Public Management explicitly says its 25 points exclude Life Orientation. These programme-specific descriptions do not replace the live general page's best-five statement or establish one common counted-subject basket. No common rule can be inferred by combining the different departmental rows.
 
-**Decision:** the recheck strengthens the source trail and clarifies the route-level IT baskets, but does not close the institution-wide release gate. MUT remains pending: the current general page is undated, the conversion is missing 0–39%, LO is unresolved in the general formula, and programme-specific ICT best-six rules conflict with the university-wide best-five statement.
+The current [Apply page](https://www.mut.ac.za/prospective-students/apply/) continues to publish faculty subject bundles and screening statements but does not identify a governing 2027 scoring edition. The ICT website navigation now exposes 2027 university and academic calendar links; those calendars are not an admissions policy or a replacement for a 2027 first-year prospectus.
+
+**Decision:** the 20 December recheck does not close the release gate. MUT remains pending: the live general page is undated, the 0–39% scoring range is absent, general LO treatment is unstated, and the general best-five formula conflicts with route-specific best-six and other programme baskets. No provisional score, points deficit or eligibility result is enabled.
 
 ## Findings
 

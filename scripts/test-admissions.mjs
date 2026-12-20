@@ -379,30 +379,55 @@ try {
     ['agricultural-sciences', 96], ['accounting', 96], ['geography', 96],
     ['business-studies', 96], ['economics', 96], ['it', 96], ['life-orientation', 96],
   ])
+  const lowMarksPendingProfile = profile([
+    ['english-fal', 0], ['sepedi-hl', 12], ['maths', 29], ['physical-sciences', 39],
+    ['life-sciences', 18], ['geography', 5], ['life-orientation', 100],
+  ])
+  const mixedMarksPendingProfile = profile([
+    ['english-fal', 82], ['sepedi-hl', 76], ['maths', 91], ['maths-lit', 64],
+    ['tech-maths', 38], ['physical-sciences', 72], ['life-sciences', 45],
+    ['agricultural-sciences', 33], ['accounting', 67], ['geography', 81],
+    ['business-studies', 59], ['economics', 28], ['it', 74], ['life-orientation', 100],
+  ])
+  const partialMarksPendingProfile = profile([
+    ['english-fal', 75], ['maths', 68],
+  ])
+  const pendingProfileScenarios = [
+    ['high', highMarksPendingProfile],
+    ['low', lowMarksPendingProfile],
+    ['mixed', mixedMarksPendingProfile],
+    ['partial', partialMarksPendingProfile],
+    ['empty', profile([])],
+  ]
   for (const university of pendingUniversities) {
-    const pendingScore = computeAps(university, highMarksPendingProfile)
-    assert.equal(pendingScore.total, 0, `${university.short} must not calculate a score while its method is pending`)
-    assert.equal(pendingScore.max, 0, `${university.short} must not advertise a provisional score maximum`)
-    assert.equal(pendingScore.counted.length, 0, `${university.short} must not silently count learner subjects`)
-    assert.ok(pendingScore.notes.some((note) => note.includes('has not yet been verified')),
-      `${university.short} must explain why its score is unavailable`)
-
-    const emptyPendingScore = computeAps(university, profile([]))
-    assert.equal(emptyPendingScore.total, 0, `${university.short} must not calculate an empty-profile score`)
-    assert.equal(emptyPendingScore.max, 0, `${university.short} must not advertise a maximum for an empty pending profile`)
-    assert.ok(emptyPendingScore.notes.some((note) => note.includes('has not yet been verified')),
-      `${university.short} must explain the pending method even before marks are entered`)
-    assert.ok(!emptyPendingScore.notes.some((note) => note.includes('Add your subject marks to see a score')),
-      `${university.short} must not imply that entering marks will enable an unverified APS method`)
+    for (const [scenario, learnerProfile] of pendingProfileScenarios) {
+      const pendingScore = computeAps(university, learnerProfile)
+      assert.equal(pendingScore.total, 0,
+        `${university.short} must not calculate a score for the ${scenario}-marks profile while its method is pending`)
+      assert.equal(pendingScore.max, 0,
+        `${university.short} must not advertise a provisional maximum for the ${scenario}-marks profile`)
+      assert.equal(pendingScore.counted.length, 0,
+        `${university.short} must not count subjects for the ${scenario}-marks profile`)
+      assert.equal(pendingScore.excluded.length, 0,
+        `${university.short} must not imply an excluded-subject calculation for the ${scenario}-marks profile`)
+      assert.ok(pendingScore.notes.some((note) => note.includes('has not yet been verified')),
+        `${university.short} must explain why the score is unavailable for the ${scenario}-marks profile`)
+      assert.ok(!pendingScore.notes.some((note) => note.includes('Add your subject marks to see a score')),
+        `${university.short} must not imply that more marks can unlock its pending method`)
+    }
 
     const pendingCourses = COURSES.filter((course) => course.uni === university.id)
-    assert.ok(pendingCourses.every((course) => {
-      const match = evaluateCourse(course, university, highMarksPendingProfile)
-      return match.status === 'review' &&
-        match.aps.total === 0 &&
-        match.apsShort === 0 &&
-        match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated'))
-    }), `${university.short} programme leads must remain review-only even with high marks`)
+    for (const [scenario, learnerProfile] of pendingProfileScenarios) {
+      assert.ok(pendingCourses.every((course) => {
+        const match = evaluateCourse(course, university, learnerProfile)
+        return match.status === 'review' &&
+          match.aps.total === 0 &&
+          match.aps.max === 0 &&
+          match.apsShort === 0 &&
+          match.requiredAps === 0 &&
+          match.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated'))
+      }), `${university.short} programme leads must remain review-only for the ${scenario}-marks profile`)
+    }
   }
 
 
