@@ -2571,6 +2571,27 @@ try {
     vutBed.note.includes('internal inconsistency in the historical source') &&
     vutBed.note.includes('2027 route'),
   'VUT BEd must retain the current 2027 22/24 requirement, cite the live linked 2026 edition despite its 2025 filename, and disclose the 2026 source internal conflict')
+  const vutHumanSciencesUrl = 'https://vut.ac.za/human-sciences-programmes-vaal-university-of-technology/'
+  const vutHumanSciencesCourses = vutCourses.filter((course) => course.faculty === 'Human Sciences')
+  assert.equal(vutHumanSciencesCourses.length, 11,
+    'VUT Human Sciences must retain all 11 routes listed on the current official faculty page')
+  assert.ok(vutHumanSciencesCourses.every((course) =>
+    course.supportingSources?.some((source) =>
+      source.url === vutHumanSciencesUrl &&
+      source.label.includes('intake year not stated') &&
+      source.label.includes('cross-check only'),
+    ),
+  ), 'All 11 VUT Human Sciences routes must link to the current undated faculty page without treating it as a 2027 primary source')
+  const vutTourism = vutHumanSciencesCourses.find((course) => course.id === 'vut-dip-tourism-management')
+  assert.ok(vutTourism?.minApsBySubject?.maths === 20 &&
+    vutTourism.minApsBySubject?.['maths-lit'] === 21 &&
+    vutTourism.note.includes('2027 brochure value is retained') &&
+    vutTourism.note.includes('Mathematics/Technical Mathematics at Level 3'),
+  'VUT Tourism must preserve the 2027 source thresholds while disclosing the undated live-page Mathematics discrepancy')
+  const vutPublicRelations = vutHumanSciencesCourses.find((course) => course.id === 'vut-dip-public-relations-management')
+  assert.ok(vutPublicRelations?.note.includes('2027 brochure value is retained') &&
+    vutPublicRelations.note.includes('Mathematical Literacy at Level 4'),
+  'VUT Public Relations must preserve the 2027 source threshold while disclosing the undated live-page Mathematical Literacy discrepancy')
   const vutFis = COURSES.find((course) => course.id === "vut-dip-financial-information-systems")
   const vutFisMaths = vutFis?.requirements.find((requirement) => requirement.minimumBySubject)
   assert.equal(vutFisMaths?.minimumBySubject?.maths, 40,
