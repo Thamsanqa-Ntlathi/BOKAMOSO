@@ -2516,7 +2516,7 @@ try {
     vut.methodNote.includes('six academic examination components plus LO') &&
     vut.methodNote.includes('does not explicitly say whether that list defines the APS subject set') &&
     vut.methodNote.includes('named bonuses stack with the category bonuses') &&
-    vut.methodNote.includes('six-subject cap is explicit only for IT and Extended IT') &&
+    vut.methodNote.includes('2027 prospectus gives a six-subject cap for IT and Extended IT') &&
     vut.methodNote.includes('undated live FACS page also displays a six-subject cap for Non-Destructive Testing') &&
     vut.methodNote.includes('2027 NDT prospectus row does not expressly repeat that cap') &&
     vut.methodNote.includes('partial 40–99% conversion key') &&
