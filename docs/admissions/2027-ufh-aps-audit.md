@@ -1,6 +1,6 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-**Reviewed:** 19 December 2026  
+**Reviewed:** 21 December 2026  
 **Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
 **Decision:** keep the UFH score calculator disabled and all programme rows review-only.
 
@@ -46,7 +46,7 @@ These are programme admission thresholds, not enough to implement the general sc
 
 ### Life Orientation
 
-The 2027 guide lists LO Level 4 as an entry requirement in many programme rows. The Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 for APS calculation for all degrees in that faculty. The production calculator has a dedicated LO input, but the guide does not state a general cross-faculty APS cap. This establishes the cap for Management and Commerce only; it does not establish that the same cap applies to every other faculty. Bokamoso should not generalise it without confirmation.
+The 21 December cross-check confirms two distinct kinds of Life Orientation evidence. First, the live 2027 admissions page includes LO Level 4 or higher in its general Bachelor-entry baseline, and the 2027 Study Guide repeats LO Level 4 in multiple programme-specific requirement tables across faculties. Those statements establish an entry minimum; they do not, by themselves, establish that LO contributes points to the APS. Second, the Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 when calculating APS for all degrees in that faculty. The production calculator exposes a dedicated LO input, but neither the live calculator nor the guide publishes a cross-faculty weighting instruction for that field. The M&C cap must therefore remain faculty-scoped; Bokamoso must not treat the general LO entry minimum as an APS contribution or generalise the M&C cap to other faculties.
 
 ## 2026 conversion retained as historical evidence only
 

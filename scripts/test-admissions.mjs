@@ -2153,6 +2153,9 @@ try {
     ufh.methodNote.includes('four subjects at Level 4 or higher') &&
     ufh.methodNote.includes('one subject at Level 2 or higher') &&
     ufh.methodNote.includes('APS 26 or higher') &&
+    ufh.methodNote.includes('LO Level 4 figure is an entry minimum, not proof that LO contributes points to the APS') &&
+    ufh.methodNote.includes('dedicated LO input but publishes no cross-faculty weighting rule') &&
+    ufh.methodNote.includes('only the Management and Commerce selection section expressly caps LO at Level 4 for APS') &&
     ufh.methodNote.includes('does not clarify whether its separate English Level 4 requirement may count') &&
     ufh.methodNote.includes('31 October 2026 undergraduate closing date'),
     'UFH directory note must preserve the production calculator fields, seven-field distinction and general Bachelor entry baseline/date caveat')
