@@ -2459,6 +2459,10 @@ try {
   'MUT Marketing current-page lead should preserve its 25-point published minimum, programme identifier and full NSC subject basket')
   assert.ok(mutMarketing?.note?.includes('Life Orientation and Level 1–2 subjects'),
     'MUT Marketing should preserve its explicit LO and lower-achievement-level exclusions')
+  assert.ok(mutMarketing?.thresholdDescription?.includes('four other subjects at Level 3+') &&
+    mutMarketing.thresholdDescription.includes('Life Orientation and Levels 1–2 are excluded') &&
+    mutMarketing.admissionReview?.includes('does not identify an intake year'),
+    'MUT Marketing summary must display the four additional subjects, explicit exclusions and undated source status')
   const mutHrm = COURSES.find((course) => course.id === 'mut-diploma-human-resource-management-current-page')
   assert.ok(mutHrm?.minAps === 25 &&
     mutHrm.saqaId === '96861' &&
@@ -2467,14 +2471,21 @@ try {
   'MUT Human Resource current-page lead should retain its 25-point minimum, SAQA identifier and English thresholds')
   assert.ok(mutHrm?.note?.includes('does not state whether Life Orientation is included'),
     'MUT Human Resource record must disclose the unresolved Life Orientation handling instead of inferring it')
+  assert.ok(mutHrm?.thresholdDescription?.includes('any other four subjects at Level 3+') &&
+    mutHrm.thresholdDescription.includes('does not specify whether LO is included') &&
+    mutHrm.admissionReview?.includes('does not identify an intake year'),
+    'MUT Human Resource summary must display the four additional Level 3 subjects, unresolved LO scope and undated source status')
   const mutPublicManagement = COURSES.find((course) => course.id === 'mut-diploma-public-management-current-page')
   assert.ok(mutPublicManagement?.minAps === 25 &&
     mutPublicManagement.saqaId === '72290' &&
     mutPublicManagement.programmeCode === undefined &&
     mutPublicManagement.note?.includes('does not assume that code maps to the department page title') &&
     mutPublicManagement.requirements.some((requirement) =>
-      requirement.anyOf.includes('english-hl') && requirement.minimumBySubject?.['english-fal'] === 40),
-  'MUT Public Management must retain its current-page minimum and SAQA ID without assuming the conflicting Public Administration code')
+      requirement.anyOf.includes('english-hl') && requirement.minimumBySubject?.['english-fal'] === 40) &&
+    mutPublicManagement.thresholdDescription?.includes('25-point minimum explicitly excluding Life Orientation') &&
+    mutPublicManagement.thresholdDescription.includes('N6 route at 60% average') &&
+    mutPublicManagement.admissionReview?.includes('does not identify an intake year'),
+  'MUT Public Management must retain its current-page minimum, explicit LO exclusion and N6 alternative without assuming the conflicting Public Administration code')
   assert.ok(COURSES.find((course) => course.id === 'mut-diploma-agriculture-animal-production')?.requirements.some((requirement) =>
     requirement.minimumBySubject?.['maths-lit'] === 50,
   ), 'MUT Agriculture must preserve the higher Mathematical Literacy Level 4 threshold separately from Mathematics/Technical Mathematics Level 3')

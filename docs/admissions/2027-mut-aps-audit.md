@@ -1,6 +1,6 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 20 December 2026  
+**Review date:** 21 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
@@ -31,6 +31,20 @@ The ICT page says selection may use Grade 12 ranking and/or an entrance test, an
 The official 2026 prospectus's Management Sciences table adds more route-specific structures. Marketing requires English, one of Mathematics/Mathematical Literacy/Accounting, and four other subjects, with a 25-point minimum and subject-specific point values. The current Marketing department page explicitly excludes Life Orientation and achievement levels 1–2 from selection. Office Management & Technology has a separate 25-point condition and a different subject list; Public Management explicitly says its 25 points exclude Life Orientation. These programme-specific descriptions do not replace the live general page's best-five statement or establish one common counted-subject basket. No common rule can be inferred by combining the different departmental rows.
 
 The current [Apply page](https://www.mut.ac.za/prospective-students/apply/) continues to publish faculty subject bundles and screening statements but does not identify a governing 2027 scoring edition. The ICT website navigation now exposes 2027 university and academic calendar links; those calendars are not an admissions policy or a replacement for a 2027 first-year prospectus.
+
+### Current Management Sciences route-page detail — 21 December 2026
+
+A fresh route-level check of the three undated Management Sciences pages already represented in the catalogue makes their programme descriptions more explicit without resolving the 2027 institution-wide formula:
+
+- **Diploma in Human Resource Management** ([department page](https://www.mut.ac.za/faculty-of-management-sciences/department-of-human-resource-management/)): English Home Language Level 3 or English First Additional Language Level 4; Mathematical Literacy Level 3, Mathematics Level 3 or Accounting Level 3; any other four subjects at Level 3 or higher; 25 points for selection. The page says admissions are selection-only. It does not state whether LO is included in the four additional-subject group or in the 25-point total, and it does not identify an intake year.
+- **Diploma in Marketing** ([department page](https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/)): English Home Language Level 4 or First Additional Language Level 5; Mathematics Level 4, Mathematical Literacy Level 5 or Accounting Level 4; any other four subjects at Level 3 or higher; 25 points. The page expressly excludes LO and subjects at Levels 1–2 from selection and describes admissions as selection-based. Its intake year is not stated.
+- **Diploma in Public Management** ([department page](https://www.mut.ac.za/faculty-of-management-sciences/department-of-public-administration-and-economics/)): English Home Language Level 3 or First Additional Language Level 4; 25 points explicitly excluding LO; the page also names an alternative National Diploma in Public Administration/Public Management N6 route with a 60% average for consideration, and describes selection-only admission. Its intake year is not stated.
+
+**Code/title mismatch retained:** the current Management Sciences index lists **Public Administration** with CAO code **MN-M-PA3**, while the department page calls the qualification **Diploma in Public Management**. The programme record therefore keeps its code unset rather than assigning MN-M-PA3 by assumption. The N6 route is kept as plain-language source information; it is not converted into an NSC-mark calculation.
+
+These are undated current-page references, not confirmed 2027 programme rules. The 25-point values are displayed as programme-published selection minima only. They do not resolve the general page's best-five statement, the incomplete 0–39% points table, or the institution-wide LO rule. The HRM and Marketing subject-count statements are preserved as descriptive text because their LO scope differs or is unstated; they are not generalized to another MUT faculty or used to activate a calculator.
+
+**Learner-facing change:** the three current-page records now show these source-published programme minima and subject groups directly in the collapsed result-card threshold description, including the unresolved LO/code caveats. Their source year remains unset; their review-only status and zero-score institution state are unchanged.
 
 **Decision:** the 20 December recheck does not close the release gate. MUT remains pending: the live general page is undated, the 0–39% scoring range is absent, general LO treatment is unstated, and the general best-five formula conflicts with route-specific best-six and other programme baskets. No provisional score, points deficit or eligibility result is enabled.
 
