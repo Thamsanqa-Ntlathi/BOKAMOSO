@@ -2782,6 +2782,45 @@ try {
   const vutIt = COURSES.find((course) => course.id === 'vut-dip-information-technology')
   assert.equal(vutIt?.minApsBySubject?.['maths-lit'], 28,
     'VUT Information Technology must preserve its higher Mathematical Literacy APS threshold')
+  const vutEngineeringNcvIds = [
+    'vut-dip-engineering-chemical',
+    'vut-dip-engineering-civil',
+    'vut-dip-engineering-industrial',
+    'vut-dip-engineering-mechanical',
+    'vut-dip-engineering-metallurgical',
+    'vut-dip-engineering-electronic',
+    'vut-dip-engineering-power',
+    'vut-dip-engineering-process-control',
+    'vut-dip-engineering-computer-systems',
+  ]
+  for (const id of vutEngineeringNcvIds) {
+    const course = COURSES.find((item) => item.id === id)
+    const route = course?.admissionAlternatives?.find((item) => item.label === 'NC(V) Level 4 admission route')
+    assert.ok(route &&
+      route.sourceUrl === 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf' &&
+      route.description.includes('English Level 4') &&
+      route.description.includes('Technical Mathematics Level 4') &&
+      route.description.includes('Engineering Science') &&
+      route.description.includes('total is 24 excluding Life Orientation') &&
+      route.description.includes('not assessed using an NSC marks profile'),
+      `VUT mainstream engineering route ${id} must show the separately published NC(V) Level 4 route without treating it as NSC APS`)
+  }
+  for (const id of [
+    'vut-dip-engineering-extended-chemical',
+    'vut-dip-engineering-extended-civil',
+    'vut-dip-engineering-extended-industrial',
+    'vut-dip-engineering-extended-mechanical',
+    'vut-dip-engineering-extended-metallurgical',
+    'vut-dip-engineering-extended-electronic',
+    'vut-dip-engineering-extended-power',
+    'vut-dip-engineering-extended-process-control',
+    'vut-dip-engineering-extended-computer-systems',
+    'vut-dip-operations-management',
+  ]) {
+    const course = COURSES.find((item) => item.id === id)
+    assert.ok(!course?.admissionAlternatives?.some((item) => item.label === 'NC(V) Level 4 admission route'),
+      `VUT route ${id} must not inherit the NC(V) alternative when the 2027 table does not list it`)
+  }
   const vutLeads = matchesForUniversity(vut, profile([
     ['english-fal', 100], ['sepedi-hl', 100], ['maths', 100],
     ['maths-lit', 100], ['tech-maths', 100], ['physical-sciences', 100],

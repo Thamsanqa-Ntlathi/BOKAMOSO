@@ -128,6 +128,11 @@ const VUT_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Underg
 const VUT_FACS_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf'
 const VUT_FMS_SOURCE_URL = 'https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf'
 const VUT_ADMISSION_REVIEW = 'VUT publishes faculty- and programme-specific requirements. The 2027 Management Sciences prospectus defines full NSC points and bonus bands for that faculty; the 2027 Applied & Computer Sciences prospectus explicitly limits six-subject scoring to IT and Extended IT. No common university-wide subject aggregation rule has been verified across all faculties. This route is a research lead, not an APS or eligibility assessment.'
+const VUT_ENGINEERING_NCV_ALTERNATIVE = {
+  label: 'NC(V) Level 4 admission route',
+  description: 'VUT’s 2027 Undergraduate Minimum Admission Requirements brochure lists an NC(V) Level 4 route for these regular engineering diplomas: English Level 4; Mathematics, Vocational Mathematics or Technical Mathematics Level 4; and Physical Science, Engineering Science, Technical Science or Vocational Science Level 4. The published total is 24 excluding Life Orientation. The brochure does not explain a complete NC(V) subject-point conversion or selection basket, so this route is shown as a separate source reference and is not assessed using an NSC marks profile. VUT also notes that Technical and Vocational Science will be used for selection into Electrical Engineering; confirm the exact stream application with the faculty.',
+  sourceUrl: VUT_SOURCE_URL,
+}
 const VUT_OTHER_LANGUAGES = [
   'afrikaans-hl', 'afrikaans-fal', 'isizulu-hl', 'isizulu-fal',
   'isixhosa-hl', 'isixhosa-fal', 'sesotho-hl', 'sesotho-fal',
@@ -8524,6 +8529,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8539,6 +8545,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8554,6 +8561,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8569,6 +8577,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8584,6 +8593,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8599,6 +8609,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8614,6 +8625,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8629,6 +8641,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],
@@ -8644,6 +8657,7 @@ COURSES.push(
     programmeSourceUrl: VUT_SOURCE_URL,
     programmeSourceLabel: 'VUT 2027 Undergraduate Minimum Admission Requirements',
     admissionReview: VUT_ADMISSION_REVIEW,
+    admissionAlternatives: [VUT_ENGINEERING_NCV_ALTERNATIVE],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],

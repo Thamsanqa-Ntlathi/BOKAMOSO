@@ -246,3 +246,20 @@ The 2026 edition provides useful historical clarification:
 - The same BEd section is internally inconsistent: the general paragraph says 23 points with Mathematics or 26 with Mathematical Literacy, while the detailed qualification table says 22 or 24. The official 2027 Undergraduate Minimum Admission Requirements brochure publishes 22/24 for BEd, but that does not establish that the 2026 six-prescribed-subject method carries forward.
 
 This discovery improves the historical source record but does not close the 2027 release gate. Keep VUT pending and all 46 routes review-only until current 2027 faculty rules or written VUT confirmation settle the counted-subject sets, bonus aggregation, faculty scope and route-specific exceptions.
+
+
+## NC(V) Level 4 route for mainstream engineering diplomas — 22 December 2026
+
+A focused review of **Table 4** in VUT’s official *2027 Undergraduate Minimum Admission Requirements* brochure (printed page 2) identified a separately published **NC(V) Level 4** admission route for the nine regular three-year Engineering & Technology diplomas: Chemical, Civil, Industrial, Mechanical, Metallurgical, Electronic, Power, Process Control and Computer Systems Engineering.
+
+The table lists:
+- English at Level 4;
+- Mathematics, Vocational Mathematics or Technical Mathematics at Level 4;
+- Physical Science, Engineering Science, Technical Science or Vocational Science at Level 4; and
+- a published total of **24 excluding Life Orientation**.
+
+The brochure adds: “Technical & Vocational Science will be used for selection into Electrical Engineering.” Its enquiries section groups Power, Electronics, Computer Systems and Process Control under Electrical Engineering; the exact stream scope of that note should be confirmed with the faculty.
+
+**Implementation:** the nine mainstream programme records now display this NC(V) route separately from their NSC route. It is a source reference only: Table 4 does not provide a complete NC(V) subject-point conversion or explain the full subject-selection basket behind the 24-point total. Bokamoso therefore does not calculate an NC(V) score from NSC percentage marks, combine the NC(V) conditions with the NSC route, or infer that the route applies to the nine extended-diploma records or Operations Management, which Table 4 does not list. VUT’s university-wide APS remains pending.
+
+Source: [VUT, 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf), printed page 2, Table 4 and its Electrical Engineering note.
