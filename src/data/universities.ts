@@ -166,6 +166,12 @@ export const UNIVERSITIES: University[] = [
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.mut.ac.za',
+    planningNotice: {
+      title: '2027 institutional calendar',
+      text: "MUT’s official 2027 University Calendar lists selection of candidates for 2027 on 11 January 2027, registration of new annual and semester students from 18–22 January 2027, and late registration from 1–12 February 2027. These are calendar milestones, not confirmation that a programme is accepting applications or that a place has been offered. Check your CAO status and MUT directly.",
+      sourceYear: 2027,
+      sourceUrl: 'https://www.mut.ac.za/wp-content/uploads/2026/12/Institutional-Calendar-2027.pdf',
+    },
     vibe: 'Official university prospectus and programme requirements should be checked before applying',
   },
   {

@@ -32,6 +32,13 @@ export interface University {
   scaleLabel: string
   max: number
   website: string
+  /** Current institution calendar or planning notice; never treated as an application deadline. */
+  planningNotice?: {
+    title: string
+    text: string
+    sourceYear: number
+    sourceUrl: string
+  }
   /** Rough competitiveness hint shown on the picker card */
   vibe: string
 }

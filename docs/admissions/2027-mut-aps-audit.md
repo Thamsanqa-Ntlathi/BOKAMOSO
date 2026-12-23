@@ -1,8 +1,23 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 21 December 2026  
+**Review date:** 23 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
+
+## Official 2027 institutional calendar cross-check — 23 December 2026
+
+The current MUT faculty navigation links **University Calendar 2027** to the official institutional calendar at:
+
+https://www.mut.ac.za/wp-content/uploads/2026/12/Institutional-Calendar-2027.pdf
+
+The 13-page calendar was opened directly. Its January and February entries (PDF pages 1–2) list:
+- **11 January 2027:** “Selection of candidates for 2027”.
+- **18–22 January 2027:** registration of new annual and semester students.
+- **1–12 February 2027:** late registration.
+
+These are institutional calendar milestones, not an admissions policy. The calendar does not state that applications have reopened, that a particular programme still has places, or that an applicant has been selected. It does not resolve the missing 0–39% point bands, the best-five versus route-specific best-six question, or Life Orientation treatment.
+
+Bokamoso now displays these dates as a separate **2027 institutional calendar** planning notice with an explicit availability caveat and a direct link to the calendar. The notice does not calculate APS, set an application deadline, or change MUT's pending status.
 
 ## Live official-source recheck — 20 December 2026
 

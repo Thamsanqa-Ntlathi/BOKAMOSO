@@ -2381,6 +2381,18 @@ try {
     'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
   assert.equal(mut.max, 0,
     'MUT must not expose an APS scale while the university-wide conversion and subject rules remain unresolved')
+  assert.equal(mut.planningNotice?.sourceYear, 2027,
+    'MUT planning dates must be explicitly scoped to the 2027 institutional calendar')
+  assert.equal(mut.planningNotice?.sourceUrl, 'https://www.mut.ac.za/wp-content/uploads/2026/12/Institutional-Calendar-2027.pdf',
+    'MUT planning notice must link directly to the official 2027 University Calendar')
+  const mutPlanningText = mut.planningNotice?.text ?? ''
+  assert.ok(
+    mutPlanningText.includes('11 January 2027') &&
+    mutPlanningText.includes('18–22 January 2027') &&
+    mutPlanningText.includes('1–12 February 2027') &&
+    mutPlanningText.includes('not confirmation that a programme is accepting applications'),
+    'MUT calendar milestones must be displayed with dates and a warning that they do not prove application availability',
+  )
   assert.ok(
     mut.methodNote.includes('best five') &&
     mut.methodNote.includes('intake year not stated') &&

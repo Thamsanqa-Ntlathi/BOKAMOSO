@@ -401,6 +401,30 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
+              {uni.planningNotice && (
+                <div
+                  role="note"
+                  className="mt-3 rounded-2xl border bg-white/70 p-4"
+                  style={{ borderColor: 'var(--ok-border)' }}
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--ok-ink-soft)' }}>
+                    {uni.planningNotice.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                    {uni.planningNotice.text}
+                  </p>
+                  <a
+                    href={uni.planningNotice.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-block text-xs font-semibold underline decoration-2 underline-offset-4"
+                    style={{ color: 'var(--ok-indigo)' }}
+                  >
+                    View {uni.short} {uni.planningNotice.sourceYear} University Calendar →
+                  </a>
+                </div>
+              )}
+
               {close.length > 0 && (
                 <>
                   <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
