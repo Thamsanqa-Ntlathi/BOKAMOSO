@@ -4,7 +4,7 @@ import { UNIVERSITY_MAP } from '@/data/universities'
 import { computeAps, getProfileInputIssue } from '@/lib/aps'
 import { getApsCompletionWarning, hasPublishedApsFloor, matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
-import { getApplicationDeadlineStatus } from '@/lib/deadlines'
+import { getApplicationDeadlineStatus, getCalendarEventStatus } from '@/lib/deadlines'
 
 interface Props {
   profile: LearnerProfile
@@ -413,6 +413,65 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.planningNotice.text}
                   </p>
+                  {uni.planningNotice.events && uni.planningNotice.events.length > 0 && (
+                    <ol aria-label={`${uni.short} published calendar milestones`} className="mt-3 space-y-2">
+                      {uni.planningNotice.events.map((event) => {
+                        const status = getCalendarEventStatus(event.startDate, event.endDate)
+                        const statusLabel = status === 'passed'
+                          ? 'Published dates have passed'
+                          : status === 'today'
+                            ? 'Scheduled for today'
+                            : status === 'ongoing'
+                              ? 'Scheduled period includes today'
+                              : status === 'upcoming'
+                                ? 'Scheduled'
+                                : 'Check date with the institution'
+                        const formatDate = (value: string) => {
+                          const [year, month, day] = value.split('-').map(Number)
+                          const date = new Date(Date.UTC(year, month - 1, day))
+                          return date.toLocaleDateString('en-ZA', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
+                            timeZone: 'UTC',
+                          })
+                        }
+                        const dateLabel = status === 'invalid'
+                          ? [event.startDate, event.endDate].filter(Boolean).join(' – ')
+                          : event.endDate
+                            ? `${formatDate(event.startDate)} – ${formatDate(event.endDate)}`
+                            : formatDate(event.startDate)
+                        return (
+                          <li
+                            key={event.id}
+                            className="flex flex-col gap-1 rounded-xl border bg-white/70 px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
+                            style={{ borderColor: 'var(--ok-border)' }}
+                          >
+                            <div>
+                              <p className="text-sm font-semibold" style={{ color: 'var(--ok-ink)' }}>{event.title}</p>
+                              <p className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                                {status === 'invalid' ? dateLabel : (
+                                  <>
+                                    <time dateTime={event.startDate}>{formatDate(event.startDate)}</time>
+                                    {event.endDate && <> – <time dateTime={event.endDate}>{formatDate(event.endDate)}</time></>}
+                                  </>
+                                )}
+                              </p>
+                            </div>
+                            <span
+                              className="self-start rounded-full px-2.5 py-1 text-xs font-semibold sm:self-auto"
+                              style={{
+                                background: status === 'passed' ? 'rgba(0,0,0,0.05)' : 'rgba(71,160,160,0.12)',
+                                color: 'var(--ok-ink-soft)',
+                              }}
+                            >
+                              {statusLabel}
+                            </span>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  )}
                   <a
                     href={uni.planningNotice.sourceUrl}
                     target="_blank"

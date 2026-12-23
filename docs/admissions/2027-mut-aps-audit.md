@@ -17,6 +17,8 @@ The 13-page calendar was opened directly. Its January and February entries (PDF 
 
 These are institutional calendar milestones, not an admissions policy. The calendar does not state that applications have reopened, that a particular programme still has places, or that an applicant has been selected. It does not resolve the missing 0–39% point bands, the best-five versus route-specific best-six question, or Life Orientation treatment.
 
+Bokamoso now stores the three dated milestones as structured event records (11 January; 18–22 January; 1–12 February) and displays them separately in the university Results view. Their labels are recalculated against the learner's local calendar day: scheduled, scheduled today, date range includes today, or published dates have passed. This is a display-only calendar status; it does not imply application availability, selection, registration completion or an offer. The three records link to the same official 2027 calendar above.
+
 Bokamoso now displays these dates as a separate **2027 institutional calendar** planning notice with an explicit availability caveat and a direct link to the calendar. The notice does not calculate APS, set an application deadline, or change MUT's pending status.
 
 ## Live official-source recheck — 20 December 2026

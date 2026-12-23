@@ -38,6 +38,13 @@ export interface University {
     text: string
     sourceYear: number
     sourceUrl: string
+    /** Independently dated events transcribed from the same official calendar. */
+    events?: Array<{
+      id: string
+      title: string
+      startDate: string
+      endDate?: string
+    }>
   }
   /** Rough competitiveness hint shown on the picker card */
   vibe: string

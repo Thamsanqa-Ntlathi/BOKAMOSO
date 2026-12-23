@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
+  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -108,6 +108,27 @@ try {
     'An impossible calendar date must not be treated as an application deadline')
   assert.equal(getApplicationDeadlineStatus('not-a-date', deadlineTestToday), 'invalid',
     'A non-ISO date must not be treated as an application deadline')
+
+  // Institutional calendar entries support both one-day milestones and date
+  // ranges. Their status is local-calendar based and never an application status.
+  assert.equal(getCalendarEventStatus('2027-01-11', undefined, new Date(2027, 0, 10, 12)), 'upcoming',
+    'A one-day institutional milestone must be scheduled before its published date')
+  assert.equal(getCalendarEventStatus('2027-01-11', undefined, new Date(2027, 0, 11, 12)), 'today',
+    'A one-day institutional milestone must be marked today on its local calendar date')
+  assert.equal(getCalendarEventStatus('2027-01-18', '2027-01-22', new Date(2027, 0, 17, 12)), 'upcoming',
+    'A multi-day calendar period must be upcoming before its first day')
+  assert.equal(getCalendarEventStatus('2027-01-18', '2027-01-22', new Date(2027, 0, 20, 12)), 'ongoing',
+    'A multi-day calendar period must include every day from its start through its end')
+  assert.equal(getCalendarEventStatus('2027-01-18', '2027-01-22', new Date(2027, 0, 22, 12)), 'ongoing',
+    'A multi-day calendar period must include its final day')
+  assert.equal(getCalendarEventStatus('2027-01-18', '2027-01-22', new Date(2027, 0, 23, 12)), 'passed',
+    'A multi-day calendar period must be past only after its final day')
+  assert.equal(getCalendarEventStatus('2027-02-30', undefined, deadlineTestToday), 'invalid',
+    'An impossible event date must be rejected')
+  assert.equal(getCalendarEventStatus('2027-02-12', '2027-02-01', deadlineTestToday), 'invalid',
+    'A calendar range ending before it starts must be rejected')
+  assert.equal(getCalendarEventStatus('2027-01-11T12:00:00Z', undefined, deadlineTestToday), 'invalid',
+    'Calendar dates must use strict ISO calendar-day values, not timestamps')
 
 
   // Wits' public 2027 pages use materially different admission models:
@@ -2393,6 +2414,11 @@ try {
     mutPlanningText.includes('not confirmation that a programme is accepting applications'),
     'MUT calendar milestones must be displayed with dates and a warning that they do not prove application availability',
   )
+  assert.deepEqual(mut.planningNotice?.events, [
+    { id: 'candidate-selection', title: 'Selection of candidates for 2027', startDate: '2027-01-11' },
+    { id: 'new-student-registration', title: 'Registration of new annual and semester students', startDate: '2027-01-18', endDate: '2027-01-22' },
+    { id: 'late-registration', title: 'Late registration', startDate: '2027-02-01', endDate: '2027-02-12' },
+  ], 'MUT calendar data must preserve the three dates and ranges exactly as published in its official 2027 calendar')
   assert.ok(
     mut.methodNote.includes('best five') &&
     mut.methodNote.includes('intake year not stated') &&
