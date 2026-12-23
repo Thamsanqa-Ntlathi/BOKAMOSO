@@ -210,3 +210,22 @@ The page is explicit about the route-specific six-subject cap and alternate poin
 - ND: Surveying route and weighted NSC formula: https://www.dut.ac.za/course/career_leafletsebe-surveying-pdf/
 - Diploma in Analytical Chemistry leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Chemistry.pdf
 - Bachelor of Applied Science in Food Science and Technology leaflet: https://www.dut.ac.za/wp-content/uploads/career_leaflets/FAS%20Food%20Tech.pdf
+
+
+## 10. 2027 first-year registration and academic dates — 23 December 2026
+
+The official DUT **Registration Communiqué to Prospective New First-Year Undergraduate Students**, issued by the Registrar for the 2027 academic year, states:
+
+- The notice is not an admission offer or confirmation that a learner will be admitted (PDF page 1).
+- New undergraduate student registration is listed for **11 January–5 February 2027** (PDF page 2).
+- Strict Faculty/Department/Programme registration cut-offs apply; the communiqué says no late registration after the relevant cut-off is permitted. It also says the University cannot guarantee a place if registration is not completed by the programme's scheduled date (PDF page 2).
+- Applicants who have not received an official application-status email by **15 January 2027** are directed to verify their status through CAO (PDF page 2).
+- The University's official **Important Dates 2027** calendar lists first-year orientation on **5–6 February 2027**, registration ending on 5 February, and the first term/annual and first-semester lectures commencing **8 February 2027** (February calendar page).
+
+Bokamoso now displays these as four date-aware planning milestones on DUT's results page. The primary link goes to the first-year registration communiqué; a supporting link goes to the separate university calendar. The status labels reflect only the learner's local calendar day and are not admission or application-status signals.
+
+**Late-registration conflict handled conservatively:** the general Important Dates calendar also lists an undergraduate late-registration period from 8–19 February. The first-year communiqué, however, is specifically addressed to prospective new first-year undergraduates and explicitly states that strict programme cut-offs apply and no late registration after the cut-off will be permitted. Bokamoso therefore does **not** show the general late-registration period as an available first-year route, and it does not tell a learner that late registration is possible. A learner must follow the relevant programme timetable and their official CAO/DUT status.
+
+Official 2027 sources:
+- DUT Registration Communiqué to Prospective New First-Year Undergraduate Students (issued by the Registrar; December 2026): https://www.dut.ac.za/wp-content/uploads/2026/12/1st-Year-letter-2027-final.pdf
+- DUT Important Dates 2027 (official academic calendar; published December 2026): https://www.dut.ac.za/wp-content/uploads/2026/12/Important-Dates-2027.pdf

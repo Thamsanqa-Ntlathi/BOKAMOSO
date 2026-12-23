@@ -38,6 +38,13 @@ export interface University {
     text: string
     sourceYear: number
     sourceUrl: string
+    /** Optional wording for a non-calendar primary source, such as a registration communiqué. */
+    sourceLabel?: string
+    /** Additional official sources that support events in the same notice. */
+    supportingSources?: Array<{
+      label: string
+      url: string
+    }>
     /** Independently dated events transcribed from the same official calendar. */
     events?: Array<{
       id: string

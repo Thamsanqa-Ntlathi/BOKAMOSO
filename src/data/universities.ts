@@ -153,6 +153,43 @@ export const UNIVERSITIES: University[] = [
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.dut.ac.za',
+    planningNotice: {
+      title: '2027 first-year registration and academic milestones',
+      text: "DUT’s 2027 registration communiqué is addressed to prospective new first-year undergraduate students. It explicitly warns that receiving the letter does not mean that you have been or will be admitted. It lists registration from 11 January to 5 February 2027 and says strict programme-specific cut-off dates apply, with no late registration after the relevant cut-off. The University’s 2027 Important Dates calendar lists first-year orientation on 5–6 February and lectures beginning on 8 February. Follow your official CAO/DUT status and your programme’s own registration timetable; these calendar dates do not confirm admission or guarantee a place.",
+      events: [
+        {
+          id: 'application-status-check',
+          title: 'Check CAO status if no official selection notice has arrived',
+          startDate: '2027-01-15',
+        },
+        {
+          id: 'new-first-year-registration',
+          title: 'New undergraduate student registration period',
+          startDate: '2027-01-11',
+          endDate: '2027-02-05',
+        },
+        {
+          id: 'first-year-orientation',
+          title: 'First-year student orientation',
+          startDate: '2027-02-05',
+          endDate: '2027-02-06',
+        },
+        {
+          id: 'first-term-lectures',
+          title: 'First term and annual/first-semester lectures commence',
+          startDate: '2027-02-08',
+        },
+      ],
+      sourceYear: 2027,
+      sourceUrl: 'https://www.dut.ac.za/wp-content/uploads/2026/12/1st-Year-letter-2027-final.pdf',
+      sourceLabel: 'View DUT 2027 first-year registration communiqué',
+      supportingSources: [
+        {
+          label: 'DUT 2027 Important Dates calendar',
+          url: 'https://www.dut.ac.za/wp-content/uploads/2026/12/Important-Dates-2027.pdf',
+        },
+      ],
+    },
     vibe: 'Official university prospectus and programme requirements should be checked before applying',
   },
   {

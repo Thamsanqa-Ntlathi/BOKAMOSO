@@ -3009,6 +3009,29 @@ try {
   assert.ok(dut.methodNote.includes('Screen Arts') && dut.methodNote.includes('36-point weighted calculation') &&
     dut.methodNote.includes('English plus the next five best subjects'),
     'DUT card must disclose programme-specific scoring exceptions that are not computed by the general APS')
+  assert.equal(dut.planningNotice?.sourceYear, 2027,
+    'DUT planning notice must be explicitly scoped to the 2027 first-year registration cycle')
+  assert.equal(dut.planningNotice?.sourceUrl, 'https://www.dut.ac.za/wp-content/uploads/2026/12/1st-Year-letter-2027-final.pdf',
+    'DUT primary planning source must be the official prospective first-year registration communiqué')
+  assert.equal(dut.planningNotice?.sourceLabel, 'View DUT 2027 first-year registration communiqué',
+    'DUT primary source link must identify the first-year registration notice, not mislabel it as a calendar')
+  assert.deepEqual(dut.planningNotice?.supportingSources, [{
+    label: 'DUT 2027 Important Dates calendar',
+    url: 'https://www.dut.ac.za/wp-content/uploads/2026/12/Important-Dates-2027.pdf',
+  }], 'DUT orientation and lecture milestones must link to the separate official Important Dates calendar')
+  assert.ok(
+    dut.planningNotice?.text.includes('does not mean that you have been or will be admitted') &&
+    dut.planningNotice.text.includes('strict programme-specific cut-off dates') &&
+    dut.planningNotice.text.includes('no late registration after the relevant cut-off') &&
+    dut.planningNotice.text.includes('do not confirm admission or guarantee a place'),
+    'DUT registration guidance must preserve the official non-admission and strict cut-off warnings',
+  )
+  assert.deepEqual(dut.planningNotice?.events, [
+    { id: 'application-status-check', title: 'Check CAO status if no official selection notice has arrived', startDate: '2027-01-15' },
+    { id: 'new-first-year-registration', title: 'New undergraduate student registration period', startDate: '2027-01-11', endDate: '2027-02-05' },
+    { id: 'first-year-orientation', title: 'First-year student orientation', startDate: '2027-02-05', endDate: '2027-02-06' },
+    { id: 'first-term-lectures', title: 'First term and annual/first-semester lectures commence', startDate: '2027-02-08' },
+  ], 'DUT planning events must preserve the dates and scope from its 2027 first-year communiqué and official academic calendar')
   const dutScore = computeAps(dut, profile([
     ['english-fal', 100], ['sepedi-hl', 80], ['maths', 70], ['physical-sciences', 60],
     ['life-sciences', 50], ['geography', 40], ['accounting', 30], ['life-orientation', 100],

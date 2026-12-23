@@ -472,15 +472,29 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                       })}
                     </ol>
                   )}
-                  <a
-                    href={uni.planningNotice.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 inline-block text-xs font-semibold underline decoration-2 underline-offset-4"
-                    style={{ color: 'var(--ok-indigo)' }}
-                  >
-                    View {uni.short} {uni.planningNotice.sourceYear} University Calendar →
-                  </a>
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                    <a
+                      href={uni.planningNotice.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex text-xs font-semibold underline decoration-2 underline-offset-4"
+                      style={{ color: 'var(--ok-indigo)' }}
+                    >
+                      {uni.planningNotice.sourceLabel ?? `View ${uni.short} ${uni.planningNotice.sourceYear} University Calendar`} →
+                    </a>
+                    {uni.planningNotice.supportingSources?.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex text-xs font-semibold underline decoration-2 underline-offset-4"
+                        style={{ color: 'var(--ok-indigo)' }}
+                      >
+                        {source.label} →
+                      </a>
+                    ))}
+                  </div>
                 </div>
               )}
 
