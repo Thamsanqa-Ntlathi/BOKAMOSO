@@ -2310,6 +2310,30 @@ try {
   const smuCourses = COURSES.filter((course) => course.uni === 'smu')
   assert.equal(smu.method, 'pending',
     'SMU must remain pending while its current school pages do not establish one common APS conversion')
+  assert.equal(smu.max, 0,
+    'SMU must keep its university-wide calculator disabled while the school methods conflict')
+  assert.equal(smu.planningNotice?.sourceYear, 2027,
+    'SMU application dates must be scoped to the official 2027 application cycle')
+  assert.equal(smu.planningNotice?.sourceUrl, 'https://www.smu.ac.za/students/apply/online-application/',
+    'SMU application dates must link to the official university application instructions')
+  assert.equal(smu.planningNotice?.sourceLabel, 'View SMU 2027 application instructions',
+    'SMU application link must not be mislabeled as an academic calendar')
+  assert.ok(
+    smu.planningNotice?.text.includes('opened on 1 April 2026') &&
+    smu.planningNotice.text.includes('closed on 31 July 2026') &&
+    smu.planningNotice.text.includes('cannot be submitted after the closing date') &&
+    smu.planningNotice.text.includes('up to two study choices') &&
+    smu.planningNotice.text.includes('does not verify the intake-year applicability'),
+    'SMU learner guidance must preserve the official cycle dates, two-choice limit and distinction from admission-rule verification',
+  )
+  assert.deepEqual(smu.planningNotice?.events, [{
+    id: 'undergraduate-application-window',
+    title: 'Published 2027 undergraduate application period',
+    startDate: '2026-04-01',
+    endDate: '2026-07-31',
+  }], 'SMU event data must preserve the official 2027 undergraduate application window')
+  assert.equal(getCalendarEventStatus('2026-04-01', '2026-07-31', new Date(2026, 11, 23, 12)), 'passed',
+    'SMU 2027 undergraduate application window must show as passed on 23 December 2026')
   assert.ok(smu.methodNote.includes('APS minimums (38 and 37)') &&
     smu.methodNote.includes('pre-selection scores (29 and 23)'),
   'SMU card must distinguish the Medicine/Dentistry APS minima from their separate pre-selection scores')

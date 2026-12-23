@@ -267,6 +267,21 @@ export const UNIVERSITIES: University[] = [
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.smu.ac.za',
+    planningNotice: {
+      title: '2027 undergraduate application cycle',
+      text: "SMU’s official application instructions state that applications for the 2027 academic year opened on 1 April 2026 and that undergraduate applications closed on 31 July 2026. The page says applications cannot be submitted after the closing date and applicants may select up to two study choices. As reviewed on 23 December 2026, the published undergraduate closing date has passed; check SMU directly for any later official notice before assuming a new submission route exists. This application-cycle notice does not verify the intake-year applicability of the school-specific admission rules, and meeting a published minimum does not guarantee admission.",
+      sourceYear: 2027,
+      sourceUrl: 'https://www.smu.ac.za/students/apply/online-application/',
+      sourceLabel: 'View SMU 2027 application instructions',
+      events: [
+        {
+          id: 'undergraduate-application-window',
+          title: 'Published 2027 undergraduate application period',
+          startDate: '2026-04-01',
+          endDate: '2026-07-31',
+        },
+      ],
+    },
     vibe: 'Official university prospectus and programme requirements should be checked before applying',
   },
   {

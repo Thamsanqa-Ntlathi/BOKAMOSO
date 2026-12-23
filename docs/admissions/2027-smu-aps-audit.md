@@ -10,6 +10,19 @@ The official SMU website links a 2026/2027 Undergraduate Prospectus, while the l
 
 A single institution-wide calculator would incorrectly treat unlike school rules as interchangeable.
 
+## Official 2027 undergraduate application cycle — 23 December 2026
+
+SMU's current official [Online Application instructions](https://www.smu.ac.za/students/apply/online-application/) explicitly state that applications for the 2027 academic year opened on **1 April 2026** and that undergraduate applications closed on **Friday, 31 July 2026** (page currently live; reviewed 23 December 2026). The same page states that:
+- applicants may select no more than **two study choices**;
+- the first selected qualification is treated as first choice and the other as second choice; and
+- applications cannot be submitted after the closing date.
+
+Bokamoso now displays the published 1 April–31 July window in the SMU results planning notice. On the review date (23 December 2026), the window is shown as passed. The notice directs learners to SMU for any later official update and does not imply that applications have reopened.
+
+**Scope safeguard:** this is evidence for the application cycle only. It does not date-stamp the separate Medicine, Dentistry, Pharmacy, Health Care Sciences or Science and Technology admission-rule pages, and it does not resolve their differing point scales, subject baskets, Life Orientation rules or programme-code conflicts. SMU remains `method: 'pending'` with `max: 0`; none of the 20 programme leads is scored.
+
+Source checked: https://www.smu.ac.za/students/apply/online-application/ (official SMU page, 2027 cycle; lines 151–173 of the page capture).
+
 ## School-level evidence
 
 ### Medicine
