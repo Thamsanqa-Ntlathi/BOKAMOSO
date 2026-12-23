@@ -7775,9 +7775,20 @@ COURSES.push(
     name: 'Bachelor of Pharmacy (BPharm)',
     faculty: 'School of Pharmacy',
     minAps: 32,
+    programmeCode: 'BPHA01',
     programmeSourceUrl: SMU_PHARMACY_SOURCE,
-    programmeSourceLabel: 'Current official SMU school page — intake year not stated',
-    admissionReview: SMU_ADMISSION_REVIEW + ' The School programme page uses code BPHA01, while its admissions page labels the programme BPRA01. The current table gives points only from 50–100%; the 0–49 score bands are not published on that page. Do not substitute the Medicine scale.',
+    programmeSourceLabel: 'Current official SMU admissions requirements page — intake year not stated',
+    supportingSources: [
+      {
+        label: 'SMU School of Pharmacy programme list — BPHA01',
+        url: 'https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/',
+      },
+      {
+        label: 'SMU Registrar Enrolment Management Unit — BPHA01',
+        url: 'https://www.smu.ac.za/explore-smu/departments/registrar/enrolment-management-unit/',
+      },
+    ],
+    admissionReview: SMU_ADMISSION_REVIEW + ' The School of Pharmacy programme list and the Registrar’s Enrolment Management Unit both identify BPharm as BPHA01, so that is stored as the catalogue code. The separate Pharmacy admissions-requirements page still labels the same programme BPRA01; the conflict remains disclosed and should be confirmed with SMU. The current APS table gives points only from 50–100%; the 0–49 score bands are not published on that page. Do not substitute the Medicine scale.',
     requirements: [
       eng(60),
       pureMaths(60),

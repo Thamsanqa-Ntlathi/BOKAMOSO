@@ -49,13 +49,16 @@ The official Pharmacy admission page identifies the BPharm route as **BPRA01** a
 - Life Orientation 4;
 - two additional subjects at 4 each.
 
-Its NSC conversion table lists 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. It does not publish values for 0–49%. This is different from the Medicine/Dentistry 1–7 conversion, and it must not be filled by borrowing their lower bands. The separate official Pharmacy programme list labels BPharm **BPHA01**, while the admissions page says **BPRA01**. This qualification-code mismatch is unresolved.
+Its NSC conversion table lists 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. It does not publish values for 0–49%. This is different from the Medicine/Dentistry 1–7 conversion, and it must not be filled by borrowing their lower bands. The separate official Pharmacy programme list labels BPharm **BPHA01**, while the admissions page says **BPRA01**. A further check of the Registrar's official [Enrolment Management Unit](https://www.smu.ac.za/explore-smu/departments/registrar/enrolment-management-unit/) independently lists **BPHA01 — Bachelor of Pharmacy** under admissions and registration administration.
 
-**Decision:** no Pharmacy calculator or eligibility outcome. Do not fill missing bands or choose one programme code without authoritative clarification.
+**Code treatment (23 December 2026):** Bokamoso now stores **BPHA01** as the catalogue qualification code because it appears on both the School of Pharmacy programme list and the Registrar's Enrolment Management Unit page. The admissions-requirements page's BPRA01 label is still retained as an explicit discrepancy and is linked for comparison. This resolves the catalogue's best-supported code value, not the inconsistent official page text; the remaining mismatch should be confirmed with SMU.
+
+**Decision:** no Pharmacy calculator or eligibility outcome. The 0–49% conversion bands are still absent from the live NSC table, and the inspected pages do not identify an applicable intake year. Do not fill missing bands or substitute the Medicine scale.
 
 Sources:
-- https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/
+- Pharmacy admissions requirements (BPRA01): https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
+- School of Pharmacy undergraduate programme list (BPHA01): https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/
+- Registrar Enrolment Management Unit (BPHA01): https://www.smu.ac.za/explore-smu/departments/registrar/enrolment-management-unit/
 
 ### Health Care Sciences
 

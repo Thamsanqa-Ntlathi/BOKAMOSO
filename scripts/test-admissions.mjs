@@ -2396,10 +2396,17 @@ try {
   )?.minimumBySubject?.['maths-lit'], 80,
   'SMU Oral Hygiene must preserve the published higher Mathematical Literacy percentage threshold')
   const smuPharmacy = COURSES.find((course) => course.id === 'smu-bpharm')
-  assert.equal(smuPharmacy?.programmeCode, undefined,
-    'SMU Pharmacy qualification code must remain unset while official admission and programme pages disagree')
+  assert.equal(smuPharmacy?.programmeCode, 'BPHA01',
+    'SMU Pharmacy catalogue code should follow the School programme list and Registrar Enrolment Management Unit, which both publish BPHA01')
   assert.ok(smuPharmacy?.admissionReview?.includes('BPRA01') && smuPharmacy.admissionReview.includes('BPHA01'),
-    'SMU Pharmacy code conflict must remain visible for institutional confirmation')
+    'SMU Pharmacy admissions-page BPRA01 discrepancy must remain visible for institutional confirmation')
+  assert.ok(
+    smuPharmacy?.supportingSources?.some((source) => source.url === 'https://www.smu.ac.za/schools/pharmacy/school-of-pharmacy-academic-programmes/') &&
+    smuPharmacy.supportingSources.some((source) => source.url === 'https://www.smu.ac.za/explore-smu/departments/registrar/enrolment-management-unit/'),
+    'SMU Pharmacy code must link to both official pages that independently identify BPHA01')
+  assert.ok(smuPharmacy?.admissionReview?.includes('0–49% score bands') ||
+    smuPharmacy?.admissionReview?.includes('0–49 score bands'),
+    'SMU Pharmacy must continue to disclose that the lower NSC conversion bands are missing')
   const smuMedicineEcp = COURSES.find((course) => course.id === 'smu-mbchb-ecp')
   assert.equal(smuMedicineEcp?.programmeCode, 'BMCA01',
     'SMU MBChB ECP must use the code published by the School of Medicine programme list')
