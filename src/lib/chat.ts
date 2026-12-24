@@ -84,7 +84,7 @@ function improveTips(ctx: ChatContext, input: string): string {
       case 'unisa':
         return 'UNISA uses six recognised 20-credit NSC subjects and the standard 1–7 achievement scale. Life Orientation is excluded. The qualification may add its own required subjects, APS threshold or selection conditions, so check the exact programme entry page.'
       case 'ukzn':
-        return 'UKZN’s 2027 prospectus describes English, Mathematics or Mathematical Literacy, and the best four other subjects, excluding Life Orientation and Maths Paper 3. However, its text and points table conflict on the 90–100% band, so BOKAMOSO has disabled this score until the university clarifies it.'
+        return 'UKZN’s 2027 prospectus says Life Orientation and Mathematics Paper 3 do not count, but its 90–100% prose conflicts with the adjacent table, which assigns 7 points through 100%. The official CAES calculator describes English, a second language, Mathematics/Maths Literacy and the best three others, but warns that it is still in testing. BOKAMOSO therefore keeps UKZN scoring disabled until the university confirms the final formula and band table.'
       case 'maties':
         return 'Stellenbosch selection scores are qualification-specific. The BEng formula, for example, is not the same as a general six-subject average. BOKAMOSO keeps the universal score disabled until the relevant programme formula is modelled.'
     }
