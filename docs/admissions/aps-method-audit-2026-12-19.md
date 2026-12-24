@@ -27,9 +27,12 @@ Scores are intentionally held back where official material is incomplete or cont
 
 ## Methods deliberately held pending
 
-### UKZN — conflicting 2027 point bands
+### UKZN — conflicting 2027 point bands; calculator still in testing
 
-The official 2027 prospectus confirms the six-subject structure: English HL/FAL, Mathematics or Mathematical Literacy, and the best four other subjects; Life Orientation and Maths Paper 3 are excluded. However, the prospectus text says 90–100% earns eight points while the adjacent table lists seven points for 80–100%. The calculator remains disabled until UKZN clarifies the conflict.
+The 2027 prospectus confirms that Life Orientation and Mathematics Paper 3 do not count. Its page 17 text says 90–100% earns eight points, but the adjacent table assigns seven points to 80–100% and does not show a separate eight-point row. This is a direct scoring conflict.
+
+UKZN's official College of Agriculture, Engineering and Science APS calculator currently warns that it is in a testing phase and may not provide accurate results. It describes six slots as English, a second language, Mathematics or Mathematical Literacy, and the three highest-scoring remaining subjects. Because the calculator itself is explicitly provisional and the 2027 prospectus contains a contradictory points table, the live UKZN score remains disabled. A dormant estimator is retained in the code for regression work only; it is not used for learners while the institution record is marked pending.
+
 
 ### NWU — policy/prospectus distinction
 
@@ -62,7 +65,7 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 - UJ 2027 Undergraduate Prospectus (APS page 15 and faculty programme tables): https://www.mydigitalpublication.co.za/uj/undergraduate-prospectus-2027/
 - NWU 2027 Grade 12 Prospectus (APS pages 4–5): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf
 - NWU Council-approved Admissions Policy, 13 March 2025 (sections 6.1 and Appendix 2): https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
-- UKZN 2027 undergraduate prospectus: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
+- UKZN 2027 undergraduate prospectus (APS and scoring-table conflict, pp. 15–17): https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf\n- UKZN CAES official APS calculator (explicitly marked as testing): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
 - NWU Admissions Policy: https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
 - Stellenbosch Faculty of Engineering FAQ: https://blogs.sun.ac.za/open-day/files/2026/03/Faculty-FAQ-Eng.pdf
 - UJ APS calculator (2022 document; not treated as current-cycle confirmation): https://online.uj.ac.za/hubfs/APS%20Score%20Calculator%202022.pdf
