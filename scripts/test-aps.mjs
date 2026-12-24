@@ -51,6 +51,12 @@ try {
   const { band7, band8, computeAps } = await import(
     pathToFileURL(join(scratch, 'lib/aps.mjs')).href
   )
+  const { SUBJECTS } = await import(
+    pathToFileURL(join(scratch, 'data/subjects.mjs')).href
+  )
+  for (const key of ['ap-mathematics', 'ap-english', 'ap-physics']) {
+    assert.ok(SUBJECTS.some((subject) => subject.key === key), `${key} must be selectable in the learner profile`)
+  }
   const { evaluateCourse } = await import(
     pathToFileURL(join(scratch, 'lib/matching.mjs')).href
   )
@@ -343,7 +349,7 @@ try {
   assert.equal(band8(89), 7)
   assert.equal(band8(90), 8)
 
-  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, UKZN provisional estimate, matching statuses, incomplete input and point-band boundaries.')
+  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, Wits Further Studies, UWC fixed slots, UP/UNISA, UKZN provisional estimate, matching statuses, incomplete input and point-band boundaries.')
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }
