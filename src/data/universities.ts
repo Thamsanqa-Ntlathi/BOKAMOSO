@@ -82,7 +82,7 @@ export const UNIVERSITIES: University[] = [
     province: 'North West',
     method: 'nwu',
     methodNote:
-      'NWU’s Council-approved Admissions Policy (13 March 2025) specifies two official language subjects (one the language of education at HL/FAL level with at least 50%) and Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects. Life Orientation is excluded; the eight-level points scale has a maximum of 48. NWU also restricts which languages may be combined from two language groups. Select the school language of education in the learner profile.',
+      'NWU’s Council-approved Admissions Policy (13 March 2025) specifies two official language subjects (one the language of education at HL/FAL level with at least 50%) and Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects. Its 2027 prospectus also requires at least four NSC 20-credit subjects at 50% or higher. Life Orientation is excluded; the eight-level points scale has a maximum of 48. NWU restricts which languages may be combined from two language groups. Select the school language of education in the learner profile.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.nwu.ac.za',
