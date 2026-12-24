@@ -339,7 +339,7 @@ export const COURSES: Course[] = [
     name: 'BEng (Civil, Electrical & Electronic, or Mechanical Engineering)',
     faculty: 'Engineering & the Built Environment',
     minAps: 32,
-    requirements: [eng(60), pureMaths(60), science(60)],
+    requirements: [eng(60), { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' }, science(60)],
     careers: ['Civil engineer', 'Electrical engineer', 'Industrial engineer', 'Mechanical engineer'],
     note: 'The 2027 prospectus lists APS 32 with English 60%, Mathematics 60% and Physical Science 60%. This entry covers the BEng degree programmes, not the separate BEngTech qualifications.',
   },
@@ -396,13 +396,13 @@ export const COURSES: Course[] = [
   {
     id: 'uj-bed',
     uni: 'uj',
-    name: 'BEd (Senior Phase & FET)',
+    name: 'BEd (Senior Phase & FET) — Commerce Education (Accounting)',
     faculty: 'Education',
     minAps: 28,
-    requirements: [{ anyOf: ENGLISH, min: 60, minBySubject: { 'english-hl': 60, 'english-fal': 70 }, label: 'English (Home Language 60% or Additional Language 70%)' }],
+    requirements: [{ anyOf: ENGLISH, min: 60, minBySubject: { 'english-hl': 60, 'english-fal': 70 }, label: 'English (Home Language 60% or Additional Language 70%)' }, pureMaths(50)],
     careers: ['High school teacher', 'Subject specialist', 'Education technologist'],
     additionalChecks: [
-      'The 2027 prospectus shows different thresholds by BEd phase and teaching specialisation. This entry is based on the Senior Phase/FET Commerce Education table; confirm the intended subject specialisation before applying.',
+      'The 2027 prospectus shows different thresholds by BEd phase and teaching specialisation. This entry is based on the Senior Phase/FET Commerce Education — Accounting row (APS 28, English Home Language 60% or Additional Language 70%, Mathematics 50%). Other teaching specialisations have different subject combinations and must be checked separately.',
     ],
   },
   {
