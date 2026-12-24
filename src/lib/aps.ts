@@ -257,7 +257,30 @@ export function computeAps(
       if (languageOfLearning && languageOfLearning.mark < 50) {
         res.eligibilityIssues.push('NWU requires at least 50% (Level 4) in the language of education at Home Language or First Additional Language level.')
       }
-      const levelFourCount = pool.filter((mark) => mark.mark >= 50).length
+      // Count the general four-subject minimum across all entered NSC subjects,
+      // while respecting NWU's language-group restrictions (not just the six APS slots).
+      const admissionLanguageBases = new Set<string>()
+      const admissionLanguageGroups = new Set<string>()
+      const admissionSubjects: Mark[] = []
+      for (const mark of [languageOfLearning, additionalLanguage]) {
+        if (!mark) continue
+        admissionSubjects.push(mark)
+        admissionLanguageBases.add(languageBase(mark.subject))
+        const group = languageGroup(mark.subject)
+        if (group) admissionLanguageGroups.add(group)
+      }
+      for (const mark of pool) {
+        if (admissionSubjects.includes(mark)) continue
+        if (LANGUAGES.includes(mark.subject)) {
+          const base = languageBase(mark.subject)
+          const group = languageGroup(mark.subject)
+          if (admissionLanguageBases.has(base) || (group && admissionLanguageGroups.has(group))) continue
+          admissionLanguageBases.add(base)
+          if (group) admissionLanguageGroups.add(group)
+        }
+        admissionSubjects.push(mark)
+      }
+      const levelFourCount = admissionSubjects.filter((mark) => mark.mark >= 50).length
       if (levelFourCount < 4) {
         res.eligibilityIssues.push(`NWU's general bachelor's admission requirement is at least four NSC 20-credit subjects at 50% or higher. The entered eligible subject set has ${levelFourCount}.`)
       }
