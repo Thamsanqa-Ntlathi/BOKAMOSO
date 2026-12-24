@@ -5,9 +5,13 @@ export interface SubjectMark {
   mark: number | ''
 }
 
+export type SchoolLanguage = 'afrikaans' | 'english' | 'isindebele' | 'isixhosa' | 'isizulu' | 'sepedi' | 'sesotho' | 'setswana' | 'siswati' | 'tshivenda' | 'itsonga'
+
 export interface LearnerProfile {
   name: string
   grade: '11' | '12' | 'matriculated'
+  /** Home/school language used as the language of learning and teaching (LoLT). */
+  languageOfLearning: SchoolLanguage | ''
   province: string
   interests: string[]
   subjects: SubjectMark[]
