@@ -263,3 +263,18 @@ The brochure adds: “Technical & Vocational Science will be used for selection 
 **Implementation:** the nine mainstream programme records now display this NC(V) route separately from their NSC route. It is a source reference only: Table 4 does not provide a complete NC(V) subject-point conversion or explain the full subject-selection basket behind the 24-point total. Bokamoso therefore does not calculate an NC(V) score from NSC percentage marks, combine the NC(V) conditions with the NSC route, or infer that the route applies to the nine extended-diploma records or Operations Management, which Table 4 does not list. VUT’s university-wide APS remains pending.
 
 Source: [VUT, 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf), printed page 2, Table 4 and its Electrical Engineering note.
+
+
+## Current live Engineering & Technology NC(V) label reconciliation — 24 December 2026
+
+The current official [Engineering and Technology Programmes page](https://vut.ac.za/engineering-programmes-vaal-university-of-technology/) was checked against Table 4 of the 2027 *Undergraduate Minimum Admission Requirements* brochure. The live page repeats the NC(V) Level 4 route, including the same English, Mathematics/Vocational/Technical Mathematics and science-subject Level 4 conditions and the published total of 24 excluding Life Orientation. It also inserts an all-caps **“ELECTRICAL ENGINEERING”** line between **Electronic Engineering** and **Power Engineering**, then states that Technical and Vocational Science will be used for selection into Electrical Engineering.
+
+A separate official [Faculty of Engineering & Technology Prospectus 2026](https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf) identifies qualification code **DI0823** as **Diploma in Electrical Engineering: Electronic Engineering** (printed programme section, PDF page 53). The current official [Electrical Engineering Department page](https://vut.ac.za/en_gb/electrical-engineering-department/) describes the department's programme streams as Computer Systems, Process Control, Power and Electronic Engineering. This provides context for the all-caps label, but does not conclusively establish whether the extra 2027 Table 4 line is a department heading or a separate NC(V) qualification.
+
+**Decision:** keep the nine 2027 mainstream NSC engineering records and their nine separately displayed NC(V) source references. Do not create a tenth Electrical Engineering programme or NC(V) alternative from the all-caps line, and do not apply the Technical/Vocational Science note to every electrical stream without written VUT clarification. The 2026 prospectus is a historical qualification-identity cross-check only; it is not promoted as a 2027 admission rule. This does not change the pending VUT APS decision.
+
+Sources:
+- [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf), printed page 2, Table 4.
+- [Current VUT Engineering and Technology Programmes page](https://vut.ac.za/engineering-programmes-vaal-university-of-technology/), NC(V) Table 4.
+- [VUT Faculty of Engineering & Technology Prospectus 2026](https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf), DI0823 programme identity.
+- [VUT Electrical Engineering Department](https://vut.ac.za/en_gb/electrical-engineering-department/), current department scope.

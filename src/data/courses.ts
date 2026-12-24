@@ -8637,9 +8637,23 @@ COURSES.push(
     admissionReview: VUT_ADMISSION_REVIEW,
     admissionAlternatives: [{
       label: 'NC(V) Level 4 admission route',
-      description: 'VUT’s 2027 Undergraduate Minimum Admission Requirements brochure lists an NC(V) Level 4 route for these regular engineering diplomas: English Level 4; Mathematics, Vocational Mathematics or Technical Mathematics Level 4; and Physical Science, Engineering Science, Technical Science or Vocational Science Level 4. The published total is 24 excluding Life Orientation. The brochure does not explain a complete NC(V) subject-point conversion or selection basket, so this route is shown as a separate source reference and is not assessed using an NSC marks profile. VUT also notes that Technical and Vocational Science will be used for selection into Electrical Engineering; confirm the exact stream application with the faculty.',
+      description: 'VUT’s 2027 Undergraduate Minimum Admission Requirements brochure lists an NC(V) Level 4 route for these regular engineering diplomas: English Level 4; Mathematics, Vocational Mathematics or Technical Mathematics Level 4; and Physical Science, Engineering Science, Technical Science or Vocational Science Level 4. The published total is 24 excluding Life Orientation. The brochure does not explain a complete NC(V) subject-point conversion or selection basket, so this route is shown as a separate source reference and is not assessed using an NSC marks profile. VUT also notes that Technical and Vocational Science will be used for selection into Electrical Engineering; confirm the exact stream application with the faculty. The current undated FET programmes page repeats Table 4 and inserts an all-caps “ELECTRICAL ENGINEERING” line after Electronic Engineering and before Power Engineering. The official 2026 FET prospectus identifies DI0823 as Diploma in Electrical Engineering: Electronic Engineering, while the current department page groups Electronic Engineering with the Electrical Engineering department’s Computer Systems, Process Control and Power streams. These sources do not establish whether the extra 2027 table line is a department label or a separate NC(V) qualification. Do not infer a tenth route or apply the Technical/Vocational Science note to every stream without VUT confirmation.',
       sourceUrl: 'https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf',
     }],
+    supportingSources: [
+      {
+        label: 'VUT current Engineering and Technology programmes page — undated NC(V) Table 4 cross-check',
+        url: 'https://vut.ac.za/engineering-programmes-vaal-university-of-technology/',
+      },
+      {
+        label: 'VUT Faculty of Engineering and Technology Prospectus 2026 — DI0823 historical programme-identity cross-check',
+        url: 'https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf',
+      },
+      {
+        label: 'VUT Electrical Engineering Department page — department stream context',
+        url: 'https://vut.ac.za/en_gb/electrical-engineering-department/',
+      },
+    ],
     nscEndorsement: 'diploma',
     requirements: [eng(50), vutPureMaths(50), physicalScience(50)],
     careers: ["Engineering technician","Engineering technologist","Technical project coordinator"],

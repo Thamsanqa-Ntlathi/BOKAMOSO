@@ -2874,6 +2874,32 @@ try {
       route.description.includes('not assessed using an NSC marks profile'),
       `VUT mainstream engineering route ${id} must show the separately published NC(V) Level 4 route without treating it as NSC APS`)
   }
+  const vutElectronicEngineering = COURSES.find((course) => course.id === 'vut-dip-engineering-electronic')
+  const vutElectronicNcvRoute = vutElectronicEngineering?.admissionAlternatives?.find((item) =>
+    item.label === 'NC(V) Level 4 admission route')
+  assert.ok(vutElectronicNcvRoute?.description.includes('all-caps') &&
+    vutElectronicNcvRoute.description.includes('DI0823') &&
+    vutElectronicNcvRoute.description.includes('not establish whether') &&
+    vutElectronicNcvRoute.description.includes('tenth route'),
+    'VUT Electronic Engineering must disclose the unresolved extra Electrical Engineering label without inventing a tenth NC(V) qualification')
+  assert.ok(vutElectronicEngineering?.supportingSources?.some((source) =>
+    source.url === 'https://vut.ac.za/engineering-programmes-vaal-university-of-technology/' &&
+    source.label.includes('undated NC(V) Table 4')),
+    'VUT Electronic Engineering must link the current live FET table as an undated cross-check')
+  assert.ok(vutElectronicEngineering?.supportingSources?.some((source) =>
+    source.url === 'https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf' &&
+    source.label.includes('2026') && source.label.includes('historical')),
+    'VUT Electronic Engineering must label the DI0823 prospectus evidence as historical, not a 2027 admission rule')
+  assert.equal(vutCourses.filter((course) =>
+    course.admissionAlternatives?.some((item) => item.label === 'NC(V) Level 4 admission route')).length, 9,
+    'VUT must retain exactly nine NC(V) alternative references until the extra Electrical Engineering label is clarified')
+  assert.ok(!vutCourses.some((course) => course.id === 'vut-dip-engineering-electrical'),
+    'VUT must not create a separate Electrical Engineering course from the ambiguous NC(V) table line')
+  assert.ok(UNIVERSITY_MAP.vut.methodNote.includes('ambiguous all-caps') &&
+    UNIVERSITY_MAP.vut.methodNote.includes('DI0823') &&
+    UNIVERSITY_MAP.vut.methodNote.includes('do not infer a tenth route'),
+    'VUT pending-method guidance must disclose the unresolved NC(V) route-label ambiguity')
+
   for (const id of [
     'vut-dip-engineering-extended-chemical',
     'vut-dip-engineering-extended-civil',
