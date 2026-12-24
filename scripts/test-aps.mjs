@@ -311,6 +311,99 @@ try {
   assert.equal(ukznHeldPending.total, 0, 'BOKAMOSO must not publish the dormant UKZN estimate while its method is pending')
   assert.ok(ukznHeldPending.notes.some((note) => note.includes('will not guess an APS')))
 
+  // UL 2027: six recognised 20-credit subjects, 1–7 NSC points, Life Orientation excluded.
+  const ul = { id: 'ul', short: 'UL', method: 'standard7', max: 42 }
+  const ulProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 80 },
+      { subject: 'maths', mark: 70 },
+      { subject: 'physical-sciences', mark: 60 },
+      { subject: 'life-sciences', mark: 50 },
+      { subject: 'accounting', mark: 40 },
+      { subject: 'geography', mark: 30 },
+      { subject: 'life-orientation', mark: 100 },
+      { subject: 'ap-mathematics', mark: 100 },
+    ],
+  }
+  const ulResult = computeAps(ul, ulProfile)
+  assert.equal(ulResult.complete, true, 'UL must complete with six eligible 20-credit subjects')
+  assert.equal(ulResult.counted.length, 6, 'UL must count six subjects')
+  assert.equal(ulResult.total, 27, 'UL must use the six-subject NSC 1–7 scale')
+  assert.ok(!ulResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  assert.ok(!ulResult.counted.some((mark) => mark.subject.startsWith('ap-')))
+  const ulIncomplete = computeAps(ul, {
+    ...ulProfile,
+    subjects: ulProfile.subjects.filter((mark) => mark.subject !== 'accounting'),
+  })
+  assert.equal(ulIncomplete.complete, false, 'UL must not call a five-subject result complete')
+
+  // UNIVEN 2027: mark/10 scoring, a maximum of seven counted subjects, LO excluded and sub-40 marks omitted.
+  const univen = { id: 'univen', short: 'UNIVEN', method: 'univen', max: 70 }
+  const univenProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 95 },
+      { subject: 'maths', mark: 90 },
+      { subject: 'physical-sciences', mark: 80 },
+      { subject: 'life-sciences', mark: 70 },
+      { subject: 'accounting', mark: 60 },
+      { subject: 'geography', mark: 50 },
+      { subject: 'history', mark: 39 },
+      { subject: 'business-studies', mark: 100 },
+      { subject: 'life-orientation', mark: 100 },
+      { subject: 'ap-mathematics', mark: 100 },
+    ],
+  }
+  const univenResult = computeAps(univen, univenProfile)
+  assert.equal(univenResult.complete, true, 'UNIVEN must accept the usual six academic marks plus LO')
+  assert.equal(univenResult.counted.length, 7, 'UNIVEN must use no more than seven eligible scoring subjects when available')
+  assert.equal(univenResult.total, 54.5, 'UNIVEN must preserve one-decimal percentage/10 scores')
+  assert.ok(!univenResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  assert.ok(!univenResult.counted.some((mark) => mark.subject.startsWith('ap-')))
+  assert.ok(
+    univenResult.excluded.some((mark) => mark.subject === 'history' && mark.reason.includes('below 40%')),
+    'UNIVEN must explain why a sub-40% subject does not score',
+  )
+  const univenUsualPackage = computeAps(univen, {
+    ...univenProfile,
+    subjects: [
+      { subject: 'english-hl', mark: 95 },
+      { subject: 'maths', mark: 90 },
+      { subject: 'physical-sciences', mark: 80 },
+      { subject: 'life-sciences', mark: 70 },
+      { subject: 'accounting', mark: 60 },
+      { subject: 'geography', mark: 50 },
+      { subject: 'life-orientation', mark: 100 },
+    ],
+  })
+  assert.equal(univenUsualPackage.complete, true, 'A normal seven-subject NSC result includes six non-LO subjects')
+  assert.equal(univenUsualPackage.counted.length, 6)
+  assert.equal(univenUsualPackage.total, 44.5)
+  const univenIncomplete = computeAps(univen, {
+    ...univenProfile,
+    subjects: univenProfile.subjects.filter((mark) => !['geography', 'history', 'business-studies'].includes(mark.subject)),
+  })
+  assert.equal(univenIncomplete.complete, false, 'UNIVEN must not report a complete result with fewer than six non-LO NSC subjects')
+
+  const univenBoundary = computeAps(univen, {
+    ...univenProfile,
+    subjects: [
+      { subject: 'english-hl', mark: 100 },
+      { subject: 'maths', mark: 90 },
+      { subject: 'physical-sciences', mark: 80 },
+      { subject: 'life-sciences', mark: 70 },
+      { subject: 'accounting', mark: 60 },
+      { subject: 'geography', mark: 50 },
+      { subject: 'history', mark: 40 },
+      { subject: 'life-orientation', mark: 100 },
+    ],
+  })
+  assert.equal(univenBoundary.total, 49, 'UNIVEN 40% should contribute exactly 4.0 points')
+  assert.ok(univenBoundary.counted.some((mark) => mark.subject === 'history' && mark.points === 4))
+
   // Matching must distinguish unknown/incomplete data from a definite miss.
   const sampleUni = { id: 'test', short: 'Test', method: 'standard7', max: 42 }
   const sampleProfile = { grade: '12', languageOfLearning: '', subjects: [] }
@@ -389,7 +482,7 @@ try {
   assert.equal(band8(89), 7)
   assert.equal(band8(90), 8)
 
-  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, Wits Further Studies, UWC fixed slots, UP/UNISA, UKZN provisional estimate, matching statuses, incomplete input and point-band boundaries.')
+  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, Wits Further Studies, UWC fixed slots, UP/UNISA, UL 2027, UNIVEN 2027 decimal scoring, UKZN pending guard, matching statuses, incomplete input and scoring boundaries.')
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }

@@ -15,6 +15,9 @@ export const band7 = (pct: number): number =>
 /** Eight-point admissions band: NWU's approved scale awards 8 points at 90%+. */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 
+/** UNIVEN 2027 score: eligible marks at 40%+ convert to a tenth-scale score. */
+const univenScale = (pct: number): number => (pct >= 40 ? Math.round(pct) / 10 : 0)
+
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
   if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
   if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
@@ -93,7 +96,7 @@ export function computeAps(
     for (const mark of chosen) {
       res.counted.push({ subject: mark.subject, mark: mark.mark, points: pointsFor(mark) })
     }
-    res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+    res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
     for (const mark of marks.filter((item) => !chosen.includes(item)).slice(0, 5)) {
       res.excluded.push({
         subject: mark.subject,
@@ -102,7 +105,9 @@ export function computeAps(
           ? 'Life Orientation is excluded from this institution’s APS'
           : isAP(mark.subject) && uni.method !== 'wits'
             ? 'Advanced Programme / Further Studies subjects are not counted in this institution’s APS'
-            : 'Not selected in the institution’s APS subject set',
+            : uni.method === 'univen' && mark.mark < 40
+              ? 'UNIVEN excludes subjects below 40% from its APS'
+              : 'Not selected in the institution’s APS subject set',
       })
     }
   }
@@ -342,6 +347,20 @@ export function computeAps(
         res.notes.push(`Enter six recognised 20-credit NSC subjects for a complete UNISA APS. ${chosen.length} of 6 are currently available.`)
       }
       res.notes.push('UNISA uses the NSC 1–7 achievement scale for six recognised 20-credit subjects. Life Orientation is excluded; qualification prerequisites are checked separately.')
+      return res
+    }
+
+    case 'univen': {
+      // UNIVEN 2027: exclude LO and marks below 40%; use at most seven highest eligible subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = pool.filter((m) => m.mark >= 40).slice(0, 7)
+      record(chosen, (m) => univenScale(m.mark))
+      // A standard seven-subject NSC package normally has six academic subjects plus LO.
+      res.complete = pool.length >= 6
+      if (pool.length < 6) {
+        res.notes.push(`Enter at least six non-Life-Orientation NSC subject results for a complete UNIVEN APS. ${pool.length} of 6 are currently available.`)
+      }
+      res.notes.push('UNIVEN 2027 excludes Life Orientation and any subject below 40%. Eligible marks score as the percentage divided by 10 (for example, 87% = 8.7 points); use no more than the seven highest-marked eligible subjects. A standard seven-subject NSC package has six academic subjects plus Life Orientation. The published bachelor minimum is a baseline, not an admission guarantee; programme-specific subject rules and selection still apply.')
       return res
     }
 

@@ -17,6 +17,8 @@ Scores are intentionally held back where official material is incomplete or cont
 | University of South Africa (UNISA) | Enabled | Six recognised 20-credit subjects; Life Orientation is excluded; NSC 1–7 points; maximum 42. |
 | University of Johannesburg (UJ) | Enabled | Six NSC/IEB school subjects; Life Orientation is excluded; standard NSC 1–7 bands; maximum 42. Course-level subject minimums are assessed separately. |
 | North-West University (NWU) | Enabled with an explicit school-language field | Two official language subjects (one the language of education at HL/FAL level), Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects; Life Orientation excluded; 1–8 points; maximum 48. |
+| University of Limpopo (UL) | Enabled; general score estimate | Six recognised 20-credit NSC subjects on the 1–7 scale; Life Orientation excluded; the faculty specifies the subjects counted. |
+| University of Venda (UNIVEN) | Enabled | Up to seven highest-marked NSC subjects; Life Orientation and subjects below 40% are excluded; eligible percentage marks are divided by 10; maximum 70. |
 
 ### Completeness safeguards
 
@@ -26,6 +28,10 @@ Scores are intentionally held back where official material is incomplete or cont
 - Missing compulsory subjects are not guessed. Institutions with unverified or unresolved scoring rules remain disabled. NWU requires the learner to identify the language of education in the profile; the chosen HL/FAL mark must be present before the APS is marked complete.
 
 ## Methods deliberately held pending
+
+### UFS — subject-selection rule still unclear
+
+The 2027 prospectus fully states the conversion bands for six academic subjects and the one-point Life Orientation bonus from 60%, but does not explain which six academic subjects to use when a learner has more than six eligible results. The app therefore keeps UFS in `pending` rather than assuming that the six highest marks always apply. Obtain written confirmation or a more explicit current institutional rule before enabling the calculator.
 
 ### UKZN — conflicting 2027 point bands; calculator still in testing
 
@@ -61,7 +67,7 @@ These are minimum-entry checks, not admission guarantees. The catalogue intentio
 
 ### Remaining institutions
 
-MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP, UNIVEN and WSU remain pending until a current official source establishes the scoring bands, subject count, exclusions, compulsory subjects, and faculty/qualification exceptions needed by the calculator.
+MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UMP and WSU remain pending until a current official source establishes the scoring bands, subject count, exclusions, compulsory subjects, and faculty/qualification exceptions needed by the calculator. UL and UNIVEN were enabled after the 24 December 2026 source review.
 
 ## Primary sources checked
 
@@ -78,13 +84,17 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 - UJ 2027 Undergraduate Prospectus (APS page 15 and faculty programme tables): https://www.mydigitalpublication.co.za/uj/undergraduate-prospectus-2027/
 - NWU 2027 Grade 12 Prospectus (APS pages 4–5): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf\n- NWU 2027 prospectus minimum bachelor requirement: four NSC 20-credit subjects at 50% or higher (page 4); APS from six best subjects excluding Life Orientation (page 5).
 - NWU Council-approved Admissions Policy, 13 March 2025 (sections 6.1 and Appendix 2): https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
+- University of Limpopo 2027 Undergraduate Prospectus (APS calculation, six faculty-specified 20-credit subjects, Life Orientation exclusion): https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf
+- University of Venda 2027 Undergraduate Prospectus (scoring table, below-40 and seven-subject rules): https://www.univen.ac.za/wp-content/uploads/2026/03/2027-Univen-Undergraduate-Prospectus.pdf
+- University of the Free State 2027 Undergraduate Prospectus (partial method retained pending subject-selection confirmation): https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf
+- Tshwane University of Technology 2027 First Year Course Information (Life Orientation and level-1 exclusions; minimum subject count): https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
 - UKZN 2027 undergraduate prospectus (APS and scoring-table conflict, pp. 15–17): https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
 - UKZN CAES official APS calculator (explicitly marked as testing): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
 - Stellenbosch Faculty of Engineering FAQ: https://blogs.sun.ac.za/open-day/files/2026/03/Faculty-FAQ-Eng.pdf
 
 ## Review status
 
-Reviewed 19 December 2026; updated with UJ and NWU source verification on 24 December 2026. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
+Reviewed 19 December 2026; updated with UJ, NWU, UL and UNIVEN source verification on 24 December 2026. UFS remains disabled because the 2027 prospectus does not clearly state how the six academic subjects are selected. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
 
 ## Build and lint status
 
