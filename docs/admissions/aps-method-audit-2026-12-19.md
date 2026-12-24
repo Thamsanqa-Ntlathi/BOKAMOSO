@@ -1,4 +1,4 @@
-# APS calculation audit — 19 December 2026
+# APS calculation audit — 19 December 2026\n\nUpdated: 24 December 2026
 
 ## Scope
 
@@ -15,13 +15,15 @@ Scores are intentionally held back where official material is incomplete or cont
 | University of Pretoria (UP) | Enabled | Six recognised 20-credit NSC subjects, including non-designated subjects; Life Orientation is excluded; standard NSC 1–7 points. |
 | University of the Western Cape (UWC) | Enabled | Fixed seven: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the best three other subjects. Mathematical Literacy uses the other-subject points column. |
 | University of South Africa (UNISA) | Enabled | Six recognised 20-credit subjects; Life Orientation is excluded; NSC 1–7 points; maximum 42. |
+| University of Johannesburg (UJ) | Enabled | Six NSC/IEB school subjects; Life Orientation is excluded; standard NSC 1–7 bands; maximum 42. Course-level subject minimums are assessed separately. |
+| North-West University (NWU) | Enabled with an explicit school-language field | Two official language subjects (one the language of education at HL/FAL level), Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects; Life Orientation excluded; 1–8 points; maximum 48. |
 
 ### Completeness safeguards
 
 - The calculator tracks whether all required subject slots have been entered. An incomplete result cannot be labelled “You qualify” or “Within reach”.
 - UCT and Wits course comparisons calculate the APS using the subject requirement groups currently recorded for that course. Their headline institution figures are labelled as general estimates.
 - Subject prerequisites and minimum marks are checked separately from the APS. An APS minimum is not an admission guarantee.
-- Missing compulsory subjects are not guessed. Institutions with unverified or unresolved scoring rules remain disabled.
+- Missing compulsory subjects are not guessed. Institutions with unverified or unresolved scoring rules remain disabled. NWU requires the learner to identify the language of education in the profile; the chosen HL/FAL mark must be present before the APS is marked complete.
 
 ## Methods deliberately held pending
 
@@ -29,17 +31,19 @@ Scores are intentionally held back where official material is incomplete or cont
 
 The official 2027 prospectus confirms the six-subject structure: English HL/FAL, Mathematics or Mathematical Literacy, and the best four other subjects; Life Orientation and Maths Paper 3 are excluded. However, the prospectus text says 90–100% earns eight points while the adjacent table lists seven points for 80–100%. The calculator remains disabled until UKZN clarifies the conflict.
 
-### NWU — compulsory subjects vary by qualification
+### NWU — policy/prospectus distinction
 
-The Admissions Policy defines an APS as three compulsory 20-credit NSC subjects for the qualification plus the next best three, excluding Life Orientation. The compulsory trio varies by qualification. BOKAMOSO has not yet mapped the authoritative trio for every listed course, so a generic best-six score would be misleading.
+NWU's Council-approved Admissions Policy (approved 13 March 2025) defines the APS as three compulsory 20-credit NSC subjects plus the next best three. Appendix 2 identifies the compulsory set as two official languages (one the language of education at Home Language or First Additional Language level) and Mathematics or Mathematical Literacy. The policy excludes Life Orientation and uses an eight-level points scale, with 8 points for 90–100% and a maximum of 48.
+
+The 2027 Grade 12 prospectus gives a learner-facing summary of six best subjects excluding Life Orientation. Because the approved Admissions Policy is the governing instrument and explicitly sets the compulsory subject slots, BOKAMOSO applies the policy's more specific rule and asks learners to select their school language of education. The 2027 course requirements remain a separate yearbook-level verification task; the general APS method is enabled.
 
 ### Stellenbosch University — programme-specific selection scores
 
 Stellenbosch selection scores differ by qualification and faculty. The Faculty of Engineering FAQ describes the BEng selection score as Mathematics percentage + Physical Sciences percentage + six times the average of the six best matric subjects, excluding Life Orientation and Mathematical Literacy. That formula cannot be presented as a universal Stellenbosch APS.
 
-### University of Johannesburg — current intake not yet confirmed
+### University of Johannesburg — 2027 method verified
 
-The official UJ APS calculator identified during this review is labelled for the 2022 undergraduate prospectus. It is not sufficient evidence to certify the current 2027 method and programme exceptions. The live score remains pending until the current-cycle official rules are confirmed.
+UJ's 2027 Undergraduate Prospectus states that the APS is the sum of the achievement ratings of six school subjects and explicitly excludes Life Orientation. The NSC table awards 1 point for 0–29%, 2 for 30–39%, 3 for 40–49%, 4 for 50–59%, 5 for 60–69%, 6 for 70–79%, and 7 for 80–100%. BOKAMOSO therefore uses the six best entered eligible school subjects, with programme-specific English, Mathematics, Mathematical Literacy, Physical Sciences, and other subject thresholds checked separately. The 2027 prospectus also warns that meeting minimums does not guarantee selection due to programme capacity and ranking.
 
 ### Remaining institutions
 
@@ -55,6 +59,9 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 - UWC official APS calculator: https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
 - UWC 2027 admission criteria: https://www.uwc.ac.za/files/files/SEMU-8-Panel-Print-Admissions-2027.pdf
 - UNISA 2027 general admission requirements: https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Undergraduate-qualifications/Qualifications/General-admission-requirements/
+- UJ 2027 Undergraduate Prospectus (APS page 15 and faculty programme tables): https://www.mydigitalpublication.co.za/uj/undergraduate-prospectus-2027/
+- NWU 2027 Grade 12 Prospectus (APS pages 4–5): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf
+- NWU Council-approved Admissions Policy, 13 March 2025 (sections 6.1 and Appendix 2): https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
 - UKZN 2027 undergraduate prospectus: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
 - NWU Admissions Policy: https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
 - Stellenbosch Faculty of Engineering FAQ: https://blogs.sun.ac.za/open-day/files/2026/03/Faculty-FAQ-Eng.pdf
@@ -62,7 +69,7 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 
 ## Review status
 
-Reviewed 19 December 2026. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
+Reviewed 19 December 2026; updated with UJ and NWU source verification on 24 December 2026. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
 
 ## Build and lint status
 
