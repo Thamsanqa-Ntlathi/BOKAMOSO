@@ -235,7 +235,22 @@ export function computeAps(
       if (languageOfLearning && !additionalLanguage && ['A', 'B'].includes(lotlGroupName)) {
         res.notes.push('NWU policy allows only one language from each of its grouped official-language sets. Add a different official language from another group as the second language.')
       }
-      fillFromBest(chosen, pool, 6)
+      // Enforce NWU's language grouping rule across the whole six-subject
+      // set, not only the two compulsory language slots.
+      const usedLanguageBases = new Set(chosen.filter((m) => LANGUAGES.includes(m.subject)).map((m) => languageBase(m.subject)))
+      const usedLanguageGroups = new Set(chosen.map((m) => languageGroup(m.subject)).filter(Boolean))
+      for (const mark of pool) {
+        if (chosen.length >= 6) break
+        if (chosen.includes(mark)) continue
+        if (LANGUAGES.includes(mark.subject)) {
+          const base = languageBase(mark.subject)
+          const group = languageGroup(mark.subject)
+          if (usedLanguageBases.has(base) || (group && usedLanguageGroups.has(group))) continue
+          usedLanguageBases.add(base)
+          if (group) usedLanguageGroups.add(group)
+        }
+        chosen.push(mark)
+      }
       record(chosen, (m) => band8(m.mark))
       res.complete = Boolean(languageOfLearning && additionalLanguage && maths) && chosen.length === 6
       res.notes.push('NWU’s Council-approved 2025 Admissions Policy specifies two official languages (one must be the language of education at Home Language or First Additional Language level) and Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects. The eight-level scale awards 8 points at 90–100%; Life Orientation is excluded. The 2027 prospectus also describes the score as six best subjects, so the more specific compulsory-subject rule in the approved policy is applied here. Programme-specific minimums and selection criteria remain separate.')
