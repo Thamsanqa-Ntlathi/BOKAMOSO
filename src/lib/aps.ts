@@ -111,7 +111,7 @@ export function computeAps(
             : uni.method === 'univen' && mark.mark < 40
               ? 'UNIVEN excludes subjects below 40% from its APS'
               : uni.method === 'tut' && mark.mark < 30
-                ? 'TUT excludes NSC achievement level 1 (0–29%) subjects from its APS'
+                ? 'TUT excludes NSC achievement Level 1 (0–29%) subjects from its APS'
                 : 'Not selected in the institution’s APS subject set',
       })
     }
