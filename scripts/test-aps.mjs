@@ -265,6 +265,24 @@ try {
     'NWU must enforce the four-subject Level 4 general admission minimum',
   )
 
+  const nwuGroupedLanguageDoesNotCountTwice = computeAps(nwu, {
+    ...nwuProfile,
+    subjects: [
+      { subject: 'sepedi-fal', mark: 55 },
+      { subject: 'english-fal', mark: 40 },
+      { subject: 'maths-lit', mark: 55 },
+      { subject: 'sesotho-hl', mark: 55 },
+      { subject: 'physical-sciences', mark: 50 },
+      { subject: 'business-studies', mark: 49 },
+      { subject: 'life-sciences', mark: 49 },
+      { subject: 'geography', mark: 49 },
+    ],
+  })
+  assert.ok(
+    nwuGroupedLanguageDoesNotCountTwice.eligibilityIssues.some((issue) => issue.includes('four NSC 20-credit subjects')),
+    'NWU must not use a second language from the same restricted group to satisfy the four-subject minimum',
+  )
+
   // UKZN code is present only as a held-pending estimate: the live calculator
   // is marked testing and the 2027 prospectus has a contradictory top band.
   const ukzn = { id: 'ukzn', short: 'UKZN', method: 'ukzn', max: 48 }
