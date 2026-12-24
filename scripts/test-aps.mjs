@@ -21,8 +21,14 @@ try {
   }).outputText
 
   const subjectsSource = readFileSync(new URL('../src/data/subjects.ts', import.meta.url), 'utf8')
+  const universitiesSource = readFileSync(new URL('../src/data/universities.ts', import.meta.url), 'utf8')
   const apsSource = readFileSync(new URL('../src/lib/aps.ts', import.meta.url), 'utf8')
   writeFileSync(join(scratch, 'data/subjects.mjs'), transpile(subjectsSource))
+  const universitiesModule = transpile(universitiesSource)
+  if (universitiesModule.includes("@/")) {
+    throw new Error('University directory test loader found an unresolved path alias.')
+  }
+  writeFileSync(join(scratch, 'data/universities.mjs'), universitiesModule)
 
   const apsModule = transpile(apsSource).replace(
     "from '@/data/subjects'",
@@ -54,6 +60,27 @@ try {
   const { SUBJECTS } = await import(
     pathToFileURL(join(scratch, 'data/subjects.mjs')).href
   )
+  const { UNIVERSITIES } = await import(
+    pathToFileURL(join(scratch, 'data/universities.mjs')).href
+  )
+  const implementedMethods = new Set([
+    'uct', 'wits', 'uwc', 'uj', 'nwu', 'ukzn', 'unisa',
+    'dut', 'tut', 'wsu', 'univen', 'standard7', 'standard8', 'maties',
+  ])
+  const switchMethods = new Set([...apsSource.matchAll(/case '([^']+)'/g)].map((match) => match[1]))
+  assert.equal(UNIVERSITIES.length, 26, 'The national university directory must contain 26 public universities')
+  assert.equal(new Set(UNIVERSITIES.map((uni) => uni.id)).size, 26, 'University IDs must be unique')
+  const enabledUniversities = UNIVERSITIES.filter((uni) => uni.method !== 'pending')
+  assert.equal(enabledUniversities.length, 12, 'Exactly twelve university APS methods are enabled on this review branch')
+  for (const uni of UNIVERSITIES) {
+    if (uni.method === 'pending') {
+      assert.equal(uni.max, 0, `${uni.short} must not publish a maximum while its method is pending`)
+    } else {
+      assert.ok(uni.max > 0, `${uni.short} must publish a positive APS maximum`)
+      assert.ok(implementedMethods.has(uni.method), `${uni.short} uses an unregistered APS method: ${uni.method}`)
+      assert.ok(switchMethods.has(uni.method), `${uni.short} selects a method with no computeAps case: ${uni.method}`)
+    }
+  }
   for (const key of ['ap-mathematics', 'ap-english', 'ap-physics']) {
     assert.ok(SUBJECTS.some((subject) => subject.key === key), `${key} must be selectable in the learner profile`)
   }
