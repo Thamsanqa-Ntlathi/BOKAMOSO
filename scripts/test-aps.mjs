@@ -99,6 +99,18 @@ try {
   assert.equal(nwuMissingLoLT.complete, false, 'NWU must require a selected LoLT')
   assert.ok(nwuMissingLoLT.notes.some((note) => note.includes('language of learning and teaching')))
 
+  const nwuLowLoLT = computeAps(nwu, {
+    ...nwuProfile,
+    subjects: nwuProfile.subjects.map((mark) =>
+      mark.subject === 'sepedi-fal' ? { ...mark, mark: 49 } : mark,
+    ),
+  })
+  assert.equal(nwuLowLoLT.complete, true, 'A low LoLT mark can still produce a calculable APS')
+  assert.ok(
+    nwuLowLoLT.eligibilityIssues.some((issue) => issue.includes('at least 50%')),
+    'NWU must flag the Level 4 minimum in the language of education separately from APS completeness',
+  )
+
   // Boundary checks guard against regressions in the NSC scoring tables.
   assert.equal(band7(29), 1)
   assert.equal(band7(30), 2)
@@ -107,7 +119,7 @@ try {
   assert.equal(band8(89), 7)
   assert.equal(band8(90), 8)
 
-  console.log('APS regression checks passed: UJ 2027, NWU policy, missing LoLT, incomplete subject sets and band boundaries.')
+  console.log('APS regression checks passed: UJ 2027, NWU policy, missing LoLT, the Level 4 LoLT minimum, incomplete subject sets and band boundaries.')
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }
