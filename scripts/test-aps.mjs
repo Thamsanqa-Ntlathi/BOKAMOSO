@@ -22,7 +22,7 @@ try {
 
   const subjectsSource = readFileSync(new URL('../src/data/subjects.ts', import.meta.url), 'utf8')
   const apsSource = readFileSync(new URL('../src/lib/aps.ts', import.meta.url), 'utf8')
-  writeFileSync(join(scratch, 'data/subjects.mjs'), 'export const subjectLabel = (key) => key')
+  writeFileSync(join(scratch, 'data/subjects.mjs'), transpile(subjectsSource))
 
   const apsModule = transpile(apsSource).replace(
     "from '@/data/subjects'",
@@ -36,12 +36,12 @@ try {
   // Compile the matching engine against small dependency stubs so its status
   // rules can be exercised without adding another runtime/test dependency.
   writeFileSync(join(scratch, 'data/courses.mjs'), 'export const coursesFor = () => []')
-  writeFileSync(join(scratch, 'data/subjects.mjs'), 'export const subjectLabel = (key) => key')
+  writeFileSync(join(scratch, 'data/subject-labels.mjs'), 'export const subjectLabel = (key) => key')
   writeFileSync(join(scratch, 'lib/aps-stub.mjs'), 'export const computeAps = () => { throw new Error("Unexpected computeAps call in explicit-result test") }')
   const matchingSource = readFileSync(new URL('../src/lib/matching.ts', import.meta.url), 'utf8')
   const matchingModule = transpile(matchingSource)
     .replace("from '@/data/courses'", "from '../data/courses.mjs'")
-    .replace("from '@/data/subjects'", "from '../data/subjects.mjs'")
+    .replace("from '@/data/subjects'", "from '../data/subject-labels.mjs'")
     .replace("from './aps'", "from './aps-stub.mjs'")
   if (matchingModule.includes("@/")) {
     throw new Error('Matching test loader found an unresolved path alias.')
