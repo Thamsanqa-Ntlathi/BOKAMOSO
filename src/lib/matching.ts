@@ -57,11 +57,15 @@ export function evaluateCourse(
     }
   }
   let status: MatchStatus
-  if (result.complete && apsShort === 0 && missedSubjects === 0) {
+  if (!result.complete) {
+    // Incomplete data is unknown, not proof that the learner misses the course.
+    // Keep it visible for review, but never label it qualifying or close.
+    status = 'review'
+  } else if (apsShort === 0 && missedSubjects === 0) {
     // A learner may meet the known academic minimums while still needing
     // NBTs, a portfolio, an interview or another externally assessed criterion.
     status = course.additionalChecks?.length ? 'review' : 'qualify'
-  } else if (result.complete && ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1))) {
+  } else if ((apsShort > 0 && apsShort <= 2 && missedSubjects === 0) || (apsShort === 0 && missedSubjects === 1)) {
     // near miss: APS within 2 with subjects fine, or APS fine with exactly one subject gap
     status = 'close'
   } else {
