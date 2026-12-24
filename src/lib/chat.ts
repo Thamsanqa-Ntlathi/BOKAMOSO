@@ -71,6 +71,10 @@ function improveTips(ctx: ChatContext, input: string): string {
         return `${uni.short} uses the standard NSC 1–7 scale on six recognised 20-credit subjects, excluding Life Orientation. Programme-specific compulsory subjects and minimum marks are checked separately, so use the exact qualification page as well as the general APS.`
       case 'standard8':
         return `${uni.short} has no currently verified institution-specific 8-point calculation enabled in BOKAMOSO. I will not display a score until its current official formula and required subject set are confirmed.`
+      case 'uj':
+        return 'UJ’s 2027 prospectus calculates APS from the six NSC/IEB school-subject achievement ratings and excludes Life Orientation. The score uses the standard NSC 1–7 scale. English, Mathematics/Mathematical Literacy, Physical Sciences and other minimum marks are course-specific entry rules, so they are checked separately from the general APS.'
+      case 'nwu':
+        return 'NWU’s Council-approved Admissions Policy uses two official language subjects (one must be your language of education at Home Language or First Additional Language level) and Mathematics or Mathematical Literacy, followed by the next best three 20-credit subjects. Life Orientation is excluded and the eight-level points scale gives a maximum of 48. Set your school language in the profile to complete this calculation; programme-specific requirements still apply.'
       case 'wits':
         return 'Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics receive the weighted points column, with a two-point bonus from 60%; Mathematical Literacy is scored in the other-subject column. Life Orientation contributes up to four points. Faculty-specific compulsory subjects must also be included.'
       case 'uwc':
@@ -91,7 +95,7 @@ function improveTips(ctx: ChatContext, input: string): string {
     '• Wits: best seven including Life Orientation; English and pure Mathematics use a weighted points column, while Maths Literacy uses the other-subject column.\n' +
     '• UWC: a fixed seven-subject set, not simply the seven highest marks.\n' +
     '• UCT: six subjects including English and programme-required subjects; below 40% contributes zero.\n' +
-    '• UJ, UKZN, NWU and Stellenbosch are held pending where the current or course-specific formula is not yet fully confirmed.'
+    '• UJ: six NSC/IEB school subjects, excluding Life Orientation, on the standard 1–7 scale.\\n' +\n    '• NWU: two official languages (one the school language of education at HL/FAL level), Mathematics/Maths Literacy and the next best three; Life Orientation is excluded.\\n' +\n    '• UKZN and Stellenbosch remain pending where scoring conflicts or programme-specific formulas prevent safe general scoring.'
   )
 }
 
