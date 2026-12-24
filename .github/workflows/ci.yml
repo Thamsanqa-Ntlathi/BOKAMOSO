@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches-ignore:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Report dependency vulnerabilities (informational)
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node .github/scripts/summarise-npm-audit.mjs /tmp/npm-audit.json
+      - name: Audit production dependencies separately
+        run: |
+          npm audit --omit=dev --json > /tmp/npm-production-audit.json || true
+          node .github/scripts/summarise-npm-audit.mjs /tmp/npm-production-audit.json
+      - name: Run APS regression checks
+        run: npm run test:aps
+      - name: Type-check and build
+        run: npm run build
+      - name: Lint changed application files
+        run: >-
+          npx eslint
+          src/components/Results.tsx
+          src/components/Wizard.tsx
+          src/data/subjects.ts
+          src/data/universities.ts
+          src/lib/aps.ts
+          src/lib/chat.ts
+          src/lib/matching.ts
+          src/types/index.ts
+          src/data/courses.ts
+          src/hooks/useProfile.ts

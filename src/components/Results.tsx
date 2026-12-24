@@ -50,8 +50,9 @@ function CountUp({ target, decimals = 0 }: { target: number; decimals?: number }
 }
 
 const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; fg: string }> = {
-  qualify: { label: 'You qualify', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
+  qualify: { label: 'You meet the listed minimums', bg: 'var(--ok-green)', fg: 'var(--ok-ink)' },
   close: { label: 'Within reach', bg: 'var(--ok-amber)', fg: 'var(--ok-ink)' },
+  review: { label: 'Further checks required', bg: 'rgba(71,160,160,0.14)', fg: 'var(--ok-teal-deep)' },
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
@@ -77,7 +78,8 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · needs APS {match.course.minAps} {uni.scaleLabel}
+            {match.course.faculty} · {uni.method === 'pending' ? 'APS method pending official verification' : `APS estimate ${match.aps.complete ? match.aps.total : 'incomplete'} / ${uni.max}`}
+            {match.course.minAps > 0 ? ` · published minimum ${match.course.minAps} ${uni.scaleLabel}` : ''}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -104,6 +106,11 @@ function MatchCard({ match }: { match: CourseMatch }) {
             <p className="mt-2 text-sm italic" style={{ color: 'var(--ok-ink-soft)' }}>
               {match.course.note}
             </p>
+          )}
+          {match.aps.notes.length > 0 && (
+            <div className="mt-3 rounded-xl bg-black/[0.035] p-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+              {match.aps.notes.map((note) => <p key={note}>• {note}</p>)}
+            </div>
           )}
           <p className="label-caps mt-4">Careers this can lead to</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -166,7 +173,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {/* Matric pass banner */}
         <div
           className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5"
-          style={{ background: pass.type === "Bachelor's Degree" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
+          style={{ background: pass.type === "Bachelor's Degree access" ? 'var(--ok-green)' : 'var(--ok-amber)' }}
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ok-ink)' }}>
@@ -197,7 +204,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'pending' ? 'Not verified' : <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} />}
+                  {uni.method === 'pending' ? 'Not verified' : aps.complete ? <CountUp target={aps.total} decimals={uni.method === 'maties' ? 1 : 0} /> : 'Incomplete'}
                 </p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-xs font-semibold" style={{ color: 'var(--ok-indigo)' }}>
@@ -206,6 +213,11 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
                     {uni.methodNote}
                   </p>
+                  {!aps.complete && uni.method !== 'pending' && (
+                    <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-coral)' }}>
+                      The entered marks do not fill every required APS subject slot yet.
+                    </p>
+                  )}
                   {aps.counted.length > 0 && (
                     <ul className="mt-2 space-y-0.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                       {aps.counted.map((c) => (
@@ -227,13 +239,14 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
           const aps = apsByUni.get(uni.id)!
           const qualifying = matches.filter((m) => m.status === 'qualify')
           const close = matches.filter((m) => m.status === 'close')
+          const review = matches.filter((m) => m.status === 'review')
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your APS: {uni.method === 'pending' ? 'not verified' : `${aps.total} ${uni.scaleLabel}`}
+                    {(uni.method === 'uct' || uni.method === 'wits') ? 'general APS estimate: ' : 'your APS: '}{uni.method === 'pending' ? 'not verified' : aps.complete ? `${aps.total} ${uni.scaleLabel}` : 'incomplete'}
                   </span>
                 </h3>
                 <a
@@ -275,9 +288,21 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 </>
               )}
 
+              {review.length > 0 && (
+                <>
+                  <p className="label-caps mt-8" style={{ color: 'var(--ok-teal-deep)' }}>
+                    Further selection checks — more than marks may be assessed
+                  </p>
+                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {review.map((m) => (
+                      <MatchCard key={m.course.id} match={m} />
+                    ))}
+                  </div>
+                </>
+              )}
+
               {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
-                score —{' '}
+                {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes are not yet matched by the entered marks or still need required subject results —{' '}
                 <button onClick={onChat} className="cursor-pointer font-semibold underline underline-offset-4" style={{ color: 'var(--ok-indigo)' }}>
                   ask the guide
                 </button>{' '}

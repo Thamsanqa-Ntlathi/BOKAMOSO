@@ -1,15 +1,27 @@
 /** Canonical CAPS subject keys used across the app */
 export const SUBJECTS: { key: string; label: string }[] = [
-  { key: 'english-hl', label: 'English Home Language' },
-  { key: 'english-fal', label: 'English First Additional Language' },
   { key: 'afrikaans-hl', label: 'Afrikaans Home Language' },
   { key: 'afrikaans-fal', label: 'Afrikaans First Additional Language' },
-  { key: 'isizulu-hl', label: 'isiZulu Home Language' },
-  { key: 'isizulu-fal', label: 'isiZulu First Additional Language' },
+  { key: 'english-hl', label: 'English Home Language' },
+  { key: 'english-fal', label: 'English First Additional Language' },
+  { key: 'isindebele-hl', label: 'isiNdebele Home Language' },
+  { key: 'isindebele-fal', label: 'isiNdebele First Additional Language' },
   { key: 'isixhosa-hl', label: 'isiXhosa Home Language' },
   { key: 'isixhosa-fal', label: 'isiXhosa First Additional Language' },
+  { key: 'isizulu-hl', label: 'isiZulu Home Language' },
+  { key: 'isizulu-fal', label: 'isiZulu First Additional Language' },
+  { key: 'sepedi-hl', label: 'Sepedi Home Language' },
+  { key: 'sepedi-fal', label: 'Sepedi First Additional Language' },
   { key: 'sesotho-hl', label: 'Sesotho Home Language' },
   { key: 'sesotho-fal', label: 'Sesotho First Additional Language' },
+  { key: 'setswana-hl', label: 'Setswana Home Language' },
+  { key: 'setswana-fal', label: 'Setswana First Additional Language' },
+  { key: 'siswati-hl', label: 'siSwati Home Language' },
+  { key: 'siswati-fal', label: 'siSwati First Additional Language' },
+  { key: 'tshivenda-hl', label: 'Tshivenda Home Language' },
+  { key: 'tshivenda-fal', label: 'Tshivenda First Additional Language' },
+  { key: 'xitsonga-hl', label: 'Xitsonga Home Language' },
+  { key: 'xitsonga-fal', label: 'Xitsonga First Additional Language' },
   { key: 'maths', label: 'Mathematics' },
   { key: 'maths-lit', label: 'Mathematical Literacy' },
   { key: 'tech-maths', label: 'Technical Mathematics' },
@@ -35,6 +47,17 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'civil-tech', label: 'Civil Technology' },
   { key: 'mechanical-tech', label: 'Mechanical Technology' },
   { key: 'electrical-tech', label: 'Electrical Technology' },
+  { key: 'agricultural-management-practices', label: 'Agricultural Management Practices' },
+  { key: 'agricultural-technology', label: 'Agricultural Technology' },
+  { key: 'dance-studies', label: 'Dance Studies' },
+  { key: 'design', label: 'Design' },
+  { key: 'hospitality-studies', label: 'Hospitality Studies' },
+  // IEB Further Studies (formerly Advanced Programme) subjects.
+  // Wits explicitly includes Further Studies in its APS; other calculators
+  // exclude these extras from their standard NSC subject pools.
+  { key: 'ap-mathematics', label: 'Further Studies Mathematics (IEB)' },
+  { key: 'ap-english', label: 'Further Studies English (IEB)' },
+  { key: 'ap-physics', label: 'Further Studies Physics (IEB)' },
 ]
 
 export const subjectLabel = (key: string): string =>
