@@ -9,14 +9,14 @@ Seven institutional scoring approaches are currently enabled in the application:
 
 Several methods remain intentionally disabled even where some official evidence exists:
 
-- **UKZN:** the 2027 prospectus gives conflicting point-band information for 90–100% and 80–100%; do not choose a band by assumption.
+- **UKZN:** the 2027 prospectus says 90–100% earns eight points but its adjacent table assigns 7 to 80–100%; the CAES calculator describes six subjects but explicitly warns that it is in testing. Keep the calculator disabled pending a confirmed final scoring table.
 - **NWU:** policy defines three compulsory 20-credit subjects plus the next best three, but the compulsory trio is course-specific and has not been transcribed for every listed course.
 - **Stellenbosch:** selection scores differ by qualification and faculty; a universal average is not a safe substitute.
 - **UJ:** the official APS calculator found during this review is for the 2022 prospectus and is not adequate to certify the current intake.
 
 UJ's 2027 prospectus now confirms the six-subject 1–7 scale excluding Life Orientation. NWU's 2025 Council-approved Admissions Policy defines three compulsory 20-credit subjects (two official languages, one the school language of education at HL/FAL level, and Mathematics/Mathematical Literacy) plus the next best three. The 2027 prospectus uses a simplified "six best" description; BOKAMOSO follows the more specific approved policy and captures the learner's school language in the profile. Programme-level prerequisites and selection limits remain separate.
 
-UNISA's official 2027 general-admission method remains configured as a six-subject, 1–7 scale calculation excluding Life Orientation.
+UNISA's official 2027 general-admission method remains configured as a six-subject, 1–7 scale calculation excluding Life Orientation.\n\nUKZN's official calculator testing page currently describes English, a second language, Mathematics/Mathematical Literacy and the best three remaining subjects, with Life Orientation excluded. This structure is recorded only as a dormant estimator; it is not enabled because the tool itself carries a testing warning and the official 2027 prospectus has a points-band conflict. Sources: https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/ and https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf.
 
 **Quality rule:** a partially populated subject set must not be shown as a complete APS or as a qualifying course match. The application now tracks calculation completeness and uses the compulsory subject groups already recorded in course entries when generating UCT and Wits course estimates.
 
