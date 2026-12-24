@@ -130,8 +130,9 @@ export function computeAps(
     case 'wits': {
       // Wits uses the best seven, including English and Life Orientation.
       // Faculty-specific required subjects must also be included where applicable.
-      const english = sortedByMark.find((m) => isEnglish(m.subject))
-      const lifeOrientation = sortedByMark.find((m) => isLO(m.subject))
+      const pool = sortedByMark.filter((m) => !isAP(m.subject))
+      const english = pool.find((m) => isEnglish(m.subject))
+      const lifeOrientation = pool.find((m) => isLO(m.subject))
       const chosen: Mark[] = []
       if (english) chosen.push(english)
       else res.notes.push('Wits requires English HL or FAL. Add the English mark for a complete APS calculation.')
@@ -151,7 +152,7 @@ export function computeAps(
           .filter((mark) => group.includes(mark.subject))
           .sort((a, b) => witsPoints(b) - witsPoints(a) || Number(isMaths(b.subject)) - Number(isMaths(a.subject)))[0],
       )
-      fillFromBest(chosen, sortedByMark, targetCount)
+      fillFromBest(chosen, pool, targetCount)
       record(chosen, witsPoints)
       res.complete = Boolean(english && lifeOrientation) && requiredComplete && chosen.length === 7
       res.notes.push('Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics use the weighted column; Mathematical Literacy uses the other-subject column.')
@@ -166,16 +167,17 @@ export function computeAps(
     case 'uwc': {
       // UWC specifies a fixed seven-subject structure, not the seven highest marks:
       // English + another language + Maths/Maths Lit + LO + the best three other subjects.
-      const english = sortedByMark.find((m) => isEnglish(m.subject))
-      const otherLanguage = sortedByMark.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
-      const maths = sortedByMark
+      const pool = sortedByMark.filter((m) => !isAP(m.subject))
+      const english = pool.find((m) => isEnglish(m.subject))
+      const otherLanguage = pool.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
+      const maths = pool
         .filter((m) => MATHS_ANY.includes(m.subject))
         .sort((a, b) =>
           uwcScale(b.mark, isMaths(b.subject) ? 'core' : 'other') -
           uwcScale(a.mark, isMaths(a.subject) ? 'core' : 'other') ||
           Number(isMaths(b.subject)) - Number(isMaths(a.subject)),
         )[0]
-      const lifeOrientation = sortedByMark.find((m) => isLO(m.subject))
+      const lifeOrientation = pool.find((m) => isLO(m.subject))
       const chosen: Mark[] = []
       for (const required of [english, otherLanguage, maths, lifeOrientation]) {
         if (required && !chosen.includes(required)) chosen.push(required)
@@ -184,7 +186,7 @@ export function computeAps(
       if (!otherLanguage) res.notes.push('UWC requires an additional-language mark in the fixed APS subject set.')
       if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy for UWC’s fixed APS subject set.')
       if (!lifeOrientation) res.notes.push('Add Life Orientation for UWC’s fixed APS subject set.')
-      fillFromBest(chosen, sortedByMark.filter((m) => !chosen.includes(m)), chosen.length + 3)
+      fillFromBest(chosen, pool.filter((m) => !chosen.includes(m)), chosen.length + 3)
       record(chosen, (m) => {
         const kind = isEnglish(m.subject) || isMaths(m.subject)
           ? 'core'
@@ -297,7 +299,7 @@ export function computeAps(
 
     case 'unisa': {
       // UNISA's 2027 general method uses six recognised 20-credit NSC subjects.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const chosen = pool.slice(0, 6)
       record(chosen, (m) => band7(m.mark))
       res.complete = chosen.length === 6
