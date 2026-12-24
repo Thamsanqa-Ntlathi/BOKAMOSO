@@ -11,7 +11,7 @@ Scores are intentionally held back where official material is incomplete or cont
 | Institution | Implementation | Main subject-selection rule |
 | --- | --- | --- |
 | University of Cape Town (UCT) | Enabled; course-specific estimates include the compulsory subject groups recorded for each course | Six subjects; English and programme-required subjects must be included; Life Orientation and Advanced Programme subjects are excluded; a mark below 40% contributes 0. |
-| University of the Witwatersrand (Wits) | Enabled; course-specific estimates include the compulsory subject groups recorded for each course | Best seven, including Life Orientation; English and pure Mathematics use the weighted column, while Mathematical Literacy is scored as an other subject. |
+| University of the Witwatersrand (Wits) | Enabled; course-specific estimates include the compulsory subject groups recorded for each course | Best seven, including Life Orientation; English and pure Mathematics use the weighted column (+2 points from 60%); Mathematical Literacy is scored as an other subject. Further Studies (formerly Advanced Programme) subjects also count. Subjects are selected by Wits points, not raw percentage alone. |
 | University of Pretoria (UP) | Enabled | Six recognised 20-credit NSC subjects, including non-designated subjects; Life Orientation is excluded; standard NSC 1–7 points. |
 | University of the Western Cape (UWC) | Enabled | Fixed seven: English, an additional language, Mathematics or Mathematical Literacy, Life Orientation, and the best three other subjects. Mathematical Literacy uses the other-subject points column. |
 | University of South Africa (UNISA) | Enabled | Six recognised 20-credit subjects; Life Orientation is excluded; NSC 1–7 points; maximum 42. |
@@ -68,6 +68,8 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 - DBE CAPS FET language levels and official languages: https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20HOME%20_%20ENGLISH%20GR%2010-12%20_%20WEB_5478.pdf
 - UCT eligibility and APS rules: https://uct.ac.za/students/applications-admission-requirements/eligibility-admission
 - Wits entry requirements and APS table: https://www.wits.ac.za/undergraduate/entry-requirements/
+- Wits 2027 Guide for Undergraduate Applicants (APS rules and Further Studies inclusion): https://embed-rech-01.dialog.cm/witsmarketing/docs/guide_for_undergrad_applicants_-_2027
+- IEB Further Studies (Mathematics, English and Physics) official subject list: https://www.ieb.co.za/assessment/high-schools/further-studies
 - UP 2027 programme information: https://www.up.ac.za/uponline/pdf/generator/study_programmes/67497
 - UP APS scale and 20-credit subject explanation: https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-tuks-student.zp70841.pdf
 - UWC official APS calculator: https://www.uwc.ac.za/admission-point-score-calculator/south-african-aps-calculator
