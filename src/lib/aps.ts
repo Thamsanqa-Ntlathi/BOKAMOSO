@@ -153,7 +153,10 @@ export function computeAps(
           .filter((mark) => group.includes(mark.subject))
           .sort((a, b) => witsPoints(b) - witsPoints(a) || Number(isMaths(b.subject)) - Number(isMaths(a.subject)))[0],
       )
-      fillFromBest(chosen, pool, targetCount)
+      const bestRemainingByWitsPoints = pool
+        .filter((mark) => !chosen.includes(mark))
+        .sort((a, b) => witsPoints(b) - witsPoints(a) || b.mark - a.mark)
+      fillFromBest(chosen, bestRemainingByWitsPoints, targetCount)
       record(chosen, witsPoints)
       res.complete = Boolean(english && lifeOrientation) && requiredComplete && chosen.length === 7
       res.notes.push('Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics use the weighted column; Mathematical Literacy uses the other-subject column.')
