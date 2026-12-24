@@ -130,7 +130,8 @@ export function computeAps(
     case 'wits': {
       // Wits uses the best seven, including English and Life Orientation.
       // Faculty-specific required subjects must also be included where applicable.
-      const pool = sortedByMark.filter((m) => !isAP(m.subject))
+      // Wits explicitly counts Further Studies (formerly AP) subjects in its best seven.
+      const pool = sortedByMark
       const english = pool.find((m) => isEnglish(m.subject))
       const lifeOrientation = pool.find((m) => isLO(m.subject))
       const chosen: Mark[] = []
