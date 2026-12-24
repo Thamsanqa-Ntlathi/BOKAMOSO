@@ -35,7 +35,7 @@ const isLO = (s: string) => s === 'life-orientation'
 const isAP = (s: string) => s.startsWith('ap-')
 
 function baseResult(uni: University): ApsResult {
-  return { uni, complete: false, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
+  return { uni, complete: false, total: 0, max: uni.max, counted: [], excluded: [], notes: [], eligibilityIssues: [] }
 }
 
 /**
@@ -207,9 +207,19 @@ export function computeAps(
         ? [`${profile.languageOfLearning}-hl`, `${profile.languageOfLearning}-fal`]
         : []
       const languageOfLearning = lotlGroup.length ? bestInGroup(lotlGroup) : undefined
+      const LANGUAGE_GROUP_A = ['isindebele', 'siswati', 'isixhosa', 'isizulu']
+      const LANGUAGE_GROUP_B = ['sepedi', 'sesotho', 'setswana']
+      const languageGroup = (subject: string) => {
+        const base = languageBase(subject)
+        if (LANGUAGE_GROUP_A.includes(base)) return 'A'
+        if (LANGUAGE_GROUP_B.includes(base)) return 'B'
+        return ''
+      }
+      const lotlGroupName = languageOfLearning ? languageGroup(languageOfLearning.subject) : ''
       const additionalLanguage = pool.find((m) =>
         LANGUAGES.includes(m.subject) &&
-        (!languageOfLearning || languageBase(m.subject) !== languageBase(languageOfLearning.subject)),
+        (!languageOfLearning || languageBase(m.subject) !== languageBase(languageOfLearning.subject)) &&
+        (!lotlGroupName || languageGroup(m.subject) !== lotlGroupName),
       )
       const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
       const chosen: Mark[] = []
@@ -219,6 +229,12 @@ export function computeAps(
       else res.notes.push('NWU requires a second, different official language subject. Add the mark for that language.')
       if (maths) chosen.push(maths)
       else res.notes.push('NWU requires Mathematics or Mathematical Literacy in its three compulsory NSC slots.')
+      if (languageOfLearning && languageOfLearning.mark < 50) {
+        res.eligibilityIssues.push('NWU requires at least 50% (Level 4) in the language of education at Home Language or First Additional Language level.')
+      }
+      if (languageOfLearning && !additionalLanguage && ['A', 'B'].includes(lotlGroupName)) {
+        res.notes.push('NWU policy allows only one language from each of its grouped official-language sets. Add a different official language from another group as the second language.')
+      }
       fillFromBest(chosen, pool, 6)
       record(chosen, (m) => band8(m.mark))
       res.complete = Boolean(languageOfLearning && additionalLanguage && maths) && chosen.length === 6
