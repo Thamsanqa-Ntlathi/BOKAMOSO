@@ -7,6 +7,24 @@ Scope: public-university NSC scoring methods only. This register distinguishes a
 
 Seven institutional scoring approaches are currently enabled in the application: UCT, Wits, University of Pretoria, UWC, UNISA, UJ and NWU. Their implemented subject selection and scoring rules are described in `aps-method-audit-2026-12-19.md`.
 
+## Coverage snapshot — 24 December 2026
+
+The live directory contains **26 public-university records**. Seven have an APS method enabled and 19 remain pending. The current catalogue contains **72 course records across eight universities**:
+
+| University | Current course records |
+| --- | ---: |
+| UCT | 12 |
+| Wits | 7 |
+| University of Pretoria | 8 |
+| UJ | 10 |
+| UKZN | 8 |
+| NWU | 7 |
+| UWC | 7 |
+| Stellenbosch | 13 |
+| **Total** | **72** |
+
+The other 18 universities currently have no course records in the course-matching catalogue. Some of the 72 existing records are broad placeholders or still carry manual verification warnings; this count is not a claim that all courses or entry rules have been certified. An enabled institutional APS method also does not mean every programme at that institution is verified.
+
 Several methods remain intentionally disabled even where some official evidence exists:
 
 - **UKZN:** the 2027 prospectus says 90–100% earns eight points but its adjacent table assigns 7 to 80–100%; the CAES calculator describes six subjects but explicitly warns that it is in testing. Keep the calculator disabled pending a confirmed final scoring table.
