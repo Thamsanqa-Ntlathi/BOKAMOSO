@@ -85,6 +85,7 @@ try {
   assert.equal(ujResult.total, 33, 'UJ should total the six highest 1–7 subject bands')
   assert.ok(!ujResult.counted.some((mark) => mark.subject === 'life-orientation'))
   assert.ok(!ujResult.counted.some((mark) => mark.subject.startsWith('ap-')))
+  assert.ok(ujResult.excluded.some((mark) => mark.subject === 'ap-mathematics' && mark.reason.includes('Further Studies')), 'Non-Wits methods must explain why Further Studies is excluded')
 
   const ujIncomplete = computeAps(uj, {
     ...ujProfile,
