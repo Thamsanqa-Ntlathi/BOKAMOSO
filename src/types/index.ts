@@ -77,6 +77,8 @@ export interface ApsResult {
   counted: CountedSubject[]
   excluded: { subject: string; mark: number; reason: string }[]
   notes: string[]
+  /** Published mandatory APS eligibility gates that the entered marks do not meet. */
+  eligibilityIssues: string[]
 }
 
 export type MatchStatus = 'qualify' | 'close' | 'review' | 'miss'
