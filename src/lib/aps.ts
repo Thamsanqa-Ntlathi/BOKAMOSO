@@ -12,8 +12,11 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
-/** Eight-point admissions band: NWU's approved scale awards 8 points at 90%+. */
+/** Eight-point admissions band used by NWU and WSU (90%+ earns 8 points). */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
+
+/** TUT excludes NSC Level 1 (0–29%) from its APS calculation. */
+const bandTut = (pct: number): number => (pct >= 30 ? band7(pct) : 0)
 
 /** UNIVEN 2027 score: eligible marks at 40%+ convert to a tenth-scale score. */
 const univenScale = (pct: number): number => (pct >= 40 ? Math.round(pct) / 10 : 0)
@@ -107,7 +110,9 @@ export function computeAps(
             ? 'Advanced Programme / Further Studies subjects are not counted in this institution’s APS'
             : uni.method === 'univen' && mark.mark < 40
               ? 'UNIVEN excludes subjects below 40% from its APS'
-              : 'Not selected in the institution’s APS subject set',
+              : uni.method === 'tut' && mark.mark < 30
+                ? 'TUT excludes NSC achievement level 1 (0–29%) subjects from its APS'
+                : 'Not selected in the institution’s APS subject set',
       })
     }
   }
@@ -347,6 +352,63 @@ export function computeAps(
         res.notes.push(`Enter six recognised 20-credit NSC subjects for a complete UNISA APS. ${chosen.length} of 6 are currently available.`)
       }
       res.notes.push('UNISA uses the NSC 1–7 achievement scale for six recognised 20-credit subjects. Life Orientation is excluded; qualification prerequisites are checked separately.')
+      return res
+    }
+
+    case 'dut': {
+      // DUT 2027: six highest NSC achievement levels; Life Orientation is not a 20-credit subject.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = pool.slice(0, 6)
+      record(chosen, (m) => band7(m.mark))
+      res.complete = chosen.length === 6
+      if (!res.complete) {
+        res.notes.push(`Enter six recognised NSC subject results for a complete DUT APS. ${chosen.length} of 6 are currently available.`)
+      }
+      res.notes.push('DUT’s 2027 Study Opportunities guide calculates NSC achievement levels for the top six subjects and excludes Life Orientation. The NSC bands are 80–100%=7, 70–79%=6, 60–69%=5, 50–59%=4, 40–49%=3, 30–39%=2 and 0–29%=1. Programme-specific English, subject-level and qualification endorsement requirements are checked separately; meeting minimums does not guarantee a place.')
+      return res
+    }
+
+    case 'tut': {
+      // TUT 2027: Life Orientation and NSC Level 1 (0–29%) do not score.
+      // Qualification-required subject groups must be represented in the six slots.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
+      const chosen: Mark[] = []
+      const requiredComplete = addRequiredGroups(chosen, 6, (group) =>
+        pool.find((mark) => group.includes(mark.subject)),
+      )
+      fillFromBest(chosen, pool, 6)
+      record(chosen, (m) => bandTut(m.mark))
+      res.complete = requiredComplete && chosen.length === 6
+      if (chosen.length < 6) {
+        res.notes.push(`TUT needs six eligible NSC subjects for a complete APS. ${chosen.length} of 6 eligible marks are available; Level 1 marks (0–29%) do not count.`)
+      }
+      res.notes.push('TUT’s 2027 First Year Course Information excludes Life Orientation and NSC achievement level 1 (0–29%) from APS. It requires at least six NSC subjects including English and the Mathematics / Technical Mathematics / Mathematical Literacy route specified by the programme. Programme-specific compulsory subjects and prior evaluation still apply.')
+      return res
+    }
+
+    case 'wsu': {
+      // WSU 2027: English + one other language, then four best remaining subjects.
+      // Qualification-required subjects must be included in those four other slots.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = pool.find((m) => isEnglish(m.subject))
+      const otherLanguage = pool.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
+      const otherPool = pool.filter((m) => !LANGUAGES.includes(m.subject))
+      const chosen: Mark[] = []
+      if (english) chosen.push(english)
+      else res.notes.push('WSU requires English in the language section of its six-subject APS. Add English HL or FAL.')
+      if (otherLanguage) chosen.push(otherLanguage)
+      else res.notes.push('WSU requires a second official language subject. Add another language mark for the six-subject APS.')
+      const requiredComplete = addRequiredGroups(chosen, 6, (group) =>
+        chosen.find((mark) => group.includes(mark.subject)) ??
+        otherPool.find((mark) => group.includes(mark.subject)),
+      )
+      fillFromBest(chosen, otherPool, 6)
+      record(chosen, (m) => band8(m.mark))
+      res.complete = Boolean(english && otherLanguage) && requiredComplete && chosen.length === 6
+      if (chosen.length < 6) {
+        res.notes.push(`Enter enough eligible subjects to fill WSU’s two language and four other-subject slots. ${chosen.length} of 6 are currently available.`)
+      }
+      res.notes.push('WSU’s 2027 Undergraduate Information Brochure uses English and one other language, plus the four highest-scoring remaining subjects; Life Orientation is excluded from the standard six-subject score. The NSC scale awards 8 points at 90–100%, then 7 to 1 across the standard achievement levels. Programme-required subjects must be included in the four other subjects. The Faculty of Education has a separate Life Orientation teaching-subject exception that is not calculated by this general method.')
       return res
     }
 

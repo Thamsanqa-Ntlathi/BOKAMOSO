@@ -404,6 +404,87 @@ try {
   assert.equal(univenBoundary.total, 49, 'UNIVEN 40% should contribute exactly 4.0 points')
   assert.ok(univenBoundary.counted.some((mark) => mark.subject === 'history' && mark.points === 4))
 
+  // DUT 2027: six highest NSC subjects; Life Orientation excluded.
+  const dut = { id: 'dut', short: 'DUT', method: 'dut', max: 42 }
+  const dutProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 80 },
+      { subject: 'maths', mark: 70 },
+      { subject: 'physical-sciences', mark: 60 },
+      { subject: 'life-sciences', mark: 50 },
+      { subject: 'accounting', mark: 40 },
+      { subject: 'geography', mark: 30 },
+      { subject: 'life-orientation', mark: 100 },
+      { subject: 'ap-mathematics', mark: 100 },
+    ],
+  }
+  const dutResult = computeAps(dut, dutProfile)
+  assert.equal(dutResult.complete, true, 'DUT must complete with six eligible NSC subjects')
+  assert.equal(dutResult.counted.length, 6)
+  assert.equal(dutResult.total, 27, 'DUT must use the standard NSC 1–7 achievement bands')
+  assert.ok(!dutResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  assert.ok(!dutResult.counted.some((mark) => mark.subject.startsWith('ap-')))
+
+  // TUT 2027: Level 1 (0–29%) and Life Orientation do not score.
+  const tut = { id: 'tut', short: 'TUT', method: 'tut', max: 42 }
+  const tutProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 80 },
+      { subject: 'maths', mark: 70 },
+      { subject: 'physical-sciences', mark: 60 },
+      { subject: 'accounting', mark: 50 },
+      { subject: 'life-sciences', mark: 40 },
+      { subject: 'geography', mark: 29 },
+      { subject: 'business-studies', mark: 90 },
+      { subject: 'life-orientation', mark: 100 },
+    ],
+  }
+  const tutResult = computeAps(tut, tutProfile)
+  assert.equal(tutResult.complete, true, 'TUT must ignore the Level 1 mark but still fill six eligible slots')
+  assert.equal(tutResult.counted.length, 6)
+  assert.equal(tutResult.total, 32, 'TUT must convert 0–29 to no points and use the six highest remaining scores')
+  assert.ok(!tutResult.counted.some((mark) => mark.subject === 'geography'))
+  assert.ok(tutResult.excluded.some((mark) => mark.subject === 'geography' && mark.reason.includes('Level 1')))
+  const tutIncomplete = computeAps(tut, {
+    ...tutProfile,
+    subjects: tutProfile.subjects.filter((mark) => !['accounting', 'business-studies', 'life-orientation'].includes(mark.subject)),
+  })
+  assert.equal(tutIncomplete.complete, false, 'TUT must not publish a complete APS with fewer than six eligible subjects')
+
+  // WSU 2027: English + one other language + best four other subjects; no LO in the standard method.
+  const wsu = { id: 'wsu', short: 'WSU', method: 'wsu', max: 48 }
+  const wsuProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 80 },
+      { subject: 'afrikaans-fal', mark: 65 },
+      { subject: 'sepedi-fal', mark: 60 },
+      { subject: 'maths', mark: 75 },
+      { subject: 'physical-sciences', mark: 70 },
+      { subject: 'life-sciences', mark: 50 },
+      { subject: 'geography', mark: 80 },
+      { subject: 'accounting', mark: 90 },
+      { subject: 'life-orientation', mark: 100 },
+    ],
+  }
+  const wsuResult = computeAps(wsu, wsuProfile)
+  assert.equal(wsuResult.complete, true, 'WSU must complete with English, another language and four non-language subjects')
+  assert.equal(wsuResult.counted.length, 6)
+  assert.equal(wsuResult.total, 39, 'WSU must select by two-language and best-four structure on the 1–8 scale')
+  assert.ok(wsuResult.counted.some((mark) => mark.subject === 'afrikaans-fal'))
+  assert.ok(!wsuResult.counted.some((mark) => mark.subject === 'sepedi-fal'), 'WSU may not count more than two language subjects in the standard six')
+  assert.ok(!wsuResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  const wsuMissingLanguage = computeAps(wsu, {
+    ...wsuProfile,
+    subjects: wsuProfile.subjects.filter((mark) => !['afrikaans-fal', 'sepedi-fal'].includes(mark.subject)),
+  })
+  assert.equal(wsuMissingLanguage.complete, false, 'WSU must not report a complete APS without the second language')
+
   // Matching must distinguish unknown/incomplete data from a definite miss.
   const sampleUni = { id: 'test', short: 'Test', method: 'standard7', max: 42 }
   const sampleProfile = { grade: '12', languageOfLearning: '', subjects: [] }
@@ -482,7 +563,7 @@ try {
   assert.equal(band8(89), 7)
   assert.equal(band8(90), 8)
 
-  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, Wits Further Studies, UWC fixed slots, UP/UNISA, UL 2027, UNIVEN 2027 decimal scoring, UKZN pending guard, matching statuses, incomplete input and scoring boundaries.')
+  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, Wits Further Studies, UWC fixed slots, UP/UNISA, UL 2027, UNIVEN 2027 decimal scoring, DUT six-subject method, TUT Level 1 exclusion, WSU two-language/best-four method, UKZN pending guard, matching statuses, incomplete input and scoring boundaries.')
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }

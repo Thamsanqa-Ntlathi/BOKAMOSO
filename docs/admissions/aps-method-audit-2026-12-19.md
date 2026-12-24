@@ -19,6 +19,9 @@ Scores are intentionally held back where official material is incomplete or cont
 | North-West University (NWU) | Enabled with an explicit school-language field | Two official language subjects (one the language of education at HL/FAL level), Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects; Life Orientation excluded; 1–8 points; maximum 48. |
 | University of Limpopo (UL) | Enabled; general score estimate | Six recognised 20-credit NSC subjects on the 1–7 scale; Life Orientation excluded; the faculty specifies the subjects counted. |
 | University of Venda (UNIVEN) | Enabled | Up to seven highest-marked NSC subjects; Life Orientation and subjects below 40% are excluded; eligible percentage marks are divided by 10; maximum 70. |
+| Durban University of Technology (DUT) | Enabled | Six highest NSC achievement levels; Life Orientation excluded; standard 1–7 NSC scale; maximum 42. |
+| Tshwane University of Technology (TUT) | Enabled | Six eligible subjects; Life Orientation and Level 1 (0–29%) are excluded; NSC Levels 2–7 scoring; maximum 42. |
+| Walter Sisulu University (WSU) | Enabled | English + one other language + four highest remaining subjects; Life Orientation excluded from the general score; eight-point NSC scale; maximum 48. |
 
 ### Completeness safeguards
 
@@ -28,6 +31,14 @@ Scores are intentionally held back where official material is incomplete or cont
 - Missing compulsory subjects are not guessed. Institutions with unverified or unresolved scoring rules remain disabled. NWU requires the learner to identify the language of education in the profile; the chosen HL/FAL mark must be present before the APS is marked complete.
 
 ## Methods deliberately held pending
+
+### CPUT — qualification-specific calculation methods
+
+The 2027 prospectus defines three different calculations: (1) the six highest percentage marks, including compulsory programme subjects, excluding Life Orientation, summed and divided by 10; (2) English plus double Mathematics plus double Physical Sciences plus the next best subject, divided by 10; and (3) English plus double Mathematics plus double Accounting plus the next three best subjects, divided by 10. These are not one university-wide method. CPUT must stay pending at institution level until each course entry is tagged to its published formula and compulsory subject requirements. Official source: https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf.
+
+### CUT — calculator structure still incomplete
+
+The current CUT admissions page gives a 0–8 subject table, a maximum one point for Life Orientation, a general admission threshold of 27 and a note that 22–26 may require selection testing. It does not state a sufficiently complete subject-count/selection formula for a safe universal calculator. Keep pending until the official prospectus or calculator's exact rules can be documented. Official source: https://www.cut.ac.za/admission-points-ap.
 
 ### UFS — subject-selection rule still unclear
 
@@ -67,7 +78,7 @@ These are minimum-entry checks, not admission guarantees. The catalogue intentio
 
 ### Remaining institutions
 
-MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UMP and WSU remain pending until a current official source establishes the scoring bands, subject count, exclusions, compulsory subjects, and faculty/qualification exceptions needed by the calculator. UL and UNIVEN were enabled after the 24 December 2026 source review.
+MUT, UFH, SMU, SPU, UNIZULU, VUT, CPUT, CUT, NMU, Rhodes, UFS, UMP and UKZN remain pending until a current official source establishes the scoring bands, subject count, exclusions, compulsory subjects, and faculty/qualification exceptions needed by the calculator. UL and UNIVEN were enabled after the 24 December 2026 source review; DUT, TUT and WSU were enabled from their 2027 prospectuses.
 
 ## Primary sources checked
 
@@ -92,9 +103,16 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UMP and
 - UKZN CAES official APS calculator (explicitly marked as testing): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
 - Stellenbosch Faculty of Engineering FAQ: https://blogs.sun.ac.za/open-day/files/2026/03/Faculty-FAQ-Eng.pdf
 
+**Additional official sources checked for this update:**
+- DUT 2027 Study Opportunities (top-six NSC APS calculation and programme entry criteria): https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf
+- TUT 2027 First Year Course Information (Life Orientation and Level 1 exclusions; six-subject minimum): https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
+- WSU 2027 Undergraduate Information Brochure and Admission Requirements (English + second language + four other subjects): https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf
+- CPUT 2027 Prospectus (three distinct course-level APS methods): https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf
+- CUT admission points guidance (partial method held pending): https://www.cut.ac.za/admission-points-ap
+
 ## Review status
 
-Reviewed 19 December 2026; updated with UJ, NWU, UL and UNIVEN source verification on 24 December 2026. UFS remains disabled because the 2027 prospectus does not clearly state how the six academic subjects are selected. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
+Reviewed 19 December 2026; updated with UJ, NWU, UL, UNIVEN, DUT, TUT and WSU 2027 source verification on 24 December 2026. UFS, CUT and CPUT remain disabled where the general method is insufficient or course-specific. Changes are on the review branch `aps-audit-2026-12-19`; they have not been merged into `main` or deployed.
 
 ## Build and lint status
 

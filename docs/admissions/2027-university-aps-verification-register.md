@@ -5,11 +5,11 @@ Scope: public-university NSC scoring methods only. This register distinguishes a
 
 ## APS implementation status after 24 December source review
 
-Nine institutional scoring approaches are currently enabled in the application: UCT, Wits, University of Pretoria, UWC, UNISA, UJ, NWU, University of Limpopo and University of Venda. Their implemented subject selection and scoring rules are described in `aps-method-audit-2026-12-19.md`.
+Twelve institutional scoring approaches are currently enabled in the application: UCT, Wits, University of Pretoria, UWC, UNISA, UJ, NWU, University of Limpopo, University of Venda, DUT, TUT and WSU. Their implemented subject selection and scoring rules are described in `aps-method-audit-2026-12-19.md`.
 
 ## Coverage snapshot — 24 December 2026
 
-The live directory contains **26 public-university records**. Nine have an APS method enabled and 17 remain pending. The current catalogue contains **72 course records across eight universities**:
+The live directory contains **26 public-university records**. Twelve have an APS method enabled and 14 remain pending. The current catalogue contains **72 course records across eight universities**:
 
 | University | Current course records |
 | --- | ---: |
@@ -48,84 +48,22 @@ Do not interpret an enabled general APS method as confirmation that each program
 
 ## Other institutions still awaiting full method verification
 
-### Mangosuthu University of Technology (MUT)
-**Status: pending — partial official method, unresolved scoring details.**
+### Partial methods that must stay disabled
 
-The current official admissions page says faculty aggregates use the best five subjects and publishes points from 40% upward, including 90–100 = 8. The accessible table does not define the 0–39 range or clearly state Life Orientation treatment and a complete common subject pool. Programme minimums are also faculty-specific. Do not enable a calculator from this partial table.
+- **Cape Peninsula University of Technology (CPUT):** the 2027 prospectus specifies three different course-level formulas, not one common institutional APS. Method 1 uses the six highest percentages, including programme-required subjects, excludes Life Orientation and divides the total by ten. Method 2 doubles Mathematics and Physical Sciences, adds English and the next-best subject, then divides by ten. Method 3 doubles Mathematics and Accounting, then adds English and the next three best subjects, before dividing by ten. CPUT must remain pending until each programme record is mapped to the right formula and compulsory basket. Source: https://assets.apply.org.za/u-files/Prospectuses/CPUT2027.pdf.
+- **Central University of Technology (CUT):** its current admissions page publishes an 0–8 points scale, a maximum one point for Life Orientation, a general 27-point threshold and possible selection testing for applicants with 22–26 points. The page does not clearly define how many academic subjects count or how to choose them, so BOKAMOSO will not assume a best-six or best-seven rule. Source: https://www.cut.ac.za/admission-points-ap.
+- **Mangosuthu University of Technology (MUT):** the current official page says faculty aggregates use the best five subjects and publishes NSC points from 40% upwards, including 90–100 = 8. The accessible table does not define the 0–39 range or clearly establish Life Orientation treatment and one common subject pool. Source: https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/.
+- **University of the Free State (UFS):** the 2027 prospectus defines six academic subjects, a 0–8 conversion table, no points below 30%, and a one-point Life Orientation bonus from 60%. It does not clearly explain which six academic subjects should be selected when more than six are available. Keep pending rather than assume a best-six rule. Source: https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf.
+- **University of KwaZulu-Natal (UKZN):** the 2027 prospectus says 90–100% earns eight points but its adjacent table assigns seven points to 80–100%; the official CAES calculator is marked as testing. Keep disabled pending a confirmed final scale. Sources: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf and https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/.
+- **Stellenbosch University:** selection scores are faculty/qualification-specific. A general six-subject average would not represent every programme's actual selection method.
 
-Source: https://www.mut.ac.za/admission-requirements/
+### Other institutions requiring full current-source verification
 
-### University of Fort Hare (UFH)
-**Status: pending — official general minimums found, full calculator mapping not yet captured.**
+UFH, SMU, SPU, NMU, Rhodes, UMP, UNIZULU and VUT still need complete current sources that establish the general scoring method and programme-level compulsory subject variations. A programme threshold or isolated faculty score is not enough to enable a universal calculator.
 
-The official 2027 admission page states a general bachelor entry baseline: English at Level 4 or higher, four subjects at Level 4 or higher plus one at Level 2 or higher, Life Orientation at Level 4 or higher, and a minimum APS of 26 subject to programme rules. The page links an APS calculator, but the complete calculation formula and subject-counting details must be recorded before implementing it.
-
-Sources:
-- https://www.ufh.ac.za/admission
-- https://www.ufh.ac.za/apply/apply-undergraduate
-
-### Sefako Makgatho Health Sciences University (SMU)
-**Status: pending — faculty/programme scoring is not yet a single verified general method.**
-
-Current official faculty pages show programme-specific subject baskets and totals, including Life Orientation in several health-sciences routes. The BSc pages publish APS minima and required subject points; the Medicine and Health Care Sciences pages use separate selection criteria. Do not assume one universal best-six formula or treat a faculty-specific total as the university-wide APS method.
-
-Sources:
-- https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
-- https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
-
-### Sol Plaatje University (SPU)
-**Status: pending — current programme minimums surfaced; common scoring formula not fully verified.**
-
-The official site publishes programme information and a 2027 application page. A 2026 official prospectus search result shows programme-specific minimum APS and subject thresholds, but a current 2027 source defining the common score conversion and subject-counting method is still required. Do not treat an individual programme's minimum as the institution's scoring formula.
-
-Sources:
-- https://www.spu.ac.za/index.php/how-to-apply/
-- https://www.spu.ac.za/
-
-### Tshwane University of Technology (TUT)
-**Status: pending — programme-specific APS and LO exclusion evidenced; general formula needs a complete official source audit.**
-
-The official 2027 prospectus lists programme-specific APS thresholds and compulsory subject levels. Current official programme pages explicitly state Life Orientation is excluded in some routes. A consistent institution-wide band table, eligible subject rules and exceptions still need to be checked against the complete current prospectus before enabling one calculator.
-
-Source lead:
-- https://assets.apply.org.za/u-files/Prospectuses/TUT2027.pdf
-- https://www.tut.ac.za/
-
-### University of Zululand (UNIZULU)
-**Status: pending — official faculty handbook source is dated 2026 and should be reconciled with 2027 rules.**
-
-The official Faculty of Education 2026 handbook describes six relevant NSC subjects, four prescribed/designated plus two recognised subjects, exclusion of Life Orientation, and a 1–8 scale (90–100 = 8; 80–89 = 7; continuing down to 0–29 = 1). It is a faculty handbook and not sufficient by itself to generalise the method to every faculty or the 2027 intake. Confirm the current 2027 general rules and subject designation.
-
-Source:
-- https://www.education.unizulu.ac.za/undergraduate/
-- https://www.unizulu.ac.za/
-
-### Durban University of Technology (DUT)
-**Status: pending — current official application page confirms CAO route, not the complete APS algorithm.**
-
-The current DUT 2027 application and registration information directs undergraduate applicants to CAO and points learners to DUT's programme information for requirements. The APS formula and programme-specific scoring must be sourced from the current official prospectus/CAO programme entries before coding.
-
-Source:
-- https://www.dut.ac.za/student_services/application-and-registration-information-2027-temp/
-- https://www.dut.ac.za/
-
-### Vaal University of Technology (VUT)
-**Status: pending — official 2027 minimum-requirements tables found; full method and programme coverage need review.**
-
-The official 2027 minimum-admission-requirements PDF publishes programme-specific totals, including six-subject APS examples that exclude Life Orientation, and different thresholds for Mathematics/Technical Mathematics versus Mathematical Literacy. It is a useful implementation source, but every programme's subject basket and route-specific formula needs to be transcribed and tested before enabling a general VUT calculator.
-
-Sources:
-- https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf
-- https://vut.ac.za/en_gb/how-to-apply/
-
-### Other institutions requiring the full current-source audit
-
-CPUT, CUT, NMU, Rhodes, UMP and WSU remain pending. CUT's current official admissions page publishes a general APS threshold and links a calculator, but the scoring details must be captured and checked against programme-level subject rules. Rhodes' located decimal-score guidance is from its 2026 booklet; a current 2027 method confirmation is still required. WSU's located institutional scoring table is from its 2026 requirements information, so it is not being used to certify a 2027 method. VUT's 2027 programme tables show differing subject baskets and route-specific minima; that is not yet a single universal calculator method. CPUT, NMU and UMP still need complete official 2027 method sources.
 
 ## Decision rule
 
 An institution remains `pending` until the current official source establishes all elements needed by the calculator: score bands, number and type of counted subjects, exclusions, compulsory subjects, programme-specific substitutions, and any faculty-specific variation. A programme minimum alone is not enough. Where the official source is incomplete or internally inconsistent, show a confirmation warning rather than silently filling the gap.
 
-This audit is a research register, not a claim that the eight remaining methods have been fully verified. No score has been fabricated for them.
+This audit is a research register, not a claim that the fourteen remaining institutional methods have been fully verified. No score has been fabricated for them.
