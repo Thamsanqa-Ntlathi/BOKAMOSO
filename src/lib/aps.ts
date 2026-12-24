@@ -148,7 +148,7 @@ export function computeAps(
         return witsScale(mark.mark, kind)
       }
       const requiredComplete = addRequiredGroups(chosen, targetCount, (group) =>
-        sortedByMark
+        pool
           .filter((mark) => group.includes(mark.subject))
           .sort((a, b) => witsPoints(b) - witsPoints(a) || Number(isMaths(b.subject)) - Number(isMaths(a.subject)))[0],
       )
@@ -313,7 +313,7 @@ export function computeAps(
     case 'standard7': {
       // UP's published general formula is six recognised 20-credit subjects;
       // Life Orientation is 10 credits and excluded. Programme subject gates are separate.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const chosen = pool.slice(0, 6)
       record(chosen, (m) => band7(m.mark))
       res.complete = chosen.length === 6
@@ -327,7 +327,7 @@ export function computeAps(
     case 'standard8': {
       // Retained for future verified institutions; do not map NWU here because
       // its three compulsory subjects are qualification-specific.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const chosen = pool.slice(0, 6)
       record(chosen, (m) => band8(m.mark))
       res.complete = chosen.length === 6
