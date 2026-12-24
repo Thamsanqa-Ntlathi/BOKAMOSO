@@ -32,6 +32,8 @@ jobs:
         run: |
           npm audit --omit=dev --json > /tmp/npm-production-audit.json || true
           node .github/scripts/summarise-npm-audit.mjs /tmp/npm-production-audit.json
+      - name: Run APS regression checks
+        run: npm run test:aps
       - name: Type-check and build
         run: npm run build
       - name: Lint changed application files
