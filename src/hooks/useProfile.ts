@@ -6,6 +6,7 @@ const KEY = 'bokamoso-profile-v1'
 export const emptyProfile: LearnerProfile = {
   name: '',
   grade: '12',
+  languageOfLearning: '',
   province: '',
   interests: [],
   subjects: [
