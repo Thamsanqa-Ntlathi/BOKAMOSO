@@ -15,6 +15,8 @@ export function evaluateCourse(
   aps?: ApsResult,
 ): CourseMatch {
   const result = aps ?? computeAps(uni, profile, course.requirements.map((req) => req.anyOf))
+  const eligibilityIssues = result.eligibilityIssues ?? []
+  gaps.push(...eligibilityIssues)
   const gaps: string[] = []
 
   // An incomplete subject set must never be presented as a qualifying APS.
@@ -61,6 +63,8 @@ export function evaluateCourse(
     // Incomplete data is unknown, not proof that the learner misses the course.
     // Keep it visible for review, but never label it qualifying or close.
     status = 'review'
+  } else if (eligibilityIssues.length > 0) {
+    status = 'miss'
   } else if (apsShort === 0 && missedSubjects === 0) {
     // A learner may meet the known academic minimums while still needing
     // NBTs, a portfolio, an interview or another externally assessed criterion.
