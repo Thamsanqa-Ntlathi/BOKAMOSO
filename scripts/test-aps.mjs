@@ -454,6 +454,14 @@ try {
     subjects: tutProfile.subjects.filter((mark) => !['accounting', 'business-studies', 'life-orientation'].includes(mark.subject)),
   })
   assert.equal(tutIncomplete.complete, false, 'TUT must not publish a complete APS with fewer than six eligible subjects')
+  const tutRequiredSubject = computeAps(tut, {
+    ...tutProfile,
+    subjects: [...tutProfile.subjects, { subject: 'history', mark: 95 }],
+  }, [['life-sciences']])
+  assert.ok(
+    tutRequiredSubject.counted.some((mark) => mark.subject === 'life-sciences'),
+    'TUT must place a programme-required subject in the APS six even if it is not one of the six highest marks',
+  )
 
   // WSU 2027: English + one other language + best four other subjects; no LO in the standard method.
   const wsu = { id: 'wsu', short: 'WSU', method: 'wsu', max: 48 }
@@ -484,6 +492,12 @@ try {
     subjects: wsuProfile.subjects.filter((mark) => !['afrikaans-fal', 'sepedi-fal'].includes(mark.subject)),
   })
   assert.equal(wsuMissingLanguage.complete, false, 'WSU must not report a complete APS without the second language')
+  const wsuCourseResult = computeAps(wsu, wsuProfile, [['life-sciences']])
+  assert.ok(
+    wsuCourseResult.counted.some((mark) => mark.subject === 'life-sciences'),
+    'WSU must include programme-required subjects among its four non-language APS slots',
+  )
+  assert.equal(wsuCourseResult.total, 37, 'WSU course-specific scoring must retain the fixed two-language structure and required subject')
 
   // Matching must distinguish unknown/incomplete data from a definite miss.
   const sampleUni = { id: 'test', short: 'Test', method: 'standard7', max: 42 }
