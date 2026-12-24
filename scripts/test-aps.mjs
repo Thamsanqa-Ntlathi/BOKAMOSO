@@ -77,6 +77,7 @@ try {
     languageOfLearning: 'sepedi',
     subjects: [
       { subject: 'sepedi-fal', mark: 55 },
+      { subject: 'sesotho-hl', mark: 99 },
       { subject: 'english-fal', mark: 68 },
       { subject: 'maths-lit', mark: 88 },
       { subject: 'physical-sciences', mark: 90 },
@@ -93,6 +94,7 @@ try {
   assert.ok(nwuResult.counted.some((mark) => mark.subject === 'sepedi-fal'))
   assert.ok(nwuResult.counted.some((mark) => mark.subject === 'english-fal'))
   assert.ok(nwuResult.counted.some((mark) => mark.subject === 'maths-lit'))
+  assert.ok(!nwuResult.counted.some((mark) => mark.subject === 'sesotho-hl'), 'NWU must not count two languages from the Sepedi/Sesotho/Setswana group')
   assert.ok(!nwuResult.counted.some((mark) => mark.subject === 'life-orientation'))
 
   const nwuMissingLoLT = computeAps(nwu, { ...nwuProfile, languageOfLearning: '' })
