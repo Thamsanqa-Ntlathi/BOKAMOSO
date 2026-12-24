@@ -191,6 +191,39 @@ try {
     'A complete APS one point below the listed minimum should be labelled close',
   )
 
+  const ujEngineeringCourse = {
+    ...sampleCourse,
+    minAps: 0,
+    requirements: [
+      { anyOf: ['maths', 'tech-maths'], min: 60, label: 'Mathematics or Technical Mathematics' },
+      { anyOf: ['physical-sciences'], min: 60, label: 'Physical Sciences' },
+    ],
+  }
+  const ujEngineeringProfile = {
+    ...sampleProfile,
+    subjects: [
+      { subject: 'tech-maths', mark: 60 },
+      { subject: 'physical-sciences', mark: 60 },
+    ],
+  }
+  assert.equal(
+    evaluateCourse(ujEngineeringCourse, sampleUni, ujEngineeringProfile, makeResult()).status,
+    'qualify',
+    'UJ BEng accepts Technical Mathematics at the stated threshold',
+  )
+  const technicalScienceOnlyProfile = {
+    ...ujEngineeringProfile,
+    subjects: [
+      { subject: 'tech-maths', mark: 60 },
+      { subject: 'tech-sciences', mark: 90 },
+    ],
+  }
+  assert.equal(
+    evaluateCourse(ujEngineeringCourse, sampleUni, technicalScienceOnlyProfile, makeResult()).status,
+    'close',
+    'UJ BEng must not treat Technical Sciences as a substitute for Physical Sciences',
+  )
+
   // Boundary checks guard against regressions in the NSC scoring tables.
   assert.equal(band7(29), 1)
   assert.equal(band7(30), 2)
