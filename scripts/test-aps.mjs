@@ -111,6 +111,29 @@ try {
     'NWU must flag the Level 4 minimum in the language of education separately from APS completeness',
   )
 
+  // UKZN code is present only as a held-pending estimate: the live calculator
+  // is marked testing and the 2027 prospectus has a contradictory top band.
+  const ukzn = { id: 'ukzn', short: 'UKZN', method: 'ukzn', max: 48 }
+  const ukznProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 89 },
+      { subject: 'sepedi-fal', mark: 65 },
+      { subject: 'maths', mark: 90 },
+      { subject: 'physical-sciences', mark: 88 },
+      { subject: 'life-sciences', mark: 82 },
+      { subject: 'geography', mark: 71 },
+      { subject: 'accounting', mark: 99 },
+      { subject: 'life-orientation', mark: 100 },
+    ],
+  }
+  const ukznResult = computeAps(ukzn, ukznProfile)
+  assert.equal(ukznResult.complete, true, 'UKZN provisional calculator structure should fill six core/best slots')
+  assert.equal(ukznResult.counted.length, 6, 'UKZN provisional calculator should count six subjects')
+  assert.equal(ukznResult.total, 42, 'UKZN estimate should use eight points for 90%+ and best three other subjects')
+  assert.ok(!ukznResult.counted.some((mark) => mark.subject === 'life-orientation'))
+
   // Boundary checks guard against regressions in the NSC scoring tables.
   assert.equal(band7(29), 1)
   assert.equal(band7(30), 2)
