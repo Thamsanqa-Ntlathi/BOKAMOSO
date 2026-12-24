@@ -15,9 +15,9 @@ export function evaluateCourse(
   aps?: ApsResult,
 ): CourseMatch {
   const result = aps ?? computeAps(uni, profile, course.requirements.map((req) => req.anyOf))
+  const gaps: string[] = []
   const eligibilityIssues = result.eligibilityIssues ?? []
   gaps.push(...eligibilityIssues)
-  const gaps: string[] = []
 
   // An incomplete subject set must never be presented as a qualifying APS.
   if (!result.complete) gaps.push('APS estimate incomplete: enter the institution’s compulsory subjects and enough results to fill every APS slot.')
