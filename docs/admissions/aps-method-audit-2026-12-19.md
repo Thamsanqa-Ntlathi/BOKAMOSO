@@ -36,7 +36,7 @@ UKZN's official College of Agriculture, Engineering and Science APS calculator c
 
 ### NWU — policy/prospectus distinction
 
-NWU's Council-approved Admissions Policy (approved 13 March 2025) defines the APS as three compulsory 20-credit NSC subjects plus the next best three. Appendix 2 identifies the compulsory set as two official languages (one the language of education at Home Language or First Additional Language level) and Mathematics or Mathematical Literacy. The policy excludes Life Orientation and uses an eight-level points scale, with 8 points for 90–100% and a maximum of 48.
+NWU's Council-approved Admissions Policy (approved 13 March 2025) defines the APS as three compulsory 20-credit NSC subjects plus the next best three. Appendix 2 identifies the compulsory set as two official languages (one the language of education at Home Language or First Additional Language level, with at least 50%) and Mathematics or Mathematical Literacy. It also limits which languages from two official-language groups may be combined. The policy excludes Life Orientation and uses an eight-level points scale, with 8 points for 90–100% and a maximum of 48. BOKAMOSO enforces the LoLT minimum as a separate eligibility gate and prevents a second subject from the same restricted language group from being counted.
 
 The 2027 Grade 12 prospectus gives a learner-facing summary of six best subjects excluding Life Orientation. Because the approved Admissions Policy is the governing instrument and explicitly sets the compulsory subject slots, BOKAMOSO applies the policy's more specific rule and asks learners to select their school language of education. The 2027 course requirements remain a separate yearbook-level verification task; the general APS method is enabled.
 
