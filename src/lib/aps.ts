@@ -184,45 +184,45 @@ export function computeAps(
     }
 
     case 'uj': {
-      // UJ's 2027 NSC prospectus uses six school subjects and excludes LO.
-      // Its official calculator presents two language slots, Mathematics/Maths Lit,
-      // and the best three remaining subjects.
+      // UJ's 2027 prospectus says the APS is the sum of six school subjects.
+      // Life Orientation is excluded; programme prerequisites are checked separately.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const languages = pool.filter((m) => LANGUAGES.includes(m.subject)).slice(0, 2)
-      const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
-      const chosen: Mark[] = [...languages]
-      if (maths) chosen.push(maths)
-      if (languages.length < 2) {
-        res.notes.push('UJ requires two recognised language results in its six-subject calculator structure. Enter both the language of learning and teaching and an additional recognised language.')
-      }
-      if (!maths) res.notes.push('UJ requires Mathematics or Mathematical Literacy in its calculator structure.')
-      fillFromBest(chosen, pool, 6)
+      const chosen = pool.slice(0, 6)
       record(chosen, (m) => band7(m.mark))
-      res.complete = languages.length === 2 && Boolean(maths) && chosen.length === 6
-      if (chosen.some((m) => m.mark <= 10)) {
-        res.notes.push('UJ’s online calculator states that only marks above 10% are included. Confirm low or missing marks with UJ before relying on this estimate.')
+      res.complete = chosen.length === 6
+      if (!res.complete) {
+        res.notes.push(`Enter six school subjects for a complete UJ APS. ${chosen.length} of 6 are currently available.`)
       }
-      res.notes.push('UJ’s 2027 prospectus uses six school subjects, the NSC 1–7 achievement scale, and excludes Life Orientation. The example and online calculator structure are two languages, Mathematics/Mathematical Literacy, and three other subjects. Ensure the two language rows represent the correct school language roles.')
+      res.notes.push('UJ’s 2027 prospectus uses the six school-subject achievement ratings on the NSC 1–7 scale and excludes Life Orientation. English, Mathematics, Mathematical Literacy and other subject minima are checked separately for each programme; they are not universal compulsory slots in the general APS calculation.')
       return res
     }
 
     case 'nwu': {
-      // NWU Council-approved Admissions Policy (13 March 2025), Appendix 2:
-      // two official languages + Mathematics/Maths Literacy are the three
-      // compulsory 20-credit subjects; add the next best three 20-credit subjects.
+      // Council-approved Admissions Policy (13 March 2025), Appendix 2:
+      // two official language subjects (one the school's LoLT at HL/FAL) plus
+      // Mathematics/Maths Literacy, followed by the next best three 20-credit subjects.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const languages = pool.filter((m) => LANGUAGES.includes(m.subject)).slice(0, 2)
+      const languageBase = (subject: string) => subject.replace(/-(hl|fal)$/, '')
+      const lotlGroup = profile.languageOfLearning
+        ? [`${profile.languageOfLearning}-hl`, `${profile.languageOfLearning}-fal`]
+        : []
+      const languageOfLearning = lotlGroup.length ? bestInGroup(lotlGroup) : undefined
+      const additionalLanguage = pool.find((m) =>
+        LANGUAGES.includes(m.subject) &&
+        (!languageOfLearning || languageBase(m.subject) !== languageBase(languageOfLearning.subject)),
+      )
       const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
-      const chosen: Mark[] = [...languages]
+      const chosen: Mark[] = []
+      if (languageOfLearning) chosen.push(languageOfLearning)
+      else res.notes.push('Select your school’s language of learning and teaching, then enter its Home Language or First Additional Language mark for the NWU compulsory language slot.')
+      if (additionalLanguage) chosen.push(additionalLanguage)
+      else res.notes.push('NWU requires a second, different official language subject. Add the mark for that language.')
       if (maths) chosen.push(maths)
-      if (languages.length < 2) {
-        res.notes.push('NWU requires two official language subjects in its three compulsory NSC slots. Enter two language results.')
-      }
-      if (!maths) res.notes.push('NWU requires Mathematics or Mathematical Literacy in its three compulsory NSC slots.')
+      else res.notes.push('NWU requires Mathematics or Mathematical Literacy in its three compulsory NSC slots.')
       fillFromBest(chosen, pool, 6)
       record(chosen, (m) => band8(m.mark))
-      res.complete = languages.length === 2 && Boolean(maths) && chosen.length === 6
-      res.notes.push('NWU’s Council-approved 2025 Admissions Policy specifies two official languages and Mathematics/Mathematical Literacy as compulsory NSC subjects, plus the next best three 20-credit subjects. Life Orientation is a 10-credit subject and is excluded. The maximum is 48 points; programme-specific minimum marks and selection criteria remain separate.')
+      res.complete = Boolean(languageOfLearning && additionalLanguage && maths) && chosen.length === 6
+      res.notes.push('NWU’s Council-approved 2025 Admissions Policy specifies two official languages (one must be the language of education at Home Language or First Additional Language level) and Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects. The eight-level scale awards 8 points at 90–100%; Life Orientation is excluded. The 2027 prospectus also describes the score as six best subjects, so the more specific compulsory-subject rule in the approved policy is applied here. Programme-specific minimums and selection criteria remain separate.')
       return res
     }
 
