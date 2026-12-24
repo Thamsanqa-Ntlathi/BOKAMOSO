@@ -95,7 +95,9 @@ function improveTips(ctx: ChatContext, input: string): string {
     '• Wits: best seven including Life Orientation; English and pure Mathematics use a weighted points column, while Maths Literacy uses the other-subject column.\n' +
     '• UWC: a fixed seven-subject set, not simply the seven highest marks.\n' +
     '• UCT: six subjects including English and programme-required subjects; below 40% contributes zero.\n' +
-    '• UJ: six NSC/IEB school subjects, excluding Life Orientation, on the standard 1–7 scale.\\n' +\n    '• NWU: two official languages (one the school language of education at HL/FAL level), Mathematics/Maths Literacy and the next best three; Life Orientation is excluded.\\n' +\n    '• UKZN and Stellenbosch remain pending where scoring conflicts or programme-specific formulas prevent safe general scoring.'
+    '• UJ: six NSC/IEB school subjects, excluding Life Orientation, on the standard 1–7 scale.\n' +
+    '• NWU: two official languages (one the school language of education at HL/FAL level), Mathematics/Maths Literacy and the next best three; Life Orientation is excluded.\n' +
+    '• UKZN and Stellenbosch remain pending where scoring conflicts or programme-specific formulas prevent safe general scoring.'
   )
 }
 
