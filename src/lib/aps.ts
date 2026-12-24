@@ -98,7 +98,11 @@ export function computeAps(
       res.excluded.push({
         subject: mark.subject,
         mark: mark.mark,
-        reason: isLO(mark.subject) ? 'Life Orientation is excluded from this institution’s APS' : 'Not selected in the institution’s APS subject set',
+        reason: isLO(mark.subject)
+          ? 'Life Orientation is excluded from this institution’s APS'
+          : isAP(mark.subject) && uni.method !== 'wits'
+            ? 'Advanced Programme / Further Studies subjects are not counted in this institution’s APS'
+            : 'Not selected in the institution’s APS subject set',
       })
     }
   }
