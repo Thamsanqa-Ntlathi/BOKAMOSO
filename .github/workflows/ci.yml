@@ -48,3 +48,4 @@ jobs:
           src/lib/matching.ts
           src/types/index.ts
           src/data/courses.ts
+          src/hooks/useProfile.ts
