@@ -78,7 +78,7 @@ function MatchCard({ match }: { match: CourseMatch }) {
             </span>
           </div>
           <p className="mt-1 text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-            {match.course.faculty} · APS estimate {match.aps.complete ? match.aps.total : 'incomplete'} / {uni.max}
+            {match.course.faculty} · {uni.method === 'pending' ? 'APS method pending official verification' : `APS estimate ${match.aps.complete ? match.aps.total : 'incomplete'} / ${uni.max}`}
             {match.course.minAps > 0 ? ` · published minimum ${match.course.minAps} ${uni.scaleLabel}` : ''}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
