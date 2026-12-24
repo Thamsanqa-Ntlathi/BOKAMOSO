@@ -62,10 +62,14 @@ export function computeAps(
 
   const sortedByMark = [...marks].sort((a, b) => b.mark - a.mark)
   const bestInGroup = (group: string[]) => sortedByMark.find((m) => group.includes(m.subject))
-  const addRequiredGroups = (chosen: Mark[], limit: number): boolean => {
+  const addRequiredGroups = (
+    chosen: Mark[],
+    limit: number,
+    pickFromGroup: (group: string[]) => Mark | undefined = bestInGroup,
+  ): boolean => {
     let complete = true
     for (const group of requiredSubjectGroups) {
-      const required = bestInGroup(group)
+      const required = pickFromGroup(group)
       if (!required) {
         complete = false
         res.notes.push(`Required subject not entered: ${group.map(subjectLabel).join(' or ')}.`)
@@ -134,16 +138,21 @@ export function computeAps(
       if (lifeOrientation) chosen.push(lifeOrientation)
       else res.notes.push('Life Orientation is one of Wits’s seven APS subjects. Add its mark for a complete calculation.')
       const targetCount = 7 - (english ? 0 : 1) - (lifeOrientation ? 0 : 1)
-      const requiredComplete = addRequiredGroups(chosen, targetCount)
-      fillFromBest(chosen, sortedByMark, targetCount)
-      record(chosen, (m) => {
-        const kind = isEnglish(m.subject) || isMaths(m.subject)
+      const witsPoints = (mark: Mark) => {
+        const kind = isEnglish(mark.subject) || isMaths(mark.subject)
           ? 'core'
-          : isLO(m.subject)
+          : isLO(mark.subject)
             ? 'lo'
             : 'other'
-        return witsScale(m.mark, kind)
-      })
+        return witsScale(mark.mark, kind)
+      }
+      const requiredComplete = addRequiredGroups(chosen, targetCount, (group) =>
+        sortedByMark
+          .filter((mark) => group.includes(mark.subject))
+          .sort((a, b) => witsPoints(b) - witsPoints(a) || Number(isMaths(b.subject)) - Number(isMaths(a.subject)))[0],
+      )
+      fillFromBest(chosen, sortedByMark, targetCount)
+      record(chosen, witsPoints)
       res.complete = Boolean(english && lifeOrientation) && requiredComplete && chosen.length === 7
       res.notes.push('Wits uses the best seven subjects, including Life Orientation. English and pure Mathematics use the weighted column; Mathematical Literacy uses the other-subject column.')
       res.notes.push(
@@ -159,7 +168,13 @@ export function computeAps(
       // English + another language + Maths/Maths Lit + LO + the best three other subjects.
       const english = sortedByMark.find((m) => isEnglish(m.subject))
       const otherLanguage = sortedByMark.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
-      const maths = sortedByMark.find((m) => MATHS_ANY.includes(m.subject))
+      const maths = sortedByMark
+        .filter((m) => MATHS_ANY.includes(m.subject))
+        .sort((a, b) =>
+          uwcScale(b.mark, isMaths(b.subject) ? 'core' : 'other') -
+          uwcScale(a.mark, isMaths(a.subject) ? 'core' : 'other') ||
+          Number(isMaths(b.subject)) - Number(isMaths(a.subject)),
+        )[0]
       const lifeOrientation = sortedByMark.find((m) => isLO(m.subject))
       const chosen: Mark[] = []
       for (const required of [english, otherLanguage, maths, lifeOrientation]) {
