@@ -57,6 +57,9 @@ try {
   for (const key of ['ap-mathematics', 'ap-english', 'ap-physics']) {
     assert.ok(SUBJECTS.some((subject) => subject.key === key), `${key} must be selectable in the learner profile`)
   }
+  for (const key of ['dance-studies', 'design', 'hospitality-studies', 'agricultural-management-practices', 'agricultural-technology']) {
+    assert.ok(SUBJECTS.some((subject) => subject.key === key), `${key} must be selectable as a recognised NSC elective`)
+  }
   const { evaluateCourse } = await import(
     pathToFileURL(join(scratch, 'lib/matching.mjs')).href
   )
@@ -258,7 +261,7 @@ try {
   })
   assert.equal(nwuFewerThanFourLevelFour.complete, true, 'NWU can calculate a complete APS even when the separate NSC gate is missed')
   assert.ok(
-    nwuFewerThanFourLevelFour.eligibilityIssues.some((issue) => issue.includes('four of the six APS subjects')),
+    nwuFewerThanFourLevelFour.eligibilityIssues.some((issue) => issue.includes('four NSC 20-credit subjects')),
     'NWU must enforce the four-subject Level 4 general admission minimum',
   )
 
