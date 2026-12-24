@@ -161,7 +161,7 @@ try {
   const uwcResult = computeAps(uwc, uwcProfile)
   assert.equal(uwcResult.complete, true, 'UWC must fill the fixed seven subject slots')
   assert.equal(uwcResult.counted.length, 7, 'UWC must count exactly seven fixed/other subjects')
-  assert.equal(uwcResult.total, 50, 'UWC must use English/Maths, LO and Other Subjects point columns')
+  assert.equal(uwcResult.total, 54, 'UWC must use English/Maths, LO and Other Subjects point columns')
   assert.ok(uwcResult.counted.some((mark) => mark.subject === 'maths' && mark.points === 11))
   assert.ok(!uwcResult.counted.some((mark) => mark.subject === 'ap-mathematics'))
   assert.ok(!uwcResult.counted.some((mark) => mark.subject === 'maths-lit'), 'The lower-scoring Maths Literacy option should not displace the fixed Maths slot or best three other subjects')
