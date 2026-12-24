@@ -154,6 +154,11 @@ try {
   assert.equal(ukznResult.total, 42, 'UKZN estimate should use eight points for 90%+ and best three other subjects')
   assert.ok(!ukznResult.counted.some((mark) => mark.subject === 'life-orientation'))
 
+  const ukznHeldPending = computeAps({ ...ukzn, method: 'pending', max: 0 }, ukznProfile)
+  assert.equal(ukznHeldPending.complete, false, 'UKZN must stay incomplete while its live institution method is pending')
+  assert.equal(ukznHeldPending.total, 0, 'BOKAMOSO must not publish the dormant UKZN estimate while its method is pending')
+  assert.ok(ukznHeldPending.notes.some((note) => note.includes('will not guess an APS')))
+
   // Matching must distinguish unknown/incomplete data from a definite miss.
   const sampleUni = { id: 'test', short: 'Test', method: 'standard7', max: 42 }
   const sampleProfile = { grade: '12', languageOfLearning: '', subjects: [] }
