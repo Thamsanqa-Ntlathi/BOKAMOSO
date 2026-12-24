@@ -1,11 +1,11 @@
 # 2027 university APS verification — outstanding institutions
 
-Last reviewed: 19 December 2026  
+Last reviewed: 24 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
 ## APS implementation status after 19 December review
 
-Five institutional scoring approaches are currently enabled in the application: UCT, Wits, University of Pretoria, UWC, and UNISA. Their implemented subject selection and scoring rules are described in `aps-method-audit-2026-12-19.md`.
+Seven institutional scoring approaches are currently enabled in the application: UCT, Wits, University of Pretoria, UWC, UNISA, UJ and NWU. Their implemented subject selection and scoring rules are described in `aps-method-audit-2026-12-19.md`.
 
 Several methods remain intentionally disabled even where some official evidence exists:
 
@@ -14,7 +14,9 @@ Several methods remain intentionally disabled even where some official evidence 
 - **Stellenbosch:** selection scores differ by qualification and faculty; a universal average is not a safe substitute.
 - **UJ:** the official APS calculator found during this review is for the 2022 prospectus and is not adequate to certify the current intake.
 
-UNISA's official 2027 general-admission method is configured as a six-subject, 1–7 scale calculation excluding Life Orientation. Programme-level prerequisites and selection limits remain a separate check.
+UJ's 2027 prospectus now confirms the six-subject 1–7 scale excluding Life Orientation. NWU's 2025 Council-approved Admissions Policy defines three compulsory 20-credit subjects (two official languages, one the school language of education at HL/FAL level, and Mathematics/Mathematical Literacy) plus the next best three. The 2027 prospectus uses a simplified "six best" description; BOKAMOSO follows the more specific approved policy and captures the learner's school language in the profile. Programme-level prerequisites and selection limits remain separate.
+
+UNISA's official 2027 general-admission method remains configured as a six-subject, 1–7 scale calculation excluding Life Orientation.
 
 **Quality rule:** a partially populated subject set must not be shown as a complete APS or as a qualifying course match. The application now tracks calculation completeness and uses the compulsory subject groups already recorded in course entries when generating UCT and Wits course estimates.
 
