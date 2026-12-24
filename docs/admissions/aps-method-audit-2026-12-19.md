@@ -48,6 +48,17 @@ Stellenbosch selection scores differ by qualification and faculty. The Faculty o
 
 UJ's 2027 Undergraduate Prospectus states that the APS is the sum of the achievement ratings of six school subjects and explicitly excludes Life Orientation. The NSC table awards 1 point for 0–29%, 2 for 30–39%, 3 for 40–49%, 4 for 50–59%, 5 for 60–69%, 6 for 70–79%, and 7 for 80–100%. BOKAMOSO therefore uses the six best entered eligible school subjects, with programme-specific English, Mathematics, Mathematical Literacy, Physical Sciences, and other subject thresholds checked separately. The 2027 prospectus also warns that meeting minimums does not guarantee selection due to programme capacity and ranking.
 
+2027 course-level checks added or refined in the catalogue include:
+
+- BEng (Civil, Electrical and Electronic, Mechanical): APS 32; English 60%; Mathematics or Technical Mathematics 60%; Physical Sciences 60%. Technical Sciences are not accepted for this BEng entry. The separate BEngTech programmes have different thresholds and are not represented by this BEng course card.
+- Nursing: APS 30; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 50%.
+- Diagnostic Radiography: APS 31 with Mathematics; English 60%; Mathematics 50%; Physical Sciences 50%; Life Sciences 60%. Technical Mathematics and Technical Sciences are not accepted.
+- BEd Senior Phase/FET Commerce Education — Accounting: APS 28; English Home Language 60% or English First Additional Language 70%; Mathematics 50%. Other teaching specialisations differ.
+- BCom Sport Management: APS 23; English 50%; Mathematics 50%.
+- Diploma in Sport Management has separate routes: APS 22 with Mathematics (English 40%, Mathematics 40%) or APS 23 with Mathematical Literacy (English 40%, Mathematical Literacy 50%).
+
+These are minimum-entry checks, not admission guarantees. The catalogue intentionally distinguishes Technical Mathematics from Technical Sciences where the prospectus does.
+
 ### Remaining institutions
 
 MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP, UNIVEN and WSU remain pending until a current official source establishes the scoring bands, subject count, exclusions, compulsory subjects, and faculty/qualification exceptions needed by the calculator.
@@ -65,10 +76,9 @@ MUT, UFH, SMU, SPU, TUT, UNIZULU, DUT, VUT, CPUT, CUT, NMU, Rhodes, UFS, UL, UMP
 - UJ 2027 Undergraduate Prospectus (APS page 15 and faculty programme tables): https://www.mydigitalpublication.co.za/uj/undergraduate-prospectus-2027/
 - NWU 2027 Grade 12 Prospectus (APS pages 4–5): https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf
 - NWU Council-approved Admissions Policy, 13 March 2025 (sections 6.1 and Appendix 2): https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
-- UKZN 2027 undergraduate prospectus (APS and scoring-table conflict, pp. 15–17): https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf\n- UKZN CAES official APS calculator (explicitly marked as testing): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
-- NWU Admissions Policy: https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf
+- UKZN 2027 undergraduate prospectus (APS and scoring-table conflict, pp. 15–17): https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
+- UKZN CAES official APS calculator (explicitly marked as testing): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
 - Stellenbosch Faculty of Engineering FAQ: https://blogs.sun.ac.za/open-day/files/2026/03/Faculty-FAQ-Eng.pdf
-- UJ APS calculator (2022 document; not treated as current-cycle confirmation): https://online.uj.ac.za/hubfs/APS%20Score%20Calculator%202022.pdf
 
 ## Review status
 
