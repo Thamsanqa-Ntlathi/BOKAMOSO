@@ -243,22 +243,25 @@ export function computeAps(
     }
 
     case 'ukzn': {
-      // UKZN uses English + Mathematics/Maths Literacy + four other subjects;
-      // LO and Maths Paper 3 are excluded. The 2027 prospectus awards 8 points at 90%+.
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && m.subject !== 'maths-paper-3')
+      // UKZN's official calculator describes English + another language +
+      // Mathematics/Maths Literacy + the best three remaining subjects.
+      // Keep the institution disabled in universities.ts while the 2027
+      // prospectus's prose and adjacent points table remain inconsistent.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && m.subject !== 'maths-paper-3' && !isAP(m.subject))
       const english = pool.find((m) => isEnglish(m.subject))
+      const additionalLanguage = pool.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
       const maths = pool.find((m) => MATHS_ANY.includes(m.subject))
       const chosen: Mark[] = []
       if (english) chosen.push(english)
-      else res.notes.push('UKZN requires English HL or FAL in its six-subject APS.')
+      else res.notes.push('UKZN requires English HL or FAL in the current calculator structure.')
+      if (additionalLanguage) chosen.push(additionalLanguage)
+      else res.notes.push('UKZN requires a second, distinct language in the current calculator structure.')
       if (maths) chosen.push(maths)
-      else res.notes.push('UKZN requires Mathematics or Mathematical Literacy in its six-subject APS.')
-      const targetCount = 6 - (english ? 0 : 1) - (maths ? 0 : 1)
-      const requiredComplete = addRequiredGroups(chosen, targetCount)
-      fillFromBest(chosen, pool, targetCount)
+      else res.notes.push('UKZN requires Mathematics or Mathematical Literacy in the calculator structure.')
+      fillFromBest(chosen, pool, 6)
       record(chosen, (m) => band8(m.mark))
-      res.complete = Boolean(english && maths) && requiredComplete && chosen.length === 6
-      res.notes.push('UKZN’s 2027 prospectus uses English, Mathematics or Mathematical Literacy, and the best four other subjects; Life Orientation is excluded. A 90–100% mark earns 8 points.')
+      res.complete = Boolean(english && additionalLanguage && maths) && chosen.length === 6
+      res.notes.push('This is a provisional transcription of UKZN’s official CAES calculator, which itself says it is in a testing phase: English, a second language, Mathematics/Mathematical Literacy and the three highest-scoring other subjects. Life Orientation is excluded. Do not rely on this score: the official 2027 prospectus states that 90–100% earns 8 points, but its adjacent table lists 80–100% as 7 points. UKZN remains disabled in BOKAMOSO until it clarifies the scoring table and confirms the calculator method.')
       return res
     }
 
