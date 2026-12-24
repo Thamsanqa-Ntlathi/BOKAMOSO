@@ -22,7 +22,7 @@ try {
 
   const subjectsSource = readFileSync(new URL('../src/data/subjects.ts', import.meta.url), 'utf8')
   const apsSource = readFileSync(new URL('../src/lib/aps.ts', import.meta.url), 'utf8')
-  writeFileSync(join(scratch, 'data/subjects.mjs'), transpile(subjectsSource))
+  writeFileSync(join(scratch, 'data/subjects.mjs'), 'export const subjectLabel = (key) => key')
 
   const apsModule = transpile(apsSource).replace(
     "from '@/data/subjects'",
@@ -35,9 +35,9 @@ try {
 
   // Compile the matching engine against small dependency stubs so its status
   // rules can be exercised without adding another runtime/test dependency.
-  writeFileSync(join(scratch, 'data/courses.mjs'), 'export const coursesFor = () => []\n')
-  writeFileSync(join(scratch, 'data/subjects.mjs'), 'export const subjectLabel = (key) => key\n')
-  writeFileSync(join(scratch, 'lib/aps-stub.mjs'), 'export const computeAps = () => { throw new Error("Unexpected computeAps call in explicit-result test") }\n')
+  writeFileSync(join(scratch, 'data/courses.mjs'), 'export const coursesFor = () => []')
+  writeFileSync(join(scratch, 'data/subjects.mjs'), 'export const subjectLabel = (key) => key')
+  writeFileSync(join(scratch, 'lib/aps-stub.mjs'), 'export const computeAps = () => { throw new Error("Unexpected computeAps call in explicit-result test") }')
   const matchingSource = readFileSync(new URL('../src/lib/matching.ts', import.meta.url), 'utf8')
   const matchingModule = transpile(matchingSource)
     .replace("from '@/data/courses'", "from '../data/courses.mjs'")
