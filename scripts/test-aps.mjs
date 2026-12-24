@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+const require = createRequire(import.meta.url)
+const ts = require('typescript')
+const scratch = mkdtempSync(join(tmpdir(), 'bokamoso-aps-regression-'))
+
+try {
+  mkdirSync(join(scratch, 'lib'), { recursive: true })
+  mkdirSync(join(scratch, 'data'), { recursive: true })
+
+  const transpile = (source) => ts.transpileModule(source, {
+    compilerOptions: {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.ESNext,
+    },
+  }).outputText
+
+  const subjectsSource = readFileSync(new URL('../src/data/subjects.ts', import.meta.url), 'utf8')
+  const apsSource = readFileSync(new URL('../src/lib/aps.ts', import.meta.url), 'utf8')
+  writeFileSync(join(scratch, 'data/subjects.mjs'), transpile(subjectsSource))
+
+  const apsModule = transpile(apsSource).replace(
+    "from '@/data/subjects'",
+    "from '../data/subjects.mjs'",
+  )
+  if (apsModule.includes("@/")) {
+    throw new Error('APS test loader found an unresolved path alias.')
+  }
+  writeFileSync(join(scratch, 'lib/aps.mjs'), apsModule)
+
+  const { band7, band8, computeAps } = await import(
+    pathToFileURL(join(scratch, 'lib/aps.mjs')).href
+  )
+
+  // UJ 2027: six highest eligible school subjects; exclude Life Orientation and AP.
+  const uj = { id: 'uj', short: 'UJ', method: 'uj', max: 42 }
+  const ujProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 85 },
+      { subject: 'sepedi-hl', mark: 75 },
+      { subject: 'maths', mark: 60 },
+      { subject: 'physical-sciences', mark: 59 },
+      { subject: 'geography', mark: 41 },
+      { subject: 'accounting', mark: 30 },
+      { subject: 'business-studies', mark: 90 },
+      { subject: 'life-sciences', mark: 50 },
+      { subject: 'life-orientation', mark: 100 },
+      { subject: 'ap-mathematics', mark: 100 },
+    ],
+  }
+  const ujResult = computeAps(uj, ujProfile)
+  assert.equal(ujResult.complete, true, 'UJ should complete with six eligible school subjects')
+  assert.equal(ujResult.counted.length, 6, 'UJ must count exactly six subjects')
+  assert.equal(ujResult.total, 33, 'UJ should total the six highest 1–7 subject bands')
+  assert.ok(!ujResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  assert.ok(!ujResult.counted.some((mark) => mark.subject.startsWith('ap-')))
+
+  const ujIncomplete = computeAps(uj, {
+    ...ujProfile,
+    subjects: ujProfile.subjects.filter((mark) =>
+      !['life-orientation', 'ap-mathematics'].includes(mark.subject),
+    ).slice(0, 5),
+  })
+  assert.equal(ujIncomplete.complete, false, 'UJ must not report a complete APS with only five eligible subjects')
+
+  // NWU policy: school language of education + a different official language + Maths/Maths Lit + best three.
+  const nwu = { id: 'nwu', short: 'NWU', method: 'nwu', max: 48 }
+  const nwuProfile = {
+    grade: '12',
+    languageOfLearning: 'sepedi',
+    subjects: [
+      { subject: 'sepedi-fal', mark: 55 },
+      { subject: 'english-fal', mark: 68 },
+      { subject: 'maths-lit', mark: 88 },
+      { subject: 'physical-sciences', mark: 90 },
+      { subject: 'business-studies', mark: 98 },
+      { subject: 'life-sciences', mark: 80 },
+      { subject: 'geography', mark: 60 },
+      { subject: 'life-orientation', mark: 100 },
+    ],
+  }
+  const nwuResult = computeAps(nwu, nwuProfile)
+  assert.equal(nwuResult.complete, true, 'NWU should complete when LoLT, second language and Maths Lit are present')
+  assert.equal(nwuResult.counted.length, 6, 'NWU must count exactly six compulsory/best subjects')
+  assert.equal(nwuResult.total, 39, 'NWU should use the eight-level band and total 39 in this fixture')
+  assert.ok(nwuResult.counted.some((mark) => mark.subject === 'sepedi-fal'))
+  assert.ok(nwuResult.counted.some((mark) => mark.subject === 'english-fal'))
+  assert.ok(nwuResult.counted.some((mark) => mark.subject === 'maths-lit'))
+  assert.ok(!nwuResult.counted.some((mark) => mark.subject === 'life-orientation'))
+
+  const nwuMissingLoLT = computeAps(nwu, { ...nwuProfile, languageOfLearning: '' })
+  assert.equal(nwuMissingLoLT.complete, false, 'NWU must require a selected LoLT')
+  assert.ok(nwuMissingLoLT.notes.some((note) => note.includes('language of learning and teaching')))
+
+  // Boundary checks guard against regressions in the NSC scoring tables.
+  assert.equal(band7(29), 1)
+  assert.equal(band7(30), 2)
+  assert.equal(band7(79), 6)
+  assert.equal(band7(80), 7)
+  assert.equal(band8(89), 7)
+  assert.equal(band8(90), 8)
+
+  console.log('APS regression checks passed: UJ 2027, NWU policy, missing LoLT, incomplete subject sets and band boundaries.')
+} finally {
+  rmSync(scratch, { recursive: true, force: true })
+}
