@@ -13,6 +13,20 @@ interface Props {
 
 const STEPS = ['About you', 'Your marks', 'Institutions'] as const
 
+const SCHOOL_LANGUAGES = [
+  ['afrikaans', 'Afrikaans'],
+  ['english', 'English'],
+  ['isindebele', 'isiNdebele'],
+  ['isixhosa', 'isiXhosa'],
+  ['isizulu', 'isiZulu'],
+  ['sepedi', 'Sepedi'],
+  ['sesotho', 'Sesotho'],
+  ['setswana', 'Setswana'],
+  ['siswati', 'siSwati'],
+  ['tshivenda', 'Tshivenda'],
+  ['itsonga', 'itsonga'],
+] as const
+
 // Add commonly used NSC subjects before the expanded language list. Learners can
 // still choose any subject from the full selector after a row has been added.
 const ADD_SUBJECT_PRIORITY = [
@@ -161,6 +175,29 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   ))}
                 </select>
               </div>
+            </div>
+            <div className="mt-5">
+              <label htmlFor="w-language-of-learning" className="label-caps">
+                Language of teaching and learning at school
+              </label>
+              <select
+                id="w-language-of-learning"
+                value={profile.languageOfLearning}
+                onChange={(e) => update({ languageOfLearning: e.target.value as LearnerProfile['languageOfLearning'] })}
+                className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
+                style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+              >
+                <option value="">Choose your school’s language…</option>
+                {SCHOOL_LANGUAGES.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-2 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                This is used for NWU’s compulsory language-of-education APS slot. Choose the official language
+                shown as Home Language or First Additional Language on your NSC subject list.
+              </p>
             </div>
             <div>
               <span className="label-caps">What excites you? (pick any)</span>
