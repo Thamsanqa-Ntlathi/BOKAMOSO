@@ -47,6 +47,12 @@ export const SUBJECTS: { key: string; label: string }[] = [
   { key: 'civil-tech', label: 'Civil Technology' },
   { key: 'mechanical-tech', label: 'Mechanical Technology' },
   { key: 'electrical-tech', label: 'Electrical Technology' },
+  // IEB Further Studies (formerly Advanced Programme) subjects.
+  // Wits explicitly includes Further Studies in its APS; other calculators
+  // exclude these extras from their standard NSC subject pools.
+  { key: 'ap-mathematics', label: 'Further Studies Mathematics (IEB)' },
+  { key: 'ap-english', label: 'Further Studies English (IEB)' },
+  { key: 'ap-physics', label: 'Further Studies Physics (IEB)' },
 ]
 
 export const subjectLabel = (key: string): string =>
