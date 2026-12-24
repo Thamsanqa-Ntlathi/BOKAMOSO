@@ -33,8 +33,26 @@ try {
   }
   writeFileSync(join(scratch, 'lib/aps.mjs'), apsModule)
 
+  // Compile the matching engine against small dependency stubs so its status
+  // rules can be exercised without adding another runtime/test dependency.
+  writeFileSync(join(scratch, 'data/courses.mjs'), 'export const coursesFor = () => []\\n')
+  writeFileSync(join(scratch, 'data/subjects.mjs'), 'export const subjectLabel = (key) => key\\n')
+  writeFileSync(join(scratch, 'lib/aps-stub.mjs'), 'export const computeAps = () => { throw new Error("Unexpected computeAps call in explicit-result test") }\\n')
+  const matchingSource = readFileSync(new URL('../src/lib/matching.ts', import.meta.url), 'utf8')
+  const matchingModule = transpile(matchingSource)
+    .replace("from '@/data/courses'", "from '../data/courses.mjs'")
+    .replace("from '@/data/subjects'", "from '../data/subjects.mjs'")
+    .replace("from './aps'", "from './aps-stub.mjs'")
+  if (matchingModule.includes("@/")) {
+    throw new Error('Matching test loader found an unresolved path alias.')
+  }
+  writeFileSync(join(scratch, 'lib/matching.mjs'), matchingModule)
+
   const { band7, band8, computeAps } = await import(
     pathToFileURL(join(scratch, 'lib/aps.mjs')).href
+  )
+  const { evaluateCourse } = await import(
+    pathToFileURL(join(scratch, 'lib/matching.mjs')).href
   )
 
   // UJ 2027: six highest eligible school subjects; exclude Life Orientation and AP.
@@ -136,6 +154,43 @@ try {
   assert.equal(ukznResult.total, 42, 'UKZN estimate should use eight points for 90%+ and best three other subjects')
   assert.ok(!ukznResult.counted.some((mark) => mark.subject === 'life-orientation'))
 
+  // Matching must distinguish unknown/incomplete data from a definite miss.
+  const sampleUni = { id: 'test', short: 'Test', method: 'standard7', max: 42 }
+  const sampleProfile = { grade: '12', languageOfLearning: '', subjects: [] }
+  const sampleCourse = { id: 'sample', uni: 'test', name: 'Sample', faculty: 'Test',
+    minAps: 0, requirements: [], careers: [] }
+  const makeResult = (patch = {}) => ({
+    uni: sampleUni, complete: true, total: 0, max: 42,
+    counted: [], excluded: [], notes: [], eligibilityIssues: [], ...patch,
+  })
+  assert.equal(
+    evaluateCourse(sampleCourse, sampleUni, sampleProfile, makeResult({ complete: false })).status,
+    'review',
+    'Missing APS data must be reviewed, not labelled a definite course miss',
+  )
+  assert.equal(
+    evaluateCourse(sampleCourse, sampleUni, sampleProfile, makeResult({
+      eligibilityIssues: ['Mandatory language mark below the published minimum'],
+    })).status,
+    'miss',
+    'A failed mandatory institutional gate must not be labelled qualifying',
+  )
+  assert.equal(
+    evaluateCourse({ ...sampleCourse, additionalChecks: ['NBT required'] }, sampleUni, sampleProfile, makeResult()).status,
+    'review',
+    'A course needing external selection checks must remain under review',
+  )
+  assert.equal(
+    evaluateCourse(sampleCourse, sampleUni, sampleProfile, makeResult()).status,
+    'qualify',
+    'Only a complete result with all entered minimums met can be labelled qualifying',
+  )
+  assert.equal(
+    evaluateCourse({ ...sampleCourse, minAps: 5 }, sampleUni, sampleProfile, makeResult({ total: 4 })).status,
+    'close',
+    'A complete APS one point below the listed minimum should be labelled close',
+  )
+
   // Boundary checks guard against regressions in the NSC scoring tables.
   assert.equal(band7(29), 1)
   assert.equal(band7(30), 2)
@@ -144,7 +199,7 @@ try {
   assert.equal(band8(89), 7)
   assert.equal(band8(90), 8)
 
-  console.log('APS regression checks passed: UJ 2027, NWU policy, missing LoLT, the Level 4 LoLT minimum, incomplete subject sets and band boundaries.')
+  console.log('APS regression checks passed: UJ 2027, NWU policy and language rules, UKZN provisional estimate, matching statuses, incomplete input and point-band boundaries.')
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }
