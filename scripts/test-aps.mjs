@@ -88,6 +88,112 @@ try {
   })
   assert.equal(ujIncomplete.complete, false, 'UJ must not report a complete APS with only five eligible subjects')
 
+  // UCT: six subjects including English and course-required subjects; LO/AP excluded.
+  const uct = { id: 'uct', short: 'UCT', method: 'uct', max: 600 }
+  const uctProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 70 },
+      { subject: 'maths', mark: 55 },
+      { subject: 'physical-sciences', mark: 50 },
+      { subject: 'life-sciences', mark: 90 },
+      { subject: 'accounting', mark: 88 },
+      { subject: 'business-studies', mark: 95 },
+      { subject: 'geography', mark: 80 },
+      { subject: 'life-orientation', mark: 100 },
+      { subject: 'ap-mathematics', mark: 100 },
+    ],
+  }
+  const uctResult = computeAps(uct, uctProfile, [['maths'], ['physical-sciences']])
+  assert.equal(uctResult.complete, true, 'UCT should complete when English and all required subjects are entered')
+  assert.equal(uctResult.counted.length, 6, 'UCT must count exactly six subjects')
+  assert.equal(uctResult.total, 448, 'UCT should sum the six selected percentages')
+  assert.ok(uctResult.counted.some((mark) => mark.subject === 'maths'))
+  assert.ok(uctResult.counted.some((mark) => mark.subject === 'physical-sciences'))
+  assert.ok(!uctResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  assert.ok(!uctResult.counted.some((mark) => mark.subject.startsWith('ap-')))
+
+  // Wits: points-based best-seven selection, LO included, and Further Studies included.
+  const wits = { id: 'wits', short: 'Wits', method: 'wits', max: 56 }
+  const witsProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 85 },
+      { subject: 'life-orientation', mark: 90 },
+      { subject: 'maths', mark: 60 },
+      { subject: 'maths-lit', mark: 90 },
+      { subject: 'ap-mathematics', mark: 99 },
+      { subject: 'physical-sciences', mark: 85 },
+      { subject: 'accounting', mark: 80 },
+      { subject: 'geography', mark: 75 },
+      { subject: 'life-sciences', mark: 70 },
+      { subject: 'business-studies', mark: 50 },
+    ],
+  }
+  const witsResult = computeAps(wits, witsProfile)
+  assert.equal(witsResult.complete, true, 'Wits must complete with seven subjects including English and LO')
+  assert.equal(witsResult.counted.length, 7, 'Wits must count exactly seven subjects')
+  assert.equal(witsResult.total, 50, 'Wits must select the best seven by Wits points, not raw percentages')
+  assert.ok(witsResult.counted.some((mark) => mark.subject === 'life-orientation'))
+  assert.ok(witsResult.counted.some((mark) => mark.subject === 'ap-mathematics'), 'Wits includes Further Studies subjects')
+  assert.ok(witsResult.counted.some((mark) => mark.subject === 'maths'), 'A lower raw Mathematics mark can still contribute more weighted points')
+  assert.ok(!witsResult.counted.some((mark) => mark.subject === 'business-studies'))
+
+  // UWC: fixed slots and separate Mathematics / Mathematical Literacy point columns.
+  const uwc = { id: 'uwc', short: 'UWC', method: 'uwc', max: 65 }
+  const uwcProfile = {
+    grade: '12',
+    languageOfLearning: '',
+    subjects: [
+      { subject: 'english-hl', mark: 80 },
+      { subject: 'afrikaans-hl', mark: 75 },
+      { subject: 'maths', mark: 70 },
+      { subject: 'maths-lit', mark: 40 },
+      { subject: 'life-orientation', mark: 90 },
+      { subject: 'accounting', mark: 90 },
+      { subject: 'business-studies', mark: 80 },
+      { subject: 'geography', mark: 70 },
+      { subject: 'ap-mathematics', mark: 100 },
+    ],
+  }
+  const uwcResult = computeAps(uwc, uwcProfile)
+  assert.equal(uwcResult.complete, true, 'UWC must fill the fixed seven subject slots')
+  assert.equal(uwcResult.counted.length, 7, 'UWC must count exactly seven fixed/other subjects')
+  assert.equal(uwcResult.total, 50, 'UWC must use English/Maths, LO and Other Subjects point columns')
+  assert.ok(uwcResult.counted.some((mark) => mark.subject === 'maths' && mark.points === 11))
+  assert.ok(!uwcResult.counted.some((mark) => mark.subject === 'ap-mathematics'))
+  assert.ok(!uwcResult.counted.some((mark) => mark.subject === 'maths-lit'), 'The lower-scoring Maths Literacy option should not displace the fixed Maths slot or best three other subjects')
+
+  // UP and UNISA: six recognised 20-credit school subjects; exclude LO and AP.
+  for (const uni of [
+    { id: 'up', short: 'UP', method: 'standard7', max: 42 },
+    { id: 'unisa', short: 'UNISA', method: 'unisa', max: 42 },
+  ]) {
+    const profile = {
+      grade: '12',
+      languageOfLearning: '',
+      subjects: [
+        { subject: 'english-hl', mark: 80 },
+        { subject: 'maths', mark: 75 },
+        { subject: 'physical-sciences', mark: 70 },
+        { subject: 'life-sciences', mark: 65 },
+        { subject: 'accounting', mark: 60 },
+        { subject: 'geography', mark: 55 },
+        { subject: 'business-studies', mark: 50 },
+        { subject: 'life-orientation', mark: 100 },
+        { subject: 'ap-mathematics', mark: 100 },
+      ],
+    }
+    const result = computeAps(uni, profile)
+    assert.equal(result.complete, true, `${uni.short} must complete with six eligible school subjects`)
+    assert.equal(result.counted.length, 6, `${uni.short} must count exactly six subjects`)
+    assert.equal(result.total, 33, `${uni.short} must use the NSC 1–7 bands on the six best subjects`)
+    assert.ok(!result.counted.some((mark) => mark.subject === 'life-orientation'))
+    assert.ok(!result.counted.some((mark) => mark.subject.startsWith('ap-')))
+  }
+
   // NWU policy: school language of education + a different official language + Maths/Maths Lit + best three.
   const nwu = { id: 'nwu', short: 'NWU', method: 'nwu', max: 48 }
   const nwuProfile = {
