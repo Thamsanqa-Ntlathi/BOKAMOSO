@@ -244,6 +244,24 @@ try {
     'NWU must flag the Level 4 minimum in the language of education separately from APS completeness',
   )
 
+  const nwuFewerThanFourLevelFour = computeAps(nwu, {
+    ...nwuProfile,
+    subjects: [
+      { subject: 'sepedi-fal', mark: 55 },
+      { subject: 'english-fal', mark: 40 },
+      { subject: 'maths-lit', mark: 55 },
+      { subject: 'physical-sciences', mark: 49 },
+      { subject: 'business-studies', mark: 49 },
+      { subject: 'life-sciences', mark: 49 },
+      { subject: 'geography', mark: 48 },
+    ],
+  })
+  assert.equal(nwuFewerThanFourLevelFour.complete, true, 'NWU can calculate a complete APS even when the separate NSC gate is missed')
+  assert.ok(
+    nwuFewerThanFourLevelFour.eligibilityIssues.some((issue) => issue.includes('four of the six APS subjects')),
+    'NWU must enforce the four-subject Level 4 general admission minimum',
+  )
+
   // UKZN code is present only as a held-pending estimate: the live calculator
   // is marked testing and the 2027 prospectus has a contradictory top band.
   const ukzn = { id: 'ukzn', short: 'UKZN', method: 'ukzn', max: 48 }
