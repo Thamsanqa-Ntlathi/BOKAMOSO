@@ -79,7 +79,7 @@ export function evaluateCourse(
   return { course, aps: result, status, gaps, apsShort }
 }
 
-/** All matches for one university, best first: qualify → close → miss */
+/** All matches for one university, best first: qualify → close → review → miss */
 export function matchesForUniversity(uni: University, profile: LearnerProfile): CourseMatch[] {
   const order: Record<MatchStatus, number> = { qualify: 0, close: 1, review: 2, miss: 3 }
   return coursesFor(uni.id)
@@ -87,7 +87,7 @@ export function matchesForUniversity(uni: University, profile: LearnerProfile): 
     .sort((a, b) => order[a.status] - order[b.status] || b.aps.total - a.aps.total)
 }
 
-/** All qualify/close matches across every university */
+/** All non-definitive and qualifying matches across every university; excludes definite misses. */
 export function allMatches(profile: LearnerProfile, unis: University[]): CourseMatch[] {
   const out: CourseMatch[] = []
   for (const uni of unis) out.push(...matchesForUniversity(uni, profile))
