@@ -391,7 +391,12 @@ export function computeAps(
       // Qualification-required subjects must be included in those four other slots.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
       const english = pool.find((m) => isEnglish(m.subject))
-      const otherLanguage = pool.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
+      const requiredOtherLanguageGroup = requiredSubjectGroups.find((group) =>
+        group.some((subject) => LANGUAGES.includes(subject) && !isEnglish(subject)),
+      )
+      const otherLanguage = requiredOtherLanguageGroup
+        ? pool.find((m) => requiredOtherLanguageGroup.includes(m.subject) && LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
+        : pool.find((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject))
       const otherPool = pool.filter((m) => !LANGUAGES.includes(m.subject))
       const chosen: Mark[] = []
       if (english) chosen.push(english)

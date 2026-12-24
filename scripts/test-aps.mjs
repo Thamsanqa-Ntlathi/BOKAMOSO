@@ -499,6 +499,17 @@ try {
   )
   assert.equal(wsuCourseResult.total, 37, 'WSU course-specific scoring must retain the fixed two-language structure and required subject')
 
+  const wsuSpecificLanguage = computeAps(wsu, {
+    ...wsuProfile,
+    subjects: wsuProfile.subjects.map((mark) =>
+      mark.subject === 'sepedi-fal' ? { ...mark, mark: 55 } : mark,
+    ),
+  }, [['sepedi-fal']])
+  assert.equal(wsuSpecificLanguage.counted.length, 6, 'A required second language must replace the general second-language choice, not add a seventh slot')
+  assert.ok(wsuSpecificLanguage.counted.some((mark) => mark.subject === 'sepedi-fal'))
+  assert.ok(!wsuSpecificLanguage.counted.some((mark) => mark.subject === 'afrikaans-fal'))
+  assert.equal(wsuSpecificLanguage.total, 38, 'The required second language must occupy one of exactly two language slots')
+
   // Matching must distinguish unknown/incomplete data from a definite miss.
   const sampleUni = { id: 'test', short: 'Test', method: 'standard7', max: 42 }
   const sampleProfile = { grade: '12', languageOfLearning: '', subjects: [] }
