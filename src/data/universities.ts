@@ -54,7 +54,7 @@ export const UNIVERSITIES: University[] = [
     province: 'Gauteng',
     method: 'uj',
     methodNote:
-      'UJ’s 2027 prospectus confirms a six-subject NSC/IEB APS using the standard 1–7 achievement scale and excluding Life Orientation. Its current calculator structures the six slots as two recognised languages, Mathematics/Mathematical Literacy, and three other subjects. Programme thresholds and subject combinations are separate.',
+      'UJ’s 2027 prospectus defines APS as the sum of six NSC/IEB school-subject achievement ratings, excluding Life Orientation. The standard NSC 1–7 scale applies (maximum 42). Course-specific subject combinations and minimum marks are checked separately.',
     scaleLabel: 'out of 42',
     max: 42,
     website: 'https://www.uj.ac.za',
@@ -82,7 +82,7 @@ export const UNIVERSITIES: University[] = [
     province: 'North West',
     method: 'nwu',
     methodNote:
-      'NWU’s Council-approved Admissions Policy (13 March 2025) specifies two official languages and Mathematics or Mathematical Literacy as its three compulsory 20-credit subjects, plus the next best three. Life Orientation is a 10-credit subject and is excluded. The eight-level scale has a maximum of 48; programme-specific requirements remain separate.',
+      'NWU’s Council-approved Admissions Policy (13 March 2025) specifies two official language subjects (one the language of education at HL/FAL level) and Mathematics or Mathematical Literacy, plus the next best three 20-credit subjects. Life Orientation is excluded; the eight-level points scale has a maximum of 48. Select the school language of education in the learner profile.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.nwu.ac.za',
