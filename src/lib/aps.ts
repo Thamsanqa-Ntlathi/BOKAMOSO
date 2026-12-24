@@ -257,9 +257,9 @@ export function computeAps(
       if (languageOfLearning && languageOfLearning.mark < 50) {
         res.eligibilityIssues.push('NWU requires at least 50% (Level 4) in the language of education at Home Language or First Additional Language level.')
       }
-      const levelFourCount = chosen.filter((mark) => mark.mark >= 50).length
+      const levelFourCount = pool.filter((mark) => mark.mark >= 50).length
       if (levelFourCount < 4) {
-        res.eligibilityIssues.push(`NWU's general NSC admission table requires at least four of the six APS subjects at Level 4 (50%) or higher. The current six-subject set has ${levelFourCount}.`)
+        res.eligibilityIssues.push(`NWU's general bachelor's admission requirement is at least four NSC 20-credit subjects at 50% or higher. The entered eligible subject set has ${levelFourCount}.`)
       }
       if (languageOfLearning && !additionalLanguage && ['A', 'B'].includes(lotlGroupName)) {
         res.notes.push('NWU policy allows only one language from each of its grouped official-language sets. Add a different official language from another group as the second language.')
