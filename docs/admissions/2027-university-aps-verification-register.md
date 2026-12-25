@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-Current development-branch snapshot (19 December 2026): the university catalogue contains **511 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
+Current development-branch snapshot (25 December 2026): the university catalogue contains **518 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
 
 ## Completed in this change: University of South Africa (UNISA)
 
@@ -253,6 +253,12 @@ Sources (official UFH material rechecked 19 December 2026):
 - Official development-site copy of the admissions page and seven-field APS calculator: https://dev.ufh.ac.za/admission/
 - Official 2027 Undergraduate Study Guide: https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 - Official 2026 General Prospectus, APS conversion and LO cap (historical reference only): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+
+#### Alternative access-route evidence — 25 December 2026
+
+The CAO Handbook Entry 2027 (section 4.4, printed pages 204–206) lists seven MUT access courses, codes MN-M-ANA, MN-M-BUB, MN-M-CEB, MN-M-CVB, MN-M-EEB, MN-M-MEB and MN-M-SVB. These are now separate source-year 2027 programme records, bringing MUT to 26 dated CAO routes plus three undated current-page leads (29 total). The access-course records have no numeric points total and are explicitly not calculated; the NSC subject thresholds are shown separately from Senior Certificate, N3/N4, NC(V) and international school-certificate alternatives. The CAO table's 31 May 2026 second-term dates are not stored as 2027 deadlines. The current MUT Access Programmes page provides no course-level list or current intake confirmation. The institution-wide APS method remains pending.
+
+Official sources: https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf (CAO Handbook Entry 2027, sections 1.1 and 4.4); https://www.mut.ac.za/access-programmes/ (current MUT page, checked 25 December 2026).
 
 ### Sefako Makgatho Health Sciences University (SMU)
 **Status: pending — current live school pages confirm several distinct scoring constructions, not one common 2027 institutional APS method. Pharmacy's current 8-point partial table conflicts with the historical 2025/2026 1–7 table; its qualification code also conflicts. Rechecked 20 December 2026.**

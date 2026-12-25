@@ -221,18 +221,22 @@ function MatchCard({ match }: { match: CourseMatch }) {
               {match.course.campuses?.length && <span>Listed campus: {match.course.campuses.join(', ')}</span>}
             </div>
           )}
-          <p className="label-caps mt-4">Careers this can lead to</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {match.course.careers.map((c) => (
-              <span
-                key={c}
-                className="rounded-full px-3 py-1.5 text-xs font-medium"
-                style={{ background: 'rgba(71,160,160,0.12)', color: 'var(--ok-teal-deep)' }}
-              >
-                {c}
-              </span>
-            ))}
-          </div>
+          {match.course.careers.length > 0 && (
+            <>
+              <p className="label-caps mt-4">Careers this can lead to</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {match.course.careers.map((c) => (
+                  <span
+                    key={c}
+                    className="rounded-full px-3 py-1.5 text-xs font-medium"
+                    style={{ background: 'rgba(71,160,160,0.12)', color: 'var(--ok-teal-deep)' }}
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
     </div>

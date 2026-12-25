@@ -2429,6 +2429,7 @@ try {
   const mutCourses = COURSES.filter((course) => course.uni === 'mut')
   const mut2027Courses = mutCourses.filter((course) => course.sourceYear === 2027)
   const mutCurrentPageLeads = mutCourses.filter((course) => course.sourceYear === undefined)
+  const mutAccessRoutes = mut2027Courses.filter((course) => course.id.startsWith('mut-access-'))
   assert.equal(mut.method, 'pending',
     'MUT must remain pending while its general points table omits the lower bands and the university-wide LO rule')
   assert.equal(mut.max, 0,
@@ -2461,12 +2462,57 @@ try {
     mut.methodNote.includes('historical, not a verified 2027 policy'),
     'MUT learner guidance must distinguish the undated best-five page, 2026 prospectus, current ICT figures and historical-only six-subject rule without calculating a score',
   )
-  assert.equal(mut2027Courses.length, 19,
-    'MUT should expose 19 programme-specific 2027 CAO Handbook routes without enabling the institutional calculator')
+  assert.equal(mut2027Courses.length, 26,
+    'MUT should expose 26 dated 2027 CAO Handbook routes without enabling the institutional calculator')
   assert.equal(mutCurrentPageLeads.length, 3,
     'MUT should separately expose three current departmental webpage leads whose intake year is not stated')
-  assert.equal(mutCourses.length, 22,
-    'MUT should keep 19 dated 2027 CAO routes and three undated current-page leads as separate records')
+  assert.equal(mutCourses.length, 29,
+    'MUT should keep 26 dated 2027 CAO routes and three undated current-page leads as separate records')
+  assert.deepEqual(
+    mutAccessRoutes.map((course) => course.programmeCode).sort(),
+    ['MN-M-ANA', 'MN-M-BUB', 'MN-M-CEB', 'MN-M-CVB', 'MN-M-EEB', 'MN-M-MEB', 'MN-M-SVB'],
+    'MUT alternative access routes must preserve all seven CAO 2027 programme codes',
+  )
+  assert.ok(mutAccessRoutes.every((course) =>
+    course.minAps === 0 &&
+    course.scoreType === 'not-calculated' &&
+    course.pathway === true &&
+    course.campuses?.includes('Main Campus (Umlazi)') &&
+    course.programmeSourceLabel === 'CAO Handbook Entry 2027 — alternative access route' &&
+    course.admissionReview &&
+    !course.applicationDeadline,
+  ), 'MUT access routes must remain unscored, source-labelled, campus-scoped and free of stale 2026 deadlines')
+  assert.deepEqual(
+    Object.fromEntries(mutAccessRoutes.map((course) => [course.programmeCode, course.note?.match(/published duration ([^.]+)\./)?.[1] ?? 'not stated'])),
+    {
+      'MN-M-ANA': '6 months',
+      'MN-M-BUB': '1 year',
+      'MN-M-CEB': '6 months',
+      'MN-M-CVB': '6 months',
+      'MN-M-EEB': '6 months',
+      'MN-M-MEB': 'not stated',
+      'MN-M-SVB': '6 months',
+    },
+    'MUT access-course durations must match the CAO 2027 table without filling the blank Mechanical duration',
+  )
+  const mutElectricalAccess = mutAccessRoutes.find((course) => course.programmeCode === 'MN-M-EEB')
+  assert.ok(
+    mutElectricalAccess?.requirements.some((requirement) => requirement.anyOf.includes('english-hl') && requirement.min === 50) &&
+    mutElectricalAccess.requirements.some((requirement) => requirement.anyOf.includes('english-fal') && requirement.min === 40),
+    'MUT Electrical access route must preserve its separate Home Language Level 4 and FAL Level 3 requirements',
+  )
+  const mutSurveyingAccess = mutAccessRoutes.find((course) => course.programmeCode === 'MN-M-SVB')
+  assert.ok(
+    mutSurveyingAccess?.thresholdDescription?.includes('Maths/Technical Science') &&
+    mutSurveyingAccess.note?.includes('preserved verbatim'),
+    'MUT Surveying access route must retain the source ambiguity instead of normalizing the subject label',
+  )
+  const mutBuildingAccess = mutAccessRoutes.find((course) => course.programmeCode === 'MN-M-BUB')
+  assert.ok(
+    mutBuildingAccess?.note?.includes('Construction Materials') &&
+    mutBuildingAccess.note.includes('Construction Technology Level 6'),
+    'MUT Building access route must retain the distinct NC(V) alternative entry requirement',
+  )
   assert.ok(mut2027Courses.every((course) =>
     course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
     Boolean(course.programmeCode) &&

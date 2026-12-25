@@ -1,6 +1,6 @@
 # Mangosuthu University of Technology (MUT) — 2027 APS verification audit
 
-**Review date:** 23 December 2026  
+**Review date:** 25 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
@@ -21,7 +21,29 @@ Bokamoso now stores the three dated milestones as structured event records (11 J
 
 Bokamoso now displays these dates as a separate **2027 institutional calendar** planning notice with an explicit availability caveat and a direct link to the calendar. The notice does not calculate APS, set an application deadline, or change MUT's pending status.
 
-## Live official-source recheck — 20 December 2026
+## 2027 CAO alternative access-route expansion — 25 December 2026
+
+The official [CAO Handbook Entry 2027](https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf) states that it is valid for entry in June 2026, January 2027 and June 2027. Section 1.1 identifies CAO as the only organisation authorised to recruit and process applications for MUT, DUT, UKZN and UNIZULU. Section 4.4 (printed pages 204–206) lists seven distinct MUT alternative access-course codes, A–G. These are programme-specific access references, not an institution-wide APS method.
+
+| Access course | CAO code | Printed duration | NSC Diploma route in the 2027 handbook |
+|---|---|---|---|
+| Access Course Analytical Chemistry | MN-M-ANA | 6 months | English, Mathematics or Technical Mathematics, and Physical Sciences or Technical Sciences at Level 3. |
+| Access Course Building | MN-M-BUB | 1 year | English Level 3; Mathematics or Technical Mathematics Level 3; Physical Sciences or Technical Sciences Level 3. |
+| Access Course Chemical Engineering | MN-M-CEB | 6 months | English HL/FAL Level 3; Mathematics or Technical Mathematics Level 3; Physical Sciences or Technical Sciences Level 3. |
+| Access Course Civil Engineering | MN-M-CVB | 6 months | English HL/FAL Level 3; Mathematics or Technical Mathematics Level 3; Physical Sciences or Technical Sciences Level 3. |
+| Access Course Electrical Engineering | MN-M-EEB | 6 months | English Home Language Level 4 and First Additional Language Level 3; Mathematics or Technical Mathematics Level 3; Physical Sciences or Technical Sciences Level 3. |
+| Access Course Mechanical Engineering | MN-M-MEB | Not stated | English Home Language Level 4 and First Additional Language Level 3; Mathematics or Technical Mathematics Level 3; Physical Sciences or Technical Sciences Level 3. |
+| Access Course Surveying | MN-M-SVB | 6 months | English HL/FAL Level 3 and the source's wording “Maths/Technical Science and Phys Sci/Technical Science 3”. The second subject phrase is ambiguous and has not been normalized. |
+
+The handbook also lists separate Senior Certificate, N3/N4, NC(V) and, for some routes, GCE/GCSE/IGCSE/Cambridge entry alternatives. These are retained as descriptive notes and are not translated into NSC percentages. The Building NC(V) route separately requires English, Mathematics and Physical Science at Level 4 plus Construction Materials and Construction Technology at Level 6. The Surveying table's “Maths/Technical Science” wording is preserved verbatim because the source does not clearly identify the intended mathematics subject.
+
+The CAO table includes duplicate second-term rows dated **31 May 2026** for several access courses. Those past dates are not treated as 2027 application deadlines. No deadline or live-intake status is stored. The CAO handbook explains that some access routes may lead to consideration for a mainstream programme after successful completion; it does not promise automatic progression or a place.
+
+The current official [MUT Access Programmes page](https://www.mut.ac.za/access-programmes/) was opened on 25 December 2026. It contains the page heading and contact details but no course-level requirements, programme list, intake year or availability notice. It therefore does not independently confirm that any CAO-listed route is currently accepting applicants.
+
+Bokamoso adds the seven CAO-coded access courses as separate programme records, with their printed campus key (Main Campus, Umlazi), duration where stated, and NSC subject thresholds. All seven are marked `scoreType: 'not-calculated'`, have no numeric APS floor, and remain review-only because MUT's institution-wide score conversion and Life Orientation treatment are still unresolved. No SAQA IDs are added because the CAO table does not publish them.
+
+## Live official-source recheck — 25 December 2026
 
 ## 2027 rules, calendar and prospectus link-target reconciliation — 20 December 2026
 
@@ -182,7 +204,7 @@ Programme-specific requirements can be represented independently where the relev
 
 ## Official sources checked
 
-The live pages below were rechecked on 19 December 2026. Where a page does not state an intake year, it is current website evidence rather than a confirmed 2027 prospectus or policy. The prospectus is explicitly the 2026 edition; the CAO Handbook is the 2027 edition.
+The live pages below were rechecked on 25 December 2026. Where a page does not state an intake year, it is current website evidence rather than a confirmed 2027 prospectus or policy. The prospectus is explicitly the 2026 edition; the CAO Handbook is the 2027 edition.
 
 1. General admission requirements and points matrix (current page; intake year not stated): https://www.mut.ac.za/admission-requirements/
 2. Apply page and faculty-specific minimum subject requirements (current page; intake year not stated): https://www.mut.ac.za/prospective-students/apply/
@@ -192,6 +214,8 @@ The live pages below were rechecked on 19 December 2026. Where a page does not s
 6. Accounting and Law department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/
 7. Marketing department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-marketing/
 8. Office Technology department admission requirements (current page; intake year not stated): https://www.mut.ac.za/faculty-of-management-sciences/department-of-office-technology/
+9. CAO Handbook Entry 2027, sections 1.1 and 4.4 (MUT alternative access courses A–G, pages 204–206): https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
+10. MUT Access Programmes page (current page; course details and intake availability not displayed): https://www.mut.ac.za/access-programmes/
 
 ## Remaining evidence request
 
