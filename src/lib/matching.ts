@@ -275,7 +275,9 @@ export function evaluateCourse(
     ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
     : uni.method === 'cput'
       ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1')
-      : aps ?? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
+      : aps?.uni.id === uni.id
+        ? aps
+        : computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
 
   // A pending institution can still have source-backed programme records.
   // Surface them as unscored research leads, never as qualifies/misses based
