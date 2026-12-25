@@ -435,6 +435,12 @@ try {
     ['invalid-mark', invalidMarkPendingProfile],
     ['unknown-subject', unknownSubjectPendingProfile],
   ]
+  // Guard against a stale APS result being accidentally shared with another
+  // university. The matching layer must recompute (and suppress) it for pending
+  // institutions instead of trusting the optional precomputed-score argument.
+  const reusableVerifiedScore = computeAps(UNIVERSITY_MAP.uct, highMarksPendingProfile)
+  assert.ok(reusableVerifiedScore.total > 0 && reusableVerifiedScore.max > 0,
+    'The contamination fixture must be a real non-zero verified-institution score')
   for (const university of pendingUniversities) {
     for (const [scenario, learnerProfile] of pendingProfileScenarios) {
       const pendingScore = computeAps(university, learnerProfile)
@@ -453,6 +459,21 @@ try {
     }
 
     const pendingCourses = COURSES.filter((course) => course.uni === university.id)
+    assert.ok(pendingCourses.length > 0,
+      `${university.short} must have programme leads to exercise the pending-method safety state`)
+    const contaminatedMatch = evaluateCourse(
+      pendingCourses[0], university, highMarksPendingProfile, reusableVerifiedScore,
+    )
+    assert.equal(contaminatedMatch.status, 'review',
+      `${university.short} must remain review-only when a verified university score is supplied accidentally`)
+    assert.equal(contaminatedMatch.aps.uni.id, university.id,
+      `${university.short} must return its own pending APS result, not another institution's result`)
+    assert.equal(contaminatedMatch.aps.total, 0,
+      `${university.short} must discard a non-zero precomputed score from another institution`)
+    assert.equal(contaminatedMatch.aps.max, 0,
+      `${university.short} must not expose a precomputed score maximum from another institution`)
+    assert.equal(contaminatedMatch.aps.counted.length, 0,
+      `${university.short} must not expose counted subjects from another institution's APS calculation`)
     for (const [scenario, learnerProfile] of pendingProfileScenarios) {
       assert.ok(pendingCourses.every((course) => {
         const match = evaluateCourse(course, university, learnerProfile)
