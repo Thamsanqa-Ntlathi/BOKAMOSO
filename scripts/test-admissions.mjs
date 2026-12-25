@@ -2508,10 +2508,38 @@ try {
     'MUT Surveying access route must retain the source ambiguity instead of normalizing the subject label',
   )
   const mutBuildingAccess = mutAccessRoutes.find((course) => course.programmeCode === 'MN-M-BUB')
+  const mutBuildingNcv = mutBuildingAccess?.admissionAlternatives?.find((route) => route.label === 'NC(V) Level 4')
   assert.ok(
-    mutBuildingAccess?.note?.includes('Construction Materials') &&
-    mutBuildingAccess.note.includes('Construction Technology Level 6'),
-    'MUT Building access route must retain the distinct NC(V) alternative entry requirement',
+    mutBuildingNcv?.description.includes('Construction Materials and Construction Technology at Level 6') &&
+    mutBuildingNcv.sourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf',
+    'MUT Building access route must retain its distinct NC(V) Level 4 alternative and direct CAO source',
+  )
+  const expectedMutAlternativeLabels = {
+    'MN-M-ANA': ['Senior Certificate', 'N3'],
+    'MN-M-BUB': ['Senior Certificate', 'N3', 'NC(V) Level 4', 'Home Language achievement-rating route (code 4)'],
+    'MN-M-CEB': ['Senior Certificate', 'N3/N4', 'NC(V) Level 4', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-CVB': ['Senior Certificate', 'N3', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-EEB': ['Senior Certificate', 'N3', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-MEB': ['Senior Certificate', 'N3', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-SVB': ['Senior Certificate', 'N3', 'NC(V) Level 4'],
+  }
+  for (const [programmeCode, expectedLabels] of Object.entries(expectedMutAlternativeLabels)) {
+    const course = mutAccessRoutes.find((route) => route.programmeCode === programmeCode)
+    assert.deepEqual(
+      course?.admissionAlternatives?.map((route) => route.label),
+      expectedLabels,
+      `MUT ${programmeCode} must keep its separately published qualification-system routes distinct`,
+    )
+    assert.ok(
+      course?.admissionAlternatives?.every((route) =>
+        route.sourceUrl === 'https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf'),
+      `MUT ${programmeCode} alternatives must link to the official CAO 2027 Handbook`,
+    )
+  }
+  assert.ok(
+    ['mut-access-building', 'mut-access-chemical-engineering', 'mut-access-civil-engineering', 'mut-access-electrical-engineering', 'mut-access-mechanical-engineering', 'mut-access-surveying']
+      .every((id) => COURSES.find((course) => course.id === id)?.note?.includes('may not be repeated')),
+    'MUT access-course non-repeat restrictions must remain visible where the CAO handbook publishes them',
   )
   assert.ok(mut2027Courses.every((course) =>
     course.programmeSourceUrl?.startsWith('https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027') &&
