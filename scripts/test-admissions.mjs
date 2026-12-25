@@ -441,6 +441,15 @@ try {
   const reusableVerifiedScore = computeAps(UNIVERSITY_MAP.uct, highMarksPendingProfile)
   assert.ok(reusableVerifiedScore.total > 0 && reusableVerifiedScore.max > 0,
     'The contamination fixture must be a real non-zero verified-institution score')
+  const witsCourseForIsolation = COURSES.find((course) => course.uni === 'wits')
+  assert.ok(witsCourseForIsolation, 'The Wits registry must contain a course for APS-isolation testing')
+  const crossUniversityScoreMatch = evaluateCourse(
+    witsCourseForIsolation, UNIVERSITY_MAP.wits, highMarksPendingProfile, reusableVerifiedScore,
+  )
+  assert.equal(crossUniversityScoreMatch.aps.uni.id, 'wits',
+    'A Wits course must not reuse a precomputed UCT score')
+  assert.equal(crossUniversityScoreMatch.aps.max, UNIVERSITY_MAP.wits.max,
+    'A Wits course must use Wits scoring metadata when a UCT score is supplied accidentally')
   for (const university of pendingUniversities) {
     for (const [scenario, learnerProfile] of pendingProfileScenarios) {
       const pendingScore = computeAps(university, learnerProfile)
