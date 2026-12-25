@@ -2184,7 +2184,8 @@ try {
     'UFH must stay unscored until its seven 2027 calculator fields and faculty-specific LO treatment are fully defined')
   assert.equal(ufh.max, 0,
     'UFH must not advertise an APS maximum while its 2027 seven-field scoring method is incomplete')
-  assert.ok(ufh.methodNote.includes('seven-point scale') &&
+  assert.ok(ufh.methodNote.includes('development-site copy explicitly says its result is worked out on the NSC seven-point scale') &&
+    ufh.methodNote.includes('production-page calculator does not publish a points-conversion table') &&
     ufh.methodNote.includes('First Language 1') &&
     ufh.methodNote.includes('Second Language 1') &&
     ufh.methodNote.includes('three further subject dropdowns') &&
