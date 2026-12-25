@@ -7100,7 +7100,7 @@ COURSES.push(
       mutMathsScience(40),
     ],
     careers: [],
-    note: 'CAO alternative access route B; published duration 1 year. The handbook separately lists Senior Certificate, N3, NC(V) Level 4 (including Construction Materials and Construction Technology at Level 6), and a Home Language achievement-rating alternative. These qualification systems remain separate from NSC percentage matching.',
+    note: 'CAO alternative access route B; published duration 1 year. The handbook separately lists Senior Certificate, N3, NC(V) Level 4 (including Construction Materials Level 6 and Construction Technology Level 6), and a Home Language achievement-rating alternative. These qualification systems remain separate from NSC percentage matching.',
   },
   {
     id: 'mut-access-chemical-engineering',
