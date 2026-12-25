@@ -7110,7 +7110,7 @@ COURSES.push(
       { label: "Home Language achievement-rating route (code 4)", description: "The handbook states “Satisfactory achievement rating code in their Home Language (4)” but does not clarify the qualification context; this wording is retained without assigning it to another qualification system.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
-    note: 'CAO alternative access route B; published duration 1 year. The handbook separately lists Senior Certificate, N3, NC(V) Level 4 (including Construction Materials Level 6 and Construction Technology Level 6), and a Home Language achievement-rating alternative. These qualification systems remain separate from NSC percentage matching.',
+    note: "CAO alternative access route B; published duration 1 year. The handbook says the course may not be repeated. Its Senior Certificate, N3, NC(V) Level 4 and Home Language achievement-rating alternatives are shown separately below; the source does not clarify the qualification context of the Home Language rating-code line.",
   },
   {
     id: 'mut-access-chemical-engineering',
@@ -7140,7 +7140,7 @@ COURSES.push(
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
-    note: 'CAO alternative access route C; published duration 6 months. The handbook also lists Senior Certificate; N3/N4 with a 50% Maths and Engineering Science route; NC(V) Level 4 with separate English, Maths and Physical Science thresholds; and GCE/GCSE/IGCSE/Cambridge O-Level entry requiring a SAQA certificate. These routes are not merged into the NSC mark model.',
+    note: "CAO alternative access route C; published duration 6 months. The handbook says the course may not be repeated. Senior Certificate, N3/N4, NC(V) Level 4 and international school-certificate alternatives are shown separately below.",
   },
   {
     id: 'mut-access-civil-engineering',
@@ -7169,7 +7169,7 @@ COURSES.push(
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
-    note: 'CAO alternative access route D; published duration 6 months. The handbook separately lists Senior Certificate, N3 and GCE/GCSE/IGCSE/Cambridge O-Level entry routes. The second-term row is dated 31 May 2026; that past date is not stored as a 2027 application deadline.',
+    note: "CAO alternative access route D; published duration 6 months. The handbook says the course may not be repeated. Senior Certificate, N3 and international school-certificate alternatives are shown separately below; no 2027 deadline is inferred from the second-term row dated 31 May 2026.",
   },
   {
     id: 'mut-access-electrical-engineering',
@@ -7199,7 +7199,7 @@ COURSES.push(
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
-    note: 'CAO alternative access route E; published duration 6 months. The handbook also lists Senior Certificate, N3 and GCE/GCSE/IGCSE/Cambridge O-Level routes. Its second-term row is dated 31 May 2026 and is not treated as a 2027 deadline.',
+    note: "CAO alternative access route E; published duration 6 months. The handbook says the course may not be repeated. Senior Certificate, N3 and international school-certificate alternatives are shown separately below; the 31 May 2026 second-term date is not treated as a 2027 deadline.",
   },
   {
     id: 'mut-access-mechanical-engineering',
@@ -7229,7 +7229,7 @@ COURSES.push(
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
-    note: 'CAO alternative access route F. The handbook does not print a course duration for this row. It also lists Senior Certificate, N3 and GCE/GCSE/IGCSE/Cambridge O-Level routes; the second-term row is dated 31 May 2026 and is not treated as a 2027 deadline.',
+    note: "CAO alternative access route F; course duration not stated. The handbook says the course may not be repeated. Senior Certificate, N3 and international school-certificate alternatives are shown separately below; the 31 May 2026 second-term date is not treated as a 2027 deadline.",
   },
   {
     id: 'mut-access-surveying',
@@ -7256,7 +7256,7 @@ COURSES.push(
       { label: "NC(V) Level 4", description: "English, Mathematics and Physical Science at Level 4; Construction Materials and Construction Technology at Level 6.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
-    note: 'CAO alternative access route G; published duration 6 months. The NSC wording “Maths/Technical Science” is preserved verbatim because the table does not clearly identify the intended mathematics subject. The handbook also lists Senior Certificate, N3 and NC(V) Level 4 alternatives. Its second-term row is dated 31 May 2026 and is not treated as a 2027 deadline.',
+    note: "CAO alternative access route G; published duration 6 months. The handbook says the course may not be repeated. The NSC wording “Maths/Technical Science” is preserved verbatim because the intended mathematics subject is unclear; Senior Certificate, N3 and NC(V) Level 4 alternatives are shown separately below.",
   },
 )
 
