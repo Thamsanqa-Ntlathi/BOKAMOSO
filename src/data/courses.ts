@@ -7077,7 +7077,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English, Mathematics and Physical Science at E (Standard Grade), as printed in the CAO handbook.", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3", description: "N3 with Mathematics and Physical Science, plus Grade 12 English and another language.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3 qualification", description: "N3 with Mathematics and Physical Science, plus Grade 12 English and another language.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
     note: 'CAO alternative access route A; published duration 6 months. The same table lists Senior Certificate and N3 entry routes; these are not converted into NSC percentages. This is a separate access-course reference, not an APS calculation or a guarantee of progression to a mainstream qualification.',
@@ -7105,7 +7105,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English, Mathematics and Physical Science at F (Higher Grade) / E (Standard Grade).", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3", description: "N3 with Mathematics and Physical Science or Engineering Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3 qualification", description: "N3 with Mathematics and Physical Science or Engineering Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
       { label: "NC(V) Level 4", description: "English, Mathematics and Physical Science at Level 4; Construction Materials and Construction Technology at Level 6.", sourceUrl: MUT_CAO_SOURCE },
       { label: "Home Language achievement-rating route (code 4)", description: "The handbook states “Satisfactory achievement rating code in their Home Language (4)” but does not clarify the qualification context; this wording is retained without assigning it to another qualification system.", sourceUrl: MUT_CAO_SOURCE },
     ],
@@ -7135,7 +7135,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English, Mathematics and Physical Science at F (Higher Grade) / E (Standard Grade).", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3/N4", description: "N3 or N4 with at least 50% in Mathematics and Engineering Science, plus Grade 12 English at E (Standard Grade) or Level 3.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3/N4 qualification", description: "N3 or N4 with at least 50% in Mathematics and Engineering Science, plus Grade 12 English at E (Standard Grade) or Level 3.", sourceUrl: MUT_CAO_SOURCE },
       { label: "NC(V) Level 4", description: "English and Mathematics at 40%, and Physical Science at 50%.", sourceUrl: MUT_CAO_SOURCE },
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
@@ -7165,7 +7165,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English at E (Higher Grade or Standard Grade) and Physical Science or Mathematics at F (Higher Grade) / E (Standard Grade).", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3", description: "N3 with Mathematics and Physical Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3 qualification", description: "N3 with Mathematics and Physical Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
@@ -7195,7 +7195,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English at E (Higher Grade) / D (Standard Grade), and Mathematics and Physical Science at F (Higher Grade) / E (Standard Grade).", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3", description: "N3 with Mathematics and Physical Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3 qualification", description: "N3 with Mathematics and Physical Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
@@ -7225,7 +7225,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English at E (Higher Grade) / D (Standard Grade), and Mathematics and Physical Science at D (Higher Grade) / C (Standard Grade).", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3", description: "N3 with Mathematics and Physical Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3 qualification", description: "N3 with Mathematics and Physical Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
       { label: "GCE/GCSE/IGCSE/Cambridge School Certificate", description: "Five O-Level subjects including Mathematics, Science and English at A/B/C; three of the five must be passed in the same examination sitting. SAQA certificate required.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
@@ -7252,7 +7252,7 @@ COURSES.push(
     ],
     admissionAlternatives: [
       { label: "Senior Certificate", description: "Senior Certificate with English, Mathematics and Physical Science at F (Higher Grade) / E (Standard Grade).", sourceUrl: MUT_CAO_SOURCE },
-      { label: "N3", description: "N3 with Mathematics and Physical Science or Engineering Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
+      { label: "N3 qualification", description: "N3 with Mathematics and Physical Science or Engineering Science, plus Grade 12 English at Standard Grade.", sourceUrl: MUT_CAO_SOURCE },
       { label: "NC(V) Level 4", description: "English, Mathematics and Physical Science at Level 4; Construction Materials and Construction Technology at Level 6.", sourceUrl: MUT_CAO_SOURCE },
     ],
     careers: [],
