@@ -2515,13 +2515,13 @@ try {
     'MUT Building access route must retain its distinct NC(V) Level 4 alternative and direct CAO source',
   )
   const expectedMutAlternativeLabels = {
-    'MN-M-ANA': ['Senior Certificate', 'N3'],
-    'MN-M-BUB': ['Senior Certificate', 'N3', 'NC(V) Level 4', 'Home Language achievement-rating route (code 4)'],
-    'MN-M-CEB': ['Senior Certificate', 'N3/N4', 'NC(V) Level 4', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
-    'MN-M-CVB': ['Senior Certificate', 'N3', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
-    'MN-M-EEB': ['Senior Certificate', 'N3', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
-    'MN-M-MEB': ['Senior Certificate', 'N3', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
-    'MN-M-SVB': ['Senior Certificate', 'N3', 'NC(V) Level 4'],
+    'MN-M-ANA': ['Senior Certificate', 'N3 qualification'],
+    'MN-M-BUB': ['Senior Certificate', 'N3 qualification', 'NC(V) Level 4', 'Home Language achievement-rating route (code 4)'],
+    'MN-M-CEB': ['Senior Certificate', 'N3/N4 qualification', 'NC(V) Level 4', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-CVB': ['Senior Certificate', 'N3 qualification', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-EEB': ['Senior Certificate', 'N3 qualification', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-MEB': ['Senior Certificate', 'N3 qualification', 'GCE/GCSE/IGCSE/Cambridge School Certificate'],
+    'MN-M-SVB': ['Senior Certificate', 'N3 qualification', 'NC(V) Level 4'],
   }
   for (const [programmeCode, expectedLabels] of Object.entries(expectedMutAlternativeLabels)) {
     const course = mutAccessRoutes.find((route) => route.programmeCode === programmeCode)
