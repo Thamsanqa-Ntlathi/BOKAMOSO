@@ -157,6 +157,14 @@ const courseRows = courseObjects.map((object) => ({
 }))
 assert(courseRows.length > 0, 'No university course records were discovered.')
 assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
+// The public university directory and the programme registry are separate sources.
+// Guard against a future data edit silently dropping every course record for an
+// institution while leaving the 26-university picker intact.
+const universitiesWithCourses = new Set(courseRows.map((row) => row.uni).filter(Boolean))
+for (const universityId of universityIds) {
+  assert(universitiesWithCourses.has(universityId),
+    `University ${universityId} has no programme records in the course registry.`)
+}
 for (const row of courseRows) {
   assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university (ID: ${row.id ?? 'missing'}, university: ${row.uni ?? 'missing'}).`)
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
