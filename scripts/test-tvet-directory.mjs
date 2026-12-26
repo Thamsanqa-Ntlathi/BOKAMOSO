@@ -115,6 +115,20 @@ try {
   assert.ok(orbitEngineeringDesign?.programme.includes('Engineering Fabrication') &&
     orbitEngineeringDesign.entryRequirements?.includes('pure Mathematics (not Mathematical Literacy)'),
     'Engineering and Related Design must preserve the source-listed specialisation and the Engineering Mathematics rule')
+  const orbitNcvOtherRoutes = orbit.filter((offering) =>
+    offering.system === 'NC(V)' && ![
+      'orbit-ncv-engineering-related-design',
+      'orbit-ncv-electrical-infrastructure-construction',
+      'orbit-ncv-civil-engineering-building-construction',
+    ].includes(offering.id),
+  )
+  assert.ok(orbitNcvOtherRoutes.every((offering) =>
+    offering.entryRequirements?.includes('Grade 9, 10 or 11') &&
+    offering.entryRequirements?.includes('placement-assessment criteria'),
+  ), 'Non-engineering NC(V) routes must preserve the published Grade 9/10/11 or NQF Level 1 admission wording and placement assessment')
+  const orbitBusinessRoute = orbit.find((offering) => offering.id === 'orbit-ncv-finance-economics-accounting')
+  assert.ok(orbitBusinessRoute?.entryRequirements?.includes('Mathematics or Mathematical Literacy'),
+    'Bokamoso must not apply the engineering-only pure Mathematics rule to business NC(V) programmes')
   const orbitCarpenter = orbit.find((offering) => offering.id === 'orbit-occupational-carpenter-joiner')
   const orbitBoilermaker = orbit.find((offering) => offering.id === 'orbit-occupational-boilermaker')
   assert.equal(orbitCarpenter?.saqaId, '93626')
