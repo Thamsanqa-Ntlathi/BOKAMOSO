@@ -751,12 +751,12 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
   // These are dated catalogue references, not confirmation of an open 2027 intake.
   collegeOffering(
     "orbit-ncv-engineering-related-design", "Orbit TVET College",
-    "Engineering and Related Design (Fitting and Turning / Fabrication / Automotive Repair and Maintenance)",
+    "Engineering and Related Design (Fitting and Turning / Engineering Fabrication / Automotive Repair and Maintenance)",
     "NC(V)", "NQF Levels 2–4 · 1 year per level",
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Mankwe and Rustenburg Campuses", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: Grade 9 year-end report with Mathematics (not Mathematical Literacy), NQF Level 1 and the required placement assessment; progression requires the previous NC(V) level in the same programme.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. The 2026 Information Sheet specifically requires pure Mathematics (not Mathematical Literacy) for Engineering NC(V) programmes.",
   ),
   collegeOffering(
     "orbit-ncv-electrical-infrastructure-construction", "Orbit TVET College",
@@ -764,7 +764,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Brits, Mankwe and Rustenburg Campuses", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: Grade 9 year-end report with Mathematics (not Mathematical Literacy), NQF Level 1 and the required placement assessment; progression requires the previous NC(V) level in the same programme.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. The 2026 Information Sheet specifically requires pure Mathematics (not Mathematical Literacy) for Engineering NC(V) programmes.",
   ),
   collegeOffering(
     "orbit-ncv-civil-engineering-building-construction", "Orbit TVET College",
@@ -772,7 +772,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Brits Campus", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: Grade 9 year-end report with Mathematics (not Mathematical Literacy), NQF Level 1 and the required placement assessment; progression requires the previous NC(V) level in the same programme.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. The 2026 Information Sheet specifically requires pure Mathematics (not Mathematical Literacy) for Engineering NC(V) programmes.",
   ),
   collegeOffering(
     "orbit-ncv-ict-computer-science", "Orbit TVET College",
