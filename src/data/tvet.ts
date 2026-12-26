@@ -1040,6 +1040,9 @@ export function searchCollegeOfferings(
         offering.levelLabel,
         offering.campus ?? '',
         offering.statusNote ?? '',
+        offering.saqaId ?? '',
+        offering.durationLabel ?? '',
+        offering.entryRequirements ?? '',
       ].join(' ').toLowerCase()
       return matchesProvince && searchable.includes(search)
     })
