@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
-import { computeAps, getProfileInputIssue } from '@/lib/aps'
+import { computeAps, getApsScaleDisplayLabel, getProfileInputIssue } from '@/lib/aps'
 import { getApsCompletionWarning, hasPublishedApsFloor, matchesForUniversity } from '@/lib/matching'
 import { subjectLabel } from '@/data/subjects'
 import { getApplicationDeadlineStatus, getCalendarEventStatus } from '@/lib/deadlines'
@@ -309,7 +309,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-xl font-semibold">{uni.short}</span>
                   <span className="text-xs font-medium" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {profileInputIssue ? 'score paused' : uni.method === 'uwc' ? `out of ${aps.max}` : uni.scaleLabel}
+                    {getApsScaleDisplayLabel(uni, aps.max, profileInputIssue)}
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
