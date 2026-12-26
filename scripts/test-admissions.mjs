@@ -32,7 +32,7 @@ try {
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
 
-  const pendingMethodIds = ['mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
+  const pendingMethodIds = ['mut', 'smu', 'spu', 'ufh', 'ump', 'uzulu', 'vut']
   for (const id of pendingMethodIds) {
     assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP[id], 0, null), 'method pending',
       `${id} must be labelled as pending even with a complete learner profile`)
@@ -399,12 +399,12 @@ try {
 
   // Safety invariant: institutions with unresolved official APS methods must never
   // turn high learner marks into a provisional score or eligibility outcome.
-  const expectedPendingUniversityIds = ['mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
+  const expectedPendingUniversityIds = ['mut', 'smu', 'spu', 'ufh', 'ump', 'uzulu', 'vut']
   const pendingUniversities = Object.values(UNIVERSITY_MAP).filter((university) => university.method === 'pending')
   assert.deepEqual(
     pendingUniversities.map((university) => university.id).sort(),
     expectedPendingUniversityIds,
-    'All six institutions with unresolved official methods must remain explicitly pending',
+    'All seven institutions with unresolved official methods must remain explicitly pending',
   )
   const mutUniversityForSourceGuard = UNIVERSITY_MAP.mut
   assert.equal(mutUniversityForSourceGuard.method, 'pending', 'MUT must stay unscored until its full 2027 method is verified')
@@ -1298,74 +1298,40 @@ try {
     ['english-hl',65], ['sepedi-fal',55], ['maths',45], ['life-orientation',55],
     ['geography',60], ['life-sciences',55], ['accounting',50],
   ])
+  assert.equal(ump.method, 'pending',
+    'UMP must remain pending because the only explicit LO-halving rule found is programme-specific and the general evidence is for 2026')
+  assert.equal(ump.max, 0, 'UMP must not expose a provisional university-wide score maximum')
+  assert.match(ump.methodNote, /Foundation Phase BEd page alone says LO points are divided by two/,
+    'UMP learner guidance must not generalise the BEd-only LO weighting rule')
   const umpAps = computeAps(ump, umpProfile)
-  assert.equal(umpAps.counted.length, 7, 'UMP counts exactly seven prescribed subjects')
-  assert.equal(umpAps.counted.find((item) => item.subject === 'life-orientation')?.points, 2,
-    'UMP halves the normal NSC band points for Life Orientation')
-  assert.equal(umpAps.total, 27,
-    'UMP test profile should total English 5, second language 4, Maths 3, LO 2 and best three electives 13')
-  assert.equal(umpAps.max, 45.5, 'UMP maximum is six full-value subject scores plus half-value LO')
-  assert.ok(umpAps.counted.some((item) => item.subject === 'geography') &&
-    umpAps.counted.some((item) => item.subject === 'life-sciences') &&
-    umpAps.counted.some((item) => item.subject === 'accounting'),
-    'UMP should select the best three electives after the four compulsory subjects')
+  assert.equal(umpAps.total, 0, 'UMP must return no provisional total while its current-intake method is unresolved')
+  assert.equal(umpAps.max, 0, 'UMP must return no provisional maximum while its current-intake method is unresolved')
+  assert.equal(umpAps.counted.length, 0, 'UMP must not count learner subjects under an unverified method')
   const umpBEd = COURSES.find((course) => course.id === 'ump-bed-foundation-phase')
   const umpDiploma = COURSES.find((course) => course.id === 'ump-diploma-ict-applications-development')
   const umpForestry = COURSES.find((course) => course.id === 'ump-bsc-forestry')
   const umpEnvironment = COURSES.find((course) => course.id === 'ump-bsc-environmental-sciences')
   const umpBAdmin = COURSES.find((course) => course.id === 'ump-badmin')
   const umpBICT = COURSES.find((course) => course.id === 'ump-bachelor-information-communication-technology')
-  assert.ok(umpBEd && umpDiploma && umpForestry && umpEnvironment && umpBAdmin && umpBICT,
+  const umpCourses = [umpBEd, umpDiploma, umpForestry, umpEnvironment, umpBAdmin, umpBICT]
+  assert.ok(umpCourses.every(Boolean),
     'UMP BEd, ICT diploma and BICT, Forestry, Environmental Science and BAdmin routes must be recorded')
-  assert.equal(evaluateCourse(umpBEd, ump, umpProfile).status, 'qualify',
-    'UMP BEd with Mathematics, APS 26+, two languages, LO and three Level 4 electives should qualify')
-  const umpMathLitBEdProfile = profile([
-    ['english-hl',70], ['sepedi-fal',60], ['maths-lit',55], ['life-orientation',60],
-    ['geography',55], ['life-sciences',55], ['accounting',55],
-  ])
-  const umpMathLitBEd = evaluateCourse(umpBEd, ump, umpMathLitBEdProfile)
-  assert.equal(umpMathLitBEd.requiredAps, 27, 'UMP BEd Maths Literacy route requires APS 27')
-  assert.equal(umpMathLitBEd.status, 'qualify', 'UMP BEd accepts Maths Literacy at Level 4 with its higher APS threshold')
-  const umpForestryProfile = profile([
-    ['english-hl',60], ['sepedi-fal',50], ['maths',60], ['life-orientation',60],
-    ['physical-sciences',60], ['life-sciences',60], ['geography',55], ['accounting',50],
-  ])
-  assert.equal(evaluateCourse(umpForestry, ump, umpForestryProfile).status, 'qualify',
-    'UMP Forestry should require Maths, Physical Sciences and two listed science/geography subjects')
-  const umpEnvProfile = profile([
-    ['english-hl',60], ['sepedi-fal',50], ['maths-lit',70], ['life-orientation',50],
-    ['geography',60], ['life-sciences',50], ['accounting',55],
-  ])
-  assert.equal(evaluateCourse(umpEnvironment, ump, umpEnvProfile).status, 'qualify',
-    'UMP Environmental Sciences should accept Maths Literacy at Level 6 and require Geography plus Life or Physical Sciences')
-  const umpBAdminProfile = profile([
-    ['english-hl',80], ['sepedi-fal',80], ['maths',35], ['life-orientation',80],
-    ['geography',80], ['life-sciences',80], ['accounting',80],
-  ])
-  assert.equal(evaluateCourse(umpBAdmin, ump, umpBAdminProfile).status, 'qualify',
-    'UMP BAdmin should accept Mathematics Level 2 with English and second language Level 4')
-  const umpBICTProfile = profile([
-    ['english-fal',60], ['sepedi-fal',70], ['maths',70], ['life-orientation',60],
-    ['it',75], ['physical-sciences',65], ['geography',60],
-  ])
-  assert.equal(evaluateCourse(umpBICT, ump, umpBICTProfile).status, 'qualify',
-    'UMP BICT should require APS 32, a Bachelor pass, English level 4 and Mathematics level 4')
-  assert.equal(evaluateCourse(umpBICT, ump, profile([
-    ['english-fal',60], ['sepedi-fal',70], ['maths-lit',90], ['life-orientation',60],
-    ['it',75], ['physical-sciences',65], ['geography',60],
-  ])).status, 'miss',
-    'UMP BICT must not accept Mathematical Literacy in place of the published Mathematics requirement')
-  const umpTechMathProfile = profile([
-    ['english-hl',60], ['sepedi-fal',50], ['tech-maths',45], ['life-orientation',50],
-    ['it',70], ['geography',50], ['accounting',50],
-  ])
-  const umpDiplomaTechMath = evaluateCourse(umpDiploma, ump, umpTechMathProfile)
-  assert.equal(umpDiplomaTechMath.status, 'review',
-    'UMP ICT Technical Mathematics alternative should require confirmation against the general compulsory APS maths rule')
-  assert.ok(umpDiplomaTechMath.aps.reviewNotes?.some((note) => note.includes('Technical Mathematics')),
-    'UMP technical-maths ambiguity should be explained in the result')
-  assert.equal(COURSES.filter((course) => course.uni === 'ump').length, 6,
-    'UMP starter catalogue should contain six undergraduate programme records')
+  assert.equal(umpCourses.length, 6, 'UMP starter catalogue must retain six programme references')
+  for (const course of umpCourses) {
+    const match = evaluateCourse(course, ump, umpProfile)
+    assert.equal(match.status, 'review',
+      `UMP ${course.name} must remain review-only while the current-intake APS method is unresolved`)
+    assert.equal(match.aps.total, 0, `UMP ${course.name} must not expose a learner APS total`)
+    assert.equal(match.aps.max, 0, `UMP ${course.name} must not expose a provisional score maximum`)
+    assert.equal(match.aps.counted.length, 0, `UMP ${course.name} must not expose counted subjects`)
+  }
+  assert.ok(umpBEd.sourceYear === 2026,
+    'UMP Foundation Phase BEd formula evidence must remain explicitly tied to its 2026 source year')
+  assert.ok(umpBEd.note.includes('APS 26') && umpBEd.note.includes('Mathematical Literacy'),
+    'UMP BEd programme thresholds must remain as source reference data even while the general calculator is disabled')
+  assert.ok(umpDiploma.note.includes('Technical Mathematics') && umpDiploma.note.includes('confirmation'),
+    'UMP ICT Technical Mathematics alternative must retain its explicit institutional-confirmation caveat')
+
 
   const cut = UNIVERSITY_MAP.cut
   const cutAps = computeAps(cut, profile([
