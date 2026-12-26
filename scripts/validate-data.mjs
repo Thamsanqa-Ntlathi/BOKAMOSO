@@ -414,6 +414,11 @@ const collegeOfferingRows = collegeOfferingElements
     campus: resolvedStringValue(element.arguments[6], tvetSource),
     statusNote: resolvedStringValue(element.arguments[7], tvetSource),
     statusSourceUrl: resolvedStringValue(element.arguments[8], tvetSource),
+    sourceCheckedAt: resolvedStringValue(element.arguments[9], tvetSource),
+    sourceYear: numberValue(element.arguments[10]),
+    saqaId: resolvedStringValue(element.arguments[11], tvetSource),
+    durationLabel: resolvedStringValue(element.arguments[12], tvetSource),
+    entryRequirements: resolvedStringValue(element.arguments[13], tvetSource),
   }))
 assert(collegeOfferingRows.length >= 70,
   `Expected at least 70 college-page programme listings; found ${collegeOfferingRows.length}.`)
@@ -447,6 +452,22 @@ for (const row of collegeOfferingRows) {
       `College-page offering ${row.id} has an incomplete transition note.`)
     assert(/^https:\/\//.test(row.statusSourceUrl ?? ''),
       `College-page offering ${row.id} has an invalid transition-source URL.`)
+  }
+  if (row.sourceYear !== undefined) {
+    assert(Number.isInteger(row.sourceYear) && row.sourceYear >= 2000 && row.sourceYear <= 2100,
+      `College-page offering ${row.id} has an invalid source edition year.`)
+  }
+  if (row.saqaId !== undefined) {
+    assert(/^\\d{4,8}$/.test(row.saqaId),
+      `College-page offering ${row.id} has an invalid SAQA identifier.`)
+  }
+  if (row.durationLabel !== undefined) {
+    assert(row.durationLabel.trim().length >= 3,
+      `College-page offering ${row.id} has an empty duration label.`)
+  }
+  if (row.entryRequirements !== undefined) {
+    assert(row.entryRequirements.trim().length >= 20,
+      `College-page offering ${row.id} has incomplete source-backed entry wording.`)
   }
   if (row.college) collegeOfferingColleges.add(row.college)
 }
