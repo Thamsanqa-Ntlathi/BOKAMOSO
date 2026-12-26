@@ -786,7 +786,7 @@ try {
     uni: 'wsu',
     name: 'WSU unresolved 30 percent boundary test',
     faculty: 'Test',
-    minAps: 25,
+    minAps: 26,
     requirements: [],
     careers: [],
   }
@@ -794,8 +794,8 @@ try {
     ['english-hl',30], ['sepedi-fal',60], ['maths',70],
     ['physical-sciences',65], ['life-sciences',55], ['geography',50],
   ]))
-  assert.equal(wsuBoundaryMatch.aps.total, 25,
-    'WSU test profile should provisionally score 25 using the Level 2 interpretation at exactly 30%')
+  assert.equal(wsuBoundaryMatch.aps.total, 26,
+    'WSU test profile should provisionally score 26 using the Level 2 interpretation at exactly 30%')
   assert.equal(wsuBoundaryMatch.status, 'review',
     'WSU must not present a firm qualification where the overlapping 30% boundary may change the total')
 
