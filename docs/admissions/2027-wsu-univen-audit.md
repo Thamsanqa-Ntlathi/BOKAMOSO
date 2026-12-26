@@ -63,3 +63,23 @@ Regression coverage added:
 - pending institutions explain that their methods are unavailable even when the learner has entered no marks, rather than displaying a prompt that implies marks will unlock a score.
 
 The pending-method change does not enable any institution. It improves the learner-facing explanation for all seven currently pending institutions. GitHub Actions run #824 passed the WSU boundary safeguard; the follow-up empty-profile test is being validated on the latest branch head.
+
+
+## WSU 2027 Category 3 source confirmation — 26 December 2026
+
+The official [2027 Undergraduate Information Brochure & Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf) provides a direct, intake-dated explanation of the three APS categories:
+
+- **Category 1:** two language subjects (Home Language and First Additional Language), including English and one other language;
+- **Category 2:** the four highest remaining subjects, excluding Life Orientation and Category 1, with qualification-required subjects included;
+- **Category 3:** Life Orientation only where the qualification includes it in the APS. The brochure's worked examples explicitly identify the Foundation Phase BEd as a teaching qualification that counts LO in Category 3; its other examples calculate totals from Categories 1 and 2 only.
+
+The examples show the Foundation Phase BEd LO contribution is converted through the same WSU NSC table (for example, LO 85% contributes 7 points). This is a full Category 3 subject score, not a half-weighted LO value. Bokamoso therefore models it as a programme-specific apsBonusSubjects entry for Life Orientation on the WSU Foundation Phase BEd record only. Ordinary WSU routes continue to exclude LO and retain a 48-point maximum; this BEd route has a derived 56-point maximum. The 2027 brochure's exact-30% overlap remains unresolved and every affected score is flagged for institutional confirmation.
+
+The current official WSU [Admission Requirements page](https://www.waltersisulu.ac.za/index.php/en/study-with-us/undergraduate-programmes/new-students/admission-requirement) also says Category 3 is used only when the qualification includes LO in the calculation, and identifies it as one subject. This supports the programme-specific treatment but does not correct the separate 30% overlap.
+
+Regression coverage already verifies:
+- an ordinary WSU result excludes LO and retains a 48-point maximum;
+- the 2027 Foundation Phase BEd route includes LO separately as Category 3, awards the full NSC band points, and raises the maximum to 56; and
+- a counted 30% mark keeps the result in institutional review because the printed table overlaps at that boundary.
+
+Primary intake source: [WSU 2027 Undergraduate Information Brochure & Admission Requirements](https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf), printed pages 4–5.
