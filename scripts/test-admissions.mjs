@@ -725,6 +725,22 @@ try {
     'A UKZN result using a 90%+ mark must explain the 2027 prospectus top-band discrepancy')
   assert.equal(ukznTopBandMatch.status, 'review',
     'A UKZN result affected by the conflicting top-band table must not be called a confirmed miss or qualification')
+  const ukznMoreThanSeven = computeAps(UNIVERSITY_MAP.ukzn, profile([
+    ['english-fal', 40], ['maths', 40], ['sepedi-hl', 50], ['physical-sciences', 100],
+    ['life-sciences', 90], ['geography', 80], ['accounting', 70], ['business-studies', 60],
+    ['life-orientation', 100],
+  ]))
+  assert.equal(ukznMoreThanSeven.counted.length, 6,
+    'UKZN must count six subjects when more than seven NSC subjects have been entered')
+  assert.ok(ukznMoreThanSeven.counted.some((item) => item.subject === 'english-fal') &&
+    ukznMoreThanSeven.counted.some((item) => item.subject === 'maths'),
+    'UKZN must reserve English and Mathematics/Maths Literacy in the six when more than seven subjects were taken')
+  assert.ok(!ukznMoreThanSeven.counted.some((item) => item.subject === 'life-orientation'),
+    'UKZN must exclude Life Orientation from the six-subject APS')
+  assert.ok(!ukznMoreThanSeven.counted.some((item) => item.subject === 'sepedi-hl'),
+    'UKZN must select the four best remaining subjects after reserving English and Mathematics in the more-than-seven case')
+  assert.equal(ukznMoreThanSeven.total, 40,
+    'UKZN more-than-seven selection must count the four strongest other subjects without extra-subject bonuses')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
     'UMP uses the standard seven-point achievement scale')
