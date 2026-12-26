@@ -1706,6 +1706,25 @@ try {
     'CPUT should contain thirteen explicitly sourced NSC programme routes, including the Method 3 Accountancy pathways')
 
 
+  const maties = UNIVERSITY_MAP.maties
+  const matiesProfile = profile([
+    ['english-hl', 60], ['afrikaans-hl', 80], ['maths', 70],
+    ['physical-sciences', 50], ['geography', 40], ['life-sciences', 30],
+    ['accounting', 90], ['life-orientation', 100],
+  ])
+  const matiesAps = computeAps(maties, matiesProfile)
+  assert.equal(matiesAps.counted.length, 6,
+    'Stellenbosch general NSC average must use six subjects')
+  assert.ok(matiesAps.counted.some((item) => item.subject === 'afrikaans-hl'),
+    'Stellenbosch must include the best language of instruction when both English and Afrikaans are entered')
+  assert.ok(!matiesAps.counted.some((item) => item.subject === 'life-orientation'),
+    'Stellenbosch general NSC average must exclude Life Orientation')
+  assert.equal(matiesAps.total, 65,
+    'Stellenbosch general score is the average of the best language plus five other eligible subjects, not a points-band sum')
+  assert.equal(matiesAps.max, 100,
+    'Stellenbosch general average must retain its percentage-scale maximum')
+
+
   const nmu = UNIVERSITY_MAP.nmu
   assert.equal(nmu.method, 'nmu', 'NMU must use its raw-percentage Applicant Score method')
   const nmuMarks = [
