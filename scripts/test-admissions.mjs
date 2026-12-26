@@ -459,6 +459,31 @@ try {
     'A Wits course must not reuse a precomputed UCT score')
   assert.equal(crossUniversityScoreMatch.aps.max, UNIVERSITY_MAP.wits.max,
     'A Wits course must use Wits scoring metadata when a UCT score is supplied accidentally')
+
+  // Same-university scores are unsafe too: they can belong to a different
+  // learner profile, and a general score may omit course-required subjects.
+  const uctBcom = COURSES.find((course) => course.id === 'uct-bcom')
+  assert.ok(uctBcom, 'UCT BCom must exist for course-basket isolation testing')
+  const courseSpecificProfile = profile([
+    ['english-fal', 41], ['sepedi-hl', 99], ['maths', 39],
+    ['physical-sciences', 99], ['life-sciences', 98], ['geography', 97],
+    ['business-studies', 96], ['accounting', 95], ['life-orientation', 100],
+  ])
+  const staleSameUniversityScore = computeAps(UNIVERSITY_MAP.uct, highMarksPendingProfile)
+  const freshCourseMatch = evaluateCourse(uctBcom, UNIVERSITY_MAP.uct, courseSpecificProfile)
+  const staleSameUniversityMatch = evaluateCourse(
+    uctBcom, UNIVERSITY_MAP.uct, courseSpecificProfile, staleSameUniversityScore,
+  )
+  assert.notEqual(staleSameUniversityScore.total, freshCourseMatch.aps.total,
+    'The stale-score fixture must differ from the fresh course-specific calculation')
+  assert.equal(staleSameUniversityMatch.aps.total, freshCourseMatch.aps.total,
+    'A same-university score from another learner must not replace the current course-specific APS')
+  assert.deepEqual(staleSameUniversityMatch.aps.counted, freshCourseMatch.aps.counted,
+    'A reused same-university score must not omit compulsory subject slots from the course calculation')
+  assert.ok(staleSameUniversityMatch.aps.counted.some((item) => item.subject === 'english-fal') &&
+    staleSameUniversityMatch.aps.counted.some((item) => item.subject === 'maths'),
+    'UCT BCom must include English and Mathematics in its six-subject FPS basket even when marks are low')
+
   for (const university of pendingUniversities) {
     for (const [scenario, learnerProfile] of pendingProfileScenarios) {
       const pendingScore = computeAps(university, learnerProfile)
