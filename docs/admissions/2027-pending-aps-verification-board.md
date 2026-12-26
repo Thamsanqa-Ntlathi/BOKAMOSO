@@ -37,7 +37,8 @@ The same review corrected a source-year overstatement across all 20 SMU programm
 3. **UFH:** request a 2027 confirmation of the exact university conversion and seven field rules; the source conflict is documented.
 4. **UNIZULU:** map each faculty handbook to a current programme route and resolve the Computer Science conflict.
 5. **SMU:** model the schools' different scoring/pre-selection methods only after a complete authoritative table and programme identifiers are available.
-6. **SPU:** obtain an inspectable 2027 prospectus/calculator from an SPU-controlled source before promoting the third-party copy.\n7. **UMP:** obtain confirmation of the complete 2027 calculation; keep the BEd-only half-LO instruction separate from the general university rule.
+6. **SPU:** obtain an inspectable 2027 prospectus/calculator from an SPU-controlled source before promoting the third-party copy.
+7. **UMP:** obtain confirmation of the complete 2027 calculation; keep the BEd-only half-LO instruction separate from the general university rule.
 
 This order is a research sequence, not a claim that one institution is more important to applicants.
 
