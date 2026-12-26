@@ -673,6 +673,11 @@ export function computeAps(
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six CUT academic subjects are entered. Add the remaining subject marks for a complete estimate.`)
       if (lo) res.notes.push('CUT adds one Life Orientation point (maximum 1), regardless of the percentage achieved.')
+      if (res.total >= 22 && res.total <= 26) {
+        res.notes.push('CUT’s 2026 Calendar (3.11.9.6) says applicants scoring 22–26 must undergo a selection test. The current Admission Points page describes a selection test as potentially required, subject to programme vacancies. Treat this score as selection-review, not an admission outcome.')
+      } else if (res.total < 22) {
+        res.notes.push('CUT’s 2026 Calendar (3.11.9.7) says applicants below 22 points in the July or later NSC examination will not be admitted unless they improve their results through a further FET/TVET certificate or qualification.')
+      }
       res.notes.push('CUT counts the best six academic subjects and adds one Life Orientation point. Programme-specific subject minimums and selection are checked separately.')
       const english = bestIn(marks, ENGLISH)
       if (english && english.mark >= 40 && english.mark < 50 && res.total >= 27) {
