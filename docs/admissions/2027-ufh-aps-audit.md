@@ -1,6 +1,6 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-**Reviewed:** 25 December 2026  
+**Reviewed:** 26 December 2026  
 **Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
 **Decision:** keep the UFH score calculator disabled and all programme rows review-only.
 
