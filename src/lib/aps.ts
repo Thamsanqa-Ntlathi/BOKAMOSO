@@ -41,6 +41,20 @@ export function getProfileInputIssue(profile: LearnerProfile): string | null {
   return null
 }
 
+/**
+ * Describe the APS card's scale/status without implying that invalid marks
+ * can unlock an institution whose scoring method is still unverified.
+ */
+export function getApsScaleDisplayLabel(
+  uni: University,
+  max: number,
+  profileInputIssue: string | null,
+): string {
+  if (uni.method === 'pending') return 'method pending'
+  if (profileInputIssue) return 'score paused'
+  return uni.method === 'uwc' ? `out of ${max}` : uni.scaleLabel
+}
+
 /** Standard NSC 7-point band. A mark of 0–29 receives 1 point. */
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
