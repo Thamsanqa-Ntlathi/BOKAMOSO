@@ -521,7 +521,7 @@ try {
     programme.sourceYear === 2026,
   ), 'The DHET occupational-provider table must remain a separate dated source from college-page NC(V)/NATED listings')
 
-  console.log('TVET directory checks passed: 50 public college destinations; 345 college-page programme listings across sixteen colleges including Tshwane North (9 2027 occupational routes), Ekurhuleni West (13 NC(V), 10 NATED) and Sedibeng (9 NC(V), 17 occupational routes); 43 DHET occupational/provider records remain separately sourced.')
+  console.log('TVET directory checks passed: 50 public college destinations; 376 college-page programme listings across seventeen colleges including Orbit (31 NC(V)/NATED/occupational routes), Tshwane North (9 2027 occupational routes), Ekurhuleni West (13 NC(V), 10 NATED) and Sedibeng (9 NC(V), 17 occupational routes); 43 DHET occupational/provider records remain separately sourced.')
 } finally {
   await server.close()
 }
