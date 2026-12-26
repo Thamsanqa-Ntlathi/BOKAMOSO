@@ -780,7 +780,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://orbitcollege.co.za/2026%20NCV%20%28Website%29.pdf#page=2",
     "Rustenburg Campus", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: Grade 9 year-end report with Mathematics (not Mathematical Literacy), NQF Level 1 and the required placement assessment; progression requires the previous NC(V) level in the same programme.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. The 2026 Information Sheet specifically reserves the pure-Mathematics (not Mathematical Literacy) rule for Engineering NC(V) programmes; it does not publish a separate pure-Mathematics threshold for this ICT specialisation.",
   ),
   collegeOffering(
     "orbit-ncv-programming-robotics", "Orbit TVET College",
@@ -788,7 +788,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://orbitcollege.co.za/2026%20NCV%20%28Website%29.pdf#page=2",
     "Brits, Mankwe and Rustenburg Campuses", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: Grade 9 year-end report with Mathematics (not Mathematical Literacy), NQF Level 1 and the required placement assessment; progression requires the previous NC(V) level in the same programme.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. The 2026 Information Sheet specifically reserves the pure-Mathematics (not Mathematical Literacy) rule for Engineering NC(V) programmes; it does not publish a separate pure-Mathematics threshold for this ICT specialisation.",
   ),
   collegeOffering(
     "orbit-ncv-finance-economics-accounting", "Orbit TVET College",
