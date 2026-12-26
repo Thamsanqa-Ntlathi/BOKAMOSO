@@ -1,6 +1,6 @@
 # University of Limpopo 2027 admissions audit
 
-**Checked:** 13 December 2026  
+**Checked:** 26 December 2026  
 **Primary source:** [UL 2027 Undergraduate Prospectus](https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf)  
 **Current official cross-check:** [UL undergraduate admission requirements](https://www.ul.ac.za/admissions/undergraduate-studies/)
 
@@ -22,9 +22,9 @@ This is **not a universal best-six calculation**. Programme-required subjects mu
 
 ### The 100% boundary
 
-The 2027 NSC table and the current official admissions page list the top NSC band as **80–99%**. Neither gives an explicit NSC value for exactly 100%. A separate conversion table for non-NSC examinations is not used to silently change the NSC rule.
+The 2027 NSC table and the current official admissions page list the top NSC band as **80–99%**. Neither gives an explicit NSC value for exactly 100%. The same 2027 prospectus also prints a separate table headed **“APS Conversion Table for Non-NSC examinations”**. That table's NSC conversion column shows “NSC 8 (90–100)” and “NSC 7 (80–89%)” as equivalences for converting other examination systems. It is explicitly the non-NSC conversion table, not the general NSC APS calculation table. It must not be used to overwrite the separate general NSC table's 80–99%=7 band or to infer that a South African NSC learner automatically receives 8 points at 90%+. The general NSC table still leaves exactly 100% unspecified.
 
-Bokamoso provisionally assigns 7 points to a selected 100% mark because that is the highest published NSC band. However, the calculation adds an explicit review note and the course result is labelled **Confirm with institution**. This boundary must be confirmed with UL before the score is treated as final.
+Bokamoso provisionally assigns 7 points to a selected 100% mark because that is the highest band in the general NSC table. However, the calculation adds an explicit review note and the course result is labelled **Confirm with institution**. This boundary must be confirmed with UL before the score is treated as final.
 
 ## General NSC admission requirements
 
