@@ -1,50 +1,49 @@
-# University of Mpumalanga (UMP) admissions audit
+# University of Mpumalanga (UMP) APS verification audit
 
-**Checked:** 13 December 2026  
-**General structure source:** [UMP Almanac 2026, undergraduate admissions section](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US)  
-**APS points/LO weighting cross-check:** [Bachelor of Education in Foundation Phase Teaching](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching)
-**Current ICT programme sources:** [Diploma in ICT in Applications Development](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Diploma-in-ICT-in-Applications-Development.aspx) and [Bachelor of Information and Communication Technology](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Bachelor-of-Information-and-Communication-Technolo.aspx)
+**Review date:** 26 December 2026  
+**Scope:** current official NSC APS evidence reviewed for the 2027 intake. The evidence below does not establish a complete 2027 institution-wide scoring method.
 
-## Seven-subject NSC calculation
+## Evidence and what it proves
 
-The UMP 2026 Almanac says the NSC calculation uses seven school subjects. Four are compulsory: Life Orientation, Mathematics or Mathematical Literacy, and two languages, one of which must be English. The remaining three are learner-selected, with some programmes requiring particular subjects.
+### 1. UMP Almanac 2026 — general subject structure, not a complete scoring formula
 
-The current Foundation Phase BEd page displays the UMP seven-point NSC scale and states that Life Orientation's points are divided by two. Bokamoso therefore counts:
-- English: standard NSC achievement points.
-- A second recognised language: standard points.
-- Mathematics or Mathematical Literacy: standard points.
-- Life Orientation: half the standard points.
-- The best three other eligible school subjects: standard points.
+The official [UMP Almanac 2026](https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US) states on printed page 97 that the NSC subject structure has seven school subjects. Four are compulsory: Life Orientation; Mathematics or Mathematical Literacy; and two languages, one of which must be English. The remaining three are selected by the applicant, with different subjects required or recommended for different certificates, diplomas and degrees. It says the subjects and levels of achievement are used to calculate an APS.
 
-The maximum estimate is 45.5 points (six full-value subjects at seven points each, plus half of LO's seven points). The app prioritises programme-required subjects within the three elective slots.
+The Almanac also explicitly says it is valid for the **2026 academic year** (printed page 3). It does not publish a complete percentage-to-points table in the general admissions section, does not define the LO weighting for all programmes and does not establish that the 2026 rule is the approved 2027 method.
 
-| NSC percentage | Standard points |
-|---|---:|
-| 80–100% | 7 |
-| 70–79% | 6 |
-| 60–69% | 5 |
-| 50–59% | 4 |
-| 40–49% | 3 |
-| 30–39% | 2 |
-| 0–29% | 1 |
+### 2. Foundation Phase BEd — explicit programme-specific LO weighting
 
-For Life Orientation, the above value is divided by two (for example, Level 4 contributes 2.0 APS points).
+The current official [BEd Foundation Phase Teaching page](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching) publishes a seven-point scale and expressly states that the APS achievement rating for Life Orientation is divided by two. It also identifies the prescribed seven subjects and says that, where more than three electives were taken, the four compulsory subjects plus the three best electives are used.
 
-## Verified starter programme records
+That is clear evidence for the published Foundation Phase BEd rule on that page. The page does not state an intake year, and the programme record in Bokamoso is tied to its 2026 source. It is **not** evidence that the half-LO weighting applies to every UMP programme.
 
-Six undergraduate routes have been captured from current UMP programme pages:
+### 3. Other programme pages — APS floors without a reusable universal method
 
-1. **BEd Foundation Phase Teaching** — APS 26 with Mathematics or APS 27 with Mathematical Literacy. Requirements include the language of teaching and learning at Level 5, another recognised language at Level 4, Mathematics at Level 3 or Maths Literacy at Level 4, Life Orientation at Level 4, and three other subjects at Level 4.
-2. **Diploma in ICT in Applications Development** — APS 24, English Home Language at Level 4, Mathematics or Technical Mathematics at Level 3, or Mathematical Literacy at Level 6, plus an additional language and four other modules. The diploma NSC endorsement also applies.
-3. **BSc Forestry** — APS 30 and a Bachelor pass, English Level 4, Mathematics Level 4, Physical Sciences Level 4, and two of Life Sciences, Agricultural Sciences or Geography at Level 4.
-4. **BSc Environmental Sciences** — APS 30, English Level 4, Mathematics Level 4 or Mathematical Literacy Level 6, Geography Level 4, and either Life Sciences or Physical Sciences at Level 4.
-5. **Bachelor of Information and Communication Technology** — APS 32, Bachelor endorsement, English Home or First Additional Language at Level 4, and Mathematics at Level 4. The official route does not list Mathematical Literacy as an alternative.
-6. **Bachelor of Administration** — APS 32, Mathematics Level 2 or Mathematical Literacy Level 3, English Level 4 and a second language at Level 4. Mathematics Level 4 is needed for students who wish to take Economics as an elective.
+Official UMP programme pages publish route-level APS minimums and subject requirements. Examples include [BSc Agriculture](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Agricultural-Sciences/Bachelor-of-Science-in-Agriculture.aspx), [BSc Environmental Science](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Biology-and-Environmental-Sciences/Bachelor-of-Science-in-Environmental-Science.aspx) and [BSc Forestry](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture-and-Natural-Sciences/School-of-Agricultural-Sciences/Bachelor-of-Science-Degree.aspx). These minimums and prerequisites are useful source references, but they do not, by themselves, define all the scoring operations needed for an institution-wide calculator.
 
-## Known ambiguity and limitations
+The official [2027 online application page](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications) confirms a 2027 admissions cycle. It does not provide the missing general APS conversion or LO weighting.
 
-- The Almanac's general compulsory-subject wording says Mathematics or Mathematical Literacy. The Diploma in ICT page also accepts Technical Mathematics. When a learner relies on Technical Mathematics in the ICT diploma's compulsory maths slot, Bokamoso displays **Confirm with institution** rather than asserting that the general APS rule and programme-specific alternative are interchangeable.
-- The Almanac describes the general four-plus-three subject structure; the current BEd page explicitly publishes the Life Orientation half-point rule. Future programme pages/prospectuses should be checked for any course-specific counting variations.
-- This is a starter catalogue, not a complete UMP prospectus database. International/IEB conversions, NC(V), RPL, capacity-based selection and any updated 2027 programme rules need institution confirmation.
-- The BICT programme also lists a separate NC(V) route: Level 4 fundamental subjects (including English and Mathematics) at 60%, plus four relevant IT vocational subjects at 70%. This vocational pathway is not treated as an NSC APS equivalence and is not yet scored by the current calculator.
-- APS minimums are planning guidance and do not guarantee admission.
+## Defect found in Bokamoso
+
+The existing UMP calculation applied the Foundation Phase BEd page's half-LO rule to all six UMP programme records. That generalisation was not supported by the source: the half-LO instruction is explicitly on the BEd route page, while the general 2026 Almanac only establishes the seven-subject structure and names LO as compulsory.
+
+The same code was presented as a 2027 university-wide calculation despite the main general rules source being expressly valid for 2026 and the BEd page not identifying an intake year.
+
+## Product decision — UMP returns to pending
+
+- Set UMP's university method to pending, with a score maximum of zero.
+- Do not calculate or display an estimated UMP APS, counted subjects, deficits or eligibility outcomes.
+- Retain the six programme records and their published APS floors/subject requirements as reference information only; keep their matches review-only.
+- Retain the Foundation Phase BEd half-LO statement as a programme-specific source fact, not as a universal UMP formula.
+- Do not treat the 2026 Almanac or undated programme pages as confirmation of the 2027 universal scoring method.
+
+## Clarification required from UMP
+
+Before enabling the institution-wide score, obtain an official 2027 admissions policy, 2027 prospectus or written confirmation from UMP that specifies:
+1. the complete NSC percentage-to-points conversion and all boundaries;
+2. the compulsory four-subject basket and rules for choosing the remaining three;
+3. whether LO is halved for all programmes or only particular qualifications/faculties;
+4. whether any programmes use different APS calculations, bonuses or subject-selection rules; and
+5. that these rules apply to the 2027 intake.
+
+**Release status:** pending. No UMP APS is calculated until these points are settled.
