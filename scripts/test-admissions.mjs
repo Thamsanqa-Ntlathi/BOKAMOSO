@@ -33,6 +33,17 @@ try {
   })
 
   const pendingMethodIds = ['mut', 'smu', 'spu', 'ufh', 'ump', 'uzulu', 'vut']
+  const allUniversities = Object.values(UNIVERSITY_MAP)
+  const actualPendingUniversityIds = allUniversities
+    .filter((university) => university.method === 'pending')
+    .map((university) => university.id)
+    .sort()
+  assert.equal(allUniversities.length, 26,
+    'The APS directory must contain all 26 South African public universities')
+  assert.deepEqual(actualPendingUniversityIds, [...pendingMethodIds].sort(),
+    'The seven and only seven unverified university methods must stay disabled and match the published pending-method board')
+  assert.equal(allUniversities.filter((university) => university.method !== 'pending').length, 19,
+    'The national APS register currently has 19 configured methods and seven pending methods')
   for (const id of pendingMethodIds) {
     assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP[id], 0, null), 'method pending',
       `${id} must be labelled as pending even with a complete learner profile`)
