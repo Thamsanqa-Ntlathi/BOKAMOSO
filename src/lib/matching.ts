@@ -255,7 +255,8 @@ export function evaluateCourse(
   course: Course,
   uni: University,
   profile: LearnerProfile,
-  aps?: ApsResult,
+  // Legacy compatibility only; see the recomputation note below.
+  _aps?: ApsResult,
 ): CourseMatch {
   const bonusSubjects = course.apsBonusSubjects ?? []
   const profileInputIssue = getProfileInputIssue(profile)
