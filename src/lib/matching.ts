@@ -510,9 +510,14 @@ export function evaluateCourse(
     result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
   const upSubjectSelectionUncertain = uni.id === 'up' &&
     result.reviewNotes?.some((note) => note.includes('does not confirm a highest-six rule'))
+  const cutNscSixOfSevenFailure = uni.method === 'cut' &&
+    gaps.some((gap) => gap.includes('CUT NSC endorsement requires passes in at least 6 of the 7 subjects'))
   const cutBelowThirtyUncertain = uni.method === 'cut' &&
+    !cutNscSixOfSevenFailure &&
     result.reviewNotes?.some((note) => note.includes('published NSC conversion table does not state the points'))
   const cutDeanDiscretion = uni.method === 'cut' &&
+    !cutNscSixOfSevenFailure &&
+    missedSubjects === 0 &&
     result.reviewNotes?.some((note) => note.includes('Faculty Dean’s discretion'))
   const ulHundredBoundaryUncertain = uni.id === 'ul' &&
     result.reviewNotes?.some((note) => note.includes('does not state how exactly 100% is treated'))
