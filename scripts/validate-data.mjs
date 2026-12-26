@@ -458,7 +458,7 @@ for (const row of collegeOfferingRows) {
       `College-page offering ${row.id} has an invalid source edition year.`)
   }
   if (row.saqaId !== undefined) {
-    assert(/^\\d{4,8}$/.test(row.saqaId),
+        assert(/^\d{4,8}$/.test(row.saqaId),
       `College-page offering ${row.id} has an invalid SAQA identifier.`)
   }
   if (row.durationLabel !== undefined) {
