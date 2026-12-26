@@ -330,7 +330,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Bloemfontein',
     province: 'Free State',
     method: 'ufs',
-    methodNote: 'UFS calls this an Admission Point (AP) score. It counts the six best academic subjects (0–29% earns no points) and adds 1 point for Life Orientation at 60% or higher. A programme has separate subject minimums and selection criteria.',
+    methodNote: 'UFS calls this an Admission Point (AP) score. The official Undergraduate Prospectus 2027 (printed page 50) confirms six best academic subjects, with 0–29% earning no points, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. Add 1 point separately for Life Orientation at 60% or higher; LO does not occupy one of the six academic slots. Programme subject minimums and merit-selection criteria remain separate. Source: https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf (p. 50).',
     scaleLabel: 'out of 49',
     max: 49,
 website: 'https://www.ufs.ac.za',
