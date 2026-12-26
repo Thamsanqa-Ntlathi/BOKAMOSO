@@ -1860,8 +1860,9 @@ try {
   const upProvisionalAps = computeAps(up, upMoreThanSix)
   assert.equal(upProvisionalAps.total, 27,
     'UP may display a provisional highest-six estimate when extra eligible subjects are entered')
-  assert.ok(upProvisionalAps.reviewNotes?.some((note) => note.includes('does not explicitly confirm a highest-six selection rule')),
-    'UP must disclose that its official source does not confirm a highest-six rule for extra subjects')
+  assert.ok(upProvisionalAps.reviewNotes?.some((note) => note.includes('2026 Faculty of Economic and Management Sciences brochure says the APS is based on “any six”')) &&
+    upProvisionalAps.reviewNotes.some((note) => note.includes('does not confirm a highest-six rule')),
+    'UP must disclose that the 2026 faculty source says any six and the 2027 general source does not confirm a highest-six rule')
   const upProvisionalCourse = {
     id: 'test-up-extra-subject-selection',
     uni: 'up',
