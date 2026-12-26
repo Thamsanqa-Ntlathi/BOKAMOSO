@@ -85,7 +85,7 @@ Before changing `method: 'pending'`:
 
 ## Existing safety invariants
 
-The admissions test suite checks that all six pending universities:
+The admissions test suite checks that all seven pending universities:
 - return a score total of zero and maximum of zero;
 - count no learner subjects;
 - explain that the method is unverified;
