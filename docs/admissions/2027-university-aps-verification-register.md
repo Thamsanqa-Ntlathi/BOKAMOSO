@@ -521,3 +521,14 @@ Sources:
 - Health Care Sciences: https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
 - Health Care Sciences programme list: https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/
 - 2027 registration guidelines: https://www.smu.ac.za/students/apply/registration/
+
+
+## WSU 2027 Category 3 scope confirmation — 26 December 2026
+
+The official 2027 WSU Undergraduate Information Brochure (printed pages 4–5) confirms the Category 1 + Category 2 structure for the ordinary six-subject APS and gives an Education example in which Foundation Phase BEd uses Life Orientation as a separate Category 3 subject. In that example LO is scored using the full WSU conversion-table points (85% gives 7 points), while the other examples exclude LO and total Categories 1 and 2 only.
+
+Bokamoso's implementation is appropriately programme-specific: ordinary WSU routes exclude LO; the WSU Foundation Phase BEd record adds LO as Category 3 through its course-level extra-subject configuration, and the course-specific maximum rises from 48 to 56. The admissions tests assert both sides of this scope distinction. The separate exact-30% band overlap remains unresolved and is still flagged for confirmation.
+
+Sources:
+- WSU 2027 Undergraduate Information Brochure & Admission Requirements, printed pages 4–5: https://www.wsu.ac.za/media/attachments/2026/05/27/2027-information-brochure-admission-requirements.pdf
+- WSU current Admission Requirements page: https://www.waltersisulu.ac.za/index.php/en/study-with-us/undergraduate-programmes/new-students/admission-requirement
