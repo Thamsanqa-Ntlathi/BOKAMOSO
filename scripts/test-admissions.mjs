@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandUl, bandCut, bandUfs }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
+  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -801,6 +801,26 @@ try {
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,99,100].map(bandUl),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7,7],
     'UL uses the published 2027 NSC achievement-level bands; 100 is provisionally held at the top score pending clarification')
+
+  assert.deepEqual([0, 1, 29, 30, 39, 40, 49, 50, 59, 60, 69, 70, 79, 80, 89, 90, 100].map(bandTut),
+    [0, 0, 0, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7],
+    'TUT must assign zero to 0–29%, then follow its published 30–39%=2 through 80–100%=7 bands')
+
+  const tutBoundary = computeAps(UNIVERSITY_MAP.tut, profile([
+    ['english-fal', 29], ['sepedi-hl', 30], ['maths', 40],
+    ['physical-sciences', 50], ['life-sciences', 60], ['geography', 70],
+    ['accounting', 80], ['life-orientation', 100],
+  ]))
+  assert.equal(tutBoundary.counted.length, 6,
+    'TUT must leave a below-30% subject outside the six scored subjects')
+  assert.ok(!tutBoundary.counted.some((item) => item.subject === 'english-fal'),
+    'TUT must exclude an NSC Level 1 subject from the APS basket')
+  assert.ok(tutBoundary.excluded.some((item) => item.subject === 'english-fal' && item.reason.includes('Level 1')),
+    'TUT must explain that an excluded 0–29% mark is NSC Level 1')
+  assert.ok(!tutBoundary.counted.some((item) => item.subject === 'life-orientation'),
+    'TUT must exclude Life Orientation even when it is the learner profile maximum')
+  assert.equal(tutBoundary.total, 27,
+    'TUT 30%, 40%, 50%, 60%, 70% and 80% subject marks must total 27 points')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(band8),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
     'WSU assigns 30% to Level 2 (2 points) despite the printed overlap between 00–30 and 30–39; confirm the edge with WSU')
