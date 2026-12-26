@@ -30,6 +30,10 @@ A fresh check of the official Health Care Sciences pages found two unreconciled 
 
 The same review corrected a source-year overstatement across all 20 SMU programme leads. Their primary school pages are live but undated; the 2026/2027 prospectus link does not establish that each page is a 2026 or 2027 rule. The records therefore no longer carry sourceYear: 2026 and visibly say “intake year not stated”. The Health Care Sciences and Science and Technology pages publish NSC subject-point requirements but no NSC percentage conversion; Bokamoso now displays the 3-, 4- and 5-point values as source text rather than inventing percentages. SMU remains pending.
 
+## Official clarification request pack
+
+Use [2027-aps-confirmation-request-pack.md](2027-aps-confirmation-request-pack.md) for institution-specific questions covering the seven pending methods. This document is a request checklist only; it does not count as university confirmation.
+
 ## Work order
 
 1. **VUT:** reconcile the new 2027 FMS and FACS prospectuses; close the remaining subject aggregation, bonus handling and cross-faculty method gaps. It has the largest pending research catalogue (46 routes).
