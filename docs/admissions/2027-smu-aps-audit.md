@@ -4,6 +4,16 @@
 **Institution:** Sefako Makgatho Health Sciences University  
 **Calculator status:** Pending — do not calculate a university-wide SMU score.
 
+## Official 2026/2027 undergraduate prospectus link inspection — 26 December 2026
+
+The current official [Undergraduate Students page](https://www.smu.ac.za/students/apply/undergraduate-students/) lists the school admission-and-selection pages and labels a link **“SMU 2026/2027 Undergraduate Prospectus”**. Following that link opens SMU's official [2026/2027 prospectus flip-book page](https://www.smu.ac.za/3d-flip-book/smu-prospectus-2026_2027/). The captured page exposes the flip-book landing shell but not the prospectus pages or a direct, inspectable PDF. The existence and 2026/2027 label of this official publication are confirmed; its scoring tables and school-by-school rules could not be independently read from the opened page.
+
+The same Undergraduate Students page links school calendars with different publication years: Science and Technology 2026, Health Care Sciences 2025, Dentistry 2026, Pharmacy 2026 and Medicine 2026. These are not 2027 admissions-policy substitutes. The live Science and Technology admissions page also states that school rules are subject to amendments approved after publication.
+
+The separate official [Online Application instructions](https://www.smu.ac.za/students/apply/online-application/) explicitly identify the 2027 application cycle, with undergraduate applications opening 1 April 2026 and closing 31 July 2026. That dates the application cycle; it does not independently confirm that each live school admissions page uses a complete, common 2027 APS formula.
+
+**Decision:** add the 2026/2027 prospectus link to the source trail, but do not treat its title as proof of a universal conversion or silently promote the undated school pages to a shared method. Obtain an inspectable copy of the prospectus or written 2027 admissions confirmation for each scoring construction. SMU remains pending, maximum zero and review-only.
+
 ## Official Pharmacy-page recheck — 26 December 2026
 
 The live official School of Pharmacy admissions page was re-opened on 26 December 2026. It still labels the qualification **B PHARM PROGRAMME (BPRA01)**, requires Life Sciences 5, Mathematics 5, Physical Sciences 5, English 5, Life Orientation 4, and two additional subjects at Level 4, with a stated minimum total of 32 points. Its NSC percentage conversion still begins at 50–59% = 4 points and continues through 90–100% = 8 points; no 0–49% bands are published. The same page says the university's rules and admission requirements are subject to amendments approved after publication, and the page itself gives no clearly labelled 2027 intake edition.
