@@ -55,6 +55,21 @@ try {
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, null), 'out of 65',
     'Configured UWC scoring must retain its profile-specific maximum label')
 
+  const unsupportedMethodResult = computeAps({
+    ...UNIVERSITY_MAP.uct,
+    id: 'test-unsupported-method',
+    name: 'Unsupported method test',
+    method: 'future-method',
+  }, profile([['english-hl', 95], ['maths', 95], ['physical-sciences', 95]]))
+  assert.equal(unsupportedMethodResult.total, 0,
+    'An unimplemented future APS method must not produce a score')
+  assert.equal(unsupportedMethodResult.max, 0,
+    'An unimplemented future APS method must fail closed rather than display the university maximum')
+  assert.equal(unsupportedMethodResult.counted.length, 0,
+    'An unimplemented future APS method must not claim any subjects were counted')
+  assert.ok(unsupportedMethodResult.notes.some((note) => note.includes('not implemented')),
+    'An unimplemented future APS method must explain why no score is displayed')
+
   const restoredProfile = parseStoredProfile(JSON.stringify({
     name: 'Learner profile',
     grade: '12',
