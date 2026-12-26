@@ -1,6 +1,6 @@
 # 2027 public-university APS verification board
 
-**Last reviewed:** 25 December 2026  
+**Last reviewed:** 26 December 2026  
 **Scope:** the six public universities whose institution-wide APS/AP/AS calculators remain disabled (DUT's general 2027 NSC method was verified on 17 December 2026).  
 **Rule:** a programme's published APS minimum is not enough to activate a university-wide calculator. A method is enabled only when the current official source establishes the scale, counted subject set, bonus treatment, Life Orientation treatment and any route-specific deviations.
 
