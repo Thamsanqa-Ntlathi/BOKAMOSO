@@ -488,3 +488,16 @@ Sources:
 - UP 2027 admission requirements tables: https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf
 - UP 2026 Faculty of Economic and Management Sciences brochure, printed page 4: https://www.up.ac.za/media/shared/368/Faculty%20Brochures/2026/up_fb-ems-2026_devv6_web.zp260329.pdf
 - UP Undergraduate Prospectus 2026: https://www.up.ac.za/media/shared/368/2025/up_ug-prospectus-2026_nsc-ieb_devv4_web.zp260601.pdf
+
+
+## UFS 2027 Admission Point conversion recheck — 26 December 2026
+
+The official Undergraduate Prospectus 2027, printed page 50, confirms the current South African NSC AP calculation used in Bokamoso:
+- six best academic subjects are counted;
+- 0–29% earns no AP points;
+- 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8;
+- Life Orientation is a separate +1 point from 60% and does not occupy one of the six academic subject places.
+
+The matching implementation and regression suite now explicitly test every published band, the six-best selection when more than six academic marks are entered, the separate LO component and the exact 60% LO boundary. The method maximum remains 49 (6 × 8 + 1). UFS programme-specific subject criteria and merit selection are not inferred from the general AP calculation.
+
+Primary source: UFS, Undergraduate Prospectus 2027, printed page 50: https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf
