@@ -350,6 +350,13 @@ export function computeAps(
         res.counted.push({ subject: m.subject, mark: m.mark, points })
       }
       res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      const belowForty = chosen.filter((mark) => mark.mark < 40)
+      if (belowForty.length > 0) {
+        const warning = 'Rhodes’ official 2026 Undergraduate Information Booklet says results below 40% do not attract APS points, while the 2027 Undergraduate Prospectus only states that each of the six subject percentages is divided by 10 and does not restate the below-40 rule. Bokamoso provisionally applies the 2027 percentage ÷ 10 formula; confirm this score with Rhodes because the current 2027 source does not resolve the boundary.'
+        res.reviewNotes ??= []
+        res.reviewNotes.push(warning)
+        res.notes.push(warning)
+      }
       if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six Rhodes subjects are entered. Add all six for a complete APS estimate.`)
       if (!bestIn(marks, ENGLISH)) res.notes.push('Rhodes requires English in the six-subject APS calculation.')
       if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more course-required subjects have not been entered; the course-specific Rhodes APS may be incomplete.')
