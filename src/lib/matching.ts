@@ -504,7 +504,7 @@ export function evaluateCourse(
   const ukznTopBandUncertain = uni.id === 'ukzn' &&
     result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
   const upSubjectSelectionUncertain = uni.id === 'up' &&
-    result.reviewNotes?.some((note) => note.includes('does not explicitly confirm a highest-six selection rule'))
+    result.reviewNotes?.some((note) => note.includes('does not confirm a highest-six rule'))
   if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain || ukznTopBandUncertain || upSubjectSelectionUncertain) status = 'review'
 
   // A missing numeric programme floor must never become a zero-point offer. Keep
