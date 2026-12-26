@@ -501,3 +501,23 @@ The official Undergraduate Prospectus 2027, printed page 50, confirms the curren
 The matching implementation and regression suite now explicitly test every published band, the six-best selection when more than six academic marks are entered, the separate LO component and the exact 60% LO boundary. The method maximum remains 49 (6 × 8 + 1). UFS programme-specific subject criteria and merit selection are not inferred from the general AP calculation.
 
 Primary source: UFS, Undergraduate Prospectus 2027, printed page 50: https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf
+
+
+## SMU school-page verification refresh — 26 December 2026
+
+A current check of official live school pages reconfirms that SMU has several distinct NSC constructions, not one general APS:
+- Medicine publishes the 1–7 conversion and APS 38, while its pre-selection score is 29.
+- Dentistry publishes the same 1–7 conversion and APS 37, while its pre-selection score is 23.
+- Pharmacy publishes an 8-point conversion only for marks 50–100%, so its 0–49% bands remain unavailable. Its admissions page says BPRA01; the School programme list and Registrar page say BPHA01.
+- Health Care Sciences admissions currently publishes Nursing APS 25 or a combined 16 across the first four listed subjects. A separate department programme page still gives a different 21-point construction plus Computer Literacy NQF Level 3.
+- Science and Technology publishes programme-specific subject-point requirements, not a common NSC percentage conversion.
+
+The official 2027 application and first-time-entry registration notices establish dates for the 2027 cycle, but do not date-stamp the separate school scoring pages. Keep all 20 SMU records unscored and the institutional method pending until SMU confirms the applicable 2027 formula, the Pharmacy lower bands, the code mismatch and the Nursing route hierarchy.
+
+Sources:
+- Medicine: https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
+- Dentistry: https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/
+- Pharmacy: https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
+- Health Care Sciences: https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
+- Health Care Sciences programme list: https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/
+- 2027 registration guidelines: https://www.smu.ac.za/students/apply/registration/
