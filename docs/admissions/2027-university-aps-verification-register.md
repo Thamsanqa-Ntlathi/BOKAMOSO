@@ -1,6 +1,6 @@
 # 2027 university APS verification register — 2027 intake
 
-Checked: 21 December 2026  
+Checked: 26 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
 ## Completed source review: University of Cape Town (UCT) — 2027 programme routes
@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-Current development-branch snapshot (25 December 2026): the university catalogue contains **518 programme records across all 26 public universities**. **20 institutional APS/AP methods are configured and six remain pending:** MUT, SMU, SPU, UFH, UNIZULU and VUT. DUT's general 2027 NSC method was resolved in the completed audit below.
+Current development-branch snapshot (26 December 2026): the university catalogue contains **518 programme records across all 26 public universities**. **19 institutional APS/AP/AS methods are configured and seven remain pending:** MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT. The seven pending institutions have **179 programme research leads** retained as source-backed references only; none produces an APS or eligibility outcome. UMP was moved back to pending after the audit found that its half-Life-Orientation rule is published on the Foundation Phase BEd page only and cannot be generalised to every programme or assumed to be the 2027 method. See [the UMP audit](2026-ump-audit.md). DUT's general 2027 NSC method was resolved by the official 2027 Study Opportunities guide.
 
 ## Completed in this change: University of South Africa (UNISA)
 
@@ -153,7 +153,7 @@ Sources:
 - Official TUT 2027 General Information for First Year Enrolment: https://www.tut.ac.za/media/tshwane-interim/site-content/documents/2027-General-Information-for-First-Year-Enrolment.pdf
 - TUT 2027 First Year Course Information prospectus: https://devwww.tut.ac.za/media/tshwane-interim/site-content/documents/First-Year-Course_Information.pdf
 
-## Remaining six institutions — evidence review (as at 17 December 2026)
+## Historical second-pass evidence review — six institutions pending as at 17 December 2026
 
 The earlier second-pass snapshot below is retained as a dated research record; DUT has since been resolved by the official 2027 Study Opportunities guide and is no longer a pending method.
 
