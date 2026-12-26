@@ -258,6 +258,8 @@ export function evaluateCourse(
   // Legacy compatibility only; see the recomputation note below.
   _aps?: ApsResult,
 ): CourseMatch {
+  // This legacy input is intentionally ignored: ApsResult has no profile fingerprint.
+  void _aps
   const bonusSubjects = course.apsBonusSubjects ?? []
   const profileInputIssue = getProfileInputIssue(profile)
   // UNISA publishes a six-recognised-subject score. Its programme subject
