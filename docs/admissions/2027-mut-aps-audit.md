@@ -4,6 +4,14 @@
 **Institution:** Mangosuthu University of Technology (MUT)  
 **Calculator status:** Pending — do not calculate a university-wide MUT score.
 
+## Official live-page recheck — 26 December 2026
+
+The canonical MUT Admission Requirements page was re-opened on 26 December 2026. It continues to state that each faculty's points aggregate is calculated from the **best five subjects** presented by an applicant. Its live NSC matrix currently publishes 40–49% = 3 points, 50–59% = 4, 60–69% = 5, 70–79% = 6, 80–89% = 7 and 90–100% = 8. It publishes no NSC row for 0–39%, and the page does not state whether Life Orientation contributes to the aggregate or is excluded. The page also says faculty thresholds are listed in the CAO handbook and that some departments apply compulsory entrance tests.
+
+This recheck confirms the existing unresolved items; it does not complete the scoring specification. The page is not dated as a 2027 policy, the lower NSC band treatment remains unpublished, and there is still no general Life Orientation instruction. Keep MUT unscored. Do not infer that 0–39% earns zero, one point or exclusion, and do not silently include or exclude LO.
+
+Source: [MUT official Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) (live page reviewed 26 December 2026; intake year not stated).
+
 ## Official 2027 institutional calendar cross-check — 23 December 2026
 
 The current MUT faculty navigation links **University Calendar 2027** to the official institutional calendar at:
