@@ -110,6 +110,25 @@ try {
   assert.equal(orbitBoilermaker?.saqaId, '93626')
   assert.ok(orbitBoilermaker?.statusNote?.includes('same ID'),
     'The source-published duplicate Carpenter/Boilermaker SAQA ID must remain visible for confirmation')
+  const orbitQctoSearch = searchCollegeOfferings('93626')
+  assert.deepEqual(
+    orbitQctoSearch.filter((offering) => offering.college === 'Orbit TVET College').map((offering) => offering.id).sort(),
+    ['orbit-occupational-boilermaker', 'orbit-occupational-carpenter-joiner'],
+    'The duplicate SAQA ID must be searchable and return the two source-published occupational records')
+  assert.ok(searchCollegeOfferings('118792').some((offering) =>
+    offering.id === 'orbit-occupational-ai-software-developer'),
+    'Search must find a college offering by its SAQA identifier')
+  assert.ok(searchCollegeOfferings('2,670 workplace hours').some((offering) =>
+    offering.id === 'orbit-nated-mechanical') &&
+    searchCollegeOfferings('2,670 workplace hours').some((offering) =>
+    offering.id === 'orbit-nated-electrical'),
+    'Search must include the published workplace-hour requirement for N4–N6 engineering routes')
+  assert.ok(searchCollegeOfferings('Technical Mathematics at 40%').some((offering) =>
+    offering.id === 'orbit-occupational-electrician'),
+    'Search must include source-backed programme-specific entry requirements')
+  assert.equal(searchCollegeOfferings('NATED N1–N6').filter((offering) =>
+    offering.college === 'Orbit TVET College').length, 11,
+    'Search must return every Orbit NATED listing when the transition warning is queried')
   assert.equal(offeringsForCollege('Buffalo City TVET College').length, 0,
     'An untranscribed college must not receive invented NC(V) or NATED programme listings')
   assert.equal(offeringsForCollege('Letaba TVET College').length, 13,
