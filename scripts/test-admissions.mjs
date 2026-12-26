@@ -2587,6 +2587,9 @@ try {
   assert.ok(smu.methodNote.includes('combined first-four score 16') &&
     smu.methodNote.includes('programme-specific constructions'),
   'SMU card must preserve the Health Care Sciences route variation')
+  assert.ok(smu.methodNote.includes('SMU 2026/2027 Undergraduate Prospectus') &&
+    smu.methodNote.includes('flip-book target does not expose inspectable prospectus pages'),
+  'SMU learner guidance must acknowledge the official 2026/2027 prospectus link without implying that its inaccessible viewer confirms a common APS formula')
   assert.equal(smuCourses.length, 20,
     'SMU should expose 20 source-linked programme research leads including the distinct, review-only Medicine ECP route')
   assert.ok(smuCourses.every((course) =>
