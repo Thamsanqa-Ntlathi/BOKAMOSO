@@ -1245,6 +1245,9 @@ try {
     ['sepedi-fal', 50], ['life-orientation', 50],
   ])
   const ulUniversity = UNIVERSITY_MAP.ul
+  assert.match(ulUniversity.methodNote, /separate table titled APS Conversion Table for Non-NSC examinations/)
+  assert.match(ulUniversity.methodNote, /not the general NSC APS table/,
+    'UL must not apply the separate non-NSC conversion table’s NSC 8 equivalence to ordinary NSC marks')
   const ulPhysicalSciences = COURSES.find((course) => course.id === 'ul-bsc-physical-sciences')
   const ulMedicine = COURSES.find((course) => course.id === 'ul-mbchb')
   assert.ok(ulPhysicalSciences && ulMedicine, 'UL 2027 science and medicine programme records must exist')
