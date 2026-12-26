@@ -841,6 +841,64 @@ try {
   assert.ok(wsuAps.counted.some((item) => item.subject === 'physical-sciences'), 'A course-required subject must be forced into WSU Category 2')
   assert.ok(!wsuAps.counted.some((item) => item.subject === 'life-orientation'), 'WSU general APS must exclude Life Orientation')
 
+  // The three worked examples printed in WSU's official 2027 Undergraduate
+  // Information Brochure (APS Conversion Table and Example of APS Computation)
+  // are used as golden regression fixtures for Category 1, Category 2 and the
+  // Education-only Category 3 Life Orientation contribution.
+  const wsuOfficialExampleOne = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['english-fal', 55], ['isixhosa-hl', 60], ['maths-lit', 80],
+    ['history', 62], ['geography', 55], ['economics', 91],
+    ['life-orientation', 90],
+  ]))
+  assert.equal(wsuOfficialExampleOne.counted.filter((item) => item.category === 'category1')
+    .reduce((sum, item) => sum + item.points, 0), 9,
+    'WSU 2027 worked example 1 Category 1 must total 9 points')
+  assert.equal(wsuOfficialExampleOne.counted.filter((item) => item.category === 'category2')
+    .reduce((sum, item) => sum + item.points, 0), 24,
+    'WSU 2027 worked example 1 Category 2 must total 24 points')
+  assert.equal(wsuOfficialExampleOne.total, 33,
+    'WSU 2027 official worked example 1 must reproduce the published total of 33')
+  assert.equal(wsuOfficialExampleOne.counted.length, 6,
+    'WSU 2027 worked example 1 must count exactly two language and four other subjects')
+  assert.ok(!wsuOfficialExampleOne.counted.some((item) => item.subject === 'life-orientation'),
+    'WSU 2027 worked example 1 must exclude Life Orientation from a non-Education APS')
+
+  const wsuOfficialExampleTwo = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['english-fal', 65], ['isixhosa-hl', 52], ['maths', 55],
+    ['life-sciences', 50], ['geography', 70], ['accounting', 49],
+    ['physical-sciences', 65], ['life-orientation', 85],
+  ]), [], ['life-orientation'])
+  assert.equal(wsuOfficialExampleTwo.counted.filter((item) => item.category === 'category1')
+    .reduce((sum, item) => sum + item.points, 0), 9,
+    'WSU 2027 worked example 2 Category 1 must total 9 points')
+  assert.equal(wsuOfficialExampleTwo.counted.filter((item) => item.category === 'category2')
+    .reduce((sum, item) => sum + item.points, 0), 19,
+    'WSU 2027 worked example 2 Category 2 must total 19 points')
+  assert.equal(wsuOfficialExampleTwo.counted.find((item) => item.category === 'category3')?.points, 7,
+    'WSU 2027 worked example 2 must add 7 points for 85% Life Orientation as Category 3')
+  assert.equal(wsuOfficialExampleTwo.total, 35,
+    'WSU 2027 official worked example 2 must reproduce the published Education total of 35')
+  assert.equal(wsuOfficialExampleTwo.max, 56,
+    'WSU 2027 Education example must display the seven-subject 56-point maximum')
+  assert.equal(wsuOfficialExampleTwo.counted.filter((item) => item.subject === 'life-orientation').length, 1,
+    'WSU 2027 worked example 2 must count Life Orientation exactly once in Category 3')
+
+  const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
+    ['english-fal', 40], ['isixhosa-hl', 62], ['maths', 59],
+    ['life-sciences', 67], ['accounting', 80], ['physical-sciences', 55],
+    ['life-orientation', 80],
+  ]))
+  assert.equal(wsuOfficialExampleThree.counted.filter((item) => item.category === 'category1')
+    .reduce((sum, item) => sum + item.points, 0), 8,
+    'WSU 2027 worked example 3 Category 1 must total 8 points')
+  assert.equal(wsuOfficialExampleThree.counted.filter((item) => item.category === 'category2')
+    .reduce((sum, item) => sum + item.points, 0), 20,
+    'WSU 2027 worked example 3 Category 2 must total 20 points')
+  assert.equal(wsuOfficialExampleThree.total, 28,
+    'WSU 2027 official worked example 3 must reproduce the published total of 28')
+  assert.equal(wsuOfficialExampleThree.counted.length, 6,
+    'WSU 2027 worked example 3 must count six subjects and exclude Life Orientation')
+
   const wsuBoundaryAps = computeAps(UNIVERSITY_MAP.wsu, profile([
     ['english-hl', 30], ['sepedi-fal', 60], ['maths', 70],
     ['physical-sciences', 65], ['life-sciences', 55], ['geography', 50],
