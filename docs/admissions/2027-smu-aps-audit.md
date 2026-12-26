@@ -1,8 +1,16 @@
 # Sefako Makgatho Health Sciences University (SMU) — 2027 APS verification audit
 
-**Review date:** 19 December 2026  
+**Review date:** 26 December 2026  
 **Institution:** Sefako Makgatho Health Sciences University  
 **Calculator status:** Pending — do not calculate a university-wide SMU score.
+
+## Official Pharmacy-page recheck — 26 December 2026
+
+The live official School of Pharmacy admissions page was re-opened on 26 December 2026. It still labels the qualification **B PHARM PROGRAMME (BPRA01)**, requires Life Sciences 5, Mathematics 5, Physical Sciences 5, English 5, Life Orientation 4, and two additional subjects at Level 4, with a stated minimum total of 32 points. Its NSC percentage conversion still begins at 50–59% = 4 points and continues through 90–100% = 8 points; no 0–49% bands are published. The same page says the university's rules and admission requirements are subject to amendments approved after publication, and the page itself gives no clearly labelled 2027 intake edition.
+
+This current-page recheck confirms rather than resolves the Pharmacy blocker: a full learner APS cannot be computed from the published percentage table for applicants with any subject below 50%, and the BPharm programme-code disagreement with other current SMU sources remains. Do not backfill lower bands from the older prospectus or extrapolate a universal SMU conversion. Keep all SMU school routes unscored pending a complete, intake-confirmed institutional or school-specific specification.
+
+Source: [SMU official Pharmacy Undergraduate Admission Requirements](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/) (live page reviewed 26 December 2026).
 
 ## Executive finding
 
