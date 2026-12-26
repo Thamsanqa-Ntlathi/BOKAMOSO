@@ -1725,6 +1725,53 @@ try {
     'Stellenbosch general average must retain its percentage-scale maximum')
 
 
+  const rhodes = UNIVERSITY_MAP.ru
+  const rhodesExampleAps = computeAps(rhodes, profile([
+    ['english-hl', 78], ['sepedi-hl', 74], ['maths', 65],
+    ['life-sciences', 75], ['accounting', 72], ['history', 69],
+    ['life-orientation', 68], ['ap-maths', 60],
+  ]))
+  assert.equal(rhodesExampleAps.counted.length, 6,
+    'Rhodes must count six subjects in its 2027 NSC APS')
+  assert.equal(rhodesExampleAps.total, 43.3,
+    'Rhodes must reproduce the 2027 prospectus example total using six subject percentages divided by ten')
+  assert.ok(!rhodesExampleAps.counted.some((item) =>
+    item.subject === 'life-orientation' || item.subject === 'ap-maths'),
+  'Rhodes must exclude Life Orientation and Advanced Programme Mathematics from its six-subject APS')
+  assert.equal(rhodesExampleAps.max, 60,
+    'Rhodes must retain the 60-point maximum for six percentage-divided-by-ten subjects')
+
+  const rhodesBelowForty = computeAps(rhodes, profile([
+    ['english-hl', 60], ['maths', 39], ['physical-sciences', 90],
+    ['accounting', 90], ['life-sciences', 90], ['geography', 90],
+    ['life-orientation', 100],
+  ]), [['maths'], ['physical-sciences']])
+  assert.ok(rhodesBelowForty.counted.some((item) =>
+    item.subject === 'maths' && item.points === 3.9),
+  'Rhodes must preserve the literal 2027 percentage-divided-by-ten estimate for a selected 39% mark')
+  assert.ok(rhodesBelowForty.reviewNotes?.some((note) =>
+    note.includes('2026 Undergraduate Information Booklet') && note.includes('does not restate the below-40 rule')),
+  'A selected Rhodes mark below 40% must be flagged because the 2026 and 2027 source wording differs')
+
+  const rhodesAtForty = computeAps(rhodes, profile([
+    ['english-hl', 60], ['maths', 40], ['physical-sciences', 90],
+    ['accounting', 90], ['life-sciences', 90], ['geography', 90],
+    ['life-orientation', 100],
+  ]), [['maths'], ['physical-sciences']])
+  assert.ok(!rhodesAtForty.reviewNotes?.some((note) => note.includes('below-40 rule')),
+    'Rhodes’ exact 40% boundary must not be treated as below 40%')
+
+  const rhodesBcomReview = matchesForUniversity(rhodes, profile([
+    ['english-hl', 60], ['maths', 90], ['physical-sciences', 90],
+    ['accounting', 90], ['life-sciences', 90], ['geography', 35],
+    ['life-orientation', 100],
+  ])).find((match) => match.course.id === 'rhodes-bcom')
+  assert.ok(rhodesBcomReview,
+    'The Rhodes BCom course must remain available for the low-mark boundary regression')
+  assert.equal(rhodesBcomReview.aps.total, 45.5)
+  assert.equal(rhodesBcomReview.status, 'review',
+    'A Rhodes course whose provisional APS includes a below-40 mark must not be presented as confirmed eligibility')
+
   const nmu = UNIVERSITY_MAP.nmu
   assert.equal(nmu.method, 'nmu', 'NMU must use its raw-percentage Applicant Score method')
   const nmuMarks = [
