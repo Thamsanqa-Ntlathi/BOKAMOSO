@@ -89,10 +89,15 @@ try {
   assert.ok(orbitEngineeringNated.every((offering) =>
     offering.levelLabel.includes('1 trimester per level') &&
     offering.campus === 'Brits, Mankwe and Rustenburg Campuses' &&
-    !offering.statusNote &&
+    offering.statusNote?.includes('NATED N1–N6 programmes are being phased out') &&
+    offering.statusSourceUrl?.includes('2026%20Info%20Sheet') &&
     offering.entryRequirements?.includes('Mathematics and Physical Science') &&
     offering.entryRequirements?.includes('not Mathematical Literacy'),
-  ), 'N4–N6 Electrical and Mechanical remain listed at all three campuses; only N1–N3 appears as phasing out')
+  ), 'N4–N6 engineering rows must retain the specific Report 191 table and separately flag the 2026 Info Sheet transition statement')
+  assert.ok(orbit.filter((offering) => offering.system === 'NATED / Report 191').every((offering) =>
+    offering.statusNote?.includes('new enrolments will transition to occupational programmes') &&
+    offering.statusSourceUrl === 'https://www.orbitcollege.co.za/2026%20Info%20Sheet%20(Website).pdf',
+  ), 'Every NATED row must show the conflict between the broad transition statement and specific Report 191 listings')
   const orbitNcVRobotics = orbit.find((offering) => offering.id === 'orbit-ncv-programming-robotics')
   assert.equal(orbitNcVRobotics?.campus, 'Brits, Mankwe and Rustenburg Campuses',
     'Orbit Programming and Robotics is listed across all three campuses in the 2026 fee structure')
