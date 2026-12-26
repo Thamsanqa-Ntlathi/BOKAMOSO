@@ -453,3 +453,15 @@ Official sources:
 - 2027 Study Guide: https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 - 2026 General Prospectus, section 3.5.3–3.5.5: https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
 
+
+
+## UMP general-method release hold — 26 December 2026
+
+The official UMP Almanac 2026 establishes a seven-subject NSC structure (two languages, Mathematics or Mathematical Literacy, Life Orientation and three programme-dependent electives), but states that the Almanac is valid for the **2026 academic year** and does not supply a complete general percentage-to-points table or universal LO weighting. The current official Foundation Phase BEd page alone states that LO points are halved. That qualification-specific instruction was previously applied to all UMP programme scores in Bokamoso; this was too broad.
+
+The 2027 online application page confirms the 2027 admission cycle but not the missing APS calculation. UMP has therefore been moved to **pending / no score**. Its six programme records retain their APS minimums and subject thresholds as references but stay review-only. The general calculator must not be re-enabled until UMP confirms the 2027 scale, subject basket, LO weighting and programme exceptions.
+
+Sources:
+- UMP Almanac 2026, printed pages 3 and 97: https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US
+- UMP Foundation Phase BEd admissions page (programme-specific LO halving; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching
+- UMP 2027 online applications: https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications
