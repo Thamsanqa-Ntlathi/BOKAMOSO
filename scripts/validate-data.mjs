@@ -120,6 +120,31 @@ for (const row of universityRows) {
   else assert(typeof row.max === 'number' && row.max > 0, `${row.name} has a configured method but no valid score maximum.`)
 }
 
+const apsSource = readSource('src/lib/aps.ts')
+const implementedApsMethods = new Set()
+let hasFailClosedApsDefault = false
+function collectApsMethodCases(node) {
+  if (ts.isSwitchStatement(node) && node.expression.getText(apsSource) === 'uni.method') {
+    for (const clause of node.caseBlock.clauses) {
+      if (ts.isCaseClause(clause) && ts.isStringLiteral(clause.expression)) {
+        implementedApsMethods.add(clause.expression.text)
+      } else if (ts.isDefaultClause(clause)) {
+        hasFailClosedApsDefault = true
+      }
+    }
+  }
+  ts.forEachChild(node, collectApsMethodCases)
+}
+collectApsMethodCases(apsSource)
+for (const row of universityRows) {
+  if (row.method !== 'pending') {
+    assert(implementedApsMethods.has(row.method),
+      `${row.name} is configured with APS method "${row.method}", but computeAps has no matching implementation.`)
+  }
+}
+assert(hasFailClosedApsDefault,
+  'computeAps must fail closed when an unknown university APS method reaches its scoring switch.')
+
 const courseObjects = arrayElements(findVariableInitializer(courseSource, 'COURSES'))
   .filter(ts.isObjectLiteralExpression)
 function collectCoursePushes(node) {
