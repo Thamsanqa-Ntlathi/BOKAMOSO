@@ -476,7 +476,27 @@ export function evaluateCourse(
   const cputFormulaRequirementMissing = uni.method === 'cput' &&
     gaps.some((gap) => gap.startsWith('CPUT Method ') && gap.includes(' requires '))
   const tutScoreIncomplete = uni.method === 'tut' && result.counted.length < 6
-  const cutSelectionTestRequired = uni.method === 'cut' && result.total >= 22 && result.total <= 26
+  const cutNscSixOfSevenFailure = uni.method === 'cut' &&
+    gaps.some((gap) => gap.includes('CUT NSC endorsement requires passes in at least 6 of the 7 subjects'))
+  const cutLoMark = profile.subjects
+    .filter((item) => item.subject === 'life-orientation' && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+    .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+  const cutKnownNscSubjectFailure = uni.method === 'cut' && course.nscEndorsement !== undefined && (
+    cutNscSixOfSevenFailure ||
+    profile.subjects.some((item) =>
+      item.subject.endsWith('-hl') && typeof item.mark === 'number' &&
+      Number.isFinite(item.mark) && item.mark >= 0 && item.mark < 40,
+    ) ||
+    profile.subjects.some((item) =>
+      ENGLISH.includes(item.subject) && typeof item.mark === 'number' &&
+      Number.isFinite(item.mark) && item.mark >= 0 && item.mark < 30,
+    )
+  )
+  const cutSelectionTestRequired = uni.method === 'cut' &&
+    result.total >= 22 && result.total <= 26 &&
+    !cutKnownNscSubjectFailure &&
+    missedSubjects === 0 &&
+    (cutLoMark < 0 || cutLoMark >= 50)
   if (
     (institutionalApsIncomplete && !wsuSecondLanguageMissing && !cputFormulaRequirementMissing) ||
     tutScoreIncomplete ||
@@ -493,13 +513,11 @@ export function evaluateCourse(
     result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
   const upSubjectSelectionUncertain = uni.id === 'up' &&
     result.reviewNotes?.some((note) => note.includes('does not confirm a highest-six rule'))
-  const cutNscSixOfSevenFailure = uni.method === 'cut' &&
-    gaps.some((gap) => gap.includes('CUT NSC endorsement requires passes in at least 6 of the 7 subjects'))
   const cutBelowThirtyUncertain = uni.method === 'cut' &&
-    !cutNscSixOfSevenFailure &&
+    !cutKnownNscSubjectFailure &&
     result.reviewNotes?.some((note) => note.includes('published NSC conversion table does not state the points'))
   const cutDeanDiscretion = uni.method === 'cut' &&
-    !cutNscSixOfSevenFailure &&
+    !cutKnownNscSubjectFailure &&
     missedSubjects === 0 &&
     result.reviewNotes?.some((note) => note.includes('Faculty Dean’s discretion'))
   const ulHundredBoundaryUncertain = uni.id === 'ul' &&
