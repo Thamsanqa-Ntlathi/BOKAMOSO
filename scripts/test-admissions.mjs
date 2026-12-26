@@ -1762,15 +1762,18 @@ try {
     'Rhodes’ exact 40% boundary must not be treated as below 40%')
 
   const rhodesBcomReview = matchesForUniversity(rhodes, profile([
-    ['english-hl', 60], ['maths', 90], ['physical-sciences', 90],
-    ['accounting', 90], ['life-sciences', 90], ['geography', 35],
-    ['life-orientation', 100],
+    ['english-hl', 90], ['sepedi-hl', 90], ['maths', 90],
+    ['physical-sciences', 90], ['accounting', 90], ['geography', 35],
+    ['life-orientation', 90],
   ])).find((match) => match.course.id === 'rhodes-bcom')
   assert.ok(rhodesBcomReview,
     'The Rhodes BCom course must remain available for the low-mark boundary regression')
-  assert.equal(rhodesBcomReview.aps.total, 45.5)
+  assert.equal(rhodesBcomReview.aps.total, 53.5,
+    'The Rhodes BCom review profile must include six eligible subjects, including the 35% subject')
   assert.equal(rhodesBcomReview.status, 'review',
-    'A Rhodes course whose provisional APS includes a below-40 mark must not be presented as confirmed eligibility')
+    'A Rhodes course meeting the published BCom thresholds with a selected below-40 mark must not be presented as confirmed eligibility')
+  assert.ok(rhodesBcomReview.aps.reviewNotes?.some((note) => note.includes('2026 Undergraduate Information Booklet')),
+    'The Rhodes BCom result must surface the source-year warning on the course match itself')
 
   const nmu = UNIVERSITY_MAP.nmu
   assert.equal(nmu.method, 'nmu', 'NMU must use its raw-percentage Applicant Score method')
