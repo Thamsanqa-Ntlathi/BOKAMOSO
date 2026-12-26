@@ -269,15 +269,14 @@ export function evaluateCourse(
         .filter((req) => !req.anyOf.some((subject) => bonusSubjects.includes(subject)))
         .flatMap((req) => Array.from({ length: Math.max(1, req.minSubjects ?? 1) }, () => req.anyOf))
   )
-  // A precomputed score may only be reused for a verified institution. A stale or
-  // incorrectly shared score must never leak into a pending institution's results.
-  const result = uni.method === 'pending'
-    ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
-    : uni.method === 'cput'
-      ? computeAps(uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1')
-      : aps?.uni.id === uni.id
-        ? aps
-        : computeAps(uni, profile, apsSubjectGroups, bonusSubjects)
+  // ApsResult does not carry the learner-profile fingerprint or programme
+  // subject basket used to calculate it. Reusing even a same-university score
+  // can therefore leak a stale learner's marks or omit a compulsory course
+  // subject. Keep the optional argument for call-site compatibility, but always
+  // derive this match from the current profile and this course's published basket.
+  const result = computeAps(
+    uni, profile, apsSubjectGroups, bonusSubjects, course.apsMethod ?? 'method1',
+  )
 
   // A pending institution can still have source-backed programme records.
   // Surface them as unscored research leads, never as qualifies/misses based
