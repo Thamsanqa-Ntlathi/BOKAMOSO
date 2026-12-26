@@ -41,7 +41,7 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 | UFS | Configured; 2027 method | Six best academic subjects; 0–29% earns zero; one additional LO point is awarded from 60%. Programme subject minima and selection criteria remain separate. |
 | UFH | **Pending — no score** | Live 2027 production admissions page confirms a seven-point scale and exposes seven required input pairs (two languages, Mathematics, LO and three “Select 1” subjects), but does not publish the complete conversion or explain how the three subject slots are selected when more subjects are available. LO contribution outside the explicitly described faculty scope remains unresolved. See [UFH audit](2027-ufh-aps-audit.md). |
 | UL | Configured; 100% boundary provisional | Six recognised 20-credit subjects selected around faculty programme requirements; LO excluded. The 2027 NSC table states 80–99%=7 but does not define exactly 100%; Bokamoso provisionally assigns 7 and flags any selected 100% mark. |
-| UMP | Configured; route scope retained | Seven prescribed subjects: two languages (one English), Mathematics or Mathematical Literacy, LO and the best three other eligible subjects. The current Foundation Phase BEd page says LO points are halved. Maximum is 45.5 (six subjects × 7 plus half of LO's 7); programme-specific subject minima apply. |
+| UMP | **Pending — no score** | The 2026 Almanac confirms a seven-subject structure (two languages, Mathematics/Maths Literacy, LO and three programme-dependent electives) but does not give a complete conversion or general LO weighting. The current Foundation Phase BEd page alone halves LO; this cannot be generalised to all programmes or treated as a confirmed 2027 rule. The 2027 application page confirms the cycle but does not resolve scoring. See [UMP audit](2026-ump-audit.md). |
 | UNIVEN | Configured; 2027 method | Best seven subjects excluding LO; marks below 40% earn no APS points; included percentages are divided by ten. General degree entry and programme-specific subject requirements are checked separately. |
 | UNIZULU | **Pending — no score** | 2026 faculty handbooks show different subject baskets and scales; a 2027-labelled external copy lacks confirmed provenance and omits key universal rules. The official current registrar-linked brochure remains 2025/2026. No common 2027 method is established. See [UNIZULU audit](2027-unizulu-aps-audit.md). |
 | VUT | **Pending — no score** | 2027 faculty prospectuses publish partial, faculty-specific tables, but counted-subject selection, bonus stacking and cross-faculty scope remain unresolved. NC(V) routes are distinct from NSC APS and are not scored by this calculator. See [VUT audit](2027-vut-audit.md). |
@@ -50,9 +50,9 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 ## Current completion assessment
 
 - **26/26** public universities are represented in the directory.
-- **20/26** have a configured general or programme-specific scoring method.
-- **6/26** remain safely unscored: MUT, SMU, SPU, UFH, UNIZULU and VUT.
-- The 20 configured methods are **not all release-clean**. Explicitly documented provisional or scope limitations remain for UCT, UP, UKZN, NWU, Stellenbosch, CUT, TUT, UL, UMP and WSU, among other programme-specific limitations.
+- **19/26** have a configured general or programme-specific scoring method.
+- **7/26** remain safely unscored: MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT.
+- The 19 configured methods are **not all release-clean**. Explicitly documented provisional or scope limitations remain for UCT, UP, UKZN, NWU, Stellenbosch, CUT, TUT, UL and WSU, among other programme-specific limitations.
 - Therefore, “20 configured” must not be described as “20 fully verified.” A method's presence in the calculator is an implementation fact, not proof that every intake, faculty and qualification variant is settled.
 
 ## Work required to reach 100%
