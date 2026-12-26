@@ -394,6 +394,15 @@ try {
     expectedPendingUniversityIds,
     'All six institutions with unresolved official methods must remain explicitly pending',
   )
+  const mutUniversityForSourceGuard = UNIVERSITY_MAP.mut
+  assert.equal(mutUniversityForSourceGuard.method, 'pending', 'MUT must stay unscored until its full 2027 method is verified')
+  assert.equal(mutUniversityForSourceGuard.max, 0, 'MUT must not expose a provisional APS maximum')
+  assert.match(mutUniversityForSourceGuard.methodNote, /five NSC subjects at Level 4 for diploma study or Level 3 for access courses/,
+    'MUT learner guidance must distinguish its published subject entry minimums from the APS formula')
+  assert.match(mutUniversityForSourceGuard.methodNote, /English HL\/FAL Level 4/,
+    'MUT learner guidance must retain the published general English minimum')
+  assert.match(mutUniversityForSourceGuard.methodNote, /does not say whether Life Orientation may satisfy that five-subject minimum/,
+    'MUT learner guidance must not imply that Life Orientation counts toward the five-subject entrance minimum')
   const highMarksPendingProfile = profile([
     ['english-fal', 96], ['sepedi-hl', 96], ['maths', 96], ['maths-lit', 96],
     ['tech-maths', 96], ['physical-sciences', 96], ['life-sciences', 96],

@@ -87,6 +87,22 @@ These are undated current-page references, not confirmed 2027 programme rules. T
 
 **Decision:** the 20 December recheck does not close the release gate. MUT remains pending: the live general page is undated, the 0–39% scoring range is absent, general LO treatment is unstated, and the general best-five formula conflicts with route-specific best-six and other programme baskets. No provisional score, points deficit or eligibility result is enabled.
 
+## Live official admission requirements recheck — 26 December 2026
+
+The current official [MUT Admission Requirements page](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) was opened again on 26 December 2026. It now provides a clearer statement of the general entrance checklist, while still not completing the APS method:
+
+- NSC applicants are expected to hold a Diploma pass; the page also lists an N3 alternative with 50% in Mathematics and English.
+- It says a minimum of **five subjects at NSC Level 4 for diploma study**, or **Level 3 for access courses**, and English Home Language or First Additional Language at Level 4.
+- It requires programme-specific subject combinations and says minimum points are faculty-specific and listed in the CAO handbook.
+- The same page says the points aggregate uses the best five subjects, but it does **not** say whether Life Orientation may satisfy the five-subject entrance minimum or whether that five-subject minimum is exactly the same basket used for the points aggregate.
+- Its NSC points matrix still starts at 40–49%=3 and contains no 0–39% row. It gives no university-wide Life Orientation scoring rule and does not state an intake year.
+
+The [MUT First-Year Prospectus 2026](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) remains the prospectus linked from the university's current navigation. Its general section gives a 25-point baseline and the same incomplete 40–100% conversion table; it does not resolve the five-subject/LO question for a 2027 university-wide method.
+
+The live [CAO Alternative Access Routes list for MUT](https://www.cao.ac.za/AlternativeAccess.aspx?InstituteID=MN) was also checked. It displays the same seven access-course names already transcribed from the CAO Handbook Entry 2027. The live list is a programme-discovery page, not a detailed admissions table or confirmation that a particular intake remains open; the handbook remains the source for the recorded route codes and subject thresholds.
+
+**Decision:** the additional general entrance checklist is useful learner guidance, but it is not a complete APS algorithm. Keep MUT at `method: 'pending'`, maximum 0 and review-only programme outcomes until the 0–39% band, the subject basket and Life Orientation scope are confirmed for the relevant intake. Do not treat the N3 alternative as an NSC percentage route.
+
 ## Findings
 
 MUT's current official general admissions page says faculty aggregates use the best five NSC subjects. The published matrix is:
