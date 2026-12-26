@@ -337,6 +337,7 @@ const NORTHLINK_SOURCE_CHECK_DATE = '2026-12-15'
 const SEDIBENG_SOURCE_CHECK_DATE = '2026-12-16'
 const EWC_SOURCE_CHECK_DATE = '2026-12-19'
 const TNC_SOURCE_CHECK_DATE = '2026-12-19'
+const ORBIT_SOURCE_CHECK_DATE = '2026-12-26'
 
 const collegeOffering = (
   id: string,
@@ -349,10 +350,18 @@ const collegeOffering = (
   statusNote?: string,
   statusSourceUrl?: string,
   sourceCheckedAt = COLLEGE_OFFERING_SOURCE_CHECK_DATE,
+  sourceYear?: number,
+  saqaId?: string,
+  durationLabel?: string,
+  entryRequirements?: string,
 ): TvetCollegeOffering => ({
   id, college, programme, system, levelLabel, sourceUrl, campus,
   ...(statusNote ? { statusNote } : {}),
   ...(statusSourceUrl ? { statusSourceUrl } : {}),
+  ...(sourceYear !== undefined ? { sourceYear } : {}),
+  ...(saqaId ? { saqaId } : {}),
+  ...(durationLabel ? { durationLabel } : {}),
+  ...(entryRequirements ? { entryRequirements } : {}),
   sourceCheckedAt,
 })
 
