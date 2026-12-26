@@ -45,7 +45,7 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 | UNIVEN | Configured; 2027 method | Best seven subjects excluding LO; marks below 40% earn no APS points; included percentages are divided by ten. General degree entry and programme-specific subject requirements are checked separately. |
 | UNIZULU | **Pending — no score** | 2026 faculty handbooks show different subject baskets and scales; a 2027-labelled external copy lacks confirmed provenance and omits key universal rules. The official current registrar-linked brochure remains 2025/2026. No common 2027 method is established. See [UNIZULU audit](2027-unizulu-aps-audit.md). |
 | VUT | **Pending — no score** | 2027 faculty prospectuses publish partial, faculty-specific tables, but counted-subject selection, bonus stacking and cross-faculty scope remain unresolved. NC(V) routes are distinct from NSC APS and are not scored by this calculator. See [VUT audit](2027-vut-audit.md). |
-| WSU | Configured; exact-30 boundary unresolved | Six subjects: English and another language plus the best four remaining subjects; LO excluded. The 2027 printed table overlaps at exactly 30% (Level 1 says 00–30; Level 2 says 30–39). Bokamoso uses the Level 2 value but flags any affected result for confirmation. |
+| WSU | Configured; exact-30 boundary unresolved; Education LO exception source-verified | General APS: English plus another language and the best four remaining subjects; LO excluded. The official 2027 brochure's Category 3 example explicitly adds the full LO band points for Foundation Phase BEd only; Bokamoso applies that as a course-specific extra subject, with a 56-point maximum, while ordinary routes remain out of 48. The printed table still overlaps at exactly 30% (Level 1 says 00–30; Level 2 says 30–39); Bokamoso provisionally uses Level 2 and flags affected results. |
 
 ## Current completion assessment
 
@@ -53,7 +53,7 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 - **19/26** have a configured general or programme-specific scoring method.
 - **7/26** remain safely unscored: MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT.
 - The 19 configured methods are **not all release-clean**. Explicitly documented provisional or scope limitations remain for UCT, UP, UKZN, NWU, Stellenbosch, CUT, TUT, UL and WSU, among other programme-specific limitations.
-- Therefore, “20 configured” must not be described as “20 fully verified.” A method's presence in the calculator is an implementation fact, not proof that every intake, faculty and qualification variant is settled.
+- Therefore, “19 configured” must not be described as “19 fully verified.” A method's presence in the calculator is an implementation fact, not proof that every intake, faculty and qualification variant is settled.
 
 ## Work required to reach 100%
 
