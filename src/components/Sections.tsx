@@ -46,6 +46,14 @@ export function HowItWorks() {
 }
 
 
+function formatCollegeSourceDate(value: string): string {
+  const [year, month, day] = value.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day))
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+
 export function TvetSection() {
   const [query, setQuery] = useState('')
   const [province, setProvince] = useState('All provinces')
@@ -60,7 +68,11 @@ export function TvetSection() {
       college.name.toLowerCase().includes(search) ||
       (college.aliases ?? []).some((alias) => alias.toLowerCase().includes(search)) ||
       programmes.some((programme) => programme.name.toLowerCase().includes(search) || programme.field.toLowerCase().includes(search)) ||
-      collegeOfferings.some((offering) => `${offering.programme} ${offering.system} ${offering.levelLabel} ${offering.campus ?? ''} ${offering.statusNote ?? ''}`.toLowerCase().includes(search))
+      collegeOfferings.some((offering) => [
+        offering.programme, offering.system, offering.levelLabel, offering.campus ?? '',
+        offering.statusNote ?? '', offering.saqaId ?? '', offering.durationLabel ?? '',
+        offering.entryRequirements ?? '',
+      ].join(' ').toLowerCase().includes(search))
     const matchesProvince = province === 'All provinces' || college.province === province
     return matchesText && matchesProvince
   }), [query, province])
@@ -185,6 +197,21 @@ export function TvetSection() {
                     {offering.college} · {offering.system} · {offering.levelLabel}
                     {offering.campus ? ` · ${offering.campus}` : ''}
                   </p>
+                  {(offering.durationLabel || offering.saqaId || offering.sourceYear !== undefined) && (
+                    <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                      {offering.durationLabel ? `Duration: ${offering.durationLabel}` : ''}
+                      {offering.saqaId ? ` · SAQA ID ${offering.saqaId}` : ''}
+                      {offering.sourceYear !== undefined ? ` · Source edition ${offering.sourceYear}` : ''}
+                    </p>
+                  )}
+                  {offering.entryRequirements && (
+                    <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                      Published entry information: {offering.entryRequirements}
+                    </p>
+                  )}
+                  <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                    Source checked: {formatCollegeSourceDate(offering.sourceCheckedAt)}
+                  </p>
                   {offering.statusNote && (
                     <div role="note" className="mt-2 rounded-lg border p-3 text-xs leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}>
                       <p className="font-semibold">Important programme note</p>
@@ -295,6 +322,21 @@ export function TvetSection() {
                               <p style={{ color: 'var(--ok-ink-soft)' }}>
                                 {offering.system} · {offering.levelLabel}
                                 {offering.campus ? ` · ${offering.campus}` : ''}
+                              </p>
+                              {(offering.durationLabel || offering.saqaId || offering.sourceYear !== undefined) && (
+                                <p className="mt-1" style={{ color: 'var(--ok-ink-soft)' }}>
+                                  {offering.durationLabel ? `Duration: ${offering.durationLabel}` : ''}
+                                  {offering.saqaId ? ` · SAQA ID ${offering.saqaId}` : ''}
+                                  {offering.sourceYear !== undefined ? ` · Source edition ${offering.sourceYear}` : ''}
+                                </p>
+                              )}
+                              {offering.entryRequirements && (
+                                <p className="mt-1 leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                                  Published entry information: {offering.entryRequirements}
+                                </p>
+                              )}
+                              <p className="mt-1" style={{ color: 'var(--ok-ink-soft)' }}>
+                                Source checked: {formatCollegeSourceDate(offering.sourceCheckedAt)}
                               </p>
                               {offering.statusNote && (
                                 <div role="note" className="mt-2 rounded-lg border p-3 leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}>
