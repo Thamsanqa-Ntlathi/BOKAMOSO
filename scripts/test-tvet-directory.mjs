@@ -30,14 +30,15 @@ try {
     'Lephalale must link to the current DHET institutional contact listing while its former college domain is unavailable')
   assert.ok(lephalale?.websiteLabel?.includes('DHET'),
     'Lephalale must not mislabel the DHET contact page as the college website')
-  assert.equal(TVET_COLLEGE_OFFERINGS.length, 345,
-    'The current college-page catalogue must contain 345 source-linked programme listings across sixteen colleges')
+  assert.equal(TVET_COLLEGE_OFFERINGS.length, 376,
+    'The current college-page catalogue must contain 376 source-linked programme listings across seventeen colleges')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     offering.sourceUrl.startsWith('https://') &&
     offering.sourceCheckedAt === (
-      offering.college === 'Sedibeng TVET College' ? '2026-12-16'
-        : ['Ekurhuleni West TVET College', 'Tshwane North TVET College'].includes(offering.college) ? '2026-12-19'
-          : ['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town', 'False Bay TVET College', 'Northlink TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'
+      offering.college === 'Orbit TVET College' ? '2026-12-26'
+        : offering.college === 'Sedibeng TVET College' ? '2026-12-16'
+          : ['Ekurhuleni West TVET College', 'Tshwane North TVET College'].includes(offering.college) ? '2026-12-19'
+            : ['Ekurhuleni East TVET College', 'Central Johannesburg TVET College', 'College of Cape Town', 'False Bay TVET College', 'Northlink TVET College'].includes(offering.college) ? '2026-12-15' : '2026-12-14'
     ),
   ), 'Every college-page course listing must carry an official source URL and its college-specific review date')
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
@@ -67,6 +68,43 @@ try {
     'TNC Fitter and Turner must preserve the published Temba campus and credits')
   assert.ok(tshwaneNorth.some((offering) => offering.programme === 'OC: Plumbing' && offering.campus === 'Soshanguve North Campus'),
     'TNC Plumbing must preserve the published Soshanguve North campus')
+  const orbit = offeringsForCollege('Orbit TVET College')
+  assert.equal(orbit.length, 31,
+    'Orbit must expose the source-backed 2026 NC(V), Report 191 and occupational catalogue tranche')
+  assert.equal(orbit.filter((offering) => offering.system === 'NC(V)').length, 10,
+    'Orbit must retain ten NC(V) programme-family routes from its official 2026 information sheet')
+  assert.equal(orbit.filter((offering) => offering.system === 'NATED / Report 191').length, 11,
+    'Orbit must retain eleven N4–N6 Report 191 programmes from its official 2026 route tables')
+  assert.equal(orbit.filter((offering) => offering.system === 'Occupational qualification').length, 10,
+    'Orbit must retain ten QCTO occupational qualification rows with the published SAQA identifiers')
+  assert.ok(orbit.every((offering) => offering.sourceYear === 2026 && offering.sourceCheckedAt === '2026-12-26'),
+    'Every Orbit entry must distinguish the 2026 source edition from the 26 December 2026 source-check date')
+  assert.ok(orbit.every((offering) => offering.sourceUrl.startsWith('https://www.orbitcollege.co.za/') || offering.sourceUrl.startsWith('https://orbitcollege.co.za/')),
+    'Every Orbit row must link to a source hosted by Orbit College')
+  const orbitEngineeringNated = orbit.filter((offering) =>
+    offering.system === 'NATED / Report 191' && ['Mechanical Engineering', 'Electrical Engineering'].includes(offering.programme),
+  )
+  assert.equal(orbitEngineeringNated.length, 2,
+    'The 2026 Report 191 table must retain both N4–N6 Engineering routes')
+  assert.ok(orbitEngineeringNated.every((offering) =>
+    offering.levelLabel.includes('1 trimester per level') &&
+    offering.campus === 'Brits, Mankwe and Rustenburg Campuses' &&
+    !offering.statusNote &&
+    offering.entryRequirements?.includes('Mathematics and Physical Science') &&
+    offering.entryRequirements?.includes('not Mathematical Literacy'),
+  ), 'N4–N6 Electrical and Mechanical remain listed at all three campuses; only N1–N3 appears as phasing out')
+  const orbitNcVRobotics = orbit.find((offering) => offering.id === 'orbit-ncv-programming-robotics')
+  assert.equal(orbitNcVRobotics?.campus, 'Brits, Mankwe and Rustenburg Campuses',
+    'Orbit Programming and Robotics is listed across all three campuses in the 2026 fee structure')
+  const orbitSdd = orbit.find((offering) => offering.id === 'orbit-ncv-ict-computer-science')
+  assert.ok(orbitSdd?.programme.includes('Software Design and Development') && orbitSdd.campus === 'Rustenburg Campus',
+    'The NC(V) software route must be labelled separately from Programming and Robotics')
+  const orbitCarpenter = orbit.find((offering) => offering.id === 'orbit-occupational-carpenter-joiner')
+  const orbitBoilermaker = orbit.find((offering) => offering.id === 'orbit-occupational-boilermaker')
+  assert.equal(orbitCarpenter?.saqaId, '93626')
+  assert.equal(orbitBoilermaker?.saqaId, '93626')
+  assert.ok(orbitBoilermaker?.statusNote?.includes('same ID'),
+    'The source-published duplicate Carpenter/Boilermaker SAQA ID must remain visible for confirmation')
   assert.equal(offeringsForCollege('Buffalo City TVET College').length, 0,
     'An untranscribed college must not receive invented NC(V) or NATED programme listings')
   assert.equal(offeringsForCollege('Letaba TVET College').length, 13,
@@ -80,8 +118,8 @@ try {
   assert.ok(TVET_COLLEGE_OFFERINGS.every((offering) =>
     TVET_COLLEGES.some((college) => college.name === offering.college),
   ), 'Every programme listing must store its college under the canonical directory name')
-  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 16,
-    'The source-backed college-page tranche must span sixteen public TVET colleges after the 2027 Tshwane North occupational addition')
+  assert.equal(new Set(TVET_COLLEGE_OFFERINGS.map((offering) => offering.college)).size, 17,
+    'The source-backed college-page tranche must span seventeen public TVET colleges after the Orbit programme addition')
 
 
   const cjc = offeringsForCollege('Central Johannesburg TVET College')
