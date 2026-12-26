@@ -505,7 +505,25 @@ export function evaluateCourse(
     result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
   const upSubjectSelectionUncertain = uni.id === 'up' &&
     result.reviewNotes?.some((note) => note.includes('does not confirm a highest-six rule'))
-  if (course.admissionReview || (status !== 'miss' && result.reviewNotes?.length) || tutSelectionUncertain || ukznTopBandUncertain || upSubjectSelectionUncertain) status = 'review'
+  const cutBelowThirtyUncertain = uni.method === 'cut' &&
+    result.reviewNotes?.some((note) => note.includes('published NSC conversion table does not state the points'))
+  const cutDeanDiscretion = uni.method === 'cut' &&
+    result.reviewNotes?.some((note) => note.includes('Faculty Dean’s discretion'))
+  const ulHundredBoundaryUncertain = uni.id === 'ul' &&
+    result.reviewNotes?.some((note) => note.includes('does not state how exactly 100% is treated'))
+  const wsuThirtyBoundaryUncertain = uni.method === 'wsu' &&
+    result.reviewNotes?.some((note) => note.includes('overlaps the Level 1 and Level 2 bands at exactly 30%'))
+  if (
+    course.admissionReview ||
+    (status !== 'miss' && result.reviewNotes?.length) ||
+    tutSelectionUncertain ||
+    ukznTopBandUncertain ||
+    upSubjectSelectionUncertain ||
+    cutBelowThirtyUncertain ||
+    cutDeanDiscretion ||
+    ulHundredBoundaryUncertain ||
+    wsuThirtyBoundaryUncertain
+  ) status = 'review'
 
   // A missing numeric programme floor must never become a zero-point offer. Keep
   // the institutional score visible, but label the course as review-only until
