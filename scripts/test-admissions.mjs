@@ -780,6 +780,24 @@ try {
     'WSU currently interprets a 30% counted mark using the Level 2 row')
   assert.ok(wsuBoundaryAps.reviewNotes?.some((note) => note.includes('overlaps the Level 1 and Level 2 bands at exactly 30%')),
     'A WSU APS containing an exactly 30% counted mark must be flagged for confirmation')
+
+  const wsuBoundaryCourse = {
+    id: 'test-wsu-unresolved-30-boundary',
+    uni: 'wsu',
+    name: 'WSU unresolved 30 percent boundary test',
+    faculty: 'Test',
+    minAps: 25,
+    requirements: [],
+    careers: [],
+  }
+  const wsuBoundaryMatch = evaluateCourse(wsuBoundaryCourse, UNIVERSITY_MAP.wsu, profile([
+    ['english-hl',30], ['sepedi-fal',60], ['maths',70],
+    ['physical-sciences',65], ['life-sciences',55], ['geography',50],
+  ]))
+  assert.equal(wsuBoundaryMatch.aps.total, 25,
+    'WSU test profile should provisionally score 25 using the Level 2 interpretation at exactly 30%')
+  assert.equal(wsuBoundaryMatch.status, 'review',
+    'WSU must not present a firm qualification where the overlapping 30% boundary may change the total')
   const wsuBoundaryCourse = {
     id: 'test-wsu-boundary-review',
     uni: 'wsu',
@@ -1286,6 +1304,21 @@ try {
   const ulHundredMatch = evaluateCourse(ulPhysicalSciences, ulUniversity, ulHundredProfile)
   assert.equal(ulHundredMatch.status, 'review', 'UL results with a selected 100% must never be presented as fully confirmed')
 
+  const ulHundredBoundaryCourse = {
+    id: 'test-ul-unpublished-100-boundary',
+    uni: 'ul',
+    name: 'UL unpublished 100 percent boundary test',
+    faculty: 'Test',
+    minAps: 37,
+    requirements: [],
+    careers: [],
+  }
+  const ulHundredBoundaryMatch = evaluateCourse(ulHundredBoundaryCourse, ulUniversity, ulHundredProfile)
+  assert.equal(ulHundredBoundaryMatch.aps.total, 36,
+    'UL should keep the provisional general NSC 80–99% score for exactly 100% pending confirmation')
+  assert.equal(ulHundredBoundaryMatch.status, 'review',
+    'UL must not show a firm miss where the unspecified 100% band could change the APS result')
+
   const ulMissingLO = evaluateCourse(ulPhysicalSciences, ulUniversity, profile([
     ['english-hl',70], ['maths',80], ['physical-sciences',70],
     ['life-sciences',65], ['accounting',60], ['geography',55],
@@ -1371,6 +1404,43 @@ try {
   ]))
   assert.ok(cutBelowThirty.reviewNotes?.some((note) => note.includes('does not state the points')),
     'A selected subject below 30% must be flagged because CUT does not publish that band')
+
+  const cutBelowBandCourse = {
+    id: 'test-cut-unpublished-lower-band',
+    uni: 'cut',
+    name: 'CUT unpublished lower-band review test',
+    faculty: 'Test',
+    minAps: 31,
+    requirements: [],
+    careers: [],
+  }
+  const cutBelowBandMatch = evaluateCourse(cutBelowBandCourse, cut, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',29],
+    ['life-orientation',50],
+  ]))
+  assert.equal(cutBelowBandMatch.aps.total, 30,
+    'CUT test profile should provisionally score 30 with an unpublished 29% band assigned zero')
+  assert.equal(cutBelowBandMatch.status, 'review',
+    'CUT must not show a firm APS miss when its unpublished below-30 band could change the score')
+  const cutDeanDiscretionCourse = {
+    id: 'test-cut-dean-discretion',
+    uni: 'cut',
+    name: 'CUT Dean discretion review test',
+    faculty: 'Test',
+    minAps: 33,
+    requirements: [],
+    careers: [],
+  }
+  const cutDeanDiscretionMatch = evaluateCourse(cutDeanDiscretionCourse, cut, profile([
+    ['english-fal',45], ['maths',90], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',50],
+    ['life-orientation',70],
+  ]))
+  assert.equal(cutDeanDiscretionMatch.aps.total, 32,
+    'CUT discretionary English profile should show its provisional points total')
+  assert.equal(cutDeanDiscretionMatch.status, 'review',
+    'CUT Dean discretion must not become a firm rejection when English is in its published individual-consideration range')
 
   const cutEngineering = COURSES.find((course) => course.id === 'cut-beng-tech-mechanical')
   const cutDiplomaElectrical = COURSES.find((course) => course.id === 'cut-diploma-eng-tech-electrical')
