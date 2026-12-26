@@ -481,16 +481,16 @@ export function evaluateCourse(
   const cutLoMark = profile.subjects
     .filter((item) => item.subject === 'life-orientation' && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
     .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+  const cutBestHomeLanguage = profile.subjects
+    .filter((item) => item.subject.endsWith('-hl') && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+    .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
+  const cutBestEnglish = profile.subjects
+    .filter((item) => ENGLISH.includes(item.subject) && typeof item.mark === 'number' && Number.isFinite(item.mark) && item.mark >= 0 && item.mark <= 100)
+    .reduce((best, item) => Math.max(best, Number(item.mark)), -1)
   const cutKnownNscSubjectFailure = uni.method === 'cut' && course.nscEndorsement !== undefined && (
     cutNscSixOfSevenFailure ||
-    profile.subjects.some((item) =>
-      item.subject.endsWith('-hl') && typeof item.mark === 'number' &&
-      Number.isFinite(item.mark) && item.mark >= 0 && item.mark < 40,
-    ) ||
-    profile.subjects.some((item) =>
-      ENGLISH.includes(item.subject) && typeof item.mark === 'number' &&
-      Number.isFinite(item.mark) && item.mark >= 0 && item.mark < 30,
-    )
+    (cutBestHomeLanguage >= 0 && cutBestHomeLanguage < 40) ||
+    (cutBestEnglish >= 0 && cutBestEnglish < 30)
   )
   const cutSelectionTestRequired = uni.method === 'cut' &&
     result.total >= 22 && result.total <= 26 &&
