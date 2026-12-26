@@ -214,5 +214,13 @@ export interface TvetCollegeOffering {
   statusNote?: string
   /** Direct official source supporting the caveat, where published. */
   statusSourceUrl?: string
+  /** Edition year printed on the source; distinct from the date it was checked. */
+  sourceYear?: number
+  /** Published SAQA identifier, when the college source includes one. */
+  saqaId?: string
+  /** Published duration, preserved as printed rather than calculated. */
+  durationLabel?: string
+  /** Concise admission wording transcribed from the source, not an eligibility decision. */
+  entryRequirements?: string
   sourceCheckedAt: string
 }
