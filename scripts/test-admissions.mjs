@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
+  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandUl, bandCut, bandUfs }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -749,6 +749,29 @@ try {
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(bandCut),
     [0,0,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
     'CUT maps the published 30–100% bands correctly and provisionally assigns zero below the lowest published band')
+  assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,89,90,100].map(bandUfs),
+    [0,0,2,2,3,3,4,4,5,5,6,6,7,7,8,8],
+    'UFS 2027 AP conversion must follow its official six-subject NSC table, including no points below 30% and 8 points from 90%')
+  const ufsProfile = profile([
+    ['english-fal',80], ['sepedi-hl',70], ['maths',90],
+    ['physical-sciences',60], ['life-sciences',50], ['geography',30],
+    ['accounting',90], ['life-orientation',59],
+  ])
+  const ufsAps = computeAps(UNIVERSITY_MAP.ufs, ufsProfile)
+  assert.equal(ufsAps.total, 38,
+    'UFS must count the six best academic subjects and award no LO point below 60%')
+  assert.equal(ufsAps.max, 49, 'UFS maximum is six 8-point academic subjects plus one LO point')
+  assert.equal(ufsAps.counted.length, 7,
+    'UFS score must display six academic subjects plus the separate LO component')
+  assert.ok(!ufsAps.counted.some((item) => item.subject === 'geography'),
+    'UFS must select the six best academic subjects and exclude LO from the six')
+  const ufsLoBoundary = computeAps(UNIVERSITY_MAP.ufs, profile([
+    ['english-fal',80], ['sepedi-hl',70], ['maths',90],
+    ['physical-sciences',60], ['life-sciences',50], ['geography',30],
+    ['accounting',90], ['life-orientation',60],
+  ]))
+  assert.equal(ufsLoBoundary.total, 39,
+    'UFS awards exactly one additional AP point at the 60% Life Orientation boundary')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,99,100].map(bandUl),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7,7],
     'UL uses the published 2027 NSC achievement-level bands; 100 is provisionally held at the top score pending clarification')
