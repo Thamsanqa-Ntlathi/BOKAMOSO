@@ -250,7 +250,7 @@ export const UNIVERSITIES: University[] = [
     city: 'Makhanda',
     province: 'Eastern Cape',
     method: 'rhodes',
-    methodNote: "Rhodes calculates an APS from six subjects by dividing each percentage by 10 and adding the points. Life Orientation is excluded from the score, but all applicants need at least 50% in LO and a National Senior Certificate bachelor's pass. English and programme-required subjects must be included. Maximum 60 points.",
+    methodNote: "Rhodes’ 2027 Undergraduate Prospectus says to divide each of six subject percentages by 10; Life Orientation is excluded but applicants need at least 50% in LO and a National Senior Certificate bachelor's pass. The prospectus does not restate the below-40 rule in Rhodes’ official 2026 Undergraduate Information Booklet. Bokamoso provisionally applies percentage ÷ 10 to selected marks below 40% and flags affected results for confirmation. English and programme-required subjects must be included. Maximum 60 points.",
     scaleLabel: 'out of 60',
     max: 60,
     website: 'https://www.ru.ac.za',
