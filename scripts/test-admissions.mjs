@@ -1482,6 +1482,14 @@ try {
     'CUT ECP regression profile must fall inside the published 22–26 selection-test band')
   assert.equal(cutEcpMatch.status, 'review',
     'CUT IT ECP must remain in review because 22–26 scores require the 2026 Calendar selection-test pathway')
+  const cutEcpLowLO = evaluateCourse(cutItEcp, cut, profile([
+    ['english-hl',60], ['maths',40], ['physical-sciences',40],
+    ['life-sciences',50], ['accounting',50], ['geography',50], ['life-orientation',40],
+  ]))
+  assert.ok(cutEcpLowLO.aps.total >= 22 && cutEcpLowLO.aps.total <= 26,
+    'CUT low-LO regression profile must remain inside the selection-test score range')
+  assert.equal(cutEcpLowLO.status, 'miss',
+    'CUT must not let a selection-test review override a known Life Orientation mark below the 50% requirement')
   assert.equal(evaluateCourse(cutItEcp, cut, cutEngineeringProfile).status, 'miss',
     'CUT ECP must reject a score above its published 22–26 eligibility range')
   const cutNetworkingEcpMatch = evaluateCourse(cutNetworkingEcp, cut, cutEcpProfile)
