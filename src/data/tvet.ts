@@ -796,7 +796,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Brits and Rustenburg Campuses", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: minimum Grade 9 year-end report or NQF Level 1 qualification; placement assessment criteria apply. The business-field fundamental subject may be Mathematics or Mathematical Literacy.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. Orbit's 2026 Information Sheet lists Mathematics or Mathematical Literacy among the NC(V) fundamental options; it does not publish a separate minimum percentage for this programme.",
   ),
   collegeOffering(
     "orbit-ncv-office-administration", "Orbit TVET College",
@@ -804,7 +804,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Brits, Mankwe and Rustenburg Campuses", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: minimum Grade 9 year-end report or NQF Level 1 qualification; placement assessment criteria apply. The business-field fundamental subject may be Mathematics or Mathematical Literacy.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. Orbit's 2026 Information Sheet lists Mathematics or Mathematical Literacy among the NC(V) fundamental options; it does not publish a separate minimum percentage for this programme.",
   ),
   collegeOffering(
     "orbit-ncv-transport-logistics", "Orbit TVET College",
@@ -812,7 +812,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Mankwe Campus", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: minimum Grade 9 year-end report or NQF Level 1 qualification; placement assessment criteria apply. The services-field fundamental subject may be Mathematics or Mathematical Literacy.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. Orbit's 2026 Information Sheet lists Mathematics or Mathematical Literacy among the NC(V) fundamental options; it does not publish a separate minimum percentage for this programme.",
   ),
   collegeOffering(
     "orbit-ncv-tourism", "Orbit TVET College",
@@ -820,7 +820,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Mankwe Campus", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: minimum Grade 9 year-end report or NQF Level 1 qualification; placement assessment criteria apply. The services-field fundamental subject may be Mathematics or Mathematical Literacy.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. Orbit's 2026 Information Sheet lists Mathematics or Mathematical Literacy among the NC(V) fundamental options; it does not publish a separate minimum percentage for this programme.",
   ),
   collegeOffering(
     "orbit-ncv-hospitality", "Orbit TVET College",
@@ -828,7 +828,7 @@ export const TVET_COLLEGE_OFFERINGS: TvetCollegeOffering[] = [
     "https://www.orbitcollege.co.za/2026%20NCV%20Programmes.pdf",
     "Mankwe Campus", undefined, undefined, ORBIT_SOURCE_CHECK_DATE, 2026, undefined,
     "1 year per level",
-    "Level 2 entry: minimum Grade 9 year-end report or NQF Level 1 qualification; placement assessment criteria apply. The services-field fundamental subject may be Mathematics or Mathematical Literacy.",
+    "NC(V) entry: Grade 9, 10 or 11 year-end school report or an NQF Level 1 qualification; placement-assessment criteria apply. Orbit's 2026 Information Sheet lists Mathematics or Mathematical Literacy among the NC(V) fundamental options; it does not publish a separate minimum percentage for this programme.",
   ),
   collegeOffering(
     "orbit-nated-financial-management", "Orbit TVET College",
