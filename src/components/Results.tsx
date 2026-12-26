@@ -294,7 +294,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         {profileInputIssue && (
           <div role="alert" className="mt-5 rounded-2xl border p-4 text-sm" style={{ borderColor: 'rgba(180,70,50,0.35)', background: 'rgba(220,90,70,0.08)', color: 'var(--ok-ink)' }}>
             <p className="font-semibold">Correct your subject marks before using these results</p>
-            <p className="mt-1 leading-relaxed">{profileInputIssue} APS totals and programme comparisons are paused until this is corrected. A mark of 0% is valid; leave a field blank only when you have not entered that result.</p>
+            <p className="mt-1 leading-relaxed">{profileInputIssue} Results that depend on valid marks are paused until this is corrected. Universities labelled Not verified remain unscored while their method is pending. A mark of 0% is valid; leave a field blank only when you have not entered that result.</p>
           </div>
         )}
 
