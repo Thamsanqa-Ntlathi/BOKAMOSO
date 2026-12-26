@@ -178,3 +178,32 @@ The application contains 20 source-linked SMU programme leads across the five sc
 5. Which versions of each school admission rule are approved for the 2027 intake, and how should pre-selection scores be distinguished from APS minima?
 
 Until clarified, SMU remains pending and the app must not calculate or compare an SMU APS.
+
+
+## Official live-page source refresh — 26 December 2026
+
+A further recheck of the current SMU school pages confirms that the school-specific scoring differences remain, and adds current detail that should be distinguished from the unresolved 2027 applicability question.
+
+### Medicine and Dentistry
+
+The current official [Medicine undergraduate admission requirements](https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/) still publishes a complete 1–7 NSC table: 0–29%=1; 30–39%=2; 40–49%=3; 50–59%=4; 60–69%=5; 70–79%=6; and 80–100%=7. It separately states the Medicine APS minimum of 38 and pre-selection score of 29. The current [Oral Health Sciences admission requirements](https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/) uses the same 1–7 conversion, but has a different Dentistry APS minimum (37) and pre-selection score (23). The two selection scores remain distinct from the programme APS totals. Neither live page labels its scoring table as a confirmed 2027 edition.
+
+### Health Care Sciences
+
+The current official [Health Care Sciences admissions page](https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/) still states Nursing and Midwifery APS 25 or a combined score of 16 across the first four listed subjects (Life Sciences, Mathematics, Physical Sciences and English). This remains inconsistent with the separate [School of Health Care Sciences programme page](https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/), which describes a 21-point subject construction plus Computer Literacy at NQF Level 3. The current admissions page clarifies which route it presently publishes, but neither page states an intake year or says whether the two constructions serve different applicant groups. Keep both source statements distinct; do not merge or silently choose one.
+
+### 2027 registration timing
+
+The official [SMU 2027 registration guidelines for first-time entering undergraduate students](https://www.smu.ac.za/students/apply/registration/) state that final selections are scheduled after the 2026 Grade 12 results and give a registration/selection window in January 2027. This is planning and selection timing, not evidence that the undated school scoring pages are the approved 2027 admission formula.
+
+### Calculator decision
+
+No method has been enabled. The Medicine/Dentistry live 1–7 table, Pharmacy live partial 1–8 table, and programme-specific Health Care Sciences/Science and Technology point constructions are not one common conversion. Pharmacy still lacks the 0–49% bands and the BPHA01/BPRA01 official code discrepancy remains. Nursing's two NSC constructions remain unreconciled. The school pages do not consistently state an intake year. Keep SMU at pending, max 0, with all 20 programme leads unscored.
+
+Sources refreshed 26 December 2026:
+- Medicine: https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/
+- Dentistry/Oral Health Sciences: https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/
+- Pharmacy: https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/
+- Health Care Sciences admissions: https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/
+- Health Care Sciences programme page: https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/
+- 2027 first-time entering student registration guidelines: https://www.smu.ac.za/students/apply/registration/
