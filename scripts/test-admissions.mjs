@@ -1496,16 +1496,16 @@ try {
   ])
   const cutEcpMatch = evaluateCourse(cutItEcp, cut, cutEcpProfile)
   assert.ok(cutEcpMatch.aps.total >= 22 && cutEcpMatch.aps.total <= 26,
-    'CUT ECP regression profile must fall inside the published 22–26 band')
-  assert.equal(cutEcpMatch.status, 'qualify',
-    'CUT IT ECP should match only when score range, selection-route LO, subject requirements and diploma pass are met')
+    'CUT ECP regression profile must fall inside the published 22–26 selection-test band')
+  assert.equal(cutEcpMatch.status, 'review',
+    'CUT IT ECP must remain in review because 22–26 scores require the 2026 Calendar selection-test pathway')
   assert.equal(evaluateCourse(cutItEcp, cut, cutEngineeringProfile).status, 'miss',
     'CUT ECP must reject a score above its published 22–26 eligibility range')
   const cutNetworkingEcpMatch = evaluateCourse(cutNetworkingEcp, cut, cutEcpProfile)
   assert.ok(cutNetworkingEcpMatch.aps.total >= 22 && cutNetworkingEcpMatch.aps.total <= 26,
-    'CUT Computer Networking ECP must use the 22–26 score range')
-  assert.equal(cutNetworkingEcpMatch.status, 'qualify',
-    'CUT Computer Networking ECP should match when its subject, LO and diploma-pass minima are met')
+    'CUT Computer Networking ECP must use the 22–26 selection-test range')
+  assert.equal(cutNetworkingEcpMatch.status, 'review',
+    'CUT Computer Networking ECP must remain in review because 22–26 scores require the 2026 Calendar selection-test pathway')
   const cutNscOnlyCourse = {
     id: 'test-cut-nsc-endorsement',
     uni: 'cut',
