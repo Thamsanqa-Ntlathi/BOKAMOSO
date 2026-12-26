@@ -182,6 +182,79 @@ const courseRows = courseObjects.map((object) => ({
 }))
 assert(courseRows.length > 0, 'No university course records were discovered.')
 assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
+
+// Keep the public APS research board and release audit synchronised with the
+// university directory and the live programme catalogue. These are release
+// controls: a stale lead count or a missing/prematurely enabled institution
+// must fail data validation rather than survive as documentation drift.
+const universityDetails = universityObjects.map((object) => ({
+  id: stringValue(getProperty(object, 'id', universitySource)),
+  name: stringValue(getProperty(object, 'name', universitySource)),
+  short: stringValue(getProperty(object, 'short', universitySource)),
+  method: stringValue(getProperty(object, 'method', universitySource)),
+})).filter((row) => row.id && row.name && row.short && row.method)
+
+const pendingUniversities = universityDetails.filter((row) => row.method === 'pending')
+const pendingBoardText = readFileSync(
+  path.join(root, 'docs/admissions/2027-pending-aps-verification-board.md'),
+  'utf8',
+)
+const pendingBoardRows = [...pendingBoardText.matchAll(
+  /^\\|\\s*([A-Z][A-Z0-9]*)\\s*\\|\\s*(\\d+)\\s*\\|/gm,
+)].map((match) => ({ short: match[1], programmeLeads: Number(match[2]) }))
+const pendingBoardShorts = pendingBoardRows.map((row) => row.short)
+assert(pendingUniversities.length === 7,
+  `Expected seven pending university APS methods; found ${pendingUniversities.length}.`)
+assert(pendingBoardRows.length === pendingUniversities.length,
+  'Pending APS board must list exactly the universities whose calculators are pending.')
+assert(duplicates(pendingBoardShorts).length === 0,
+  'Pending APS board must not duplicate an institution row.')
+for (const university of pendingUniversities) {
+  const boardRow = pendingBoardRows.find((row) => row.short === university.short)
+  assert(Boolean(boardRow),
+    `Pending APS board is missing ${university.short} (${university.id}).`)
+  const liveProgrammeCount = courseRows.filter((row) => row.uni === university.id).length
+  assert(boardRow?.programmeLeads === liveProgrammeCount,
+    `${university.short} pending-board lead count is ${boardRow?.programmeLeads ?? 'missing'}; the live catalogue contains ${liveProgrammeCount}.`)
+}
+const boardLeadTotal = pendingBoardRows.reduce((total, row) => total + row.programmeLeads, 0)
+const boardSummary = pendingBoardText.match(/\\*\\*Total:\\*\\*\\s*(\\d+)\\s+programme research leads across (\\d+) pending institutions/i)
+assert(Boolean(boardSummary),
+  'Pending APS board must publish its total programme-lead and institution counts.')
+assert(Number(boardSummary?.[1]) === boardLeadTotal,
+  `Pending APS board total is ${boardSummary?.[1] ?? 'missing'}; its institution rows sum to ${boardLeadTotal}.`)
+assert(Number(boardSummary?.[2]) === pendingUniversities.length,
+  `Pending APS board summary says ${boardSummary?.[2] ?? 'missing'} institutions; ${pendingUniversities.length} methods are pending in the directory.`)
+
+const releaseAuditText = readFileSync(
+  path.join(root, 'docs/admissions/2027-university-aps-method-release-audit.md'),
+  'utf8',
+)
+const auditSectionStart = releaseAuditText.indexOf('## University-by-university status')
+const auditTableSection = auditSectionStart < 0
+  ? ''
+  : releaseAuditText.slice(auditSectionStart).split('\\n## ')[0]
+const releaseAuditRows = [...auditTableSection.matchAll(
+  /^\\|\\s*([^|]+?)\\s*\\|\\s*([^|]+?)\\s*\\|/gm,
+)].map((match) => ({ short: match[1].trim(), state: match[2].trim() }))
+  .filter((row) => row.short !== 'University' && !/^[-:]+$/.test(row.short))
+const releaseAuditShorts = releaseAuditRows.map((row) => row.short)
+assert(releaseAuditRows.length === universityDetails.length,
+  `APS release audit must have one row per public university; found ${releaseAuditRows.length} rows for ${universityDetails.length} universities.`)
+assert(duplicates(releaseAuditShorts).length === 0,
+  'APS release audit must not duplicate university rows.')
+for (const university of universityDetails) {
+  const auditRow = releaseAuditRows.find((row) => row.short === university.short)
+  assert(Boolean(auditRow),
+    `APS release audit is missing ${university.short} (${university.id}).`)
+  if (university.method === 'pending') {
+    assert(auditRow?.state.includes('Pending — no score'),
+      `${university.short} has a pending calculator but the release audit does not mark it pending.`)
+  } else {
+    assert(!auditRow?.state.includes('Pending — no score'),
+      `${university.short} has a configured calculator but the release audit still marks it pending.`)
+  }
+}
 // The public university directory and the programme registry are separate sources.
 // Guard against a future data edit silently dropping every course record for an
 // institution while leaving the 26-university picker intact.
