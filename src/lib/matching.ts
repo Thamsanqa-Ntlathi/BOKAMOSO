@@ -22,12 +22,10 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (uni.method === 'pending') return []
   const expected = uni.method === 'cput'
     ? (aps.formulaMethod === 'method2' ? 4 : 6)
-    : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' || uni.method === 'ump' ? 7 : 6
+    : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' ? 7 : 6
   const gaps: string[] = []
-  const completedCount = uni.method === 'ump'
-    ? aps.counted.length
-    : uni.method === 'cut'
-      ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
+  const completedCount = uni.method === 'cut'
+    ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
     : uni.method === 'ufs'
       ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
     : uni.method === 'wsu'
@@ -129,21 +127,6 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
       if (Number(englishEntry.mark) < 30) {
         gaps.push(`WSU general admission requires at least 30% in English as the language of learning and teaching (current mark: ${englishEntry.mark}%).`)
       }
-    }
-  }
-  if (uni.method === 'ump') {
-    const otherLanguages = LANGUAGES.filter((key) => !ENGLISH.includes(key))
-    if (!hasEnteredMark(profile, ENGLISH)) {
-      gaps.push('UMP requires English as one of its two prescribed language subjects.')
-    }
-    if (!hasEnteredMark(profile, otherLanguages)) {
-      gaps.push('UMP requires a second recognised language alongside English.')
-    }
-    if (!hasEnteredMark(profile, MATHS_ANY) && !aps.counted.some((item) => item.subject === 'tech-maths')) {
-      gaps.push('UMP requires Mathematics or Mathematical Literacy as a prescribed subject.')
-    }
-    if (!hasEnteredMark(profile, ['life-orientation'])) {
-      gaps.push('UMP includes Life Orientation in its seven-subject APS; enter your LO mark.')
     }
   }
   if (uni.method === 'ufs' && !hasEnteredMark(profile, ['life-orientation'])) {
