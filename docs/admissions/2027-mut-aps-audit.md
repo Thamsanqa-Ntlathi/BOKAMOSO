@@ -255,3 +255,14 @@ Until those points are resolved, the safe learner-facing result is **review / no
 ## Additional current institutional notices
 
 MUT's current registration page now publishes 2027 registration dates of **18–22 January 2027** and directs applicants to check their application status via CAO. This is a registration timetable, not evidence that applications for every programme remain open or that places are available. Source: https://www.mut.ac.za/registration/ (current page checked 17 December 2026).
+
+
+## Additional live-page cross-check — 26 December 2026
+
+The current official [Apply page](https://www.mut.ac.za/prospective-students/apply/) was also rechecked. It lists faculty-specific subject combinations and screening requirements (including English, Mathematics/Mathematical Literacy, Physics or other relevant subjects), but does not publish a complete percentage-to-points conversion or a university-wide Life Orientation rule. Its faculty-level minimums and screening statements cannot fill the missing general APS bands.
+
+The current [Accounting and Law department admissions page](https://www.mut.ac.za/faculty-of-management-sciences/department-of-accounting-and-law/) publishes separate ECP and regular-programme subject-level conditions and a 25-point stated minimum for those routes. This is a faculty/qualification-specific threshold, not proof that every programme uses the same subject basket or that the university-wide best-five matrix is complete.
+
+The currently linked [First-Year Prospectus 2026](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) remains the latest inspectable first-year prospectus located in the official Apply pathway. Its general NSC conversion table lists 40–49%=3 through 90–100%=8 but has no 0–39% row. It also includes programme rows that use best-six-excluding-LO for Information Technology (25 points) and the IT ECP (23 points), which differ from the current ICT page's 24/23 values. These programme-specific values and the 2026 prospectus edition do not resolve the undated current best-five statement for 2027.
+
+**Decision unchanged:** retain the pending method, maximum score zero, and no MUT APS calculation. The current official pages strengthen the evidence that course requirements are faculty-specific, but they do not resolve the 0–39% band, universal LO treatment, or 2027 subject basket.
