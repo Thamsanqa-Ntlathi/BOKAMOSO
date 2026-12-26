@@ -798,23 +798,6 @@ try {
     'WSU test profile should provisionally score 25 using the Level 2 interpretation at exactly 30%')
   assert.equal(wsuBoundaryMatch.status, 'review',
     'WSU must not present a firm qualification where the overlapping 30% boundary may change the total')
-  const wsuBoundaryCourse = {
-    id: 'test-wsu-boundary-review',
-    uni: 'wsu',
-    name: 'WSU boundary review test',
-    faculty: 'Test',
-    minAps: 0,
-    requirements: [],
-    careers: [],
-  }
-  const wsuBoundaryMatch = evaluateCourse(wsuBoundaryCourse, UNIVERSITY_MAP.wsu, profile([
-    ['english-hl', 30], ['sepedi-fal', 60], ['maths', 70],
-    ['physical-sciences', 65], ['life-sciences', 55], ['geography', 50],
-  ]))
-  assert.equal(wsuBoundaryMatch.status, 'review',
-    'A WSU match must not be labelled as a definite match when its APS depends on the unresolved 30% band')
-  assert.ok(wsuBoundaryMatch.aps.reviewNotes?.length,
-    'The WSU course result must retain the 30% boundary explanation')
 
   const wsuLanguageProfile = profile([
     ['english-fal', 80],
