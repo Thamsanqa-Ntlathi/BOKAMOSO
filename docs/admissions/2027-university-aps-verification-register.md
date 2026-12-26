@@ -465,3 +465,16 @@ Sources:
 - UMP Almanac 2026, printed pages 3 and 97: https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US
 - UMP Foundation Phase BEd admissions page (programme-specific LO halving; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching
 - UMP 2027 online applications: https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications
+
+
+## UKZN top-band corroboration — 26 December 2026
+
+The 2027 Undergraduate Prospectus prose explicitly says 90–100% earns 8 APS points, although its printed conversion table incorrectly assigns 7 points to 80–100%. The current official College of Agriculture, Engineering and Science APS calculator also displays 90–100%=8 and 80–89%=7, but clearly warns that the calculator is in testing and may not yet be accurate. UKZN's 2026 Health Sciences and Humanities handbooks show the same 8/7 split, but remain faculty-specific 2026 cross-checks.
+
+Bokamoso continues to calculate 90–100% as 8 based on the prospectus prose and the corroborating official sources. Any result using a selected 90%+ mark remains flagged for institutional confirmation until UKZN corrects the printed 2027 table or supplies written clarification. The general more-than-seven-subject rule is English plus Mathematics/Mathematical Literacy plus the best four other subjects; LO and Maths Paper 3 are excluded and extra subjects earn no bonus.
+
+Sources:
+- UKZN 2027 Undergraduate Prospectus, printed page 17: https://applications.ukzn.ac.za/wp-content/uploads/2026/05/2027-Undergrad.pdf
+- Current CAES APS calculator (testing-phase disclaimer): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
+- UKZN Health Sciences Handbook 2026: https://medicine-school.ukzn.ac.za/wp-content/uploads/2026/01/Health-Sciences-HB-2026.pdf
+- UKZN Undergraduate Selection Procedure: https://applications.ukzn.ac.za/selection-procedure/undergraduate-selection-procedure/
