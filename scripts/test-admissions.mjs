@@ -13,7 +13,7 @@ const server = await createServer({
 })
 
 try {
-  const [{ computeAps, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
+  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandUl, bandCut }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -31,6 +31,15 @@ try {
     interests: [],
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
+
+  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, null), 'method pending',
+    'A pending institution must be labelled as pending even with a complete learner profile')
+  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, 'Correct your marks'), 'method pending',
+    'Invalid learner marks must not make a pending institutional method appear temporarily unlockable')
+  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, 'Correct your marks'), 'score paused',
+    'Configured institutions must still explain when an invalid profile pauses score display')
+  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, null), 'out of 65',
+    'Configured UWC scoring must retain its profile-specific maximum label')
 
   const restoredProfile = parseStoredProfile(JSON.stringify({
     name: 'Learner profile',
