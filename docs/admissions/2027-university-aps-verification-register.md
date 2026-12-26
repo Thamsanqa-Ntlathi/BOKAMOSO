@@ -478,3 +478,13 @@ Sources:
 - Current CAES APS calculator (testing-phase disclaimer): https://caes.ukzn.ac.za/registration/undergraduate/caes-aps-calculator/
 - UKZN Health Sciences Handbook 2026: https://medicine-school.ukzn.ac.za/wp-content/uploads/2026/01/Health-Sciences-HB-2026.pdf
 - UKZN Undergraduate Selection Procedure: https://applications.ukzn.ac.za/selection-procedure/undergraduate-selection-procedure/
+
+
+## UP subject-selection cross-check — 26 December 2026
+
+The official 2026 Faculty of Economic and Management Sciences brochure states that UP's APS uses “any SIX recognised NSC 20-credit subjects” and excludes Life Orientation. The 2027 general admissions wording confirms six recognised 20-credit subjects but does not say that the six highest must be selected when more than six are available. The 2026 faculty wording is important evidence, but not a universal 2027 confirmation. Bokamoso therefore retains the current highest-six estimate only as provisional and keeps any result with more than six eligible marks in institutional review.
+
+Sources:
+- UP 2027 admission requirements tables: https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf
+- UP 2026 Faculty of Economic and Management Sciences brochure, printed page 4: https://www.up.ac.za/media/shared/368/Faculty%20Brochures/2026/up_fb-ems-2026_devv6_web.zp260329.pdf
+- UP Undergraduate Prospectus 2026: https://www.up.ac.za/media/shared/368/2025/up_ug-prospectus-2026_nsc-ieb_devv4_web.zp260601.pdf
