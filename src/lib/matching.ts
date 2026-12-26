@@ -493,7 +493,12 @@ export function evaluateCourse(
   const cputFormulaRequirementMissing = uni.method === 'cput' &&
     gaps.some((gap) => gap.startsWith('CPUT Method ') && gap.includes(' requires '))
   const tutScoreIncomplete = uni.method === 'tut' && result.counted.length < 6
-  if ((institutionalApsIncomplete && !wsuSecondLanguageMissing && !cputFormulaRequirementMissing) || tutScoreIncomplete) status = 'review'
+  const cutSelectionTestRequired = uni.method === 'cut' && result.total >= 22 && result.total <= 26
+  if (
+    (institutionalApsIncomplete && !wsuSecondLanguageMissing && !cputFormulaRequirementMissing) ||
+    tutScoreIncomplete ||
+    cutSelectionTestRequired
+  ) status = 'review'
 
   // Unresolved official-source conflicts or discretionary rules must never
   // be presented as confirmed eligibility. Most notes do not override a clear
