@@ -57,7 +57,7 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 
 ## Work required to reach 100%
 
-1. Obtain authoritative written or published clarification for each of the six pending universities; do not infer missing bands, subject baskets or LO treatment.
+1. Obtain authoritative written or published clarification for each of the seven pending universities; do not infer missing bands, subject baskets or LO treatment.
 2. Close the explicit boundary/selection issues in the configured methods: UP and TUT subject selection; UKZN's 90% band; CUT below-30 treatment; UL at 100%; WSU exactly 30%; Rhodes below-40 treatment; and NWU's applicable policy version.
 3. Confirm faculty/programme variants for UCT, Stellenbosch, CPUT, SMU and VUT without collapsing different selection scores into one institutional APS.
 4. For each resolved rule, add exact boundary tests, missing/extra-subject tests, LO tests, required-subject tests and programme-specific exceptions.
