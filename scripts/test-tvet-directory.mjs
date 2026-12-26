@@ -105,11 +105,11 @@ try {
   assert.ok(orbitSdd?.programme.includes('Software Design and Development') && orbitSdd.campus === 'Rustenburg Campus',
     'The NC(V) software route must be labelled separately from Programming and Robotics')
   assert.ok(orbitSdd?.entryRequirements?.includes('does not publish a separate pure-Mathematics threshold') &&
-    !orbitSdd.entryRequirements.includes('not Mathematical Literacy'),
+    orbitSdd.entryRequirements.includes('rule for Engineering NC(V) programmes'),
     'The Engineering pure-Mathematics restriction must not be applied to the separate ICT Software Design route')
   const orbitRobotics = orbit.find((offering) => offering.id === 'orbit-ncv-programming-robotics')
   assert.ok(orbitRobotics?.entryRequirements?.includes('does not publish a separate pure-Mathematics threshold') &&
-    !orbitRobotics.entryRequirements.includes('not Mathematical Literacy'),
+    orbitRobotics.entryRequirements.includes('rule for Engineering NC(V) programmes'),
     'The Engineering pure-Mathematics restriction must not be applied to the separate ICT Programming and Robotics route')
   const orbitEngineeringDesign = orbit.find((offering) => offering.id === 'orbit-ncv-engineering-related-design')
   assert.ok(orbitEngineeringDesign?.programme.includes('Engineering Fabrication') &&
