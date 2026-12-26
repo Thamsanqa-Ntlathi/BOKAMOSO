@@ -220,9 +220,11 @@ for (const university of pendingUniversities) {
 }
 const boardLeadTotal = pendingBoardRows.reduce((total, row) => total + row.programmeLeads, 0)
 const boardSummaryLine = pendingBoardText.split('\n').find((line) => line.startsWith('**Total:**'))
+const countWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const pendingInstitutionCountLabel = countWords[pendingUniversities.length] ?? String(pendingUniversities.length)
 assert(Boolean(boardSummaryLine),
   'Pending APS board must publish its total programme-lead and institution counts.')
-assert(boardSummaryLine?.includes(`${boardLeadTotal} programme research leads across ${pendingUniversities.length} pending institutions`),
+assert(boardSummaryLine?.includes(`${boardLeadTotal} programme research leads across ${pendingInstitutionCountLabel} pending institutions`),
   `Pending APS board total must match ${boardLeadTotal} programme leads across ${pendingUniversities.length} pending institutions.`)
 
 const releaseAuditText = readFileSync(
