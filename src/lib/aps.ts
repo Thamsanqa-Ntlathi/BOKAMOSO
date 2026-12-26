@@ -759,6 +759,18 @@ export function computeAps(
       }
       return res
     }
+
+    default: {
+      // Fail closed if a future directory entry introduces a method that this
+      // calculator build does not implement. Never return the configured
+      // university maximum alongside an uncalculated zero total.
+      res.total = 0
+      res.max = 0
+      res.counted = []
+      res.excluded = []
+      res.notes.push(`The ${uni.name} scoring method is not implemented in this version. No APS is displayed until the method is supported and verified.`)
+      return res
+    }
   }
 }
 
