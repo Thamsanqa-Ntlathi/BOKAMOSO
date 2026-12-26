@@ -32,10 +32,13 @@ try {
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
 
-  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, null), 'method pending',
-    'A pending institution must be labelled as pending even with a complete learner profile')
-  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, 'Correct your marks'), 'method pending',
-    'Invalid learner marks must not make a pending institutional method appear temporarily unlockable')
+  const pendingMethodIds = ['mut', 'smu', 'spu', 'ufh', 'uzulu', 'vut']
+  for (const id of pendingMethodIds) {
+    assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP[id], 0, null), 'method pending',
+      `${id} must be labelled as pending even with a complete learner profile`)
+    assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP[id], 0, 'Correct your marks'), 'method pending',
+      `Invalid marks must not make ${id}'s unverified method appear temporarily unlockable`)
+  }
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, 'Correct your marks'), 'score paused',
     'Configured institutions must still explain when an invalid profile pauses score display')
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, null), 'out of 65',
