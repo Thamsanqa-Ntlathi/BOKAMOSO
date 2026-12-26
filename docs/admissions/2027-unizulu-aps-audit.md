@@ -1,7 +1,15 @@
 # University of Zululand (UNIZULU) — APS verification audit
 
-**Reviewed:** 20 December 2026  
+**Reviewed:** 26 December 2026  
 **Decision:** pending — no common 2027 university-wide method is verified.
+
+## Registrar admissions-page source recheck — 26 December 2026
+
+The current UNIZULU Registrar's Admissions page was re-opened on 26 December 2026. Its Brochures section exposes an **“Admission & Registration (Information for First-Year Undergraduate Students)”** download whose linked filename is `Admissions-office_2025_2026.pdf`; the same page does not list a 2027 first-year admissions brochure. The current official faculty pages and 2026 handbooks remain useful programme/faculty evidence, but they do not replace an authoritative, complete 2027 university-wide APS specification. The admission-office download could not be inspected in this recheck, so no scoring rule has been inferred from its filename alone.
+
+This refresh reinforces the existing source-year problem: the official material visible from the Registrar's admission page is labelled 2025/2026, while the 2027-labelled programme booklet previously found is hosted externally and its origin has not been verified through a university-controlled download. Keep UNIZULU unscored until the university publishes or confirms the applicable 2027 conversion, subject basket and LO treatment.
+
+Source: [UNIZULU Registrar — Admissions](https://www.unizulu.ac.za/office-of-the-registrar/admissions/) (reviewed 26 December 2026; brochure download linked from the page is labelled 2025/2026).
 
 ## Executive finding
 
