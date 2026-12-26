@@ -1,11 +1,17 @@
 # Sol Plaatje University (SPU) — 2027 APS verification audit
 
-**Checked:** 19 December 2026  
+**Checked:** 26 December 2026  
 **Decision:** pending — do not calculate an SPU score for the 2027 intake.
 
 ## Scope
 
 This audit checks whether a complete official source supports a reusable SPU NSC scoring method for the 2027 admission cycle. A programme-level APS minimum is not sufficient to define an institution-wide calculator.
+
+## Official publication-link recheck — 26 December 2026
+
+The SPU-controlled prospectus index remains titled **“Prospectus 2026”** and describes its download as the latest undergraduate prospectus. Its download anchor still points to the same short URL, `https://bit.ly/42LY3gF`, previously labelled “2027 Prospectus” in the university's Study@SPU navigation. The short-link could not be opened for inspection in this recheck. The official faculty programme page remains accessible, but the index does not expose a university-hosted 2027 prospectus file or its full scoring specification. This confirms the publication-version and provenance gap; it does not authenticate a third-party 2027 copy or establish the full APS method. SPU remains unscored.
+
+Source: [SPU official prospectus index](https://www.spu.ac.za/index.php/prospectus-2026/) (reviewed 26 December 2026).
 
 ## 2027 cycle evidence
 
