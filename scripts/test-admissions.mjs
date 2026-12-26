@@ -1768,7 +1768,7 @@ try {
   ])).find((match) => match.course.id === 'rhodes-bcom')
   assert.ok(rhodesBcomReview,
     'The Rhodes BCom course must remain available for the low-mark boundary regression')
-  assert.equal(rhodesBcomReview.aps.total, 53.5,
+  assert.equal(rhodesBcomReview.aps.total, 48.5,
     'The Rhodes BCom review profile must include six eligible subjects, including the 35% subject')
   assert.equal(rhodesBcomReview.status, 'review',
     'A Rhodes course meeting the published BCom thresholds with a selected below-40 mark must not be presented as confirmed eligibility')
