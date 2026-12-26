@@ -68,7 +68,7 @@ export const UNIVERSITIES: University[] = [
     province: 'KwaZulu-Natal',
     method: 'standard8',
     methodNote:
-      'Six subjects excluding Life Orientation are scored on the extended scale. The 2027 prospectus says 90–100% earns 8 points, but its printed table still shows 80–100% in the 7-point row; Bokamoso follows the 8-point statement and flags selected 90%+ marks for confirmation. Where more than seven subjects were taken, English and Mathematics or Maths Literacy must be included in the six. Programme-specific subject rules also apply. Max 48.',
+      'Six subjects excluding Life Orientation are scored on the extended scale. The 2027 prospectus prose says 90–100% earns 8 points, although its printed table still shows 80–100% in the 7-point row. UKZN’s current official CAES APS calculator also displays 8 for 90–100% and 7 for 80–89%, but warns that the calculator is in testing and may not be accurate. Bokamoso follows the prospectus prose and current calculator as the provisional interpretation, while flagging selected 90%+ marks for confirmation until the printed 2027 table is corrected. When more than seven subjects were taken, English and Mathematics or Maths Literacy are included with the best four other subjects; Life Orientation and Maths Paper 3 are excluded, and extra subjects earn no bonus points. Programme-specific subject rules also apply. Max 48.',
     scaleLabel: 'out of 48',
     max: 48,
     website: 'https://www.ukzn.ac.za',
