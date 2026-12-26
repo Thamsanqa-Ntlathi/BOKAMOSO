@@ -15,7 +15,7 @@ export interface LearnerProfile {
   schoolQuintile?: 'q1-q3' | 'q4-q5' | 'private-or-other' | 'unknown'
 }
 
-export type ApsMethod = 'unisa' | 'tut' | 'standard7' | 'standard8' | 'nwu' | 'nmu' | 'cput' | 'cut' | 'ump' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+export type ApsMethod = 'unisa' | 'tut' | 'standard7' | 'standard8' | 'nwu' | 'nmu' | 'cput' | 'cut' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
 
 export type CputApsMethod = 'method1' | 'method2' | 'method3'
 
