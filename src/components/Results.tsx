@@ -282,11 +282,12 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
         <div className="mt-8 rounded-2xl border p-5" style={{ borderColor: 'rgba(0,0,0,0.09)', background: 'rgba(255,255,255,0.72)' }}>
           <p className="font-semibold">A planning estimate — not an admission decision</p>
           <p className="mt-2 max-w-4xl text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-            Each score uses the selected institution's configured APS method. Course matches also check the
-            subject requirements currently listed in Bokamoso. Meeting these minimums does not guarantee
-            an offer, and this score is not an NSC certificate endorsement. Final selection may include
-            additional rules, selection tests, NBTs, portfolios or capacity limits. Always confirm the
-            current prospectus and official programme page before applying.
+            Where an institution's method is verified, its score uses that institution's published rules.
+            Universities whose method is still pending are labelled Not verified and are not scored. Course
+            matches also check the subject requirements currently listed in Bokamoso. Meeting these minimums
+            does not guarantee an offer, and this score is not an NSC certificate endorsement. Final selection
+            may include additional rules, selection tests, NBTs, portfolios or capacity limits. Always confirm
+            the current prospectus and official programme page before applying.
           </p>
         </div>
 
