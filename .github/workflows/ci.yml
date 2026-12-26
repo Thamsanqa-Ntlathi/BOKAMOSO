@@ -1,0 +1,54 @@
+name: Bokamoso build check
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - development/aps-accuracy-and-tvet-programmes
+
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check dependencies for moderate and higher vulnerabilities
+        run: npm audit --audit-level=moderate
+
+      - name: Validate institutional and TVET data
+        run: npm run validate:data
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Test APS and admission matching
+        run: npm run test:admissions
+
+      - name: Test offline service worker behavior
+        run: npm run test:service-worker
+
+      - name: Test TVET college directory and programme listings
+        run: npm run test:tvet-directory
+
+      - name: Type-check and build
+        run: npm run build

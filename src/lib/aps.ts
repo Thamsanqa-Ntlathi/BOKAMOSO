@@ -1,24 +1,86 @@
 import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
-import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
+import { SUBJECTS, ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
 
 const validMarks = (profile: LearnerProfile): Mark[] =>
   profile.subjects
-    .filter((s): s is SubjectMark & { mark: number } => typeof s.mark === 'number' && s.mark >= 0)
-    .map((s) => ({ subject: s.subject, mark: Math.min(100, Math.max(0, s.mark)) }))
+    .filter((s): s is SubjectMark & { mark: number } =>
+      typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
+    )
+    .map((s) => ({ subject: s.subject, mark: s.mark }))
 
-/** Standard NSC 7-point band */
+/**
+ * Return a learner-facing reason when the entered profile cannot be scored.
+ * Blank fields are allowed; zero is a valid mark. Duplicate entered subjects
+ * and out-of-range/non-numeric values fail closed instead of inflating an APS.
+ */
+export function getProfileInputIssue(profile: LearnerProfile): string | null {
+  const entered = profile.subjects.filter((item) => item.mark !== '')
+  for (const item of entered) {
+    if (!isAP(item.subject) && !SUBJECTS.some((subject) => subject.key === item.subject)) {
+      return `“${item.subject}” is not a recognised Bokamoso subject. Choose a subject from the list before calculating an APS.`
+    }
+    if (
+      typeof item.mark !== 'number' ||
+      !Number.isFinite(item.mark) ||
+      item.mark < 0 ||
+      item.mark > 100
+    ) {
+      return `${subjectLabel(item.subject)} must be entered as a percentage from 0 to 100. Correct this mark before calculating an APS.`
+    }
+  }
+
+  const seen = new Set<string>()
+  for (const item of entered) {
+    if (seen.has(item.subject)) {
+      return `${subjectLabel(item.subject)} appears more than once. Keep one correct mark for this subject before calculating an APS.`
+    }
+    seen.add(item.subject)
+  }
+  return null
+}
+
+/**
+ * Describe the APS card's scale/status without implying that invalid marks
+ * can unlock an institution whose scoring method is still unverified.
+ */
+export function getApsScaleDisplayLabel(
+  uni: University,
+  max: number,
+  profileInputIssue: string | null,
+): string {
+  if (uni.method === 'pending') return 'method pending'
+  if (profileInputIssue) return 'score paused'
+  return uni.method === 'uwc' ? `out of ${max}` : uni.scaleLabel
+}
+
+/** Standard NSC 7-point band. A mark of 0–29 receives 1 point. */
 export const band7 = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
-/** Extended 8-point band used by UKZN & NWU (A+ for 90%+) */
+/** TUT's 2027 APS: NSC level 1 (0–29%) is excluded and earns zero points. */
+export const bandTut = (pct: number): number =>
+  pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
+/** UKZN's enhanced scale: 90%+ receives 8 points; all lower bands follow the 7-point scale. */
 export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
+
+/** UL's 2027 NSC APS band. The prospectus table stops at 99%; 100% is flagged separately for review. */
+export const bandUl = (pct: number): number =>
+  pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
+
+/** CUT's published NSC scale. The 2026 Calendar omits a band below 30%, so 0 is provisional there. */
+export const bandCut = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
+/** UFS's 2027 AP scale: 0–29% earns zero; 90–100% earns eight points. */
+export const bandUfs = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
 
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
   if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
   if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
-  // English & Maths: base band +2 bonus from 60% up (Maths Lit does not get the bonus)
   const base = pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
   return pct >= 60 ? base + 2 : base
 }
@@ -32,21 +94,97 @@ const uwcScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
 const isEnglish = (s: string) => ENGLISH.includes(s)
 const isMaths = (s: string) => s === 'maths'
 const isLO = (s: string) => s === 'life-orientation'
-const isAP = (s: string) => s.startsWith('ap-')
+// Advanced Programme Mathematics is tracked as a separate, non-APS entry.
+const isAP = (s: string) => s === 'ap-maths'
+const LANGUAGE_OF_INSTRUCTION = ['english-hl', 'english-fal', 'afrikaans-hl', 'afrikaans-fal']
+const HOME_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-hl'))
+const FIRST_ADDITIONAL_LANGUAGES = LANGUAGES.filter((key) => key.endsWith('-fal'))
+
+function bestIn(pool: Mark[], keys: string[]): Mark | undefined {
+  return pool.filter((m) => keys.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
+}
+
+function chooseSubjects(pool: Mark[], limit: number, requiredGroups: string[][] = []): Mark[] {
+  const sorted = [...pool].sort((a, b) => b.mark - a.mark)
+  const chosen: Mark[] = []
+  for (const group of requiredGroups) {
+    // Repeated groups represent requirements for multiple distinct subjects.
+    const available = pool.filter((mark) => !chosen.some((item) => item.subject === mark.subject))
+    const best = bestIn(available, group)
+    if (best && chosen.length < limit) chosen.push(best)
+  }
+  for (const mark of sorted) {
+    if (chosen.length >= limit) break
+    if (!chosen.some((m) => m.subject === mark.subject)) chosen.push(mark)
+  }
+  return chosen
+}
+
+/**
+ * NWU's Council-approved APS reserves three compulsory NSC subjects:
+ * two different official languages, and Mathematics or Mathematical Literacy.
+ * The next three highest eligible subjects complete the six-subject score.
+ */
+function chooseNwuSubjects(pool: Mark[], limit: number): Mark[] {
+  const sorted = [...pool].sort((a, b) => b.mark - a.mark)
+  const selected: Mark[] = []
+  const languageKey = (subject: string): string => subject.replace(/-(hl|fal)$/, '')
+  const languageMarks = sorted.filter((mark) => LANGUAGES.includes(mark.subject))
+  const firstLanguage = languageMarks[0]
+  const firstLanguageKey = firstLanguage ? languageKey(firstLanguage.subject) : undefined
+  const secondLanguage = languageMarks.find(
+    (mark) => languageKey(mark.subject) !== firstLanguageKey,
+  )
+  const mathematics = bestIn(pool, MATHS_ANY)
+
+  for (const core of [firstLanguage, secondLanguage, mathematics]) {
+    if (core && selected.length < limit && !selected.some((mark) => mark.subject === core.subject)) {
+      selected.push(core)
+    }
+  }
+
+  for (const mark of sorted) {
+    if (selected.length >= limit) break
+    if (!selected.some((item) => item.subject === mark.subject)) selected.push(mark)
+  }
+  return selected
+}
 
 function baseResult(uni: University): ApsResult {
   return { uni, total: 0, max: uni.max, counted: [], excluded: [], notes: [] }
 }
 
 /**
- * Compute the APS for one university from the learner's marks,
- * following that university's published method.
+ * Compute a university's general APS, or a course-specific APS when verified
+ * programme subjects must be included in the institution's counted subjects.
+ * The programme matcher supplies subject groups only where the institution's
+ * published method requires them to be counted.
  */
-export function computeAps(uni: University, profile: LearnerProfile): ApsResult {
+export function computeAps(
+  uni: University,
+  profile: LearnerProfile,
+  requiredSubjectGroups: string[][] = [],
+  bonusSubjects: string[] = [],
+  cputMethod: 'method1' | 'method2' | 'method3' = 'method1',
+): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
 
-  if (marks.length === 0) {
+  // Pending institutional methods take priority over profile validation:
+  // no amount of learner input can enable an unverified calculator.
+  if (uni.method !== 'pending') {
+    const inputIssue = getProfileInputIssue(profile)
+    if (inputIssue) {
+      res.max = 0
+      res.notes.push(inputIssue)
+      return res
+    }
+  }
+
+  // A pending method must reach its dedicated switch branch even when
+  // there are no marks; otherwise the empty-profile prompt would imply that
+  // entering marks can unlock an unverified institutional formula.
+  if (marks.length === 0 && uni.method !== 'pending') {
     res.notes.push('Add your subject marks to see a score.')
     return res
   }
@@ -55,182 +193,592 @@ export function computeAps(uni: University, profile: LearnerProfile): ApsResult 
 
   switch (uni.method) {
     case 'pending': {
-      res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.');
-      return res;
+      res.notes.push('The official APS method for this institution has not yet been verified. No score is displayed to avoid misleading you. Open the official prospectus for the current selection rules.')
+      return res
     }
-    case 'uct': {
-      // 6 best excluding LO and AP subjects; <40% counts as 0; English must be included
+
+    case 'unisa': {
+      // UNISA's official 2027 general admission guidance uses the NSC 1–7
+      // achievement scale for the six highest recognised 20-credit subjects.
+      // Life Orientation is a 10-credit subject and is excluded.
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      if (english) chosen.push(english)
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
+      const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
+      for (const mark of chosen) {
+        res.counted.push({ subject: mark.subject, mark: mark.mark, points: band7(mark.mark) })
       }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) {
+        res.notes.push(`Only ${chosen.length} of the six UNISA recognised 20-credit subjects are entered. Add the remaining eligible subject marks for a complete APS estimate.`)
+      }
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this qualification-specific UNISA APS may be incomplete.')
+      }
+      res.notes.push('UNISA 2027 APS: six highest recognised 20-credit subjects, using NSC achievement levels 1–7; Life Orientation is excluded because it is a 10-credit subject. Qualification-specific subject and APS requirements are checked separately.')
+      for (const mark of marks.filter((item) => !chosen.some((selected) => selected.subject === item.subject)).slice(0, 5)) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject)
+            ? 'Life Orientation is a 10-credit subject and is excluded from UNISA APS'
+            : isAP(mark.subject)
+              ? 'Advanced Programme subjects are not included in this UNISA six-subject estimate'
+              : 'Outside the six highest recognised 20-credit subjects',
+        })
+      }
+      return res
+    }
+
+    case 'uct': {
+      // UCT counts six subjects, excluding LO and AP; English and required
+      // programme subjects must be represented in the six-subject calculation.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = bestIn(pool, ENGLISH)
+      const chosen = chooseSubjects(pool, 6, [ENGLISH, ...requiredSubjectGroups])
       for (const m of chosen) {
-        const pts = m.mark >= 40 ? m.mark : 0
-        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
-        if (m.mark < 40) res.notes.push(`${subjectLabel(m.subject)} is below 40% and scores 0 at UCT — rescuing it above 40% is your biggest win.`)
+        const points = m.mark >= 40 ? m.mark : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+        if (m.mark < 40) res.notes.push(`${subjectLabel(m.subject)} is below 40% and scores 0 at UCT.`)
       }
-      const excludedPool = marks.filter((m) => !chosen.includes(m))
-      for (const m of excludedPool.slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at UCT' : 'Outside your best 6' })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six UCT subjects are entered. Add all six eligible subject marks for a complete estimate.`)
+      if (!english) res.notes.push('UCT requires English in the six-subject calculation — add your English mark.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
+      res.notes.push('UCT programme-specific selection can use additional subject weighting and NBT results. This APS is not a faculty selection score.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded at UCT' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects',
+        })
       }
-      res.total = res.counted.reduce((s, c) => s + c.points, 0)
-      if (!english) res.notes.push('UCT requires English — add your English mark.')
-      res.notes.push('At UCT every percentage point counts; some faculties double-count Maths & Physical Sciences or add NBTs.')
       return res
     }
 
     case 'wits': {
-      // All 7 subjects count. English + Maths get the weighted column (Maths Lit = other).
-      let total = 0
-      for (const m of sortedByMark) {
+      // Wits uses the best seven, including LO; English and faculty-specific
+      // subjects must be included. Additional entered subjects do not all count.
+      const chosen = chooseSubjects(sortedByMark, 7, [ENGLISH, ['life-orientation'], ...requiredSubjectGroups])
+      for (const m of chosen) {
         const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
-        const pts = witsScale(m.mark, kind)
-        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
-        total += pts
+        res.counted.push({ subject: m.subject, mark: m.mark, points: witsScale(m.mark, kind) })
       }
-      res.total = total
-      res.notes.push('English and Mathematics get bonus points from 60% up at Wits — a 59%→60% jump is worth 3 points.')
-      res.notes.push('Life Orientation counts for up to 4 points at Wits (unlike most universities).')
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of the seven Wits subjects are entered. Add your remaining subjects, including Life Orientation, for a complete estimate.`)
+      if (!bestIn(marks, ENGLISH)) res.notes.push('Wits requires English Home Language or First Additional Language.')
+      if (!bestIn(marks, ['life-orientation'])) res.notes.push('Wits includes Life Orientation among the best seven subjects; add your LO mark.')
+      if (requiredSubjectGroups.some((group) => !bestIn(marks, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
+      res.notes.push('Wits counts the best seven subjects including Life Orientation; faculty-specific subjects must be included. Further Studies subjects may also count.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the best seven counted subjects' })
+      }
       return res
     }
 
     case 'uwc': {
-      let total = 0
-      for (const m of sortedByMark) {
-        const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
-        const pts = uwcScale(m.mark, kind)
-        res.counted.push({ subject: m.subject, mark: m.mark, points: pts })
-        total += pts
+      // UWC's calculator specifies English, an additional language, Maths/Maths
+      // Literacy, Life Orientation and the best three other subjects.
+      const english = bestIn(marks, ENGLISH)
+      const additionalLanguage = bestIn(marks.filter((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject)), LANGUAGES)
+      // Prefer pure Mathematics as the dedicated UWC core component when both are entered; Maths Literacy is still scored in the other-subject column.
+      const maths = bestIn(marks, ['maths']) ?? bestIn(marks, ['maths-lit'])
+      const lo = bestIn(marks, ['life-orientation'])
+      const chosen: Mark[] = []
+      for (const core of [english, additionalLanguage, maths, lo]) {
+        if (core && !chosen.some((m) => m.subject === core.subject)) chosen.push(core)
       }
-      res.total = total
-      res.notes.push('English and Mathematics are weighted up to 15 points each at UWC.')
+      // UWC requires exactly three additional subjects after the four fixed
+      // components. If a fixed component is missing, do not replace it with a
+      // fourth or fifth "other" subject and accidentally inflate the score.
+      const otherSubjects = sortedByMark.filter(
+        (mark) =>
+          !chosen.some((core) => core.subject === mark.subject) &&
+          !isEnglish(mark.subject) &&
+          !isMaths(mark.subject) &&
+          !isLO(mark.subject),
+      )
+      chosen.push(...otherSubjects.slice(0, 3))
+      for (const m of chosen) {
+        const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
+        res.counted.push({ subject: m.subject, mark: m.mark, points: uwcScale(m.mark, kind) })
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (maths?.subject === 'maths-lit') {
+        res.max = 58
+        res.notes.push('UWC scores Mathematical Literacy in the All Other Subjects column (maximum 8), not the dedicated Mathematics column. The theoretical maximum for this route is 58; the pure Mathematics route can reach 65.')
+      }
+      if (!english) res.notes.push('UWC requires English Home Language or First Additional Language.')
+      if (!additionalLanguage) res.notes.push('UWC counts an additional language as a core subject in its South African APS calculator.')
+      if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy to complete the UWC APS components.')
+      if (!lo) res.notes.push('Add Life Orientation to complete the UWC APS components.')
+      if (otherSubjects.length < 3) res.notes.push('Add the marks for your three other best subjects to complete the UWC APS components.')
+      res.notes.push('UWC counts English, an additional language, Mathematics or Mathematical Literacy, Life Orientation and the best three other subjects. Maths Literacy earns points in the “other subjects” column.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside UWC\'s seven specified APS subjects' })
+      }
       return res
     }
 
     case 'maties': {
-      // Best language + 5 best other 20-credit subjects, excluding LO. Result = average %.
-      const noLO = sortedByMark.filter((m) => !isLO(m.subject))
-      const language = noLO.filter((m) => LANGUAGES.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      if (language) chosen.push(language)
-      for (const m of noLO) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
+      // General NSC average: best language of instruction plus five best
+      // other eligible subjects, excluding LO and AP subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const language = bestIn(pool, LANGUAGE_OF_INSTRUCTION)
+      const chosen = chooseSubjects(pool, 6, [LANGUAGE_OF_INSTRUCTION])
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: m.mark })
-      const sum = chosen.reduce((s, c) => s + c.mark, 0)
+      const sum = chosen.reduce((total, item) => total + item.mark, 0)
       res.total = chosen.length ? Math.round((sum / chosen.length) * 10) / 10 : 0
-      if (!language) res.notes.push('Stellenbosch requires your best language mark (English or Afrikaans HL).')
-      res.notes.push('Stellenbosch uses your average percentage — there are no band boundaries, so steady improvement everywhere pays.')
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation never counts at Stellenbosch' : 'Outside the best 6' })
+      if (!language) res.notes.push('Stellenbosch uses the best English or Afrikaans Home/First Additional Language mark in its general NSC average.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six Stellenbosch subjects are entered. Add the remaining eligible subject marks for a complete general average.`)
+      res.notes.push('This is a general six-subject average. Some faculties use a different selection mark or additional weighting, so check the programme-specific selection formula.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects',
+        })
+      }
+      return res
+    }
+
+    case 'rhodes': {
+      // Rhodes adds six subject percentages divided by ten. LO is not
+      // counted, but its 50% admission minimum is checked by the matcher.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, [ENGLISH, ...requiredSubjectGroups])
+      for (const m of chosen) {
+        const points = m.mark / 10
+        res.counted.push({ subject: m.subject, mark: m.mark, points })
+      }
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      const belowForty = chosen.filter((mark) => mark.mark < 40)
+      if (belowForty.length > 0) {
+        const warning = 'Rhodes’ official 2026 Undergraduate Information Booklet says results below 40% do not attract APS points, while the 2027 Undergraduate Prospectus only states that each of the six subject percentages is divided by 10 and does not restate the below-40 rule. Bokamoso provisionally applies the 2027 percentage ÷ 10 formula; confirm this score with Rhodes because the current 2027 source does not resolve the boundary.'
+        res.reviewNotes ??= []
+        res.reviewNotes.push(warning)
+        res.notes.push(warning)
+      }
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six Rhodes subjects are entered. Add all six for a complete APS estimate.`)
+      if (!bestIn(marks, ENGLISH)) res.notes.push('Rhodes requires English in the six-subject APS calculation.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more course-required subjects have not been entered; the course-specific Rhodes APS may be incomplete.')
+      res.notes.push('Life Orientation is excluded from Rhodes APS, but Rhodes requires at least 50% in LO and a valid NSC bachelor\'s pass.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from Rhodes APS' : isAP(m.subject) ? 'Advanced Programme subject is not counted in this estimate' : 'Outside the six counted subjects' })
+      }
+      return res
+    }
+
+    case 'wsu': {
+      // WSU Category 1 is English plus one other language subject. Category 2
+      // is the best four remaining subjects, excluding LO and Category 1, and
+      // must include programme-specific subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const english = bestIn(pool, ENGLISH)
+      const complementaryLanguages = english
+        ? english.subject.endsWith('-hl')
+          ? FIRST_ADDITIONAL_LANGUAGES.filter((key) => !ENGLISH.includes(key))
+          : HOME_LANGUAGES.filter((key) => !ENGLISH.includes(key))
+        : []
+      const secondLanguage = english ? bestIn(pool, complementaryLanguages) : undefined
+      const languageSubjects = [english, secondLanguage].filter((item): item is Mark => Boolean(item))
+      const languageKeys = languageSubjects.map((item) => item.subject)
+      const categoryTwoPool = pool.filter((item) => !languageKeys.includes(item.subject))
+      const categoryTwoRequirements = requiredSubjectGroups
+        .map((group) => group.filter((key) =>
+          !languageKeys.includes(key) && !ENGLISH.includes(key) && !bonusSubjects.includes(key),
+        ))
+        .filter((group) => group.length > 0)
+      const categoryTwo = chooseSubjects(categoryTwoPool, 4, categoryTwoRequirements)
+      const chosen = [...languageSubjects, ...categoryTwo]
+      for (const m of languageSubjects) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category1' })
+      for (const m of categoryTwo) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category2' })
+      const categoryThree = bonusSubjects
+        .map((subject) => bestIn(marks, [subject]))
+        .filter((item): item is Mark => Boolean(item))
+      for (const m of categoryThree) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark), category: 'category3' })
+      if (bonusSubjects.length > 0) res.max = uni.max + (bonusSubjects.length * 8)
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      // The official 2027 WSU conversion table prints overlapping ranges:
+      // Level 1 is 00–30 and Level 2 is 30–39. The calculator uses the
+      // Level 2 interpretation at 30%, but any counted 30% keeps the result
+      // visibly under review until WSU confirms the boundary.
+      const boundaryMarks = res.counted.filter((item) => item.mark === 30)
+      if (boundaryMarks.length > 0) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push(
+          `WSU's 2027 prospectus overlaps the Level 1 and Level 2 bands at exactly 30%. Bokamoso provisionally assigns 2 points using the Level 2 row, but this result needs WSU confirmation because the counted subject(s) at 30% affect the total.`,
+        )
+      }
+      if (!english) res.notes.push('WSU Category 1 requires English as one of the two counted language subjects.')
+      if (!secondLanguage) res.notes.push('WSU Category 1 requires one other language subject alongside English.')
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six WSU Category 1 and 2 subjects are entered. Add the missing language or other subject marks for a complete estimate.`)
+      if (categoryTwoRequirements.some((group) => !bestIn(categoryTwoPool, group))) {
+        res.notes.push('One or more programme-required subjects are missing from the four Category 2 subjects.')
+      }
+      if (bonusSubjects.some((subject) => !bestIn(marks, [subject]))) {
+        res.notes.push('A programme-specific Category 3 subject has not been entered.')
+      }
+      res.notes.push('WSU 2027 calculation: English and one other language in Category 1, plus the best four remaining subjects in Category 2. Some teaching programmes add a Category 3 subject such as Life Orientation.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !categoryThree.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded unless the programme specifies it as a Category 3 subject' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six Category 1 and 2 subjects' })
+      }
+      return res
+    }
+
+    case 'univen': {
+      // UNIVEN chooses the best seven entered school subjects. Life Orientation
+      // is excluded, and any selected subject below 40% contributes no points.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const selected = pool.slice(0, 7)
+      const chosen = selected.filter((m) => m.mark >= 40)
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: Math.round((m.mark / 10) * 10) / 10 })
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      if (pool.length < 7) res.notes.push(`Only ${pool.length} of seven school-subject marks are entered. Add the remaining subject marks to complete the UNIVEN APS estimate.`)
+      res.notes.push('UNIVEN 2027 calculation: best seven subjects, excluding Life Orientation; selected marks below 40% are not scored. Each included percentage is divided by 10. General bachelor entry also requires four recognised 20-credit subjects at 50% or higher.')
+      for (const m of selected.filter((mark) => mark.mark < 40)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'UNIVEN excludes subjects below 40% from APS scoring' })
+      }
+      for (const m of marks.filter((mark) => !selected.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded at UNIVEN' : isAP(m.subject) ? 'Advanced Programme subjects are not counted in this estimate' : 'Outside the best seven subjects' })
+      }
+      return res
+    }
+
+    case 'ul': {
+      // UL requires six recognised 20-credit NSC subjects selected to satisfy
+      // the faculty's programme-specific subject requirements. Life Orientation
+      // and Advanced Programme subjects are not part of this six-subject APS.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandUl(m.mark) })
+        if (m.mark === 100) {
+          res.reviewNotes ??= []
+          res.reviewNotes.push('UL’s 2027 NSC table lists 80–99% as APS 7 but does not state how exactly 100% is treated. This estimate provisionally assigns 7 points; confirm the 100% boundary with UL before relying on this score.')
+          res.notes.push('A selected 100% mark is provisionally scored as 7 because the published NSC table does not define 100%.')
+        }
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push('Only ' + chosen.length + ' of six UL recognised 20-credit subjects are entered. Add the missing eligible marks for a complete APS estimate.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; the course-specific UL APS may be incomplete.')
+      }
+      res.notes.push('UL 2027 NSC APS: add the achievement levels of six recognised 20-credit subjects according to the faculty’s programme requirements. Life Orientation is excluded.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from UL APS' : isAP(m.subject) ? 'Advanced Programme subjects are not included in this estimate' : 'Outside the six programme-counted subjects' })
+      }
+      return res
+    }
+
+    case 'nmu': {
+      // NMU's 2027 Applicant Score adds six raw percentages, not NSC band
+      // points. The three fundamentals are compulsory, with programme-specific
+      // requirements also forced into the six counted subjects.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const nmuMaths = ['maths', 'maths-lit', 'tech-maths']
+      const chosen = chooseSubjects(pool, 6, [
+        HOME_LANGUAGES,
+        FIRST_ADDITIONAL_LANGUAGES,
+        nmuMaths,
+        ...requiredSubjectGroups,
+      ])
+      for (const mark of chosen) {
+        res.counted.push({ subject: mark.subject, mark: mark.mark, points: mark.mark })
+      }
+      const baseTotal = res.counted.reduce((sum, item) => sum + item.points, 0)
+      const lo = bestIn(marks, ['life-orientation'])
+      res.max = 600
+      res.total = baseTotal
+      if (profile.schoolQuintile === 'q1-q3' && lo && lo.mark >= 50) {
+        res.bonusPoints = 7
+        res.bonusLabel = 'Quintile 1–3 school + Life Orientation 50% or higher'
+        res.max = 607
+        res.total += 7
+        res.notes.push('NMU adds 7 points to the Applicant Score for public ordinary-school Quintile 1–3 applicants with at least 50% in Life Orientation.')
+      } else if (profile.schoolQuintile === 'q1-q3' && (!lo || lo.mark < 50)) {
+        res.notes.push('The NMU Quintile 1–3 bonus requires at least 50% in Life Orientation; no bonus has been added.')
+      } else if ((profile.schoolQuintile ?? 'unknown') === 'unknown' && lo && lo.mark >= 50) {
+        res.notes.push('A +7 NMU bonus may apply if this is a public ordinary Quintile 1–3 school and Life Orientation is at least 50%. Select the correct school quintile to include it; the current score excludes the bonus.')
+      }
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of six NMU 20-credit subjects are entered. Add the missing marks for a complete Applicant Score.`)
+      if (!bestIn(pool, HOME_LANGUAGES)) res.notes.push('NMU requires a Home Language as one of the three compulsory subjects in the six-subject Applicant Score.')
+      if (!bestIn(pool, FIRST_ADDITIONAL_LANGUAGES)) res.notes.push('NMU requires a First Additional Language as one of the three compulsory subjects in the six-subject Applicant Score.')
+      if (!bestIn(pool, nmuMaths)) res.notes.push('NMU requires Mathematics, Mathematical Literacy or Technical Mathematics as one of the three compulsory subjects.')
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; the course-specific NMU Applicant Score may be incomplete.')
+      }
+      res.notes.push('NMU 2027 Applicant Score: add the percentages of six 20-credit subjects, excluding Life Orientation. For eight or more Grade 12 subjects, include the three fundamentals and any subject(s) required by the programme before filling the remaining places with the next-highest eligible marks.')
+      for (const mark of marks.filter((item) => !chosen.some((selected) => selected.subject === item.subject)).slice(0, 5)) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject)
+            ? 'Life Orientation is excluded from the six NMU subject slots; it only determines the separate Quintile 1–3 bonus'
+            : isAP(mark.subject)
+              ? 'Advanced Programme subjects are not included in this NMU NSC Applicant Score estimate'
+              : 'Outside the six selected 20-credit subjects',
+        })
+      }
+      return res
+    }
+
+    case 'cput': {
+      // CPUT's 2027 prospectus describes three distinct formulas. The formula
+      // belongs to the qualification, so matching supplies its apsMethod.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const formulaLabels = {
+        method1: 'Method 1 — six highest eligible subjects',
+        method2: 'Method 2 — English, double Mathematics, double Physical Sciences, one other',
+        method3: 'Method 3 — English, double Mathematics / Accounting when present, plus other subjects',
+      } as const
+      res.formulaMethod = cputMethod
+      res.formulaLabel = formulaLabels[cputMethod]
+      res.max = cputMethod === 'method3' ? 80 : 60
+
+      const add = (mark: Mark, weight = 1) => {
+        res.counted.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          points: (mark.mark * weight) / 10,
+          weight,
+        })
+      }
+
+      if (cputMethod === 'method1') {
+        // Method 1 uses the six highest subject percentages and includes
+        // programme-required subjects in those six where the programme names them.
+        const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
+        chosen.forEach((mark) => add(mark))
+        if (chosen.length < 6) {
+          res.notes.push(`Only ${chosen.length} of six CPUT Method 1 subjects are entered; add the remaining eligible subject marks.`)
+        }
+        if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
+          res.notes.push('One or more programme-required subjects are missing from the CPUT Method 1 profile.')
+        }
+      } else if (cputMethod === 'method2') {
+        // The published method weights Mathematics and Physical Sciences twice.
+        const english = bestIn(pool, ENGLISH)
+        const mathematics = bestIn(pool, ['maths'])
+        const physicalScience = bestIn(pool, ['physical-sciences'])
+        const core = [english, mathematics, physicalScience].filter((item): item is Mark => Boolean(item))
+        if (english) add(english)
+        if (mathematics) add(mathematics, 2)
+        if (physicalScience) add(physicalScience, 2)
+        const other = pool.find((mark) => !core.some((item) => item.subject === mark.subject))
+        if (other) add(other)
+        if (!english) res.notes.push('CPUT Method 2 requires an English mark in the formula.')
+        if (!mathematics) res.notes.push('CPUT Method 2 requires pure Mathematics; Mathematical Literacy is not a substitute in the published formula.')
+        if (!physicalScience) res.notes.push('CPUT Method 2 requires Physical Sciences; Technical Sciences is not substituted in this NSC estimate.')
+        if (res.counted.length < 4) {
+          res.notes.push(`Only ${res.counted.length} of four CPUT Method 2 components are entered.`)
+        }
+      } else {
+        // Method 3 reserves English, doubles pure Mathematics and Accounting
+        // when those subjects are present, and fills the remaining places with
+        // the next highest eligible marks. Mathematical Literacy is never doubled.
+        const english = bestIn(pool, ENGLISH)
+        const mathematics = bestIn(pool, ['maths'])
+        const accounting = bestIn(pool, ['accounting'])
+        const core = [english, mathematics, accounting].filter((item): item is Mark => Boolean(item))
+        if (english) add(english)
+        if (mathematics) add(mathematics, 2)
+        if (accounting) add(accounting, 2)
+        const remainingSlots = 5 - Number(Boolean(mathematics)) - Number(Boolean(accounting))
+        const others = pool
+          .filter((mark) => !core.some((item) => item.subject === mark.subject))
+          .slice(0, remainingSlots)
+        others.forEach((mark) => add(mark))
+        if (!english) res.notes.push('CPUT Method 3 requires English in the formula.')
+        if (!mathematics) res.notes.push('Pure Mathematics is not present to receive the Method 3 double weighting; an approved Mathematical Literacy route is checked separately where the programme allows it.')
+        if (!accounting) res.notes.push('Accounting is not present to receive the Method 3 double weighting; only programmes that publish an alternative subject route can still meet entry requirements without it.')
+        if (others.length < remainingSlots) {
+          res.notes.push(`Only ${others.length} of ${remainingSlots} remaining CPUT Method 3 subject places are entered.`)
+        }
+      }
+
+      res.total = Math.round(res.counted.reduce((sum, item) => sum + item.points, 0) * 10) / 10
+      const countedSubjects = new Set(res.counted.map((item) => item.subject))
+      for (const mark of marks.filter((item) => !countedSubjects.has(item.subject))) {
+        res.excluded.push({
+          subject: mark.subject,
+          mark: mark.mark,
+          reason: isLO(mark.subject)
+            ? 'Life Orientation is excluded from all CPUT APS formulas'
+            : isAP(mark.subject)
+              ? 'Advanced Programme subjects are excluded from this CPUT estimate'
+              : 'Not selected by the qualification-specific CPUT APS formula',
+        })
+      }
+      res.notes.push('CPUT APS results depend on the method printed for the specific qualification. NC and NC(V) entry routes are separate and are not converted by this NSC calculator.')
+      return res
+    }
+
+    case 'cut': {
+      // CUT counts the best six academic subjects and adds one LO point.
+      // Life Orientation is outside the six academic subject slots.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandCut(m.mark) })
+        if (m.mark < 30) {
+          res.reviewNotes ??= []
+          res.reviewNotes.push(`CUT's published NSC conversion table does not state the points for ${subjectLabel(m.subject)} at ${m.mark}%. Bokamoso provisionally assigns 0; confirm this boundary with CUT.`)
+          res.notes.push(`${subjectLabel(m.subject)} is below 30%; 0 points is provisional because the published CUT scale begins at 30%.`)
+        }
+      }
+      const lo = bestIn(marks, ['life-orientation'])
+      if (lo) {
+        // The current CUT Admission Points page says LO contributes one
+        // point regardless of the percentage achieved.
+        res.counted.push({ subject: lo.subject, mark: lo.mark, points: 1 })
+      } else {
+        res.notes.push('Enter Life Orientation to include CUT’s additional one-point component.')
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six CUT academic subjects are entered. Add the remaining subject marks for a complete estimate.`)
+      if (lo) res.notes.push('CUT adds one Life Orientation point (maximum 1), regardless of the percentage achieved.')
+      if (res.total >= 22 && res.total <= 26) {
+        res.notes.push('CUT’s 2026 Calendar (3.11.9.6) says applicants scoring 22–26 must undergo a selection test. The current Admission Points page describes a selection test as potentially required, subject to programme vacancies. Treat this score as selection-review, not an admission outcome.')
+      } else if (res.total < 22) {
+        res.notes.push('CUT’s 2026 Calendar (3.11.9.7) says applicants below 22 points in the July or later NSC examination will not be admitted unless they improve their results through a further FET/TVET certificate or qualification.')
+      }
+      res.notes.push('CUT counts the best six academic subjects and adds one Life Orientation point. Programme-specific subject minimums and selection are checked separately.')
+      const english = bestIn(marks, ENGLISH)
+      if (english && english.mark >= 40 && english.mark < 50 && res.total >= 27) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('CUT generally expects 50% in English. Its 2026 Calendar says candidates with at least 27 CUT points and 40–49% English may be considered individually at the relevant Faculty Dean’s discretion; this is not automatic eligibility.')
+      }
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !isLO(mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted in this CUT estimate' : 'Outside the best six academic subjects' })
+      }
+      return res
+    }
+
+    case 'ufs': {
+      // UFS awards points to the best six academic subjects and adds a
+      // separate one-point LO contribution from 60%. LO never occupies one
+      // of the six academic subject slots.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6)
+      for (const m of chosen) {
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandUfs(m.mark) })
+        if (m.mark < 30) res.notes.push(`${subjectLabel(m.subject)} is below 30% and earns 0 UFS AP points.`)
+      }
+      const lo = bestIn(marks, ['life-orientation'])
+      if (lo) {
+        res.counted.push({ subject: lo.subject, mark: lo.mark, points: lo.mark >= 60 ? 1 : 0 })
+        if (lo.mark < 60) res.notes.push('UFS awards the Life Orientation bonus point only from 60%.')
+      } else {
+        res.notes.push('Enter Life Orientation to calculate the possible additional UFS AP point (awarded from 60%).')
+      }
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six UFS academic subjects are entered. Add all six for a complete AP calculation.`)
+      res.notes.push('UFS 2027 AP = best six academic subjects (0–29% earns zero) plus 1 point for Life Orientation at 60% or higher.')
+      for (const m of marks.filter((mark) => !chosen.some((item) => item.subject === mark.subject) && !isLO(mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted in the six academic subjects in this estimate' : 'Outside the six best academic subjects' })
+      }
+      return res
+    }
+
+    case 'tut': {
+      // TUT's 2027 prospectus excludes Life Orientation and all Level 1
+      // subjects (0–29%) from APS. It requires at least six NSC subjects,
+      // but the accessible official 2027 text does not explicitly define
+      // which six to select when more than six eligible marks are entered.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject) && m.mark >= 30)
+      const required = requiredSubjectGroups
+      const chosen = chooseSubjects(pool, 6, required)
+      if (pool.length > 6) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('TUT’s 2027 official guide confirms that Life Orientation and Level 1 subjects are excluded and that at least six NSC subjects are required, but the accessible official text does not explicitly say how the six APS subjects are selected when more than six eligible marks are available. Bokamoso provisionally selects the highest six (including a programme-required subject when supplied); confirm the selected-subject rule with TUT before relying on this score.')
+      }
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: bandTut(m.mark) })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} eligible subjects are available for TUT's six-subject APS. Life Orientation and Level 1 (0–29%) marks are excluded; add more eligible subject results if available.`)
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
+      res.notes.push('TUT 2027 excludes Life Orientation and Level 1 marks (0–29%) from APS. The official guide requires at least six NSC subjects; where more than six eligible subjects are entered, Bokamoso provisionally uses the highest six pending confirmation of TUT’s precise selection rule.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : m.mark < 30 ? 'NSC Level 1 (0–29%) is excluded from TUT APS' : 'Outside the six counted subjects',
+        })
       }
       return res
     }
 
     case 'standard7':
-    case 'standard8': {
-      const band = uni.method === 'standard8' ? band8 : band7
-      const pool = sortedByMark.filter((m) => !isLO(m.subject))
-      const english = pool.filter((m) => isEnglish(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const mathsAny = pool.filter((m) => MATHS_ANY.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-      const chosen: Mark[] = []
-      for (const must of [english, mathsAny]) {
-        if (must && !chosen.includes(must)) chosen.push(must)
-      }
-      for (const m of pool) {
-        if (chosen.length >= 6) break
-        if (chosen.includes(m)) continue
-        chosen.push(m)
-      }
+    case 'standard8':
+    case 'nwu': {
+      const band = uni.method === 'standard8' || uni.method === 'nwu' ? band8 : band7
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      // UJ requires programme-specific subjects in its APS. DUT's 2027 guide
+      // specifies a programme basket only for certain routes (e.g. English plus
+      // the next five best for Auditing/Tax); default DUT routes use top six.
+      // UKZN requires English + Maths when more than seven subjects were taken.
+      // NWU reserves two different official languages and Maths/Maths Literacy.
+      const required = uni.id === 'uj' || uni.id === 'dut' ? requiredSubjectGroups : []
+      const ukznCore = uni.method === 'standard8' && marks.length > 7 ? [ENGLISH, MATHS_ANY] : []
+      const chosen = uni.method === 'nwu'
+        ? chooseNwuSubjects(pool, 6)
+        : chooseSubjects(pool, 6, [...ukznCore, ...required])
       for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band(m.mark) })
-      res.total = res.counted.reduce((s, c) => s + c.points, 0)
-      if (!english) res.notes.push(`${uni.short} requires English (HL or FAL) in your APS — add it.`)
-      if (!mathsAny) res.notes.push(`${uni.short} requires Mathematics or Mathematical Literacy in your APS — add it.`)
-      for (const m of marks.filter((m) => !chosen.includes(m)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation does not count here' : 'Outside the best 6' })
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six APS subjects are entered. Add the remaining eligible subjects for a complete estimate.`)
+      if (uni.id === 'up' && pool.length > 6) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('UP’s 2026 Faculty of Economic and Management Sciences brochure says the APS is based on “any six” recognised NSC 20-credit subjects, while the 2027 general source confirms six recognised subjects but does not restate how to select them when more than six are available. This does not confirm a highest-six rule. Bokamoso provisionally selects the six highest marks; confirm subject selection with UP before relying on this score.')
       }
-      if (uni.method === 'standard8') res.notes.push(`${uni.short} awards an 8th point for 90%+ — an A+ is worth more than an A.`)
+      if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) res.notes.push('One or more programme-required subjects have not been entered; this course-specific APS may be incomplete.')
+      if (uni.method === 'standard8' && marks.length > 7) {
+        if (!bestIn(pool, ENGLISH)) res.notes.push('When more than seven subjects are taken, UKZN requires English in the six-subject calculation.')
+        if (!bestIn(pool, MATHS_ANY)) res.notes.push('When more than seven subjects are taken, UKZN requires Mathematics or Mathematical Literacy in the six-subject calculation.')
+      }
+      if (uni.method === 'nwu') {
+        const selectedLanguages = new Set(
+          chosen
+            .filter((mark) => LANGUAGES.includes(mark.subject))
+            .map((mark) => mark.subject.replace(/-(hl|fal)$/, '')),
+        )
+        if (selectedLanguages.size < 2) {
+          res.notes.push('NWU requires two different official language subjects among the three compulsory APS subjects; enter both language results.')
+        }
+        if (!chosen.some((mark) => MATHS_ANY.includes(mark.subject))) {
+          res.notes.push('NWU requires Mathematics or Mathematical Literacy among the three compulsory APS subjects; enter the result.')
+        }
+        res.notes.push('NWU’s 2025 Council-approved Admissions Policy uses an 8-point NSC scale: two different official languages plus Mathematics or Mathematical Literacy, followed by the next three best eligible 20-credit subjects. Life Orientation is excluded. Maximum 48.')
+        res.reviewNotes ??= []
+        res.reviewNotes.push('NWU’s general bachelor requirements also require at least 50% in the language of education at Home or First Additional Language level. Bokamoso does not ask which subject was the language of education, so confirm this separate requirement with NWU before treating a potential match as final.')
+      } else {
+        res.notes.push(uni.method === 'standard8'
+          ? 'UKZN uses six subjects and awards 8 points for 90%+; Life Orientation is excluded.'
+          : 'Six best subjects are counted, excluding Life Orientation. Check the selected programme for additional subject requirements.')
+      }
+      if (uni.id === 'ukzn' && chosen.some((mark) => mark.mark >= 90)) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('UKZN’s 2027 prospectus says 90–100% earns 8 points, but the printed conversion table still places 80–100% in the 7-point row. Bokamoso follows the explicit 8-point statement; confirm a score using any selected 90%+ mark with UKZN before relying on it.')
+      }
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({
+          subject: m.subject,
+          mark: m.mark,
+          reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects',
+        })
+      }
+      return res
+    }
+
+    default: {
+      // Fail closed if a future directory entry introduces a method that this
+      // calculator build does not implement. Never return the configured
+      // university maximum alongside an uncalculated zero total.
+      res.total = 0
+      res.max = 0
+      res.counted = []
+      res.excluded = []
+      res.notes.push(`The ${uni.name} scoring method is not implemented in this version. No APS is displayed until the method is supported and verified.`)
       return res
     }
   }
-}
-
-/** Best mark the learner has in any of the given subject keys */
-export const bestIn = (profile: LearnerProfile, keys: string[]): Mark | undefined =>
-  validMarks(profile)
-    .filter((m) => keys.includes(m.subject))
-    .sort((a, b) => b.mark - a.mark)[0]
-
-/** NSC pass type from the standard-scale APS (English + Maths gates applied) */
-export function matricPassType(profile: LearnerProfile): { type: string; aps: number; qualifies: boolean; detail: string } {
-  const enteredMarks = validMarks(profile)
-  const marks = enteredMarks.slice(0, 7)
-  const pool = marks.filter((m) => !isLO(m.subject))
-  const english = marks.filter((m) => ENGLISH.includes(m.subject)).sort((a, b) => b.mark - a.mark)[0]
-  const homeLanguage = marks.find((m) => m.subject.endsWith('-hl') && !isLO(m.subject))
-  const aps6 = pool
-    .sort((a, b) => b.mark - a.mark)
-    .slice(0, 6)
-    .reduce((s, m) => s + band7(m.mark), 0)
-
-  if (marks.length < 7) {
-    return {
-      type: '7 subjects needed',
-      aps: aps6,
-      qualifies: false,
-      detail: `Enter all 7 subject results to estimate your NSC pass level. You have entered ${marks.length} of 7. A zero is a valid mark; leave a field blank only when you have not entered that result.`,
-    }
-  }
-
-  const otherSubjects = marks.filter((m) => !isLO(m.subject) && m !== homeLanguage)
-  const homeLanguageOk = (homeLanguage?.mark ?? 0) >= 40
-  const loltOk = (english?.mark ?? 0) >= 30
-  const atLeastSix = marks.filter((m) => m.mark >= 30).length >= 6
-  const otherAt40 = otherSubjects.filter((m) => m.mark >= 40).length
-  const otherAt50 = otherSubjects.filter((m) => m.mark >= 50).length
-  const otherAt30 = otherSubjects.filter((m) => m.mark >= 30).length
-
-  let type = 'Not yet meeting NSC pass criteria'
-  let detail = 'The entered marks do not currently meet the minimum NSC certificate pass pattern. Check every subject result and the official rules.'
-  let qualifies = false
-
-  if (homeLanguageOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
-    type = 'National Senior Certificate'
-    detail = 'Estimated NSC pass pattern: 40% in a Home Language, 40% in two other subjects, 30% in three other subjects, and at least 6 of 7 subjects at 30% or higher.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt40 >= 2 && otherAt30 >= 3 && atLeastSix) {
-    type = 'Higher Certificate access'
-    detail = 'Estimated minimum pattern: NSC pass, 30% in English (used here as the language-of-learning proxy), 40% in two other subjects and 30% in three other subjects.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt40 >= 3 && otherAt30 >= 4 && atLeastSix) {
-    type = 'Diploma access'
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 40% in three other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
-    qualifies = true
-  }
-
-  if (homeLanguageOk && loltOk && otherAt50 >= 4 && otherAt30 >= 5 && atLeastSix) {
-    type = "Bachelor's Degree access"
-    detail = 'Estimated minimum pattern: 40% in a Home Language, 50% in four other subjects, 30% in the language of learning and teaching (English is used here as a proxy), another subject at 30%, and at least 6 of 7 passed.'
-    qualifies = true
-  }
-
-  if (!homeLanguage) detail += ' Add/identify the subject you took at Home Language level; the app cannot infer it from an FAL result.'
-  else if (!homeLanguageOk) detail += ' Your Home Language mark is below 40%.'
-  if (!english || !loltOk) detail += ' The English mark used as the language-of-learning proxy is below 30% or missing.'
-
-  if (enteredMarks.length > 7) detail += ' The first 7 entered subject marks are used for this estimate.'
-  return { type, aps: aps6, qualifies, detail }
 }
 
 export const hasAnyMarks = (profile: LearnerProfile): boolean => validMarks(profile).length > 0
