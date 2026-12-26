@@ -739,8 +739,8 @@ try {
     'UKZN must exclude Life Orientation from the six-subject APS')
   assert.ok(!ukznMoreThanSeven.counted.some((item) => item.subject === 'sepedi-hl'),
     'UKZN must select the four best remaining subjects after reserving English and Mathematics in the more-than-seven case')
-  assert.equal(ukznMoreThanSeven.total, 40,
-    'UKZN more-than-seven selection must count the four strongest other subjects without extra-subject bonuses')
+  assert.equal(ukznMoreThanSeven.total, 35,
+    'UKZN more-than-seven selection must count English (3), Maths (3) and the four strongest other subjects (8+8+7+6), without extra-subject bonuses')
   assert.deepEqual([0,29,30,39,40,49,50,59,60,69,70,79,80,100].map((mark) => band7(mark)),
     [1,1,2,2,3,3,4,4,5,5,6,6,7,7],
     'UMP uses the standard seven-point achievement scale')
