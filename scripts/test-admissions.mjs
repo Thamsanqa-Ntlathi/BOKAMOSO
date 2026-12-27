@@ -2667,7 +2667,7 @@ try {
   assert.ok(smuCourses.every((course) =>
     course.admissionReview.includes('0–29%=1') &&
     course.admissionReview.includes('only 50–100% bands') &&
-    course.admissionReview.includes('does not establish one common'),
+    course.admissionReview.includes('do not establish one common'),
   ), 'Every SMU programme lead must carry the same current-school-rule caveat without enabling institution-wide scoring')
   assert.ok(smu.methodNote.includes('32-point MBChB-ECP I table') && smu.methodNote.includes('BMCA01'),
     'SMU card must preserve the distinct Medicine ECP threshold and programme code')
