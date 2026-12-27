@@ -34,7 +34,7 @@ Official sources:
 - 2027 UCT Undergraduate Prospectus (Health Sciences subminimum APS, LLB NBT requirement, programme details and selection rules): https://undergrad.uct.ac.za/sites/default/files/media/documents/2027-uct-undergraduate-prospectus-1-april-2026.pdf
 - EBE admissions requirements page: https://ebe.uct.ac.za/apply-ebe/entrance-requirements
 
-Current development-branch snapshot (26 December 2026): the university catalogue contains **518 programme records across all 26 public universities**. **19 institutional APS/AP/AS methods are configured and seven remain pending:** MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT. The seven pending institutions have **179 programme research leads** retained as source-backed references only; none produces an APS or eligibility outcome. UMP was moved back to pending after the audit found that its half-Life-Orientation rule is published on the Foundation Phase BEd page only and cannot be generalised to every programme or assumed to be the 2027 method. See [the UMP audit](2026-ump-audit.md). DUT's general 2027 NSC method was resolved by the official 2027 Study Opportunities guide.
+Current development-branch snapshot (27 December 2026): the university catalogue contains **519 programme records across all 26 public universities**. **19 institutional APS/AP/AS methods are configured and seven remain pending:** MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT. The seven pending institutions have **180 programme research leads** retained as source-backed references only; none produces an APS or eligibility outcome. UMP was moved back to pending after the audit found that its half-Life-Orientation rule is published on the Foundation Phase BEd page only and cannot be generalised to every programme or assumed to be the 2027 method. See [the UMP audit](2026-ump-audit.md). DUT's general 2027 NSC method was resolved by the official 2027 Study Opportunities guide.
 
 ## Completed in this change: University of South Africa (UNISA)
 
@@ -455,15 +455,16 @@ Official sources:
 
 
 
-## UMP general-method release hold — 26 December 2026
+## UMP general-method release hold — 27 December 2026
 
-The official UMP Almanac 2026 establishes a seven-subject NSC structure (two languages, Mathematics or Mathematical Literacy, Life Orientation and three programme-dependent electives), but states that the Almanac is valid for the **2026 academic year** and does not supply a complete general percentage-to-points table or universal LO weighting. The current official Foundation Phase BEd page alone states that LO points are halved. That qualification-specific instruction was previously applied to all UMP programme scores in Bokamoso; this was too broad.
+The official UMP Almanac 2026 establishes a seven-subject NSC structure (two languages, Mathematics or Mathematical Literacy, Life Orientation and three programme-dependent electives), but is valid for the **2026 academic year** and does not supply a complete general percentage-to-points table or universal LO weighting. Rechecked on 27 December, the current Foundation Phase BEd page publishes a complete seven-point table (0–29%=1 through 80–100%=7), four compulsory subjects plus the three best electives, and half-LO weighting; it does not state an intake year, so the rule stays BEd-specific. The current Higher Certificate ICT User Support page publishes APS 20 with Mathematics Level 2 or APS 22 with Mathematical Literacy Level 4, English Level 4 and three other content subjects at Level 2, but no conversion or LO rule. Neither page proves a university-wide 2027 method.
 
-The 2027 online application page confirms the 2027 admission cycle but not the missing APS calculation. UMP has therefore been moved to **pending / no score**. Its six programme records retain their APS minimums and subject thresholds as references but stay review-only. The general calculator must not be re-enabled until UMP confirms the 2027 scale, subject basket, LO weighting and programme exceptions.
+The official 2027 online application page lists the undergraduate closing date as 30 November 2026, which had passed by this review; its later 30 January 2027 date applies to postgraduate programmes. UMP remains **pending / no score**. Its six 2026 programme references and one current undated Higher Certificate ICT lead retain source-published thresholds only and all seven stay review-only. The general calculator must not be re-enabled until UMP confirms the 2027 scale, subject basket, LO weighting and programme exceptions.
 
 Sources:
 - UMP Almanac 2026, printed pages 3 and 97: https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US
-- UMP Foundation Phase BEd admissions page (programme-specific LO halving; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching
+- UMP Foundation Phase BEd admissions page (programme-specific seven-point table and LO halving; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching
+- UMP Higher Certificate ICT User Support page (APS 20/22 route thresholds; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture,-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te
 - UMP 2027 online applications: https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications
 
 
