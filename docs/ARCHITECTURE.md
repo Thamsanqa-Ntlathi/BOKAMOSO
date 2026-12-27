@@ -16,7 +16,7 @@ Bokamoso has four runtime parts and one research pipeline:
 - `src/data/universities.ts`: all 26 public universities and method states. Seven unresolved methods remain `method: 'pending'`, maximum 0 and unscored.
 - `src/data/courses.ts`: 519 programme records. Fields with missing official evidence remain undefined; the generated completeness report records coverage of each field.
 - `src/data/tvet.ts` plus `src/data/tvet-additional/`: the curated 376-row tranche remains separately testable; `ALL_TVET_OFFERINGS` combines it with 2,730 additional rows for 3,106 unique listings. Status fields distinguish official-source listings, older/profile listings and unverified discovery leads. Intake status is separate from listing status.
-- `src/data/careers.ts`: 37 structured careers linking interests, subjects, tasks, alternative routes, university keyword mappings, TVET mappings and contextual official/professional-body sources. Career links are suggestions, never employment forecasts or guaranteed outcomes.
+- `src/data/careers.ts`: 46 structured careers linking interests, subjects, tasks, alternative routes, university keyword mappings, TVET mappings and contextual official/professional-body sources. Career links are suggestions, never employment forecasts or guaranteed outcomes.
 
 ### Fail-closed decision states
 
@@ -43,6 +43,10 @@ It handles multiple Home Languages, non-LO 20-credit counts, designated Bachelor
 4. System instructions prohibit invented formulas, eligibility promises and conflating source years or open intakes.
 5. OpenAI-compatible Chat Completions request runs with a timeout and temperature 0.2. Credentials are read from `AI_API_KEY` on the server and never returned. Output gets an explicit correction if it contains guaranteed-admission language.
 6. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client also falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` is absent or unreachable.
+
+### Server APS completeness statuses (`POST /api/v1/aps`)
+
+The shared server APS endpoint (`server/admissions-entry.ts` + `server/dist/admissions.mjs`) returns `status` values `invalid`, `unsupported`, `pending-unverified`, `incomplete`, `review-required` or `estimated`. A numeric result is only `estimated` when marks pass strict boundary validation and all institutional scoring inputs are present with no review notes. Partial profiles return `incomplete` and review-flagged methods return `review-required`; the mobile clients map only `estimated` to a displayed numeric score.
 
 ## 5. Accounts, central database and security trade-offs
 

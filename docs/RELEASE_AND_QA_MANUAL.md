@@ -2,19 +2,19 @@
 
 ## 1. Branch and release procedure
 
-`main` is the GitHub Pages production branch. At the time of this work, PR #3 (`development/aps-accuracy-and-tvet-programmes` → `main`) is open and contains 1,000+ commits of APS and TVET audit work that must not be discarded. The completion work is delivered as a reviewable child branch/PR on top of that development branch rather than blind-merging `main` or unreviewed orphan branches.
+`main` is the GitHub Pages production branch. At the time of this work, PR #3 (`development/aps-accuracy-and-tvet-programmes` → `main`) is open and contains 1,000+ commits of APS and TVET audit work that must not be discarded. The completion branch `completion/full-product-integration-2026-12-27` already contains `main`, the PR #3 development head and the completion commits (verified by `git merge-base --is-ancestor`), so its pull request targets `main` directly and consolidates PR #3 rather than discarding or orphaning history.
 
 Safe release sequence:
 
-1. Review and merge the completion child PR into `development/aps-accuracy-and-tvet-programmes` after exact-head GitHub Actions pass. Do not use `npm audit fix --force` or overwrite conflicted files with old `main` versions.
-2. Review PR #3 as a release candidate against `main`. Confirm unresolved APS methods remain unscored, confirm programme completeness caveats are still displayed, and check source links and package identity (`bokamoso`).
-3. Merge PR #3 into `main` only with maintainer approval. The hardened `.github/workflows/deploy.yml` runs audits, data validation, ESLint and admissions/NSC/career/Guide tests before building and deploying to GitHub Pages.
+1. Open the pull request from `completion/full-product-integration-2026-12-27` to `main` and confirm exact-head GitHub Actions (`Bokamoso build check`) passes. Do not use `npm audit fix --force` or overwrite conflicted files with old `main` versions.
+2. Review the consolidated PR (and reconcile PR #3, which is a subset of its history). Confirm unresolved APS methods remain unscored, confirm programme completeness caveats are still displayed, and check source links and package identity (`bokamoso`).
+3. Merge PR #3 into `main` only with maintainer approval. The current `ci.yml` and `deploy.yml` files are unchanged on this branch because the connected GitHub OAuth token lacks the `workflow` scope required to edit workflow YAML. To keep CI coverage strong without bypassing that scope, root `test:admissions` (already run by the existing `Bokamoso build check` workflow) now chains `test:nsc`, `test:platform`, `test:guide`, `test:mobile-api` and `test:mobile-core` after the admissions suite. Once a GitHub OAuth connection with `workflow` scope is available, also add `npm run typecheck:mobile` (after `npm install --prefix mobile` on Node 24), `npm audit --prefix mobile --audit-level=high`, the two Metro `expo export` commands and the Playwright E2E (`npm run test:e2e`) to `ci.yml` and `deploy.yml` before relying on them as hosted merge gates.
 4. Test the deployed GitHub Pages URL after Actions finishes: wizard marks and local persistence, invalid mark handling, results counted/excluded display, all seven pending university cards, NSC planner non-English LOIT, career expansion links, TVET search filters and pagination limits, planner compare/export/print, and Guide fallback or live API mode.
 5. Link checking: run an automated HTTP link sample plus manual checks of CAO, NSFAS, university application portals and all external sources opened from the top course cards. HTTP 403 from bot protection is not proof a human-facing link is broken; inspect manually.
 
 ## 2. Automated and manual QA matrix
 
-Automated CI covers data integrity, profile restoration/calculation validation, 17 percentage boundaries across all 26 institutions, incomplete and extra subjects, Life Orientation and subject alternatives, method-specific fixtures already in the large admissions suite, NSC endorsement rules, TVET curated and combined datasets, careers, planner privacy export, Guide server security/fallbacks, source-monitor audit history and mobile core offline/timeouts. Both mobile apps run strict TypeScript checks.
+Automated CI covers data integrity, profile restoration/calculation validation, 17 percentage boundaries across all 26 institutions, incomplete and extra subjects, Life Orientation and subject alternatives, method-specific fixtures already in the large admissions suite, NSC endorsement rules, TVET curated and combined datasets, careers, planner privacy export, Guide server security/fallbacks, source-monitor audit history and mobile core offline/timeouts. Both mobile apps pass strict TypeScript checks and compile Android Hermes bundles locally on Node 24. `node scripts/test-browser-e2e.mjs` (run via `npm run test:e2e`) runs real Chromium checks across 375/768/1024/1440px viewports: sequential six-subject/English wizard gates, -1/101 rejection and 0/100 acceptance, pending-university `Not verified` display, Results-to-Planner shortlisting, reload persistence, corrupt localStorage and throwing/quota-limited Storage APIs, live server-backed Guide AI with consent-on/off prompt boundaries and Escape-to-close, static-build Guide fallback with citations, career search/pathways, NSC LOIT selection and TVET filters. Manual assistive-technology screen-reader testing with NVDA/VoiceOver and physical touch-device testing remain human steps.
 
 Required human QA before a public consumer release:
 
@@ -27,7 +27,7 @@ Required human QA before a public consumer release:
 
 ## 3. Hosting the Guide and verified-data backend
 
-GitHub Pages hosts only static files. Deploy `server/` to a Node 22/24 HTTPS host (Render, Fly.io, Railway, a container service or serverless wrapper supporting long-lived Node requests):
+GitHub Pages hosts only static files. Deploy `server/` to a Node 24 HTTPS host (Expo SDK 58 tooling requires Node ^22.13.0 or >=24.3.0; Node 24 is used in CI) (Render, Fly.io, Railway, a container service or serverless wrapper supporting long-lived Node requests):
 
 ```bash
 npm ci
