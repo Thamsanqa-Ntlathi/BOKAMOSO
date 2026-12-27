@@ -2658,6 +2658,17 @@ try {
   assert.ok(smu.methodNote.includes('APS minimums (38 and 37)') &&
     smu.methodNote.includes('pre-selection scores (29 and 23)'),
   'SMU card must distinguish the Medicine/Dentistry APS minima from their separate pre-selection scores')
+  assert.ok(smu.methodNote.includes('0–29%=1') && smu.methodNote.includes('80–100%=7'),
+    'SMU card must preserve every lower and upper NSC band published by the live Medicine and Dentistry pages')
+  assert.ok(smu.methodNote.includes('five-subject pre-selection score, not the 38-point APS'),
+    'SMU guidance must not confuse the MBChB pre-selection score with its APS minimum')
+  assert.ok(smu.methodNote.includes('21-point route plus Computer Literacy at NQF Level 3'),
+    'SMU guidance must distinguish the current BNAM programme-page route from the broader Nursing admissions-page route')
+  assert.ok(smuCourses.every((course) =>
+    course.admissionReview.includes('0–29%=1') &&
+    course.admissionReview.includes('only 50–100% bands') &&
+    course.admissionReview.includes('does not establish one common'),
+  ), 'Every SMU programme lead must carry the same current-school-rule caveat without enabling institution-wide scoring')
   assert.ok(smu.methodNote.includes('32-point MBChB-ECP I table') && smu.methodNote.includes('BMCA01'),
     'SMU card must preserve the distinct Medicine ECP threshold and programme code')
   assert.ok(smu.methodNote.includes('50–100%') && smu.methodNote.includes('BPRA01/BPHA01'),
