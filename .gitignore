@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+server/data/verified-snapshot.json
+mobile/node_modules/
+mobile/.expo/
+mobile/*/dist/
+artifacts/
+.DS_Store
+server/dist/
+docs/research/source-registry.json
+mobile/package-lock.json

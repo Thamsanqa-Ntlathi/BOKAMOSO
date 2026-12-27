@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { compareSnapshots, promoteVerifiedBaseline, runMonitor } from './monitor-sources.mjs'
+
+const first = await runMonitor({
+  entries: [{ id: 'a', institution: 'Example University', url: 'https://example.ac.za/prospectus' }],
+  baseline: {},
+  fetcher: async () => ({ status: 200, sha256: 'hash-one', checkedAt: '2026-12-27T00:00:00.000Z' }),
+})
+assert.equal(first.results[0].state, 'new-source-unreviewed')
+const promoted = promoteVerifiedBaseline({}, first, ['https://example.ac.za/prospectus'], '2026-12-27T01:00:00.000Z')
+assert.equal(promoted['https://example.ac.za/prospectus'].sha256, 'hash-one')
+
+const unchanged = compareSnapshots(promoted, { 'https://example.ac.za/prospectus': { sha256: 'hash-one', status: 200 } })
+assert.equal(unchanged[0].state, 'unchanged')
+const changed = compareSnapshots(promoted, { 'https://example.ac.za/prospectus': { sha256: 'hash-two', status: 200 } })
+assert.equal(changed[0].state, 'changed-needs-human-review')
+const failed = compareSnapshots(promoted, { 'https://example.ac.za/prospectus': { error: 'timeout' } })
+assert.equal(failed[0].state, 'fetch-error-needs-review')
+const afterErrorPromotion = promoteVerifiedBaseline(promoted, { results: failed, records: { 'https://example.ac.za/prospectus': { error: 'timeout' } } }, ['https://example.ac.za/prospectus'])
+assert.equal(afterErrorPromotion['https://example.ac.za/prospectus'].sha256, 'hash-one', 'Fetch failures never overwrite an approved baseline')
+const promotedTwo = promoteVerifiedBaseline(promoted, { results: changed, records: { 'https://example.ac.za/prospectus': { sha256: 'hash-two', status: 200, checkedAt: '2026-12-28T00:00:00.000Z' } } }, ['https://example.ac.za/prospectus'])
+assert.equal(promotedTwo['https://example.ac.za/prospectus'].history[0].sha256, 'hash-one', 'Manual promotion preserves historical hashes')
+
+const registry = JSON.parse(fs.readFileSync('docs/research/source-registry.json', 'utf8'))
+assert.ok(registry.entries.length >= 400)
+assert.ok(registry.entries.every((entry) => entry.url.startsWith('https://')))
+assert.equal(new Set(registry.entries.map((entry) => entry.url)).size, registry.entries.length)
+
+console.log('Research monitoring checks passed: new/unchanged/changed/error states, failure protection, explicit-only baseline promotion and historical snapshot retention across a 400+ official URL registry.')

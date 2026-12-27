@@ -1,0 +1,8 @@
+{
+  "name": "bokamoso-mobile-workspace",
+  "private": true,
+  "workspaces": ["shared", "explorer", "planner"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspace=@bokamoso/mobile-shared && npm run typecheck --workspace=@bokamoso/explorer && npm run typecheck --workspace=@bokamoso/planner"
+  }
+}

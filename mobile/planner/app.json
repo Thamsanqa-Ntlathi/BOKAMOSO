@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Bokamoso Planner",
+    "slug": "bokamoso-planner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bokamoso-planner",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F7F4EC",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bokamoso.planner",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.bokamoso.planner",
+      "versionCode": 1
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
