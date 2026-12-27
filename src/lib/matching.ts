@@ -497,8 +497,26 @@ export function evaluateCourse(
     !cutKnownNscSubjectFailure &&
     missedSubjects === 0 &&
     (cutLoMark < 0 || cutLoMark >= 50)
+  // A short APS subject set is never enough to prove a learner misses a course.
+  // WSU's missing second-language category and CPUT's missing formula components
+  // become definite failures only after the learner has entered a full seven-
+  // subject NSC profile. With fewer marks, the learner may simply not have entered
+  // all subjects yet, so keep the result in review rather than showing a final miss.
+  const enteredNscSubjectCount = new Set(profile.subjects
+    .filter((item) =>
+      !item.subject.startsWith('ap-') &&
+      typeof item.mark === 'number' &&
+      Number.isFinite(item.mark) &&
+      item.mark >= 0 &&
+      item.mark <= 100,
+    )
+    .map((item) => item.subject),
+  ).size
+  const completeNscSubjectSetEntered = enteredNscSubjectCount >= 7
+  const knownRequiredSubjectFailure = completeNscSubjectSetEntered &&
+    (wsuSecondLanguageMissing || cputFormulaRequirementMissing)
   if (
-    (institutionalApsIncomplete && !wsuSecondLanguageMissing && !cputFormulaRequirementMissing) ||
+    (institutionalApsIncomplete && !knownRequiredSubjectFailure) ||
     tutScoreIncomplete ||
     cutSelectionTestRequired
   ) status = 'review'

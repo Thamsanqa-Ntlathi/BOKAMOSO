@@ -44,6 +44,24 @@ try {
     'The seven and only seven unverified university methods must stay disabled and match the published pending-method board')
   assert.equal(allUniversities.filter((university) => university.method !== 'pending').length, 19,
     'The national APS register currently has 19 configured methods and seven pending methods')
+
+  // An empty, one-mark or two-mark profile must never look like a confirmed
+  // failure or successful match. This includes special cases where WSU needs
+  // a second language or CPUT needs additional formula components.
+  const configuredUniversities = allUniversities.filter((university) => university.method !== 'pending')
+  const incompleteMarkProfiles = [
+    { label: 'empty profile', marks: [] },
+    { label: 'one mark', marks: [['english-fal', 72]] },
+    { label: 'two marks', marks: [['english-fal', 72], ['maths', 68]] },
+  ]
+  for (const candidate of incompleteMarkProfiles) {
+    for (const university of configuredUniversities) {
+      const matches = matchesForUniversity(university, profile(candidate.marks))
+      assert.ok(matches.length > 0, `${university.short} should have programme results for an ${candidate.label}`)
+      assert.ok(matches.every((match) => match.status === 'review'),
+        `${university.short} must not report qualify, close or miss for an ${candidate.label}`)
+    }
+  }
   for (const id of pendingMethodIds) {
     assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP[id], 0, null), 'method pending',
       `${id} must be labelled as pending even with a complete learner profile`)
