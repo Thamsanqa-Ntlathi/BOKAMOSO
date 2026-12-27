@@ -27,7 +27,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
 
   const canNext = useMemo(() => {
     if (step === 0) return true
-    if (step === 1) return !profileInputIssue && marksCount >= 2 && hasEnglish
+    if (step === 1) return !profileInputIssue && marksCount >= 6 && hasEnglish
     return selected.length > 0
   }, [step, marksCount, hasEnglish, selected.length, profileInputIssue])
 
@@ -63,7 +63,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
           </div>
           <div className="flex gap-2" role="tablist" aria-label="Progress">
             {STEPS.map((label, i) => {
-              const canOpenStep = i <= step || i === 1 || (i === 2 && !profileInputIssue && marksCount >= 2 && hasEnglish)
+              const canOpenStep = i <= step || (i === step + 1 && canNext)
               return (
                 <button
                   key={label}
@@ -302,7 +302,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
               </p>
             ) : !canNext ? (
               <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ok-coral)' }}>
-                Add English plus at least one more subject mark to continue.
+                Enter at least 6 different subjects including English to continue. You currently have {marksCount} valid marks; 0% and 100% are both valid.
               </p>
             ) : null}
           </div>

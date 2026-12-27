@@ -17,10 +17,33 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
   const [typing, setTyping] = useState(false)
   const [consentToUseMarks, setConsentToUseMarks] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
   }, [messages, typing, open])
+
+  useEffect(() => {
+    if (!open) return
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 50)
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+      previouslyFocused?.focus?.()
+    }
+  }, [open, onClose])
 
   const send = async (text: string) => {
     const trimmed = text.trim()
@@ -45,7 +68,7 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
             <p className="font-display text-lg font-semibold text-white">The Guide</p>
             <p className="text-xs text-white/80">Source-linked planning help · marks private by default</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close chat" className="cursor-pointer rounded-full p-2 text-2xl leading-none text-white transition-colors hover:bg-white/20">×</button>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="Close chat" className="min-h-11 min-w-11 cursor-pointer rounded-full p-2 text-2xl leading-none text-white transition-colors hover:bg-white/20">×</button>
         </div>
 
         <div className="border-b bg-white/75 px-4 py-2.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
@@ -78,7 +101,7 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
         </div>
 
         <form onSubmit={(e) => { e.preventDefault(); void send(input) }} className="flex items-center gap-2 border-t bg-white/70 px-4 py-3" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask a question or follow-up…" aria-label="Message the guide" className="min-w-0 flex-1 rounded-full border bg-white px-4 py-3 text-sm outline-none" />
+          <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask a question or follow-up…" aria-label="Message the guide" className="min-h-11 min-w-0 flex-1 rounded-full border bg-white px-4 py-3 text-sm outline-none" />
           <button type="submit" disabled={!input.trim() || typing} aria-label="Send message" className="cursor-pointer rounded-full px-5 py-3 text-sm font-bold text-white disabled:opacity-40" style={{ background: 'var(--ok-indigo)' }}>{typing ? '…' : 'Send'}</button>
         </form>
         <p className="bg-white/70 px-4 pb-3 text-[11px]" style={{ color: 'var(--ok-ink-soft)' }}>Planning guidance only — not an admission offer, bursary approval or substitute for an official prospectus.</p>

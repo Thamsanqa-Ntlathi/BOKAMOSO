@@ -11,6 +11,9 @@ interface Props {
   selected: string[]
   onChat: () => void
   onEdit: () => void
+  savedProgrammeIds?: string[]
+  onToggleProgramme?: (id: string) => void
+  onOpenPlanner?: () => void
 }
 
 /** Animated count-up for the APS number */
@@ -57,7 +60,7 @@ const STATUS_STYLE: Record<CourseMatch['status'], { label: string; bg: string; f
   miss: { label: 'Not yet', bg: 'rgba(0,0,0,0.08)', fg: 'var(--ok-ink-soft)' },
 }
 
-function MatchCard({ match }: { match: CourseMatch }) {
+function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch; saved?: boolean; onToggleSave?: (id: string) => void }) {
   const [open, setOpen] = useState(false)
   const uni = UNIVERSITY_MAP[match.course.uni]
   const st = STATUS_STYLE[match.status]
@@ -237,13 +240,26 @@ function MatchCard({ match }: { match: CourseMatch }) {
               </div>
             </>
           )}
+          {onToggleSave && (
+            <div className="mt-5 flex flex-wrap items-center gap-3 border-t pt-4" style={{ borderColor: 'rgba(0,0,0,0.07)' }}>
+              <button
+                type="button"
+                onClick={() => onToggleSave(match.course.id)}
+                aria-pressed={saved}
+                className="min-h-11 cursor-pointer rounded-full border-2 px-4 py-2 text-xs font-semibold transition-colors"
+                style={{ borderColor: saved ? 'var(--ok-teal-deep)' : 'var(--ok-indigo)', background: saved ? 'rgba(71,160,160,0.15)' : 'var(--ok-indigo)', color: saved ? 'var(--ok-teal-deep)' : '#fff' }}
+              >
+                {saved ? 'Saved to my plan ✓ (tap to remove)' : '+ Save programme to my plan'}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
   )
 }
 
-export default function Results({ profile, selected, onChat, onEdit }: Props) {
+export default function Results({ profile, selected, onChat, onEdit, savedProgrammeIds = [], onToggleProgramme, onOpenPlanner }: Props) {
   const profileInputIssue = getProfileInputIssue(profile)
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const matchesByUni = useMemo(
@@ -269,13 +285,25 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
               {profile.name ? `${profile.name.split(' ')[0]}, your` : 'Your'} marks, every way they count
             </h2>
           </div>
-          <button
-            onClick={onEdit}
-            className="cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/60"
-            style={{ borderColor: 'rgba(0,0,0,0.2)', color: 'var(--ok-ink)' }}
-          >
-            Edit marks or universities
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {onOpenPlanner && savedProgrammeIds.length > 0 && (
+              <button
+                type="button"
+                onClick={onOpenPlanner}
+                className="min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+                style={{ background: 'var(--ok-teal-deep)' }}
+              >
+                Compare {savedProgrammeIds.length} saved programme{savedProgrammeIds.length === 1 ? '' : 's'} →
+              </button>
+            )}
+            <button
+              onClick={onEdit}
+              className="min-h-11 cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/60"
+              style={{ borderColor: 'rgba(0,0,0,0.2)', color: 'var(--ok-ink)' }}
+            >
+              Edit marks or universities
+            </button>
+          </div>
         </div>
 
         {/* Clear distinction between guidance and an official admission decision */}
@@ -400,7 +428,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   <p className="label-caps mt-6">You meet the published minimum for</p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {qualifying.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
                     ))}
                   </div>
                 </>
@@ -510,7 +538,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {close.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
                     ))}
                   </div>
                 </>
@@ -530,7 +558,7 @@ export default function Results({ profile, selected, onChat, onEdit }: Props) {
                   </p>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {review.map((m) => (
-                      <MatchCard key={m.course.id} match={m} />
+                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
                     ))}
                   </div>
                 </>
