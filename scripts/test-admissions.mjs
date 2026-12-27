@@ -1509,6 +1509,18 @@ try {
   assert.ok(umpHcert.requirements.some((requirement) =>
     requirement.minSubjects === 3 && requirement.min === 30 && requirement.label.includes('three content subjects'),
   ), 'UMP Higher Certificate ICT must preserve three additional content subjects at Level 2')
+  assert.deepEqual(umpHcert.campuses, ['Mbombela Campus', 'Siyabuswa Campus'],
+    'UMP Higher Certificate ICT must preserve both campuses shown on the official programme page')
+  assert.ok(umpHcert.note.includes('one-year, full-time') && umpHcert.note.includes('120-credit'),
+    'UMP Higher Certificate ICT must preserve its published duration and credit total')
+  const umpHcertOtherSubjects = umpHcert.requirements.find((requirement) =>
+    requirement.minSubjects === 3 && requirement.label.includes('three content subjects'),
+  )
+  assert.ok(umpHcertOtherSubjects?.anyOf.includes('sepedi-fal') &&
+    umpHcertOtherSubjects.anyOf.includes('afrikaans-hl') &&
+    !umpHcertOtherSubjects.anyOf.includes('english-hl') &&
+    !umpHcertOtherSubjects.anyOf.includes('life-orientation'),
+    'UMP Higher Certificate content-subject group must allow a second language but exclude the separately required English and LO')
   const umpHcertMatch = evaluateCourse(umpHcert, ump, umpProfile)
   assert.equal(umpHcertMatch.status, 'review',
     'UMP Higher Certificate ICT must remain review-only while the institution-wide method is pending')

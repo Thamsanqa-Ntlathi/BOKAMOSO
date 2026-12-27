@@ -464,7 +464,7 @@ The official 2027 online application page lists the undergraduate closing date a
 Sources:
 - UMP Almanac 2026, printed pages 3 and 97: https://www.ump.ac.za/getattachment/Study-with-us/Almanac/UMP-Almanac-2026.pdf.aspx?lang=en-US
 - UMP Foundation Phase BEd admissions page (programme-specific seven-point table and LO halving; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching
-- UMP Higher Certificate ICT User Support page (APS 20/22 route thresholds; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture,-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te
+- UMP Higher Certificate ICT User Support page (APS 20/22 route thresholds; intake year unstated): https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te
 - UMP 2027 online applications: https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications
 
 

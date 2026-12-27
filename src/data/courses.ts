@@ -5241,8 +5241,9 @@ COURSES.push(
     faculty: 'Faculty of Agriculture, Health and Natural Sciences',
     minAps: 20,
     minApsBySubject: { maths: 20, 'maths-lit': 22 },
-    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture,-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te',
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te',
     programmeSourceLabel: 'Current official UMP programme page — intake year not stated',
+    campuses: ['Mbombela Campus', 'Siyabuswa Campus'],
     admissionReview: 'The current official UMP page publishes an NSC route with APS 20 when Mathematics is at Level 2, or APS 22 when Mathematical Literacy is at Level 4, plus English at Level 4 and three other content subjects at Level 2 or higher. The page does not state the intake year, give a percentage-to-points conversion, or define the general subject basket and Life Orientation treatment. Keep this as a source-backed programme lead only; UMP remains unscored.',
     requirements: [
       { anyOf: ENGLISH, min: 50, label: 'English (Home Language or First Additional Language)' },
@@ -5254,7 +5255,7 @@ COURSES.push(
         distinctFromPrevious: true,
       },
       {
-        anyOf: UMP_ELECTIVES,
+        anyOf: [...UMP_OTHER_LANGUAGES, ...UMP_ELECTIVES],
         min: 30,
         minSubjects: 3,
         label: 'Any other three content subjects at Level 2 or higher',
@@ -5262,7 +5263,7 @@ COURSES.push(
       },
     ],
     careers: ['ICT user-support technician', 'Help desk practitioner', 'IT support technician', 'Service desk technician'],
-    note: 'The current official UMP page publishes APS 20 with Mathematics Level 2 (30–39%) or APS 22 with Mathematical Literacy Level 4 (50–59%), English Level 4, and at least three other content subjects at Level 2 (30–39%). It separately lists an NC(V) Level 4 route; that vocational route is not scored by this NSC mark profile. The programme page does not state an intake year or a reusable university-wide APS formula.',
+    note: 'The current official UMP page publishes APS 20 with Mathematics Level 2 (30–39%) or APS 22 with Mathematical Literacy Level 4 (50–59%), English Level 4, and at least three other content subjects at Level 2 (30–39%). It separately lists an NC(V) Level 4 route; that vocational route is not scored by this NSC mark profile. The programme page describes a one-year, full-time 120-credit qualification delivered at both Mbombela and Siyabuswa campuses. It does not state an intake year or a reusable university-wide APS formula.',
   },
   {
     id: 'ump-badmin',

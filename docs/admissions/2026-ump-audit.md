@@ -35,13 +35,13 @@ This is more precise than the earlier audit: the current live page does publish 
 
 ### 3. Higher Certificate in ICT User Support — separate programme thresholds
 
-The current official [Higher Certificate in Information Communication Technology in User Support page](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture,-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te) (page checked 27 December 2026; intake year not stated) lists these NSC entry details:
+The current official [Higher Certificate in Information Communication Technology in User Support page](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture%2C-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te) (page checked 27 December 2026; intake year not stated) lists these NSC entry details:
 
 - APS 20 with Mathematics at Level 2 (30–39%), or APS 22 with Mathematical Literacy at Level 4 (50–59%).
 - English Home Language or First Additional Language at Level 4 (50–59%).
-- Three other content subjects at achievement rating 2 or higher (30–39%).
+- Three other content subjects at achievement rating 2 or higher (30–39%). The product records the second recognised NSC language as a possible content subject, but keeps the separately required English and Life Orientation out of that three-subject group.
 
-The page separately lists an NC(V) Level 4 route. That vocational route is not an NSC percentage-to-APS conversion and is not calculated by the NSC mark profile.
+The page separately lists an NC(V) Level 4 route. That vocational route is not an NSC percentage-to-APS conversion and is not calculated by the NSC mark profile. The qualification is one year full-time, carries 120 credits and is listed at both Mbombela and Siyabuswa campuses.
 
 The Higher Certificate page supplies two programme APS minima, not a full conversion table. It does not state the intake year, what subjects form the general APS basket, or how Life Orientation is scored. Bokamoso therefore adds it as a current, undated source-backed programme lead and leaves its match review-only.
 
