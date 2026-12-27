@@ -2,7 +2,8 @@ import type { LearnerProfile } from '@/types'
 import { getProfileInputIssue } from './aps'
 
 export const NSC_RULE_SOURCES = {
-  dbe2024Report: 'https://www.education.gov.za/Portals/0/Documents/Reports/2024/2024NSC%20Examination%20Report.pdf?ver=2025-01-14-090227-007',
+  dbeReport: 'https://www.education.gov.za/Portals/0/Documents/Reports/2025%20NSC%20Examination%20Report.pdf',
+  promotionRules: 'https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12/PromotionrequirementsforGrade10-12.aspx',
   policy: "https://www.dhet.gov.za/HED%20Policies/Minimum%20Admission%20Requirements%20for%20Higher%20Certificate,%20Diploma%20and%20Bachelor's%20Degree.pdf",
 } as const
 
@@ -92,6 +93,10 @@ export function estimateNscPatterns(profile: LearnerProfile, options: NscPlanOpt
     problems.push('The selected LOIT must be a language subject inside your selected seven-subject package.')
   }
 
+  if (selected.includes('ap-maths')) {
+    problems.push('Advanced Programme subjects are not part of the statutory seven-subject NSC package.')
+  }
+
   const reviewWarnings: string[] = []
   if (selected.length === 7 && packageMarks.size === 7) {
     if (!packageMarks.has('life-orientation')) reviewWarnings.push('Life Orientation is not in this seven-subject selection. Confirm the NSC curriculum package with your school.')
@@ -100,6 +105,10 @@ export function estimateNscPatterns(profile: LearnerProfile, options: NscPlanOpt
     if (languages.length < 2 || !languages.some((subject) => subject.endsWith('-hl'))) reviewWarnings.push('The package should include at least two official languages, with at least one at Home Language level.')
     const mathChoices = [...packageMarks.keys()].filter((subject) => MATHS_OPTIONS.has(subject))
     if (mathChoices.length > 1) reviewWarnings.push('More than one mathematics option is selected; confirm with your school that this is an approved NSC combination.')
+    // A single language taken at both HL and FAL cannot count as two separate language subjects.
+    const familyCounts = new Map<string, number>()
+    for (const subject of languages) familyCounts.set(languageFamily(subject), (familyCounts.get(languageFamily(subject)) ?? 0) + 1)
+    if ([...familyCounts.values()].some((count) => count > 1)) reviewWarnings.push('Two levels of the same language appear in this package. Confirm distinct official language subjects with your school.')
   }
 
   if (problems.length) return { ...base, validation: selected.length === 0 ? 'incomplete' : 'review-required', notices: [...problems, ...base.notices] }
@@ -112,16 +121,29 @@ export function estimateNscPatterns(profile: LearnerProfile, options: NscPlanOpt
   const basicReasons: string[] = []
   if (!qualifyingHl) basicReasons.push('No official-language Home Language result reaches 40%.')
   if (otherAt40 < 2) basicReasons.push(`Only ${otherAt40} additional subject(s) reach 40%; the NSC pattern needs 40% in three subjects including a Home Language.`)
-  if (atLeast30 < 6) basicReasons.push(`Only ${atLeast30} of seven subjects reach 30%; at least six must reach 30% (subject to official SBA/condonation rules).`)
-  const oneBelow30 = atLeast30 === 6 && entries.some(([, mark]) => mark < 30)
+  if (atLeast30 < 6) basicReasons.push(`Only ${atLeast30} of seven subjects reach 30%; at least six must reach 30%.`)
 
-  let nscStatus: NscPatternStatus = 'pattern-met'
-  if (basicReasons.length) nscStatus = 'pattern-not-met'
-  else if (oneBelow30) nscStatus = 'review-required'
+  // DBE rule: 40% in 3 subjects (incl. official HL) and 30% in 3 other subjects,
+  // which permits at most ONE subject below 30% only where SBA was submitted for it.
+  // Separately, Grade 12 condonation can cover a max 2% shortfall (28% to <30%) in at
+  // most one subject where it allows the learner to obtain the NSC. Neither SBA
+  // submission nor official condonation can be verified from percentages alone.
+  const belowThirty = entries.filter(([, mark]) => mark < 30)
+  const oneSubjectBelow30 = atLeast30 === 6 && belowThirty.length === 1
+  const inTwoPercentWindow = !provisional && oneSubjectBelow30 && belowThirty[0][1] >= 28
+
+  const nscStatus: NscPatternStatus = basicReasons.length
+    ? 'pattern-not-met'
+    : oneSubjectBelow30
+      ? 'review-required'
+      : 'pattern-met'
+  const sbaReason = inTwoPercentWindow
+    ? `One subject is ${belowThirty[0][1]}%. It sits inside the 2% condonation window (28% to under 30%) for a final Grade 12 NSC examination, and the DBE also requires SBA to have been submitted for any failed subject. Bokamoso cannot verify SBA evidence or official condonation.`
+    : `One subject is below 30% (${belowThirty[0]?.[1]}%). Under the DBE pattern, one failed subject requires its SBA component to have been submitted${provisional ? ' and Grade 11 progression is confirmed by your school' : ''}; Bokamoso cannot verify SBA records.`
   const nscNotes = nscStatus === 'pattern-met'
-    ? ['The marks fit the basic NSC pattern: 40% in three subjects including a Home Language and at least 30% in the remaining three subjects. SBA evidence is still required.']
+    ? ['The marks fit the basic NSC pattern: 40% in three subjects including a Home Language and at least 30% in the other three. SBA completion and official Umalusi certification are still required.']
     : nscStatus === 'review-required'
-      ? ['One subject is below 30%. The DBE rule requires the SBA component to be submitted for that failed subject; Bokamoso cannot verify SBA evidence or condonation.', ...basicReasons]
+      ? [sbaReason]
       : basicReasons
 
   const nsc: NscCategoryEstimate = { id: 'nsc', label: 'National Senior Certificate', status: nscStatus, reasons: nscNotes }

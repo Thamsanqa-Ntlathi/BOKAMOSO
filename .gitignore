@@ -6,10 +6,15 @@ dist/
 !.env.example
 server/data/verified-snapshot.json
 mobile/node_modules/
+mobile/package-lock.json
+mobile/*/node_modules/
 mobile/.expo/
 mobile/*/dist/
 artifacts/
 .DS_Store
 server/dist/
 docs/research/source-registry.json
-mobile/package-lock.json
+mobile/explorer/assets/icon.png
+mobile/explorer/assets/adaptive-icon.png
+mobile/planner/assets/icon.png
+mobile/planner/assets/adaptive-icon.png

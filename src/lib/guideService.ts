@@ -36,6 +36,7 @@ function localFallback(question: string, ctx: GuideRequestContext, reason: strin
   if (pending) notices.push(`${pending.short}’s APS method is still unverified, so its programme results remain reference-only and no university APS or eligibility claim is calculated.`)
   if (relatedCourses.length) notices.push(`Related programme records to check: ${relatedCourses.map((match) => `${match.course.name} (${UNIVERSITY_MAP[match.course.uni]?.short ?? match.course.uni})`).join('; ')}.`)
   const sources = [
+    ...(base.sources ?? []),
     ...relatedCourses.map((match) => ({ label: match.course.name, url: match.course.programmeSourceUrl || UNIVERSITY_MAP[match.course.uni]?.website || 'https://www.cao.ac.za/' })),
     ...ctx.selectedUnis.slice(0, 3).map((uni) => ({ label: `${uni.short} official website`, url: uni.website })),
   ].filter((source, index, list) => /^https:\/\//.test(source.url) && list.findIndex((other) => other.url === source.url) === index).slice(0, 6)

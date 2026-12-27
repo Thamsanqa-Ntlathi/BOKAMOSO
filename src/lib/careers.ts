@@ -52,24 +52,55 @@ export function careerTvetRoutes(career: CareerProfile, limit = 6, includeDiscov
 }
 
 export function matchCareers(profile: LearnerProfile, query = '', category = 'All categories'): RankedCareer[] {
-  const terms = query.toLowerCase().split(/\s+/).filter((term) => term.length > 2)
+  const terms = query.toLowerCase().split(/\s+/).filter((term) => term.length >= 2)
   const enteredMarks = new Map(profile.subjects.filter((row) => typeof row.mark === 'number').map((row) => [row.subject, row.mark as number]))
-  return CAREERS_SCORE(profile, terms, category, enteredMarks).sort((a, b) => b.score - a.score || a.career.title.localeCompare(b.career.title))
-}
-
-function CAREERS_SCORE(profile: LearnerProfile, terms: string[], category: string, enteredMarks: Map<string, number>): RankedCareer[] {
   return CAREER_SOURCE.map((career) => {
     const matchedInterests = career.interests.filter((interest) => profile.interests.includes(interest))
-    const haystack = [career.title, career.category, career.summary, ...career.qualificationPathways, ...career.subjects].join(' ').toLowerCase()
+    const haystack = [career.title, career.category, career.summary, ...career.tasks, ...career.qualificationPathways, ...career.subjects].join(' ').toLowerCase()
     const matchedTerms = terms.filter((term) => haystack.includes(term))
-    const strongSubjects = career.subjects.filter((subject) => (enteredMarks.get(subject) ?? -1) >= 60).length
-    const score = matchedInterests.length * 10 + matchedTerms.length * 6 + strongSubjects * 1.5
-    if (category !== 'All categories' && career.category !== category) return { career, score: -1, reasons: [] }
+    const subjectFit = career.subjects.reduce((sum, subject, index) => {
+      const mark = enteredMarks.get(subject)
+      if (mark === undefined || mark < 60) return sum
+      return sum + (index === 0 ? 4 : 2)
+    }, 0)
+    const score = matchedInterests.length * 12 + matchedTerms.length * 10 + subjectFit
     const reasons: string[] = []
     if (matchedInterests.length) reasons.push(`Matches your selected interest${matchedInterests.length > 1 ? 's' : ''}: ${matchedInterests.join(', ')}`)
-    if (matchedTerms.length) reasons.push(`Matches your search in the career description or qualifications`)
-    if (strongSubjects > 0) reasons.push(`${strongSubjects} linked school subject${strongSubjects > 1 ? 's' : ''} with a 60%+ entered mark`)
-    if (reasons.length === 0) reasons.push('Explore the qualification and subject profile below — you can still consider this career if your interests fit.')
+    if (matchedTerms.length) reasons.push(`Matches ${matchedTerms.length === terms.length && terms.length > 0 ? 'all' : `${matchedTerms.length} of your`} search term${terms.length === 1 ? '' : 's'} in the career description or pathways`)
+    const strongLabels = career.subjects.filter((subject) => (enteredMarks.get(subject) ?? -1) >= 60).slice(0, 2)
+    if (strongLabels.length) reasons.push(`Links to subjects where you entered 60%+: ${strongLabels.map((subject) => subject.replaceAll('-', ' ')).join(' and ')}`)
+    if (reasons.length === 0) reasons.push('Explore the qualification and subject profile below — interests and working style matter alongside marks.')
     return { career, score, reasons }
-  }).filter((item) => item.score >= 0)
+  }).filter((item) => {
+    if (category !== 'All categories' && item.career.category !== category) return false
+    if (terms.length > 0 && !careerMatchesQuery(item.career, terms)) return false
+    return true
+  }).sort((a, b) => b.score - a.score || a.career.title.localeCompare(b.career.title))
+}
+
+function careerMatchesQuery(career: CareerProfile, terms: string[]): boolean {
+  const haystack = [career.title, career.category, career.summary, ...career.tasks, ...career.qualificationPathways, ...career.subjects].join(' ').toLowerCase()
+  // Every search term should appear somewhere in the career profile so searches do not return unrelated cards.
+  return terms.every((term) => haystack.includes(term))
+}
+
+/** Explain why a specific university programme record was linked to a career. */
+export function explainCourseRecommendation(course: Course, career: CareerProfile, profile: LearnerProfile): string {
+  const haystack = `${course.name} ${course.faculty}`.toLowerCase()
+  const matchedKeywords = career.courseKeywords.filter((keyword) => haystack.includes(keyword.toLowerCase())).slice(0, 3)
+  const supportingMarks = career.subjects.filter((subject) => {
+    const row = profile.subjects.find((entry) => entry.subject === subject)
+    return typeof row?.mark === 'number' && row.mark >= 60
+  }).slice(0, 3)
+  const parts = [
+    matchedKeywords.length
+      ? `Its title or faculty matches keywords linked to ${career.title} (${matchedKeywords.join(', ')}).`
+      : `It is listed in Bokamoso’s programme data for a faculty related to ${career.title}.`,
+  ]
+  if (supportingMarks.length) {
+    const labelMap = new Map(profile.subjects.map((row) => [row.subject, row.mark]))
+    parts.push(`Your marks in related subjects (${supportingMarks.map((subject) => `${subject.replaceAll('-', ' ')} ${labelMap.get(subject)}%`).join(', ')}) make this pathway worth exploring.`)
+  }
+  parts.push('This is a relevance explanation, not an admission decision — check the programme’s own subject requirements below.')
+  return parts.join(' ')
 }
