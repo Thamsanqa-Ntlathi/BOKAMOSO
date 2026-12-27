@@ -16,11 +16,28 @@ const validMarks = (profile: LearnerProfile): Mark[] =>
  * and out-of-range/non-numeric values fail closed instead of inflating an APS.
  */
 export function getProfileInputIssue(profile: LearnerProfile): string | null {
-  const entered = profile.subjects.filter((item) => item.mark !== '')
-  for (const item of entered) {
-    if (!isAP(item.subject) && !SUBJECTS.some((subject) => subject.key === item.subject)) {
-      return `“${item.subject}” is not a recognised Bokamoso subject. Choose a subject from the list before calculating an APS.`
+  if (!profile || !Array.isArray(profile.subjects)) {
+    return 'Your subject list could not be read. Reset or re-enter your subjects before calculating an APS.'
+  }
+
+  const validKeys = new Set([...SUBJECTS.map((subject) => subject.key), 'ap-maths'])
+  const seenAllRows = new Set<string>()
+  for (const rawItem of profile.subjects as unknown[]) {
+    if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) {
+      return 'One of your subject rows is incomplete or malformed. Remove it or re-enter the subject before calculating an APS.'
     }
+    const item = rawItem as { subject?: unknown; mark?: unknown }
+    if (typeof item.subject !== 'string' || !validKeys.has(item.subject)) {
+      return `“${String(item.subject ?? '')}” is not a recognised Bokamoso subject. Choose a subject from the list before calculating an APS.`
+    }
+    if (seenAllRows.has(item.subject)) {
+      return `${subjectLabel(item.subject)} appears more than once. Keep one row per subject before calculating an APS.`
+    }
+    seenAllRows.add(item.subject)
+  }
+
+  for (const item of profile.subjects) {
+    if (item.mark === '') continue
     if (
       typeof item.mark !== 'number' ||
       !Number.isFinite(item.mark) ||
@@ -29,14 +46,6 @@ export function getProfileInputIssue(profile: LearnerProfile): string | null {
     ) {
       return `${subjectLabel(item.subject)} must be entered as a percentage from 0 to 100. Correct this mark before calculating an APS.`
     }
-  }
-
-  const seen = new Set<string>()
-  for (const item of entered) {
-    if (seen.has(item.subject)) {
-      return `${subjectLabel(item.subject)} appears more than once. Keep one correct mark for this subject before calculating an APS.`
-    }
-    seen.add(item.subject)
   }
   return null
 }
