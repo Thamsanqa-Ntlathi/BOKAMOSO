@@ -32,8 +32,8 @@ export default function Hero({ onStart, onChat, hasResults }: Props) {
           Boka<span className="gradient-wordmark">moso</span>
         </h1>
         <p className="animate-rise mt-6 max-w-xl text-lg md:text-xl" style={{ color: 'var(--ok-ink-soft)' }}>
-          <em className="font-display">Your future, calculated.</em> Enter your marks once — see your APS at every
-          major South African university, the courses you qualify for, and the careers they lead to.
+          <em className="font-display">Your future, mapped.</em> Enter your marks once — compare verified university
+          APS methods (with unverified methods clearly flagged, never guessed), programme minimums and career routes.
         </p>
 
         <div className="animate-rise mt-9 flex flex-wrap items-center gap-4">
@@ -42,7 +42,7 @@ export default function Hero({ onStart, onChat, hasResults }: Props) {
             className="cursor-pointer rounded-full px-8 py-4 text-base font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 active:translate-y-0"
             style={{ background: 'linear-gradient(120deg, var(--ok-teal), var(--ok-teal-deep))' }}
           >
-            {hasResults ? 'Review my results' : 'Calculate my APS'}
+            {hasResults ? 'Review my results' : 'Explore my options'}
           </button>
           <button
             onClick={onChat}
@@ -53,17 +53,17 @@ export default function Hero({ onStart, onChat, hasResults }: Props) {
           </button>
         </div>
 
-        <dl className="animate-rise mt-14 grid max-w-2xl grid-cols-3 gap-6">
+        <dl className="animate-rise mt-14 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
           {[
-            ['8', 'universities, each with its own real APS method'],
-            ['60+', 'courses with entry requirements & careers'],
-            ['1', 'mark set — calculated every way it counts'],
+            ['26', 'public universities listed: 19 configured methods, 7 clearly marked pending'],
+            ['519', 'source-linked university programme records for comparison'],
+            ['50', 'public TVET colleges in the directory, with thousands of listed routes'],
           ].map(([num, label]) => (
-            <div key={label}>
+            <div key={label} className="rounded-2xl border border-black/[0.06] bg-white/50 p-4">
               <dt className="font-display text-4xl font-semibold md:text-5xl" style={{ color: 'var(--ok-teal-deep)' }}>
                 {num}
               </dt>
-              <dd className="mt-1 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+              <dd className="mt-1 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {label}
               </dd>
             </div>
