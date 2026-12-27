@@ -5255,7 +5255,17 @@ COURSES.push(
         distinctFromPrevious: true,
       },
       {
-        anyOf: [...UMP_OTHER_LANGUAGES, ...UMP_ELECTIVES],
+        anyOf: [
+          'afrikaans-hl', 'afrikaans-fal', 'isizulu-hl', 'isizulu-fal',
+          'isixhosa-hl', 'isixhosa-fal', 'sesotho-hl', 'sesotho-fal',
+          'sepedi-hl', 'sepedi-fal', 'setswana-hl', 'setswana-fal',
+          'siswati-hl', 'siswati-fal', 'tshivenda-hl', 'tshivenda-fal',
+          'isindebele-hl', 'isindebele-fal', 'itsonga-hl', 'itsonga-fal',
+          'physical-sciences', 'tech-sciences', 'life-sciences', 'agricultural-sciences',
+          'accounting', 'business-studies', 'economics', 'geography', 'history', 'tourism',
+          'cat', 'it', 'egd', 'dramatic-arts', 'visual-arts', 'music',
+          'consumer-studies', 'religion-studies', 'civil-tech', 'mechanical-tech', 'electrical-tech',
+        ],
         min: 30,
         minSubjects: 3,
         label: 'Any other three content subjects at Level 2 or higher',
