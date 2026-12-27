@@ -1,98 +1,132 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  KeyboardAvoidingView, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet,
+  KeyboardAvoidingView, Linking, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet,
   Text, TextInput, View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
+import type { ApiCareer, ApiUniversity } from './core';
 import {
-  EMPTY_PROFILE, assessReadiness, buildNscProjection, compareOffers, computeMobileAps,
-  type LearnerProfile,
+  EMPTY_PROFILE, SUBJECT_OPTIONS, UNIVERSITY_FALLBACK,
+  buildNscProjection, cachedPublicGet, compareOffers, computeMobileAps, fetchJsonWithTimeout,
+  learnerForAps, mapServerApsResponse, mapServerGuideResponse, profileFingerprint,
+  subjectLabel, validateMarkText, validateMobileLearner,
 } from './core';
+import type { LearnerProfile, MobileApsView, SubjectRow } from './core';
 
 const PROFILE_KEY = 'bokamoso.private.learner-profile.v1';
-const SHORTLIST_KEY = 'bokamoso.private.shortlist.v1';
-const PUBLIC_CACHE_PREFIX = 'bokamoso.public-cache.';
+const SAVED_ITEMS_KEY = 'bokamoso.private.saved-items.v1';
+const PUBLIC_CACHE_PREFIX = 'bokamoso.public-cache.v1.';
+const LAST_APS_RAW_KEY = 'bokamoso.public-cache.last-aps-raw.v1';
+const CAO_LINK = 'https://www.cao.ac.za/';
 
-type Tab = 'home' | 'courses' | 'tvet' | 'careers' | 'plan' | 'guide' | 'account';
-interface Props { variant: 'explorer' | 'planner'; apiUrl: string }
-interface RemoteRecord { id?: string; name?: string; institution?: string; uni?: string; college?: string; slug?: string; apsMin?: number; apsScore?: number; qualificationType?: string; nqfLevel?: number; minimumAps?: number; [key: string]: unknown }
+type Tab = 'home' | 'courses' | 'tvet' | 'careers' | 'plan' | 'shortlist' | 'guide';
+type CatalogueItem = Record<string, unknown> & { id?: string; listingStatus?: string; name?: string; title?: string; programme?: string };
+interface SavedItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  url: string;
+  minAps?: number;
+  scoreType?: string;
+  thresholdDescription?: string;
+  listingStatus?: string;
+  sourceYear?: number;
+}
+interface Props { variant: 'explorer' | 'planner'; apiUrl?: string }
 
-function uniqueId(item: RemoteRecord, fallback: string) {
-  return String(item.id ?? `${item.uni ?? item.institution ?? item.college ?? 'item'}-${item.name ?? item.slug ?? fallback}`);
+const MOBILE_INTERESTS = [
+  'Engineering & Technology', 'Medicine & Health', 'Law', 'Business & Finance',
+  'IT & Computers', 'Teaching', 'Science', 'Arts & Design',
+  'Media & Communication', 'Agriculture & Environment',
+];
+const PROVINCES = ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape'];
+
+const escapeHtml = (value: unknown) => String(value ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const isEnvelope = (value: unknown): boolean =>
+  Boolean(value && typeof value === 'object' && Array.isArray((value as { data?: unknown }).data));
+
+const itemIdOf = (item: CatalogueItem, prefix: string, index: number) =>
+  String(item.id ?? `${prefix}-${index}`);
+
+const itemTitleOf = (item: CatalogueItem) =>
+  String(item.name ?? item.title ?? item.programme ?? 'Unnamed record');
+
+const itemSubtitleOf = (item: CatalogueItem) =>
+  [item.uni ? `University: ${item.uni}` : undefined, item.college, item.system, item.levelLabel, item.campus, item.category, item.province]
+    .filter(Boolean).map(String).join(' · ');
+
+function itemUrlOf(item: CatalogueItem): string {
+  const candidate = item.programmeSourceUrl ?? item.sourceUrl ?? item.website;
+  return typeof candidate === 'string' && candidate.startsWith('https://') ? candidate : '';
 }
 
-async function cachedPublicGet(apiUrl: string, path: string): Promise<{ data: unknown; cachedAt?: string; offline: boolean }> {
-  const key = PUBLIC_CACHE_PREFIX + path;
-  try {
-    const response = await fetch(`${apiUrl}${path}`, { headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    const envelope = JSON.stringify({ savedAt: new Date().toISOString(), data });
-    await AsyncStorage.setItem(key, envelope);
-    return { data, offline: false };
-  } catch {
-    const raw = await AsyncStorage.getItem(key);
-    if (raw) {
-      const parsed = JSON.parse(raw) as { savedAt: string; data: unknown };
-      return { data: parsed.data, cachedAt: parsed.savedAt, offline: true };
-    }
-    throw new Error('This public list is unavailable offline and has not been cached on this device yet.');
-  }
+function savedFromCatalogue(item: CatalogueItem, prefix: string, index: number): SavedItem {
+  return {
+    id: itemIdOf(item, prefix, index),
+    title: itemTitleOf(item),
+    subtitle: itemSubtitleOf(item),
+    url: itemUrlOf(item),
+    minAps: typeof item.minAps === 'number' ? item.minAps : undefined,
+    scoreType: typeof item.scoreType === 'string' ? item.scoreType : undefined,
+    thresholdDescription: typeof item.thresholdDescription === 'string' ? item.thresholdDescription : undefined,
+    listingStatus: typeof item.listingStatus === 'string' ? item.listingStatus : undefined,
+    sourceYear: typeof item.sourceYear === 'number' ? item.sourceYear : undefined,
+  };
 }
 
-function recordsOf(payload: unknown, keys: string[]): RemoteRecord[] {
-  if (Array.isArray(payload)) return payload as RemoteRecord[];
-  if (payload && typeof payload === 'object') {
-    const obj = payload as Record<string, unknown>;
-    for (const key of keys) if (Array.isArray(obj[key])) return obj[key] as RemoteRecord[];
-    if (obj.data && typeof obj.data === 'object') return recordsOf(obj.data, keys);
-  }
-  return [];
+async function openExternal(url: string) {
+  if (!url.startsWith('https://')) return;
+  try { await Linking.openURL(url); } catch { /* device may not have browser handler */ }
 }
 
-function labelOf(item: RemoteRecord) {
-  return String(item.name ?? item.title ?? 'Unnamed record');
-}
-function sublabelOf(item: RemoteRecord) {
-  return [item.institution, item.uni, item.college, item.qualificationType, item.nqfLevel ? `NQF ${item.nqfLevel}` : undefined]
-    .filter(Boolean).join(' · ');
-}
-
-export function MobileExperience({ variant, apiUrl }: Props) {
+export function MobileExperience({ variant, apiUrl = '' }: Props) {
   const isPlanner = variant === 'planner';
+  const baseUrl = apiUrl.trim().replace(/\/$/, '');
   const [tab, setTab] = useState<Tab>('home');
-  const [profile, setProfile] = useState<LearnerProfile>(EMPTY_PROFILE);
+  const [profile, setProfile] = useState<LearnerProfile>(() => validateMobileLearner(EMPTY_PROFILE));
   const [hydrated, setHydrated] = useState(false);
-  const [shortlist, setShortlist] = useState<string[]>([]);
-  const [subjectDraft, setSubjectDraft] = useState('');
-  const [markDraft, setMarkDraft] = useState('');
-  const [loit, setLoit] = useState(true);
-  const [nscProjection, setNscProjection] = useState(false);
-  const [apsResult, setApsResult] = useState<{ university: string; methodName: string; total: number; status: string; warnings: string[]; snapshotVersion?: string } | null>(null);
-  const [apsError, setApsError] = useState<string | null>(null);
-  const [apsBusy, setApsBusy] = useState(false);
-  const [query, setQuery] = useState('');
-  const [records, setRecords] = useState<RemoteRecord[]>([]);
-  const [listStatus, setListStatus] = useState<string>('');
-  const [tvetStatus, setTvetStatus] = useState<'all' | 'official-current' | 'historical' | 'discovery-lead'>('all');
-  const [collegeFilter, setCollegeFilter] = useState('');
+  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const [statusMessage, setStatusMessage] = useState('');
+
+  const [subjectFilter, setSubjectFilter] = useState('');
+  const [pickedSubject, setPickedSubject] = useState('english-fal');
+  const [markInput, setMarkInput] = useState('');
+  const [uniFilter, setUniFilter] = useState('');
+
+  const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [province, setProvince] = useState('');
+  const [tvetStatus, setTvetStatus] = useState<'non-discovery' | 'officially-listed' | 'historical-listing' | 'discovery-lead'>('non-discovery');
+  const [records, setRecords] = useState<CatalogueItem[]>([]);
+  const [totalRecords, setTotalRecords] = useState(0);
+  const [listStatus, setListStatus] = useState('');
+  const [listLoading, setListLoading] = useState(false);
+  const [remoteUnis, setRemoteUnis] = useState<ApiUniversity[]>([]);
+
+  const [loit, setLoit] = useState('');
+  const [apsView, setApsView] = useState<MobileApsView | null>(null);
+  const [apsNote, setApsNote] = useState('');
+  const [apsBusy, setApsBusy] = useState(false);
+  const [includeMarksInPdf, setIncludeMarksInPdf] = useState(false);
 
   useEffect(() => {
     (async () => {
       try {
         const raw = await SecureStore.getItemAsync(PROFILE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as LearnerProfile;
-          setProfile({ ...EMPTY_PROFILE, ...parsed, subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [] });
+        if (raw) setProfile(validateMobileLearner(JSON.parse(raw)));
+        const savedRaw = await SecureStore.getItemAsync(SAVED_ITEMS_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (Array.isArray(parsed)) setSavedItems(parsed.filter((item) => item && typeof item.id === 'string' && typeof item.title === 'string').slice(0, 100));
         }
-        const savedShortlist = await SecureStore.getItemAsync(SHORTLIST_KEY);
-        if (savedShortlist) setShortlist(JSON.parse(savedShortlist));
       } catch {
-        setStatusMessage('Private device storage could not be read. New changes remain in this session only until storage is available.');
+        setStatusMessage('Private device storage could not be read. Changes remain in this session only.');
       } finally {
         setHydrated(true);
       }
@@ -101,233 +135,460 @@ export function MobileExperience({ variant, apiUrl }: Props) {
 
   useEffect(() => {
     if (!hydrated) return;
-    SecureStore.setItemAsync(PROFILE_KEY, JSON.stringify(profile)).catch(() => {
-      setStatusMessage('Could not persist the private profile to secure device storage.');
-    });
+    SecureStore.setItemAsync(PROFILE_KEY, JSON.stringify(profile)).catch(() => setStatusMessage('Could not save the private profile to secure storage.'));
   }, [profile, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
-    SecureStore.setItemAsync(SHORTLIST_KEY, JSON.stringify(shortlist)).catch(() => undefined);
-  }, [shortlist, hydrated]);
+    SecureStore.setItemAsync(SAVED_ITEMS_KEY, JSON.stringify(savedItems)).catch(() => undefined);
+  }, [savedItems, hydrated]);
 
   useEffect(() => {
-    if (!['courses', 'tvet', 'careers'].includes(tab)) return;
+    const timer = setTimeout(() => setDebouncedQuery(query.trim()), 350);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  // Load university list once for the target-institution picker.
+  useEffect(() => {
+    if (!baseUrl) return;
     let active = true;
-    const path = tab === 'courses' ? '/api/v1/universities' : tab === 'tvet' ? '/api/v1/tvet' : '/api/v1/careers';
-    setListStatus('Loading verified server snapshot…');
-    cachedPublicGet(apiUrl, path).then(({ data, offline, cachedAt }) => {
-      if (!active) return;
-      const items = recordsOf(data, ['universities', 'institutions', 'courses', 'programmes', 'offerings', 'items', 'careers', 'results', 'colleges']);
-      const flat = items.length && tab !== 'tvet' ? items : items;
-      setRecords(flat);
-      setListStatus(offline ? `Offline: showing public cache saved ${cachedAt ? new Date(cachedAt).toLocaleString() : 'earlier'}.` : `Live verified snapshot loaded (${items.length} records).`);
-    }).catch(error => {
-      if (!active) return;
-      setRecords([]);
-      setListStatus(`${error instanceof Error ? error.message : 'List unavailable'} Nothing has been invented to fill the list.`);
-    });
+    cachedPublicGet<{ data: ApiUniversity[] }>({
+      fetchImpl: fetch as unknown as Parameters<typeof cachedPublicGet>[0]['fetchImpl'],
+      cache: AsyncStorage,
+      key: `${PUBLIC_CACHE_PREFIX}universities`,
+      url: `${baseUrl}/api/v1/universities?limit=50`,
+      validate: isEnvelope,
+    }).then(({ data }) => {
+      if (active && Array.isArray(data.data)) setRemoteUnis(data.data);
+    }).catch(() => undefined);
     return () => { active = false; };
-  }, [tab, apiUrl]);
+  }, [baseUrl]);
 
-  const localProjection = useMemo(() => computeMobileAps(profile.subjects, 'NSC_STANDARD'), [profile.subjects]);
-  const nscBand = useMemo(() => buildNscProjection(profile.subjects, loit), [profile.subjects, loit]);
-  const filteredRecords = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return records.filter(item => {
-      if (tab === 'tvet' && tvetStatus !== 'all') {
-        const status = String(item.listingStatus ?? item.status ?? '');
-        if (status !== tvetStatus) return false;
-      }
-      if (tab === 'tvet' && collegeFilter.trim() && !String(item.college ?? item.institution ?? '').toLowerCase().includes(collegeFilter.trim().toLowerCase())) return false;
-      return !needle || `${labelOf(item)} ${sublabelOf(item)} ${String(item.career ?? '')} ${String(item.description ?? '')}`.toLowerCase().includes(needle);
-    }).slice(0, 120);
-  }, [records, query, tab, tvetStatus, collegeFilter]);
-
-  const addSubject = () => {
-    const name = subjectDraft.trim();
-    const mark = Number(markDraft);
-    if (!name || !Number.isFinite(mark) || mark < 0 || mark > 100) {
-      setStatusMessage('Enter a subject name and a mark between 0 and 100 (7-point Life Orientation is excluded from APS where required).');
+  // Load public catalogue for the active discovery tab with offline cache and timeouts.
+  useEffect(() => {
+    const resource = tab === 'courses' ? 'programmes' : tab === 'tvet' ? 'tvet' : tab === 'careers' ? 'careers' : null;
+    if (!resource) return;
+    if (!baseUrl) {
+      setRecords([]);
+      setListStatus('Server URL is not configured in this build. Set EXPO_PUBLIC_API_URL to your deployed Bokamoso server to load current programme, TVET and career records. Bundled university names remain available in Profile.');
       return;
     }
-    setProfile(prev => ({ ...prev, subjects: [...prev.subjects.filter(s => s.name.toLowerCase() !== name.toLowerCase()), { name, mark, isLifeOrientation: /life orientation/i.test(name) }] }));
-    setSubjectDraft('');
-    setMarkDraft('');
-    setStatusMessage('Subject saved privately on this device.');
+    let active = true;
+    const params = new URLSearchParams({ limit: '60', page: '1' });
+    if (debouncedQuery) params.set('q', debouncedQuery);
+    if (resource === 'tvet') {
+      params.set('status', tvetStatus);
+      if (province) params.set('province', province);
+    }
+    setListLoading(true);
+    setListStatus('Loading verified public snapshot…');
+    const cacheKey = `${PUBLIC_CACHE_PREFIX}${resource}?${params.toString()}`;
+    cachedPublicGet<{ data: CatalogueItem[]; total?: number }>({
+      fetchImpl: fetch as unknown as Parameters<typeof cachedPublicGet>[0]['fetchImpl'],
+      cache: AsyncStorage,
+      key: cacheKey,
+      url: `${baseUrl}/api/v1/${resource}?${params.toString()}`,
+      validate: isEnvelope,
+      timeoutMs: 9000,
+    }).then(({ data, fromCache, warning }) => {
+      if (!active) return;
+      setRecords(Array.isArray(data.data) ? data.data : []);
+      setTotalRecords(typeof data.total === 'number' ? data.total : (data.data || []).length);
+      setListStatus(warning ?? `${fromCache ? 'Cached' : 'Live verified snapshot'} · ${typeof data.total === 'number' ? data.total : (data.data || []).length} matching record(s). Showing up to 60 — narrow your search to focus results.`);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      setRecords([]);
+      setTotalRecords(0);
+      setListStatus(`${error instanceof Error ? error.message : 'List unavailable'} Nothing has been invented to fill the list.`);
+    }).finally(() => {
+      if (active) setListLoading(false);
+    });
+    return () => { active = false; };
+  }, [tab, baseUrl, debouncedQuery, province, tvetStatus]);
+
+  const universities = useMemo<ApiUniversity[]>(() => {
+    const merged = new Map<string, ApiUniversity>();
+    for (const uni of UNIVERSITY_FALLBACK) merged.set(uni.id, uni);
+    for (const uni of remoteUnis) if (uni && uni.id) merged.set(uni.id, { ...merged.get(uni.id), ...uni });
+    return [...merged.values()];
+  }, [remoteUnis]);
+  const targetUni = universities.find((uni) => uni.id === profile.targetUniversity);
+  const localProjection = useMemo(() => computeMobileAps(profile.subjects), [profile.subjects]);
+  const languageChoices = useMemo(() => [...new Set(profile.subjects.filter((row) => row.mark !== '' && (row.subject.endsWith('-hl') || row.subject.endsWith('-fal'))).map((row) => row.subject))], [profile.subjects]);
+  const nscProjection = useMemo(() => buildNscProjection(profile.subjects, loit), [profile.subjects, loit]);
+
+  const candidateSubjects = useMemo(() => {
+    const needle = subjectFilter.trim().toLowerCase();
+    return SUBJECT_OPTIONS.filter((item) => !needle || item.label.toLowerCase().includes(needle) || item.key.includes(needle)).slice(0, 12);
+  }, [subjectFilter]);
+
+  const upsertSubject = () => {
+    const check = validateMarkText(markInput);
+    if (!markInput.trim()) {
+      setStatusMessage('Enter a mark from 0 to 100 before adding the subject. Leave unentered subjects off your list rather than entering guesses.');
+      return;
+    }
+    if (!check.valid || check.mark === undefined) {
+      setStatusMessage(check.error ?? 'Invalid mark.');
+      return;
+    }
+    if (!pickedSubject) {
+      setStatusMessage('Choose a subject first.');
+      return;
+    }
+    setProfile((prev) => {
+      const others = prev.subjects.filter((row) => row.subject !== pickedSubject);
+      return { ...prev, subjects: [...others, { subject: pickedSubject, mark: markInput.trim() }] };
+    });
+    setMarkInput('');
+    setStatusMessage(`${subjectLabel(pickedSubject)} saved privately on this device.`);
   };
 
   const requestServerAps = async () => {
+    if (!profile.targetUniversity) {
+      setApsNote('Choose a target university below before requesting an institutional APS.');
+      return;
+    }
+    const converted = learnerForAps(profile);
+    if ('error' in converted) {
+      setApsNote(converted.error);
+      setApsView(null);
+      return;
+    }
     setApsBusy(true);
-    setApsError(null);
+    setApsNote('');
     try {
-      const response = await fetch(`${apiUrl}/api/v1/aps`, {
+      if (!baseUrl) throw new Error('No Bokamoso server URL is configured in this app build.');
+      const raw = await fetchJsonWithTimeout(fetch as unknown as Parameters<typeof fetchJsonWithTimeout>[0], `${baseUrl}/api/v1/aps`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ universityId: profile.targetUniversity || undefined, subjects: profile.subjects.map(s => ({ name: s.name, mark: s.mark })) }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data?.error?.message ?? data?.message ?? 'Server APS calculation unavailable. Local score is shown separately and is not presented as an institutional result.');
-      const result = data.result ?? data.data ?? data;
-      const snapshot = {
-        university: String(result.universityName ?? result.university ?? profile.targetUniversity ?? 'Selected institution'),
-        methodName: String(result.methodName ?? result.method ?? result.methodId ?? 'Verified method'),
-        total: Number(result.total ?? result.score ?? result.aps ?? 0),
-        status: String(result.status ?? result.eligibilityStatus ?? (result.eligible === true ? 'meets-minimum' : result.eligible === false ? 'below-published-minimum' : 'review-required')),
-        warnings: Array.isArray(result.warnings) ? result.warnings.map(String) : [],
-        snapshotVersion: data.meta?.snapshotVersion ?? data.snapshotVersion,
-      };
-      setApsResult(snapshot);
-      await AsyncStorage.setItem('bokamoso.public-cache.last-aps', JSON.stringify({ profileFingerprint: JSON.stringify(profile.subjects), result: snapshot }));
-    } catch (error) {
-      setApsResult(null);
+        body: JSON.stringify({ uniId: profile.targetUniversity, profile: { grade: profile.grade, subjects: converted.subjects } }),
+      }, 12000) as Record<string, unknown>;
+      const mapped = mapServerApsResponse(profile.targetUniversity, raw);
+      setApsView(mapped);
       try {
-        const cachedRaw = await AsyncStorage.getItem('bokamoso.public-cache.last-aps');
-        const cached = cachedRaw ? JSON.parse(cachedRaw) as { profileFingerprint: string; result: NonNullable<typeof apsResult> } : null;
-        if (cached && cached.profileFingerprint === JSON.stringify(profile.subjects)) {
-          setApsResult(cached.result);
-          setApsError(`Offline: showing the last server-verified APS result for this exact subject set (${error instanceof Error ? error.message : 'network error'}).`);
-          setApsBusy(false);
+        await AsyncStorage.setItem(LAST_APS_RAW_KEY, JSON.stringify({ fingerprint: profileFingerprint(profile), uniId: profile.targetUniversity, payload: raw }));
+      } catch { /* cache optional */ }
+    } catch (error) {
+      setApsView(null);
+      try {
+        const cachedRaw = await AsyncStorage.getItem(LAST_APS_RAW_KEY);
+        const cached = cachedRaw ? JSON.parse(cachedRaw) as { fingerprint: string; uniId: string; payload: unknown } : null;
+        if (cached && cached.uniId === profile.targetUniversity && cached.fingerprint === profileFingerprint(profile)) {
+          setApsView(mapServerApsResponse(profile.targetUniversity, cached.payload));
+          setApsNote(`Offline: showing the last server-verified result for this exact subject set and institution (${error instanceof Error ? error.message : 'network error'}). Confirm currency online.`);
           return;
         }
       } catch { /* fall through */ }
-      setApsError(`${error instanceof Error ? error.message : 'Network unavailable'} Showing only the clearly labelled local NSC scale estimate below.`);
+      setApsNote(`${error instanceof Error ? error.message : 'Network unavailable'} No online institutional result is shown for changed or uncached marks. The local reference below is not an institutional APS.`);
     } finally {
       setApsBusy(false);
     }
   };
 
-  const toggleShortlist = (id: string) => {
-    setShortlist(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+  const toggleSaveItem = (item: SavedItem) => {
+    setSavedItems((prev) => prev.some((row) => row.id === item.id) ? prev.filter((row) => row.id !== item.id) : prev.length < 100 ? [...prev, item] : prev);
   };
 
-  const exportPlan = async () => {
-    const html = `<html><body style="font-family:sans-serif"><h1>Bokamoso ${isPlanner ? 'Planner' : 'Explorer'} summary</h1><p>Generated ${new Date().toISOString()}</p><p>This summary is informational and is not an admission offer or a university-issued APS result.</p><h2>Subjects</h2><ul>${profile.subjects.map(s => `<li>${s.name}: ${s.mark}${s.isLifeOrientation ? ' (Life Orientation)' : ''}</li>`).join('')}</ul><h2>Shortlist (${shortlist.length})</h2><ul>${shortlist.map(id => `<li>${id.replace(/</g, '&lt;')}</li>`).join('')}</ul></body></html>`;
+  const toggleCompareItem = (id: string) => {
+    setCompareIds((prev) => prev.includes(id) ? prev.filter((row) => row !== id) : prev.length < 4 ? [...prev, id] : prev);
+  };
+
+  const exportPdf = async () => {
     try {
+      const comparison = compareOffers(savedItems.filter((item) => compareIds.includes(item.id)));
+      const html = `<html><body style="font-family:sans-serif;padding:24px">
+        <h1>Bokamoso ${isPlanner ? 'Planner' : 'Explorer'} summary</h1>
+        <p>Generated ${escapeHtml(new Date().toLocaleString())}. This is a personal planning summary, not an admission offer or an official university APS statement.</p>
+        ${includeMarksInPdf ? `<h2>Entered subjects (included at learner request)</h2><ul>${profile.subjects.map((row) => `<li>${escapeHtml(subjectLabel(row.subject))}: ${escapeHtml(row.mark)}%</li>`).join('')}</ul>` : '<p>Individual marks omitted by default for privacy.</p>'}
+        <h2>Saved options (${savedItems.length})</h2>
+        <ul>${savedItems.map((item) => `<li><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.subtitle)}${item.url ? ` (${escapeHtml(item.url)})` : ''}</li>`).join('')}</ul>
+        ${comparison.length ? `<h2>Selected comparison</h2>${comparison.map((row) => `<p><strong>${escapeHtml(row.title)}</strong><br/>${escapeHtml(row.thresholdLabel)}<br/>${escapeHtml(row.sourceLabel)}</p>`).join('')}` : ''}
+      </body></html>`;
       const { uri } = await Print.printToFileAsync({ html });
       if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: 'Export Bokamoso summary' });
-      else setStatusMessage(`PDF created on device: ${uri}`);
+      else setStatusMessage(`PDF saved on this device: ${uri}`);
     } catch {
-      setStatusMessage('PDF export is unavailable on this device.');
+      setStatusMessage('PDF export is unavailable on this device right now.');
+    }
+  };
+
+  const deletePrivateData = async () => {
+    try {
+      await SecureStore.deleteItemAsync(PROFILE_KEY);
+      await SecureStore.deleteItemAsync(SAVED_ITEMS_KEY);
+      setProfile(validateMobileLearner(EMPTY_PROFILE));
+      setSavedItems([]);
+      setCompareIds([]);
+      setApsView(null);
+      setStatusMessage('Private profile and saved shortlist deleted from this device.');
+    } catch {
+      setStatusMessage('Some private data could not be deleted. Clear the app’s storage from Android/iOS settings if needed.');
     }
   };
 
   const tabs: { id: Tab; label: string }[] = isPlanner
-    ? [{ id: 'home', label: 'Plan' }, { id: 'courses', label: 'Courses' }, { id: 'tvet', label: 'TVET' }, { id: 'guide', label: 'Guide' }, { id: 'account', label: 'Data' }]
-    : [{ id: 'home', label: 'Explore' }, { id: 'courses', label: 'Courses' }, { id: 'tvet', label: 'TVET' }, { id: 'careers', label: 'Careers' }, { id: 'plan', label: 'Profile' }, { id: 'guide', label: 'Guide' }];
+    ? [{ id: 'home', label: 'Plan' }, { id: 'courses', label: 'Courses' }, { id: 'tvet', label: 'TVET' }, { id: 'plan', label: 'Marks' }, { id: 'shortlist', label: 'Saved' }, { id: 'guide', label: 'Guide' }]
+    : [{ id: 'home', label: 'Explore' }, { id: 'courses', label: 'Courses' }, { id: 'tvet', label: 'TVET' }, { id: 'careers', label: 'Careers' }, { id: 'plan', label: 'Subjects' }, { id: 'guide', label: 'Guide' }];
 
-  const showProfileEditor = tab === 'plan' || (tab === 'home' && isPlanner) || tab === 'account';
+  const renderProfileEditor = (showServerAps: boolean) => (
+    <View>
+      <View style={styles.card}>
+        <Text style={styles.h2}>Private subject & mark profile</Text>
+        <Text style={styles.muted}>Stored in device SecureStore. Marks are never sent to the AI Guide unless you switch on consent for a Guide request. A genuine 0% mark is valid.</Text>
+        {profile.subjects.map((row) => (
+          <View key={row.subject} style={styles.subjectRow}>
+            <Text style={styles.body}>{subjectLabel(row.subject)}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Text style={styles.badge}>{row.mark === '' ? 'Not entered' : `${row.mark}%`}</Text>
+              <Pressable accessibilityRole="button" onPress={() => setProfile((prev) => ({ ...prev, subjects: prev.subjects.filter((item) => item.subject !== row.subject) }))} style={styles.smallButton}>
+                <Text style={styles.link}>Remove</Text>
+              </Pressable>
+            </View>
+          </View>
+        ))}
+        <Text style={[styles.label, { marginTop: 12 }]}>Find a CAPS subject to add or update</Text>
+        <TextInput style={styles.input} placeholder="Type subject name (e.g. Physical Sciences)" value={subjectFilter} onChangeText={setSubjectFilter} />
+        <View style={styles.chipRow}>
+          {candidateSubjects.map((item) => (
+            <Pressable key={item.key} onPress={() => setPickedSubject(item.key)} style={[styles.chip, pickedSubject === item.key && styles.chipActive]}>
+              <Text style={pickedSubject === item.key ? styles.chipTextActive : styles.chipText}>{item.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <View style={styles.inlineInputs}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.muted}>Selected: {subjectLabel(pickedSubject)}</Text>
+            <TextInput style={styles.input} placeholder="Mark 0–100" keyboardType="numeric" value={markInput} onChangeText={setMarkInput} />
+          </View>
+          <Pressable style={[styles.primaryButton, { alignSelf: 'flex-end', minWidth: 110 }]} onPress={upsertSubject}>
+            <Text style={styles.primaryButtonText}>Add / update</Text>
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.h3}>Target institution for verified APS</Text>
+        <TextInput style={styles.input} placeholder="Filter 26 public universities…" value={uniFilter} onChangeText={setUniFilter} />
+        <View style={styles.chipRow}>
+          {universities.filter((uni) => `${uni.short} ${uni.name}`.toLowerCase().includes(uniFilter.toLowerCase())).map((uni) => (
+            <Pressable key={uni.id} onPress={() => setProfile((prev) => ({ ...prev, targetUniversity: uni.id }))} style={[styles.chip, profile.targetUniversity === uni.id && styles.chipActive]}>
+              <Text style={profile.targetUniversity === uni.id ? styles.chipTextActive : styles.chipText}>{uni.short}{uni.method === 'pending' ? ' · pending' : ''}</Text>
+            </Pressable>
+          ))}
+        </View>
+        {targetUni && (
+          <Text style={styles.body}>
+            Selected: {targetUni.name}.{'\n'}
+            {targetUni.method === 'pending' ? 'Method pending verification in Bokamoso — the server will return review-only and will not calculate an APS.' : `Scale note: ${targetUni.scaleLabel ?? 'institution-specific method'}${typeof targetUni.max === 'number' ? ` (max ${targetUni.max})` : ''}`}
+          </Text>
+        )}
+        {showServerAps ? (
+          <>
+            <Pressable style={[styles.primaryButton, apsBusy && { opacity: 0.6 }]} disabled={apsBusy} onPress={requestServerAps}>
+              <Text style={styles.primaryButtonText}>{apsBusy ? 'Checking verified server engine…' : 'Get server-verified institutional APS'}</Text>
+            </Pressable>
+            {apsNote ? <Text style={styles.warning}>{apsNote}</Text> : null}
+            {apsView ? (
+              <View style={styles.resultBox}>
+                <Text style={styles.h3}>{apsView.university} · {apsView.statusLabel}</Text>
+                <Text style={styles.metric}>{apsView.totalDisplay}{apsView.numericScore !== null ? ` / ${apsView.max}` : ''}</Text>
+                {apsView.counted.length ? <Text style={styles.body}>Counted: {apsView.counted.map((row) => `${subjectLabel(row.subject)} ${row.mark}% (${row.points})`).join(', ')}</Text> : null}
+                {apsView.warnings.slice(0, 5).map((note, index) => <Text key={index} style={styles.muted}>• {note}</Text>)}
+              </View>
+            ) : null}
+          </>
+        ) : (
+          <Text style={styles.muted}>Explorer is for subject and pathway discovery and does not foreground an institutional APS calculator. Open Bokamoso Planner for application-focused verified APS checks.</Text>
+        )}
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.h3}>Local 7-point reference (not institutional APS)</Text>
+        <Text style={styles.metric}>{localProjection.total} / {localProjection.max}</Text>
+        <Text style={styles.muted}>{localProjection.qualifyingSubjects} non-LO subjects entered · {localProjection.disclaimer}</Text>
+
+        <Text style={[styles.h3, { marginTop: 12 }]}>National NSC pattern projection (separate from APS)</Text>
+        <Text style={styles.muted}>Uses up to the first 7 marked subjects and an explicit LOIT choice — never assumes English.</Text>
+        <View style={styles.chipRow}>
+          {languageChoices.map((subject) => (
+            <Pressable key={subject} onPress={() => setLoit(subject)} style={[styles.chip, loit === subject && styles.chipActive]}>
+              <Text style={loit === subject ? styles.chipTextActive : styles.chipText}>{subjectLabel(subject)}</Text>
+            </Pressable>
+          ))}
+          {!languageChoices.length ? <Text style={styles.muted}>Enter a language subject mark above to choose your LOIT.</Text> : null}
+        </View>
+        <Text style={styles.body}>{nscProjection.highestPattern}</Text>
+        {nscProjection.categories.map((cat) => <Text key={cat.id} style={styles.muted}>• {cat.label}: {cat.reason}</Text>)}
+      </View>
+    </View>
+  );
+
+  const renderCatalogue = (kind: 'courses' | 'tvet' | 'careers') => (
+    <View>
+      <TextInput style={styles.input} placeholder={`Search ${kind === 'courses' ? 'university programmes' : kind === 'tvet' ? 'TVET offerings' : 'careers'}…`} value={query} onChangeText={setQuery} />
+      {kind === 'tvet' ? (
+        <View style={styles.card}>
+          <Text style={styles.label}>Source status</Text>
+          <View style={styles.chipRow}>
+            {([
+              ['non-discovery', 'Non-discovery (default)'],
+              ['officially-listed', 'Current official page'],
+              ['historical-listing', 'Older / profile source'],
+              ['discovery-lead', 'Unverified discovery lead'],
+            ] as const).map(([value, label]) => (
+              <Pressable key={value} onPress={() => setTvetStatus(value)} style={[styles.chip, tvetStatus === value && styles.chipActive]}>
+                <Text style={tvetStatus === value ? styles.chipTextActive : styles.chipText}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Text style={styles.label}>Province</Text>
+          <View style={styles.chipRow}>
+            <Pressable onPress={() => setProvince('')} style={[styles.chip, !province && styles.chipActive]}><Text style={!province ? styles.chipTextActive : styles.chipText}>All</Text></Pressable>
+            {PROVINCES.map((prov) => <Pressable key={prov} onPress={() => setProvince(prov)} style={[styles.chip, province === prov && styles.chipActive]}><Text style={province === prov ? styles.chipTextActive : styles.chipText}>{prov}</Text></Pressable>)}
+          </View>
+          <Text style={styles.muted}>A listing never proves a campus intake is open. Historical listings and discovery leads are never labelled current.</Text>
+        </View>
+      ) : null}
+      <Text style={styles.statusLine}>{listLoading ? 'Loading… ' : ''}{listStatus}</Text>
+      {records.map((item, index) => {
+        const saved = savedFromCatalogue(item, kind, index);
+        const isSaved = savedItems.some((row) => row.id === saved.id);
+        const url = itemUrlOf(item);
+        return (
+          <View key={`${saved.id}-${index}`} style={styles.card}>
+            <Text style={styles.h3}>{saved.title}</Text>
+            {saved.subtitle ? <Text style={styles.muted}>{saved.subtitle}</Text> : null}
+            {typeof item.thresholdDescription === 'string' && item.thresholdDescription ? (
+              <Text style={styles.body}>{item.thresholdDescription}</Text>
+            ) : typeof item.minAps === 'number' && item.minAps > 0 && item.scoreType !== 'not-calculated' ? (
+              <Text style={styles.badge}>Published minimum reference: APS {item.minAps}</Text>
+            ) : kind === 'courses' ? (
+              <Text style={styles.muted}>No single numeric APS floor stated — check faculty/non-APS selection details on official source.</Text>
+            ) : null}
+            {typeof item.methodNote === 'string' ? <Text style={styles.muted} numberOfLines={4}>{String(item.methodNote)}</Text> : null}
+            {typeof item.summary === 'string' ? <Text style={styles.body}>{item.summary}</Text> : null}
+            <View style={styles.inlineButtons}>
+              <Pressable style={styles.secondaryButton} onPress={() => toggleSaveItem(saved)}>
+                <Text style={styles.secondaryButtonText}>{isSaved ? 'Saved ✓ (remove)' : '+ Save to my list'}</Text>
+              </Pressable>
+              {url ? <Pressable style={styles.outlineButton} onPress={() => void openExternal(url)}><Text style={styles.secondaryButtonText}>Official source ↗</Text></Pressable> : null}
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+
+  const renderSaved = () => {
+    const comparedItems = savedItems.filter((item) => compareIds.includes(item.id));
+    const comparison = compareOffers(comparedItems);
+    return (
+      <View>
+        <View style={styles.card}>
+          <Text style={styles.h2}>Saved shortlist ({savedItems.length})</Text>
+          <Text style={styles.muted}>Saved in device SecureStore. Select up to four items to compare published entry details side by side. Private export omits marks unless you opt in below.</Text>
+          {savedItems.length === 0 ? <Text style={styles.body}>Nothing saved yet. Add courses, TVET offerings or careers from their tabs above.</Text> : null}
+          {savedItems.map((item) => (
+            <View key={item.id} style={styles.subjectRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.body}>{item.title}</Text>
+                <Text style={styles.muted}>{item.subtitle}</Text>
+                <View style={styles.inlineButtons}>
+                  <Pressable onPress={() => toggleCompareItem(item.id)} style={styles.outlineButton}>
+                    <Text style={styles.link}>{compareIds.includes(item.id) ? 'Comparing ✓' : 'Compare'}</Text>
+                  </Pressable>
+                  {item.url ? <Pressable onPress={() => void openExternal(item.url)} style={styles.outlineButton}><Text style={styles.link}>Source</Text></Pressable> : null}
+                  <Pressable onPress={() => toggleSaveItem(item)} style={styles.outlineButton}><Text style={styles.link}>Remove</Text></Pressable>
+                </View>
+              </View>
+            </View>
+          ))}
+        </View>
+        {comparison.length > 0 ? (
+          <View style={styles.card}>
+            <Text style={styles.h2}>Comparison ({comparison.length} of 4 max)</Text>
+            {comparison.map((row) => (
+              <View key={row.id} style={styles.resultBox}>
+                <Text style={styles.h3}>{row.title}</Text>
+                <Text style={styles.muted}>{row.institution} · {row.sourceLabel}</Text>
+                <Text style={styles.body}>{row.thresholdLabel}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+        <View style={styles.card}>
+          <Text style={styles.h2}>Privacy & export</Text>
+          <Pressable onPress={() => setIncludeMarksInPdf((value) => !value)} style={styles.toggleRow}>
+            <Text style={styles.body}>Include my marks in exported PDF: {includeMarksInPdf ? 'Yes (opted in)' : 'No (default)'}</Text>
+          </Pressable>
+          <Pressable style={styles.primaryButton} onPress={exportPdf}><Text style={styles.primaryButtonText}>Export summary PDF</Text></Pressable>
+          <Pressable style={styles.outlineButton} onPress={() => void openExternal(CAO_LINK)}><Text style={styles.secondaryButtonText}>Open official CAO application portal ↗</Text></Pressable>
+          <Pressable style={styles.outlineButton} onPress={() => void openExternal('https://www.nsfas.org.za/')}><Text style={styles.secondaryButtonText}>Open official NSFAS website ↗</Text></Pressable>
+          <Pressable style={[styles.outlineButton, { borderColor: '#b23b3b' }]} onPress={deletePrivateData}><Text style={[styles.secondaryButtonText, { color: '#b23b3b' }]}>Delete my private data on this device</Text></Pressable>
+          {statusMessage ? <Text style={styles.statusLine}>{statusMessage}</Text> : null}
+        </View>
+      </View>
+    );
+  };
 
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <View style={styles.header}>
+        <View style={[styles.header, { backgroundColor: isPlanner ? '#14213d' : '#0f4c5c' }]}>
           <Text style={styles.brand}>{isPlanner ? 'Bokamoso Planner' : 'Bokamoso Explorer'}</Text>
-          <Text style={styles.tagline}>{isPlanner ? 'Private profile, verified APS and application plan' : 'Discover programmes, TVET routes and careers'}</Text>
+          <Text style={styles.tagline}>{isPlanner ? 'Marks, verified server APS, shortlists and application planning' : 'Careers, subjects, university and TVET pathways'}</Text>
         </View>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          {tab === 'home' && !isPlanner ? (
-            <>
-              <View style={styles.card}>
-                <Text style={styles.h2}>Evidence-first pathway discovery</Text>
-                <Text style={styles.body}>Browse university programmes, TVET offerings across South Africa's public colleges and 37 career profiles. Published APS minimums are distinguished from estimates, historical listings and unverified institutions.</Text>
-                <Pressable style={styles.primaryButton} onPress={() => setTab('courses')}><Text style={styles.primaryButtonText}>Browse programmes</Text></Pressable>
-              </View>
-              <View style={styles.card}>
-                <Text style={styles.h3}>Local NSC scale estimate (not institutional APS)</Text>
-                <Text style={styles.metric}>{localProjection.total}</Text>
-                <Text style={styles.muted}>{localProjection.qualifyingSubjects} qualifying subjects · 7-point scale excluding Life Orientation</Text>
-                <Pressable style={styles.secondaryButton} onPress={() => setTab('plan')}><Text style={styles.secondaryButtonText}>Edit my marks privately</Text></Pressable>
-              </View>
-            </>
-          ) : null}
+          {statusMessage && tab !== 'shortlist' ? <Text style={styles.statusLine}>{statusMessage}</Text> : null}
 
-          {showProfileEditor ? (
-            <View style={styles.card}>
-              <Text style={styles.h2}>Private subject profile</Text>
-              <Text style={styles.muted}>Stored in device SecureStore. Marks are never sent to the AI Guide unless you separately consent inside a guide request.</Text>
-              {profile.subjects.length === 0 ? <Text style={styles.body}>No subjects yet. Add your NSC subjects and marks below.</Text> : null}
-              {profile.subjects.map((s, index) => (
-                <View key={`${s.name}-${index}`} style={styles.subjectRow}>
-                  <Text style={styles.body}>{s.name}{s.isLifeOrientation ? ' (LO)' : ''}</Text>
-                  <Text style={styles.badge}>{s.mark}%</Text>
-                  <Pressable onPress={() => setProfile(prev => ({ ...prev, subjects: prev.subjects.filter((_, i) => i !== index) }))}><Text style={styles.link}>Remove</Text></Pressable>
-                </View>
-              ))}
-              <View style={styles.inlineInputs}>
-                <TextInput style={[styles.input, { flex: 2 }]} placeholder="Subject (e.g. Mathematics)" value={subjectDraft} onChangeText={setSubjectDraft} />
-                <TextInput style={[styles.input, { flex: 1 }]} placeholder="Mark" keyboardType="numeric" value={markDraft} onChangeText={setMarkDraft} />
-              </View>
-              <Pressable style={styles.primaryButton} onPress={addSubject}><Text style={styles.primaryButtonText}>Add or update subject</Text></Pressable>
-              <View style={styles.inlineInputs}>
-                <TextInput style={[styles.input, { flex: 1 }]} placeholder="Target institution ID (optional, e.g. uct)" value={profile.targetUniversity} onChangeText={t => setProfile(prev => ({ ...prev, targetUniversity: t }))} autoCapitalize="none" />
-              </View>
-              <Pressable style={[styles.primaryButton, apsBusy && { opacity: 0.6 }]} disabled={apsBusy} onPress={requestServerAps}><Text style={styles.primaryButtonText}>{apsBusy ? 'Checking server…' : 'Get server-verified APS'}</Text></Pressable>
-              {apsError ? <Text style={styles.warning}>{apsError}</Text> : null}
-              {apsResult ? (
-                <View style={styles.resultBox}>
-                  <Text style={styles.h3}>Server result: {apsResult.university}</Text>
-                  <Text style={styles.metric}>{apsResult.total}</Text>
-                  <Text style={styles.body}>{apsResult.methodName} · Status: {apsResult.status}</Text>
-                  {apsResult.snapshotVersion ? <Text style={styles.muted}>Snapshot: {apsResult.snapshotVersion}</Text> : null}
-                  {apsResult.warnings.map((w, i) => <Text key={i} style={styles.muted}>• {w}</Text>)}
-                </View>
-              ) : null}
-              <View style={styles.resultBox}>
-                <Text style={styles.h3}>National NSC pattern projection (separate from university APS)</Text>
-                <Pressable style={styles.toggleRow} onPress={() => setLoit(v => !v)}><Text style={styles.body}>LOIT included (7 subjects required): {loit ? 'Yes' : 'No'}</Text></Pressable>
-                <Pressable style={styles.toggleRow} onPress={() => setNscProjection(v => !v)}><Text style={styles.body}>Show scenario (illustrative, not DBE certified): {nscProjection ? 'Yes' : 'No'}</Text></Pressable>
-                {nscProjection ? <Text style={styles.body}>Scenario band: {JSON.stringify(nscBand).slice(0, 260)}</Text> : null}
-              </View>
-            </View>
-          ) : null}
-
-          {['courses', 'tvet', 'careers'].includes(tab) ? (
+          {tab === 'home' ? (
             <View>
-              <TextInput style={styles.input} placeholder={`Search ${tab}…`} value={query} onChangeText={setQuery} />
-              {tab === 'tvet' ? (
-                <>
+              <View style={styles.card}>
+                <Text style={styles.h2}>{isPlanner ? 'Plan applications from verified information' : 'Discover a route that fits you'}</Text>
+                <Text style={styles.body}>{isPlanner
+                  ? 'Enter your marks privately, run the same verified server APS engine used by the website, save programmes and TVET options, compare entry details and keep application dates and links together.'
+                  : 'Explore careers and qualifications across universities and South Africa’s public TVET colleges. Subjects and interests guide suggestions — no unverified APS formula is ever guessed.'}</Text>
+                <View style={styles.inlineButtons}>
+                  <Pressable style={styles.primaryButton} onPress={() => setTab(isPlanner ? 'plan' : 'careers')}><Text style={styles.primaryButtonText}>{isPlanner ? 'Enter or update marks' : 'Explore careers'}</Text></Pressable>
+                  <Pressable style={styles.outlineButton} onPress={() => setTab(isPlanner ? 'shortlist' : 'courses')}><Text style={styles.secondaryButtonText}>{isPlanner ? `Saved (${savedItems.length})` : 'Browse courses'}</Text></Pressable>
+                </View>
+              </View>
+              {isPlanner ? (
+                <View style={styles.card}>
+                  <Text style={styles.h3}>Your planning snapshot</Text>
+                  <Text style={styles.body}>Saved options: {savedItems.length} · Non-LO subjects entered: {profile.subjects.filter((row) => row.mark !== '' && row.subject !== 'life-orientation').length}</Text>
+                  <Text style={styles.muted}>Target institution: {targetUni?.name ?? 'not chosen yet (select under Marks)'}</Text>
+                  <Pressable style={styles.secondaryButton} onPress={() => setTab('shortlist')}><Text style={styles.secondaryButtonText}>Open shortlist & PDF export</Text></Pressable>
+                </View>
+              ) : (
+                <View style={styles.card}>
+                  <Text style={styles.h3}>Interests to explore</Text>
+                  <Text style={styles.muted}>Pick interests to see matching career suggestions below. Tap a career to open its detail page from our verified API or read its summary here.</Text>
                   <View style={styles.chipRow}>
-                    {(['all', 'official-current', 'historical', 'discovery-lead'] as const).map(s => (
-                      <Pressable key={s} style={[styles.chip, tvetStatus === s && styles.chipActive]} onPress={() => setTvetStatus(s)}><Text style={tvetStatus === s ? styles.chipTextActive : styles.chipText}>{s}</Text></Pressable>
-                    ))}
+                    {MOBILE_INTERESTS.map((interest) => {
+                      const active = profile.interests.includes(interest);
+                      return (
+                        <Pressable key={interest} onPress={() => setProfile((prev) => ({ ...prev, interests: active ? prev.interests.filter((item) => item !== interest) : [...prev.interests, interest] }))} style={[styles.chip, active && styles.chipActive]}>
+                          <Text style={active ? styles.chipTextActive : styles.chipText}>{interest}</Text>
+                        </Pressable>
+                      );
+                    })}
                   </View>
-                  <TextInput style={styles.input} placeholder="Filter by college name…" value={collegeFilter} onChangeText={setCollegeFilter} />
-                  <Text style={styles.muted}>Intake availability, campus delivery and teach-out status are separate. Historical listings and discovery leads are never labelled open.</Text>
-                </>
-              ) : null}
-              <Text style={styles.statusLine}>{listStatus}</Text>
-              {filteredRecords.map((item, index) => {
-                const id = uniqueId(item, String(index));
-                const selected = shortlist.includes(id);
-                return (
-                  <View key={`${id}-${index}`} style={styles.card}>
-                    <Text style={styles.h3}>{labelOf(item)}</Text>
-                    {sublabelOf(item) ? <Text style={styles.muted}>{sublabelOf(item)}</Text> : null}
-                    {item.minimumAps !== undefined || item.apsMin !== undefined ? <Text style={styles.badge}>Published minimum: {String(item.minimumAps ?? item.apsMin)}</Text> : <Text style={styles.muted}>No verified single APS floor — check method, subjects and faculty rules.</Text>}
-                    {item.listingStatus ? <Text style={styles.muted}>Listing: {String(item.listingStatus)} · Intake: {String(item.intakeStatus ?? 'not stated')}</Text> : null}
-                    <Pressable style={styles.secondaryButton} onPress={() => toggleShortlist(id)}><Text style={styles.secondaryButtonText}>{selected ? 'Remove from shortlist' : 'Add to shortlist'}</Text></Pressable>
-                  </View>
-                );
-              })}
+                  <InterestCareerPreview interests={profile.interests} baseUrl={baseUrl} />
+                </View>
+              )}
             </View>
           ) : null}
 
-          {tab === 'plan' || tab === 'account' ? (
-            <View style={styles.card}>
-              <Text style={styles.h2}>Shortlist & private controls</Text>
-              <Text style={styles.body}>{shortlist.length} saved items. Readiness for a chosen goal: {assessReadiness(profile.subjects, 0, 0).label}.</Text>
-              <Pressable style={styles.secondaryButton} onPress={exportPlan}><Text style={styles.secondaryButtonText}>Export summary PDF</Text></Pressable>
-              <Pressable style={styles.secondaryButton} onPress={async () => { await SecureStore.deleteItemAsync(PROFILE_KEY); await SecureStore.deleteItemAsync(SHORTLIST_KEY); setProfile(EMPTY_PROFILE); setShortlist([]); setStatusMessage('Private profile and shortlist deleted from this device.'); }}><Text style={styles.secondaryButtonText}>Delete my private data</Text></Pressable>
-              {statusMessage ? <Text style={styles.muted}>{statusMessage}</Text> : null}
-            </View>
-          ) : null}
-
-          {tab === 'guide' ? <GuidePanel apiUrl={apiUrl} profile={profile} /> : null}
+          {(tab === 'courses' || tab === 'tvet' || tab === 'careers') && renderCatalogue(tab)}
+          {tab === 'plan' && renderProfileEditor(isPlanner)}
+          {tab === 'shortlist' && renderSaved()}
+          {tab === 'guide' && <GuidePanel apiUrl={baseUrl} profile={profile} />}
         </ScrollView>
         <View style={styles.tabBar}>
-          {tabs.map(t => (
-            <Pressable key={t.id} style={[styles.tabItem, tab === t.id && styles.tabActive]} onPress={() => setTab(t.id)}>
+          {tabs.map((t) => (
+            <Pressable key={t.id} onPress={() => setTab(t.id)} style={[styles.tabItem, tab === t.id && styles.tabActive]} accessibilityRole="tab" accessibilityState={{ selected: tab === t.id }}>
               <Text style={[styles.tabLabel, tab === t.id && styles.tabLabelActive]}>{t.label}</Text>
             </Pressable>
           ))}
@@ -337,38 +598,87 @@ export function MobileExperience({ variant, apiUrl }: Props) {
   );
 }
 
+function InterestCareerPreview({ interests, baseUrl }: { interests: string[]; baseUrl: string }) {
+  const [rows, setRows] = useState<ApiCareer[]>([]);
+  const [note, setNote] = useState('');
+
+  useEffect(() => {
+    if (!baseUrl || !interests.length) { setRows([]); setNote(''); return; }
+    let active = true;
+    cachedPublicGet<{ data: ApiCareer[] }>({
+      fetchImpl: fetch as unknown as Parameters<typeof cachedPublicGet>[0]['fetchImpl'],
+      cache: AsyncStorage,
+      key: `${PUBLIC_CACHE_PREFIX}careers-top`,
+      url: `${baseUrl}/api/v1/careers?limit=60`,
+      validate: isEnvelope,
+    }).then(({ data, warning }) => {
+      if (!active) return;
+      const matched = (data.data || []).filter((career) => interests.some((interest) => `${career.title} ${career.category} ${career.summary}`.toLowerCase().includes(interest.split(' ')[0].toLowerCase().replace('&', ''))));
+      setRows((matched.length ? matched : data.data || []).slice(0, 5));
+      setNote(warning ?? '');
+    }).catch(() => {
+      if (active) { setRows([]); setNote('Connect to the Bokamoso server once to load career profiles for interest previews.'); }
+    });
+    return () => { active = false; };
+  }, [baseUrl, interests.join('|')]);
+
+  if (!interests.length) return null;
+  return (
+    <View style={{ marginTop: 10 }}>
+      {note ? <Text style={styles.statusLine}>{note}</Text> : null}
+      {rows.map((career) => (
+        <View key={career.id} style={styles.resultBox}>
+          <Text style={styles.h3}>{career.title}</Text>
+          <Text style={styles.muted}>{career.category}</Text>
+          {career.summary ? <Text style={styles.body}>{career.summary}</Text> : null}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function GuidePanel({ apiUrl, profile }: { apiUrl: string; profile: LearnerProfile }) {
   const [question, setQuestion] = useState('');
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [history, setHistory] = useState<{ role: 'user' | 'assistant'; text: string }[]>([]);
   const [answer, setAnswer] = useState<string | null>(null);
-  const [citations, setCitations] = useState<{ title?: string; url?: string }[]>([]);
+  const [sources, setSources] = useState<{ label: string; url: string }[]>([]);
   const [meta, setMeta] = useState('');
 
   const ask = async () => {
-    if (question.trim().length < 5) return;
+    const message = question.trim();
+    if (message.length < 3) return;
     setBusy(true);
-    setMeta('');
     try {
-      const response = await fetch(`${apiUrl}/api/guide`, {
+      if (!apiUrl) throw new Error('Guide server URL is not configured in this mobile build.');
+      const converted = learnerForAps(profile);
+      const safeSubjects = 'subjects' in converted ? converted.subjects : [];
+      const payload = {
+        message,
+        history: history.slice(-10),
+        consentToUseMarks: consent,
+        profile: {
+          grade: profile.grade,
+          interests: profile.interests,
+          subjects: consent ? safeSubjects : [],
+        },
+      };
+      const raw = await fetchJsonWithTimeout(fetch as unknown as Parameters<typeof fetchJsonWithTimeout>[0], `${apiUrl}/api/guide`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          message: question.trim(),
-          consentToUseMarks: consent,
-          ...(consent ? { subjects: profile.subjects.map(s => ({ name: s.name, mark: s.mark })) } : {}),
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data?.error?.message ?? data?.message ?? 'Guide service unavailable.');
-      const result = data.result ?? data.data ?? data;
-      setAnswer(String(result.answer ?? result.text ?? result.message ?? 'No answer returned.'));
-      setCitations(Array.isArray(result.citations) ? result.citations : Array.isArray(result.sources) ? result.sources : []);
-      setMeta(`${result.provider === 'fallback' || result.mode === 'fallback' ? 'Verified local fallback (not an AI model answer)' : 'AI-assisted answer'}${result.snapshotVersion ? ` · Snapshot ${result.snapshotVersion}` : ''}`);
+        body: JSON.stringify(payload),
+      }, 30000);
+      const mapped = mapServerGuideResponse(raw);
+      setAnswer(mapped.text);
+      setSources(mapped.sources);
+      setMeta(mapped.mode === 'ai-model' ? 'AI-assisted answer grounded in verified platform records' : 'Verified-data retrieval fallback (not a live AI model answer)');
+      setHistory((prev) => [...prev, { role: 'user' as const, text: message }, { role: 'assistant' as const, text: mapped.text }].slice(-12));
+      setQuestion('');
     } catch (error) {
-      setAnswer(`${error instanceof Error ? error.message : 'Guide unavailable'} You can still use the programme, TVET and career filters on this device.`);
-      setCitations([]);
-      setMeta('Fallback guidance — no live model response received');
+      setAnswer(`${error instanceof Error ? error.message : 'Guide unavailable'} You can still browse verified public lists and official links on this device.`);
+      setSources([{ label: 'CAO official portal', url: CAO_LINK }, { label: 'DHET official website', url: 'https://www.dhet.gov.za/' }]);
+      setMeta('Offline / error fallback — no live model response received');
     } finally {
       setBusy(false);
     }
@@ -376,51 +686,67 @@ function GuidePanel({ apiUrl, profile }: { apiUrl: string; profile: LearnerProfi
 
   return (
     <View style={styles.card}>
-      <Text style={styles.h2}>Bokamoso AI Guide</Text>
-      <Text style={styles.muted}>Grounded in verified platform records. It cannot guarantee admission or invent APS formulas. Your marks are excluded unless you switch consent on.</Text>
-      <Pressable style={styles.toggleRow} onPress={() => setConsent(v => !v)}><Text style={styles.body}>Share my marks with this guide request: {consent ? 'Yes' : 'No'}</Text></Pressable>
-      <TextInput style={[styles.input, { minHeight: 96, textAlignVertical: 'top' }]} multiline placeholder="Ask about APS rules, TVET routes or careers…" value={question} onChangeText={setQuestion} />
-      <Pressable style={[styles.primaryButton, busy && { opacity: 0.6 }]} disabled={busy} onPress={ask}><Text style={styles.primaryButtonText}>{busy ? 'Checking verified sources…' : 'Ask Guide'}</Text></Pressable>
+      <Text style={styles.h2}>Bokamoso Guide</Text>
+      <Text style={styles.muted}>Grounded in verified platform records. Never guarantees admission or invents APS formulas. Your marks are excluded unless consent is switched on.</Text>
+      <Pressable onPress={() => setConsent((value) => !value)} style={styles.toggleRow}>
+        <Text style={styles.body}>Share my marks with this Guide request: {consent ? 'Yes (consent on)' : 'No (default)'}</Text>
+      </Pressable>
+      <TextInput style={[styles.input, { minHeight: 96, textAlignVertical: 'top' }]} multiline placeholder="Ask about APS, TVET routes, careers or comparisons…" value={question} onChangeText={setQuestion} />
+      <Pressable style={[styles.primaryButton, busy && { opacity: 0.6 }]} disabled={busy} onPress={ask}>
+        <Text style={styles.primaryButtonText}>{busy ? 'Checking verified sources…' : 'Ask Guide'}</Text>
+      </Pressable>
       {meta ? <Text style={styles.statusLine}>{meta}</Text> : null}
       {answer ? <Text style={styles.body}>{answer}</Text> : null}
-      {citations.map((c, i) => <Text key={i} style={styles.link}>{c.title ?? 'Source'}{c.url ? ` — ${c.url}` : ''}</Text>)}
+      {sources.map((source) => (
+        <Pressable key={source.url} onPress={() => void openExternal(source.url)} style={styles.sourceLink}>
+          <Text style={styles.link}>{source.label} ↗</Text>
+        </Pressable>
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#f6f7fb' },
-  header: { backgroundColor: '#14213d', paddingHorizontal: 18, paddingVertical: 16 },
+  safe: { flex: 1, backgroundColor: '#f5f7fa' },
+  header: { paddingHorizontal: 18, paddingVertical: 16 },
   brand: { color: '#ffffff', fontSize: 21, fontWeight: '700' },
-  tagline: { color: '#d5def2', fontSize: 12, marginTop: 3 },
-  content: { padding: 14, paddingBottom: 28 },
-  card: { backgroundColor: '#ffffff', borderRadius: 14, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: '#e2e6ef' },
-  h2: { fontSize: 18, fontWeight: '700', color: '#14213d', marginBottom: 8 },
-  h3: { fontSize: 15, fontWeight: '700', color: '#14213d', marginBottom: 4 },
-  body: { fontSize: 14, lineHeight: 20, color: '#27324a', marginBottom: 6 },
-  muted: { fontSize: 12, lineHeight: 18, color: '#5b6478', marginBottom: 6 },
-  metric: { fontSize: 34, fontWeight: '800', color: '#0b6e4f' },
-  warning: { color: '#8a4b08', fontSize: 13, marginVertical: 6 },
-  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#cfd6e4', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 8, fontSize: 14 },
-  inlineInputs: { flexDirection: 'row', gap: 8 },
-  primaryButton: { backgroundColor: '#0b6e4f', borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginTop: 6, marginBottom: 4 },
+  tagline: { color: '#e3edf2', fontSize: 12, marginTop: 4 },
+  content: { padding: 14, paddingBottom: 32 },
+  card: { backgroundColor: '#ffffff', borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#e1e6ef' },
+  h2: { fontSize: 19, fontWeight: '700', color: '#14213d', marginBottom: 8 },
+  h3: { fontSize: 16, fontWeight: '700', color: '#14213d', marginBottom: 5 },
+  label: { fontSize: 13, fontWeight: '700', color: '#27324a', marginBottom: 6 },
+  body: { fontSize: 15, lineHeight: 22, color: '#27324a', marginBottom: 6 },
+  muted: { fontSize: 13, lineHeight: 19, color: '#4e586e', marginBottom: 6 },
+  metric: { fontSize: 34, fontWeight: '800', color: '#0b6e4f', marginVertical: 4 },
+  warning: { color: '#8a4b08', fontSize: 14, lineHeight: 20, marginVertical: 8 },
+  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#c6cfdd', borderRadius: 10, paddingHorizontal: 12, minHeight: 48, paddingVertical: 10, marginBottom: 8, fontSize: 15, color: '#14213d' },
+  inlineInputs: { flexDirection: 'row', gap: 10, alignItems: 'flex-end' },
+  inlineButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
+  primaryButton: { backgroundColor: '#0b6e4f', borderRadius: 10, minHeight: 48, paddingHorizontal: 14, paddingVertical: 12, alignItems: 'center', justifyContent: 'center', marginTop: 6, marginBottom: 4 },
   primaryButtonText: { color: '#fff', fontWeight: '700', fontSize: 14 },
-  secondaryButton: { borderColor: '#0b6e4f', borderWidth: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center', marginTop: 8 },
-  secondaryButtonText: { color: '#0b6e4f', fontWeight: '600', fontSize: 13 },
-  subjectRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#edf0f6', paddingVertical: 7, gap: 8 },
-  badge: { backgroundColor: '#eaf6f0', color: '#0b6e4f', fontWeight: '700', fontSize: 12, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden' },
-  resultBox: { backgroundColor: '#f4f8f6', borderRadius: 10, padding: 12, marginTop: 10 },
-  toggleRow: { paddingVertical: 8 },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 },
-  chip: { borderWidth: 1, borderColor: '#cfd6e4', borderRadius: 16, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: '#fff' },
+  secondaryButton: { backgroundColor: '#eaf6f0', borderRadius: 10, minHeight: 44, paddingHorizontal: 14, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
+  secondaryButtonText: { color: '#0b6e4f', fontWeight: '700', fontSize: 13 },
+  outlineButton: { borderColor: '#0b6e4f', borderWidth: 1, borderRadius: 10, minHeight: 44, paddingHorizontal: 12, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  smallButton: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
+  subjectRow: { borderBottomWidth: 1, borderBottomColor: '#edf0f6', paddingVertical: 8 },
+  badge: { backgroundColor: '#eaf6f0', color: '#0b6e4f', fontWeight: '700', fontSize: 13, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' },
+  resultBox: { backgroundColor: '#f3f8f6', borderRadius: 12, padding: 12, marginTop: 10 },
+  toggleRow: { paddingVertical: 10, minHeight: 44 },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 },
+  chip: { borderWidth: 1, borderColor: '#c6cfdd', borderRadius: 20, minHeight: 40, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#fff' },
   chipActive: { backgroundColor: '#14213d', borderColor: '#14213d' },
-  chipText: { fontSize: 11, color: '#27324a' },
-  chipTextActive: { fontSize: 11, color: '#fff' },
-  statusLine: { fontSize: 12, color: '#45506b', marginVertical: 8, fontStyle: 'italic' },
-  link: { color: '#0b5cad', fontSize: 12, marginTop: 4 },
+  chipText: { fontSize: 12, color: '#27324a' },
+  chipTextActive: { fontSize: 12, color: '#fff', fontWeight: '600' },
+  statusLine: { fontSize: 12, lineHeight: 18, color: '#45506b', marginVertical: 8, fontStyle: 'italic' },
+  link: { color: '#0b5cad', fontSize: 13, fontWeight: '600' },
+  sourceLink: { paddingVertical: 10, minHeight: 44 },
   tabBar: { flexDirection: 'row', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#dfe4ee' },
-  tabItem: { flex: 1, paddingVertical: 12, alignItems: 'center' },
+  tabItem: { flex: 1, minHeight: 52, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
   tabActive: { borderTopWidth: 3, borderTopColor: '#0b6e4f' },
   tabLabel: { fontSize: 11, color: '#5b6478', fontWeight: '600' },
   tabLabelActive: { color: '#0b6e4f' },
 });
+
+// Type-only imports used for public catalogue shapes in annotations.
+export type { ApiUniversity, SubjectRow };
