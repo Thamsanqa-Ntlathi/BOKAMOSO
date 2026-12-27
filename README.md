@@ -4,6 +4,29 @@
 
 The guiding principle is simple: show learners useful possibilities without presenting an estimate as an admission offer.
 
+## Current release status (28 December 2026 verification pass)
+
+**Verified catalogue and method counts (checked by `npm run validate:data`):**
+- **26 public universities** in the directory: **19 configured APS/AP/AS methods** and **7 deliberately unverified (`pending`) methods** — MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT. Pending universities show **Not verified** and never produce an APS total, score maximum, points deficit or eligibility outcome. The checklist target is therefore met honestly: every institution is either verified/configured or clearly marked as requiring confirmation; no unverified formula has been invented to force a 26/26 green label.
+- **519 university programme records** across the 26 universities. The 180 research leads belonging to pending institutions remain **review-only**, with published programme codes, source links and explicit source-year/conflict notes. Programme coverage is a verified sample, not a complete transcription of every South African qualification — see [the programme completeness report](docs/admissions/programme-catalogue-completeness.md).
+- **50 public TVET colleges** in the directory and **3,106 source-linked TVET listing rows** covering all 50 colleges (45 with current official-source listings; older/profile rows and 26 discovery leads carry explicit status badges and never imply open intake).
+- **46 source-linked career profiles** spanning professional, engineering, artisan, technical and vocational pathways, linked to matching university programme records and non-discovery TVET listings.
+
+**Completed product capabilities on this branch:**
+- **Strict Issue #8 safeguards:** 0% and 100% marks are valid; out-of-range, non-finite, unknown or duplicate subjects (even a blank duplicate row) fail closed. Wizard progression requires six distinct valid subjects including English and one-step sequential tabs. Course results use `qualify`, `close`, `review` and `miss` without calling partial or pending profiles eligible. Server `/api/v1/aps` additionally distinguishes `incomplete`, `pending-unverified` and `review-required` from `estimated`.
+- **National NSC pattern estimator:** evaluates NSC, Higher Certificate, Diploma and Bachelor's mark patterns using explicit seven-subject package selection and an explicit LOIT subject (never assumes English), flags the DBE one-subject SBA / 2% condonation rules as review rather than certified passes, labels Grade 11 marks provisional, and cites the 2025 DBE NSC Examination Report and DHET policy.
+- **Career Explorer & Planner:** interest/subject/search matching with clear explanations of why careers and courses are suggested, alternative/articulation routes, official sources, and shortlist integration from both Results cards and Career Explorer. Planner provides course comparison (up to four), shortlists, a published-deadline/calendar view (never infers that an open date means applications are open), and a private downloadable summary that omits marks by default.
+- **Guide with real AI server path + grounded fallback:** `server/` exposes `/api/guide` and read-only `/api/v1/*` endpoints. With `AI_API_KEY` configured on the server, an OpenAI-compatible model answers from retrieved verified context with strict anti-invention prompts and an anti-guarantee correction. Without a key or when the API is unreachable, the client returns clearly labelled, source-linked verified fallback answers. Marks are excluded from AI requests unless the learner switches consent on.
+- **PWA & mobile web accessibility:** service worker uses network-first navigation with last-known-good shell fallback, fonts keep system fallbacks, `prefers-reduced-motion` disables smooth scroll/entry motion, and touch targets/navigation pass real-browser checks at 375–1440px.
+- **Two separate Expo native apps:** Bokamoso Explorer (`com.bokamoso.explorer`, teal discovery experience) and Bokamoso Planner (`com.bokamoso.planner`, indigo application workspace) under `mobile/`, sharing tested logic in `mobile/shared` and consuming the server API. Both have distinct schemes, icons/adaptive icons, SecureStore private profiles, offline public-cache fallback, explicit Guide consent and native PDF export. Strict TypeScript checks and real Metro Android Hermes bundle exports were verified on Node 24; mobile core and API contract suites run in the existing CI workflow.
+
+**What still requires external credentials or unresolved official policy (not faked):**
+1. **Seven unverified APS methods and 180 review-only programme leads:** their official sources are missing, conflicting or undated. They must stay unscored until institutions publish clear, current rules. Formal university-by-university admission-office confirmation remains an institutional verification task, not something code can assert on its own.
+2. **Cross-device cloud accounts:** web profiles are stored locally in the browser (and mobile profiles in device SecureStore); they are not synced across devices. Adding secure multi-device accounts requires a managed identity provider and managed database with backups (documented in `docs/ARCHITECTURE.md`); ad-hoc password tables are intentionally avoided.
+3. **Store-ready signed Android/iOS binaries and live AI hosting:** Local verification compiles both apps' Android JS/Hermes bundles and type-checks the TypeScript shared across Android/iOS, but `.aab`/`.ipa` signing and App Store / Play submission require the owner's Apple Developer, Google Play and Expo/EAS credentials and physical-device review. Hosting `server/` with `AI_API_KEY` and setting `VITE_GUIDE_API_URL` / `EXPO_PUBLIC_API_URL` on production builds enables live AI in the browser and mobile apps.
+4. **Workflow file updates, formal issue/PR closure and merge/deploy:** The connected GitHub OAuth token lacks the `workflow` scope, so `.github/workflows/*` files are left unchanged. To ensure the existing `Bokamoso build check` workflow still exercises all new non-browser suites, `test:admissions` chains admissions, NSC/integrity, career/planner, Guide service, mobile API contract and mobile core tests — all scripts already invoked by the current workflow. Mobile strict typechecks, Metro Android Hermes exports and Chromium E2E were verified locally on Node 24 (`npm run typecheck:mobile`, Expo `expo export`, `npm run test:e2e`) and documented in `docs/RELEASE_AND_QA_MANUAL.md` for a maintainer to add to workflow YAML after reconnecting GitHub OAuth with `workflow` scope. GitHub merges, issue closures and production deployment remain maintainer actions.
+
+
 ## What is in the app
 
 ### University planning
@@ -46,7 +69,7 @@ The guiding principle is simple: show learners useful possibilities without pres
 - Direct links to DHET's NC(V) curriculum library, 2026 NC(V) Level 3 textbook catalogue, 2026 NATED / Report 191 textbook catalogue and occupational provider register. These are reference documents, not proof of a current college intake.
 - Separate explanations of NC(V), NATED / Report 191, and occupational or artisan routes.
 
-The DHET occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. The 376 college-page programme listings currently in the app are a seventeen-college tranche, not national coverage; 33 of the 50 public colleges still need equivalent official-page transcription. Ekurhuleni East's 24 route headings (12 NC(V) and 12 NATED) are included in the current app dataset, while the audit preserves the unresolved difference between its Courses page totals and About page programme-family totals. The page does not assign all 24 listings to campuses and does not establish that a 2027 intake is open. Source pages may omit levels, delivery campuses or intake dates. Orbit's 2026 sources add ten NC(V), eleven N4–N6 Report 191 and ten occupational qualification references. The official 2026 Info Sheet says traditional NATED N1–N6 programmes are being phased out and new enrolments will transition to occupational programmes. The 2025/2026 prospectus's Report 191 section separately labels Engineering N1–N3 as in the process of being phased out, while its detailed tables still list N4–N6 Electrical and Mechanical with entry conditions. These source statements do not establish whether new N4–N6 enrolments will be accepted; all eleven Orbit NATED rows carry a visible caution and learners are directed to confirm intake permission with Orbit. The college's 2026 info sheet also names Project Manager and Beauty and Nail Technology, but the inspected QCTO table does not provide the same level, credits and SAQA detail; they are not represented as fully verified catalogue rows. Sedibeng's seventeen college-published occupational routes are separate from the DHET 2026 provider snapshot. Its current programme pages do not provide a NATED route list; a linked DHET NATED teach-out circular is not evidence of a Sedibeng campus offering. Lephalale's DHET-listed website currently resolves to an unavailable/parked domain, so its college card links to the current DHET contact listing instead; no Lephalale programme routes are transcribed until a current official college programme page is accessible. Neither dataset is a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
+The DHET occupational programme list is a dated source snapshot, not a guarantee that a qualification is currently open at a particular campus. The 376 curated college-page programme listing rows above form a deeply audited seventeen-college tranche. Combined with the 2,730 additional source-tracked rows in `src/data/tvet-additional/`, the app now exposes **3,106 source-linked TVET listing rows across all 50 public TVET colleges** (45 with current official-source listings, plus older/profile listings and 26 unverified discovery leads that carry explicit non-current badges). Ekurhuleni East's 24 route headings (12 NC(V) and 12 NATED) are included in the current app dataset, while the audit preserves the unresolved difference between its Courses page totals and About page programme-family totals. The page does not assign all 24 listings to campuses and does not establish that a 2027 intake is open. Source pages may omit levels, delivery campuses or intake dates. Orbit's 2026 sources add ten NC(V), eleven N4–N6 Report 191 and ten occupational qualification references. The official 2026 Info Sheet says traditional NATED N1–N6 programmes are being phased out and new enrolments will transition to occupational programmes. The 2025/2026 prospectus's Report 191 section separately labels Engineering N1–N3 as in the process of being phased out, while its detailed tables still list N4–N6 Electrical and Mechanical with entry conditions. These source statements do not establish whether new N4–N6 enrolments will be accepted; all eleven Orbit NATED rows carry a visible caution and learners are directed to confirm intake permission with Orbit. The college's 2026 info sheet also names Project Manager and Beauty and Nail Technology, but the inspected QCTO table does not provide the same level, credits and SAQA detail; they are not represented as fully verified catalogue rows. Sedibeng's seventeen college-published occupational routes are separate from the DHET 2026 provider snapshot. Its current programme pages do not provide a NATED route list; a linked DHET NATED teach-out circular is not evidence of a Sedibeng campus offering. Lephalale's DHET-listed website currently resolves to an unavailable/parked domain, so its college card links to the current DHET contact listing instead; no Lephalale programme routes are transcribed until a current official college programme page is accessible. Neither dataset is a complete catalogue of all NC(V), NATED, short-course or apprenticeship offerings. Learners should check the current college prospectus and contact the campus before making decisions.
 
 ### Career exploration
 - Broad study fields and related career ideas.
@@ -74,32 +97,59 @@ The DHET occupational programme list is a dated source snapshot, not a guarantee
 
 ## Technology
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui and Radix UI components
-- GitHub Pages deployment through GitHub Actions
+- React 19, TypeScript, Vite, Tailwind CSS and shadcn/ui / Radix UI (web)
+- Node HTTP API server (`server/`) with esbuild-bundled shared APS engine and OpenAI-compatible chat provider
+- Expo SDK 58 / React Native workspaces for two native mobile apps (`mobile/explorer`, `mobile/planner`, `mobile/shared`)
+- GitHub Pages deployment through GitHub Actions after full CI and release gates
 
 ## Run locally
 
-Requirements: Node.js 20 or later and npm.
+Requirements: **Node.js 24** (or Node 22.13+ for Expo; Node 24 recommended everywhere) and npm.
+
+Web development server (http://localhost:3000):
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Validate registry consistency, exercise the admission calculations, lint the code and build the app:
+Run all automated data, lint, admissions, NSC, TVET, Guide, mobile API contract, mobile core and source-monitoring checks, then build:
 
 ```bash
-npm run validate:data
-npm run test:admissions
-npm run lint
+npm run test:all
 npm run build
 ```
 
-Preview the production build:
+Real-browser end-to-end acceptance (installs Chromium once via Playwright):
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Run the shared verified-data, APS and Guide API server (optional local AI or fallback mode):
+
+```bash
+npm ci
+npm run build:server-snapshot
+# Optional: set AI_API_KEY in environment for live model answers; without it the API uses retrieval fallback.
+PORT=8787 ALLOWED_ORIGINS=http://localhost:3000 npm run server
+# In a separate terminal, point the web client at it (restart npm run dev or rebuild):
+# VITE_GUIDE_API_URL=http://localhost:8787 npm run dev
+```
+
+Mobile apps (following the repository's lockfile-free mobile workspace convention on Node 24):
+
+```bash
+node scripts/generate-mobile-icons.mjs
+npm install --prefix mobile
+npm run typecheck:mobile
+# Expo Go / dev client (run in separate terminals):
+cd mobile/explorer && npx expo start
+# cd mobile/planner && npx expo start
+```
+
+Preview the production web build:
 
 ```bash
 npm run preview
@@ -107,13 +157,19 @@ npm run preview
 
 ## Project structure
 
-- `src/components/` — learner flow, results, guide, and page sections
-- `src/data/universities.ts` — public university directory and APS-method status
-- `src/data/courses.ts` — university programme and subject-requirement records
-- `src/data/tvet.ts` — public TVET college directory and occupational programme/provider data
-- `src/lib/aps.ts` — APS calculation logic
-- `src/lib/matching.ts` — course prerequisite and near-match logic
-- `src/lib/chat.ts` — in-app learner guide
+- `src/components/` — wizard, results, NSC estimator, career explorer, TVET explorer, planner workspace, Guide drawer and page sections
+- `src/data/universities.ts` — 26 public universities and APS-method verification status/notes
+- `src/data/courses.ts` — 519 university programme records and subject requirements
+- `src/data/tvet*.ts`, `src/data/tvet-additional/` — 50 public TVET colleges and 3,106 combined source-linked listings
+- `src/data/careers.ts` — 46 structured, source-linked career profiles
+- `src/lib/aps.ts` — institution-specific APS engines and strict profile validation
+- `src/lib/nsc.ts` — national NSC / Higher Certificate / Diploma / Bachelor pattern estimator
+- `src/lib/matching.ts` — course prerequisite, subject-slot and fail-closed review logic
+- `src/lib/careers.ts` — career matching, linked qualification lookup and recommendation explanations
+- `src/lib/chat.ts`, `src/lib/guideService.ts` — grounded local Guide and API-backed Guide client
+- `server/` — HTTP API, input consent/sanitisation, retrieval context, model adapter with safe fallback
+- `mobile/` — two separate Expo apps and shared core/UI
+- `scripts/` — data validators, regression suites, browser E2E, snapshot builders, audit reports and source monitor
 
 ## Source references
 
@@ -160,16 +216,16 @@ The Rhodes public admissions page still displays some older faculty wording; the
 
 ## Dependency security status
 
-The pull-request CI now runs `npm audit --audit-level=high` as a blocking check. High- and critical-severity advisories fail the pipeline instead of being reported as informational warnings. The most recent successful audit reported **zero vulnerabilities**. On 16 December 2026, CI first surfaced a moderate advisory affecting development dependency `semver@6.3.1`; the lockfile was updated to patched `semver@6.3.2`, and the follow-up clean install and audit reported zero vulnerabilities. See the [GitHub advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) for the affected and patched version ranges.
+The CI workflow runs `npm audit --audit-level=moderate` as a blocking check. Moderate-, high- and critical-severity advisories fail the pipeline instead of being reported as informational warnings. The current root lockfile audit reports **zero vulnerabilities** (mobile transitive `minimatch` dev-tooling findings are triaged separately in `docs/security/issue-9-dependency-audit.md`). On 16 December 2026, CI first surfaced a moderate advisory affecting development dependency `semver@6.3.1`; the lockfile was updated to patched `semver@6.3.2`, and the follow-up clean install and audit reported zero vulnerabilities. See the [GitHub advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) for the affected and patched version ranges.
 
 The workflow uses `actions/checkout@v5`, `actions/setup-node@v5` and Node.js 24. The old one-time dependency updater workflow has been removed; the regular CI workflow has read-only repository contents permission and does not push dependency changes.
 
 ## Verified release checks
 
-The pull-request CI runs clean dependency installation, a blocking high/critical npm audit, institutional data validation, ESLint, admission/matching regression tests, service-worker offline behavior tests, TypeScript checks and a production build.
+The pull-request CI runs clean dependency installation, the blocking moderate+ npm audit, institutional and expanded TVET data validation, ESLint, the chained `test:admissions` suites (admissions, NSC/integrity, career/planner, Guide service, mobile API contract and mobile core), service-worker offline tests, TypeScript checks and the production build.
 
 The service worker uses network-first navigation and stores the last successful application HTML for later offline launches. This is a last-known-good fallback after at least one successful online visit; it is not an offline-first first-install experience. Static resources are also cached for network-failure fallback.
 
-The built-in Guide is currently a local, rule-based helper using the profile and admission data in the app. It is not connected to a hosted large language model or a live admissions feed. This distinction is intentional until a secure server-side integration and learner-data privacy controls are designed.
+The Guide supports a server-side OpenAI-compatible model path (`server/` `/api/guide` with `AI_API_KEY`) grounded in retrieved verified records with anti-invention instructions, and falls back to clearly labelled, source-linked verified retrieval answers when no server URL/key is configured or the API is unreachable. Marks are excluded from model prompts unless the learner explicitly enables consent.
 
 The latest verified branch-head CI run is recorded in the pull request. Production deployment and PR merge remain separate release decisions.
