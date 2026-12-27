@@ -56,9 +56,23 @@ try {
   const multiResult = estimateNscPatterns(multiHl, { loitSubject: 'isizulu-hl', packageSubjects: multiHl.subjects.map((s) => s.subject) })
   assert.equal(multiResult.categories[0].status, 'pattern-met')
 
-  // Basic NSC one-below-30 SBA review state.
+  // Basic NSC one-subject SBA / 2% condonation review state (final Grade 12 exam only).
   const sbaProfile = makeProfile(standardRows.map(([s, m], i) => i === 6 ? [s, 29] : [s, m]))
   assert.equal(estimateNscPatterns(sbaProfile, { loitSubject: 'sepedi-hl', packageSubjects: seven }).categories[0].status, 'review-required')
+  const condonationEdge28 = makeProfile(standardRows.map(([s, m], i) => i === 6 ? [s, 28] : [s, m]))
+  assert.equal(estimateNscPatterns(condonationEdge28, { loitSubject: 'sepedi-hl', packageSubjects: seven }).categories[0].status, 'review-required')
+  for (const mark of [27.99, 20, 0]) {
+    const belowWindow = makeProfile(standardRows.map(([s, m], i) => i === 6 ? [s, mark] : [s, m]))
+    assert.equal(estimateNscPatterns(belowWindow, { loitSubject: 'sepedi-hl', packageSubjects: seven }).categories[0].status, 'review-required', `Mark ${mark}% with one failed subject needs SBA evidence review`)
+  }
+  const twoBelow30 = makeProfile(standardRows.map(([s, m], i) => i === 6 ? [s, 29] : i === 5 ? [s, 20] : [s, m]))
+  assert.equal(estimateNscPatterns(twoBelow30, { loitSubject: 'sepedi-hl', packageSubjects: seven }).categories[0].status, 'pattern-not-met', 'Two subjects below 30% fails basic NSC mark pattern')
+  const grade11At29 = estimateNscPatterns(makeProfile(standardRows.map(([s, m], i) => i === 6 ? [s, 29] : [s, m]), '11'), { loitSubject: 'sepedi-hl', packageSubjects: seven })
+  assert.equal(grade11At29.categories[0].status, 'review-required', 'Grade 11 single subject below 30% remains SBA/school review, not certified condonation')
+  assert.equal(grade11At29.provisional, true)
+  // Same language at HL and FAL cannot satisfy two distinct official language subjects.
+  const sameFamilyTwoLevels = makeProfile([['english-hl', 60], ['english-fal', 55], ['maths', 60], ['accounting', 50], ['geography', 50], ['life-sciences', 50], ['life-orientation', 70]])
+  assert.equal(estimateNscPatterns(sameFamilyTwoLevels, { loitSubject: 'english-hl', packageSubjects: sameFamilyTwoLevels.subjects.map((s) => s.subject) }).validation, 'review-required')
 
   // Issue #8 profile boundaries and malformed imports.
   for (const bad of [-1, 101, NaN, Infinity, -Infinity, '70', null]) {

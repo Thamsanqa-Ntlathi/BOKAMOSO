@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { build } from 'esbuild'
 
 const bundled = await build({ entryPoints: ['mobile/shared/src/core.ts'], bundle: true, platform: 'node', format: 'esm', write: false })
@@ -35,6 +36,26 @@ await assert.rejects(() => core.cachedPublicGet({ fetchImpl: offlineFetch, cache
 const slowFetch = (_url, init) => new Promise((_resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))))
 const timed = await core.cachedPublicGet({ fetchImpl: slowFetch, cache, key: 'k', url: 'https://api.example/test', validate: (v) => Array.isArray(v?.data), timeoutMs: 20 })
 assert.equal(timed.fromCache, true)
+
+
+assert.equal(typeof core.computeMobileAps, 'function')
+assert.equal(typeof core.buildNscProjection, 'function')
+assert.equal(typeof core.compareOffers, 'function')
+assert.equal(typeof core.mapServerApsResponse, 'function')
+assert.equal(core.SUBJECT_OPTIONS.length >= 48, true)
+for (const appDir of ['mobile/explorer', 'mobile/planner']) {
+  const appPkg = JSON.parse(fs.readFileSync(`${appDir}/package.json`, 'utf8'))
+  assert.ok(appPkg.dependencies['expo-print'] && appPkg.dependencies['expo-sharing'], `${appDir} must declare native print/share modules`)
+  assert.ok(appPkg.dependencies['expo-secure-store'], `${appDir} must declare SecureStore`)
+  const appCfg = JSON.parse(fs.readFileSync(`${appDir}/app.json`, 'utf8')).expo
+  assert.ok(fs.existsSync(`${appDir}/${appCfg.icon}`), `Icon file must exist for ${appDir}`)
+  assert.ok(fs.existsSync(`${appDir}/${appCfg.android.adaptiveIcon.foregroundImage}`), `Adaptive icon must exist for ${appDir}`)
+  for (const iconRel of [appCfg.icon, appCfg.android.adaptiveIcon.foregroundImage]) {
+    const img = fs.readFileSync(`${appDir}/${iconRel}`)
+    assert.ok(img.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])), `Valid PNG signature for ${appDir}/${iconRel}`)
+  }
+  assert.equal(appCfg.ios.infoPlist.ITSAppUsesNonExemptEncryption, false)
+}
 
 const explorerConfig = JSON.parse(fs.readFileSync('mobile/explorer/app.json', 'utf8')).expo
 const plannerConfig = JSON.parse(fs.readFileSync('mobile/planner/app.json', 'utf8')).expo

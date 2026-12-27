@@ -8,7 +8,7 @@ const json = (res, status, payload, extraHeaders = {}) => {
 
 export function createGuideServer({ snapshot, apiKey, fetchImpl, baseUrl, model, allowedOrigins, admissions } = {}) {
   if (!snapshot) throw new Error('A verified snapshot is required')
-  const origins = allowedOrigins || (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((value) => value.trim())
+  const origins = allowedOrigins || (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000').split(',').map((value) => value.trim())
   const rateBuckets = new Map()
 
   return http.createServer(async (req, res) => {
@@ -36,7 +36,13 @@ export function createGuideServer({ snapshot, apiKey, fetchImpl, baseUrl, model,
       let total = 0
       if (url.pathname === '/api/v1/universities') rows = snapshot.universities.filter((row) => `${row.name} ${row.short} ${row.province}`.toLowerCase().includes(query))
       else if (url.pathname === '/api/v1/programmes') rows = snapshot.courses.filter((row) => (!url.searchParams.get('uni') || row.uni === url.searchParams.get('uni')) && `${row.name} ${row.faculty} ${row.programmeCode || ''}`.toLowerCase().includes(query))
-      else if (url.pathname === '/api/v1/tvet') rows = snapshot.tvetOfferings.filter((row) => `${row.programme} ${row.college} ${row.system} ${row.levelLabel}`.toLowerCase().includes(query) && (!url.searchParams.get('province') || snapshot.tvetColleges.find((c) => c.name === row.college)?.province === url.searchParams.get('province')))
+      else if (url.pathname === '/api/v1/tvet') rows = snapshot.tvetOfferings.filter((row) => {
+        const listingStatus = row.listingStatus || 'officially-listed'
+        const statusFilter = url.searchParams.get('status') || 'non-discovery'
+        if (statusFilter === 'non-discovery' && listingStatus === 'discovery-lead') return false
+        if (statusFilter !== 'non-discovery' && statusFilter !== 'all' && listingStatus !== statusFilter) return false
+        return `${row.programme} ${row.college} ${row.system} ${row.levelLabel}`.toLowerCase().includes(query) && (!url.searchParams.get('province') || snapshot.tvetColleges.find((c) => c.name === row.college)?.province === url.searchParams.get('province'))
+      })
       else if (url.pathname === '/api/v1/careers') rows = snapshot.careers.filter((row) => `${row.title} ${row.category} ${row.summary}`.toLowerCase().includes(query))
       else { json(res, 404, { error: 'Unknown API endpoint' }, common); return }
       total = rows.length
@@ -47,8 +53,10 @@ export function createGuideServer({ snapshot, apiKey, fetchImpl, baseUrl, model,
     if (req.method === 'POST' && (url.pathname === '/api/guide' || url.pathname === '/api/v1/aps')) {
       const ip = req.socket.remoteAddress || 'unknown'
       const now = Date.now()
+      // Periodically drop stale per-IP buckets so long-running servers cannot grow unbounded memory maps.
+      if (rateBuckets.size > 5000) for (const [key, times] of rateBuckets) { if (!times.some((time) => now - time < 60_000)) rateBuckets.delete(key) }
       const bucket = (rateBuckets.get(ip) || []).filter((time) => now - time < 60_000)
-      if (bucket.length >= 30) { json(res, 429, { error: 'Too many Guide requests. Please wait a minute and try again.' }, { ...common, 'Cache-Control': 'no-store' }); return }
+      if (bucket.length >= 30) { json(res, 429, { error: 'Too many requests. Please wait a minute and try again.' }, { ...common, 'Cache-Control': 'no-store' }); return }
       bucket.push(now); rateBuckets.set(ip, bucket)
       let size = 0
       const chunks = []

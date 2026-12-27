@@ -89,6 +89,8 @@ try {
   assert.equal(invalid.status, 'invalid'); assert.equal(invalid.result, undefined)
   const estimated = await (await fetch(`${apsUrl}/api/v1/aps`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uniId: 'up', profile: { subjects: [{ subject: 'maths', mark: 70 }, { subject: 'english-hl', mark: 60 }, { subject: 'history', mark: 60 }, { subject: 'geography', mark: 60 }, { subject: 'life-sciences', mark: 60 }, { subject: 'accounting', mark: 60 }] } }) })).json()
   assert.equal(estimated.status, 'estimated'); assert.ok(estimated.result.total > 0)
+  const incomplete = await (await fetch(`${apsUrl}/api/v1/aps`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uniId: 'up', profile: { subjects: [{ subject: 'maths', mark: 70 }, { subject: 'english-hl', mark: 60 }] } }) })).json()
+  assert.equal(incomplete.status, 'incomplete', 'Two-subject profile returns incomplete on the server APS endpoint, never estimated')
 } finally { await close(apsServer) }
 
 const rateServer = createGuideServer({ snapshot })
