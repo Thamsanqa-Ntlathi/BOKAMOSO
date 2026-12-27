@@ -164,10 +164,10 @@ function plannerIcon(transparentBg = false) {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputs = [
-  ['explorer/icon.png', explorerIcon(false)],
-  ['explorer/adaptive-icon.png', explorerIcon(true)],
-  ['planner/icon.png', plannerIcon(false)],
-  ['planner/adaptive-icon.png', plannerIcon(true)],
+  ['explorer/assets/icon.png', explorerIcon(false)],
+  ['explorer/assets/adaptive-icon.png', explorerIcon(true)],
+  ['planner/assets/icon.png', plannerIcon(false)],
+  ['planner/assets/adaptive-icon.png', plannerIcon(true)],
 ]
 for (const [rel, bytes] of outputs) {
   const target = path.join(root, 'mobile', rel)
