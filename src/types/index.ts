@@ -180,6 +180,25 @@ export interface ChatMessage {
   role: 'user' | 'assistant'
   text: string
   chips?: string[]
+  sources?: { label: string; url: string }[]
+  modeLabel?: string
+}
+
+export interface CareerProfile {
+  id: string
+  title: string
+  category: string
+  summary: string
+  tasks: string[]
+  interests: string[]
+  subjects: string[]
+  qualificationPathways: string[]
+  courseKeywords: string[]
+  tvetProgrammeNames: string[]
+  tvetKeywords: string[]
+  alternativeRoutes: string
+  sources: { label: string; url: string }[]
+  disclaimer: string
 }
 
 export interface TvetCollege { name: string; province: string; aliases?: string[]; website?: string; websiteLabel?: string }
@@ -223,4 +242,13 @@ export interface TvetCollegeOffering {
   /** Concise admission wording transcribed from the source, not an eligibility decision. */
   entryRequirements?: string
   sourceCheckedAt: string
+  /** Whether the title was found on a current official page, an older official edition, or only as an unverified discovery lead. */
+  listingStatus?: 'officially-listed' | 'historical-listing' | 'discovery-lead'
+  /** Application/intake state explicitly supported by the source; never inferred from a website listing. */
+  intakeStatus?: 'not-confirmed' | 'closed' | 'open'
+  /** Custom label for the primary source link, e.g. to disclose a maintenance page or archive index. */
+  sourceLabel?: string
+  /** Non-official historical listing link used only when listingStatus is discovery-lead. */
+  discoverySourceUrl?: string
+  discoverySourceLabel?: string
 }
