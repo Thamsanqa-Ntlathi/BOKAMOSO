@@ -1,17 +1,29 @@
 {
-  "name": "my-app",
+  "name": "bokamoso",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "validate:data": "node scripts/validate-data.mjs",
+    "validate:data": "node scripts/validate-data.mjs && node scripts/validate-expanded-tvet.mjs",
     "test:admissions": "node scripts/test-admissions.mjs",
     "test:service-worker": "node scripts/test-service-worker.mjs",
-    "test:tvet-directory": "node scripts/test-tvet-directory.mjs"
+    "test:tvet-directory": "node scripts/test-tvet-directory.mjs",
+    "build:server-snapshot": "node scripts/build-server-snapshot.mjs",
+    "build:source-registry": "node scripts/build-source-registry.mjs",
+    "server": "npm run build:server-snapshot && node server/index.mjs",
+    "test:guide": "npm run build:server-snapshot && node scripts/test-guide-service.mjs",
+    "test:nsc": "node scripts/test-nsc-and-integrity.mjs",
+    "test:platform": "node scripts/test-careers-planner.mjs",
+    "test:mobile-core": "node scripts/test-mobile-core.mjs",
+    "test:maintenance": "npm run build:source-registry && node scripts/test-maintenance-and-quality.mjs",
+    "typecheck:mobile": "npm --prefix mobile run typecheck",
+    "test:all": "npm run validate:data && npm run lint && npm run test:admissions && npm run test:service-worker && npm run test:tvet-directory && npm run test:nsc && npm run test:platform && npm run test:guide && npm run test:mobile-core && npm run test:maintenance",
+    "report:audit": "node scripts/report-audit.mjs",
+    "report:catalogue": "node scripts/report-programme-completeness.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

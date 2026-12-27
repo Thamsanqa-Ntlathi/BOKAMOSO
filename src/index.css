@@ -150,3 +150,11 @@
     scroll-behavior: auto;
   }
 }
+
+@media print {
+  nav, form, button { display: none !important; }
+  body, section, article, div { background: white !important; color: #111 !important; box-shadow: none !important; }
+  section { break-inside: avoid-page; padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  a { color: #111 !important; text-decoration: none !important; }
+  a[href]::after { content: ' (' attr(href) ')'; font-size: 9pt; }
+}
