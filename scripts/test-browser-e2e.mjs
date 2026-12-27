@@ -1,0 +1,275 @@
+import assert from 'node:assert/strict'
+import http from 'node:http'
+import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { createServer as createViteServer } from 'vite'
+import { createGuideServer } from '../server/app.mjs'
+
+import { createRequire } from 'node:module'
+import { execSync } from 'node:child_process'
+
+const require = createRequire(import.meta.url)
+let playwrightMod
+try {
+  playwrightMod = await import('playwright')
+} catch {
+  const globalRoot = execSync('npm root -g').toString().trim()
+  playwrightMod = await import(pathToFileURL(path.join(globalRoot, 'playwright', 'index.mjs')).href)
+}
+const { chromium } = playwrightMod.default ?? playwrightMod
+
+const root = process.cwd()
+const distDir = path.join(root, 'dist')
+assert.ok(fs.existsSync(path.join(distDir, 'index.html')), 'dist/index.html is missing — run npm run build before browser E2E')
+
+const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'server/data/verified-snapshot.json'), 'utf8'))
+const admissions = await import(path.join(root, 'server/dist/admissions.mjs'))
+
+const mime = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
+}
+const startStaticServer = () => new Promise((resolve) => {
+  const server = http.createServer((req, res) => {
+    const pathname = decodeURIComponent((req.url || '/').split('?')[0])
+    let file = path.join(distDir, pathname === '/' ? 'index.html' : pathname)
+    if (!file.startsWith(distDir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(distDir, 'index.html')
+    res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' })
+    fs.createReadStream(file).pipe(res)
+  })
+  server.listen(0, '127.0.0.1', () => resolve({ server, url: `http://127.0.0.1:${server.address().port}` }))
+})
+
+const staticWeb = await startStaticServer()
+const allowed = []
+const modelPrompts = []
+const aiApi = createGuideServer({
+  snapshot, admissions, apiKey: 'E2E_SECRET_KEY',
+  allowedOrigins: allowed,
+  fetchImpl: async (_url, init) => {
+    const body = JSON.parse(init.body)
+    modelPrompts.push(body.messages.map((m) => m.content).join('\n'))
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Grounded E2E model answer: compare the published subject minimums and confirm them on the official programme source.' } }] }) }
+  },
+})
+await new Promise((resolve) => aiApi.listen(0, '127.0.0.1', resolve))
+const aiApiUrl = `http://127.0.0.1:${aiApi.address().port}`
+
+process.env.VITE_GUIDE_API_URL = aiApiUrl
+const vite = await createViteServer({
+  configFile: path.join(root, 'vite.config.ts'),
+  root,
+  logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false },
+})
+await vite.listen()
+const devUrl = `http://127.0.0.1:${vite.httpServer.address().port}`
+allowed.push(devUrl, staticWeb.url)
+
+const defaultExecutable = chromium.executablePath()
+const fallbackExecutables = [defaultExecutable, process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || '', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].filter(Boolean)
+const executablePath = fallbackExecutables.find((candidate) => fs.existsSync(candidate))
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'], ...(executablePath && executablePath !== defaultExecutable ? { executablePath } : {}) })
+const failures = []
+const attachErrorTracking = (page, label, bucket = []) => {
+  page.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '/* fonts served by fallback stacks in offline test */' })).catch(() => {})
+  page.route('https://fonts.gstatic.com/**', (route) => route.fulfill({ status: 200, contentType: 'font/woff2', body: Buffer.alloc(0) })).catch(() => {})
+  page.on('pageerror', (error) => bucket.push(`${label} pageerror: ${error.message}`))
+  page.on('console', (msg) => { if (msg.type() === 'error') bucket.push(`${label} console.error: ${msg.text()}`) })
+  page.on('response', (response) => {
+    const url = response.url()
+    if (response.status() >= 400 && (url.startsWith(staticWeb.url) || url.startsWith(devUrl) || url.startsWith(aiApiUrl))) {
+      bucket.push(`${label} HTTP ${response.status()} for ${url}`)
+    }
+  })
+  return bucket
+}
+const shotDir = '/tmp/bokamoso-e2e-screenshots'
+fs.mkdirSync(shotDir, { recursive: true })
+
+try {
+  // ── 1. Live-Guide browser session: wizard gates, storage safety, live AI + consent ──
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
+  const page = await ctx.newPage()
+  const consoleErrors = attachErrorTracking(page, 'live-dev', failures)
+  await page.goto(devUrl, { waitUntil: 'networkidle' })
+
+  for (const label of ['Careers', 'TVET', 'NSC', 'Planner']) {
+    const navBtn = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: label, exact: true })
+    assert.ok(await navBtn.isVisible(), `Nav button ${label} visible`)
+    const box = await navBtn.boundingBox()
+    assert.ok(box.height >= 44, `Nav button ${label} has >=44px touch height`)
+  }
+
+  await page.getByRole('button', { name: 'Continue →' }).click()
+  const institutionsTab = page.getByRole('tab', { name: 'Institutions' })
+  assert.equal(await institutionsTab.isDisabled(), true, 'Cannot jump straight to Institutions from marks step')
+
+  // Two marks including English must NOT pass the wizard gate (Issue #8 regression).
+  await page.getByLabel('English Home Language mark in percent').fill('80')
+  await page.getByLabel('Mathematics mark in percent').fill('70')
+  assert.equal(await page.getByRole('button', { name: 'Continue →' }).isDisabled(), true, 'Two-mark profile cannot continue')
+  assert.equal(await institutionsTab.isDisabled(), true)
+
+  // Invalid marks (-1, 101) are rejected; 0 and 100 are accepted.
+  await page.getByLabel('Mathematics mark in percent').fill('101')
+  await page.getByText(/must be entered as a percentage from 0 to 100/).first().waitFor()
+  await page.getByLabel('Mathematics mark in percent').fill('-1')
+  await page.getByText(/must be entered as a percentage from 0 to 100/).first().waitFor()
+  await page.getByLabel('Mathematics mark in percent').fill('0')
+  await page.getByText(/Enter at least 6 different subjects including English/).waitFor()
+  await page.getByLabel('Life Orientation mark in percent').fill('100')
+
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: '+ Add a subject' }).click()
+  const markInputs = page.locator('input[aria-label$="mark in percent"]')
+  assert.equal(await markInputs.count(), 6)
+  for (let i = 0; i < 6; i++) await markInputs.nth(i).fill('75')
+  assert.equal(await page.getByRole('button', { name: 'Continue →' }).isEnabled(), true)
+
+  // Backwards navigation allowed; forward tab navigation works one step at a time.
+  await institutionsTab.click()
+  await page.getByRole('heading', { name: 'Institutions', exact: true }).waitFor()
+  await page.getByRole('button').filter({ has: page.getByText('University of Fort Hare', { exact: true }) }).click() // add a pending-method university
+  await page.getByRole('button', { name: '← Back' }).click()
+  await page.getByRole('button', { name: 'Continue →' }).click()
+  await page.getByRole('button', { name: 'See my results →' }).click()
+  await page.locator('#results').waitFor({ state: 'visible' })
+  await page.getByText('Not verified').first().waitFor()
+  await page.screenshot({ path: `${shotDir}/desktop-results.png` })
+
+  // Save a programme from Results -> shortlist updates Planner.
+  await page.locator('#results button[aria-expanded]').first().click()
+  const saveBtn = page.getByRole('button', { name: '+ Save programme to my plan' }).first()
+  await saveBtn.click()
+  await page.getByRole('button', { name: /Saved to my plan/ }).first().waitFor()
+
+  // Reload persistence: entered marks survive a reload.
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Continue →' }).click()
+  assert.equal(await page.getByLabel('Mathematics mark in percent').inputValue(), '75')
+
+  // Malformed/corrupt localStorage never crashes the app or trusts invalid marks.
+  await page.evaluate(() => localStorage.setItem('bokamoso-profile-v1', JSON.stringify({ subjects: [{ subject: 'maths', mark: 120 }, { subject: 'maths', mark: 50 }, { subject: 'fake-subject', mark: 90 }], interests: ['Bad interest'] })))
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Continue →' }).click()
+  assert.equal(await page.getByLabel('Mathematics mark in percent').inputValue(), '50', 'Corrupt 120 dropped; first valid 50 salvaged; duplicates ignored')
+  assert.equal(await page.getByText(/must be entered as a percentage/).count(), 0)
+
+  // Storage unavailable / quota exceeded: page remains functional and error-free.
+  const quotaCtx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' })
+  const quotaPage = await quotaCtx.newPage()
+  const quotaErrors = attachErrorTracking(quotaPage, 'quota', failures)
+  await quotaCtx.addInitScript(() => {
+    Storage.prototype.getItem = function () { throw new DOMException('Blocked storage', 'SecurityError') }
+    Storage.prototype.setItem = function () { throw new DOMException('Quota full', 'QuotaExceededError') }
+  })
+  await quotaPage.goto(devUrl, { waitUntil: 'networkidle' })
+  await quotaPage.getByRole('button', { name: 'Continue →' }).click()
+  await quotaPage.getByLabel('English Home Language mark in percent').fill('85')
+  assert.equal(await quotaPage.getByLabel('English Home Language mark in percent').inputValue(), '85')
+  assert.deepEqual(quotaErrors, [], `Storage failure must not produce uncaught errors: ${quotaErrors.join('; ')}`)
+  await quotaCtx.close()
+
+  // Live Guide: default consent OFF must exclude marks from model context; toggle ON sends marks.
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Guide', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Bokamoso guide chat' })
+  await dialog.waitFor()
+  const consentBox = dialog.getByRole('checkbox')
+  assert.equal(await consentBox.isChecked(), false, 'Guide marks consent is off by default')
+  await dialog.getByLabel('Message the guide').fill('How does APS work at UP?')
+  await dialog.getByRole('button', { name: 'Send message' }).click()
+  await page.getByText(/Grounded E2E model answer/).waitFor({ timeout: 15000 })
+  assert.ok(modelPrompts.length >= 1, 'Browser reached the live Guide API server')
+  assert.ok(!modelPrompts[0].includes('75%') && !modelPrompts[0].includes('"mark":75'), 'Marks omitted from AI context without consent')
+
+  await consentBox.check()
+  await dialog.getByLabel('Message the guide').fill('Explain my marks for UP')
+  await dialog.getByRole('button', { name: 'Send message' }).click()
+  await page.getByText(/Grounded E2E model answer/).nth(1).waitFor({ timeout: 15000 })
+  assert.ok(modelPrompts.at(-1).includes('50'), 'Current profile marks included in AI context after explicit consent')
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'hidden', timeout: 5000 })
+
+  // Reset to a clean, complete 7-subject learner profile for NSC and downstream checks.
+  await page.evaluate(() => localStorage.setItem('bokamoso-profile-v1', JSON.stringify({
+    name: 'Thabo', grade: '12', province: 'Gauteng', schoolQuintile: 'unknown', interests: [],
+    subjects: [
+      { subject: 'english-hl', mark: 75 }, { subject: 'sepedi-hl', mark: 72 }, { subject: 'maths', mark: 80 },
+      { subject: 'physical-sciences', mark: 70 }, { subject: 'accounting', mark: 68 }, { subject: 'geography', mark: 66 },
+      { subject: 'life-orientation', mark: 85 },
+    ],
+  })))
+  await page.reload({ waitUntil: 'networkidle' })
+
+  // Career Explorer search, pathway expansion, source links and clear filter.
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Careers', exact: true }).click()
+  await page.getByLabel('Search careers').fill('electrician')
+  const careerCard = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Electrician (Electrical Trade Artisan)' }) })
+  await careerCard.waitFor()
+  await careerCard.getByRole('button', { name: 'Explore pathway' }).click()
+  await careerCard.getByText('Alternative / articulation routes').waitFor()
+  assert.ok(await careerCard.locator('a[href^="https://"]').count() >= 3, 'Career card links to official sources')
+  await page.screenshot({ path: `${shotDir}/careers-electrician.png` })
+  await page.getByRole('button', { name: 'Clear career filters' }).click()
+
+  // NSC estimator requires explicit LOIT and respects 7-subject package cap.
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'NSC', exact: true }).click()
+  await page.locator('#nsc-planner').getByText(/does not assume English/).first().waitFor()
+  await page.locator('#nsc-loit').selectOption('english-hl')
+  await page.locator('#nsc-planner').getByRole('heading', { name: 'Bachelor’s Degree' }).waitFor()
+
+  // TVET search and province filter return official source links.
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'TVET', exact: true }).click()
+  await page.getByLabel('Filter TVET by province').selectOption('KwaZulu-Natal')
+  await page.getByLabel('Search TVET programmes by name or field').fill('electrical')
+  await page.getByLabel('Search TVET programmes by name or field').press('Tab')
+  await page.locator('#tvet').getByText(/matching listings across/).waitFor()
+  assert.ok(await page.locator('#tvet a[href^="https://"]').count() > 0, 'TVET section renders official HTTPS links')
+
+  assert.deepEqual(consoleErrors, [], `Unexpected console/page/network errors in live session:\n${consoleErrors.join('\n')}`)
+  await ctx.close()
+
+  // ── 2. Static production build fallback + responsive breakpoints ──
+  for (const width of [375, 768, 1024, 1440]) {
+    const rctx = await browser.newContext({ viewport: { width, height: width === 375 ? 812 : 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' })
+    const rpage = await rctx.newPage()
+    const errs = attachErrorTracking(rpage, `static-${width}`, failures)
+    await rpage.goto(staticWeb.url, { waitUntil: 'networkidle' })
+    const overflow = await rpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    assert.ok(overflow <= 1, `No horizontal overflow at ${width}px (overflow=${overflow}px)`)
+    for (const label of ['Careers', 'TVET', 'NSC', 'Planner']) {
+      const btn = rpage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: label, exact: true })
+      assert.ok(await btn.isVisible(), `${label} nav reachable on ${width}px screen`)
+      const box = await btn.boundingBox()
+      assert.ok(box.height >= 44, `Nav touch target >=44px on ${width}px screen`)
+    }
+    if (width === 375) {
+      await rpage.screenshot({ path: `${shotDir}/mobile-375-home.png`, fullPage: false })
+      await rpage.locator('#nsc-loit').evaluate((el) => { el.scrollIntoView({ block: 'start', behavior: 'instant' }) })
+      await rpage.screenshot({ path: `${shotDir}/mobile-375-nsc.png` })
+      await rpage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Careers', exact: true }).click()
+      await rpage.getByLabel('Search careers').fill('electrician')
+      await rpage.waitForTimeout(100)
+      await rpage.locator('#careers h2').evaluate((el) => { el.scrollIntoView({ block: 'start', behavior: 'instant' }) })
+      await rpage.screenshot({ path: `${shotDir}/mobile-375-careers.png` })
+      assert.equal(await rpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth <= 1), true)
+      // Static build without VITE_GUIDE_API_URL falls back honestly with sources.
+      await rpage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Guide', exact: true }).click()
+      await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByLabel('Message the guide').fill('What is happening with my UFH APS?')
+      await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByRole('button', { name: 'Send message' }).click()
+      await rpage.getByText('Verified-data fallback').first().waitFor({ timeout: 15000 })
+      await rpage.getByText(/unverified|not configured/i).first().waitFor()
+    }
+    assert.deepEqual(errs, [], `Static ${width}px errors: ${errs.join('; ')}`)
+    await rctx.close()
+  }
+
+  console.log('Browser E2E checks passed: sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, pending university Not verified card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
+} finally {
+  await browser.close()
+  await vite.close()
+  await new Promise((resolve) => aiApi.close(resolve))
+  await new Promise((resolve) => staticWeb.server.close(resolve))
+}

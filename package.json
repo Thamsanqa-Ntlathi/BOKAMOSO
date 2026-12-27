@@ -1,13 +1,31 @@
 {
-  "name": "my-app",
+  "name": "bokamoso",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate:data": "node scripts/validate-data.mjs && node scripts/validate-expanded-tvet.mjs",
+    "test:admissions": "node scripts/test-admissions.mjs && npm run test:nsc && npm run test:platform && npm run test:guide && npm run test:mobile-api && npm run test:mobile-core",
+    "test:service-worker": "node scripts/test-service-worker.mjs",
+    "test:tvet-directory": "node scripts/test-tvet-directory.mjs",
+    "build:server-snapshot": "node scripts/build-server-snapshot.mjs",
+    "build:source-registry": "node scripts/build-source-registry.mjs",
+    "server": "npm run build:server-snapshot && node server/index.mjs",
+    "test:guide": "npm run build:server-snapshot && node scripts/test-guide-service.mjs",
+    "test:nsc": "node scripts/test-nsc-and-integrity.mjs",
+    "test:platform": "node scripts/test-careers-planner.mjs",
+    "test:mobile-core": "node scripts/generate-mobile-icons.mjs && node scripts/test-mobile-core.mjs",
+    "test:maintenance": "npm run build:source-registry && node scripts/test-maintenance-and-quality.mjs",
+    "typecheck:mobile": "node scripts/generate-mobile-icons.mjs && npm --prefix mobile run typecheck",
+    "test:all": "npm run validate:data && npm run lint && npm run test:admissions && npm run test:service-worker && npm run test:tvet-directory && npm run test:maintenance",
+    "report:audit": "node scripts/report-audit.mjs",
+    "report:catalogue": "node scripts/report-programme-completeness.mjs",
+    "test:mobile-api": "npm run build:server-snapshot && node scripts/test-mobile-api-contract.mjs",
+    "test:e2e": "npm install --no-save --no-package-lock playwright && playwright install chromium && npm run build && node scripts/test-browser-e2e.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -48,9 +66,9 @@
     "react": "^19.2.0",
     "react-day-picker": "^9.13.0",
     "react-dom": "^19.2.0",
-    "react-router": "^7.6.1",
     "react-hook-form": "^7.70.0",
     "react-resizable-panels": "^4.2.2",
+    "react-router": "^7.6.1",
     "recharts": "^2.15.4",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.4.0",
@@ -74,7 +92,7 @@
     "tailwindcss-animate": "^1.0.7",
     "tw-animate-css": "^1.4.0",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.46.4",
+    "typescript-eslint": "^8.75.0",
     "vite": "^7.2.4"
   }
 }

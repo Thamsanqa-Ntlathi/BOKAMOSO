@@ -1,5 +1,6 @@
-/* Bokamoso service worker — network-first, no HTML precache */
-const CACHE = 'bokamoso-static-v1'
+/* Bokamoso service worker — network-first with a last-known-good HTML fallback. */
+const CACHE = 'bokamoso-static-v2'
+const INDEX_URL = new URL('index.html', self.registration.scope).toString()
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
@@ -12,23 +13,40 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
   )
 })
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET') return
+
   if (request.mode === 'navigate') {
-    // Never serve cached HTML for navigations — always the network version
-    event.respondWith(fetch(request).catch(() => caches.match('./index.html')))
+    // Never prefer stale HTML: use the network first and save the last good
+    // app shell so a later offline launch can still load the installed app.
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone()
+            event.waitUntil(caches.open(CACHE).then((cache) => cache.put(INDEX_URL, copy)))
+          }
+          return response
+        })
+        .catch(() => caches.match(INDEX_URL)),
+    )
     return
   }
+
   event.respondWith(
     fetch(request)
       .then((response) => {
-        const copy = response.clone()
-        caches.open(CACHE).then((cache) => cache.put(request, copy))
+        if (response.ok) {
+          const copy = response.clone()
+          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)))
+        }
         return response
       })
       .catch(() => caches.match(request)),

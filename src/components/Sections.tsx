@@ -1,7 +1,3 @@
-import { useMemo, useState } from 'react'
-import { TVET_COLLEGES } from '@/data/tvet'
-import { COURSE_EXPLORER } from '@/data/courseExplorer'
-
 const HOW_STEPS = [
   {
     n: '01',
@@ -46,127 +42,6 @@ export function HowItWorks() {
 }
 
 
-export function TvetSection() {
-  const [query, setQuery] = useState('')
-  const [province, setProvince] = useState('All provinces')
-  const [courseSearch, setCourseSearch] = useState('')
-  const colleges = useMemo(() => TVET_COLLEGES.filter((college) => {
-    const matchesText = college.name.toLowerCase().includes(query.toLowerCase())
-    const matchesProvince = province === 'All provinces' || college.province === province
-    return matchesText && matchesProvince
-  }), [query, province])
-  const provinces = [...new Set(TVET_COLLEGES.map((college) => college.province))].sort()
-
-  return (
-    <section className="section-tint-contact border-y">
-      <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
-        <span className="rounded-full px-3 py-1 text-xs font-bold tracking-wide text-white" style={{ background: 'var(--ok-teal-deep)' }}>
-          50 PUBLIC COLLEGES
-        </span>
-        <h2 className="font-display mt-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
-          Explore TVET college routes
-        </h2>
-        <p className="mt-4 max-w-3xl" style={{ color: 'var(--ok-ink-soft)' }}>
-          TVET colleges offer practical and career-focused study routes. Explore the public college directory,
-          then check the college prospectus for the exact campus, programme, entry requirements and application dates.
-          A TVET programme does not use the same university APS formula.
-        </p>
-
-        <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_240px]">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by college name…"
-            aria-label="Search TVET colleges"
-            className="rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
-          />
-          <select
-            value={province}
-            onChange={(e) => setProvince(e.target.value)}
-            aria-label="Filter TVET colleges by province"
-            className="rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
-          >
-            <option>All provinces</option>
-            {provinces.map((p) => <option key={p}>{p}</option>)}
-          </select>
-        </div>
-
-        <p className="mt-4 text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
-          Showing {colleges.length} of {TVET_COLLEGES.length} public TVET colleges
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {colleges.map((college) => (
-            <article key={college.name} className="rounded-2xl bg-white/80 p-4 shadow-sm">
-              <h3 className="font-display text-lg font-semibold">{college.name}</h3>
-              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{college.province}</p>
-              <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-                Check the official prospectus for NC(V), NATED or occupational programmes offered at each campus.
-              </p>
-            </article>
-          ))}
-          {colleges.length === 0 && (
-            <p className="rounded-xl bg-white/70 p-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              No colleges match that search. Try another name or choose all provinces.
-            </p>
-          )}
-        </div>
-
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white/75 p-5">
-            <h3 className="font-display text-lg font-semibold">NC(V)</h3>
-            <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              National Certificate (Vocational), generally offered across Levels 2–4 with practical and theory components.
-            </p>
-          </div>
-          <div className="rounded-2xl bg-white/75 p-5">
-            <h3 className="font-display text-lg font-semibold">NATED / Report 191</h3>
-            <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              N-level programmes, including engineering studies and business-related fields. Entry rules depend on the level and programme.
-            </p>
-          </div>
-          <div className="rounded-2xl bg-white/75 p-5">
-            <h3 className="font-display text-lg font-semibold">Occupational & artisan routes</h3>
-            <p className="mt-2 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-              Skills programmes can combine classroom learning with workplace experience. Requirements and placement differ by qualification.
-            </p>
-          </div>
-        </div>
-        <div className="mt-14">
-          <p className="label-caps">Course explorer</p>
-          <h3 className="font-display mt-2 text-2xl font-semibold md:text-3xl">Explore more fields of study</h3>
-          <p className="mt-2 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-            Browse study areas and related careers before choosing a qualification. These are exploration ideas,
-            not confirmed course offerings or admission guarantees at a specific institution.
-          </p>
-          <input
-            value={courseSearch}
-            onChange={(e) => setCourseSearch(e.target.value)}
-            placeholder="Search a course or career field…"
-            aria-label="Search course fields"
-            className="mt-4 w-full max-w-xl rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none"
-          />
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {COURSE_EXPLORER.filter((item) => `${item.name} ${item.field} ${item.description} ${item.careers.join(' ')}`.toLowerCase().includes(courseSearch.toLowerCase())).map((item) => (
-              <article key={item.name} className="rounded-2xl bg-white/80 p-5 shadow-sm">
-                <p className="label-caps">{item.field}</p>
-                <h4 className="font-display mt-1 text-lg font-semibold">{item.name}</h4>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{item.description}</p>
-                <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>Possible careers</p>
-                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{item.careers.join(' · ')}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-          Verify the current public-college list and programme details through the
-          <a href="https://www.dhet.gov.za/" target="_blank" rel="noreferrer" className="ml-1 font-semibold underline">Department of Higher Education and Training</a>.
-        </p>
-      </div>
-    </section>
-  )
-}
-
 export function Footer({ onChat }: { onChat: () => void }) {
   return (
     <footer className="overflow-hidden" style={{ background: 'var(--ok-ink)' }}>
@@ -210,8 +85,11 @@ export function Footer({ onChat }: { onChat: () => void }) {
         >
           Bokamoso
         </p>
-        <p className="mt-6 text-center text-xs text-white/40">
-          Data stays in your browser · Install this app from your browser menu for offline planning
+        <p className="mt-6 text-center text-xs text-white/50">
+          Marks stay on this device unless you explicitly enable Guide mark sharing ·{' '}
+          <a href="https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/issues/new" target="_blank" rel="noreferrer" className="underline underline-offset-4 text-white/80">
+            Report incorrect information (do not post personal marks)
+          </a>
         </p>
       </div>
     </footer>

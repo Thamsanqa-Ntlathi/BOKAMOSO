@@ -1,11 +1,11 @@
 const ITEMS = [
-  'Calculate your APS for 8 major universities',
+  '26 public universities · 19 configured APS/AP methods',
+  '7 unverified methods clearly flagged — never guessed',
   'UCT counts every percentage',
-  'Wits rewards 60%+ in English & Maths',
-  'UKZN & NWU award an 8th point for 90%+',
-  'Stellenbosch averages your best subjects',
-  'LO counts at Wits and UWC — nowhere else',
-  'Grade 11 marks earn provisional offers',
+  'Wits includes LO in its seven-subject score',
+  'UKZN & NWU award 8 points for 90%+',
+  'CUT and UFS add a Life Orientation component',
+  'TVET routes across all 50 public colleges',
 ]
 
 export default function Marquee() {
