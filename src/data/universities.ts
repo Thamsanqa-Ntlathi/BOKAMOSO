@@ -412,6 +412,31 @@ website: 'https://www.ufs.ac.za',
     scaleLabel: 'official method pending',
     max: 0,
     website: 'https://www.vut.ac.za',
+    planningNotice: {
+      title: '2027 first-time entrant registration and application status',
+      text: "VUT’s official 2027 registration portal lists first-time entrants from 18 January 2027 until programme quotas are filled. Registration is online and the portal says no walk-ins will be permitted; it lists classes commencing on 1 February 2027. VUT’s separate official How to apply page currently marks 2027 online applications as closed. Its first-year notice gives 30 October 2026 as the national closing date, 30 September 2026 for international applicants, and 31 July 2026 early closures for named programmes. Registration is a separate stage, not a reopening of applications or a guarantee of admission. VUT says an offer does not automatically guarantee registration because places are limited and registration is first-come, first-served. Check the official registration instructions and your own admission outcome before making plans.",
+      sourceYear: 2027,
+      sourceUrl: 'https://vut.ac.za/registration/',
+      sourceLabel: 'View VUT 2027 registration portal',
+      supportingSources: [
+        {
+          label: 'VUT 2027 application status and closing notice',
+          url: 'https://vut.ac.za/how-to-apply/',
+        },
+      ],
+      events: [
+        {
+          id: 'first-time-entrant-registration',
+          title: 'First-time entrant registration opens (until programme quotas are filled)',
+          startDate: '2027-01-18',
+        },
+        {
+          id: 'classes-commence',
+          title: 'Classes commence',
+          startDate: '2027-02-01',
+        },
+      ],
+    },
     vibe: 'Check the next intake and current programme availability against VUT’s official admissions information',
   },
   {

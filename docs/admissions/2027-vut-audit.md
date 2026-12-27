@@ -1,8 +1,23 @@
 # VUT 2027 programme requirements audit
 
-**Evidence checked:** 20 December 2026  
+**Evidence checked:** 27 December 2026  
 **Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
 **Implementation:** 46 programme research leads; institution APS remains pending.
+
+## 2027 first-time entrant registration and application status — 27 December 2026
+
+The official [VUT registration portal](https://vut.ac.za/registration/) states that first-time entrants may register from **18 January 2027 until programme quotas are filled**. It says registration is online, no walk-ins will be permitted, and classes commence on **1 February 2027**. The first-time entrant period is not given a fixed closing date; the portal says it runs until quotas are filled, so no end date has been invented.
+
+The separate official [How to apply page](https://vut.ac.za/how-to-apply/) currently labels **“Online Applications for 2027 Now Closed”**. Its first-year notice gives 30 October 2026 as the national closing date, 30 September 2026 for international applicants, and 31 July 2026 early closures for named programmes. These dates had passed by this review.
+
+The same application page warns that accepting an offer does not automatically guarantee registration because programme places are quota-limited and registration is first-come, first-served. The registration portal also says no walk-ins will be permitted.
+
+**Product decision:** add a 2027 VUT planning notice with separate events for first-time entrant registration opening (18 January) and classes commencing (1 February). Link the application closure page separately. State explicitly that registration is not an application reopening, admission offer or guaranteed place. This planning update does not change the APS decision: VUT remains pending, maximum score 0, and all 46 programme routes remain review-only.
+
+Sources:
+- [VUT Registration portal — 2027 dates and online-only instruction](https://vut.ac.za/registration/).
+- [VUT How to apply — 2027 application status and first-year closing dates](https://vut.ac.za/how-to-apply/).
+
 
 ## Why the APS calculator is disabled
 

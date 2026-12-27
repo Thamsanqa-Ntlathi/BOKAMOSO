@@ -3024,6 +3024,36 @@ try {
     vut.methodNote.includes('23/26 points and six prescribed subjects') &&
     vut.methodNote.includes('2027 general brochure gives 22/24'),
     'VUT institution card must state the FMS NSC subject-list gap, separate N3/N4 method, FACS IT-only six-subject cap and Medical Laboratory LO caveat')
+  assert.equal(vut.max, 0,
+    'VUT must remain unscored while the common NSC subject aggregation rule is unresolved')
+  assert.equal(vut.planningNotice?.sourceYear, 2027,
+    'VUT planning notice must be scoped to the 2027 registration cycle')
+  assert.equal(vut.planningNotice?.sourceUrl, 'https://vut.ac.za/registration/',
+    'VUT planning notice must link to the official 2027 registration portal')
+  assert.equal(vut.planningNotice?.sourceLabel, 'View VUT 2027 registration portal')
+  assert.deepEqual(vut.planningNotice?.supportingSources, [{
+    label: 'VUT 2027 application status and closing notice',
+    url: 'https://vut.ac.za/how-to-apply/',
+  }], 'VUT application closure must be linked separately from the registration portal')
+  assert.ok(
+    vut.planningNotice?.text.includes('currently marks 2027 online applications as closed') &&
+    vut.planningNotice.text.includes('not a reopening of applications') &&
+    vut.planningNotice.text.includes('no walk-ins will be permitted') &&
+    vut.planningNotice.text.includes('does not automatically guarantee registration'),
+    'VUT guidance must distinguish closed applications from quota-limited registration and preserve the non-guarantee warning',
+  )
+  assert.deepEqual(vut.planningNotice?.events, [
+    {
+      id: 'first-time-entrant-registration',
+      title: 'First-time entrant registration opens (until programme quotas are filled)',
+      startDate: '2027-01-18',
+    },
+    {
+      id: 'classes-commence',
+      title: 'Classes commence',
+      startDate: '2027-02-01',
+    },
+  ], 'VUT first-time entrant registration and class-start dates must match the official 2027 portal')
   assert.equal(vutCourses.length, 46,
     'VUT should expose 46 programme routes from its official 2027 minimum-requirements document')
   assert.ok(SUBJECTS.some((subject) =>
