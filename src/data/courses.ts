@@ -5141,7 +5141,7 @@ COURSES.push({
 )
 
 
-// ─── UMP (2026 official programme pages and University Almanac) ──────────────
+// ─── UMP (2026 reference routes plus current undated official programme leads) ─
 COURSES.push(
   {
     id: 'ump-bed-foundation-phase',
@@ -5233,6 +5233,36 @@ COURSES.push(
     requirements: [eng(50), pureMaths(50)],
     careers: ['Software developer', 'Application developer', 'Systems analyst', 'Data analyst', 'Cybersecurity analyst', 'Network engineer'],
     note: 'UMP requires a Bachelor endorsement, APS 32, English Home or First Additional Language at Level 4 (50%) and Mathematics at Level 4 (50%). Mathematical Literacy is not listed as an alternative. The official page separately lists an NC(V) route (Level 4 fundamentals at 60%, including English and Mathematics, plus four relevant ICT vocational subjects at 70%); NC(V) is not yet scored by this NSC APS calculator.',
+  },
+  {
+    id: 'ump-higher-certificate-ict-user-support',
+    uni: 'ump',
+    name: 'Higher Certificate in Information Communication Technology in User Support',
+    faculty: 'Faculty of Agriculture, Health and Natural Sciences',
+    minAps: 20,
+    minApsBySubject: { maths: 20, 'maths-lit': 22 },
+    programmeSourceUrl: 'https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Agriculture,-Health-and-Natural-Science/School-of-Computing-and-Mathematical-Sciences/Higher-Certificate-in-Information-Communication-Te',
+    programmeSourceLabel: 'Current official UMP programme page — intake year not stated',
+    admissionReview: 'The current official UMP page publishes an NSC route with APS 20 when Mathematics is at Level 2, or APS 22 when Mathematical Literacy is at Level 4, plus English at Level 4 and three other content subjects at Level 2 or higher. The page does not state the intake year, give a percentage-to-points conversion, or define the general subject basket and Life Orientation treatment. Keep this as a source-backed programme lead only; UMP remains unscored.',
+    requirements: [
+      { anyOf: ENGLISH, min: 50, label: 'English (Home Language or First Additional Language)' },
+      {
+        anyOf: ['maths', 'maths-lit'],
+        min: 30,
+        label: 'Mathematics Level 2 or Mathematical Literacy Level 4',
+        minimumBySubject: { maths: 30, 'maths-lit': 50 },
+        distinctFromPrevious: true,
+      },
+      {
+        anyOf: UMP_ELECTIVES,
+        min: 30,
+        minSubjects: 3,
+        label: 'Any other three content subjects at Level 2 or higher',
+        distinctFromPrevious: true,
+      },
+    ],
+    careers: ['ICT user-support technician', 'Help desk practitioner', 'IT support technician', 'Service desk technician'],
+    note: 'The current official UMP page publishes APS 20 with Mathematics Level 2 (30–39%) or APS 22 with Mathematical Literacy Level 4 (50–59%), English Level 4, and at least three other content subjects at Level 2 (30–39%). It separately lists an NC(V) Level 4 route; that vocational route is not scored by this NSC mark profile. The programme page does not state an intake year or a reusable university-wide APS formula.',
   },
   {
     id: 'ump-badmin',

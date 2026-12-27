@@ -1463,7 +1463,11 @@ try {
   assert.equal(ump.method, 'pending',
     'UMP must remain pending because the only explicit LO-halving rule found is programme-specific and the general evidence is for 2026')
   assert.equal(ump.max, 0, 'UMP must not expose a provisional university-wide score maximum')
-  assert.match(ump.methodNote, /Foundation Phase BEd page alone says LO points are divided by two/,
+  assert.match(ump.methodNote, /Foundation Phase BEd page publishes a seven-point table/,
+    'UMP learner guidance must preserve the complete BEd-only seven-point conversion')
+  assert.match(ump.methodNote, /current Higher Certificate ICT User Support page publishes APS 20/,
+    'UMP learner guidance must preserve the additional current Higher Certificate programme evidence')
+  assert.match(ump.methodNote, /programme-specific rule cannot safely be generalised/,
     'UMP learner guidance must not generalise the BEd-only LO weighting rule')
   const umpAps = computeAps(ump, umpProfile)
   assert.equal(umpAps.total, 0, 'UMP must return no provisional total while its current-intake method is unresolved')
@@ -1475,10 +1479,11 @@ try {
   const umpEnvironment = COURSES.find((course) => course.id === 'ump-bsc-environmental-sciences')
   const umpBAdmin = COURSES.find((course) => course.id === 'ump-badmin')
   const umpBICT = COURSES.find((course) => course.id === 'ump-bachelor-information-communication-technology')
-  const umpCourses = [umpBEd, umpDiploma, umpForestry, umpEnvironment, umpBAdmin, umpBICT]
+  const umpHcert = COURSES.find((course) => course.id === 'ump-higher-certificate-ict-user-support')
+  const umpCourses = [umpBEd, umpDiploma, umpForestry, umpEnvironment, umpBAdmin, umpBICT, umpHcert]
   assert.ok(umpCourses.every(Boolean),
     'UMP BEd, ICT diploma and BICT, Forestry, Environmental Science and BAdmin routes must be recorded')
-  assert.equal(umpCourses.length, 6, 'UMP starter catalogue must retain six programme references')
+  assert.equal(umpCourses.length, 7, 'UMP catalogue must retain six 2026 references plus one current undated Higher Certificate ICT lead')
   for (const course of umpCourses) {
     const match = evaluateCourse(course, ump, umpProfile)
     assert.equal(match.status, 'review',
@@ -1491,6 +1496,28 @@ try {
     'UMP Foundation Phase BEd formula evidence must remain explicitly tied to its 2026 source year')
   assert.ok(umpBEd.note.includes('APS 26') && umpBEd.note.includes('Mathematical Literacy'),
     'UMP BEd programme thresholds must remain as source reference data even while the general calculator is disabled')
+  assert.ok(umpHcert && umpHcert.sourceYear === undefined &&
+    umpHcert.programmeSourceLabel?.includes('intake year not stated'),
+    'UMP Higher Certificate ICT must remain a current undated official-page lead rather than a falsely year-stamped 2027 route')
+  assert.equal(umpHcert.minAps, 20,
+    'UMP Higher Certificate ICT must preserve its Mathematics-route APS threshold of 20')
+  assert.deepEqual(umpHcert.minApsBySubject, { maths: 20, 'maths-lit': 22 },
+    'UMP Higher Certificate ICT must preserve its different Mathematical Literacy APS threshold of 22')
+  assert.ok(umpHcert.requirements.some((requirement) =>
+    requirement.anyOf.includes('english-hl') && requirement.anyOf.includes('english-fal') && requirement.min === 50,
+  ), 'UMP Higher Certificate ICT must preserve English at Level 4')
+  assert.ok(umpHcert.requirements.some((requirement) =>
+    requirement.minSubjects === 3 && requirement.min === 30 && requirement.label.includes('three content subjects'),
+  ), 'UMP Higher Certificate ICT must preserve three additional content subjects at Level 2')
+  const umpHcertMatch = evaluateCourse(umpHcert, ump, umpProfile)
+  assert.equal(umpHcertMatch.status, 'review',
+    'UMP Higher Certificate ICT must remain review-only while the institution-wide method is pending')
+  assert.equal(umpHcertMatch.aps.total, 0,
+    'UMP Higher Certificate ICT must not turn its published programme threshold into a calculated learner APS')
+  assert.equal(umpHcertMatch.aps.max, 0,
+    'UMP Higher Certificate ICT must not expose a provisional scoring maximum')
+  assert.equal(umpHcertMatch.apsShort, 0,
+    'UMP Higher Certificate ICT must not generate a points deficit while the scoring method is unresolved')
   assert.ok(umpDiploma.note.includes('Technical Mathematics') && umpDiploma.note.includes('confirmation'),
     'UMP ICT Technical Mathematics alternative must retain its explicit institutional-confirmation caveat')
 
