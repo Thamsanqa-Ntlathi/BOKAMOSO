@@ -27,7 +27,7 @@ The admissions suite checks:
 - the valid 0% and 100% boundaries;
 - duplicate prevention in APS formulas;
 - incomplete-profile outcomes for **empty, one-mark and two-mark profiles across all 19 configured universities**;
-- special WSU and CPUT incomplete-profile cases;
+- special WSU and CPUT incomplete-profile cases, plus the distinction between a partial CPUT profile and a complete seven-subject profile missing a compulsory component;
 - course matching returning review rather than an eligibility result while the APS set is incomplete;
 - Guide responses pausing mark-dependent recommendations while keeping unrelated guidance available;
 - all seven pending universities remaining unscored, regardless of learner marks.

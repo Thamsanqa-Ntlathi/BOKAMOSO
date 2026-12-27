@@ -1780,10 +1780,20 @@ try {
     ['english-hl',70], ['physical-sciences',70], ['accounting',70],
     ['geography',70], ['life-sciences',70],
   ]))
-  assert.equal(cputMissingCore.status, 'miss',
-    'CPUT Method 2 must not qualify a learner without its required Mathematics component')
+  assert.equal(cputMissingCore.status, 'review',
+    'A five-mark profile missing CPUT Method 2 Mathematics is still incomplete and must not be shown as a final rejection')
   assert.ok(cputMissingCore.gaps.some((gap) => gap.includes('pure Mathematics')),
     'CPUT Method 2 must explain its missing Mathematics component')
+
+  const cputCompleteProfileMissingCore = evaluateCourse(cputMechanical, cput, profile([
+    ['english-hl',70], ['physical-sciences',70], ['accounting',70],
+    ['geography',70], ['life-sciences',70], ['history',70],
+    ['business-studies',70],
+  ]))
+  assert.equal(cputCompleteProfileMissingCore.status, 'miss',
+    'A full seven-subject profile with no required CPUT Method 2 Mathematics may be reported as a programme-requirement miss')
+  assert.ok(cputCompleteProfileMissingCore.gaps.some((gap) => gap.includes('pure Mathematics')),
+    'The complete-profile CPUT result must still identify the missing Mathematics component')
 
   const accountancyMathsProfile = profile([
     ['english-hl',50], ['maths',40], ['accounting',50],
