@@ -6,18 +6,30 @@
     "orientation": "portrait",
     "scheme": "bokamoso-explorer",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F7F4EC",
+    "backgroundColor": "#0F4C5C",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.bokamoso.explorer",
-      "buildNumber": "1"
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.bokamoso.explorer",
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F4C5C"
+      }
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#0F4C5C",
+      "resizeMode": "contain"
+    }
   }
 }

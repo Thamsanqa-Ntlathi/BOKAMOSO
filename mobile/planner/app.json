@@ -6,18 +6,30 @@
     "orientation": "portrait",
     "scheme": "bokamoso-planner",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F7F4EC",
+    "backgroundColor": "#14213D",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.bokamoso.planner",
-      "buildNumber": "1"
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.bokamoso.planner",
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#14213D"
+      }
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#14213D",
+      "resizeMode": "contain"
+    }
   }
 }
