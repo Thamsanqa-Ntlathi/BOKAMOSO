@@ -35,12 +35,12 @@ Required human QA before a public consumer release:
 
 ## 3. Hosting the Guide and verified-data backend
 
-GitHub Pages hosts only static files. Deploy `server/` to a Node 24 HTTPS host (Expo SDK 58 tooling requires Node ^22.13.0 or >=24.3.0; Node 24 is used in CI) (Render, Fly.io, Railway, a container service or serverless wrapper supporting long-lived Node requests):
+GitHub Pages hosts only static files. Deploy `server/` to a Node 24 HTTPS host (Expo SDK 58 tooling requires Node ^22.13.0 or >=24.3.0; Node 24 is used in CI) (Render, Fly.io, Railway, a container service or serverless wrapper supporting long-lived Node requests). The hosting process must bind to `0.0.0.0`; the local development default is loopback and is not reachable by the public service router:
 
 ```bash
 npm ci
 npm run build:server-snapshot
-PORT=8787 AI_API_KEY='set-in-host-secret-manager' ALLOWED_ORIGINS='https://thamsanqa-ntlathi.github.io' node server/index.mjs
+HOST=0.0.0.0 AI_API_KEY='set-in-host-secret-manager' ALLOWED_ORIGINS='https://thamsanqa-ntlathi.github.io' node server/index.mjs
 ```
 
 Health check: `GET /api/health`. Configure `ALLOWED_ORIGINS` to the exact production GitHub Pages origin (no trailing path) and local development origins. Set the static site’s build variable `VITE_GUIDE_API_URL` to `https://your-api-domain` in GitHub Actions repository variables (only public URL, never a secret). Without this variable the static Guide safely runs local verified fallback responses and tells the user live AI is not connected.
