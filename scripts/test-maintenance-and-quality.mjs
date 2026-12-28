@@ -34,6 +34,8 @@ assert.ok(pendingApsSources.some((entry) => entry.institution === 'MUT' && entry
 assert.ok(pendingApsSources.some((entry) => entry.institution === 'VUT' && entry.evidenceStatus === '2027-senate-approved-faculty-prospectus' && entry.intakeYear === 2027))
 assert.ok(pendingApsSources.some((entry) => entry.institution === 'UFH' && entry.evidenceStatus === '2027-development-calculator-copy'))
 assert.ok(pendingApsSources.every((entry) => entry.methodStatus === 'pending' && entry.evidenceStatus), 'Each APS evidence URL must retain institution and source-scope metadata')
+assert.ok(pendingApsSources.some((entry) => entry.id === 'unizulu-education-undergraduate-current' && entry.evidenceStatus === 'live-undated-faculty-aps-rule' && entry.intakeYear === undefined))
+assert.ok(pendingApsSources.some((entry) => entry.id === 'unizulu-education-degrees-offered-current' && entry.sourceYear === undefined))
 const mutGeneral = pendingApsSources.find((entry) => entry.id === 'mut-admissions-requirements')
 const umpBed = pendingApsSources.find((entry) => entry.id === 'ump-bed-foundation-phase')
 const spuIndex = pendingApsSources.find((entry) => entry.id === 'spu-prospectus-index-latest-link')

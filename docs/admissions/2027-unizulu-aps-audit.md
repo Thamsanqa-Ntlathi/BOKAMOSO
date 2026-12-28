@@ -187,3 +187,13 @@ The brochure states that applicants must meet faculty requirements and that meet
 Source: [official UNIZULU 2026 brochure](https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf), printed page 2.
 
 **Decision:** retain the institution-wide pending state; do not use either the table row or the worked example as the authoritative 90% conversion until UNIZULU corrects it.
+
+## Current Faculty of Education page cross-check — 28 December 2026
+
+A current official Faculty of Education page can now be read through search indexing, although the destination page is not consistently accessible to the browser text viewer. It describes a **faculty-scoped** NSC APS formula: six relevant NSC subjects, specifically four prescribed/designated subjects and two recognised NSC subjects; Life Orientation is excluded. Its displayed scale is eight-point, from 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. The same content names programme-level language and Mathematics requirements.
+
+The linked current page does not state an intake year. It is useful corroboration for the six-subject, LO-excluded Education faculty method but cannot by itself confirm a 2027 rule. The 2026 Education handbook remains the dated faculty evidence; other UNIZULU faculties still publish different baskets and scales, and the official 2026 general brochure still contains its 90% table/example contradiction.
+
+**Decision:** record this as a current undated Faculty of Education cross-check only. Do not activate a university-wide UNIZULU APS or label the page as a verified 2027 prospectus.
+
+Sources: [UNIZULU Faculty of Education undergraduate requirements](https://www.education.unizulu.ac.za/undergraduate/); [Faculty of Education degrees offered](https://www.education.unizulu.ac.za/degrees-offered/); [official 2026 Undergraduate Brochure](https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf).

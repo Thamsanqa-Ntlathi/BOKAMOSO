@@ -89,3 +89,7 @@ The individual audits carry page-level detail and official links. No one of the 
 ## VUT subject-basket clarification — 28 December 2026
 
 The official 2027 FMS prospectus now provides stronger context for the base APS basket: its generic NSC admission list explicitly names one Home Language, one Home/First Additional Language, one Mathematics/Technical Mathematics/Mathematical Literacy subject, LO and three other subjects. The adjacent APS section then excludes LO and publishes the 1–8 conversion plus Maths/Language/Other bonuses. This indicates six academic categories plus LO for an ordinary seven-subject NSC learner. It still does not explain the treatment of extra subjects or exactly how the bonus columns and course-specific Accountancy bonus conditions combine. VUT therefore remains institution-wide pending.
+
+## UNIZULU Education faculty page — additional current cross-check
+
+The current official Faculty of Education pages describe a six-subject NSC score (four designated + two recognised) and exclude LO; their displayed eight-point scale runs from 0–29%=1 to 90–100%=8. This is a useful faculty-scoped cross-check, but the page does not state the intake year and the rest of UNIZULU's faculties retain different methods. It does not close the university-wide release gate.
