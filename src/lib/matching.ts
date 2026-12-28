@@ -1,5 +1,5 @@
 import type { ApsResult, Course, CourseMatch, LearnerProfile, MatchStatus, University } from '@/types'
-import { coursesFor } from '@/data/courses'
+import { coursesFor } from '@/data/active-courses'
 import { ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 import { band8, computeAps, getProfileInputIssue } from './aps'
 
@@ -18,11 +18,15 @@ const hasEnteredMark = (profile: LearnerProfile, subjects: string[]): boolean =>
       item.mark <= 100,
   )
 
-function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsResult): string[] {
+function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsResult, courseMethod?: Course['apsMethod']): string[] {
   if (uni.method === 'pending') return []
   const expected = uni.method === 'cput'
     ? (aps.formulaMethod === 'method2' ? 4 : 6)
-    : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' ? 7 : 6
+    : uni.method === 'mut'
+      ? (courseMethod === 'mut-best-six' ? 6 : 5)
+      : uni.method === 'smu' && courseMethod === 'smu-six-excl-lo'
+        ? 6
+        : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' || uni.method === 'ufh' || uni.method === 'spu' || uni.method === 'ump' || (uni.method === 'smu' && courseMethod !== 'smu-six-excl-lo') ? 7 : 6
   const gaps: string[] = []
   const completedCount = uni.method === 'cut'
     ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
@@ -52,6 +56,12 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
   if (completedCount < expected) {
     const subjectLabel = uni.method === 'tut' ? 'NSC subjects' : 'required academic subjects'
     gaps.push(`${uni.method === 'ufs' ? 'UFS AP' : 'APS'} incomplete: ${completedCount} of ${expected} ${subjectLabel} are entered.`)
+  }
+  if (uni.method === 'ump') {
+    if (!hasEnteredMark(profile, ENGLISH)) gaps.push('UMP requires English among its four compulsory subjects.')
+    if (!hasEnteredMark(profile, LANGUAGES.filter((key) => !ENGLISH.includes(key)))) gaps.push('UMP requires a second recognised language alongside English.')
+    if (!hasEnteredMark(profile, MATHS_ANY)) gaps.push('UMP requires Mathematics or Mathematical Literacy among its compulsory subjects.')
+    if (!hasEnteredMark(profile, ['life-orientation'])) gaps.push('UMP’s prescribed seven subjects include Life Orientation.')
   }
   if (uni.method === 'nwu') {
     const languageSubjects = aps.counted
@@ -313,7 +323,7 @@ export function evaluateCourse(
   }
 
   const requiredAps = requiredApsForCourse(course, profile)
-  const gaps: string[] = apsCompletionGaps(uni, profile, result)
+  const gaps: string[] = apsCompletionGaps(uni, profile, result, course.apsMethod)
   if (uni.method === 'cut' && course.requirements.some((requirement) => requirement.anyOf.includes('it'))) {
     const mathematicsRoute = profile.subjects.some((item) =>
       (item.subject === 'maths' && typeof item.mark === 'number' && item.mark >= 40) ||
