@@ -45,6 +45,21 @@ HOST=0.0.0.0 AI_API_KEY='set-in-host-secret-manager' ALLOWED_ORIGINS='https://th
 
 Health check: `GET /api/health`. Configure `ALLOWED_ORIGINS` to the exact production GitHub Pages origin (no trailing path) and local development origins. Set the static site’s build variable `VITE_GUIDE_API_URL` to `https://your-api-domain` in GitHub Actions repository variables (only public URL, never a secret). Without this variable the static Guide safely runs local verified fallback responses and tells the user live AI is not connected.
 
+### Free pilot backend blueprint
+
+The repository root now contains `render.yaml`, a Render Blueprint for the Node API. It uses the Free web-service plan, binds to `0.0.0.0`, builds the verified data snapshot, exposes `/api/health` as the health check, and sets `autoDeployTrigger: off`. This file does not create a Render service by itself and does not deploy anything.
+
+To create the test service, the repository owner must connect the GitHub repository in Render, select the Blueprint flow, inspect the proposed service, and explicitly confirm creation. The Blueprint marks `AI_API_KEY` as an unsynchronised secret; the owner should enter it only in the Render secret/environment-variable screen. Without this key, the Guide uses its clearly labelled retrieval fallback rather than live AI. Keep any API spending limit under the account owner's control.
+
+The Free web service is for testing only: Render spins it down after 15 minutes without inbound traffic and the next request can take about one minute to wake it. It has an ephemeral filesystem, no persistent disk, and is not suitable for a reliable public launch. See the [Render Free instance limits](https://render.com/docs/free). The Blueprint deliberately has automatic deploys turned off so later Git pushes cannot trigger a backend deployment without a separate owner action.
+
+After the owner has deployed the service and copied its assigned HTTPS `.onrender.com` URL:
+- Set the GitHub Pages build variable `VITE_GUIDE_API_URL` to that URL, then run the approved website deployment workflow.
+- Set the EAS environment variable `EXPO_PUBLIC_API_URL` to the same URL for both mobile apps before building new previews.
+- Verify `GET /api/health`, CORS from the actual published web origin, APS round trips and Guide fallback/live mode before inviting learners to test.
+
+No API URL exists until the owner creates the service. Do not write a guessed URL into a mobile or website build.
+
 ## 4. Android and iOS release preparation with EAS
 
 In `mobile/explorer` and separately in `mobile/planner`:
