@@ -74,3 +74,14 @@ All six pages below are current live SMU pages checked on 27 December 2026. **Th
 6. Nursing programme detail: https://www.smu.ac.za/schools/health-care-sciences/school-of-health-care-sciences-academic-programmes/nursing-undergraduate-programme/
 7. Science and Technology admissions: https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/
 
+## Exact school-table extraction — 28 December 2026
+
+A fresh extraction of the live official School of Medicine and School of Pharmacy pages makes their individual rules more precise, but does not produce one SMU-wide calculator.
+
+**Medicine / mainstream MBChB:** the official page's Table 1 lists seven NSC components: English 6, Mathematics 6, Physical Science 6, Life Sciences 6, Additional subject 1 at 5, Additional subject 2 at 4, and Life Orientation at 5, for a minimum of **38 APS points**. A separate pre-selection column totals **29** and uses the four core subjects plus LO; it is not the same as the 38-point APS. The page's NSC conversion is complete: 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6 and 80–100%=7. It says final selection remains competitive and availability-dependent. MBChB-ECP I has a separate seven-subject 32-point table; it must not be conflated with the mainstream MBChB formula.
+
+**Pharmacy:** the live official page explicitly titles the NSC route B Pharm Programme **BPRA01** and lists Life Sciences 5, Mathematics 5, Physical Sciences 5, English 5, LO 4 and two further subjects at 4 each; the total is 32. The conversion table in the same page starts at 50–59%=4 and ends at 90–100%=8, with no 0–49% rows. The programme list still uses a different code, BPHA01. Thus the subject basket is now clearer, but missing bands/code conflict and lack of a stated 2027 intake still prevent an APS calculation.
+
+Sources: [SMU Medicine rules](https://www.smu.ac.za/schools/medicine/medicine-undergraduate-admission-requirements/), [SMU Pharmacy rules](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/), [official 2026/2027 prospectus index](https://www.smu.ac.za/students/apply/undergraduate-students/), [official 2026/2027 viewer](https://www.smu.ac.za/3d-flip-book/smu-prospectus-2026_2027/).
+
+**Decision:** retain the SMU institution-wide pending state. The source pages now support school-specific research notes; they do not supply an authenticated, inspectable 2027 common method.

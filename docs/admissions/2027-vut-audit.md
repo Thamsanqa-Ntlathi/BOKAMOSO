@@ -293,3 +293,13 @@ Sources:
 - [Current VUT Engineering and Technology Programmes page](https://vut.ac.za/engineering-programmes-vaal-university-of-technology/), NC(V) Table 4.
 - [VUT Faculty of Engineering & Technology Prospectus 2026](https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf), DI0823 programme identity.
 - [VUT Electrical Engineering Department](https://vut.ac.za/en_gb/electrical-engineering-department/), current department scope.
+
+## Exact 2027 FMS scale and bonus table recheck — 28 December 2026
+
+The 17th-edition Senate-approved [VUT 2027 Faculty of Management Sciences prospectus](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf), printed page 5, confirms the NSC conversion 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. Life Orientation is expressly excluded from all points and bonuses. The same table publishes Maths, Language and Other bonus columns: at 90%+ the respective bonuses are 3, 2 and 2; at 70–79% they are 2, 1 and 1; at 60–69% only Maths is +1; below 60% the generic bonus columns are zero.
+
+This is strong, intake-labelled evidence for the FMS base scale and LO exclusion. However, the prospectus's generic NSC pass structure (one Home Language, one other language, Mathematics/Maths Literacy/Technical Mathematics, LO and three other subjects) is not an explicit algorithm for selecting the six academic marks used for APS when more subjects are available. Nor does the document fully explain how programme-specific bonuses (for example Accountancy) combine with the general category bonuses. The rule cannot be propagated into FACS, Engineering & Technology or Human Sciences; their 2027 materials use distinct programme requirements and do not publish a shared scoring basket.
+
+Source: [VUT 2027 FMS prospectus](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf), printed page 5.
+
+**Decision:** do not mark VUT university-wide as complete. The FMS base scale is verified, but subject-selection and bonus-stacking conditions remain open and other faculties are not covered by this FMS table.

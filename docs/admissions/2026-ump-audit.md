@@ -75,3 +75,20 @@ Before enabling a general UMP calculator, obtain an official 2027 admissions pol
 5. that the rules apply to the 2027 intake.
 
 **Release status:** pending. No UMP APS is calculated until these points are settled.
+
+## Exact BEd Foundation Phase calculation rules — 28 December 2026
+
+A recheck of the live official [BEd Foundation Phase Teaching page](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching) confirms a full route-scoped calculation rule:
+
+- exactly seven prescribed subjects are used;
+- the four compulsory subjects are the language of learning and teaching, another recognised language, Mathematics or Mathematical Literacy, and Life Orientation;
+- where more than three electives are entered, the three best electives are selected;
+- the Life Orientation achievement rating is divided by two;
+- the point conversion is 0–29%=1, 30–39%=2, 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6 and 80–100%=7; and
+- the programme minimum is 26 with Mathematics or 27 with Mathematical Literacy.
+
+The page does not state an intake year. These exact instructions may support a separate BEd Foundation Phase route calculator only after an intake-year confirmation and dedicated programme-level implementation; they do not prove that UMP uses the same method for BCom, ICT, other education qualifications or the whole university.
+
+Source: [UMP BEd Foundation Phase requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Education/School-of-Foundation-Phase-Teaching/Bachelor-of-Education-in-Foundation-Phase-Teaching).
+
+**Decision:** keep the UMP university-wide method pending. Preserve the BEd rule as a distinct, more complete programme-specific research lead.

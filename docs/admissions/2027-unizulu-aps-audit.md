@@ -177,3 +177,13 @@ https://www.cao.ac.za/Download/CAO%20HANDBOOK%202027%20Entry%20web.pdf
 ## Additional CAO 2027 Education listings
 
 The separate CAO page **New Programmes Not Listed in the Handbook** lists ten more UNIZULU BEd Senior Phase/FET subject-specialisation routes for 2027 entry. It displays each programme code, title, 30 November 2026 closing date and four-year duration, and provides a “View Minimum Entry Requirements” action. The index itself does not show the actual subject rules or points values. BOKAMOSO has therefore added these as catalogue-only leads with no numeric minimum, NSC endorsement or subject threshold. See `docs/admissions/2027-unizulu-additional-cao-programmes-audit.md` for the ten codes and source limitations. Source: https://www.cao.ac.za/download/New_Programmes.html
+
+## Official brochure example/table conflict reconfirmed — 28 December 2026
+
+The official [2026 Undergraduate Programmes brochure](https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf), printed page 2, explicitly labels the displayed conversion row as **80%–100% = 7 points**, yet its worked example awards **8 points for a 90% language result**. The same table starts at 10%–29%=1 and provides no 0%–9% rule. Its example gives 0 points for 68% Life Orientation, but a single example does not define every faculty's LO treatment.
+
+The brochure states that applicants must meet faculty requirements and that meeting minimums only makes an applicant eligible for selection, not guaranteed acceptance. Faculty handbooks remain materially different: Education and FSAE use six-subject descriptions, while Humanities uses a distinct route. These dated sources do not resolve the inconsistent top band or establish a unified 2027 basket.
+
+Source: [official UNIZULU 2026 brochure](https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf), printed page 2.
+
+**Decision:** retain the institution-wide pending state; do not use either the table row or the worked example as the authoritative 90% conversion until UNIZULU corrects it.

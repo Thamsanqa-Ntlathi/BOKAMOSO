@@ -190,3 +190,24 @@ Keep SPU's directory method as pending, its score maximum at 0, and all thirteen
 - Official prospectus index: https://www.spu.ac.za/index.php/prospectus-2026/
 - 2026 Undergraduate Prospectus, page 2: https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf
 - Current SPU admission-requirements page (states that programme requirements apply to 2026): https://www.spu.ac.za/index.php/admission-requirements-2/
+
+## Exact official 2026 table transcription — 28 December 2026
+
+The University-hosted [2026 Undergraduate Prospectus](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf), printed page 2, explicitly states that the additional language points apply to any official language taken as a Home Language. Its table is:
+
+| NSC mark | Base SPU score | Combined “Mathematics And Language (HL)” extra | LO points |
+|---|---:|---:|---:|
+| 90–100% | 8 | +2 | 4 |
+| 80–89% | 7 | +2 | 3 |
+| 70–79% | 6 | +2 | 2 |
+| 60–69% | 5 | +2 | 1 |
+| 50–59% | 4 | +1 | 0 |
+| 40–49% | 3 | +1 | 0 |
+| 30–39% | 2 | 0 | 0 |
+| 0–29% | 1 | 0 | 0 |
+
+This confirms the base scale and the separate LO column. It does **not** explain whether the combined Maths/HL extra is awarded once, once per qualifying condition or under a cap; it also does not state the number of subjects to total or whether LO is added as a separate component. The official prospectus index still links a short URL that the browser capture cannot inspect; a third-party copy is not enough to authenticate 2027 rules.
+
+Source: [official SPU 2026 Undergraduate Prospectus, page 2](https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf).
+
+**Decision:** keep SPU pending. Do not build a formula that guesses the bonus stacking or subject basket from a single table heading.

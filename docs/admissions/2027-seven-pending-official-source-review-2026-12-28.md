@@ -72,3 +72,16 @@ The same FMS table publishes Maths, Language and Other bonus columns. Individual
 ## Final release decision
 
 None of these seven methods is labelled “verified complete” from this review. A guessed lower band, subject basket or bonus rule would change the number a learner sees. Keep all seven disabled and do not display an APS total, shortfall or eligibility outcome until the missing 2027 evidence has been supplied and tested.
+
+## Fresh official-page extraction — 28 December 2026
+
+The original seven-institution conclusion remains unchanged, but this pass extracted the actual table values and subject baskets more precisely:
+- **MUT:** the general live page requires five Level 4 subjects for diploma entry and calculates the aggregate from the best five, while still omitting 0–39% and the universal LO rule.
+- **SMU:** Medicine's current official table specifies seven components and a complete 1–7 conversion; it separates the 38-point MBChB APS from the 29-point pre-selection score. Pharmacy's seven-subject 32-point rule and BPRA01 code are clear, but its conversion begins at 50% and the programme-list code differs.
+- **SPU:** the official 2026 table is fully transcribed; the additional-points column remains ambiguous and the total subject basket is not stated.
+- **UFH:** the production page confirms the Bachelor entry baseline and APS 26 floor; its seven-slot point calculator still lacks a fully defined field mapping and cross-faculty LO rule.
+- **UMP:** the current BEd Foundation Phase page explicitly defines the prescribed seven subjects, the four compulsory subjects, the best-three-electives selection and LO halving. This is a BEd-only, intake-unstated formula, not a university-wide policy.
+- **UNIZULU:** the 2026 brochure still directly contradicts itself at 90% (table 7 versus example 8) and omits 0–9%.
+- **VUT:** the official 2027 FMS prospectus has a complete 1–8 NSC scale and LO exclusion. Subject selection and interactions between general bonuses and course-specific bonuses remain unconfirmed; other faculties are not covered by this FMS table.
+
+The individual audits carry page-level detail and official links. No one of the seven institution-wide calculators is promoted to verified.

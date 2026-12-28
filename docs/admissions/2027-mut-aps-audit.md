@@ -266,3 +266,11 @@ The current [Accounting and Law department admissions page](https://www.mut.ac.z
 The currently linked [First-Year Prospectus 2026](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) remains the latest inspectable first-year prospectus located in the official Apply pathway. Its general NSC conversion table lists 40–49%=3 through 90–100%=8 but has no 0–39% row. It also includes programme rows that use best-six-excluding-LO for Information Technology (25 points) and the IT ECP (23 points), which differ from the current ICT page's 24/23 values. These programme-specific values and the 2026 prospectus edition do not resolve the undated current best-five statement for 2027.
 
 **Decision unchanged:** retain the pending method, maximum score zero, and no MUT APS calculation. The current official pages strengthen the evidence that course requirements are faculty-specific, but they do not resolve the 0–39% band, universal LO treatment, or 2027 subject basket.
+
+## 28 December official admissions-page check
+
+The current official [Admission Requirements page](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/) still says that each faculty's points aggregate uses the best five subjects and says diploma study needs at least five Level 4 subjects; it separately gives Level 4 English and programme-specific subject combinations. The displayed NSC point table still contains rows only for 40–49%=3, 50–59%=4, 60–69%=5, 70–79%=6, 80–89%=7 and 90–100%=8. No row defines how 0–39% is handled, and no university-wide LO scoring rule or 2027 policy year is stated.
+
+The official [Apply page](https://www.mut.ac.za/prospective-students/apply/) has faculty subject bundles and a general 25-point wording but not a complete calculation specification. The official [2026 First-Year Prospectus](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf) and current ICT page continue to disagree on mainstream Information Technology (25 versus 24); those are route-specific details, not permission to enable a common calculator.
+
+**Decision:** keep MUT pending. A five-subject label does not fill the missing 0–39 band or prove a universal LO policy.

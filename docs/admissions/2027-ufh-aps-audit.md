@@ -106,3 +106,11 @@ Before enabling a university-wide APS calculation, UFH must confirm the selectio
 - Official development-site copy of the admissions page and seven-field APS calculator: https://dev.ufh.ac.za/admission/
 - Official 2027 Undergraduate Study Guide: https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
 - Official 2026 General Prospectus (historical conversion table and LO cap): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+
+## Official production calculator and 2027 entry-baseline recheck — 28 December 2026
+
+The live official [production admissions page](https://www.ufh.ac.za/admission) independently confirms the 2027 undergraduate context and the generic Bachelor entry baseline: English at achievement level 4 (50–59%), four subjects at level 4 or higher, one subject at level 2 or higher, and Life Orientation at level 4 or higher. It lists a minimum APS of 26 or higher depending on programme, and shows the undergraduate application closing date as 31 October 2026. This establishes the entrance baseline, but does not reveal the precise seven calculator slot mapping or LO points contribution.
+
+The official [development calculator page](https://dev.ufh.ac.za/admission/) says its APS result uses the NSC seven-point scale. Its field labels differ from the production page and the accessible page text still does not provide the full conversion rows. The official 2027 [Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf) repeats the Management and Commerce LO cap for that faculty; it does not establish that identical LO scoring applies in all faculties.
+
+**Decision:** the 2027 Bachelor baseline and APS 26 floor are useful programme guidance, not a complete institution-wide score algorithm. Keep UFH pending until it confirms the seven-field basket, the three selectable subjects, exact bands and LO aggregation.
