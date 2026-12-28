@@ -74,7 +74,7 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
         <div className="border-b bg-white/75 px-4 py-2.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
           <label className="flex cursor-pointer items-start gap-2">
             <input type="checkbox" className="mt-0.5" checked={consentToUseMarks} onChange={(e) => setConsentToUseMarks(e.target.checked)} />
-            <span>Allow the Guide service to use my marks and interests in this conversation. When unchecked, marks are not sent to an AI server. Connecting an AI backend depends on the site owner’s server configuration.</span>
+            <span>Allow the Guide service to use my marks, interests and earlier chat messages in this conversation. When unchecked, your saved marks, interests and prior messages are not sent to the AI server. Connecting an AI backend depends on the site owner’s server configuration.</span>
           </label>
           <p className="mt-1">Selected universities: {selected.length}. Calculations, when used, come from Bokamoso’s tested engine rather than model-invented formulas.</p>
         </div>
