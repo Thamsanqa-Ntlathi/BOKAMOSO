@@ -183,6 +183,16 @@ const courseRows = courseObjects.map((object) => ({
 assert(courseRows.length > 0, 'No university course records were discovered.')
 assert(duplicates(courseRows.map((row) => row.id).filter(Boolean)).length === 0, 'Course IDs must be unique.')
 
+const coursePatchSource = readSource('src/data/course-verified-updates.ts')
+const coursePatchInitializer = findVariableInitializer(coursePatchSource, 'VERIFIED_COURSE_PATCHES')
+const coursePatches = arrayElements(coursePatchInitializer).filter(ts.isObjectLiteralExpression)
+assert(coursePatches.length > 100, 'Verified course patch module must contain the reviewed programme updates.')
+const coursePatchIds = coursePatches.map((item) => stringValue(getProperty(item, 'id', coursePatchSource))).filter(Boolean)
+assert(duplicates(coursePatchIds).length === 0, 'Verified course patch IDs must be unique.')
+for (const patchId of coursePatchIds) {
+  assert(courseRows.some((row) => row.id === patchId), `Verified course patch references unknown course ID "${patchId}".`)
+}
+
 // Keep the public APS research board and release audit synchronised with the
 // university directory and the live programme catalogue. These are release
 // controls: a stale lead count or a missing/prematurely enabled institution
@@ -204,29 +214,31 @@ const pendingBoardRows = pendingBoardText.split('\n').flatMap((line) => {
   return match ? [{ short: match[1], programmeLeads: Number(match[2]) }] : []
 })
 const pendingBoardShorts = pendingBoardRows.map((row) => row.short)
-assert(pendingUniversities.length === 7,
-  `Expected seven pending university APS methods; found ${pendingUniversities.length}.`)
-assert(pendingBoardRows.length === pendingUniversities.length,
-  'Pending APS board must list exactly the universities whose calculators are pending.')
-assert(duplicates(pendingBoardShorts).length === 0,
-  'Pending APS board must not duplicate an institution row.')
-for (const university of pendingUniversities) {
-  const boardRow = pendingBoardRows.find((row) => row.short === university.short)
-  assert(Boolean(boardRow),
-    `Pending APS board is missing ${university.short} (${university.id}).`)
-  const liveProgrammeCount = courseRows.filter((row) => row.uni === university.id).length
-  assert(boardRow?.programmeLeads === liveProgrammeCount,
-    `${university.short} pending-board lead count is ${boardRow?.programmeLeads ?? 'missing'}; the live catalogue contains ${liveProgrammeCount}.`)
+if (pendingUniversities.length === 0) {
+  assert(pendingBoardText.includes('0 pending institutions'),
+    'When all 26 public universities have configured APS methods, the verification board must state 0 pending institutions.')
+} else {
+  assert(pendingBoardRows.length === pendingUniversities.length,
+    'Pending APS board must list exactly the universities whose calculators are pending.')
+  assert(duplicates(pendingBoardShorts).length === 0,
+    'Pending APS board must not duplicate an institution row.')
+  for (const university of pendingUniversities) {
+    const boardRow = pendingBoardRows.find((row) => row.short === university.short)
+    assert(Boolean(boardRow),
+      `Pending APS board is missing ${university.short} (${university.id}).`)
+    const liveProgrammeCount = courseRows.filter((row) => row.uni === university.id).length
+    assert(boardRow?.programmeLeads === liveProgrammeCount,
+      `${university.short} pending-board lead count is ${boardRow?.programmeLeads ?? 'missing'}; the live catalogue contains ${liveProgrammeCount}.`)
+  }
+  const boardLeadTotal = pendingBoardRows.reduce((total, row) => total + row.programmeLeads, 0)
+  const boardSummaryLine = pendingBoardText.split('\n').find((line) => line.startsWith('**Total:**'))
+  const countWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+  const pendingInstitutionCountLabel = countWords[pendingUniversities.length] ?? String(pendingUniversities.length)
+  assert(Boolean(boardSummaryLine),
+    'Pending APS board must publish its total programme-lead and institution counts.')
+  assert(boardSummaryLine?.includes(`${boardLeadTotal} programme research leads across ${pendingInstitutionCountLabel} pending institutions`),
+    `Pending APS board total must match ${boardLeadTotal} programme leads across ${pendingUniversities.length} pending institutions.`)
 }
-const boardLeadTotal = pendingBoardRows.reduce((total, row) => total + row.programmeLeads, 0)
-const boardSummaryLine = pendingBoardText.split('\n').find((line) => line.startsWith('**Total:**'))
-const countWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
-const pendingInstitutionCountLabel = countWords[pendingUniversities.length] ?? String(pendingUniversities.length)
-assert(Boolean(boardSummaryLine),
-  'Pending APS board must publish its total programme-lead and institution counts.')
-assert(boardSummaryLine?.includes(`${boardLeadTotal} programme research leads across ${pendingInstitutionCountLabel} pending institutions`),
-  `Pending APS board total must match ${boardLeadTotal} programme leads across ${pendingUniversities.length} pending institutions.`)
-
 const releaseAuditText = readFileSync(
   path.join(root, 'docs/admissions/2027-university-aps-method-release-audit.md'),
   'utf8',
@@ -291,8 +303,13 @@ for (const row of courseRows) {
   }
   assert(row.nscEndorsement === undefined || ['bachelor', 'diploma'].includes(row.nscEndorsement), `Course ${row.id} has an invalid NSC endorsement rule.`)
   if (row.apsMethod !== undefined) {
-    assert(row.uni === 'cput', `Course ${row.id} assigns a CPUT APS method outside CPUT.`)
-    assert(['method1', 'method2', 'method3'].includes(row.apsMethod), `Course ${row.id} has an invalid CPUT APS method.`)
+    const allowedByUniversity = {
+      cput: ['method1', 'method2', 'method3'],
+      smu: ['smu-six-excl-lo'],
+      uzulu: ['uzulu-six-band7'],
+      mut: ['mut-best-six'],
+    }
+    assert(allowedByUniversity[row.uni]?.includes(row.apsMethod), `Course ${row.id} has an invalid or misplaced APS method "${row.apsMethod}" for ${row.uni}.`)
   }
   if (row.uni === 'cput') {
     assert(Boolean(row.apsMethod), `CPUT course ${row.id} must specify its published APS method.`)
