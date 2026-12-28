@@ -2,15 +2,23 @@
 
 ## 1. Branch and release procedure
 
-`main` is the GitHub Pages production branch. At the time of this work, PR #3 (`development/aps-accuracy-and-tvet-programmes` → `main`) is open and contains 1,000+ commits of APS and TVET audit work that must not be discarded. The completion branch `completion/full-product-integration-2026-12-27` already contains `main`, the PR #3 development head and the completion commits (verified by `git merge-base --is-ancestor`), so its pull request targets `main` directly and consolidates PR #3 rather than discarding or orphaning history.
+`main` is the GitHub Pages production branch. Repository state was rechecked on 28 December 2026:
+
+- PR #3 (`development/aps-accuracy-and-tvet-programmes` → `main`) was merged on 27 December 2026. Its APS/TVET development history is already incorporated into `main`; it is not an open pull request or a pending release gate.
+- PR #13 integrated the website, NSC estimator, Careers/Planner, Guide and separate Explorer/Planner mobile applications. PR #15 then configured the seven previously pending university APS methods. Both are merged.
+- PR #14 remains a separate open pull request for Guide trust/consent and APS source-monitoring work; it does not include the later five-commit change set described below.
+- The historical development branch was fast-forwarded to the current `main` head (`2088098d2ea3da77835671afd8d66cc7d725fab0`) and now contains five additional commits for malformed-profile fail-closed handling, APS audit consistency and CI maintenance-test coverage. Those five commits are not yet in `main`. No new pull request was created in this work session.
 
 Safe release sequence:
 
-1. Open the pull request from `completion/full-product-integration-2026-12-27` to `main` and confirm exact-head GitHub Actions (`Bokamoso build check`) passes. Do not use `npm audit fix --force` or overwrite conflicted files with old `main` versions.
-2. Review the consolidated PR (and reconcile PR #3, which is a subset of its history). Confirm unresolved APS methods remain unscored, confirm programme completeness caveats are still displayed, and check source links and package identity (`bokamoso`).
-3. Merge PR #3 into `main` only with maintainer approval. The current `ci.yml` and `deploy.yml` files are unchanged on this branch because the connected GitHub OAuth token lacks the `workflow` scope required to edit workflow YAML. To keep CI coverage strong without bypassing that scope, root `test:admissions` (already run by the existing `Bokamoso build check` workflow) now chains `test:nsc`, `test:platform`, `test:guide`, `test:mobile-api` and `test:mobile-core` after the admissions suite. Once a GitHub OAuth connection with `workflow` scope is available, also add `npm run typecheck:mobile` (after `npm install --prefix mobile` on Node 24), `npm audit --prefix mobile --audit-level=high`, the two Metro `expo export` commands and the Playwright E2E (`npm run test:e2e`) to `ci.yml` and `deploy.yml` before relying on them as hosted merge gates.
-4. Test the deployed GitHub Pages URL after Actions finishes: wizard marks and local persistence, invalid mark handling, results counted/excluded display, all seven pending university cards, NSC planner non-English LOIT, career expansion links, TVET search filters and pagination limits, planner compare/export/print, and Guide fallback or live API mode.
-5. Link checking: run an automated HTTP link sample plus manual checks of CAO, NSFAS, university application portals and all external sources opened from the top course cards. HTTP 403 from bot protection is not proof a human-facing link is broken; inspect manually.
+1. Review the exact feature-branch diff against `main`; preserve the current branch history and do not push directly to `main`.
+2. Require the exact-head `Bokamoso build check` run to complete successfully. The workflow must include data validation, lint, admissions/NSC/platform/Guide/mobile/maintenance tests, service-worker tests, TVET directory tests and the production build.
+3. A maintainer must decide the appropriate review/release path for the five-commit delta. PR #3 is already merged and must not be treated as open or reused as though it were an active review.
+4. Do not merge or deploy without owner approval. The Pages deployment workflow runs from `main`; a successful branch build is not evidence that the new commits have been deployed.
+5. After an approved deployment, test the live GitHub Pages URL: wizard marks and local persistence, invalid mark handling, results counted/excluded display, configured and review-only university cards, NSC planner non-English LOIT, career pathways, TVET search filters/pagination, planner compare/export/print, and Guide fallback or live API mode.
+6. Run automated HTTP link sampling plus manual checks of CAO, NSFAS, university application portals and external sources opened from top course cards. An HTTP 403 caused by bot protection is not proof a human-facing link is broken; inspect manually.
+
+The current `ci.yml` and `deploy.yml` workflow files have not been changed in this update. The connected GitHub OAuth token has previously lacked the `workflow` scope required to edit workflow YAML. Instead, root `test:admissions` (already invoked by the existing pull-request workflow) now chains `test:nsc`, `test:platform`, `test:guide`, `test:mobile-api`, `test:mobile-core` and `test:maintenance`. This brings the source-monitor regression suite into hosted CI without changing workflow permissions. Once the OAuth connection supports the `workflow` scope, consider adding `npm run typecheck:mobile` (after `npm install --prefix mobile` on Node 24), `npm audit --prefix mobile --audit-level=high`, the two Metro `expo export` commands and the Playwright E2E (`npm run test:e2e`) to `ci.yml` and `deploy.yml` before relying on them as hosted merge gates.
 
 ## 2. Automated and manual QA matrix
 
