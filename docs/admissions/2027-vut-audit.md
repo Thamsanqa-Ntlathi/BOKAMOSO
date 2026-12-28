@@ -303,3 +303,11 @@ This is strong, intake-labelled evidence for the FMS base scale and LO exclusion
 Source: [VUT 2027 FMS prospectus](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf), printed page 5.
 
 **Decision:** do not mark VUT university-wide as complete. The FMS base scale is verified, but subject-selection and bonus-stacking conditions remain open and other faculties are not covered by this FMS table.
+
+## FMS generic NSC subject slots clarified — 28 December 2026
+
+The Senate-approved 2027 FMS prospectus's generic admission section immediately before its APS table enumerates the standard NSC examination set as: one Home Language; one Home or First Additional Language; Mathematics, Technical Mathematics or Mathematical Literacy; Life Orientation; and three other subjects. The following APS section says admission is based on these criteria with qualification-specific additional requirements, then provides the FMS base points and the Maths/Language/Other bonus columns. This is stronger evidence for a **six academic-slot plus LO-excluded FMS structure** than a points table viewed in isolation.
+
+The remaining ambiguity is narrower than before: the prospectus does not specify what to do when a learner has more than the three “other subjects” listed in the standard set, nor does it define exactly which language or other-subject achievement triggers each category bonus in every combination. Individual Accountancy diploma tables add “Accounting and Mathematics” under a separate programme bonus heading, but do not state in a calculation example whether this is additional to all applicable general category bonuses or how to cap/sequence the additions.
+
+**Decision:** treat the six academic slots as the likely standard FMS basket for research, but do not calculate or compare a learner's VUT FMS score until the three-other-subject selection and bonus order are confirmed. No FMS rule is generalised to the other VUT faculties.

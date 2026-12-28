@@ -85,3 +85,7 @@ The original seven-institution conclusion remains unchanged, but this pass extra
 - **VUT:** the official 2027 FMS prospectus has a complete 1–8 NSC scale and LO exclusion. Subject selection and interactions between general bonuses and course-specific bonuses remain unconfirmed; other faculties are not covered by this FMS table.
 
 The individual audits carry page-level detail and official links. No one of the seven institution-wide calculators is promoted to verified.
+
+## VUT subject-basket clarification — 28 December 2026
+
+The official 2027 FMS prospectus now provides stronger context for the base APS basket: its generic NSC admission list explicitly names one Home Language, one Home/First Additional Language, one Mathematics/Technical Mathematics/Mathematical Literacy subject, LO and three other subjects. The adjacent APS section then excludes LO and publishes the 1–8 conversion plus Maths/Language/Other bonuses. This indicates six academic categories plus LO for an ordinary seven-subject NSC learner. It still does not explain the treatment of extra subjects or exactly how the bonus columns and course-specific Accountancy bonus conditions combine. VUT therefore remains institution-wide pending.
