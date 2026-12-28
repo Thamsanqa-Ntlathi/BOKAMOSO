@@ -2,58 +2,39 @@ import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 
 const server = await createServer({
+  configFile: './vite.config.ts',
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
-  logLevel: 'silent',
+  // The admission suite imports modules directly through ssrLoadModule; it
+  // does not serve browser pages, so dependency discovery only starts a scan
+  // that races with server.close() during teardown.
   optimizeDeps: { noDiscovery: true, include: [] },
+  logLevel: 'error',
 })
 
 
 
-const sectionFiles = [
-  './admissions-sections/part-1.mjs',
-  './admissions-sections/part-2.mjs',
-  './admissions-sections/part-3.mjs',
-  './admissions-sections/part-4.mjs',
-]
-
-let testContext
+import { runAdmissionsPart1 } from './admissions-sections/part-1.mjs'
+import { runAdmissionsPart2 } from './admissions-sections/part-2.mjs'
+import { runAdmissionsPart3 } from './admissions-sections/part-3.mjs'
+import { runAdmissionsPart4 } from './admissions-sections/part-4.mjs'
 
 try {
-  const { COURSES } = await server.ssrLoadModule('/src/data/active-courses.ts')
-  const { UNIVERSITIES, UNIVERSITY_MAP } = await server.ssrLoadModule('/src/data/universities.ts')
-  const { SUBJECTS } = await server.ssrLoadModule('/src/data/subjects.ts')
-  const { evaluateCourse, computeCareerMatches, computeNscPass, computeNscPassDetails, computeAps, getEffectiveRequirementMin, requirementLabel } = await server.ssrLoadModule('/src/lib/aps.ts')
-  const matching = await server.ssrLoadModule('/src/lib/matching.ts')
-  const { computeBestSix } = await server.ssrLoadModule('/src/lib/aps.ts')
-
-  const admissionsModule = await import('./test-admissions-sections.mjs').catch(() => null)
-  void admissionsModule
-
-  testContext = {
-    assert,
-    server,
-    COURSES,
-    UNIVERSITIES,
-    UNIVERSITY_MAP,
-    SUBJECTS,
-    evaluateCourse,
-    computeCareerMatches,
-    computeNscPass,
-    computeNscPassDetails,
-    computeAps,
-    getEffectiveRequirementMin,
-    requirementLabel,
-    matching,
-    computeBestSix,
-  }
-
-  for (const sectionFile of sectionFiles) {
-    const section = await import(sectionFile)
-    await section.runSection(testContext)
-  }
-
-  console.log(`Admission checks passed: ${UNIVERSITIES.length} institutions, ${COURSES.length} programme records, 0 pending institutions remaining (fail-closed pending guard verified synthetically).`)
+  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
+    server.ssrLoadModule('/src/lib/aps.ts'),
+    server.ssrLoadModule('/src/data/universities.ts'),
+    server.ssrLoadModule('/src/lib/matching.ts'),
+    server.ssrLoadModule('/src/data/active-courses.ts'),
+    server.ssrLoadModule('/src/lib/chat.ts'),
+    server.ssrLoadModule('/src/lib/deadlines.ts'),
+    server.ssrLoadModule('/src/data/subjects.ts'),
+    server.ssrLoadModule('/src/hooks/useProfile.ts'),
+  ])
+  let testContext = { assert, computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs, UNIVERSITY_MAP, evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor, COURSES, getReply, getApplicationDeadlineStatus, getCalendarEventStatus, SUBJECTS, parseStoredProfile }
+  testContext = { ...testContext, ...runAdmissionsPart1(testContext) }
+  testContext = { ...testContext, ...runAdmissionsPart2(testContext) }
+  testContext = { ...testContext, ...runAdmissionsPart3(testContext) }
+  testContext = { ...testContext, ...runAdmissionsPart4(testContext) }
 } finally {
   await server.close()
 }

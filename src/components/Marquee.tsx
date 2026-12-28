@@ -1,20 +1,32 @@
 const ITEMS = [
-  '26 public universities · 26 configured APS/AP scoring methods',
+  '26 public universities · 26 configured APS/AP methods',
   'University & faculty rules clearly scoped — never guessed',
-  '519 official programme records from university prospectuses',
-  'NSC pass estimator · bachelor, diploma & higher certificate',
-  'Guidance grounded in official documents, never invented cutoffs',
+  'UCT counts every percentage',
+  'Wits includes LO in its seven-subject score',
+  'UKZN & NWU award 8 points for 90%+',
+  'CUT and UFS add a Life Orientation component',
+  'TVET routes across all 50 public colleges',
 ]
 
-export function Marquee() {
+export default function Marquee() {
   const row = [...ITEMS, ...ITEMS]
   return (
-    <div className="overflow-hidden border-y border-cocoa-700/15 bg-cocoa-800 py-3 text-cream-50" aria-label="Bokamoso data highlights">
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap px-5 text-xs font-semibold tracking-[0.12em] uppercase">
-        {row.map((item, index) => (
-          <span key={index} className="inline-flex items-center gap-10">
-            <span>{item}</span>
-            <span className="text-amber-300" aria-hidden>✦</span>
+    <div
+      aria-hidden
+      className="overflow-hidden py-3"
+      style={{ background: 'var(--ok-amber)' }}
+    >
+      <div className="animate-marquee flex w-max items-center gap-10">
+        {row.map((item, i) => (
+          <span
+            key={i}
+            className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em]"
+            style={{ color: 'var(--ok-ink)' }}
+          >
+            {item}
+            <span className="mx-5" style={{ color: 'var(--ok-ink-soft)' }}>
+              ✦
+            </span>
           </span>
         ))}
       </div>

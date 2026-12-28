@@ -4,7 +4,7 @@ import { createServer } from 'vite'
 
 const server = await createServer({ configFile: './vite.config.ts', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'error' })
 try {
-  const { COURSES } = await server.ssrLoadModule('/src/data/courses.ts')
+  const { COURSES } = await server.ssrLoadModule('/src/data/active-courses.ts')
   assert.equal(new Set(COURSES.map((course) => course.id)).size, COURSES.length, 'Programme IDs must be unique')
   const keys = COURSES.map((course) => [course.uni, course.name, course.programmeCode || '', course.pathway ? 'alternative' : 'main'].join('|'))
   assert.equal(new Set(keys).size, keys.length, 'Duplicate programme identity keys found')

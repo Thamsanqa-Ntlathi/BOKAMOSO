@@ -25,7 +25,7 @@ try {
     return response.json()
   }
 
-  // Mobile client marks -> server engine round-trip for complete, incomplete, pending and invalid profiles.
+  // Mobile client marks -> server engine round-trip for complete, incomplete and invalid profiles.
   const completeLearner = { grade: '12', targetUniversity: 'up', interests: [], subjects: [
     { subject: 'english-hl', mark: '70' }, { subject: 'maths', mark: '70' }, { subject: 'history', mark: '60' },
     { subject: 'geography', mark: '60' }, { subject: 'life-sciences', mark: '60' }, { subject: 'accounting', mark: '60' },
@@ -45,11 +45,15 @@ try {
   assert.equal(partialView.totalDisplay, '—')
   assert.match(partialView.statusLabel, /Incomplete/)
 
-  const pendingPayload = await postAps('ufh', converted.subjects)
-  assert.equal(pendingPayload.status, 'pending-unverified')
-  const pendingView = core.mapServerApsResponse('ufh', pendingPayload)
-  assert.equal(pendingView.numericScore, null, 'Pending institution never displays numeric score on mobile')
-  assert.equal(pendingView.max, 0)
+  const ufhMissingLoPayload = await postAps('ufh', converted.subjects)
+  assert.equal(ufhMissingLoPayload.status, 'incomplete')
+  const ufhMissingLoView = core.mapServerApsResponse('ufh', ufhMissingLoPayload)
+  assert.equal(ufhMissingLoView.numericScore, null, 'Incomplete UFH profile without Life Orientation never displays numeric score on mobile')
+  const ufhCompletePayload = await postAps('ufh', [...converted.subjects, { subject: 'life-orientation', mark: 90 }])
+  assert.equal(ufhCompletePayload.status, 'estimated')
+  const ufhCompleteView = core.mapServerApsResponse('ufh', ufhCompletePayload)
+  assert.equal(ufhCompleteView.numericScore, 36, 'UFH 32 non-LO points plus LO capped at 4 must display as 36 on mobile')
+  assert.equal(ufhCompleteView.max, 52)
 
   const invalidPayload = await postAps('up', [{ subject: 'maths', mark: 101 }])
   assert.equal(invalidPayload.status, 'invalid')
@@ -104,7 +108,7 @@ try {
   assert.ok(compared.every((row) => !row.thresholdLabel.includes('APS 0')), 'Mobile comparison never displays APS 0')
   assert.match(core.mapServerGuideResponse({}).text, /no text/i)
 
-  console.log('Mobile API contract checks passed: live /api/v1/aps complete/incomplete/pending/invalid mapping, Guide consent boundary and source citations, TVET status filters, local reference/NSC/projection/comparison fail-closed rules.')
+  console.log('Mobile API contract checks passed: live /api/v1/aps complete/incomplete/invalid mapping, Guide consent boundary and source citations, TVET status filters, local reference/NSC/projection/comparison fail-closed rules.')
 } finally {
   await new Promise((resolve) => server.close(resolve))
 }
