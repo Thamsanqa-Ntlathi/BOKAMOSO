@@ -1,5 +1,6 @@
 # University of Zululand (UNIZULU) — APS verification audit
 
+> **Current status (28 December 2026): CONFIGURED — method activated.** UNIZULU (`uzulu`) is no longer `pending`. FED/FCAL six-subject 8-point scale excluding LO (max 48), with FSAE 2026 Handbook p. 12 six-subject 1–7 scale (max 42) applied via `uzulu-six-band7` on FSAE courses (exact-80% boundary review-flagged). FHSS and unresolved CS / CAO-index-only routes remain review-only. Sections below preserve the pre-resolution audit trail for provenance.
 **Reviewed:** 26 December 2026  
 **Decision:** pending — no common 2027 university-wide method is verified.
 
