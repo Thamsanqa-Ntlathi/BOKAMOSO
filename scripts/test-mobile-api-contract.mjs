@@ -58,8 +58,16 @@ try {
   const invalidPayload = await postAps('up', [{ subject: 'maths', mark: 101 }])
   assert.equal(invalidPayload.status, 'invalid')
   assert.equal(core.mapServerApsResponse('up', invalidPayload).numericScore, null)
-  const unknownView = core.mapServerApsResponse('unknown-uni', { status: 'estimated', result: { total: 40, max: 42 } })
-  assert.ok(unknownView.numericScore !== null || unknownView.status === 'estimated')
+  const unknownView = core.mapServerApsResponse('unknown-uni', { status: 'estimated', result: { total: 40, max: 42, counted: [{ subject: 'maths', mark: 80, points: 7 }] } })
+  assert.equal(unknownView.numericScore, null, 'Unknown university ids must never display a server-provided estimate')
+  assert.equal(unknownView.totalDisplay, '—')
+  assert.equal(unknownView.max, 0)
+  assert.equal(unknownView.counted.length, 0, 'Untrusted counted-subject details must be hidden with an unknown university result')
+  for (const invalidResult of [{ total: -1, max: 42 }, { total: 43, max: 42 }, { total: 40, max: 0 }, { total: 40, max: Number.POSITIVE_INFINITY }]) {
+    const invalidView = core.mapServerApsResponse('up', { status: 'estimated', result: invalidResult })
+    assert.equal(invalidView.numericScore, null, `Impossible score range must fail closed: ${JSON.stringify(invalidResult)}`)
+    assert.equal(invalidView.totalDisplay, '—')
+  }
 
   // Guide mobile contract: consent off excludes marks from AI prompt; consent on includes only valid marks.
   const guideAsk = async (consentToUseMarks) => {
