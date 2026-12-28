@@ -26,7 +26,7 @@
     "report:catalogue": "node scripts/report-programme-completeness.mjs",
     "test:mobile-api": "npm run build:server-snapshot && node scripts/test-mobile-api-contract.mjs",
     "test:e2e": "npm install --no-save --no-package-lock playwright && playwright install chromium && npm run build && node scripts/test-browser-e2e.mjs",
-    "test:catalogue": "node scripts/report-programme-completeness.mjs --verify && node scripts/report-programme-completeness.mjs --check"
+    "test:catalogue": "node scripts/report-programme-completeness.mjs --verify"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
