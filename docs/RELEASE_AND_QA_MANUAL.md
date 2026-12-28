@@ -6,14 +6,14 @@
 
 - PR #3 (`development/aps-accuracy-and-tvet-programmes` → `main`) was merged on 27 December 2026. Its APS/TVET development history is already incorporated into `main`; it is not an open pull request or a pending release gate.
 - PR #13 integrated the website, NSC estimator, Careers/Planner, Guide and separate Explorer/Planner mobile applications. PR #15 then configured the seven previously pending university APS methods. Both are merged.
-- PR #14 remains a separate open pull request for Guide trust/consent and APS source-monitoring work; it does not include the later nine-commit change set described below.
-- The historical development branch was fast-forwarded to the current `main` head (`2088098d2ea3da77835671afd8d66cc7d725fab0`) and now contains nine additional commits for malformed-profile fail-closed handling, APS audit consistency and CI maintenance-test coverage. Those nine commits are not yet in `main`. No new pull request was created in this work session.
+- PR #14 remains a separate open pull request for Guide trust/consent and APS source-monitoring work; it does not include the new development delta described below.
+- The historical development branch was fast-forwarded to the current `main` head (`2088098d2ea3da77835671afd8d66cc7d725fab0`) and now contains additional development commits for malformed-profile fail-closed handling, APS audit consistency and CI maintenance-test coverage. Those commits are not yet in `main`. No new pull request was created in this work session.
 
 Safe release sequence:
 
 1. Review the exact feature-branch diff against `main`; preserve the current branch history and do not push directly to `main`.
 2. Require the exact-head `Bokamoso build check` run to complete successfully. The workflow must include data validation, lint, admissions/NSC/platform/Guide/mobile/maintenance tests, service-worker tests, TVET directory tests and the production build.
-3. A maintainer must decide the appropriate review/release path for the nine-commit delta. PR #3 is already merged and must not be treated as open or reused as though it were an active review.
+3. A maintainer must decide the appropriate review/release path for the development delta. PR #3 is already merged and must not be treated as open or reused as though it were an active review.
 4. Do not merge or deploy without owner approval. The Pages deployment workflow runs from `main`; a successful branch build is not evidence that the new commits have been deployed.
 5. After an approved deployment, test the live GitHub Pages URL: wizard marks and local persistence, invalid mark handling, results counted/excluded display, configured and review-only university cards, NSC planner non-English LOIT, career pathways, TVET search filters/pagination, planner compare/export/print, and Guide fallback or live API mode.
 6. Run automated HTTP link sampling plus manual checks of CAO, NSFAS, university application portals and external sources opened from top course cards. An HTTP 403 caused by bot protection is not proof a human-facing link is broken; inspect manually.
