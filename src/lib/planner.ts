@@ -1,5 +1,5 @@
 import type { Course, LearnerProfile } from '@/types'
-import { COURSES } from '@/data/courses'
+import { COURSES } from '@/data/active-courses'
 import { UNIVERSITIES, UNIVERSITY_MAP } from '@/data/universities'
 import { getApplicationDeadlineStatus, getCalendarEventStatus } from './deadlines'
 import { hasPublishedApsFloor } from './matching'

@@ -55,7 +55,7 @@ export default function Hero({ onStart, onChat, hasResults }: Props) {
 
         <dl className="animate-rise mt-14 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
           {[
-            ['26', 'public universities listed: 19 configured methods, 7 clearly marked pending'],
+            ['26', 'public universities listed with 26 configured APS/AP scoring methods'],
             ['519', 'source-linked university programme records for comparison'],
             ['50', 'public TVET colleges in the directory, with thousands of listed routes'],
           ].map(([num, label]) => (

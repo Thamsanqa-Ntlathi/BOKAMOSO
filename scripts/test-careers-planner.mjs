@@ -7,7 +7,7 @@ try {
   const { careerUniversityCourses, careerTvetRoutes, matchCareers } = await server.ssrLoadModule('/src/lib/careers.ts')
   const { SUBJECTS, INTERESTS } = await server.ssrLoadModule('/src/data/subjects.ts')
   const { UNIVERSITY_MAP } = await server.ssrLoadModule('/src/data/universities.ts')
-  const { COURSES } = await server.ssrLoadModule('/src/data/courses.ts')
+  const { COURSES } = await server.ssrLoadModule('/src/data/active-courses.ts')
   const { parsePlannerState } = await server.ssrLoadModule('/src/hooks/usePlanner.ts')
   const { buildApplicationCalendar, buildPersonalNextSteps, buildPlannerSummaryText, formatProgrammeThreshold } = await server.ssrLoadModule('/src/lib/planner.ts')
   const { requestGuideReply } = await server.ssrLoadModule('/src/lib/guideService.ts')
@@ -60,7 +60,7 @@ try {
 
   const chatFallback = await requestGuideReply('What is happening with my UFH APS?', { profile: learner, selectedUnis: [UNIVERSITY_MAP.ufh] }, [], false)
   assert.equal(chatFallback.role, 'assistant')
-  assert.match(chatFallback.text, /unverified|not configured/)
+  assert.match(chatFallback.text, /unverified|not configured|not connected/)
   assert.ok(chatFallback.sources && chatFallback.sources.length > 0 && chatFallback.sources.every((s) => s.url.startsWith('https://')))
 
   console.log(`Career and planner checks passed: ${CAREERS.length} structured careers with sources, university/TVET links and vocational pathways; interest/search matching; planner storage sanitisation; non-inferred calendar rules; marks-free default export; offline Guide fallback.`)

@@ -4,7 +4,7 @@ import { createServer } from 'vite'
 const server = await createServer({ configFile: './vite.config.ts', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'error' })
 try {
   const { UNIVERSITIES } = await server.ssrLoadModule('/src/data/universities.ts')
-  const { COURSES } = await server.ssrLoadModule('/src/data/courses.ts')
+  const { COURSES } = await server.ssrLoadModule('/src/data/active-courses.ts')
   const { TVET_COLLEGES } = await server.ssrLoadModule('/src/data/tvet.ts')
   const { ALL_TVET_OFFERINGS } = await server.ssrLoadModule('/src/data/tvetExpanded.ts')
   const registry = []

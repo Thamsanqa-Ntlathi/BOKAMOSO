@@ -7,7 +7,7 @@ try {
   const { getProfileInputIssue, computeAps } = await server.ssrLoadModule('/src/lib/aps.ts')
   const { evaluateCourse } = await server.ssrLoadModule('/src/lib/matching.ts')
   const { UNIVERSITIES, UNIVERSITY_MAP } = await server.ssrLoadModule('/src/data/universities.ts')
-  const { COURSES } = await server.ssrLoadModule('/src/data/courses.ts')
+  const { COURSES } = await server.ssrLoadModule('/src/data/active-courses.ts')
   const { parseStoredProfile } = await server.ssrLoadModule('/src/hooks/useProfile.ts')
 
   const makeProfile = (rows, grade = '12') => ({ name: '', grade, province: '', interests: [], schoolQuintile: 'unknown', subjects: rows.map(([subject, mark]) => ({ subject, mark })) })

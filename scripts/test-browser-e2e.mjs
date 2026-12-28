@@ -131,12 +131,12 @@ try {
   // Backwards navigation allowed; forward tab navigation works one step at a time.
   await institutionsTab.click()
   await page.getByRole('heading', { name: 'Institutions', exact: true }).waitFor()
-  await page.getByRole('button').filter({ has: page.getByText('University of Fort Hare', { exact: true }) }).click() // add a pending-method university
+  await page.getByRole('button').filter({ has: page.getByText('University of Fort Hare', { exact: true }) }).click() // add a newly configured university
   await page.getByRole('button', { name: '← Back' }).click()
   await page.getByRole('button', { name: 'Continue →' }).click()
   await page.getByRole('button', { name: 'See my results →' }).click()
   await page.locator('#results').waitFor({ state: 'visible' })
-  await page.getByText('Not verified').first().waitFor()
+  await page.getByText('out of 52').first().waitFor()
   await page.screenshot({ path: `${shotDir}/desktop-results.png` })
 
   // Save a programme from Results -> shortlist updates Planner.
@@ -260,13 +260,13 @@ try {
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByLabel('Message the guide').fill('What is happening with my UFH APS?')
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByRole('button', { name: 'Send message' }).click()
       await rpage.getByText('Verified-data fallback').first().waitFor({ timeout: 15000 })
-      await rpage.getByText(/unverified|not configured/i).first().waitFor()
+      await rpage.getByText(/unverified|not configured|not connected/i).first().waitFor()
     }
     assert.deepEqual(errs, [], `Static ${width}px errors: ${errs.join('; ')}`)
     await rctx.close()
   }
 
-  console.log('Browser E2E checks passed: sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, pending university Not verified card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
+  console.log('Browser E2E checks passed: sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
 } finally {
   await browser.close()
   await vite.close()

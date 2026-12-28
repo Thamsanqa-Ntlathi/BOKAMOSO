@@ -1,5 +1,6 @@
 # SMU admissions scoring audit
 
+> **Current status (28 December 2026): CONFIGURED — method activated.** SMU (`smu`) is no longer `pending`. verified full 1–7 NSC scale from the SMU Prospectus 2026/2027 (2027 intake; Pharmacy Table 2 p. 20 supplies the complete Pharmacy 0–29%=1 through 80–100%=7 table). Seven named subjects including LO at full points (max 49) on most health tables; six named subjects excluding LO (max 42) via course-level `smu-six-excl-lo` on 7 BSc/BSc-ECP records. School-points minima now map to exact percentages (40/50/60%). Nursing, MBChB-ECP and Oral Hygiene conflicts remain in `admissionReview`. Sections below preserve the pre-resolution audit trail for provenance.
 **Reviewed:** 27 December 2026  
 **Institution:** Sefako Makgatho Health Sciences University  
 **Current application cycle:** 2027 (application notice checked separately)  

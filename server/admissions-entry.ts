@@ -29,6 +29,10 @@ const MISSING_INPUT_NOTE = new RegExp([
   'programme-required subjects (?:have not been entered|are missing)',
   'course-required subjects have not been entered',
   'Category 3 subject has not been entered',
+  'Add Life Orientation to complete',
+  'Add English to complete UMP',
+  'Add one other recognised language alongside English',
+  'Add Mathematics or Mathematical Literacy to complete UMP',
 ].join('|'), 'i')
 
 export function hasCompleteApsInputs(result: ApsResult): boolean {

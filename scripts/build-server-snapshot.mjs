@@ -12,7 +12,7 @@ const server = await createServer({
   logLevel: 'error',
 })
 try {
-  const { COURSES } = await server.ssrLoadModule('/src/data/courses.ts')
+  const { COURSES } = await server.ssrLoadModule('/src/data/active-courses.ts')
   const { UNIVERSITIES } = await server.ssrLoadModule('/src/data/universities.ts')
   const { TVET_COLLEGES } = await server.ssrLoadModule('/src/data/tvet.ts')
   const { ALL_TVET_OFFERINGS } = await server.ssrLoadModule('/src/data/tvetExpanded.ts')

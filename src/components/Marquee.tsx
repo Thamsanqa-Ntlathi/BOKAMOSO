@@ -1,6 +1,6 @@
 const ITEMS = [
-  '26 public universities · 19 configured APS/AP methods',
-  '7 unverified methods clearly flagged — never guessed',
+  '26 public universities · 26 configured APS/AP methods',
+  'University & faculty rules clearly scoped — never guessed',
   'UCT counts every percentage',
   'Wits includes LO in its seven-subject score',
   'UKZN & NWU award 8 points for 90%+',

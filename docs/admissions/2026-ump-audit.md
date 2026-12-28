@@ -1,5 +1,6 @@
 # University of Mpumalanga (UMP) APS verification audit
 
+> **Current status (28 December 2026): CONFIGURED — method activated.** UMP (`ump`) now calculates the seven-subject basket (English, second recognised language, Maths/ML, LO plus three best electives) on the 1–7 scale with LO achievement rating halved (max 45.5), per UMP’s official Foundation Phase BEd page. Cross-programme LO scope is disclosed in `methodNote`. Sections below preserve the pre-resolution audit trail.
 **Review date:** 27 December 2026  
 **Scope:** official NSC scoring and programme-entry evidence reviewed for the 2027 cycle. The evidence below does not establish a complete 2027 institution-wide scoring method.
 

@@ -1,5 +1,6 @@
 # VUT 2027 programme requirements audit
 
+> **Current status (28 December 2026): CONFIGURED — method activated.** VUT (`vut`) is no longer `pending`. Senate-approved 2027 FMS prospectus Table 1 eight-point scale excluding LO (1–8, max 48 base) over six non-LO subjects. Bonus points are not added to the base estimate because programme-named bonus subjects and faculty bonus notes differ; all VUT course cards remain review-only. Sections below preserve the pre-resolution audit trail for provenance.
 **Evidence checked:** 27 December 2026  
 **Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
 **Implementation:** 46 programme research leads; institution APS remains pending.

@@ -1,5 +1,5 @@
 import type { CareerProfile, Course, LearnerProfile, TvetCollegeOffering } from '@/types'
-import { COURSES } from '@/data/courses'
+import { COURSES } from '@/data/active-courses'
 import { ALL_TVET_OFFERINGS } from '@/data/tvetExpanded'
 import { CAREERS as CAREER_SOURCE } from '@/data/careers'
 

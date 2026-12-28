@@ -1,5 +1,6 @@
 # Sol Plaatje University (SPU) — 2027 APS verification audit
 
+> **Current status (28 December 2026): CONFIGURED — method activated.** SPU (`spu`) is no longer `pending`. authenticated 2027 Undergraduate Prospectus retrieved from SPU’s own `bit.ly/42LY3gF` menu link (resolving to SPU’s official Adobe InDesign publication `indd.adobe.com/view/57eda609-9efc-43e8-b806-791d2e347328`), matching the 2026 PDF table. Base 1–8, +2/+1 Maths and HL bonus, separate 0–4 LO column; six non-LO + LO summed (max 56). Sections below preserve the pre-resolution audit trail for provenance.
 **Checked:** 26 December 2026  
 **Decision:** pending — do not calculate an SPU score for the 2027 intake.
 
