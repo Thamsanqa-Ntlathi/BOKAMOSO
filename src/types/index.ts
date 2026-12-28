@@ -198,7 +198,7 @@ export interface CareerProfile {
   qualificationPathways: string[]
   courseKeywords: string[]
   tvetProgrammeNames: string[]
-   tvetKeywords: string[]
+  tvetKeywords: string[]
   alternativeRoutes: string
   sources: { label: string; url: string }[]
   disclaimer: string
