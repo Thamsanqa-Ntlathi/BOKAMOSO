@@ -189,7 +189,7 @@ npm run preview
 - Mopani South East TVET College: [NC(V) programme listings](https://mopanicollege.edu.za/national-certificate-vocational/) and [NATED / Report 191 programme listings](https://mopanicollege.edu.za/nated-report-191-programmes/). Its 2026/2027 prospectus says Business Studies N4 is a teach-out stage for repeaters, not a new-entrant intake in 2026; the programme card retains that qualification caveat.
 - Ekurhuleni West TVET College: [current programme listings](https://www.ewc.edu.za/programmes.html).
 - South West Gauteng TVET College: [NC(V) programme families](https://www.swgc.co.za/ncv/) and [Report 191 / NATED N1–N6](https://www.swgc.co.za/report-191-nated-n1-n6/). The live pages list programme categories and levels, but do not assign every route to a campus.
-- University of Pretoria: [2027 undergraduate prospectus](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf?VersionId=vw30gCBk2BMAXzOhFSBflmkFOHOMFOoa)
+- University of Pretoria: [2027 undergraduate prospectus](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf?VersionId=vw30gCBk2BMAXzOhFSBflmkFOHOMFOoa) and [Bokamoso's 2027 programme-source cross-reference](docs/admissions/2027-up-programme-source-audit.md)
 - University of Johannesburg: [2027 undergraduate prospectus](https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf)
 - NWU: [2027 undergraduate prospectus](https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/2027%20Prospectus/2027%20Undergraduate%20Prospectus.pdf)
 - UFS: [2027 undergraduate prospectus](https://www.ufs.ac.za/docs/librariesprovider44/undergraduate/ufs---ug-prospectus-2027---jan.pdf)
