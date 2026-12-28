@@ -1,4 +1,4 @@
-import type { ApsResult, LearnerProfile, SubjectMark, University } from '@/types'
+import type { ApsResult, CourseApsMethod, CputApsMethod, LearnerProfile, SubjectMark, University } from '@/types'
 import { SUBJECTS, ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/subjects'
 
 type Mark = { subject: string; mark: number }
@@ -87,6 +87,27 @@ export const bandCut = (pct: number): number =>
 export const bandUfs = (pct: number): number =>
   pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
 
+/** UFH General Prospectus 2026 Table 1: University APS 0–8 with 0–29% = 0. */
+export const bandUfh = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
+
+/** SPU base points score (identical 2026 and 2027 prospectus table): 1–8 with 90–100% = 8. */
+export const bandSpuBase = band8
+
+/** SPU additional points for Mathematics and any official Home Language (HL): +2 from 60%, +1 from 40%. */
+export const spuBonus = (pct: number): number => (pct >= 60 ? 2 : pct >= 40 ? 1 : 0)
+
+/** SPU separate Life Orientation column: 4/3/2/1 at 90/80/70/60 bands, 0 below 60%. */
+export const spuLoPoints = (pct: number): number =>
+  pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
+
+/** MUT published bands (40–100% = 3–8). Marks below 40% are omitted in MUT's table and provisionally 0 (review-flagged). */
+export const bandMut = (pct: number): number =>
+  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
+
+const nonLoOnlyGroups = (groups: string[][]): string[][] =>
+  groups.filter((group) => group.some((key) => key !== 'life-orientation' && !key.startsWith('ap-')))
+
 const witsScale = (pct: number, kind: 'core' | 'lo' | 'other'): number => {
   if (kind === 'lo') return pct >= 90 ? 4 : pct >= 80 ? 3 : pct >= 70 ? 2 : pct >= 60 ? 1 : 0
   if (kind === 'other') return pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : 0
@@ -174,7 +195,7 @@ export function computeAps(
   profile: LearnerProfile,
   requiredSubjectGroups: string[][] = [],
   bonusSubjects: string[] = [],
-  cputMethod: 'method1' | 'method2' | 'method3' = 'method1',
+  courseMethod: CourseApsMethod = 'method1',
 ): ApsResult {
   const marks = validMarks(profile)
   const res = baseResult(uni)
@@ -539,9 +560,10 @@ export function computeAps(
         method2: 'Method 2 — English, double Mathematics, double Physical Sciences, one other',
         method3: 'Method 3 — English, double Mathematics / Accounting when present, plus other subjects',
       } as const
-      res.formulaMethod = cputMethod
-      res.formulaLabel = formulaLabels[cputMethod]
-      res.max = cputMethod === 'method3' ? 80 : 60
+      const cputFormula: CputApsMethod = courseMethod === 'method2' || courseMethod === 'method3' ? courseMethod : 'method1'
+      res.formulaMethod = cputFormula
+      res.formulaLabel = formulaLabels[cputFormula]
+      res.max = cputFormula === 'method3' ? 80 : 60
 
       const add = (mark: Mark, weight = 1) => {
         res.counted.push({
@@ -552,7 +574,7 @@ export function computeAps(
         })
       }
 
-      if (cputMethod === 'method1') {
+      if (cputFormula === 'method1') {
         // Method 1 uses the six highest subject percentages and includes
         // programme-required subjects in those six where the programme names them.
         const chosen = chooseSubjects(pool, 6, requiredSubjectGroups)
@@ -563,7 +585,7 @@ export function computeAps(
         if (requiredSubjectGroups.some((group) => !bestIn(pool, group))) {
           res.notes.push('One or more programme-required subjects are missing from the CPUT Method 1 profile.')
         }
-      } else if (cputMethod === 'method2') {
+      } else if (cputFormula === 'method2') {
         // The published method weights Mathematics and Physical Sciences twice.
         const english = bestIn(pool, ENGLISH)
         const mathematics = bestIn(pool, ['maths'])
@@ -772,6 +794,218 @@ export function computeAps(
           mark: m.mark,
           reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects',
         })
+      }
+      return res
+    }
+
+    case 'ufh': {
+      // UFH General Prospectus 2026 rules 3.5.3–3.5.5: seven subjects total —
+      // six 20-credit non-LO subjects plus Life Orientation capped at 4 points —
+      // on Table 1's University APS scale (0–29% = 0 through 90–100% = 8).
+      // 2027 Study Guide cross-checks confirm minimum sums (for example 26, 28, 32).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosenNonLo = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+      const lo = bestIn(marks, ['life-orientation'])
+      for (const m of chosenNonLo) res.counted.push({ subject: m.subject, mark: m.mark, points: bandUfh(m.mark) })
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: Math.min(bandUfh(lo.mark), 4) })
+      res.max = 52
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosenNonLo.length < 6) res.notes.push(`Only ${chosenNonLo.length} of six non-Life Orientation subjects are entered for UFH. Add more 20-credit subject marks for a complete APS estimate.`)
+      if (!lo) res.notes.push('Add Life Orientation to complete UFH’s seven-subject APS (Life Orientation is capped at 4 points).')
+      if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this course-specific UFH APS may be incomplete.')
+      }
+      if (pool.length > 6) {
+        res.notes.push('More than six non-Life Orientation subjects were entered; Bokamoso includes programme-required subjects and then the highest marks among the six 20-credit slots. Confirm final subject selection with UFH.')
+      }
+      res.notes.push('UFH General Prospectus 2026 (Tables 1 and 2): six 20-credit subjects plus Life Orientation on the 0–8 University APS scale (90–100%=8 … 0–29%=0). Life Orientation is capped at a maximum of 4 points for all undergraduate programmes, giving a maximum of 52.')
+      for (const m of pool.filter((mark) => !chosenNonLo.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the six counted non-Life Orientation subjects' })
+      }
+      for (const m of marks.filter((mark) => isAP(mark.subject))) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Advanced Programme subjects are not included in this UFH APS' })
+      }
+      return res
+    }
+
+    case 'spu': {
+      // SPU 2027 Undergraduate Prospectus (and 2026 PDF) p. 4 / printed page 2:
+      // SPU base points 8..1, additional points for Mathematics and any HL (+2/+1),
+      // and separate Life Orientation points 4..0. Bokamoso sums 6 non-LO + LO (max 56).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosenNonLo = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+      const lo = bestIn(marks, ['life-orientation'])
+      for (const m of chosenNonLo) {
+        const bonus = m.subject === 'maths' || m.subject.endsWith('-hl') ? spuBonus(m.mark) : 0
+        res.counted.push({ subject: m.subject, mark: m.mark, points: bandSpuBase(m.mark) + bonus })
+      }
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: spuLoPoints(lo.mark) })
+      res.max = 56
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosenNonLo.length < 6) res.notes.push(`Only ${chosenNonLo.length} of six non-Life Orientation subjects are entered for SPU. Add more subject marks for a complete SPU estimate.`)
+      if (!lo) res.notes.push('Add Life Orientation to complete the seven-subject SPU estimate (Life Orientation uses its own 0–4 scale).')
+      if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this course-specific SPU APS may be incomplete.')
+      }
+      const countedHls = res.counted.filter((item) => item.subject.endsWith('-hl'))
+      if (countedHls.length > 1) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('More than one Home Language subject is included in this SPU estimate and both receive the Language (HL) bonus. SPU’s note says additional points apply to any official language taken as HL but does not explicitly describe multiple-HL stacking; confirm with SPU.')
+      }
+      res.notes.push('SPU 2027/2026 table: base 8 (90–100%) down to 1 (0–29%); +2 bonus at 60–100% and +1 at 40–59% for Mathematics and Home Languages; Life Orientation scored separately at 4/3/2/1 from 90/80/70/60% and 0 below 60%. Bokamoso sums six non-LO subjects plus Life Orientation (maximum 56); SPU’s table does not explicitly print the subject count, so confirm borderline selections with SPU.')
+      for (const m of pool.filter((mark) => !chosenNonLo.some((c) => c.subject === mark.subject)).slice(0, 4)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the six counted non-Life Orientation subjects' })
+      }
+      return res
+    }
+
+    case 'smu': {
+      // SMU Prospectus 2026/2027 (for 2027 intake): complete 1–7 conversion
+      // (80–100%=7 … 0–29%=1). Most health routes count 7 named subjects incl. LO
+      // at full points; S&T BSc/BSc-ECP use 6 named subjects excluding LO.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      if (courseMethod === 'smu-six-excl-lo') {
+        const chosen = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+        for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+        res.max = 42
+        res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+        if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of the six BSc subjects are entered. Add all six named non-Life Orientation subjects for a complete SMU BSc APS.`)
+        if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
+          res.notes.push('One or more programme-required subjects have not been entered; this course-specific SMU BSc APS may be incomplete.')
+        }
+        res.notes.push('SMU 2026/2027 Prospectus Science and Technology BSc/BSc-ECP tables: six named subjects excluding Life Orientation on the 1–7 scale (80–100%=7 … 0–29%=1), maximum 42. BSc minimum APS 25 and BSc-ECP minimum APS 24 apply alongside subject minimums.')
+        for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject))) {
+          res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from the SMU BSc/BSc-ECP APS' : isAP(m.subject) ? 'Advanced Programme subject is not counted' : 'Outside the six BSc subjects' })
+        }
+        return res
+      }
+      const chosenNonLo = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+      const lo = bestIn(marks, ['life-orientation'])
+      for (const m of chosenNonLo) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: band7(lo.mark) })
+      res.max = 49
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosenNonLo.length < 6) res.notes.push(`Only ${chosenNonLo.length} of the six non-Life Orientation subjects are entered. Add the remaining named subjects for a complete SMU APS.`)
+      if (!lo) res.notes.push('Add Life Orientation to complete SMU’s seven named subjects (LO is counted at full 1–7 points on SMU’s seven-subject tables).')
+      if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this course-specific SMU APS may be incomplete.')
+      }
+      res.notes.push('SMU 2026/2027 Prospectus 1–7 scale (80–100%=7 … 0–29%=1): seven named subjects including Life Orientation at full points on most health tables (maximum 49). SMU has no single free-choice basket; each course card applies its published subject basket, and S&T BSc courses use six subjects excluding LO (maximum 42).')
+      for (const m of marks.filter((mark) => !res.counted.some((c) => c.subject === mark.subject))) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subjects are not counted' : 'Outside the seven named SMU subjects for this route' })
+      }
+      return res
+    }
+
+    case 'vut': {
+      // VUT FMS 2027 Table 1: full 1–8 scale (90–100%=8 … 0–29%=1); LO excluded from
+      // all points and bonuses. Six-subject cap excl. LO is verified in 2027 sources.
+      // Faculty/programme bonus points are not added to this base estimate.
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      res.max = 48
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of six VUT subjects are entered. Add more non-Life Orientation subject marks for a complete six-subject base APS.`)
+      if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this course-specific VUT base APS may be incomplete.')
+      }
+      res.notes.push('VUT 2027 Table 1 base scale: six subjects excluding Life Orientation on 1–8 points (90–100%=8 … 0–29%=1), maximum base APS 48. Faculty and programme bonus points (e.g. named Accounting/Mathematics bonuses or FACS science bonuses) are NOT added here; VUT programme matches stay review-only where bonuses or faculty selection rules apply.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from VUT points and bonus calculations' : isAP(m.subject) ? 'Advanced Programme subject is not counted' : 'Outside the six counted VUT subjects' })
+      }
+      return res
+    }
+
+    case 'uzulu': {
+      // FED 2026 Handbook FED.1.20.2–1.20.3 and FCAL handbook: 6 subjects (four
+      // designated/prescribed + two recognised), LO excluded, 8-point table.
+      // FSAE 2026 Handbook p. 12: six best excl. LO on 1–7 scale (course override).
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      if (courseMethod === 'uzulu-six-band7') {
+        const chosen = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+        for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+        res.max = 42
+        res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+        if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of six FSAE subjects are entered. Add more non-Life Orientation marks for a complete FSAE estimate.`)
+        if (chosen.some((m) => m.mark === 80)) {
+          res.reviewNotes ??= []
+          res.reviewNotes.push('UNIZULU’s FSAE 2026 handbook table writes Level 7 as “>80%” while the national NSC Level 7 band starts at 80%. Bokamoso provisionally awards 7 points at exactly 80%; confirm any 80% subject mark with FSAE before relying on this score.')
+        }
+        res.notes.push('UNIZULU FSAE 2026 Handbook (Matriculation Points System, p. 12): best six subjects excluding Life Orientation on the NSC 1–7 scale, maximum 42. Programme minimums in FSAE tables are commonly 26, 28 or 30 points depending on the qualification.')
+        for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 5)) {
+          res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from FSAE APS' : isAP(m.subject) ? 'Advanced Programme subject is not counted' : 'Outside the best six FSAE subjects' })
+        }
+        return res
+      }
+      const chosen = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: band8(m.mark) })
+      res.max = 48
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < 6) res.notes.push(`Only ${chosen.length} of six UNIZULU subjects are entered. Add more non-Life Orientation marks for a complete APS estimate.`)
+      if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
+        res.notes.push('One or more programme-required subjects have not been entered; this course-specific UNIZULU APS may be incomplete.')
+      }
+      res.notes.push('UNIZULU Faculty of Education 2026 Handbook (FED.1.20.2–1.20.3) and FCAL handbook: six relevant subjects (four prescribed/designated and two recognised) excluding Life Orientation on the 8-point table (90–100%=8, 80–89%=7 … 0–29%=1), maximum 48. FSAE courses use a separate 1–7 basket and FHSS states five designated subjects with 26-point minimum without a conversion table.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded from UNIZULU APS' : isAP(m.subject) ? 'Advanced Programme subject is not counted' : 'Outside the six counted UNIZULU subjects' })
+      }
+      return res
+    }
+
+    case 'mut': {
+      // MUT official admission page & 2026 prospectus: best five subjects on the
+      // published table (40–49%=3 … 90–100%=8). Table omits 0–39%; general LO
+      // treatment unstated, so LO is excluded consistently with CAO MUT rows.
+      const limit = courseMethod === 'mut-best-six' ? 6 : 5
+      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
+      const chosen = chooseSubjects(pool, limit, nonLoOnlyGroups(requiredSubjectGroups))
+      for (const m of chosen) res.counted.push({ subject: m.subject, mark: m.mark, points: bandMut(m.mark) })
+      res.max = limit === 6 ? 48 : 40
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (chosen.length < limit) res.notes.push(`Only ${chosen.length} of ${limit === 5 ? 'five' : 'six'} eligible subjects are entered for MUT. Add more subject marks for a complete MUT estimate.`)
+      const belowForty = chosen.filter((m) => m.mark < 40)
+      if (belowForty.length > 0) {
+        res.reviewNotes ??= []
+        res.reviewNotes.push(`MUT’s published points table omits marks below 40%. Counted subject(s) below 40% (${belowForty.map((m) => `${subjectLabel(m.subject)} ${m.mark}%`).join(', ')}) are provisionally assigned 0 points here; confirm MUT’s treatment of below-40% marks before relying on this score.`)
+      }
+      res.notes.push('MUT’s official admission page describes points aggregates from the best five subjects on the published 8-point scale (40–49%=3 through 90–100%=8). Bokamoso excludes Life Orientation (consistent with CAO 2027 MUT conditions stating points excluding LO) and provisionally assigns 0 below 40% with a review flag. Specific routes (e.g. ICT best six excl. LO) can use a different basket.')
+      for (const m of marks.filter((mark) => !chosen.some((c) => c.subject === mark.subject)).slice(0, 5)) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isLO(m.subject) ? 'Life Orientation is excluded in this best-five estimate consistent with CAO MUT excluding-LO conditions' : isAP(m.subject) ? 'Advanced Programme subject is not counted' : 'Outside MUT’s best-five subjects' })
+      }
+      return res
+    }
+
+    case 'ump': {
+      // UMP official FP BEd page & 2026 Almanac G.2.2: four compulsories (English,
+      // one other recognised language, Maths/ML, LO) plus three best electives.
+      // Scale 1–7; LO achievement rating divided by 2 (max 3.5 LO; max 45.5 total).
+      const english = bestIn(marks, ENGLISH)
+      const otherLanguage = bestIn(marks.filter((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject)), LANGUAGES)
+      const maths = bestIn(marks, MATHS_ANY)
+      const lo = bestIn(marks, ['life-orientation'])
+      const compulsoryNonLo: Mark[] = []
+      for (const core of [english, otherLanguage, maths]) {
+        if (core && !compulsoryNonLo.some((item) => item.subject === core.subject)) compulsoryNonLo.push(core)
+      }
+      const compulsoryIds = new Set([...compulsoryNonLo.map((m) => m.subject), ...(lo ? [lo.subject] : [])])
+      const electivesPool = marks.filter((m) => !compulsoryIds.has(m.subject) && !isLO(m.subject) && !isAP(m.subject))
+      const compulsoryMatchedGroups = nonLoOnlyGroups(requiredSubjectGroups)
+        .filter((group) => !compulsoryNonLo.some((core) => group.includes(core.subject)))
+      const electives = chooseSubjects(electivesPool, 3, compulsoryMatchedGroups)
+      for (const m of compulsoryNonLo) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      for (const m of electives) res.counted.push({ subject: m.subject, mark: m.mark, points: band7(m.mark) })
+      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: band7(lo.mark) / 2 })
+      res.max = 45.5
+      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
+      if (!english) res.notes.push('Add English to complete UMP’s four compulsory subjects.')
+      if (!otherLanguage) res.notes.push('Add one other recognised language alongside English to complete UMP’s two-language compulsory requirement.')
+      if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy to complete UMP’s compulsory subjects.')
+      if (!lo) res.notes.push('Add Life Orientation to complete UMP’s prescribed seven subjects (LO is scored at half its achievement rating).')
+      if (electives.length < 3) res.notes.push(`Only ${electives.length} of the three elective subjects for UMP are entered. Add more elective subject marks for a complete UMP APS estimate.`)
+      res.notes.push('UMP publishes the seven-subject basket (four compulsories plus three best electives) and 1–7 scale with Life Orientation’s achievement rating divided by 2 (maximum 3.5 from LO, 45.5 overall) on its Foundation Phase BEd page. Other UMP programme pages publish APS floors and subject minima without restating LO weighting, so cross-programme confirmation is advised.')
+      for (const m of marks.filter((mark) => !res.counted.some((c) => c.subject === mark.subject))) {
+        res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted' : isLO(m.subject) ? 'Duplicate Life Orientation row is not counted twice' : 'Outside UMP’s four compulsories plus three best electives' })
       }
       return res
     }
