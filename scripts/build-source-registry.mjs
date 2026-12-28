@@ -27,7 +27,7 @@ try {
     { id: 'smu-science-technology-admissions', institution: 'SMU', url: 'https://www.smu.ac.za/schools/science-and-technology/science-and-technology-undergraduate-admission-requirements/', evidenceStatus: 'live-undated-school-rule' },
     { id: 'smu-dentistry-admissions', institution: 'SMU', url: 'https://www.smu.ac.za/schools/oral-health-sciences/oral-health-sciences-undergraduate-admission-requirements/', evidenceStatus: 'live-undated-school-rule' },
     { id: 'spu-undergraduate-prospectus-2026', institution: 'SPU', url: 'https://www.spu.ac.za/wp-content/uploads/2025/04/2026-Undergraduate-Prospectus.pdf', sourceYear: 2026, evidenceStatus: 'historical-prospectus' },
-    { id: 'spu-prospectus-index-2027-link', institution: 'SPU', url: 'https://www.spu.ac.za/index.php/prospectus-2026/', intakeYear: 2027, evidenceStatus: '2027-prospectus-index-short-link' },
+    { id: 'spu-prospectus-index-latest-link', institution: 'SPU', url: 'https://www.spu.ac.za/index.php/prospectus-2026/', evidenceStatus: 'latest-undergraduate-prospectus-index-target-unverified' },
     { id: 'spu-application-cycle-2027', institution: 'SPU', url: 'https://www.spu.ac.za/index.php/how-to-apply/', intakeYear: 2027, evidenceStatus: '2027-application-window' },
     { id: 'ufh-production-admissions-2027', institution: 'UFH', url: 'https://www.ufh.ac.za/admission', intakeYear: 2027, evidenceStatus: '2027-production-calculator' },
     { id: 'ufh-development-admissions-2027', institution: 'UFH', url: 'https://dev.ufh.ac.za/admission/', intakeYear: 2027, evidenceStatus: '2027-development-calculator-copy' },
