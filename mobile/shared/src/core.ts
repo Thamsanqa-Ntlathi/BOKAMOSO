@@ -230,7 +230,12 @@ export function mapServerApsResponse(uniId: string, payload: unknown): MobileAps
   const university = String(body.uni ?? result?.university ?? fallbackUni);
   const rawTotal = result && typeof result.total === 'number' ? result.total : NaN;
   const rawMax = result && typeof result.max === 'number' ? result.max : 0;
-  const canShowScore = status === 'estimated' && Number.isFinite(rawTotal) && rawMax > 0;
+  // Treat the API response as untrusted at the client boundary too: only known
+  // institutions and mathematically valid score ranges may produce a numeric result.
+  const knownUniversity = UNIVERSITY_FALLBACK.some((u) => u.id === uniId);
+  const canShowScore = knownUniversity && status === 'estimated'
+    && Number.isFinite(rawTotal) && Number.isFinite(rawMax)
+    && rawTotal >= 0 && rawMax > 0 && rawTotal <= rawMax;
   const counted = result && Array.isArray(result.counted)
     ? result.counted.filter((r): r is { subject: string; mark: number; points: number } => Boolean(r && typeof r.subject === 'string' && typeof r.mark === 'number' && typeof r.points === 'number')).map((r) => ({ subject: r.subject, mark: r.mark, points: r.points }))
     : [];
