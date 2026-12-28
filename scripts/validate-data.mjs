@@ -269,6 +269,16 @@ for (const university of universityDetails) {
       `${university.short} has a configured calculator but the release audit still marks it pending.`)
   }
 }
+const completionAssessment = releaseAuditText
+  .split('## Current completion assessment')[1]
+  ?.split('\n## ')[0] ?? ''
+const configuredUniversityCount = universityDetails.filter((row) => row.method !== 'pending').length
+assert(completionAssessment.includes(
+  `- **${universityDetails.length}/${universityDetails.length}** public universities are represented in the directory.`,
+), 'APS release audit directory count must match the live university directory.')
+assert(completionAssessment.includes(
+  `- **${configuredUniversityCount}/${universityDetails.length}** have a configured general or institution/faculty-specific APS/AP/AS scoring method; **${pendingUniversities.length}/${universityDetails.length}** remain in the pending state.`,
+), 'APS release audit configured/pending totals must match the live university methods.')
 for (const row of courseRows) {
   assert(Boolean(row.id && row.uni), `Course entry is missing an ID or university (ID: ${row.id ?? 'missing'}, university: ${row.uni ?? 'missing'}).`)
   assert(universityIds.has(row.uni), `Course ${row.id} references unknown university ID "${row.uni}".`)
