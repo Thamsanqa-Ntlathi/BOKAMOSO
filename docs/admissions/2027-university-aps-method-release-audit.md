@@ -1,6 +1,6 @@
 # 2027 public-university APS method release audit
 
-**Review date:** 26 December 2026  
+**Review date:** 28 December 2026  
 **Scope:** the NSC school-mark scoring methods configured in Bokamoso for all 26 South African public universities. This is an APS-method audit, not a programme catalogue or application-status audit.
 
 ## Release standard
@@ -50,17 +50,20 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 ## Current completion assessment
 
 - **26/26** public universities are represented in the directory.
-- **19/26** have a configured general or programme-specific scoring method.
-- **7/26** remain safely unscored: MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT.
-- The 19 configured methods are **not all release-clean**. Explicitly documented provisional or scope limitations remain for UCT, UP, UKZN, NWU, Stellenbosch, CUT, TUT, UL and WSU, among other programme-specific limitations.
-- Therefore, “19 configured” must not be described as “19 fully verified.” A method's presence in the calculator is an implementation fact, not proof that every intake, faculty and qualification variant is settled.
+- **26/26** have a configured general or institution/faculty-specific APS/AP/AS scoring method; **0/26** remain in the pending state.
+- The seven methods configured on 28 December 2026 are MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT. Their implementation evidence and scope caveats are recorded in the university-specific audit notes linked above.
+- **Configured does not mean every programme is fully verified.** Known exceptions remain review-only or carry explicit review notes: MUT's omitted below-40% bands and general LO scope; VUT's faculty/programme bonus and selection rules; conflicting SMU Nursing/MBChB-ECP/Oral Hygiene routes; SPU compound subject and bonus handling; UNIZULU faculty and exact-80% boundary differences; UFH's reliance on the 2026 general scale alongside 2027 programme floors; and UMP's half-LO rule whose direct source is a Foundation Phase BEd page.
+- Earlier configured methods also retain published-source gaps or provisional boundaries, including UP and TUT subject selection, UKZN's overlapping top-band table, CUT below-30 treatment, UL at exactly 100%, WSU at exactly 30%, Rhodes below-40 treatment and the applicable NWU policy year.
+- The 519 programme records are a source-backed national sample, not a complete transcription of every public-university qualification. The 180 records associated with the seven newly configured universities are not uniformly eligibility-ready; programme-specific review flags remain in place where the source does not settle the route.
+- Therefore, **“26 configured” must not be described as “26 fully verified” or “all programmes covered.”** A configured base method is an implementation fact; it is not proof that every intake, faculty, qualification or campus variant is settled.
 
 ## Work required to reach 100%
 
-1. Obtain authoritative written or published clarification for each of the seven pending universities; do not infer missing bands, subject baskets or LO treatment.
-2. Close the explicit boundary/selection issues in the configured methods: UP and TUT subject selection; UKZN's 90% band; CUT below-30 treatment; UL at 100%; WSU exactly 30%; Rhodes below-40 treatment; and NWU's applicable policy version.
-3. Confirm faculty/programme variants for UCT, Stellenbosch, CPUT, SMU and VUT without collapsing different selection scores into one institutional APS.
-4. For each resolved rule, add exact boundary tests, missing/extra-subject tests, LO tests, required-subject tests and programme-specific exceptions.
-5. Run the full admission test suite and production build on the final branch head; review the resulting learner-facing score labels and caveats.
+1. Obtain written or newly published institutional confirmation for each outstanding boundary, counted-subject, Life Orientation, bonus-order and cross-faculty scope question. Do not remove a review flag merely because a usable provisional formula exists.
+2. Reconcile the seven 28 December implementations against the next authoritative intake publications, prioritising MUT's omitted bands/LO scope, VUT bonus stacking and subject selection, UFH's 2027 rule mapping, UMP's cross-programme LO scope, and the SMU/SPU/UNIZULU route conflicts.
+3. Close the previously documented issues in the other configured methods: UP/TUT subject selection, UKZN's 90% band overlap, CUT below-30 treatment, UL at 100%, WSU exactly 30%, Rhodes below-40 treatment and NWU policy-year confirmation.
+4. Expand programme-level coverage beyond the current 519-record sample. For every added route, capture the official qualification code, SAQA ID where published, source edition/year, campus, subject thresholds, and separate mainstream/ECP or alternative-entry routes when the institution publishes them.
+5. Add exact boundary, missing/extra-subject, LO, programme-required-subject and bonus-order regression tests whenever an official rule changes. Keep review-only outcomes for any case that remains ambiguous.
+6. Run the full hosted CI workflow on the final branch head and complete browser, accessibility and real-device checks before release approval.
 
-**Stop condition:** University APS work is 100% complete only when every one of the 26 universities has a current, authoritative method or an explicitly documented institution-confirmed non-APS route, every relevant faculty/programme exception is modelled or clearly excluded, all boundary tests pass, and no learner receives a score or eligibility conclusion based on an unresolved rule.
+**Stop condition:** The institution-level method coverage target is currently met at **26 configured / 0 pending**. APS verification is not 100% complete until every unresolved scoring boundary, subject-selection rule, LO treatment, bonus interaction and programme-specific exception is either authoritatively settled and tested or explicitly held out of definitive eligibility decisions. Programme catalogue completeness and application/intake availability are separate workstreams and must not be inferred from the APS-method count.
