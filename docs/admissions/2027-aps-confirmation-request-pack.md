@@ -1,6 +1,6 @@
 # 2027 university APS confirmation request pack
 
-**Prepared:** 26 December 2026  
+**Prepared:** 28 December 2026  
 **Purpose:** Obtain official written answers for the seven public universities whose NSC APS/AP methods remain disabled in Bokamoso. This pack is a clarification aid, not evidence that any institution has replied.
 
 ## Common request
@@ -95,6 +95,29 @@ Please confirm:
 - the Life Orientation treatment for each faculty/qualification;
 - whether the six-subject cap seen on the live FACS page applies to NDT and other FACS programmes for the 2027 intake; and
 - which published NC(V) routes are separate from the NSC APS and what official point conversion applies to those routes.
+
+## Latest official-source recheck — 28 December 2026
+
+This request pack now reflects the latest public-source review. Please answer against the 2027 first-year intake, and identify any faculty-only rules rather than implying one common university formula.
+
+- **MUT:** its current general admissions page still publishes the best-five wording and only 40–100% points. The linked prospectus remains the 2026 edition. Please provide the missing 0–39% row, the university-wide Life Orientation rule and the approved 2027 subject basket. The current ICT page's 24-point mainstream minimum conflicts with the 2026 prospectus's 25-point value.
+- **SMU:** the official undergraduate hub now links a 2026/2027 prospectus viewer, and live school pages confirm materially different routes. Please confirm the authoritative Pharmacy code (BPRA01 vs BPHA01), the full Pharmacy 0–49% scale and how the two Nursing constructions relate. Confirm which school-level formulas apply to 2027 and whether there is any shared university-wide APS.
+- **SPU:** the official SPU-hosted 2025 prospectus publishes its 1–8 table and separate Mathematics/Home-Language and Life Orientation columns; the 2027-labelled copy found so far is hosted by a third party. Please provide the SPU-hosted 2027 edition and confirm subject selection, bonus stacking and the LO cap/aggregation rule.
+- **UFH:** an official 2027 Study Guide is accessible from a UFH-controlled development subdomain and provides programme-level requirements. Please confirm that the production calculator's seven fields map to the approved NSC basket, state the complete percentage conversion and explain how its three selectable slots and LO contribution work across faculties.
+- **UMP:** current official BCom guidance states APS 30, Mathematics Level 4 and English Level 4, while the 2027 undergraduate application closing date shown on the official page was 30 November 2026. Please confirm the common 2027 score conversion, compulsory/elective basket and LO treatment; do not assume the BEd half-LO rule applies to other qualifications.
+- **UNIZULU:** the official 2026 brochure's table assigns 80–100% to 7, but a worked example assigns 90% to 8; the table starts at 10–29% and omits 0–9%. Please issue the corrected 2027 official table and confirm the basket and LO rule across faculties.
+- **VUT:** the 2027 FMS table gives the 90–99% band as 8 and excludes LO, but does not fully resolve the counted-subject set, lower marks or exactly 100%. The six-subject cap in the 2027 FACS material is explicit for IT routes only. Please confirm FMS subject selection/bonus stacking and the method scope for other faculties.
+
+Direct sources used for this recheck:
+- [MUT Admission Requirements](https://www.mut.ac.za/prospective-students/study-at-mut/admission-requirements/); [MUT First-Year Prospectus 2026](https://www.mut.ac.za/wp-content/uploads/2026/05/MUT-First-Year-Prospectus-2026.pdf).
+- [SMU undergraduate admissions hub](https://www.smu.ac.za/students/apply/undergraduate-students/); [Health Care Sciences](https://www.smu.ac.za/schools/health-care-sciences/health-care-sciences-undergraduate-admission-requirements/); [Pharmacy](https://www.smu.ac.za/schools/pharmacy/pharmacy-undergraduate-admission-requirements/).
+- [SPU 2025 Undergraduate Prospectus](https://www.spu.ac.za/wp-content/uploads/2024/04/SPU-2025-UG-Prospectus.pdf); [SPU applications](https://www.spu.ac.za/index.php/how-to-apply/).
+- [UFH 2027 admissions page](https://www.ufh.ac.za/admission); [UFH 2027 Study Guide](https://dev.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf).
+- [UMP BCom requirements](https://www.ump.ac.za/Study-with-us/Faculties-and-Schools/Faculty-of-Economics,-Development-and-Business-Sci/School-of-Development-Studies/Bachelor-of-Commerce); [UMP applications](https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications).
+- [UNIZULU 2026 Undergraduate Brochure](https://www.unizulu.ac.za/wp-content/uploads/2025/02/2026-Brochure-for-undergraduate.pdf).
+- [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf); [VUT 2027 FMS Prospectus](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf); [VUT 2027 FACS Prospectus](https://vut.ac.za/wp-content/uploads/2026/12/FACS-Prospectus-Computer-Sciences-2026-for-1-December-2027.pdf).
+
+These remain clarification requests. They are not university responses and do not change any runtime APS method from pending.
 
 ## Product release response
 
