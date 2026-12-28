@@ -5,11 +5,18 @@ import { compareSnapshots, promoteVerifiedBaseline, runMonitor } from './monitor
 const first = await runMonitor({
   entries: [{ id: 'a', institution: 'Example University', url: 'https://example.ac.za/prospectus' }],
   baseline: {},
-  fetcher: async () => ({ status: 200, sha256: 'hash-one', checkedAt: '2026-12-27T00:00:00.000Z' }),
+  fetcher: async () => ({ institution: 'Example University', kind: 'university-aps-evidence', status: 200, sha256: 'hash-one', checkedAt: '2026-12-27T00:00:00.000Z' }),
 })
 assert.equal(first.results[0].state, 'new-source-unreviewed')
 const promoted = promoteVerifiedBaseline({}, first, ['https://example.ac.za/prospectus'], '2026-12-27T01:00:00.000Z')
 assert.equal(promoted['https://example.ac.za/prospectus'].sha256, 'hash-one')
+assert.equal(promoted['https://example.ac.za/prospectus'].institution, 'Example University', 'Approved snapshots retain institution identity for later removal audits')
+const removed = compareSnapshots(promoted, {})
+assert.equal(removed[0].state, 'removed-from-registry-needs-review')
+assert.equal(removed[0].institution, 'Example University')
+assert.equal(removed[0].priorHash, 'hash-one')
+const removedReport = await runMonitor({ entries: [], baseline: promoted })
+assert.equal(removedReport.summary['removed-from-registry-needs-review'], 1, 'A source removed from the registry must remain visible in the monitor report')
 
 const unchanged = compareSnapshots(promoted, { 'https://example.ac.za/prospectus': { sha256: 'hash-one', status: 200 } })
 assert.equal(unchanged[0].state, 'unchanged')

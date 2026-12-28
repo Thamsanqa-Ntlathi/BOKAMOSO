@@ -5,11 +5,23 @@ import { pathToFileURL } from 'node:url'
 export const hashBuffer = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex')
 
 export function compareSnapshots(previous = {}, current = {}) {
-  return Object.entries(current).map(([url, record]) => {
+  const currentResults = Object.entries(current).map(([url, record]) => {
     const prior = previous[url]
     const state = record.error ? 'fetch-error-needs-review' : !prior ? 'new-source-unreviewed' : prior.sha256 !== record.sha256 || prior.status !== record.status ? 'changed-needs-human-review' : 'unchanged'
-    return { url, state, institution: record.institution, priorHash: prior?.sha256 ?? null, currentHash: record.sha256 ?? null, status: record.status ?? null, checkedAt: record.checkedAt }
+    return { url, state, institution: record.institution ?? prior?.institution ?? 'Unknown institution', priorHash: prior?.sha256 ?? null, currentHash: record.sha256 ?? null, status: record.status ?? null, checkedAt: record.checkedAt ?? null }
   })
+  const removedResults = Object.entries(previous)
+    .filter(([url]) => !Object.hasOwn(current, url))
+    .map(([url, prior]) => ({
+      url,
+      state: 'removed-from-registry-needs-review',
+      institution: prior.institution ?? 'Unknown institution',
+      priorHash: prior.sha256 ?? null,
+      currentHash: null,
+      status: null,
+      checkedAt: null,
+    }))
+  return [...currentResults, ...removedResults]
 }
 
 /** Manual promotion only: preserves superseded snapshots in a bounded historical archive. */
@@ -21,9 +33,11 @@ export function promoteVerifiedBaseline(previous = {}, report = {}, approvedUrls
     const currentRecord = report.records[item.url]
     if (!currentRecord || currentRecord.error) continue
     next[item.url] = {
+      institution: currentRecord.institution ?? item.institution ?? previous[item.url]?.institution ?? 'Unknown institution',
+      kind: currentRecord.kind ?? previous[item.url]?.kind ?? null,
       sha256: currentRecord.sha256, status: currentRecord.status, checkedAt: currentRecord.checkedAt,
       approvedAt: promotedAt,
-      history: [...(previous[item.url]?.history || []).slice(-9), ...(previous[item.url] ? [{ sha256: previous[item.url].sha256, checkedAt: previous[item.url].checkedAt, approvedAt: previous[item.url].approvedAt }] : [])],
+      history: [...(previous[item.url]?.history || []).slice(-9), ...(previous[item.url] ? [{ institution: previous[item.url].institution ?? null, kind: previous[item.url].kind ?? null, sha256: previous[item.url].sha256, checkedAt: previous[item.url].checkedAt, approvedAt: previous[item.url].approvedAt }] : [])],
     }
   }
   return next

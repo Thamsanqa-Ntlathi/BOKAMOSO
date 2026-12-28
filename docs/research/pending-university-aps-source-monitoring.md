@@ -15,6 +15,6 @@ From the repository root:
 
 This rebuilds the official-source registry, checks all curated evidence URLs for MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT, and writes `artifacts/source-monitor-report.json`.
 
-The monitor reports new, unchanged, changed and failed URLs. A changed page, a new PDF hash or a fetch error is a **human-review signal**, not proof that an APS formula has changed. It must not automatically promote a source baseline, enable a calculator or alter admissions rules.
+The monitor reports new, unchanged, changed, failed and removed-from-registry URLs. A source URL that disappears from the generated registry is retained as a **human-review signal** rather than silently disappearing from the report or historical baseline. A changed page, a new PDF hash, a removed registry entry or a fetch error is not proof that an APS formula has changed. It must not automatically promote a source baseline, enable a calculator or alter admissions rules.
 
 After a source has been reviewed by a researcher, record the intake year and the exact rule it supports in the relevant audit document. Only then should a deliberate code change and boundary tests be considered. The existing `--promote-baseline --urls=...` mechanism remains explicit and approval-only.
