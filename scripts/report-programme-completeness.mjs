@@ -4,6 +4,7 @@ import { createServer } from 'vite'
 
 const outputPath = 'docs/admissions/programme-catalogue-completeness.md'
 const checkOnly = process.argv.includes('--check')
+const verifyOnly = process.argv.includes('--verify')
 const server = await createServer({ configFile: './vite.config.ts', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'error' })
 
 try {
@@ -129,6 +130,15 @@ ${researchTable}
     const existing = await fs.readFile(outputPath, 'utf8')
     assert.equal(existing, markdown, `${outputPath} is stale. Run npm run report:catalogue and commit the generated snapshot.`)
     console.log(`Programme catalogue snapshot is current: ${COURSES.length} records across ${UNIVERSITIES.length} universities.`)
+  } else if (verifyOnly) {
+    assert.ok(rows.every(([, value]) => Number.isInteger(value) && value >= 0), 'National catalogue coverage counts must be non-negative integers')
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.codes, 0), rows.find(([label]) => label === 'Official programme code recorded')[1])
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.saqa, 0), rows.find(([label]) => label === 'SAQA ID recorded')[1])
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.sourceYear, 0), rows.find(([label]) => label === 'Dated sourceYear recorded')[1])
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.directUrl, 0), rows.find(([label]) => label.startsWith('Direct programmeSourceUrl'))[1])
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.campus, 0), rows.find(([label]) => label === 'Campus list recorded')[1])
+    assert.ok(researchQueue.length <= 10, 'Research queue must be capped at ten institutions')
+    console.log(`Programme catalogue checks passed: ${COURSES.length} records across all ${UNIVERSITIES.length} universities; per-institution metadata totals reconcile.`)
   } else {
     await fs.writeFile(outputPath, markdown)
     console.log(`Programme completeness report written; ${COURSES.length} records reconciled across ${UNIVERSITIES.length} universities.`)
