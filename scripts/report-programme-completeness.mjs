@@ -146,6 +146,8 @@ ${researchTable}
     assert.equal(institutionRows.reduce((sum, row) => sum + row.saqa, 0), rows.find(([label]) => label === 'SAQA ID recorded')[1])
     assert.equal(institutionRows.reduce((sum, row) => sum + row.sourceYear, 0), rows.find(([label]) => label === 'Dated sourceYear recorded')[1])
     assert.equal(institutionRows.reduce((sum, row) => sum + row.directUrl, 0), rows.find(([label]) => label.startsWith('Direct programmeSourceUrl'))[1])
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.supportingSources, 0), rows.find(([label]) => label === 'Supporting official source list recorded')[1])
+    assert.equal(institutionRows.reduce((sum, row) => sum + row.anySource, 0), rows.find(([label]) => label === 'At least one official programme/supporting source link recorded')[1])
     assert.equal(institutionRows.reduce((sum, row) => sum + row.campus, 0), rows.find(([label]) => label === 'Campus list recorded')[1])
     assert.ok(researchQueue.length <= 10, 'Research queue must be capped at ten institutions')
     console.log('BEGIN_PROGRAMME_CATALOGUE_AUDIT')
