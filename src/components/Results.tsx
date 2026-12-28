@@ -93,7 +93,7 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
                     : `published threshold APS ${match.requiredAps} · not scored`)
                 : !hasApsFloor
                   ? 'no numeric APS total stated · institutional score shown for context only'
-                  : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : uni.method === 'uwc' ? ` out of ${match.aps.max}` : ` ${uni.scaleLabel}`}`}
+                  : `needs ${uni.method === 'nmu' ? 'AS' : uni.method === 'ufs' ? 'AP' : 'APS'} ${match.requiredAps}${match.course.maxAps !== undefined ? `–${match.course.maxAps}` : ''}${match.course.apsBonusSubjects?.length ? ' including Category 3' : uni.method === 'nmu' ? '' : (uni.method === 'uwc' || match.aps.max !== uni.max) ? ` out of ${match.aps.max}` : ` ${uni.scaleLabel}`}`}
             {match.course.pathway ? ' · alternative route' : ''}
           </p>
           {match.status !== 'qualify' && match.gaps.length > 0 && !open && (
@@ -127,6 +127,12 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
             <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
               <p className="font-semibold">This programme's CPUT APS: {match.aps.total.toFixed(1)} / {match.aps.max}</p>
               <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{match.aps.formulaLabel}. The score is calculated using this qualification's published formula.</p>
+            </div>
+          )}
+          {(match.course.apsMethod === 'smu-six-excl-lo' || match.course.apsMethod === 'uzulu-six-band7') && (
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+              <p className="font-semibold">This programme's {uni.short} APS: {match.aps.total} / {match.aps.max}</p>
+              <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{match.course.apsMethod === 'smu-six-excl-lo' ? 'SMU BSc/BSc-ECP basket: six named subjects excluding Life Orientation on the 1–7 scale.' : 'UNIZULU FSAE basket: best six subjects excluding Life Orientation on the 1–7 scale.'}</p>
             </div>
           )}
           {match.course.note && (
@@ -342,7 +348,7 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
                   </span>
                 </div>
                 <p className="font-display mt-3 text-3xl font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
-                  {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : aps.max === 0 ? 'Fix marks' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' ? 1 : 0} />}
+                  {uni.method === 'cput' ? 'Varies by programme' : uni.method === 'pending' ? 'Not verified' : aps.max === 0 ? 'Fix marks' : <CountUp target={aps.total} decimals={uni.method === 'maties' || uni.method === 'rhodes' || uni.method === 'ump' ? 1 : 0} />}
                 </p>
                 {completionWarning && (
                   <p

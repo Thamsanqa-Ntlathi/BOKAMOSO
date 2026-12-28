@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { LearnerProfile } from '@/types'
-import { COURSES } from '@/data/courses'
+import { COURSES } from '@/data/active-courses'
 import { TVET_COLLEGES } from '@/data/tvet'
 import { ALL_TVET_OFFERINGS } from '@/data/tvetExpanded'
 import { UNIVERSITIES, UNIVERSITY_MAP } from '@/data/universities'
