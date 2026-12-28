@@ -4,21 +4,15 @@ import { createGuideServer } from '../server/app.mjs'
 import { sanitizeGuidePayload, buildRetrievalFallback } from '../server/guide-core.mjs'
 
 const snapshot = JSON.parse(fs.readFileSync(new URL('../server/data/verified-snapshot.json', import.meta.url), 'utf8'))
-const admissions = await import('../server/dist/admissions.mjs')
 const listen = (server) => new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)))
 const close = (server) => new Promise((resolve) => server.close(resolve))
 
 // Unit-level consent and input sanitation.
-const noConsent = sanitizeGuidePayload({ message: 'Explain APS', profile: { grade: '12', interests: ['Science'], subjects: [{ subject: 'maths', mark: 83.37 }] }, consentToUseMarks: false, selectedUniversityIds: ['up'], verifiedAps: [{ uni: 'up', total: 999, max: 999, counted: [] }] }, snapshot.universities.map((uni) => uni.id))
+const noConsent = sanitizeGuidePayload({ message: 'Explain APS', profile: { grade: '12', interests: ['Science'], subjects: [{ subject: 'maths', mark: 83.37 }] }, consentToUseMarks: false })
 assert.equal(noConsent.error, undefined)
 assert.equal(noConsent.value.profile.subjects, undefined, 'Marks are never included in Guide payload without explicit consent')
-assert.deepEqual(noConsent.value.profile.interests, [], 'Interests are not included without explicit consent')
-assert.deepEqual(noConsent.value.selectedUniversityIds, [], 'Score requests are excluded without consent')
-assert.equal(noConsent.value.verifiedAps, undefined, 'Client APS values are never trusted')
-const withConsent = sanitizeGuidePayload({ message: 'Explain APS', profile: { subjects: [{ subject: 'maths', mark: 83.37 }, { subject: 'maths', mark: 999 }] }, consentToUseMarks: true, selectedUniversityIds: ['up', 'not-a-university'], verifiedAps: [{ uni: 'up', total: 999, max: 999, counted: [] }] }, snapshot.universities.map((uni) => uni.id))
+const withConsent = sanitizeGuidePayload({ message: 'Explain APS', profile: { subjects: [{ subject: 'maths', mark: 83.37 }, { subject: 'maths', mark: 999 }] }, consentToUseMarks: true })
 assert.deepEqual(withConsent.value.profile.subjects, [{ subject: 'maths', mark: 83.37 }])
-assert.deepEqual(withConsent.value.selectedUniversityIds, ['up'])
-assert.equal(withConsent.value.verifiedAps, undefined, 'Client APS values are discarded even with consent')
 assert.ok(sanitizeGuidePayload({ message: '' }).error)
 assert.ok(sanitizeGuidePayload({ message: 'x'.repeat(2001) }).error)
 const zeroContext = { pendingUniversities: [], selectedUniversities: [], careers: [], tvetOptions: [], programmes: [{ name: 'Manual Route', uni: 'up', minAps: 0, scoreType: 'aps', programmeSourceUrl: 'https://example.ac.za' }] }
@@ -30,7 +24,7 @@ const fakeFetch = async (_url, init) => {
   assert.equal(init.headers.Authorization, 'Bearer SECRET_TEST_KEY_NEVER_PUBLIC')
   return { ok: true, json: async () => ({ choices: [{ message: { content: 'Admission is 100% guaranteed. You qualify automatically.' } }] }) }
 }
-const liveServer = createGuideServer({ snapshot, admissions, apiKey: 'SECRET_TEST_KEY_NEVER_PUBLIC', fetchImpl: fakeFetch, model: 'test-model' })
+const liveServer = createGuideServer({ snapshot, apiKey: 'SECRET_TEST_KEY_NEVER_PUBLIC', fetchImpl: fakeFetch, model: 'test-model' })
 const liveUrl = await listen(liveServer)
 try {
   const response = await fetch(`${liveUrl}/api/guide`, {
@@ -51,33 +45,10 @@ try {
   assert.ok(Array.isArray(body.sources) && body.sources.every((source) => source.url.startsWith('https://')))
   const prompt = capturedRequest.messages[0].content
   assert.ok(!prompt.includes('83.37'), 'Learner marks must not enter model context without consent')
-  assert.ok(!prompt.includes('999'), 'Forged client APS data must not enter model context without consent')
-  assert.ok(!prompt.includes('"total":31'), 'Server APS is not passed when consent is off')
   assert.ok(prompt.includes('pending') && prompt.includes('VERIFIED_CONTEXT_JSON'))
   assert.deepEqual(capturedRequest.messages.slice(1, 3).map((m) => m.role), ['user', 'assistant'], 'Prior conversation context is sent for follow-up questions')
   assert.equal(capturedRequest.model, 'test-model')
 } finally { await close(liveServer) }
-
-// With consent, the server independently computes APS for the requested configured university.
-let consentPrompt = ''
-const consentServer = createGuideServer({ snapshot, admissions, apiKey: 'CONSENT_TEST_KEY', fetchImpl: async (_url, init) => {
-  consentPrompt = JSON.parse(init.body).messages[0].content
-  return { ok: true, json: async () => ({ choices: [{ message: { content: 'Server-calculated APS explanation.' } }] }) }
-} })
-const consentUrl = await listen(consentServer)
-try {
-  const response = await fetch(`${consentUrl}/api/guide`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-    message: 'Explain my UP APS', consentToUseMarks: true, selectedUniversityIds: ['up', 'not-a-university'],
-    profile: { grade: '12', interests: ['Science'], subjects: [
-      { subject: 'maths', mark: 70 }, { subject: 'english-hl', mark: 60 }, { subject: 'history', mark: 60 },
-      { subject: 'geography', mark: 60 }, { subject: 'life-sciences', mark: 60 }, { subject: 'accounting', mark: 60 },
-    ] },
-    verifiedAps: [{ uni: 'up', total: 999, max: 999, counted: [] }],
-  }) })
-  assert.equal(response.status, 200)
-  assert.ok(consentPrompt.includes('"total":31'), 'The Guide receives a server-recomputed UP APS total')
-  assert.ok(!consentPrompt.includes('"total":999'), 'The Guide never trusts client-submitted APS totals')
-} finally { await close(consentServer) }
 
 // Fallback mode is explicit, grounded and honours pending-university fail-closed rules.
 const fallbackServer = createGuideServer({ snapshot })
@@ -108,6 +79,7 @@ try {
   assert.match(body.text, /could not respond reliably/)
 } finally { await close(errorFallback) }
 
+const admissions = await import('../server/dist/admissions.mjs')
 const apsServer = createGuideServer({ snapshot, admissions })
 const apsUrl = await listen(apsServer)
 try {

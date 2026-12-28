@@ -660,10 +660,9 @@ function GuidePanel({ apiUrl, profile }: { apiUrl: string; profile: LearnerProfi
         consentToUseMarks: consent,
         profile: {
           grade: profile.grade,
-          interests: consent ? profile.interests : [],
+          interests: profile.interests,
           subjects: consent ? safeSubjects : [],
         },
-        selectedUniversityIds: consent && profile.targetUniversity ? [profile.targetUniversity] : [],
       };
       const raw = await fetchJsonWithTimeout(fetch as unknown as Parameters<typeof fetchJsonWithTimeout>[0], `${apiUrl}/api/guide`, {
         method: 'POST',
