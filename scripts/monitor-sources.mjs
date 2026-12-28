@@ -56,6 +56,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2)
   const limitArg = args.find((arg) => arg.startsWith('--limit='))
   const limit = limitArg ? Number(limitArg.split('=')[1]) : 60
+  const pendingApsOnly = args.includes('--pending-aps')
   const registry = JSON.parse(await fs.readFile('docs/research/source-registry.json', 'utf8'))
   const baselinePath = 'docs/research/source-baseline.json'
   const baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8').catch(() => '{}'))
@@ -69,7 +70,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log('Promoted only the explicitly approved URLs into the historical baseline.')
     process.exit(0)
   }
-  const report = await runMonitor({ entries: registry.entries, baseline: baseline.snapshots || {}, limit })
+  const entries = pendingApsOnly ? registry.entries.filter((entry) => entry.kind === 'university-aps-evidence') : registry.entries
+  if (pendingApsOnly && !entries.length) throw new Error('No curated pending-university APS sources found. Rebuild the source registry first.')
+  const report = await runMonitor({ entries, baseline: baseline.snapshots || {}, limit: pendingApsOnly ? entries.length : limit })
   await fs.mkdir('artifacts', { recursive: true })
   await fs.writeFile('artifacts/source-monitor-report.json', JSON.stringify(report, null, 2))
   console.log('Source monitor report written to artifacts/source-monitor-report.json:', report.summary)

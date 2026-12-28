@@ -27,4 +27,12 @@ assert.ok(registry.entries.length >= 400)
 assert.ok(registry.entries.every((entry) => entry.url.startsWith('https://')))
 assert.equal(new Set(registry.entries.map((entry) => entry.url)).size, registry.entries.length)
 
+const pendingApsSources = registry.entries.filter((entry) => entry.kind === 'university-aps-evidence')
+const pendingInstitutions = new Set(pendingApsSources.map((entry) => entry.institution))
+assert.deepEqual([...pendingInstitutions].sort(), ['MUT', 'SMU', 'SPU', 'UFH', 'UMP', 'UNIZULU', 'VUT'])
+assert.ok(pendingApsSources.some((entry) => entry.institution === 'MUT' && entry.evidenceStatus === 'historical-prospectus' && entry.sourceYear === 2026))
+assert.ok(pendingApsSources.some((entry) => entry.institution === 'VUT' && entry.evidenceStatus === '2027-senate-approved-faculty-prospectus' && entry.intakeYear === 2027))
+assert.ok(pendingApsSources.some((entry) => entry.institution === 'UFH' && entry.evidenceStatus === '2027-development-calculator-copy'))
+assert.ok(pendingApsSources.every((entry) => entry.methodStatus === 'pending' && entry.evidenceStatus), 'Each APS evidence URL must retain institution and source-scope metadata')
+
 console.log('Research monitoring checks passed: new/unchanged/changed/error states, failure protection, explicit-only baseline promotion and historical snapshot retention across a 400+ official URL registry.')

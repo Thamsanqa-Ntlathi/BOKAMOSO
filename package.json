@@ -20,6 +20,7 @@
     "test:platform": "node scripts/test-careers-planner.mjs",
     "test:mobile-core": "node scripts/generate-mobile-icons.mjs && node scripts/test-mobile-core.mjs",
     "test:maintenance": "npm run build:source-registry && node scripts/test-maintenance-and-quality.mjs",
+    "monitor:aps-sources": "npm run build:source-registry && node scripts/monitor-sources.mjs --pending-aps",
     "typecheck:mobile": "node scripts/generate-mobile-icons.mjs && npm --prefix mobile run typecheck",
     "test:all": "npm run validate:data && npm run lint && npm run test:admissions && npm run test:service-worker && npm run test:tvet-directory && npm run test:maintenance",
     "report:audit": "node scripts/report-audit.mjs",
