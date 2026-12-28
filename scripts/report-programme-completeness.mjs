@@ -20,6 +20,12 @@ try {
   const unknownUniversities = [...new Set(COURSES.map((course) => course.uni).filter((id) => !universityById.has(id)))]
   assert.deepEqual(unknownUniversities, [], 'Every programme must reference a university in the public directory')
 
+  const UP_2027_ADMISSIONS_URL = 'https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf?VersionId=vw30gCBk2BMAXzOhFSBflmkFOHOMFOoa'
+  const upProgrammes = COURSES.filter((course) => course.uni === 'up')
+  assert.equal(upProgrammes.length, 27, 'UP catalogue sample must retain its 27 separately modelled programme routes')
+  assert.ok(upProgrammes.every((course) => course.sourceYear === 2027), 'Every UP route covered by the official 2027 requirements tables must be dated 2027')
+  assert.ok(upProgrammes.every((course) => course.supportingSources?.some((source) => source.url === UP_2027_ADMISSIONS_URL)), 'Every UP route must retain its official 2027 admissions-table source link')
+
   const has = (fn) => COURSES.filter(fn).length
   const rows = [
     ['Programme records', COURSES.length],
@@ -30,6 +36,8 @@ try {
     ['Dated sourceYear recorded', has((course) => Boolean(course.sourceYear))],
     ['Application closing date recorded', has((course) => Boolean(course.applicationDeadline))],
     ['Direct programmeSourceUrl recorded (others may have supporting sources)', has((course) => Boolean(course.programmeSourceUrl))],
+    ['Supporting official source list recorded', has((course) => Boolean(course.supportingSources?.length))],
+    ['At least one official programme/supporting source link recorded', has((course) => Boolean(course.programmeSourceUrl || course.supportingSources?.length))],
     ['Campus list recorded', has((course) => Boolean(course.campuses?.length))],
     ['NSC endorsement baseline encoded', has((course) => Boolean(course.nscEndorsement))],
     ['Alternative entry routes encoded separately', has((course) => Boolean(course.admissionAlternatives?.length))],
@@ -48,6 +56,8 @@ try {
         saqa: count((course) => Boolean(course.saqaId)),
         sourceYear: count((course) => Boolean(course.sourceYear)),
         directUrl: count((course) => Boolean(course.programmeSourceUrl)),
+        supportingSources: count((course) => Boolean(course.supportingSources?.length)),
+        anySource: count((course) => Boolean(course.programmeSourceUrl || course.supportingSources?.length)),
         campus: count((course) => Boolean(course.campuses?.length)),
         alternatives: count((course) => Boolean(course.admissionAlternatives?.length)),
         reviews: count((course) => Boolean(course.admissionReview)),
@@ -63,10 +73,10 @@ try {
   }
 
   const institutionTable = [
-    '| University | Programme records | Codes | SAQA IDs | Source year | Direct programme URLs | Campuses | Alternative routes | Review flags |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|---:|',
+    '| University | Programme records | Codes | SAQA IDs | Source year | Direct programme URLs | Supporting-source lists | Any source link | Campuses | Alternative routes | Review flags |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ...institutionRows.map((row) =>
-      `| ${row.short} | ${row.total} | ${row.codes} | ${row.saqa} | ${row.sourceYear} | ${row.directUrl} | ${row.campus} | ${row.alternatives} | ${row.reviews} |`,
+      `| ${row.short} | ${row.total} | ${row.codes} | ${row.saqa} | ${row.sourceYear} | ${row.directUrl} | ${row.supportingSources} | ${row.anySource} | ${row.campus} | ${row.alternatives} | ${row.reviews} |`,
     ),
   ].join('\n')
 
