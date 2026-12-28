@@ -138,6 +138,9 @@ ${researchTable}
     assert.equal(institutionRows.reduce((sum, row) => sum + row.directUrl, 0), rows.find(([label]) => label.startsWith('Direct programmeSourceUrl'))[1])
     assert.equal(institutionRows.reduce((sum, row) => sum + row.campus, 0), rows.find(([label]) => label === 'Campus list recorded')[1])
     assert.ok(researchQueue.length <= 10, 'Research queue must be capped at ten institutions')
+    console.log('BEGIN_PROGRAMME_CATALOGUE_AUDIT')
+    console.log(markdown)
+    console.log('END_PROGRAMME_CATALOGUE_AUDIT')
     console.log(`Programme catalogue checks passed: ${COURSES.length} records across all ${UNIVERSITIES.length} universities; per-institution metadata totals reconcile.`)
   } else {
     await fs.writeFile(outputPath, markdown)
