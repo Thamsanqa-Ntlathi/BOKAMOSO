@@ -13,7 +13,7 @@ Bokamoso has four runtime parts and one research pipeline:
 
 ## 2. Data and admission decision model
 
-- `src/data/universities.ts`: all 26 public universities and method states. Seven unresolved methods remain `method: 'pending'`, maximum 0 and unscored.
+- `src/data/universities.ts`: all 26 public universities have configured APS/AP/AS method entries as of 28 December 2026; no directory method is marked pending. Configured institution methods do not certify every programme route: programme-specific baskets, faculty bonuses and source conflicts remain separately flagged through method overrides, `reviewNotes` and review-only programme outcomes.
 - `src/data/courses.ts`: 519 programme records. Fields with missing official evidence remain undefined; the generated completeness report records coverage of each field.
 - `src/data/tvet.ts` plus `src/data/tvet-additional/`: the curated 376-row tranche remains separately testable; `ALL_TVET_OFFERINGS` combines it with 2,730 additional rows for 3,106 unique listings. Status fields distinguish official-source listings, older/profile listings and unverified discovery leads. Intake status is separate from listing status.
 - `src/data/careers.ts`: 46 structured careers linking interests, subjects, tasks, alternative routes, university keyword mappings, TVET mappings and contextual official/professional-body sources. Career links are suggestions, never employment forecasts or guaranteed outcomes.
@@ -22,7 +22,7 @@ Bokamoso has four runtime parts and one research pipeline:
 
 - **Invalid profile:** malformed rows, unknown subject keys, duplicates (including a blank duplicate), non-numeric/non-finite marks or marks outside inclusive 0–100 produce no score and a correction message.
 - **Incomplete profile:** short subject sets remain `review`, not `qualify` or final-looking `miss`. A required formula subject failure is a `miss` only when a complete seven-subject NSC profile makes the absence conclusive (WSU/CUT-specific documented checks remain explicit).
-- **Unverified or unsupported method:** `pending`, unimplemented method values and cross-institution course associations return `review`/error states without a numeric eligibility decision.
+- **Unverified or unsupported method:** `pending` remains a fail-closed state for future or legacy data, but none of the current 26 directory entries is pending as of 28 December 2026. Unimplemented method values and cross-institution course associations return `review`/error states without a numeric eligibility decision. Programme-level source or basket gaps remain review-only even when the institution-wide method is configured.
 - **Non-APS selection:** Wits Health Sciences and other route-specific systems are shown as unscored reference conditions.
 - **Source review:** unresolved 90%/100%/below-band/boundary conflicts attach `reviewNotes` and move affected results to review where required.
 
@@ -46,7 +46,7 @@ It handles multiple Home Languages, non-LO 20-credit counts, designated Bachelor
 
 ### Server APS completeness statuses (`POST /api/v1/aps`)
 
-The shared server APS endpoint (`server/admissions-entry.ts` + `server/dist/admissions.mjs`) returns `status` values `invalid`, `unsupported`, `pending-unverified`, `incomplete`, `review-required` or `estimated`. A numeric result is only `estimated` when marks pass strict boundary validation and all institutional scoring inputs are present with no review notes. Partial profiles return `incomplete` and review-flagged methods return `review-required`; the mobile clients map only `estimated` to a displayed numeric score.
+The shared server APS endpoint (`server/admissions-entry.ts` + `server/dist/admissions.mjs`) returns `status` values `invalid`, `unsupported`, `pending-unverified`, `incomplete`, `review-required` or `estimated`. A numeric result is only `estimated` when marks pass strict boundary validation and all institutional scoring inputs are present with no review notes. Partial profiles return `incomplete` and review-flagged methods return `review-required`; the mobile clients map only `estimated` to a displayed numeric score. The mobile adapter also checks the requested institution against its 26-university allowlist and validates that the returned total is finite, non-negative and no greater than a finite positive maximum; unknown IDs and impossible score ranges display no numeric score or counted-subject breakdown.
 
 ## 5. Accounts, central database and security trade-offs
 
