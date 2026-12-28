@@ -15,9 +15,12 @@ export interface LearnerProfile {
   schoolQuintile?: 'q1-q3' | 'q4-q5' | 'private-or-other' | 'unknown'
 }
 
-export type ApsMethod = 'unisa' | 'tut' | 'standard7' | 'standard8' | 'nwu' | 'nmu' | 'cput' | 'cut' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'pending'
+export type ApsMethod = 'unisa' | 'tut' | 'standard7' | 'standard8' | 'nwu' | 'nmu' | 'cput' | 'cut' | 'wits' | 'uwc' | 'uct' | 'maties' | 'ufs' | 'rhodes' | 'wsu' | 'univen' | 'ul' | 'ufh' | 'spu' | 'smu' | 'vut' | 'uzulu' | 'mut' | 'ump' | 'pending'
 
 export type CputApsMethod = 'method1' | 'method2' | 'method3'
+
+/** Programme/faculty-specific APS overrides where a verified qualification uses a distinct published formula. */
+export type CourseApsMethod = CputApsMethod | 'smu-six-excl-lo' | 'uzulu-six-band7' | 'mut-best-six'
 
 export interface University {
   id: string
@@ -101,8 +104,8 @@ export interface Course {
   minApsBySubject?: Record<string, number>
   /** Subject groups that the programme explicitly requires inside the institutional APS basket, overriding the default subject selection where specified. */
   apsSubjectGroups?: string[][]
-  /** CPUT prospectus selects one of three different APS formulas by qualification. */
-  apsMethod?: CputApsMethod
+  /** Course-specific APS override: CPUT's three formulas, SMU BSc six-subject basket, UNIZULU FSAE 1–7 basket, or MUT best-six ICT route. */
+  apsMethod?: CourseApsMethod
   /** Official programme identifiers and source metadata, when published. */
   programmeCode?: string
   saqaId?: string
@@ -195,7 +198,7 @@ export interface CareerProfile {
   qualificationPathways: string[]
   courseKeywords: string[]
   tvetProgrammeNames: string[]
-  tvetKeywords: string[]
+   tvetKeywords: string[]
   alternativeRoutes: string
   sources: { label: string; url: string }[]
   disclaimer: string

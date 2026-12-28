@@ -1,5 +1,6 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
+> **Current status (28 December 2026): CONFIGURED — method activated.** UFH (`ufh`) is no longer `pending`. General Prospectus 2026 rules 3.5.3–3.5.5 Table 1 (0–29%=0 through 90–100%=8) and explicit university-wide Life Orientation maximum of 4 points, applied over six 20-credit non-LO subjects plus Life Orientation (maximum 52). All 43 2027 Study Guide minimum totals reconcile with this rule. Sections below preserve the pre-resolution audit trail for provenance.
 **Reviewed:** 26 December 2026  
 **Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
 **Decision:** keep the UFH score calculator disabled and all programme rows review-only.
