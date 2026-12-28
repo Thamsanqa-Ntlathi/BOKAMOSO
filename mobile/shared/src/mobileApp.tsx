@@ -656,7 +656,7 @@ function GuidePanel({ apiUrl, profile }: { apiUrl: string; profile: LearnerProfi
       const safeSubjects = 'subjects' in converted ? converted.subjects : [];
       const payload = {
         message,
-        history: history.slice(-10),
+        history: consent ? history.slice(-10) : [],
         consentToUseMarks: consent,
         profile: {
           grade: profile.grade,

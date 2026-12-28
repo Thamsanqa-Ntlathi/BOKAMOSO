@@ -63,7 +63,7 @@ try {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         message: 'Explain my APS options and TVET alternatives',
-        history: [{ role: 'user', text: 'Earlier question' }, { role: 'assistant', text: 'Earlier reply' }],
+        history: [{ role: 'user', text: 'Earlier I entered 83.25% in Mathematics' }, { role: 'assistant', text: 'Earlier reply' }],
         consentToUseMarks,
         profile: { grade: '12', interests: ['IT & Computers'], subjects: consentToUseMarks ? [{ subject: 'maths', mark: 83.25 }] : [] },
         selectedUniversityIds: consentToUseMarks ? ['up'] : [],

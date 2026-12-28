@@ -64,7 +64,7 @@ export async function requestGuideReply(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         message: question,
-        history: history.filter((row) => row.role === 'user' || row.role === 'assistant').slice(-12).map((row) => ({ role: row.role, text: row.text })),
+        history: consentToUseMarks ? history.filter((row) => row.role === 'user' || row.role === 'assistant').slice(-12).map((row) => ({ role: row.role, text: row.text })) : [],
         consentToUseMarks,
         profile: {
           grade: ctx.profile.grade,
