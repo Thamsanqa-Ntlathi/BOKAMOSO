@@ -83,6 +83,27 @@ try {
   assert.ok(getProfileInputIssue({ ...makeProfile([]), subjects: [{ subject: 'invented', mark: '' }] }), 'Unknown blank-row key rejected')
   assert.ok(getProfileInputIssue({ ...makeProfile([]), subjects: [null] }), 'Non-object row rejected')
 
+  // Scoring must fail closed without throwing when a restored/imported profile
+  // has no subject array or contains malformed subject rows.
+  const malformedProfiles = [
+    null,
+    undefined,
+    {},
+    { subjects: null },
+    { subjects: 'not-an-array' },
+    { ...makeProfile([]), subjects: [null] },
+    { ...makeProfile([]), subjects: [[]] },
+  ]
+  for (const malformed of malformedProfiles) {
+    assert.ok(getProfileInputIssue(malformed), 'Malformed profile must expose a learner-facing validation issue')
+    for (const uni of UNIVERSITIES) {
+      const malformedAps = computeAps(uni, malformed)
+      assert.equal(malformedAps.total, 0, `Malformed profile must not score points at ${uni.short}`)
+      assert.equal(malformedAps.max, 0, `Malformed profile must not retain a score maximum at ${uni.short}`)
+      assert.equal(malformedAps.counted.length, 0, `Malformed profile must not count subjects at ${uni.short}`)
+    }
+  }
+
   const restored = parseStoredProfile(JSON.stringify({ grade: '12', subjects: [{ subject: 'maths', mark: 120 }, { subject: 'english-hl', mark: 80 }, { subject: 'english-hl', mark: 50 }, { subject: 'fake', mark: 60 }] }))
   assert.deepEqual(restored.subjects.map((row) => [row.subject, row.mark]), [['english-hl', 80]])
 
