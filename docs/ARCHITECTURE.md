@@ -37,7 +37,7 @@ It handles multiple Home Languages, non-LO 20-credit counts, designated Bachelor
 
 ## 4. AI Guide flow and trust boundary
 
-1. Browser or mobile app sends a question, bounded conversation history and selected university IDs. Marks and interests are sent only with explicit consent.
+1. Browser or mobile app sends the current question and selected university IDs. Saved learner profile details (grade, interests and marks) and previous chat history are sent only with explicit consent; when consent is off, the current question is still sent so the Guide can answer it.
 2. The server validates payload size, field types, marks, character limits and selected university IDs. It ignores client-submitted APS values and recomputes eligible scores using the shared server-side admissions engine; only complete `estimated` outcomes are passed to the model. It also applies CORS allow-listing and per-IP rate limiting.
 3. Retrieval ranks relevant verified universities, programme records, non-discovery TVET listings and careers. The full snapshot is never pasted into the model prompt — only selected context and method-gap notes are included.
 4. System instructions prohibit invented formulas, eligibility promises and conflating source years or open intakes.
