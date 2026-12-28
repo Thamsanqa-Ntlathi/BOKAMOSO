@@ -48,6 +48,10 @@ try {
   assert.ok(prompt.includes('pending') && prompt.includes('VERIFIED_CONTEXT_JSON'))
   assert.deepEqual(capturedRequest.messages.slice(1, 3).map((m) => m.role), ['user', 'assistant'], 'Prior conversation context is sent for follow-up questions')
   assert.equal(capturedRequest.model, 'test-model')
+  assert.equal(capturedRequest.reasoning_effort, 'none', 'GPT-5.4-compatible low-latency reasoning mode must be explicit')
+  assert.equal(capturedRequest.temperature, 0.2)
+  assert.equal(capturedRequest.max_completion_tokens, 1000, 'Use the current completion-token limit field')
+  assert.equal(Object.hasOwn(capturedRequest, 'max_tokens'), false, 'Deprecated max_tokens must not be sent')
 } finally { await close(liveServer) }
 
 // Fallback mode is explicit, grounded and honours pending-university fail-closed rules.
