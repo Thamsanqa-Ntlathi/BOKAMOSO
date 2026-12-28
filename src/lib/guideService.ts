@@ -1,5 +1,4 @@
 import type { ChatMessage, CourseMatch, LearnerProfile, University } from '@/types'
-import { computeAps, getProfileInputIssue } from './aps'
 import { getReply } from './chat'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { allMatches } from './matching'
@@ -59,14 +58,6 @@ export async function requestGuideReply(
   const url = endpoint()
   if (!url) return localFallback(question, ctx, 'Live AI mode is not connected to this static website yet (no Guide API URL is configured). The response below uses the built-in, rule-checked Guide and verified project data.')
 
-  const inputIssue = getProfileInputIssue(ctx.profile)
-  const verifiedAps = !inputIssue
-    ? ctx.selectedUnis.filter((uni) => uni.method !== 'pending').slice(0, 8).map((uni) => {
-        const aps = computeAps(uni, ctx.profile)
-        return { uni: uni.id, uniShort: uni.short, total: aps.total, max: aps.max, counted: aps.counted, notes: aps.notes, reviewNotes: aps.reviewNotes ?? [] }
-      })
-    : []
-
   try {
     const response = await fetch(url, {
       method: 'POST',
@@ -80,7 +71,7 @@ export async function requestGuideReply(
           interests: consentToUseMarks ? ctx.profile.interests : [],
           subjects: consentToUseMarks ? ctx.profile.subjects : [],
         },
-        verifiedAps: consentToUseMarks ? verifiedAps : [],
+        selectedUniversityIds: consentToUseMarks ? ctx.selectedUnis.map((uni) => uni.id) : [],
       }),
       signal: AbortSignal.timeout(35_000),
     })

@@ -66,6 +66,8 @@ try {
         history: [{ role: 'user', text: 'Earlier question' }, { role: 'assistant', text: 'Earlier reply' }],
         consentToUseMarks,
         profile: { grade: '12', interests: ['IT & Computers'], subjects: consentToUseMarks ? [{ subject: 'maths', mark: 83.25 }] : [] },
+        selectedUniversityIds: consentToUseMarks ? ['up'] : [],
+        verifiedAps: consentToUseMarks ? [{ uni: 'up', total: 999, max: 999, counted: [] }] : [],
       }),
     })
     assert.equal(response.status, 200)
@@ -77,6 +79,7 @@ try {
   assert.ok(noConsentReply.sources.every((s) => s.url.startsWith('https://')))
   const withConsentReply = await guideAsk(true)
   assert.ok(globalThis.__lastModelPrompt.includes('83.25'), 'Mobile marks with explicit consent can ground the AI explanation')
+  assert.ok(!globalThis.__lastModelPrompt.includes('"total":999'), 'Mobile client APS totals are never trusted')
   assert.match(withConsentReply.text, /grounded explanation/)
 
   // TVET status filtering contract used by mobile filters.

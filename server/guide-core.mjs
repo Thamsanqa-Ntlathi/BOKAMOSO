@@ -19,18 +19,22 @@ const scoreText = (text, terms) => {
 
 export const UNVERIFIED_METHOD_NOTE = 'Never invent or infer an APS formula, percentage-to-points conversion, subject basket or eligibility result. Institutions with method === "pending" are deliberately unscored in Bokamoso.'
 
-export function sanitizeGuidePayload(body) {
+export function sanitizeGuidePayload(body, allowedUniversityIds = []) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return { error: 'Request body must be a JSON object.' }
   const message = typeof body.message === 'string' ? body.message.trim() : ''
   if (!message || message.length > 2000) return { error: 'message must be between 1 and 2,000 characters.' }
   const history = Array.isArray(body.history)
     ? body.history.slice(-12).filter((row) => row && (row.role === 'user' || row.role === 'assistant') && typeof row.text === 'string').map((row) => ({ role: row.role, text: row.text.slice(0, 4000) }))
     : []
-  const rawProfile = body.profile && typeof body.profile === 'object' ? body.profile : {}
+  const rawProfile = body.profile && typeof body.profile === 'object' && !Array.isArray(body.profile) ? body.profile : {}
   const consentToUseMarks = body.consentToUseMarks === true
   const subjects = consentToUseMarks && Array.isArray(rawProfile.subjects)
     ? rawProfile.subjects.filter((row) => row && typeof row.subject === 'string' && /^[a-z0-9-]{2,50}$/.test(row.subject) && typeof row.mark === 'number' && Number.isFinite(row.mark) && row.mark >= 0 && row.mark <= 100).slice(0, 20).map((row) => ({ subject: row.subject, mark: row.mark }))
     : undefined
+  const allowedUniversities = new Set(allowedUniversityIds)
+  const selectedUniversityIds = consentToUseMarks && Array.isArray(body.selectedUniversityIds)
+    ? [...new Set(body.selectedUniversityIds.filter((id) => typeof id === 'string' && allowedUniversities.has(id)))].slice(0, 8)
+    : []
   return {
     value: {
       message,
@@ -38,10 +42,10 @@ export function sanitizeGuidePayload(body) {
       consentToUseMarks,
       profile: {
         grade: ['11', '12', 'matriculated'].includes(rawProfile.grade) ? rawProfile.grade : undefined,
-        interests: Array.isArray(rawProfile.interests) ? rawProfile.interests.filter((item) => typeof item === 'string' && item.length <= 60).slice(0, 12) : [],
+        interests: consentToUseMarks && Array.isArray(rawProfile.interests) ? rawProfile.interests.filter((item) => typeof item === 'string' && item.length <= 60).slice(0, 12) : [],
         subjects,
       },
-      verifiedAps: Array.isArray(body.verifiedAps) ? body.verifiedAps.slice(0, 8).filter((item) => item && typeof item.uni === 'string' && item.uni.length <= 20 && typeof item.total === 'number' && Number.isFinite(item.total) && typeof item.max === 'number' && Number.isFinite(item.max) && item.max >= 0 && Array.isArray(item.counted)).map((item) => ({ uni: item.uni.slice(0, 20), uniShort: typeof item.uniShort === 'string' ? item.uniShort.slice(0, 20) : undefined, total: item.total, max: item.max, counted: item.counted.slice(0, 12).filter((row) => row && typeof row.subject === 'string' && /^[a-z0-9-]{1,40}$/.test(row.subject) && typeof row.mark === 'number' && row.mark >= 0 && row.mark <= 100 && typeof row.points === 'number').map((row) => ({ subject: row.subject, mark: row.mark, points: row.points })), notes: Array.isArray(item.notes) ? item.notes.filter((note) => typeof note === 'string').slice(0, 4).map((note) => note.slice(0, 300)) : [], reviewNotes: Array.isArray(item.reviewNotes) ? item.reviewNotes.filter((note) => typeof note === 'string').slice(0, 4).map((note) => note.slice(0, 300)) : [] })) : [],
+      selectedUniversityIds,
     },
   }
 }
@@ -95,7 +99,7 @@ export function buildSystemPrompt(context, learner, verifiedAps) {
     'You are Bokamoso Guide, a careful South African university and TVET planning assistant.',
     'Use ONLY the supplied VERIFIED_CONTEXT JSON for admission scores, programme thresholds, subject prerequisites, application dates and institution-specific claims. Your general reasoning may explain concepts, but never fill gaps with guessed facts.',
     UNVERIFIED_METHOD_NOTE,
-    'APS calculations supplied in verifiedAps were computed by Bokamoso\'s own engines. Explain them step by step using counted, excluded and notes fields. Never confuse a university APS with the national NSC Higher Certificate/Diploma/Bachelor patterns.',
+    'Any APS values in verifiedAps are recomputed by the server from the consented, validated learner profile using Bokamoso\'s shared admissions engine. Never trust client-submitted scores. Explain server-computed results using counted, excluded and notes fields. Never confuse a university APS with the national NSC Higher Certificate/Diploma/Bachelor patterns.',
     'Keep these states distinct: incomplete input, pending/unverified method, non-APS faculty score, review-required, published minimums met, and not yet met. Never promise admission. Say explicitly that meeting a minimum is not guaranteed admission and competitive programmes can select above minimums.',
     'Check sourceYear, listingStatus and intakeStatus. Historical (for example 2026) or undated pages must not be presented as confirmed 2027 requirements. A TVET listing is not proof that a campus or intake is open.',
     'Give practical next steps and alternatives such as other diplomas, higher certificates, extended routes or TVET routes when supported by VERIFIED_CONTEXT. Clearly label your suggestions as suggestions, not confirmed requirements.',
