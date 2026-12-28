@@ -150,7 +150,7 @@ export async function answerGuideRequest(request, snapshot, options = {}) {
   const context = retrieveContext(request.message, snapshot, request.profile)
   const systemPrompt = buildSystemPrompt(context, request.profile, request.verifiedAps)
   const apiKey = options.apiKey ?? process.env.AI_API_KEY
-  const model = options.model || process.env.AI_MODEL || 'gpt-4o-mini'
+  const model = options.model || process.env.AI_MODEL || 'gpt-5.4-mini'
   const baseUrl = (options.baseUrl || process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '')
   const parsedBaseUrl = new URL(baseUrl)
   if (parsedBaseUrl.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(parsedBaseUrl.hostname)) throw new Error('AI_BASE_URL must use HTTPS (except localhost development).')
@@ -165,8 +165,9 @@ export async function answerGuideRequest(request, snapshot, options = {}) {
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
         model,
+        reasoning_effort: 'none',
         temperature: 0.2,
-        max_tokens: 1000,
+        max_completion_tokens: 1000,
         messages: [
           { role: 'system', content: systemPrompt },
           ...request.history.map((row) => ({ role: row.role, content: row.text })),
