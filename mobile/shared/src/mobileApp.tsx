@@ -659,7 +659,7 @@ function GuidePanel({ apiUrl, profile }: { apiUrl: string; profile: LearnerProfi
         history: consent ? history.slice(-10) : [],
         consentToUseMarks: consent,
         profile: {
-          grade: profile.grade,
+          grade: consent ? profile.grade : undefined,
           interests: consent ? profile.interests : [],
           subjects: consent ? safeSubjects : [],
         },
@@ -688,7 +688,7 @@ function GuidePanel({ apiUrl, profile }: { apiUrl: string; profile: LearnerProfi
   return (
     <View style={styles.card}>
       <Text style={styles.h2}>Bokamoso Guide</Text>
-      <Text style={styles.muted}>Grounded in verified platform records. Never guarantees admission or invents APS formulas. Your saved marks, interests and earlier chat messages are excluded unless consent is switched on. The current question is still sent so Guide can answer it, so do not type marks into the question while consent is off.</Text>
+      <Text style={styles.muted}>Grounded in verified platform records. Never guarantees admission or invents APS formulas. Your saved grade, marks, interests and earlier chat messages are excluded unless consent is switched on. The current question is still sent so Guide can answer it, so do not type marks into the question while consent is off.</Text>
       <Pressable onPress={() => setConsent((value) => !value)} style={styles.toggleRow}>
         <Text style={styles.body}>Share my marks with this Guide request: {consent ? 'Yes (consent on)' : 'No (default)'}</Text>
       </Pressable>

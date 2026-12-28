@@ -43,7 +43,7 @@ export function sanitizeGuidePayload(body, allowedUniversityIds = []) {
       history,
       consentToUseMarks,
       profile: {
-        grade: ['11', '12', 'matriculated'].includes(rawProfile.grade) ? rawProfile.grade : undefined,
+        grade: consentToUseMarks && ['11', '12', 'matriculated'].includes(rawProfile.grade) ? rawProfile.grade : undefined,
         interests: consentToUseMarks && Array.isArray(rawProfile.interests) ? rawProfile.interests.filter((item) => typeof item === 'string' && item.length <= 60).slice(0, 12) : [],
         subjects,
       },

@@ -67,7 +67,7 @@ export async function requestGuideReply(
         history: consentToUseMarks ? history.filter((row) => row.role === 'user' || row.role === 'assistant').slice(-12).map((row) => ({ role: row.role, text: row.text })) : [],
         consentToUseMarks,
         profile: {
-          grade: ctx.profile.grade,
+          grade: consentToUseMarks ? ctx.profile.grade : undefined,
           interests: consentToUseMarks ? ctx.profile.interests : [],
           subjects: consentToUseMarks ? ctx.profile.subjects : [],
         },

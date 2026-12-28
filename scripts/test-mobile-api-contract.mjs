@@ -76,6 +76,7 @@ try {
   const noConsentReply = await guideAsk(false)
   assert.equal(noConsentReply.mode, 'ai-model')
   assert.ok(!globalThis.__lastModelPrompt.includes('83.25'), 'Mobile marks must not reach model prompt without consent')
+  assert.ok(!globalThis.__lastModelPrompt.includes('"grade":"12"'), 'Mobile saved grade must not reach model prompt without consent')
   assert.ok(noConsentReply.sources.every((s) => s.url.startsWith('https://')))
   const withConsentReply = await guideAsk(true)
   assert.ok(globalThis.__lastModelPrompt.includes('83.25'), 'Mobile marks with explicit consent can ground the AI explanation')
