@@ -3,12 +3,24 @@ import { SUBJECTS, ENGLISH, LANGUAGES, MATHS_ANY, subjectLabel } from '@/data/su
 
 type Mark = { subject: string; mark: number }
 
-const validMarks = (profile: LearnerProfile): Mark[] =>
-  profile.subjects
+const validMarks = (profile: LearnerProfile): Mark[] => {
+  // Keep this defensive even though computeAps validates the profile below:
+  // imported, restored or API-supplied data can be malformed at runtime.
+  // A malformed list/row must be handled by getProfileInputIssue, not throw
+  // before the learner-facing validation message can be returned.
+  const subjects = Array.isArray(profile?.subjects) ? profile.subjects : []
+  return subjects
     .filter((s): s is SubjectMark & { mark: number } =>
-      typeof s.mark === 'number' && Number.isFinite(s.mark) && s.mark >= 0 && s.mark <= 100,
+      Boolean(s) &&
+      typeof s === 'object' &&
+      !Array.isArray(s) &&
+      typeof s.mark === 'number' &&
+      Number.isFinite(s.mark) &&
+      s.mark >= 0 &&
+      s.mark <= 100,
     )
     .map((s) => ({ subject: s.subject, mark: s.mark }))
+}
 
 /**
  * Return a learner-facing reason when the entered profile cannot be scored.
