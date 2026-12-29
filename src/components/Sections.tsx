@@ -100,6 +100,9 @@ export function Footer({ onChat }: { onChat: () => void }) {
             Report incorrect information (do not post personal marks)
           </a>
         </p>
+        <p className="mt-5 text-center text-[11px] font-medium tracking-[0.12em] text-white/45">
+          MADE BY THAMSANQA THAMI NTLATHI <span aria-hidden="true">·</span> EST. 2026
+        </p>
       </div>
     </footer>
   )
