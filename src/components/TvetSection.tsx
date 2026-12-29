@@ -20,9 +20,9 @@ interface TvetSectionProps {
 
 function offeringBadge(offering: TvetCollegeOffering) {
   const status = offering.listingStatus ?? 'officially-listed'
-  if (status === 'discovery-lead') return { text: 'Unverified discovery lead', bg: 'rgba(196,84,62,0.14)', fg: 'var(--ok-coral)' }
-  if (status === 'historical-listing') return { text: 'Older / profile source — confirm currency', bg: 'rgba(220,170,70,0.2)', fg: 'var(--ok-ink)' }
-  return { text: 'Found on official source', bg: 'rgba(71,160,160,0.15)', fg: 'var(--ok-teal-deep)' }
+  if (status === 'discovery-lead') return { text: 'Unverified discovery lead', bg: 'rgba(220,228,240,0.9)', fg: 'var(--ok-coral)' }
+  if (status === 'historical-listing') return { text: 'Older / profile source — confirm currency', bg: 'rgba(220,228,240,0.95)', fg: 'var(--ok-ink)' }
+  return { text: 'Found on official source', bg: 'rgba(199,213,234,0.7)', fg: 'var(--ok-teal-deep)' }
 }
 
 function TvetOfferingCard({
@@ -52,7 +52,7 @@ function TvetOfferingCard({
         <p className="mt-2 leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>Entry information: {offering.entryRequirements}</p>
       )}
       {offering.statusNote && (
-        <div role="note" className="mt-2 rounded-lg border p-2.5 leading-relaxed" style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)' }}>
+        <div role="note" className="mt-2 rounded-lg border p-2.5 leading-relaxed" style={{ borderColor: 'rgba(113,141,185,0.45)', background: 'rgba(220,228,240,0.9)' }}>
           <p className="font-semibold">Important transition / availability note</p>
           <p className="mt-1">{offering.statusNote}</p>
         </div>

@@ -3,25 +3,24 @@
 @tailwind utilities;
 
 /*
- * Primitive palette (OKLCH) — section-organised accent system:
- * education teal-green, admission amber, support indigo-violet, contact coral.
+ * Global midnight navy and cloud white theme with cool blue-grey semantic tones.
  */
 :root {
-  --ok-cream: oklch(0.957 0.021 95);
-  --ok-paper: oklch(0.985 0.01 95);
-  --ok-ink: oklch(0.29 0.02 60);
-  --ok-ink-soft: oklch(0.42 0.02 60);
-  --ok-teal: oklch(0.646 0.089 197);
-  --ok-teal-deep: oklch(0.545 0.085 196);
-  --ok-green: oklch(0.721 0.125 162);
-  --ok-amber: oklch(0.778 0.148 84);
-  --ok-amber-deep: oklch(0.682 0.157 55);
-  --ok-indigo: oklch(0.583 0.114 255);
-  --ok-violet: oklch(0.527 0.137 307);
-  --ok-coral: oklch(0.655 0.19 29);
-  --ok-coral-soft: oklch(0.789 0.127 58);
-
-  /* Semantic tier */
+  color-scheme: light;
+  /* BOKAMOSO global brand palette — Midnight Navy + Cloud White */
+  --ok-cream: #F4F7FC;
+  --ok-paper: #FFFFFF;
+  --ok-ink: #081227;
+  --ok-ink-soft: #46546C;
+  --ok-teal: #24385C;
+  --ok-teal-deep: #101D38;
+  --ok-green: #C7D5EA;
+  --ok-amber: #DCE4F0;
+  --ok-amber-deep: #52698B;
+  --ok-indigo: #30486E;
+  --ok-violet: #718DB9;
+  --ok-coral: #64748B;
+  --ok-coral-soft: #C7D5EA;
   --background: var(--ok-cream);
   --foreground: var(--ok-ink);
   --card: var(--ok-paper);
@@ -30,29 +29,28 @@
   --popover-foreground: var(--ok-ink);
   --primary: var(--ok-teal);
   --primary-foreground: var(--ok-paper);
-  --secondary: oklch(0.93 0.025 100);
+  --secondary: #E8EEF7;
   --secondary-foreground: var(--ok-ink);
-  --muted: oklch(0.925 0.022 95);
+  --muted: #E8EEF7;
   --muted-foreground: var(--ok-ink-soft);
-  --accent: var(--ok-teal);
+  --accent: var(--ok-indigo);
   --accent-foreground: var(--ok-paper);
-  --destructive: oklch(0.577 0.215 27);
+  --destructive: #64748B;
   --destructive-foreground: var(--ok-paper);
-  --border: oklch(0.88 0.02 90);
-  --input: oklch(0.82 0.03 90);
-  --ring: var(--ok-teal);
+  --border: #D5DFED;
+  --input: #C7D5EA;
+  --ring: #718DB9;
   --radius: 0.625rem;
-
-  --edu: var(--ok-teal);
-  --edu-deep: var(--ok-teal-deep);
-  --growth: var(--ok-green);
-  --admit: var(--ok-amber);
-  --admit-deep: var(--ok-amber-deep);
-  --support: var(--ok-indigo);
-  --support-deep: var(--ok-violet);
-  --contact: var(--ok-coral);
-  --contact-soft: var(--ok-coral-soft);
-  --ok-border: oklch(0.85 0.03 90);
+  --edu: #24385C;
+  --edu-deep: #101D38;
+  --growth: #C7D5EA;
+  --admit: #DCE4F0;
+  --admit-deep: #52698B;
+  --support: #30486E;
+  --support-deep: #718DB9;
+  --contact: #64748B;
+  --contact-soft: #C7D5EA;
+  --ok-border: #D5DFED;
 }
 
 @layer base {
@@ -88,27 +86,12 @@
     @apply text-xs font-semibold uppercase tracking-[0.18em];
     color: var(--ok-ink-soft);
   }
-  .section-tint-edu {
-    background: linear-gradient(135deg, oklch(0.721 0.125 162 / 0.16), oklch(0.646 0.089 197 / 0.16));
-  }
-  .section-tint-admit {
-    background: linear-gradient(135deg, oklch(0.778 0.148 84 / 0.2), oklch(0.682 0.157 55 / 0.2));
-  }
-  .section-tint-support {
-    background: linear-gradient(135deg, oklch(0.583 0.114 255 / 0.14), oklch(0.527 0.137 307 / 0.14));
-  }
-  .section-tint-contact {
-    background: linear-gradient(135deg, oklch(0.789 0.127 58 / 0.2), oklch(0.655 0.19 29 / 0.16));
-  }
+  .section-tint-edu { background: linear-gradient(135deg, rgba(199, 213, 234, 0.55), rgba(220, 228, 240, 0.7)); }
+  .section-tint-admit { background: linear-gradient(135deg, rgba(220, 228, 240, 0.8), rgba(232, 238, 247, 0.9)); }
+  .section-tint-support { background: linear-gradient(135deg, rgba(48, 72, 110, 0.12), rgba(113, 141, 185, 0.16)); }
+  .section-tint-contact { background: linear-gradient(135deg, rgba(199, 213, 234, 0.55), rgba(220, 228, 240, 0.7)); }
   .gradient-wordmark {
-    background: linear-gradient(
-      92deg,
-      var(--ok-green) 0%,
-      var(--ok-teal) 30%,
-      var(--ok-indigo) 58%,
-      var(--ok-violet) 78%,
-      var(--ok-amber-deep) 100%
-    );
+    background: linear-gradient(92deg, #C7D5EA 0%, #718DB9 45%, #24385C 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -171,7 +154,7 @@ section[id] { scroll-margin-top: 7rem; }
   transition: flex-grow 700ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
 }
 .bokamoso-panel:hover {
-  box-shadow: 0 22px 48px -20px rgba(3, 41, 31, 0.4);
+  box-shadow: 0 22px 48px -20px rgba(8, 18, 39, 0.32);
 }
 .bokamoso-panel:focus-visible {
   outline: 3px solid var(--ok-amber);

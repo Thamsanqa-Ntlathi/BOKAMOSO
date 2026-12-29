@@ -42,7 +42,7 @@ export default function CareerExplorer({ profile, onUpdateInterests, savedProgra
   const filtersActive = Boolean(query.trim()) || category !== 'All categories' || interests.length > 0
 
   return (
-    <section id="careers" className="scroll-mt-6 border-y" style={{ background: 'rgba(71,160,160,0.06)' }}>
+    <section id="careers" className="scroll-mt-6 border-y" style={{ background: 'rgba(199,213,234,0.42)' }}>
       <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         <p className="label-caps">Interests → careers → qualifications → institutions</p>
         <h2 className="font-display mt-2 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">Explore careers, including technical and vocational paths</h2>
