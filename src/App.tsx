@@ -46,7 +46,7 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 md:px-8">
           <div className="flex items-center justify-between gap-4">
             <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: scrollBehavior() }) }} className="font-display text-xl font-bold tracking-tight">
-              Boka<span style={{ color: '#718DB9' }}>moso</span>
+              Boka<span style={{ color: 'var(--ok-green)' }}>moso</span>
             </a>
           </div>
           <div className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 lg:flex-wrap lg:justify-end lg:gap-1.5 lg:overflow-visible">
