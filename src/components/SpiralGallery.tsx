@@ -146,7 +146,7 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
               </div>
             ) : (
               <>
-                <img src={item.image} alt={item.imageAlt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={item.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(36,21,47, 0.12) 0%, rgba(36,21,47, 0.35) 35%, rgba(36,21,47, 0.94) 100%)' }} />
               </>
             )}
@@ -200,7 +200,7 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
                     </>
                   ) : (
                     <>
-                      <img src={entry.image} alt={entry.imageAlt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                      <img src={entry.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(36,21,47, 0.08), rgba(36,21,47, 0.9))' }} />
                       <div className="relative flex h-full flex-col justify-between p-4 text-white">
                         <span className="spiral-gallery-kind self-start">{entry.kind}</span>
@@ -223,17 +223,6 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ok-ink-soft)]">{item.kind} · {String(active + 1).padStart(2, '0')} of {items.length}</p>
           <p className="mt-1 font-display text-lg font-semibold leading-snug text-[var(--ok-ink)]">{item.title}</p>
           <p className="text-xs text-[var(--ok-ink-soft)]">{item.metric} · {item.metricLabel}</p>
-          {item.imageSourceUrl && (
-            <a
-              href={item.imageSourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 inline-flex min-h-8 items-center text-[10px] font-semibold underline underline-offset-2 text-[var(--ok-green)]"
-              aria-label={`Open photo source for ${item.title} on Pexels`}
-            >
-              Photo source: Pexels ↗
-            </a>
-          )}
         </div>
         <button
           type="button"

@@ -147,7 +147,7 @@ export function Footer({ onChat }: { onChat: () => void }) {
                 '--scatter-rotate': `${Math.round(Math.sin(angle * 1.7) * 165)}deg`,
               } as CSSProperties
               return character === ' '
-                ? <span key={`space-${index}`} className="signature-letter-space">{'\\u00a0'}</span>
+                ? <span key={`space-${index}`} className="signature-letter-space">{' '}</span>
                 : <span key={`letter-${index}`} className="signature-letter" style={style}>{character}</span>
             })}
           </span>
