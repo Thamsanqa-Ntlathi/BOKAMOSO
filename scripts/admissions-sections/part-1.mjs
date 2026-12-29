@@ -9,21 +9,25 @@ const profile = (subjects) => ({
     subjects: subjects.map(([subject, mark]) => ({ subject, mark })),
   })
 
-  const formerlyPendingMethodIds = ['mut', 'smu', 'spu', 'ufh', 'ump', 'uzulu', 'vut']
+  const newlyConfiguredMethodIds = ['mut', 'smu', 'spu', 'ump', 'uzulu', 'vut']
   const allUniversities = Object.values(UNIVERSITY_MAP)
   const actualPendingUniversityIds = allUniversities
     .filter((university) => university.method === 'pending')
     .map((university) => university.id)
   assert.equal(allUniversities.length, 26,
     'The APS directory must contain all 26 South African public universities')
-  assert.deepEqual(actualPendingUniversityIds, [],
-    'All 26 universities now have configured APS methods; no directory entry remains on pending')
-  assert.equal(allUniversities.filter((university) => university.method !== 'pending').length, 26,
-    'The national APS register must report 26 configured methods and 0 pending methods')
-  for (const id of formerlyPendingMethodIds) {
-    assert.notEqual(UNIVERSITY_MAP[id].method, 'pending', `${id} must have a configured method`)
+  assert.deepEqual(actualPendingUniversityIds, ['ufh'],
+    'UFH must remain the only pending institution until its current 2027 scoring rule is confirmed')
+  assert.equal(allUniversities.filter((university) => university.method !== 'pending').length, 25,
+    'The national APS register must report 25 configured methods and 1 pending method')
+  for (const id of newlyConfiguredMethodIds) {
+    assert.notEqual(UNIVERSITY_MAP[id].method, 'pending', `${id} must retain its configured method`)
     assert.ok(UNIVERSITY_MAP[id].max > 0, `${id} must expose its published scale maximum`)
   }
+  assert.equal(UNIVERSITY_MAP.ufh.max, 0,
+    'UFH must expose no score maximum while its current 2027 method is unresolved')
+  assert.equal(UNIVERSITY_MAP.ufh.method, 'pending',
+    'UFH must fail closed while the production calculator and historical prospectus conflict')
 
   // An empty, one-mark or two-mark profile must never look like a confirmed
   // failure or successful match on any of the 26 configured methods.
@@ -41,10 +45,22 @@ const profile = (subjects) => ({
         `${university.short} must not report qualify, close or miss for an ${candidate.label}`)
     }
   }
-  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 52, null), 'out of 52',
-    'Configured UFH scale label must be returned for a complete profile')
-  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 52, 'Correct your marks'), 'score paused',
-    'Configured UFH method must still explain when invalid marks pause score display')
+  const ufhPendingResult = computeAps(UNIVERSITY_MAP.ufh, profile([
+    ['english-hl', 80], ['english-fal', 75], ['maths', 70], ['life-orientation', 90],
+    ['physical-sciences', 70], ['life-sciences', 65], ['geography', 60],
+  ]))
+  assert.equal(ufhPendingResult.total, 0,
+    'UFH must not calculate a learner total from the historical 2026 table')
+  assert.equal(ufhPendingResult.max, 0,
+    'UFH must keep its score maximum at zero while pending')
+  assert.equal(ufhPendingResult.counted.length, 0,
+    'UFH pending results must not claim that any subjects were counted')
+  assert.ok(ufhPendingResult.notes.some((note) => note.includes('not yet been verified')),
+    'UFH must explain why its calculator is unavailable')
+  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, null), 'method pending',
+    'UFH must display a pending status instead of a numeric scale')
+  assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, 'Correct your marks'), 'method pending',
+    'An unverified UFH method must stay pending even when the profile also has an input issue')
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, 'Correct your marks'), 'score paused',
     'Configured institutions must still explain when an invalid profile pauses score display')
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, null), 'out of 65',
