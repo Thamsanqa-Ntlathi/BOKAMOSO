@@ -13,7 +13,7 @@ Bokamoso has four runtime parts and one research pipeline:
 
 ## 2. Data and admission decision model
 
-- `src/data/universities.ts`: all 26 public universities and method states. Seven unresolved methods remain `method: 'pending'`, maximum 0 and unscored.
+- `src/data/universities.ts`: all 26 public universities. All **26 institution-wide APS/AP scoring methods are configured** (`0` institution-wide `pending` methods after PR #15). Programme-level non-APS selection methods and unresolved faculty/subject conflicts are still explicitly marked `review-required` or non-calculated rather than guessed.
 - `src/data/courses.ts`: 519 programme records. Fields with missing official evidence remain undefined; the generated completeness report records coverage of each field.
 - `src/data/tvet.ts` plus `src/data/tvet-additional/`: the curated 376-row tranche remains separately testable; `ALL_TVET_OFFERINGS` combines it with 2,730 additional rows for 3,106 unique listings. Status fields distinguish official-source listings, older/profile listings and unverified discovery leads. Intake status is separate from listing status.
 - `src/data/careers.ts`: 46 structured careers linking interests, subjects, tasks, alternative routes, university keyword mappings, TVET mappings and contextual official/professional-body sources. Career links are suggestions, never employment forecasts or guaranteed outcomes.
@@ -61,3 +61,18 @@ Static client data has no server backup because marks stay on the device. Users 
 - run stateless replicas behind HTTPS and rate limiting, with logs scrubbed of prompt text and marks (current server does not log request bodies),
 - retain tagged git releases and data audit reports as version history, and
 - promote monitored source baselines only after human verification.
+
+## 7. Final product integration (v1.0.0, 29 December 2026)
+
+- **Unified mobile app on `main`:** PR #16 was reviewed and squash-merged (`d914793`). One Expo project in `mobile/app`, one application identity (`com.bokamoso.app` / scheme `bokamoso`) and five tabs: Home, Explore, My Plan, Guide and Profile. `npm run typecheck:mobile` runs strict TypeScript checks for `mobile/shared` and `mobile/app`; Android and iOS Hermes bundles are verified with `expo export`.
+- **Guide trust and privacy boundary (ported from PR #14 onto current `main`):**
+  - Client code never sends `verifiedAps`. `sanitizeGuidePayload` discards any client-supplied APS totals.
+  - The web client sends `selectedUniversityIds` (and marks, grade, interests, chat history) **only** when `consentToUseMarks === true`, and the server independently enforces the same boundary for every client (including mobile): without consent, saved grade, interests, marks, score requests and prior chat turns are stripped before building any model request.
+  - `server/app.mjs` allowlists university IDs against the verified snapshot and independently recomputes APS using the bundled shared engine (`server/dist/admissions.mjs`). Only `outcome.status === 'estimated'` results are forwarded to the model or retrieval fallback; incomplete, review-required or unknown-university outcomes are never presented as numeric APS scores.
+  - Learner profiles remain local to each browser/device. Local fallback on static hosting computes in the browser and is labelled `Verified-data fallback`.
+- **Backend production packaging:** `server/index.mjs` binds to `process.env.HOST || '0.0.0.0'` and `process.env.PORT` and exposes `/api/health`. A root `Dockerfile` (Node 24 multi-stage, no runtime `node_modules` required) builds `server/data/verified-snapshot.json` and `server/dist/admissions.mjs` and serves the read-only catalogue, `/api/v1/aps` and `/api/guide` with `AI_API_KEY` kept server-side. Public internet deployment still requires the repository owner to choose a host and configure environment variables/secrets.
+- **Three confirmed visual features on the website:**
+  1. `src/components/SpiralGallery.tsx` (`#spiral`) — CSS 3D helical spiral of universities, careers, TVET routes and planner tools with clickable cards, next/previous/jump/pause controls, keyboard navigation, touch-friendly horizontal snap carousel below 960px and reduced-motion static behaviour. Content lives in `src/data/bokamosoExperience.ts`.
+  2. `src/components/BokamosoAccordion.tsx` (`#story`) — eight image panels spelling **B-O-K-A-M-O-S-O** with the approved titles and story lines, prominent letters, smooth expansion, click/tap and Arrow/Home/End/Enter keyboard support, single-layout DOM rendering and links into real tools. Includes the central journey quote.
+  3. `src/components/Hero.tsx` + `src/hooks/useParallax.ts` — layered 3D parallax hero (depth-rated light fields, contour rings and illustrative APS/NSC/plan cards). GPU-only `translate3d` transforms via `requestAnimationFrame`, pointer tilt only for non-touch pointers and complete disable under `prefers-reduced-motion: reduce`. `SpiralGallery` uses the same hook selectively for ambient layers.
+- **Web Career Explorer and Personal Planner completion:** career cards can be saved to My Plan and compared (up to 3 side by side). `PlannerState` adds `careerIds`, `applicationStages` (7-stage personal tracker, stored per saved programme and never submitted externally) and `milestones` (personal dated goals), all validated in `parsePlannerState` and persisted in `localStorage` under `bokamoso-planner-v1`. Text exports include stages, saved careers and milestones while continuing to exclude private subject marks unless explicitly opted in.
