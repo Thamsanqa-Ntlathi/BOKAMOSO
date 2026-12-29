@@ -56,7 +56,7 @@ export function Footer({ onChat }: { onChat: () => void }) {
   }, [])
 
   const activateSignature = () => {
-    if (signatureBusy.current) return
+    if (signatureBusy.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     signatureBusy.current = true
     setSignaturePhase('scattering')
     const scatterTimer = window.setTimeout(() => setSignaturePhase('reassembling'), 850)
