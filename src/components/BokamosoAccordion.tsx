@@ -116,7 +116,7 @@ export default function BokamosoAccordion() {
                 style={{ flexGrow: isActive ? 7 : 1, flexBasis: 0, minWidth: 0, outlineColor: panel.accent }}
               >
                 <img src={panel.image} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700" style={{ transform: isActive ? 'scale(1.04)' : 'scale(1)' }} />
-                <div className="pointer-events-none absolute inset-0" style={{ background: isActive ? 'linear-gradient(180deg, rgba(8,18,39,0.22) 0%, rgba(8,18,39,0.82) 65%, rgba(8,18,39,0.97) 100%)' : 'linear-gradient(180deg, rgba(8,18,39,0.55), rgba(3,41,31,0.88))' }} />
+                <div className="pointer-events-none absolute inset-0" style={{ background: isActive ? 'linear-gradient(180deg, rgba(8,18,39,0.22) 0%, rgba(8,18,39,0.82) 65%, rgba(8,18,39,0.97) 100%)' : 'linear-gradient(180deg, rgba(8,18,39,0.55), rgba(8,18,39,0.88))' }} />
                 <div className="relative flex h-full flex-col justify-between p-5 text-white md:p-7">
                   <div className="flex items-start justify-between">
                     <span className="font-display font-bold leading-none" style={{ fontSize: isActive ? '5.5rem' : '3.5rem', color: isActive ? panel.accent : '#ffffff', transition: 'font-size 500ms ease, color 400ms ease' }}>

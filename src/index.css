@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 /*
- * Primitive palette (OKLCH) — section-organised accent system:
- * education teal-green, admission amber, support indigo-violet, contact coral.
+ * Global midnight navy and cloud white theme with cool blue-grey semantic tones.
  */
 :root {
   color-scheme: light;
@@ -97,6 +96,13 @@
     background-clip: text;
     color: transparent;
   }
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
+  }
+  .animate-rise {
+    animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
 
 @keyframes marquee {
   from {
