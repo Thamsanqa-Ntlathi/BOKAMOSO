@@ -99,10 +99,6 @@ export const bandCut = (pct: number): number =>
 export const bandUfs = (pct: number): number =>
   pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
 
-/** UFH General Prospectus 2026 Table 1: University APS 0–8 with 0–29% = 0. */
-export const bandUfh = (pct: number): number =>
-  pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
-
 /** SPU base points score (identical 2026 and 2027 prospectus table): 1–8 with 90–100% = 8. */
 export const bandSpuBase = band8
 
@@ -806,36 +802,6 @@ export function computeAps(
           mark: m.mark,
           reason: isLO(m.subject) ? 'Life Orientation is excluded' : isAP(m.subject) ? 'Advanced Programme subjects are excluded' : 'Outside the six counted subjects',
         })
-      }
-      return res
-    }
-
-    case 'ufh': {
-      // UFH General Prospectus 2026 rules 3.5.3–3.5.5: seven subjects total —
-      // six 20-credit non-LO subjects plus Life Orientation capped at 4 points —
-      // on Table 1's University APS scale (0–29% = 0 through 90–100% = 8).
-      // 2027 Study Guide cross-checks confirm minimum sums (for example 26, 28, 32).
-      const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const chosenNonLo = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
-      const lo = bestIn(marks, ['life-orientation'])
-      for (const m of chosenNonLo) res.counted.push({ subject: m.subject, mark: m.mark, points: bandUfh(m.mark) })
-      if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: Math.min(bandUfh(lo.mark), 4) })
-      res.max = 52
-      res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
-      if (chosenNonLo.length < 6) res.notes.push(`Only ${chosenNonLo.length} of six non-Life Orientation subjects are entered for UFH. Add more 20-credit subject marks for a complete APS estimate.`)
-      if (!lo) res.notes.push('Add Life Orientation to complete UFH’s seven-subject APS (Life Orientation is capped at 4 points).')
-      if (requiredSubjectGroups.some((group) => nonLoOnlyGroups([group]).length > 0 && !bestIn(pool, group))) {
-        res.notes.push('One or more programme-required subjects have not been entered; this course-specific UFH APS may be incomplete.')
-      }
-      if (pool.length > 6) {
-        res.notes.push('More than six non-Life Orientation subjects were entered; Bokamoso includes programme-required subjects and then the highest marks among the six 20-credit slots. Confirm final subject selection with UFH.')
-      }
-      res.notes.push('UFH General Prospectus 2026 (Tables 1 and 2): six 20-credit subjects plus Life Orientation on the 0–8 University APS scale (90–100%=8 … 0–29%=0). Life Orientation is capped at a maximum of 4 points for all undergraduate programmes, giving a maximum of 52.')
-      for (const m of pool.filter((mark) => !chosenNonLo.some((c) => c.subject === mark.subject)).slice(0, 4)) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Outside the six counted non-Life Orientation subjects' })
-      }
-      for (const m of marks.filter((mark) => isAP(mark.subject))) {
-        res.excluded.push({ subject: m.subject, mark: m.mark, reason: 'Advanced Programme subjects are not included in this UFH APS' })
       }
       return res
     }
