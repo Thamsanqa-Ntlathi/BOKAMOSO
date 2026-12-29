@@ -17,7 +17,7 @@ function UniversityLogo({ item, className = '' }: { item: SpiralItem; className?
   if (!item.logo || failed) {
     return (
       <span
-        className={`flex h-full w-full items-center justify-center font-display text-3xl font-bold tracking-tight text-[#081227] ${className}`}
+        className={`flex h-full w-full items-center justify-center font-display text-3xl font-bold tracking-tight text-[var(--ok-ink)] ${className}`}
         aria-label={`${item.title} logo unavailable`}
       >
         {item.id.replace('university-', '').toUpperCase()}
@@ -141,13 +141,13 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
         {isCompact ? (
           <div className="spiral-gallery-mobile-card relative h-full w-full" aria-live="polite">
             {item.logo ? (
-              <div className="absolute inset-x-5 top-12 bottom-24 flex items-center justify-center rounded-2xl border border-white/70 bg-[#F4F7FC] p-5 shadow-xl sm:inset-x-7 sm:top-12 sm:bottom-28 sm:p-7">
+              <div className="absolute inset-x-5 top-12 bottom-24 flex items-center justify-center rounded-2xl border border-white/70 bg-[var(--ok-paper)] p-5 shadow-xl sm:inset-x-7 sm:top-12 sm:bottom-28 sm:p-7">
                 <UniversityLogo key={item.id} item={item} />
               </div>
             ) : (
               <>
                 <img src={item.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8, 18, 39, 0.12) 0%, rgba(8, 18, 39, 0.35) 35%, rgba(8, 18, 39, 0.94) 100%)' }} />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(36,21,47, 0.12) 0%, rgba(36,21,47, 0.35) 35%, rgba(36,21,47, 0.94) 100%)' }} />
               </>
             )}
             <div className="relative flex h-full flex-col justify-between p-5 text-white sm:p-6">
@@ -185,11 +185,11 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
                 >
                   {entry.logo ? (
                     <>
-                      <div className="absolute inset-0 bg-[#081227]" />
-                      <div className="absolute inset-x-3 top-3 bottom-[82px] flex items-center justify-center rounded-xl bg-[#F4F7FC] p-3">
+                      <div className="absolute inset-0 bg-[var(--ok-ink)]" />
+                      <div className="absolute inset-x-3 top-3 bottom-[82px] flex items-center justify-center rounded-xl bg-[var(--ok-paper)] p-3">
                         <UniversityLogo key={entry.id} item={entry} />
                       </div>
-                      <div className="absolute inset-x-0 bottom-0 h-[82px] bg-[#081227]" />
+                      <div className="absolute inset-x-0 bottom-0 h-[82px] bg-[var(--ok-ink)]" />
                       <div className="relative flex h-full flex-col justify-between p-3 text-white">
                         <span className="spiral-gallery-kind self-start">{entry.kind}</span>
                         <div className="mt-auto">
@@ -201,7 +201,7 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
                   ) : (
                     <>
                       <img src={entry.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8, 18, 39, 0.08), rgba(8, 18, 39, 0.9))' }} />
+                      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(36,21,47, 0.08), rgba(36,21,47, 0.9))' }} />
                       <div className="relative flex h-full flex-col justify-between p-4 text-white">
                         <span className="spiral-gallery-kind self-start">{entry.kind}</span>
                         <div>
@@ -220,9 +220,9 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{item.kind} · {String(active + 1).padStart(2, '0')} of {items.length}</p>
-          <p className="mt-1 font-display text-lg font-semibold leading-snug text-[#101B35]">{item.title}</p>
-          <p className="text-xs text-slate-600">{item.metric} · {item.metricLabel}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ok-ink-soft)]">{item.kind} · {String(active + 1).padStart(2, '0')} of {items.length}</p>
+          <p className="mt-1 font-display text-lg font-semibold leading-snug text-[var(--ok-ink)]">{item.title}</p>
+          <p className="text-xs text-[var(--ok-ink-soft)]">{item.metric} · {item.metricLabel}</p>
         </div>
         <button
           type="button"
@@ -233,7 +233,7 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
         </button>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#101B35]/10 pt-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ok-border)] pt-4">
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => go(active - 1)} aria-label={`Previous ${title} option`} className="spiral-gallery-control">←</button>
           <button type="button" onClick={() => go(active + 1)} aria-label={`Next ${title} option`} className="spiral-gallery-control">→</button>
@@ -248,7 +248,7 @@ function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps)
             </button>
           )}
         </div>
-        <span className="text-xs font-medium text-slate-500">Use arrows{isCompact ? ' or swipe' : ' or keyboard arrows'}</span>
+        <span className="text-xs font-medium text-[var(--ok-ink-soft)]">Use arrows{isCompact ? ' or swipe' : ' or keyboard arrows'}</span>
       </div>
     </article>
   )
