@@ -16,7 +16,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
     <header
       ref={heroRef}
       className="relative overflow-hidden"
-      style={{ background: 'radial-gradient(ellipse at 78% 18%, rgba(229,179,76,.38), transparent 32%), radial-gradient(ellipse at 88% 70%, rgba(198,90,119,.42), transparent 38%), linear-gradient(135deg, #101B35 0%, #081326 58%, #3157A8 100%)', color: '#F2F5FA' }}
+      style={{ background: 'radial-gradient(ellipse at 14% 18%, rgba(57,184,200,.24), transparent 32%), radial-gradient(ellipse at 88% 70%, rgba(227,91,82,.28), transparent 38%), linear-gradient(118deg, #07101F 0%, #101B35 58%, #244780 100%)', color: '#F2F5FA' }}
     >
       {/* Layered parallax backdrop: light orbs + contour rings (depth 0.15–0.3) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -38,7 +38,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
             For South African learners · Grades 10–12 &amp; matriculants
           </p>
           <h1 className="font-display animate-rise mt-6 leading-[0.92] font-semibold tracking-tight" style={{ fontSize: 'clamp(3.8rem, 11vw, 8.8rem)' }}>
-            Boka<span style={{ color: '#C7D5EA' }}>moso</span>
+            Boka<span style={{ color: '#39B8C8' }}>moso</span>
           </h1>
           <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
             <em className="font-display text-2xl text-white">Your future, mapped.</em> Enter your marks once — compare 26 public universities with configured APS/AP methods, national NSC pass patterns, 50 TVET colleges and 46 career routes.
@@ -52,7 +52,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
               type="button"
               onClick={onStart}
               className="min-h-12 cursor-pointer rounded-full px-8 py-4 text-base font-bold text-[#081227] shadow-xl transition-transform hover:-translate-y-0.5 active:translate-y-0"
-              style={{ background: '#C7D5EA' }}
+              style={{ background: 'linear-gradient(110deg, #39B8C8, #DCEAF8)' }}
             >
               {hasResults ? 'Review my results' : 'Explore my options'}
             </button>
@@ -60,7 +60,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
               type="button"
               onClick={onChat}
               className="min-h-12 cursor-pointer rounded-full border-2 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10"
-              style={{ borderColor: 'rgba(229,179,76,0.72)' }}
+              style={{ borderColor: 'rgba(227,91,82,0.9)' }}
             >
               Ask the guide
             </button>
