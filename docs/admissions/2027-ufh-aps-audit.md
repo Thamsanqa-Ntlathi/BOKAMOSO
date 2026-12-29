@@ -1,57 +1,43 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-> **Current status (28 December 2026): CONFIGURED — method activated.** UFH (`ufh`) is no longer `pending`. General Prospectus 2026 rules 3.5.3–3.5.5 Table 1 (0–29%=0 through 90–100%=8) and explicit university-wide Life Orientation maximum of 4 points, applied over six 20-credit non-LO subjects plus Life Orientation (maximum 52). All 43 2027 Study Guide minimum totals reconcile with this rule. Sections below preserve the pre-resolution audit trail for provenance.
-**Reviewed:** 26 December 2026  
-**Status:** pending — current 2027 scale and input fields are known, but subject selection and cross-faculty Life Orientation scoring remain unresolved  
-**Decision:** keep the UFH score calculator disabled and all programme rows review-only.
+**Reviewed:** 29 December 2026  
+**Current status:** **PENDING — no APS or eligibility result is calculated.**  
+**Scope:** 2027 NSC admission evidence for the university-wide score only. Programme-specific published thresholds are retained separately.
 
-## Current official 2027 admissions page
+## Decision
 
-UFH's official production admissions page at `www.ufh.ac.za/admission` is labelled **2027 Applications** and links the official 2027 Undergraduate Study Guide. Its APS section says learners can use mid-year Matric or NSC marks. The production calculator visibly exposes seven input pairs labelled **First Language 1**, **Second Language 1**, **Mathematics 1**, **LO**, and three further subject dropdowns, each initially labelled **Select 1**; each field has a separate percentage selector. The production-page text does not publish a percentage-to-points table or explicitly state the conversion scale.
+UFH remains in the 26-university directory, but Bokamoso has returned its institution-wide method to `pending`. The 2026 University APS conversion must not be used as a substitute for the unresolved 2027 calculator specification.
 
-The official development-site copy at `dev.ufh.ac.za/admission/` uses different field labels: Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7. This development-site calculator explicitly says the result is worked out on the **National Senior Certificate seven-point scale**. The two official page versions therefore provide different levels of detail: the production page shows the seven input pairs, while the development copy states a seven-point scale and uses different labels. Bokamoso records the source-specific labels and does not transfer the development-site conversion statement to the production calculator without confirmation.
+- UFH's score maximum is **0** while pending.
+- No learner APS, points deficit, or qualify/close/miss decision is produced.
+- The **43** programme records transcribed from the official *Study Guide 2027* remain visible as source-backed research leads. Their published programme thresholds are reference information only and do not establish a general APS conversion.
+- A learner who appears to meet a published programme floor still receives a review-only result until UFH's 2027 scoring method is confirmed.
 
-The official production page publishes the general Bachelor entry baseline, but it does not explain how the three variable subject slots should be selected when a learner has more eligible subjects. The slots are not described as a “best three” rule or as arbitrary free-choice fields. No such rule is inferred. The live production page also does not publish a complete calculator specification, so the calculation remains disabled.
+## Current official 2027 production admissions page
 
-The same page gives the general Bachelor entry baseline:
-- English Home Language or English First Additional Language at Level 4 or above (50–59%).
-- Four subjects at Level 4 or above.
-- One subject at Level 2 or above.
+The official [UFH admissions page](https://www.ufh.ac.za/admission), checked on 29 December 2026, is labelled **2027 Applications Now Open** and links the 2027 Undergraduate Study Guide. Its embedded APS calculator exposes seven input pairs labelled:
 
-The webpage lists English Level 4 separately from the four Level 4 subjects but does not say whether English may count as one of those four or must be additional. Bokamoso preserves the wording as published and does not resolve that overlap.
-- Life Orientation at Level 4 or above.
-- General APS stated as 26 or higher, with higher faculty/programme-specific requirements possible.
+1. First Language 1
+2. Second Language 1
+3. Mathematics 1
+4. LO
+5. Three additional subject selectors labelled “Select 1”
 
-The production page still carries a banner saying **“2027 Applications Now Open”**, but its published undergraduate closing date is **31 October 2026**, which had passed by the 19 December 2026 review. The banner and displayed closing date are therefore inconsistent; the banner alone is not treated as proof that applications have reopened.
+The production page does not publish a percentage-to-points table, a named conversion scale, or instructions for selecting the three variable subjects when an applicant has more than seven NSC subjects. The field labels alone do not establish whether those three slots are the highest remaining subjects or whether faculty-specific selection rules apply.
 
-## Official 2027 Undergraduate Study Guide
+The page's general Bachelor-entry wording lists English at Level 4, four subjects at Level 4, one subject at Level 2, Life Orientation at Level 4, and a general APS baseline of 26. These are entry requirements; they do not provide the missing conversion or subject-selection rule.
 
-The official PDF is linked directly by UFH's admissions page and hosted on the university's own domain:
+The same page displays an undergraduate closing date of **31 October 2026** while carrying the “2027 Applications Now Open” banner. As checked on 29 December 2026, that is an internal date/banner inconsistency. The banner alone is not treated as proof that applications have reopened.
 
-https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
+## Conflicting official development-site calculator description
 
-It records programme titles, ITS programme codes, SAQA IDs, specific subject requirements, minimum NSC levels and programme APS thresholds. Examples include:
+The official-domain [UFH development-site admissions page](https://dev.ufh.ac.za/admission/), also checked on 29 December 2026, describes its result as using the **National Senior Certificate seven-point scale**. Its calculator labels the seven fields Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7.
 
-| Programme route | Published 2027 APS | Notable subject requirements |
-|---|---:|---|
-| BCom | 28 | English 4, Mathematics 4, four other subjects 4, LO 4 |
-| BCom Extended | 27 | English 4, Mathematics 3, four other subjects 4, LO 4 |
-| BSc | 28 | English 4, Mathematics 4, Physical Sciences 4, approved science/IT subject 4, two other subjects 4, LO 4 |
-| BSc Extended | 27 | English 4, Mathematics and Physical Sciences split between Levels 3 and 4, approved science/IT subject 4, two other subjects 4, LO 4 |
-| LLB | 30 | English 4, Mathematics/Mathematical Literacy/Technical Mathematics route thresholds, four other subjects 4, LO 4 |
-| LLB Extended | 28 | English 4, accepted Mathematics route at Level 2 or Level 4 depending on alternative, four other subjects 4, LO 4 |
-| BA | 27 | English 4, another language 4, four other subjects including one Level 3 and three Level 4, LO 4 |
-| BA Extended | 26 | English 4, another language 4, four other subjects including one Level 2 and three Level 4, LO 4 |
+This is not the production page: its field labels differ from the live production calculator. The page does not publish a complete percentage-to-points table or explain how Subject 5–7 are selected when more than seven eligible subjects are available. The development-site statement therefore cannot safely be used to overwrite the production calculator's undocumented conversion.
 
-These are programme admission thresholds, not enough to implement the general score conversion on their own. Extended routes are kept distinct from mainstream routes. The guide also notes that selection can be by merit and that some routes require further assessment or faculty confirmation.
+## Historical 2026 General Prospectus — not a 2027 replacement
 
-### Life Orientation
-
-The 21 December cross-check confirms two distinct kinds of Life Orientation evidence. First, the live 2027 admissions page includes LO Level 4 or higher in its general Bachelor-entry baseline, and the 2027 Study Guide repeats LO Level 4 in multiple programme-specific requirement tables across faculties. Those statements establish an entry minimum; they do not, by themselves, establish that LO contributes points to the APS. Second, the Faculty of Management and Commerce selection section explicitly says LO is capped at Level 4 when calculating APS for all degrees in that faculty. The production calculator exposes a dedicated LO input, but neither the live calculator nor the guide publishes a cross-faculty weighting instruction for that field. The M&C cap must therefore remain faculty-scoped; Bokamoso must not treat the general LO entry minimum as an APS contribution or generalise the M&C cap to other faculties.
-
-## 2026 conversion retained as historical evidence only
-
-The official 2026 General Prospectus published a different UFH-specific University APS conversion:
+UFH's official-domain [General Prospectus 2026](https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf), Table 1 and rules 3.5.3–3.5.5, publishes a University APS conversion with these bands:
 
 | NSC percentage | 2026 University APS |
 |---|---:|
@@ -64,46 +50,27 @@ The official 2026 General Prospectus published a different UFH-specific Universi
 | 30–39% | 2 |
 | 0–29% | 0 |
 
-That prospectus also says LO is capped at 4 for all undergraduate academic programmes. It is a 2026 source and is retained only as historical evidence. The current 2027 page explicitly describes its calculator as using the NSC seven-point scale; this is the current 2027 statement and the 2026 University APS conversion must not be substituted for it. However, the current sources still do not document how the seven calculator fields should be populated where more than seven subjects are available, or confirm a universal LO cap for faculties other than Management and Commerce. The 2027 Study Guide supplies programme thresholds and subject requirements, not a full institution-wide calculator specification.
+The same 2026 prospectus says Life Orientation is capped at four points for all undergraduate academic programmes and describes six 20-credit subjects plus Life Orientation. That is clear historical evidence for 2026, but it conflicts with the seven-point description on the current official development-site calculator and is not a confirmed 2027 production rule. Bokamoso no longer applies this table to 2027 learner marks.
 
-The production calculator's seven labels are First Language 1, Second Language 1, Mathematics 1, LO and three “Select 1” dropdowns. The official development-site copy uses Home Language, First Additional Language, Mathematics, LO and Subject 5–7. Neither page explains whether the three variable slots are selected by the applicant, chosen as the best remaining marks, or restricted by faculty/programme rules. This matters for learners who have more than three subjects remaining after the named fields; Bokamoso cannot silently choose a “best seven” formula.
+## Official *Study Guide 2027*
 
-## Existing programme leads
+UFH's [Study Guide 2027](https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf) is linked from the live production admissions page. It publishes programme-level thresholds, programme codes, SAQA IDs, and subject achievement requirements. The 43 catalogue records preserve these values and keep mainstream and Extended Curriculum routes separate where the guide does so.
 
-Bokamoso currently records **43 source-linked 2027 programme leads** in src/data/courses.ts across Management and Commerce, Law, Health Sciences, Science and Agriculture, and Social Science and Humanities. The records preserve programme codes, SAQA IDs and programme thresholds published in the 2027 guide. Mainstream and Extended Curriculum routes are kept separate. The guide does not assign every qualification to a specific campus, so no campus is fabricated. Speech Language Pathology remains tagged for faculty availability confirmation. The guide states that international applicants are not eligible for the listed extended programmes.
+Those programme thresholds cannot be used to reverse-engineer the institution-wide conversion. A minimum APS total is not a percentage-to-points table, and a programme's Life Orientation entry minimum does not prove that LO contributes points to the general APS. The guide's Management and Commerce section contains a faculty-specific LO cap; that rule must not be generalised to other faculties without confirmation.
 
-## Newly transcribed BCom Accounting routes — 18 December 2026
+## What UFH must confirm before re-enabling scoring
 
-A closer page-by-page transcription of the official 2027 Study Guide identified two Management and Commerce routes that were not yet present in the catalogue:
+1. The complete 2027 NSC percentage-to-points table, including every lower and upper boundary.
+2. Whether the 2026 0–8 University APS table remains in force for 2027 or has been replaced by a seven-point method.
+3. The exact seven-subject basket: which language and Mathematics fields are compulsory, and how the three variable subject slots are selected when more than seven subjects are available.
+4. Whether Life Orientation contributes to the score in every faculty, and its exact weighting or cap outside the Management and Commerce faculty.
+5. Any faculty-specific substitutions, bonuses, or alternative subject baskets that affect the university-wide method.
 
-| Route | Programme code | SAQA ID | 2027 APS | Subject requirements in the guide |
-|---|---:|---:|---:|---|
-| BCom in Accounting | 60001 | 17394 | 32 | English 60%, Mathematics 60%, two other subjects at 60%, two further other subjects at 50%, Life Orientation 50% |
-| BCom in Accounting (Extended Curriculum Programme) | 60006 | 17394 | 28 | English 50%, Mathematics 50%, two other subjects at 60%, two further other subjects at 50%, Life Orientation 50% |
+Application reopening and programme availability must be confirmed separately; neither can be inferred from an APS table.
 
-Implementation keeps the mainstream and extended qualifications as separate records. The four other-subject requirements are represented as two distinct two-subject groups, so a single subject cannot be reused to satisfy both the 60% and 50% bands. Both records retain the official programme code, SAQA ID, source year and direct source link.
+## Official sources checked
 
-These additions bring the UFH research-lead count from 41 to **43**. They do not enable the UFH calculator: both records remain review-only because the current 2027 institution-wide subject-selection and cross-faculty Life Orientation rules are still unresolved.
-
-Source: UFH, *Study Guide 2027*, Management and Commerce section, official PDF:
-https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
-
-These data are useful for discovery, but they do not make the overall APS formula computable.
-
-## Product decision and next verification requirement
-
-- Keep UFH.method as pending and its score maximum at zero.
-- Keep all 43 programme leads at review / not assessed.
-- Do not calculate totals, deficits or eligibility outcomes.
-- Treat the live 2027 statement of an NSC seven-point scale as the current scale description, but do not invent a subject-selection rule or assume that 2026 faculty-wide LO handling carries forward to 2027.
-- Do not adopt the 2026 0–8 University APS conversion as the 2027 rule.
-- Do not treat the Management and Commerce LO cap as a confirmed university-wide 2027 rule.
-
-Before enabling a university-wide APS calculation, UFH must confirm the selection and aggregation rule for the seven named calculator fields, how applicants with more than seven NSC subjects should choose Subject 5–7, and Life Orientation treatment for faculties other than Management and Commerce. The historical 2026 table must remain labelled as historical.
-
-## Official sources
-
-- Live 2027 production admissions page and APS calculator: https://www.ufh.ac.za/admission
-- Official development-site copy of the admissions page and seven-field APS calculator: https://dev.ufh.ac.za/admission/
-- Official 2027 Undergraduate Study Guide: https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
-- Official 2026 General Prospectus (historical conversion table and LO cap): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+- UFH live production admissions page (2027 cycle; checked 29 December 2026): https://www.ufh.ac.za/admission
+- UFH official-domain development admissions page (calculator description; checked 29 December 2026): https://dev.ufh.ac.za/admission/
+- UFH *General Prospectus 2026*, rules 3.5.3–3.5.5, Table 1 and Table 2 (historical 2026 conversion): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
+- UFH *Study Guide 2027* (programme thresholds and subject requirements; not a complete university-wide conversion): https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf
