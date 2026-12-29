@@ -60,7 +60,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
               type="button"
               onClick={onChat}
               className="min-h-12 cursor-pointer rounded-full border-2 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10"
-              style={{ borderColor: 'rgba(130,237,166,0.7)' }}
+              style={{ borderColor: 'rgba(199,213,234,0.65)' }}
             >
               Ask the guide
             </button>
