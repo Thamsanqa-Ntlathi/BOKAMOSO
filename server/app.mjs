@@ -66,7 +66,7 @@ export function createGuideServer({ snapshot, apiKey, fetchImpl, baseUrl, model,
         if (size > 65_536) { json(res, 413, { error: 'Request body is too large.' }, { ...common, 'Cache-Control': 'no-store' }); return }
         let parsed
         try { parsed = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { json(res, 400, { error: 'Body must be valid JSON.' }, common); return }
-        const clean = sanitizeGuidePayload(parsed)
+        const clean = sanitizeGuidePayload(parsed, snapshot.universities.map((uni) => uni.id))
         if (url.pathname === '/api/v1/aps') {
           if (!admissions) { json(res, 503, { error: 'Admissions engine bundle is unavailable. Run npm run build:server-snapshot.' }, { ...common, 'Cache-Control': 'no-store' }); return }
           const outcome = admissions.computeInstitutionAps(parsed?.uniId, parsed?.profile)
@@ -75,7 +75,27 @@ export function createGuideServer({ snapshot, apiKey, fetchImpl, baseUrl, model,
         }
         if (clean.error) { json(res, 400, { error: clean.error }, { ...common, 'Cache-Control': 'no-store' }); return }
         try {
-          const result = await answerGuideRequest(clean.value, snapshot, { apiKey, fetchImpl, baseUrl, model })
+          const verifiedAps = []
+          if (clean.value.consentToUseMarks && admissions && clean.value.profile.subjects?.length) {
+            for (const uniId of clean.value.selectedUniversityIds) {
+              const outcome = admissions.computeInstitutionAps(uniId, {
+                grade: clean.value.profile.grade || '12',
+                subjects: clean.value.profile.subjects,
+              })
+              if (outcome.status !== 'estimated' || !outcome.result) continue
+              const university = snapshot.universities.find((uni) => uni.id === uniId)
+              verifiedAps.push({
+                uni: uniId,
+                uniShort: university?.short || uniId,
+                total: outcome.result.total,
+                max: outcome.result.max,
+                counted: outcome.result.counted,
+                notes: outcome.result.notes,
+                reviewNotes: outcome.result.reviewNotes || [],
+              })
+            }
+          }
+          const result = await answerGuideRequest({ ...clean.value, verifiedAps }, snapshot, { apiKey, fetchImpl, baseUrl, model })
           json(res, 200, result, { ...common, 'Cache-Control': 'no-store' })
         } catch { json(res, 503, { error: 'Guide service unavailable. Please retry with official source checks.' }, { ...common, 'Cache-Control': 'no-store' }) }
       })
