@@ -14,17 +14,17 @@ export default function Marquee() {
     <div
       aria-hidden
       className="overflow-hidden py-3"
-      style={{ background: 'linear-gradient(90deg, #081326, #14284A 55%, #081326)' }}
+      style={{ background: 'linear-gradient(90deg, var(--ok-ink), var(--ok-teal-deep) 55%, var(--ok-ink))' }}
     >
       <div className="animate-marquee flex w-max items-center gap-10">
         {row.map((item, i) => (
           <span
             key={i}
             className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em]"
-            style={{ color: '#EAF2FC' }}
+            style={{ color: 'var(--ok-paper)' }}
           >
             {item}
-            <span className="mx-5" style={{ color: '#39B8C8' }}>
+            <span className="mx-5" style={{ color: 'var(--ok-amber)' }}>
               ✦
             </span>
           </span>
