@@ -129,17 +129,17 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
   },
   {
     id: 'spiral-software', kind: 'Career', title: 'Software Developer', subtitle: 'Design, build and test the systems people rely on',
-    metric: '46', metricLabel: 'career profiles to explore', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=75',
+    metric: '46', metricLabel: 'career profiles to explore', image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85',
     targetId: 'careers', actionLabel: 'Explore software & IT careers', accent: '#9FB4D4',
   },
   {
     id: 'spiral-engineering', kind: 'Career', title: 'Engineering & Trades', subtitle: 'From professional degrees to artisan trades',
-    metric: '50', metricLabel: 'public TVET colleges listed', image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
+    metric: '50', metricLabel: 'public TVET colleges listed', image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85',
     targetId: 'careers', actionLabel: 'Compare engineering paths', accent: '#718DB9',
   },
   {
     id: 'spiral-health', kind: 'Career', title: 'Nursing & Health Sciences', subtitle: 'Care, clinical science and community health routes',
-    metric: '519', metricLabel: 'university programme records', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
+    metric: '519', metricLabel: 'university programme records', image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=85',
     targetId: 'careers', actionLabel: 'Explore health careers', accent: '#C7D5EA',
   },
   {
@@ -154,7 +154,7 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
   },
   {
     id: 'spiral-design', kind: 'Career', title: 'Architecture & Design', subtitle: 'Shape spaces, products and sustainable environments',
-    metric: '2+', metricLabel: 'pathways per career (uni + TVET)', image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
+    metric: '2+', metricLabel: 'pathways per career (uni + TVET)', image: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=85',
     targetId: 'careers', actionLabel: 'Explore design careers', accent: '#C7D5EA',
   },
   {
@@ -164,12 +164,12 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
   },
   {
     id: 'spiral-construction', kind: 'TVET route', title: 'Artisan & Trade Pathways', subtitle: 'Electrical, mechanical and construction opportunities',
-    metric: '45', metricLabel: 'colleges with current listings', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
+    metric: '45', metricLabel: 'colleges with current listings', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85',
     targetId: 'tvet', actionLabel: 'Browse trade routes', accent: '#718DB9',
   },
   {
     id: 'spiral-data', kind: 'Career', title: 'Data & Digital Careers', subtitle: 'Analytics, geospatial systems and digital innovation',
-    metric: '0', metricLabel: 'scores shared without consent', image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=75',
+    metric: '0', metricLabel: 'scores shared without consent', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
     targetId: 'careers', actionLabel: 'Discover digital careers', accent: '#C7D5EA',
   },
   {

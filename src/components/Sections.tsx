@@ -100,15 +100,16 @@ export function Footer({ onChat }: { onChat: () => void }) {
             Report incorrect information (do not post personal marks)
           </a>
         </p>
-        <p
-          className="mt-5 text-center text-[10px] font-semibold tracking-[0.16em] text-white/55"
-          style={{
-            textShadow: '0 1px 0 rgba(255,255,255,0.18), 0 2px 0 rgba(4,12,28,0.7), 0 4px 7px rgba(0,0,0,0.38)',
-            transform: 'perspective(420px) translateZ(5px)',
-          }}
+        <button
+          type="button"
+          className="thamsanqa-signature mt-5 mx-auto block text-center font-display font-bold tracking-[0.13em]"
+          aria-label="Made by Thamsanqa Thami Ntlathi, established 2026. Tap to activate the 3D signature effect."
+          aria-pressed="false"
+          onClick={(event) => event.currentTarget.classList.toggle('is-active')}
         >
-          MADE BY THAMSANQA THAMI NTLATHI <span aria-hidden="true">·</span> EST. 2026
-        </p>
+          <span className="thamsanqa-signature-name">THAMSANQA THAMI NTLATHI</span>
+          <span className="thamsanqa-signature-est">EST. 2026</span>
+        </button>
       </div>
     </footer>
   )
