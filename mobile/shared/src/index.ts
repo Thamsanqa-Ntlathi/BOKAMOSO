@@ -1,2 +1,3 @@
 export * from './core'
-export { MobileExperience } from './mobileApp'
+export { UnifiedBokamosoApp } from './unifiedApp'
+export type { UnifiedBokamosoProps } from './unifiedApp'
