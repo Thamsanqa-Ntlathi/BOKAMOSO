@@ -4,8 +4,8 @@ import { SUBJECTS, subjectLabel } from '@/data/subjects'
 import { estimateNscPatterns } from '@/lib/nsc'
 
 const STATUS_STYLE = {
-  'pattern-met': { label: 'Mark pattern met', bg: 'rgba(71,160,160,0.18)', fg: 'var(--ok-teal-deep)' },
-  'review-required': { label: 'Review SBA / evidence', bg: 'rgba(220,170,70,0.22)', fg: 'var(--ok-ink)' },
+  'pattern-met': { label: 'Mark pattern met', bg: 'rgba(199,213,234,0.72)', fg: 'var(--ok-teal-deep)' },
+  'review-required': { label: 'Review SBA / evidence', bg: 'rgba(220,228,240,0.92)', fg: 'var(--ok-ink)' },
   'pattern-not-met': { label: 'Not yet met on entered marks', bg: 'rgba(0,0,0,0.06)', fg: 'var(--ok-ink-soft)' },
 }
 

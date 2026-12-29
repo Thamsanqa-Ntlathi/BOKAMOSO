@@ -25,7 +25,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'spiral',
     ctaLabel: 'Explore inspiring paths',
     image: 'https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=1400&q=80',
-    accent: '#f6dd38',
+    accent: '#C7D5EA',
   },
   {
     key: 'open',
@@ -36,7 +36,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'careers',
     ctaLabel: 'Open the Career Explorer',
     image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=80',
-    accent: '#82eda6',
+    accent: '#9FB4D4',
   },
   {
     key: 'know',
@@ -47,7 +47,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'wizard',
     ctaLabel: 'Calculate my APS and NSC',
     image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1400&q=80',
-    accent: '#fdc068',
+    accent: '#718DB9',
   },
   {
     key: 'access',
@@ -58,7 +58,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'tvet',
     ctaLabel: 'Browse TVET colleges',
     image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80',
-    accent: '#f6dd38',
+    accent: '#C7D5EA',
   },
   {
     key: 'make',
@@ -69,7 +69,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'planner',
     ctaLabel: 'Compare qualifications',
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80',
-    accent: '#82eda6',
+    accent: '#9FB4D4',
   },
   {
     key: 'organise',
@@ -80,7 +80,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'planner',
     ctaLabel: 'Build my plan',
     image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80',
-    accent: '#fdc068',
+    accent: '#718DB9',
   },
   {
     key: 'step',
@@ -91,7 +91,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'wizard',
     ctaLabel: 'Start with my subjects',
     image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80',
-    accent: '#f6dd38',
+    accent: '#C7D5EA',
   },
   {
     key: 'own',
@@ -102,7 +102,7 @@ export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
     targetId: 'planner',
     ctaLabel: 'Review my action plan',
     image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80',
-    accent: '#82eda6',
+    accent: '#9FB4D4',
   },
 ]
 
@@ -124,62 +124,62 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
   {
     id: 'spiral-uct', kind: 'University', title: 'University of Cape Town', subtitle: 'Faculty of Science, Engineering & Built Environment routes',
     metric: '26', metricLabel: 'public universities to compare', image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=75',
-    targetId: 'wizard', actionLabel: 'Calculate university APS', accent: '#f6dd38',
+    targetId: 'wizard', actionLabel: 'Calculate university APS', accent: '#C7D5EA',
   },
   {
     id: 'spiral-software', kind: 'Career', title: 'Software Developer', subtitle: 'Design, build and test the systems people rely on',
     metric: '46', metricLabel: 'career profiles to explore', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=75',
-    targetId: 'careers', actionLabel: 'Explore software & IT careers', accent: '#82eda6',
+    targetId: 'careers', actionLabel: 'Explore software & IT careers', accent: '#9FB4D4',
   },
   {
     id: 'spiral-engineering', kind: 'Career', title: 'Engineering & Trades', subtitle: 'From professional degrees to artisan trades',
     metric: '50', metricLabel: 'public TVET colleges listed', image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
-    targetId: 'careers', actionLabel: 'Compare engineering paths', accent: '#fdc068',
+    targetId: 'careers', actionLabel: 'Compare engineering paths', accent: '#718DB9',
   },
   {
     id: 'spiral-health', kind: 'Career', title: 'Nursing & Health Sciences', subtitle: 'Care, clinical science and community health routes',
     metric: '519', metricLabel: 'university programme records', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
-    targetId: 'careers', actionLabel: 'Explore health careers', accent: '#f6dd38',
+    targetId: 'careers', actionLabel: 'Explore health careers', accent: '#C7D5EA',
   },
   {
     id: 'spiral-tvet', kind: 'TVET route', title: 'NC(V) & NATED Routes', subtitle: 'Technical and vocational study with workplace progression',
     metric: '3,106', metricLabel: 'source-linked TVET rows', image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75',
-    targetId: 'tvet', actionLabel: 'Find TVET programmes', accent: '#82eda6',
+    targetId: 'tvet', actionLabel: 'Find TVET programmes', accent: '#9FB4D4',
   },
   {
     id: 'spiral-wits', kind: 'University', title: 'University of the Witwatersrand', subtitle: 'Science, commerce, engineering and humanities pathways',
     metric: '26', metricLabel: 'configured APS/AP methods', image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=75',
-    targetId: 'wizard', actionLabel: 'Test my marks against Wits', accent: '#fdc068',
+    targetId: 'wizard', actionLabel: 'Test my marks against Wits', accent: '#718DB9',
   },
   {
     id: 'spiral-design', kind: 'Career', title: 'Architecture & Design', subtitle: 'Shape spaces, products and sustainable environments',
     metric: '2+', metricLabel: 'pathways per career (uni + TVET)', image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
-    targetId: 'careers', actionLabel: 'Explore design careers', accent: '#f6dd38',
+    targetId: 'careers', actionLabel: 'Explore design careers', accent: '#C7D5EA',
   },
   {
     id: 'spiral-nsc', kind: 'Planner tool', title: 'NSC Results Estimator', subtitle: 'Higher Certificate, Diploma and Bachelor’s patterns',
     metric: '7', metricLabel: 'package subjects + LOIT', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=75',
-    targetId: 'nsc-planner', actionLabel: 'Open the NSC estimator', accent: '#82eda6',
+    targetId: 'nsc-planner', actionLabel: 'Open the NSC estimator', accent: '#9FB4D4',
   },
   {
     id: 'spiral-construction', kind: 'TVET route', title: 'Artisan & Trade Pathways', subtitle: 'Electrical, mechanical and construction opportunities',
     metric: '45', metricLabel: 'colleges with current listings', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
-    targetId: 'tvet', actionLabel: 'Browse trade routes', accent: '#fdc068',
+    targetId: 'tvet', actionLabel: 'Browse trade routes', accent: '#718DB9',
   },
   {
     id: 'spiral-data', kind: 'Career', title: 'Data & Digital Careers', subtitle: 'Analytics, geospatial systems and digital innovation',
     metric: '0', metricLabel: 'scores shared without consent', image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=75',
-    targetId: 'careers', actionLabel: 'Discover digital careers', accent: '#f6dd38',
+    targetId: 'careers', actionLabel: 'Discover digital careers', accent: '#C7D5EA',
   },
   {
     id: 'spiral-plan', kind: 'Planner tool', title: 'My Personal Planner', subtitle: 'Shortlist, compare, track deadlines and milestones',
     metric: '4', metricLabel: 'qualifications side by side', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=75',
-    targetId: 'planner', actionLabel: 'Open my planner', accent: '#82eda6',
+    targetId: 'planner', actionLabel: 'Open my planner', accent: '#9FB4D4',
   },
   {
     id: 'spiral-community', kind: 'University', title: 'Every Public University', subtitle: 'From UNISA to Rhodes, UJ, UKZN, UFS and beyond',
     metric: '100%', metricLabel: 'official-source linked data', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=75',
-    targetId: 'wizard', actionLabel: 'Choose my universities', accent: '#fdc068',
+    targetId: 'wizard', actionLabel: 'Choose my universities', accent: '#718DB9',
   },
 ]
 

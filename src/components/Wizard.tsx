@@ -105,7 +105,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
               <p
                 role="note"
                 className="rounded-xl border px-4 py-3 text-xs leading-relaxed"
-                style={{ borderColor: 'rgba(71,160,160,0.22)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink-soft)' }}
+                style={{ borderColor: 'rgba(199,213,234,0.82)', background: 'rgba(232,238,247,0.95)', color: 'var(--ok-ink-soft)' }}
               >
                 Your profile, including your marks, is saved in this browser on this device. It is not synced to a Bokamoso account. Use “Start over” to clear the saved profile, and avoid saving your marks on a shared device.
               </p>
@@ -249,7 +249,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                       aria-label={`${subjectLabel(row.subject)} mark`}
                       value={typeof row.mark === 'number' ? row.mark : 0}
                       onChange={(e) => setSubject(i, { mark: Number(e.target.value) })}
-                      className="w-32 accent-[#47A0A0] sm:w-40"
+                      className="w-32 accent-[#30486E] sm:w-40"
                     />
                     <div className="relative w-24">
                       <input
@@ -327,7 +327,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     style={{
                       borderColor: active ? 'var(--ok-teal-deep)' : 'rgba(0,0,0,0.08)',
                       background: active ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.55)',
-                      boxShadow: active ? '0 12px 30px -12px rgba(36,37,31,0.35)' : 'none',
+                      boxShadow: active ? '0 12px 30px -12px rgba(8,18,39,0.24)' : 'none',
                     }}
                   >
                     <div className="flex items-center justify-between gap-2">

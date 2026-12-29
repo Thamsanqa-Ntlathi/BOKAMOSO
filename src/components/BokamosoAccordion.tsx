@@ -70,7 +70,7 @@ export default function BokamosoAccordion() {
                 style={{ height: isActive ? 380 : 76, transition: 'height 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}
               >
                 <img src={panel.image} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
-                <div className="pointer-events-none absolute inset-0" style={{ background: isActive ? 'linear-gradient(180deg, rgba(3,41,31,0.25), rgba(3,41,31,0.94))' : 'linear-gradient(90deg, rgba(3,41,31,0.85), rgba(3,41,31,0.65))' }} />
+                <div className="pointer-events-none absolute inset-0" style={{ background: isActive ? 'linear-gradient(180deg, rgba(8,18,39,0.22), rgba(8,18,39,0.96))' : 'linear-gradient(90deg, rgba(8,18,39,0.88), rgba(8,18,39,0.72))' }} />
                 <div className="relative flex h-full flex-col justify-between p-5">
                   <div className="flex items-center gap-4">
                     <span className="font-display text-4xl font-bold leading-none" style={{ color: panel.accent }}>{panel.letter}</span>
@@ -84,7 +84,7 @@ export default function BokamosoAccordion() {
                       <a
                         href={`#${panel.targetId}`}
                         onClick={(event) => { event.preventDefault(); event.stopPropagation(); scrollToSection(panel.targetId) }}
-                        className="mt-4 inline-flex min-h-11 items-center rounded-full px-4 py-2 text-xs font-bold text-[#062b20]"
+                        className="mt-4 inline-flex min-h-11 items-center rounded-full px-4 py-2 text-xs font-bold text-[#081227]"
                         style={{ background: panel.accent }}
                       >
                         {panel.ctaLabel} →
@@ -116,7 +116,7 @@ export default function BokamosoAccordion() {
                 style={{ flexGrow: isActive ? 7 : 1, flexBasis: 0, minWidth: 0, outlineColor: panel.accent }}
               >
                 <img src={panel.image} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700" style={{ transform: isActive ? 'scale(1.04)' : 'scale(1)' }} />
-                <div className="pointer-events-none absolute inset-0" style={{ background: isActive ? 'linear-gradient(180deg, rgba(3,41,31,0.25) 0%, rgba(3,41,31,0.78) 65%, rgba(3,41,31,0.95) 100%)' : 'linear-gradient(180deg, rgba(3,41,31,0.45), rgba(3,41,31,0.88))' }} />
+                <div className="pointer-events-none absolute inset-0" style={{ background: isActive ? 'linear-gradient(180deg, rgba(8,18,39,0.22) 0%, rgba(8,18,39,0.82) 65%, rgba(8,18,39,0.97) 100%)' : 'linear-gradient(180deg, rgba(8,18,39,0.55), rgba(3,41,31,0.88))' }} />
                 <div className="relative flex h-full flex-col justify-between p-5 text-white md:p-7">
                   <div className="flex items-start justify-between">
                     <span className="font-display font-bold leading-none" style={{ fontSize: isActive ? '5.5rem' : '3.5rem', color: isActive ? panel.accent : '#ffffff', transition: 'font-size 500ms ease, color 400ms ease' }}>
@@ -134,7 +134,7 @@ export default function BokamosoAccordion() {
                       <a
                         href={`#${panel.targetId}`}
                         onClick={(event) => { event.preventDefault(); event.stopPropagation(); scrollToSection(panel.targetId) }}
-                        className="mt-6 inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-bold text-[#062b20] transition-transform hover:-translate-y-0.5"
+                        className="mt-6 inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-bold text-[#081227] transition-transform hover:-translate-y-0.5"
                         style={{ background: panel.accent }}
                       >
                         {panel.ctaLabel} →
@@ -153,7 +153,7 @@ export default function BokamosoAccordion() {
 
         )}
 
-        <blockquote className="mt-10 rounded-3xl px-6 py-8 text-center md:mt-12 md:px-16 md:py-10" style={{ background: '#03594d', color: '#f9f8f4' }}>
+        <blockquote className="mt-10 rounded-3xl px-6 py-8 text-center md:mt-12 md:px-16 md:py-10" style={{ background: 'linear-gradient(135deg, #081227, #101D38)', color: '#F4F7FC' }}>
           <p className="font-display mx-auto max-w-4xl text-xl leading-snug font-semibold md:text-3xl">
             “BOKAMOSO is more than a platform. It is a journey from having a dream to having a plan, and from having a plan to building a future.”
           </p>

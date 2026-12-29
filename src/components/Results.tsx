@@ -117,20 +117,20 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
             </ul>
           )}
           {uni.method === 'nmu' && (
-            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(199,213,234,0.8)', background: 'rgba(232,238,247,0.92)', color: 'var(--ok-ink)' }}>
               <p className="font-semibold">NMU Applicant Score (AS): {match.aps.total} / {match.aps.max}</p>
               {match.aps.bonusPoints ? <p className="mt-1 text-xs">Includes the separate +{match.aps.bonusPoints} Quintile 1–3 Life Orientation bonus.</p> : null}
               <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>This is a raw-percentage score from six 20-credit subjects, not a points-band APS.</p>
             </div>
           )}
           {uni.method === 'cput' && match.aps.formulaLabel && (
-            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(199,213,234,0.8)', background: 'rgba(232,238,247,0.92)', color: 'var(--ok-ink)' }}>
               <p className="font-semibold">This programme's CPUT APS: {match.aps.total.toFixed(1)} / {match.aps.max}</p>
               <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{match.aps.formulaLabel}. The score is calculated using this qualification's published formula.</p>
             </div>
           )}
           {(match.course.apsMethod === 'smu-six-excl-lo' || match.course.apsMethod === 'uzulu-six-band7') && (
-            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.08)', color: 'var(--ok-ink)' }}>
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(199,213,234,0.8)', background: 'rgba(232,238,247,0.92)', color: 'var(--ok-ink)' }}>
               <p className="font-semibold">This programme's {uni.short} APS: {match.aps.total} / {match.aps.max}</p>
               <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{match.course.apsMethod === 'smu-six-excl-lo' ? 'SMU BSc/BSc-ECP basket: six named subjects excluding Life Orientation on the 1–7 scale.' : 'UNIZULU FSAE basket: best six subjects excluding Life Orientation on the 1–7 scale.'}</p>
             </div>
@@ -141,7 +141,7 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
             </p>
           )}
           {uni.method === 'pending' && match.course.requirements.length > 0 && (
-            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.22)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink)' }}>
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(199,213,234,0.72)', background: 'rgba(232,238,247,0.78)', color: 'var(--ok-ink)' }}>
               <p className="font-semibold">Published subject requirements (reference only)</p>
               <ul className="mt-2 space-y-1">
                 {match.course.requirements.map((requirement, index) => {
@@ -156,7 +156,7 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
             </div>
           )}
           {match.course.admissionAlternatives && match.course.admissionAlternatives.length > 0 && (
-            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(71,160,160,0.25)', background: 'rgba(71,160,160,0.06)', color: 'var(--ok-ink)' }}>
+            <div className="mt-3 rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(199,213,234,0.8)', background: 'rgba(232,238,247,0.78)', color: 'var(--ok-ink)' }}>
               <p className="font-semibold">Separately published admission routes</p>
               <ul className="mt-2 space-y-3">
                 {match.course.admissionAlternatives.map((route, index) => (
@@ -176,7 +176,7 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
             <div
               role="note"
               className="mt-3 rounded-xl border p-3 text-sm"
-              style={{ borderColor: 'rgba(180,120,20,0.35)', background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink)' }}
+              style={{ borderColor: 'rgba(113,141,185,0.45)', background: 'rgba(220,228,240,0.9)', color: 'var(--ok-ink)' }}
             >
               <p className="font-semibold">Admissions verification needed</p>
               {match.course.admissionReview && <p className="mt-1 leading-relaxed">{match.course.admissionReview}</p>}
@@ -238,7 +238,7 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
                   <span
                     key={c}
                     className="rounded-full px-3 py-1.5 text-xs font-medium"
-                    style={{ background: 'rgba(71,160,160,0.12)', color: 'var(--ok-teal-deep)' }}
+                    style={{ background: 'rgba(199,213,234,0.55)', color: 'var(--ok-teal-deep)' }}
                   >
                     {c}
                   </span>
@@ -253,7 +253,7 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
                 onClick={() => onToggleSave(match.course.id)}
                 aria-pressed={saved}
                 className="min-h-11 cursor-pointer rounded-full border-2 px-4 py-2 text-xs font-semibold transition-colors"
-                style={{ borderColor: saved ? 'var(--ok-teal-deep)' : 'var(--ok-indigo)', background: saved ? 'rgba(71,160,160,0.15)' : 'var(--ok-indigo)', color: saved ? 'var(--ok-teal-deep)' : '#fff' }}
+                style={{ borderColor: saved ? 'var(--ok-teal-deep)' : 'var(--ok-indigo)', background: saved ? 'rgba(199,213,234,0.66)' : 'var(--ok-indigo)', color: saved ? 'var(--ok-teal-deep)' : '#fff' }}
               >
                 {saved ? 'Saved to my plan ✓ (tap to remove)' : '+ Save programme to my plan'}
               </button>
@@ -326,7 +326,7 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
         </div>
 
         {profileInputIssue && (
-          <div role="alert" className="mt-5 rounded-2xl border p-4 text-sm" style={{ borderColor: 'rgba(180,70,50,0.35)', background: 'rgba(220,90,70,0.08)', color: 'var(--ok-ink)' }}>
+          <div role="alert" className="mt-5 rounded-2xl border p-4 text-sm" style={{ borderColor: 'rgba(113,141,185,0.45)', background: 'rgba(220,228,240,0.7)', color: 'var(--ok-ink)' }}>
             <p className="font-semibold">Correct your subject marks before using these results</p>
             <p className="mt-1 leading-relaxed">{profileInputIssue} Results that depend on valid marks are paused until this is corrected. Universities labelled Not verified remain unscored while their method is pending. A mark of 0% is valid; leave a field blank only when you have not entered that result.</p>
           </div>
@@ -354,7 +354,7 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
                   <p
                     role="note"
                     className="mt-2 rounded-lg px-3 py-2 text-xs leading-relaxed"
-                    style={{ background: 'rgba(245,190,70,0.12)', color: 'var(--ok-ink-soft)' }}
+                    style={{ background: 'rgba(220,228,240,0.9)', color: 'var(--ok-ink-soft)' }}
                   >
                     {uni.method === 'ufs' ? 'Partial AP' : 'Partial APS'} — {completionWarning.replace(/^(?:APS|UFS AP) incomplete:\s*/, '')}
                   </p>
@@ -372,7 +372,7 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
                     </p>
                   )}
                   {aps.bonusPoints ? (
-                    <p className="mt-2 rounded-lg px-3 py-2 text-xs font-semibold" style={{ background: 'rgba(71,160,160,0.12)', color: 'var(--ok-teal-deep)' }}>
+                    <p className="mt-2 rounded-lg px-3 py-2 text-xs font-semibold" style={{ background: 'rgba(199,213,234,0.55)', color: 'var(--ok-teal-deep)' }}>
                       {aps.bonusLabel}: +{aps.bonusPoints} Applicant Score points
                     </p>
                   ) : null}
@@ -500,7 +500,7 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
                             <span
                               className="self-start rounded-full px-2.5 py-1 text-xs font-semibold sm:self-auto"
                               style={{
-                                background: status === 'passed' ? 'rgba(0,0,0,0.05)' : 'rgba(71,160,160,0.12)',
+                                background: status === 'passed' ? 'rgba(0,0,0,0.05)' : 'rgba(199,213,234,0.55)',
                                 color: 'var(--ok-ink-soft)',
                               }}
                             >
