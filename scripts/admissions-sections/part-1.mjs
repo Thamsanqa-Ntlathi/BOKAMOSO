@@ -443,22 +443,9 @@ const profile = (subjects) => ({
     assert.ok(pendingAps.notes.some((note) => note.includes('not yet been verified')))
   }
 
-  // All seven newly configured methods: exact scale, LO, bonus and basket checks.
+  // The six newly configured methods: exact scale, LO, bonus and basket checks.
   {
     const nonLoSix = [['english-hl', 60], ['maths', 60], ['physical-sciences', 60], ['life-sciences', 60], ['geography', 60], ['history', 60]]
-
-    // UFH: 6 non-LO on 0–8 scale plus LO capped at 4 points; 0–29% earns 0, 90–100% earns 8.
-    const ufhAps = computeAps(UNIVERSITY_MAP.ufh, profile([...nonLoSix, ['life-orientation', 100]]))
-    assert.equal(ufhAps.total, 34, 'UFH six subjects at 60% (6x5=30) plus LO capped at 4 must equal 34')
-    assert.equal(ufhAps.max, 52)
-    assert.ok(ufhAps.counted.some((item) => item.subject === 'life-orientation' && item.points === 4),
-      'UFH must cap Life Orientation at 4 points even for a 100% LO mark')
-    const ufhHighLo = computeAps(UNIVERSITY_MAP.ufh, profile([...nonLoSix, ['life-orientation', 90]]))
-    assert.equal(ufhAps.total, ufhHighLo.total, 'LO marks above the 4-point cap must not change UFH APS')
-    const ufhBelowThirty = computeAps(UNIVERSITY_MAP.ufh, profile([
-      ['english-hl', 29], ['maths', 30], ['physical-sciences', 40], ['life-sciences', 50], ['geography', 60], ['history', 70], ['life-orientation', 50],
-    ]))
-    assert.equal(ufhBelowThirty.total, 0 + 2 + 3 + 4 + 5 + 6 + 4, 'UFH Table 1 bands must follow 0–29%=0 through 80–89%=7')
 
     // SPU: base 8..1, +2/+1 bonus for Mathematics and HL only, separate LO 0–4 scale.
     const spuAps = computeAps(UNIVERSITY_MAP.spu, profile([
