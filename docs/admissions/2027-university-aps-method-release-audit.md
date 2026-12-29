@@ -50,7 +50,7 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 ## Current completion assessment
 
 - **26/26** public universities are represented in the directory.
-- **25/26** have a configured general or institution/faculty-specific APS/AP/AS scoring method; **1/26** remains in the pending state (UFH).
+- **25/26** have a configured general or institution/faculty-specific APS/AP/AS scoring method; **1/26** remain in the pending state.
 - Six methods configured on 28 December 2026 remain active: MUT, SMU, SPU, UMP, UNIZULU and VUT. UFH was returned to pending on 29 December after a current-source review found a 2027 production/development scale conflict and unresolved subject-selection and Life Orientation rules.
 - **Configured does not mean every programme is fully verified.** Known exceptions remain review-only or carry explicit review notes: MUT's omitted below-40% bands and general LO scope; VUT's faculty/programme bonus and selection rules; conflicting SMU Nursing/MBChB-ECP/Oral Hygiene routes; SPU compound subject and bonus handling; UNIZULU faculty and exact-80% boundary differences; UFH's unresolved 2027 production/development calculator conflict and historical 2026 scale; and UMP's half-LO rule whose direct source is a Foundation Phase BEd page.
 - Earlier configured methods also retain published-source gaps or provisional boundaries, including UP and TUT subject selection, UKZN's overlapping top-band table, CUT below-30 treatment, UL at exactly 100%, WSU at exactly 30%, Rhodes below-40 treatment and the applicable NWU policy year.
