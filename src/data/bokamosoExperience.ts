@@ -179,3 +179,55 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
     targetId: 'wizard', actionLabel: 'Choose my universities', accent: '#fdc068',
   },
 ]
+
+
+/**
+ * Two focused showcases for the homepage:
+ * - every structured career profile is represented in the Career Options spiral;
+ * - every public university is represented in the Universities spiral.
+ */
+const CAREER_GALLERY_IMAGES = [
+  'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=75',
+]
+
+const UNIVERSITY_GALLERY_IMAGES = [
+  'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=75',
+  'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=800&q=75',
+]
+
+export const CAREER_SPIRAL_ITEMS: SpiralItem[] = CAREERS.map((career, index) => ({
+  id: `career-${career.id}`,
+  kind: 'Career',
+  title: career.title,
+  subtitle: career.summary,
+  metric: String(index + 1).padStart(2, '0'),
+  metricLabel: `of ${CAREERS.length} career options`,
+  image: CAREER_GALLERY_IMAGES[index % CAREER_GALLERY_IMAGES.length],
+  targetId: 'careers',
+  actionLabel: 'Explore this career',
+  accent: '#C7D5EA',
+}))
+
+export const UNIVERSITY_SPIRAL_ITEMS: SpiralItem[] = UNIVERSITIES.map((university, index) => ({
+  id: `university-${university.id}`,
+  kind: 'University',
+  title: university.name,
+  subtitle: university.vibe || `Explore programmes and admission requirements at ${university.name}.`,
+  metric: university.short,
+  metricLabel: [university.city, university.province].filter(Boolean).join(' · '),
+  image: UNIVERSITY_GALLERY_IMAGES[index % UNIVERSITY_GALLERY_IMAGES.length],
+  targetId: 'wizard',
+  actionLabel: 'Explore university options',
+  accent: '#C7D5EA',
+}))

@@ -3,7 +3,12 @@ import fs from 'node:fs'
 import { build } from 'esbuild'
 
 const bundled = await build({ entryPoints: ['src/data/bokamosoExperience.ts'], bundle: true, platform: 'node', format: 'esm', write: false })
-const { BOKAMOSO_STORY, SPIRAL_ITEMS } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`)
+const {
+  BOKAMOSO_STORY,
+  SPIRAL_ITEMS,
+  CAREER_SPIRAL_ITEMS,
+  UNIVERSITY_SPIRAL_ITEMS,
+} = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`)
 
 // Feature 7: exact 8-letter B-O-K-A-M-O-S-O sequence and approved story lines.
 assert.equal(BOKAMOSO_STORY.length, 8)
@@ -22,20 +27,35 @@ const expectedStories = [
 assert.deepEqual(BOKAMOSO_STORY.map((row) => row.title), expectedTitles)
 assert.deepEqual(BOKAMOSO_STORY.map((row) => row.story), expectedStories)
 assert.equal(new Set(BOKAMOSO_STORY.map((row) => row.key)).size, 8, 'Unique keys despite repeated O letters')
-assert.equal(new Set(BOKAMOSO_STORY.map((row) => row.image)).size, 8, 'Distinct verified imagery for all 8 stages')
+assert.equal(new Set(BOKAMOSO_STORY.map((row) => row.image)).size, 8, 'Distinct imagery for all 8 story stages')
 
-// Feature 5: spiral gallery items link to real mounted sections and carry images and metrics.
-assert.ok(SPIRAL_ITEMS.length >= 10, 'Spiral gallery has a rich showcase set')
+// Previous experience data remains valid for any earlier links.
+assert.ok(SPIRAL_ITEMS.length >= 10)
 assert.ok(SPIRAL_ITEMS.some((row) => row.kind === 'University') && SPIRAL_ITEMS.some((row) => row.kind === 'Career') && SPIRAL_ITEMS.some((row) => row.kind === 'TVET route'))
-for (const item of [...SPIRAL_ITEMS, ...BOKAMOSO_STORY]) {
+
+// The new homepage showcases use the complete structured catalogues.
+assert.ok(CAREER_SPIRAL_ITEMS.length >= 35, 'Every structured career should appear in the career spiral')
+assert.ok(UNIVERSITY_SPIRAL_ITEMS.length === 26, 'All 26 public universities should appear in the university spiral')
+assert.equal(new Set(CAREER_SPIRAL_ITEMS.map((row) => row.id)).size, CAREER_SPIRAL_ITEMS.length)
+assert.equal(new Set(UNIVERSITY_SPIRAL_ITEMS.map((row) => row.id)).size, UNIVERSITY_SPIRAL_ITEMS.length)
+assert.ok(CAREER_SPIRAL_ITEMS.every((row) => row.kind === 'Career' && row.targetId === 'careers'))
+assert.ok(UNIVERSITY_SPIRAL_ITEMS.every((row) => row.kind === 'University' && row.targetId === 'wizard'))
+
+for (const item of [...SPIRAL_ITEMS, ...CAREER_SPIRAL_ITEMS, ...UNIVERSITY_SPIRAL_ITEMS, ...BOKAMOSO_STORY]) {
   assert.ok(['wizard', 'careers', 'tvet', 'nsc-planner', 'planner', 'spiral', 'story'].includes(item.targetId), `Target #${item.targetId} is a mounted section`)
   assert.ok(item.image.startsWith('https://images.unsplash.com/'), 'Uses HTTPS image URLs')
 }
 
-// Reduced-motion support and keyboard handlers present in the components.
+// Reduced-motion, desktop keyboard and mobile swipe/touch paths must remain in the UI.
 const helixSource = fs.readFileSync('src/components/SpiralGallery.tsx', 'utf8')
 const accordionSource = fs.readFileSync('src/components/BokamosoAccordion.tsx', 'utf8')
+const cssSource = fs.readFileSync('src/index.css', 'utf8')
 assert.ok(helixSource.includes('prefers-reduced-motion') && helixSource.includes('ArrowRight'))
+assert.ok(helixSource.includes('onPointerDown') && helixSource.includes('onPointerUp'), 'Mobile galleries support swipe navigation')
+assert.ok(helixSource.includes('max-width: 1023px'), 'Phone and tablet layouts use a compact carousel')
+assert.ok(helixSource.includes('Career options') && helixSource.includes('Universities'), 'Two distinct galleries are presented')
 assert.ok(accordionSource.includes('aria-expanded') && accordionSource.includes('ArrowRight') && accordionSource.includes('BOKAMOSO is more than a platform.'))
+assert.ok(cssSource.includes('--spiral-midnight: #081227') && cssSource.includes('--spiral-cloud: #F4F7FC'), 'Spiral galleries use the midnight navy and cloud white palette')
+assert.ok(cssSource.includes('.spiral-gallery-mobile-card'), 'Mobile carousel styles are present')
 
-console.log('Experience checks passed: exact B-O-K-A-M-O-S-O titles/stories, unique keys and imagery, valid spiral targets, keyboard and reduced-motion hooks.')
+console.log('Experience checks passed: BOKAMOSO story, separate career/university spirals, all 26 universities, mobile swipe controls, keyboard access and reduced-motion support.')

@@ -1,219 +1,239 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParallaxScope } from '@/hooks/useParallax'
+import type { PointerEvent as ReactPointerEvent } from 'react'
+import { CAREER_SPIRAL_ITEMS, UNIVERSITY_SPIRAL_ITEMS } from '@/data/bokamosoExperience'
+import type { SpiralItem } from '@/data/bokamosoExperience'
 
-import { SPIRAL_ITEMS } from '@/data/bokamosoExperience'
-const ANGLE_STEP = 38
-const PITCH = 72
+const COMPACT_QUERY = '(max-width: 1023px)'
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+const ORBIT_OFFSETS = [-2, -1, 0, 1, 2]
 
 function goToSection(id: string) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+  const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches
+  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
 }
 
-export default function SpiralGallery() {
+interface GalleryPanelProps {
+  title: string
+  eyebrow: string
+  description: string
+  items: SpiralItem[]
+}
+
+function GalleryPanel({ title, eyebrow, description, items }: GalleryPanelProps) {
   const [active, setActive] = useState(0)
+  const [isCompact, setIsCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia(COMPACT_QUERY).matches)
+  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION_QUERY).matches)
   const [paused, setPaused] = useState(false)
-  const [hovering, setHovering] = useState(false)
-  const [isCompact, setIsCompact] = useState(() => (typeof window !== 'undefined' ? window.matchMedia('(max-width: 959px)').matches : false))
-  const [reducedMotion, setReducedMotion] = useState(() => (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
-  const sectionRef = useRef<HTMLElement>(null)
-  useParallaxScope(sectionRef, 0.7)
+  const [interacting, setInteracting] = useState(false)
+  const swipeStart = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
-    const compactQuery = window.matchMedia('(max-width: 959px)')
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => { setIsCompact(compactQuery.matches); setReducedMotion(motionQuery.matches) }
+    const compactQuery = window.matchMedia(COMPACT_QUERY)
+    const motionQuery = window.matchMedia(REDUCED_MOTION_QUERY)
+    const update = () => {
+      setIsCompact(compactQuery.matches)
+      setReducedMotion(motionQuery.matches)
+    }
     update()
     compactQuery.addEventListener('change', update)
     motionQuery.addEventListener('change', update)
-    return () => { compactQuery.removeEventListener('change', update); motionQuery.removeEventListener('change', update) }
+    return () => {
+      compactQuery.removeEventListener('change', update)
+      motionQuery.removeEventListener('change', update)
+    }
   }, [])
 
   useEffect(() => {
-    if (paused || hovering || reducedMotion || isCompact) return
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % SPIRAL_ITEMS.length), 4200)
+    if (isCompact || reducedMotion || paused || interacting || items.length < 2) return
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % items.length), 5200)
     return () => window.clearInterval(timer)
-  }, [paused, hovering, reducedMotion, isCompact])
+  }, [interacting, isCompact, items.length, paused, reducedMotion])
 
-  const item = SPIRAL_ITEMS[active]
-  const go = (index: number) => setActive(((index % SPIRAL_ITEMS.length) + SPIRAL_ITEMS.length) % SPIRAL_ITEMS.length)
+  const item = items[active] ?? items[0]
+  const go = (index: number) => setActive(((index % items.length) + items.length) % items.length)
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); go(active + 1) }
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); go(active - 1) }
-    else if (event.key === 'Home') { event.preventDefault(); go(0) }
-    else if (event.key === 'End') { event.preventDefault(); go(SPIRAL_ITEMS.length - 1) }
+  const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget && (event.target as HTMLElement).tagName === 'BUTTON') {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault()
+      go(active + 1)
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      go(active - 1)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      go(0)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      go(items.length - 1)
+    }
+  }
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse') return
+    swipeStart.current = { x: event.clientX, y: event.clientY }
+  }
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = swipeStart.current
+    swipeStart.current = null
+    if (!start) return
+    const deltaX = event.clientX - start.x
+    const deltaY = event.clientY - start.y
+    if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY)) go(active + (deltaX < 0 ? 1 : -1))
   }
 
   return (
-    <section
-      id="spiral"
-      ref={sectionRef}
-      aria-labelledby="spiral-heading"
-      className="relative scroll-mt-16 overflow-hidden py-16 md:py-24"
-      style={{ background: 'radial-gradient(circle at 75% 20%, #047857 0%, #03594d 38%, #04241c 100%)', color: '#f9f8f4' }}
+    <article
+      className="spiral-gallery-panel min-w-0 rounded-[1.75rem] p-4 sm:p-5 lg:p-6"
+      onMouseEnter={() => setInteracting(true)}
+      onMouseLeave={() => setInteracting(false)}
+      onFocusCapture={() => setInteracting(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) setInteracting(false)
+      }}
+      onKeyDown={onKeyDown}
     >
-      {/* Ambient parallax light fields */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div data-depth="0.4" className="absolute -top-20 right-[8%] h-80 w-80 rounded-full opacity-25 blur-3xl will-change-transform" style={{ background: '#f6dd38' }} />
-        <div data-depth="-0.3" className="absolute bottom-10 left-[4%] h-96 w-96 rounded-full opacity-20 blur-3xl will-change-transform" style={{ background: '#69bc45' }} />
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="spiral-gallery-eyebrow">{eyebrow}</p>
+          <h3 className="mt-1 font-display text-2xl font-semibold leading-tight sm:text-3xl">{title}</h3>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed">{description}</p>
+        </div>
+        <span className="spiral-gallery-total shrink-0">{items.length} options</span>
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="label-caps" style={{ color: '#f6dd38' }}>Spiral Gallery · a universe of possibilities</p>
-            <h2 id="spiral-heading" className="font-display mt-3 text-4xl font-semibold tracking-tight text-white md:text-6xl">
-              Every turn opens a new door.
-            </h2>
+      <div
+        className="spiral-gallery-stage relative overflow-hidden rounded-2xl"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={title}
+        onPointerDown={isCompact ? onPointerDown : undefined}
+        onPointerUp={isCompact ? onPointerUp : undefined}
+        onPointerCancel={() => { swipeStart.current = null }}
+      >
+        {isCompact ? (
+          <div className="spiral-gallery-mobile-card relative h-full w-full" aria-live="polite">
+            <img src={item.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8, 18, 39, 0.12) 0%, rgba(8, 18, 39, 0.35) 35%, rgba(8, 18, 39, 0.94) 100%)' }} />
+            <div className="relative flex h-full flex-col justify-between p-5 text-white sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="spiral-gallery-kind">{item.kind}</span>
+                <span className="text-xs font-semibold text-white/85">{String(active + 1).padStart(2, '0')} / {items.length}</span>
+              </div>
+              <div className="max-w-xl">
+                <h4 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">{item.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-white/85">{item.subtitle}</p>
+              </div>
+            </div>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-white/80 md:text-base">
-            Universities, careers and vocational routes arranged in an interactive spiral. Select a card or use the controls to bring an opportunity to the front.
-          </p>
-        </div>
-
-        <div
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Spiral opportunity gallery"
-          tabIndex={0}
-          onKeyDown={onKeyDown}
-          onMouseEnter={() => setHovering(true)}
-          onMouseLeave={() => setHovering(false)}
-          onFocusCapture={() => setHovering(true)}
-          onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHovering(false) }}
-          className="mt-10 overflow-hidden rounded-[2rem] border border-white/12 bg-black/15 p-5 outline-none md:p-8"
-        >
-          {isCompact ? (
-            <div>
-              <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" aria-live="polite">
-                {SPIRAL_ITEMS.map((entry, index) => (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    onClick={() => setActive(index)}
-                    aria-pressed={active === index}
-                    className="relative h-64 w-[78vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-3xl text-left transition-all"
-                    style={{ outline: active === index ? `3px solid ${entry.accent}` : 'none', outlineOffset: 3 }}
-                  >
-                    <img src={entry.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#022017] via-[#022017]/55 to-transparent" />
-                    <div className="relative flex h-full flex-col justify-end p-5 text-white">
-                      <span className="text-[11px] font-bold tracking-widest uppercase" style={{ color: entry.accent }}>{entry.kind}</span>
-                      <p className="font-display mt-1 text-xl font-semibold leading-tight">{entry.title}</p>
-                      <p className="mt-2 text-xs text-white/80">{entry.metric} · {entry.metricLabel}</p>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr]">
-              {/* 3D helical stage */}
-              <div className="spiral-stage relative h-[480px] w-full" style={{ perspective: '1400px' }}>
-                <div aria-hidden className="absolute inset-0 flex items-center justify-center opacity-30">
-                  <div className="h-[460px] w-[2px]" style={{ background: 'linear-gradient(180deg, transparent, #f6dd38, #82eda6, transparent)' }} />
-                </div>
-                <div
-                  className="spiral-helix absolute inset-0"
-                  style={{
-                    transformStyle: 'preserve-3d',
-                    transform: `rotateX(-6deg) translateZ(-430px) translateY(${-active * PITCH}px) rotateY(${-active * ANGLE_STEP}deg)`,
-                    transition: reducedMotion ? 'none' : 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
-                >
-                  {SPIRAL_ITEMS.map((entry, index) => {
-                    const isFront = index === active
-                    const rawAngle = (((index - active) * ANGLE_STEP) % 360 + 540) % 360 - 180
-                    const facing = Math.cos((rawAngle * Math.PI) / 180)
-                    return (
-                      <button
-                        key={entry.id}
-                        type="button"
-                        onClick={() => setActive(index)}
-                        aria-label={`${entry.kind}: ${entry.title}${isFront ? ' (selected)' : ''}`}
-                        aria-pressed={isFront}
-                        tabIndex={isFront || facing > 0.1 ? 0 : -1}
-                        className="spiral-card absolute top-1/2 left-1/2 -mt-[124px] -ml-[155px] h-[248px] w-[310px] cursor-pointer overflow-hidden rounded-3xl text-left shadow-2xl"
-                        style={{
-                          backfaceVisibility: 'hidden',
-                          WebkitBackfaceVisibility: 'hidden',
-                          opacity: facing < -0.1 ? 0 : 1,
-                          pointerEvents: facing > 0.08 ? 'auto' : 'none',
-                          transform: `translate3d(0, ${index * PITCH}px, 0) rotateY(${index * ANGLE_STEP}deg) translateZ(430px)`,
-                          outline: isFront ? `3px solid ${entry.accent}` : 'none',
-                          outlineOffset: 4,
-                        }}
-                      >
-                        <img src={entry.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#021b14] via-[#021b14]/50 to-[#021b14]/20" />
-                        <div className="relative flex h-full flex-col justify-between p-5 text-white">
-                          <div className="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase">
-                            <span style={{ color: entry.accent }}>{entry.kind}</span>
-                            <span className="rounded-full bg-black/45 px-2 py-0.5">{String(index + 1).padStart(2, '0')}</span>
-                          </div>
-                          <div>
-                            <p className="font-display text-2xl font-semibold leading-tight">{entry.title}</p>
-                            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/85">{entry.subtitle}</p>
-                          </div>
-                        </div>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Active item detail panel */}
-              <div className="rounded-3xl bg-white/[0.08] p-6 backdrop-blur-md md:p-7" aria-live="polite">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-full px-3 py-1 text-xs font-bold text-[#04241c]" style={{ background: item.accent }}>{item.kind}</span>
-                  <span className="text-xs font-semibold text-white/70">{String(active + 1).padStart(2, '0')} / {SPIRAL_ITEMS.length}</span>
-                </div>
-                <h3 className="font-display mt-5 text-3xl font-semibold text-white md:text-4xl">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-base">{item.subtitle}</p>
-                <div className="mt-6 flex items-baseline gap-3 border-y border-white/15 py-4">
-                  <span className="font-display text-5xl font-bold" style={{ color: item.accent }}>{item.metric}</span>
-                  <span className="text-sm text-white/80">{item.metricLabel}</span>
-                </div>
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => goToSection(item.targetId)}
-                    className="min-h-11 cursor-pointer rounded-full px-6 py-3 text-sm font-bold text-[#04241c] transition-transform hover:-translate-y-0.5"
-                    style={{ background: item.accent }}
-                  >
-                    {item.actionLabel} →
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Shared carousel controls */}
-          <div className={`flex flex-wrap items-center justify-between gap-3 ${isCompact ? 'mt-2' : 'mt-6 border-t border-white/10 pt-5'}`}>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => go(active - 1)} aria-label="Previous spiral item" className="min-h-11 min-w-11 cursor-pointer rounded-full border border-white/25 bg-white/10 px-4 text-sm font-bold text-white hover:bg-white/20">←</button>
-              <button type="button" onClick={() => go(active + 1)} aria-label="Next spiral item" className="min-h-11 min-w-11 cursor-pointer rounded-full border border-white/25 bg-white/10 px-4 text-sm font-bold text-white hover:bg-white/20">→</button>
-              {!isCompact && !reducedMotion && (
-                <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} className="min-h-11 cursor-pointer rounded-full border border-white/20 px-4 text-xs font-semibold text-white/90 hover:bg-white/10">
-                  {paused ? 'Resume rotation' : 'Pause rotation'}
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5" aria-label="Jump to spiral item">
-              {SPIRAL_ITEMS.map((entry, index) => (
+        ) : (
+          <div className="spiral-gallery-orbit absolute inset-0" aria-label="Select a card in the spiral">
+            {ORBIT_OFFSETS.map((offset) => {
+              const index = (active + offset + items.length) % items.length
+              const entry = items[index]
+              const selected = offset === 0
+              return (
                 <button
                   key={entry.id}
                   type="button"
                   onClick={() => go(index)}
-                  aria-label={`Show ${entry.title}`}
-                  aria-current={index === active ? 'true' : undefined}
-                  className="h-3.5 rounded-full transition-all"
-                  style={{ width: index === active ? 28 : 14, background: index === active ? item.accent : 'rgba(255,255,255,0.28)' }}
-                />
-              ))}
-            </div>
+                  aria-label={`Show ${entry.title}${selected ? ', selected' : ''}`}
+                  aria-pressed={selected}
+                  tabIndex={Math.abs(offset) <= 1 ? 0 : -1}
+                  className={`spiral-orbit-card absolute overflow-hidden rounded-2xl text-left ${selected ? 'is-selected' : ''}`}
+                  style={{
+                    transform: `translate(-50%, -50%) translateY(${offset * 28}px) rotateY(${offset * 31}deg) translateZ(${selected ? 155 : 112}px) scale(${selected ? 1 : 0.86})`,
+                    opacity: Math.abs(offset) === 2 ? 0.48 : Math.abs(offset) === 1 ? 0.78 : 1,
+                    zIndex: selected ? 5 : 3 - Math.abs(offset),
+                    pointerEvents: Math.abs(offset) <= 2 ? 'auto' : 'none',
+                  }}
+                >
+                  <img src={entry.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8, 18, 39, 0.08), rgba(8, 18, 39, 0.9))' }} />
+                  <div className="relative flex h-full flex-col justify-between p-4 text-white">
+                    <span className="spiral-gallery-kind self-start">{entry.kind}</span>
+                    <div>
+                      <p className="font-display text-xl font-semibold leading-tight">{entry.title}</p>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/85">{entry.subtitle}</p>
+                    </div>
+                  </div>
+                </button>
+              )
+            })}
           </div>
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{item.kind} · {String(active + 1).padStart(2, '0')} of {items.length}</p>
+          <p className="mt-1 font-display text-lg font-semibold leading-snug text-[#101B35]">{item.title}</p>
+          <p className="text-xs text-slate-600">{item.metric} · {item.metricLabel}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => goToSection(item.targetId)}
+          className="spiral-gallery-cta min-h-11 shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold"
+        >
+          {item.actionLabel} →
+        </button>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#101B35]/10 pt-4">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => go(active - 1)} aria-label={`Previous ${title} option`} className="spiral-gallery-control">←</button>
+          <button type="button" onClick={() => go(active + 1)} aria-label={`Next ${title} option`} className="spiral-gallery-control">→</button>
+          {!isCompact && !reducedMotion && (
+            <button
+              type="button"
+              onClick={() => setPaused((current) => !current)}
+              aria-pressed={paused}
+              className="spiral-gallery-pause min-h-11 rounded-full px-3 text-xs font-semibold"
+            >
+              {paused ? 'Resume' : 'Pause'}
+            </button>
+          )}
+        </div>
+        <span className="text-xs font-medium text-slate-500">Use arrows{isCompact ? ' or swipe' : ' or keyboard arrows'}</span>
+      </div>
+    </article>
+  )
+}
+
+export default function SpiralGallery() {
+  return (
+    <section
+      id="spiral"
+      aria-labelledby="spiral-heading"
+      className="spiral-gallery-section relative scroll-mt-16 overflow-hidden py-14 sm:py-16 lg:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+          <p className="spiral-gallery-eyebrow text-center">Explore what comes next</p>
+          <h2 id="spiral-heading" className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            Two spirals. A world of possibilities.
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:text-base">
+            Explore careers that match your interests, then discover the universities where you could pursue your next step.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+          <GalleryPanel
+            eyebrow="Discover your direction"
+            title="Career options"
+            description="Explore career fields, from technology and engineering to health, business and creative work."
+            items={CAREER_SPIRAL_ITEMS}
+          />
+          <GalleryPanel
+            eyebrow="Find your study destination"
+            title="Universities"
+            description="Explore all 26 public universities and use BOKAMOSO to investigate their admission requirements."
+            items={UNIVERSITY_SPIRAL_ITEMS}
+          />
         </div>
       </div>
     </section>
