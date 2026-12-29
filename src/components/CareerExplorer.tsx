@@ -11,16 +11,20 @@ interface Props {
   onUpdateInterests?: (interests: string[]) => void
   savedProgrammeIds?: string[]
   onToggleSaveProgramme?: (id: string) => void
+  savedCareerIds?: string[]
+  onToggleCareer?: (id: string) => void
   onOpenPlanner?: () => void
 }
 
 const ALL_CATEGORIES = ['All categories', ...Array.from(new Set(CAREERS.map((career) => career.category))).sort()]
 
-export default function CareerExplorer({ profile, onUpdateInterests, savedProgrammeIds = [], onToggleSaveProgramme, onOpenPlanner }: Props) {
+export default function CareerExplorer({ profile, onUpdateInterests, savedProgrammeIds = [], onToggleSaveProgramme, savedCareerIds = [], onToggleCareer, onOpenPlanner }: Props) {
   const [localInterests, setLocalInterests] = useState<string[]>(profile.interests)
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All categories')
   const [openId, setOpenId] = useState<string | null>(null)
+  const [compareCareerIds, setCompareCareerIds] = useState<string[]>([])
+  const [compareNotice, setCompareNotice] = useState('')
   const [pageState, setPageState] = useState({ key: '', count: 12 })
   const interests = onUpdateInterests ? profile.interests : localInterests
 
@@ -81,6 +85,48 @@ export default function CareerExplorer({ profile, onUpdateInterests, savedProgra
           </div>
         </div>
 
+        {(compareCareerIds.length > 0 || compareNotice) && (
+          <div className="mt-6 rounded-3xl bg-white/90 p-5 shadow-sm" style={{ border: '1px solid rgba(0,0,0,0.08)' }} aria-live="polite">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-xl font-semibold">Career comparison ({compareCareerIds.length} / 3)</h3>
+              <button type="button" onClick={() => setCompareCareerIds([])} className="min-h-11 cursor-pointer text-xs font-semibold underline" style={{ color: 'var(--ok-indigo)' }}>Clear career comparison</button>
+            </div>
+            {compareNotice && <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-coral)' }}>{compareNotice}</p>}
+            {compareCareerIds.length > 0 && (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[620px] border-collapse text-left text-xs">
+                  <thead>
+                    <tr>
+                      <th className="border-b p-3">Aspect</th>
+                      {compareCareerIds.map((id) => CAREERS.find((c) => c.id === id)).filter(Boolean).map((career) => (
+                        <th key={career!.id} className="border-b p-3 align-top text-sm font-semibold">
+                          {career!.title}
+                          <button type="button" onClick={() => setCompareCareerIds((current) => current.filter((item) => item !== career!.id))} className="mt-1 block font-normal underline">Remove</button>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(['category', 'subjects', 'pathways', 'alternative'] as const).map((row) => (
+                      <tr key={row} className="align-top">
+                        <th className="border-b p-3 font-semibold">{{ category: 'Category', subjects: 'Relevant school subjects', pathways: 'Qualification routes', alternative: 'Alternative / vocational routes' }[row]}</th>
+                        {compareCareerIds.map((id) => CAREERS.find((c) => c.id === id)).filter(Boolean).map((career) => (
+                          <td key={career!.id} className="border-b p-3 leading-relaxed">
+                            {row === 'category' && career!.category}
+                            {row === 'subjects' && career!.subjects.map(subjectLabel).join(', ')}
+                            {row === 'pathways' && career!.qualificationPathways.slice(0, 4).join(' · ')}
+                            {row === 'alternative' && career!.alternativeRoutes}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
         {displayed.length === 0 ? (
           <div className="mt-6 rounded-2xl bg-white/80 p-5 text-sm">
             <p className="font-semibold">No careers match all those filters.</p>
@@ -96,7 +142,36 @@ export default function CareerExplorer({ profile, onUpdateInterests, savedProgra
                 <article key={career.id} className="rounded-2xl bg-white/90 p-5 shadow-sm" style={{ border: '1px solid rgba(0,0,0,0.07)' }}>
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div><p className="text-xs font-bold" style={{ color: 'var(--ok-teal-deep)' }}>{career.category}</p><h3 className="font-display text-xl font-semibold">{career.title}</h3></div>
-                    <button type="button" onClick={() => setOpenId(open ? null : career.id)} aria-expanded={open} className="min-h-11 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold">{open ? 'Close pathway' : 'Explore pathway'}</button>
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" onClick={() => setOpenId(open ? null : career.id)} aria-expanded={open} className="min-h-11 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold">{open ? 'Close pathway' : 'Explore pathway'}</button>
+                      {onToggleCareer && (
+                        <button
+                          type="button"
+                          onClick={() => onToggleCareer(career.id)}
+                          aria-pressed={savedCareerIds.includes(career.id)}
+                          className="min-h-11 cursor-pointer rounded-full px-4 py-2 text-xs font-bold"
+                          style={{ background: savedCareerIds.includes(career.id) ? 'var(--ok-teal)' : 'var(--ok-ink)', color: 'white' }}
+                        >
+                          {savedCareerIds.includes(career.id) ? 'Saved to My Plan ✓' : '+ Save career'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCompareNotice('')
+                          setCompareCareerIds((current) => {
+                            if (current.includes(career.id)) return current.filter((id) => id !== career.id)
+                            if (current.length >= 3) { setCompareNotice('You can compare up to 3 careers at once. Remove one first.'); return current }
+                            return [...current, career.id]
+                          })
+                        }}
+                        aria-pressed={compareCareerIds.includes(career.id)}
+                        className="min-h-11 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold"
+                        style={{ borderColor: compareCareerIds.includes(career.id) ? 'var(--ok-indigo)' : 'rgba(0,0,0,0.2)', color: 'var(--ok-indigo)' }}
+                      >
+                        {compareCareerIds.includes(career.id) ? 'Comparing ✓' : 'Compare'}
+                      </button>
+                    </div>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{career.summary}</p>
                   <ul className="mt-3 space-y-1 text-xs" style={{ color: 'var(--ok-indigo)' }}>{reasons.slice(0, 3).map((reason) => <li key={reason}>• {reason}</li>)}</ul>
