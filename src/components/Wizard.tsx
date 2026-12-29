@@ -77,7 +77,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   className="h-2.5 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed disabled:opacity-40"
                   style={{
                     width: i === step ? 32 : 12,
-                    background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border, #ddd6c6)',
+                    background: i <= step ? 'var(--ok-ink)' : 'var(--ok-border)',
                   }}
                 />
               )
@@ -99,13 +99,13 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   onChange={(e) => update({ name: e.target.value })}
                   placeholder="What should we call you?"
                   className="mt-2 w-full rounded-xl border bg-white/70 px-4 py-3 text-base outline-none focus:border-[var(--ok-indigo)]"
-                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                  style={{ borderColor: 'var(--ok-border)' }}
                 />
               </div>
               <p
                 role="note"
                 className="rounded-xl border px-4 py-3 text-xs leading-relaxed"
-                style={{ borderColor: 'rgba(199,213,234,0.82)', background: 'rgba(232,238,247,0.95)', color: 'var(--ok-ink-soft)' }}
+                style={{ borderColor: 'rgba(86,51,110,0.20)', background: 'rgba(234,223,237,0.95)', color: 'var(--ok-ink-soft)' }}
               >
                 Your profile, including your marks, is saved in this browser on this device. It is not synced to a Bokamoso account. Use “Start over” to clear the saved profile, and avoid saving your marks on a shared device.
               </p>
@@ -147,7 +147,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   value={profile.province}
                   onChange={(e) => update({ province: e.target.value })}
                   className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
-                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                  style={{ borderColor: 'var(--ok-border)' }}
                 >
                   <option value="">Choose your province…</option>
                   {PROVINCES.map((p) => (
@@ -166,7 +166,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   value={profile.schoolQuintile ?? 'unknown'}
                   onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
                   className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
-                  style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                  style={{ borderColor: 'var(--ok-border)' }}
                 >
                   <option value="unknown">I’m not sure</option>
                   <option value="q1-q3">Public school — Quintile 1, 2 or 3</option>
@@ -231,7 +231,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     value={row.subject}
                     onChange={(e) => setSubject(i, { subject: e.target.value })}
                     className="min-w-0 flex-1 cursor-pointer rounded-lg border bg-white px-3 py-2.5 text-sm outline-none sm:text-base"
-                    style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                    style={{ borderColor: 'var(--ok-border)' }}
                   >
                     {SUBJECTS.filter(
                       (s) => s.key === row.subject || !profile.subjects.some((r, j) => j !== i && r.subject === s.key),
@@ -249,7 +249,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                       aria-label={`${subjectLabel(row.subject)} mark`}
                       value={typeof row.mark === 'number' ? row.mark : 0}
                       onChange={(e) => setSubject(i, { mark: Number(e.target.value) })}
-                      className="w-32 accent-[#30486E] sm:w-40"
+                      className="w-32 accent-[var(--ok-teal-deep)] sm:w-40"
                     />
                     <div className="relative w-24">
                       <input
@@ -267,7 +267,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                           setSubject(i, { mark: v === '' ? '' : Number(v) })
                         }}
                         className="w-full rounded-lg border bg-white px-3 py-2.5 text-center text-sm outline-none"
-                        style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}
+                        style={{ borderColor: 'var(--ok-border)' }}
                       />
                       <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
                         %
@@ -327,7 +327,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     style={{
                       borderColor: active ? 'var(--ok-teal-deep)' : 'rgba(0,0,0,0.08)',
                       background: active ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.55)',
-                      boxShadow: active ? '0 12px 30px -12px rgba(8,18,39,0.24)' : 'none',
+                      boxShadow: active ? '0 12px 30px -12px rgba(36,21,47,0.18)' : 'none',
                     }}
                   >
                     <div className="flex items-center justify-between gap-2">

@@ -20,9 +20,9 @@ interface TvetSectionProps {
 
 function offeringBadge(offering: TvetCollegeOffering) {
   const status = offering.listingStatus ?? 'officially-listed'
-  if (status === 'discovery-lead') return { text: 'Unverified discovery lead', bg: 'rgba(220,228,240,0.9)', fg: 'var(--ok-coral)' }
-  if (status === 'historical-listing') return { text: 'Older / profile source — confirm currency', bg: 'rgba(220,228,240,0.95)', fg: 'var(--ok-ink)' }
-  return { text: 'Found on official source', bg: 'rgba(199,213,234,0.7)', fg: 'var(--ok-teal-deep)' }
+  if (status === 'discovery-lead') return { text: 'Unverified discovery lead', bg: 'rgba(234,223,237,0.90)', fg: 'var(--ok-coral)' }
+  if (status === 'historical-listing') return { text: 'Older / profile source — confirm currency', bg: 'rgba(234,223,237,0.95)', fg: 'var(--ok-ink)' }
+  return { text: 'Found on official source', bg: 'rgba(229,179,76,0.20)', fg: 'var(--ok-teal-deep)' }
 }
 
 function TvetOfferingCard({
@@ -52,7 +52,7 @@ function TvetOfferingCard({
         <p className="mt-2 leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>Entry information: {offering.entryRequirements}</p>
       )}
       {offering.statusNote && (
-        <div role="note" className="mt-2 rounded-lg border p-2.5 leading-relaxed" style={{ borderColor: 'rgba(113,141,185,0.45)', background: 'rgba(220,228,240,0.9)' }}>
+        <div role="note" className="mt-2 rounded-lg border p-2.5 leading-relaxed" style={{ borderColor: 'rgba(198,90,119,0.42)', background: 'rgba(234,223,237,0.90)' }}>
           <p className="font-semibold">Important transition / availability note</p>
           <p className="mt-1">{offering.statusNote}</p>
         </div>
@@ -169,12 +169,12 @@ export default function TvetSection({ savedOfferingIds = [], savedColleges = [],
                 <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{college.province}</p>
                 <p className="mt-2 text-xs font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>{offerings.length} combined listing{offerings.length === 1 ? '' : 's'} · {programmes.length} DHET occupational/provider entr{programmes.length === 1 ? 'y' : 'ies'}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {college.website && <a href={college.website} target="_blank" rel="noreferrer" className="rounded-full border px-3 py-2 text-xs font-semibold underline underline-offset-4" style={{ borderColor: 'var(--ok-border, #ddd6c6)', color: 'var(--ok-indigo)' }}>{college.websiteLabel ?? 'Official website / admissions ↗'}</a>}
+                  {college.website && <a href={college.website} target="_blank" rel="noreferrer" className="rounded-full border px-3 py-2 text-xs font-semibold underline underline-offset-4" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-indigo)' }}>{college.websiteLabel ?? 'Official website / admissions ↗'}</a>}
                   <button type="button" onClick={() => setExpandedCollege(expanded ? null : college.name)} aria-expanded={expanded} className="rounded-full border px-3 py-2 text-xs font-semibold">{expanded ? 'Hide' : 'Browse programmes'}</button>
                   {onToggleSaveCollege && <button type="button" onClick={() => onToggleSaveCollege(college.name)} className="rounded-full border px-3 py-2 text-xs font-semibold">{savedCollege ? 'Shortlisted ✓' : '+ College'}</button>}
                 </div>
                 {expanded && (
-                  <div className="mt-3 space-y-2 border-t pt-3" style={{ borderColor: 'var(--ok-border, #ddd6c6)' }}>
+                  <div className="mt-3 space-y-2 border-t pt-3" style={{ borderColor: 'var(--ok-border)' }}>
                     {offerings.length === 0 ? (
                       <p className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>No programme-level rows recorded yet. Check the official college website directly; this is not evidence that no courses are offered.</p>
                     ) : (
