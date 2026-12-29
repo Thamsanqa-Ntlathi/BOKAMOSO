@@ -308,7 +308,7 @@ const CAREER_GALLERY_PHOTOS: Record<string, CareerGalleryPhoto> = {
   },
   'dentist': {
     image: pexelsImage('3845736'),
-    imageAlt: 'Dentist conducting a patient's dental check-up',
+    imageAlt: "Dentist conducting a patient's dental check-up",
     imageSourceUrl: 'https://www.pexels.com/photo/dental-check-up-3845736/',
   },
   'chartered-accountant': {
