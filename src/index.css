@@ -455,3 +455,181 @@ body {
 .spiral-gallery-control:hover{background:#D5E1F2;}
 .spiral-gallery-kind{background:rgba(8,19,38,.78);border-color:rgba(227,91,82,.6);}
 .spiral-orbit-card.is-selected{outline-color:#E35B52;}
+
+
+/* BOKAMOSO Space Age — definitive site-wide visual system.
+   Kept last intentionally so older experimental palettes cannot override it. */
+:root {
+  color-scheme: light;
+  --ok-cream: #F2F5FA;
+  --ok-paper: #FFFFFF;
+  --ok-ink: #081326;
+  --ok-ink-soft: #536176;
+  --ok-teal: #3157A8;
+  --ok-teal-deep: #101B35;
+  --ok-green: #39B8C8;
+  --ok-amber: #E35B52;
+  --ok-amber-deep: #A83235;
+  --ok-indigo: #3157A8;
+  --ok-violet: #7657B8;
+  --ok-coral: #E35B52;
+  --ok-coral-soft: #F9E5E3;
+  --background: #F2F5FA;
+  --foreground: #111827;
+  --card: #FFFFFF;
+  --card-foreground: #111827;
+  --popover: #FFFFFF;
+  --popover-foreground: #111827;
+  --primary: #3157A8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7EDF7;
+  --secondary-foreground: #14213D;
+  --muted: #E7EDF7;
+  --muted-foreground: #536176;
+  --accent: #E35B52;
+  --accent-foreground: #FFFFFF;
+  --border: #D5DEEB;
+  --input: #D5DEEB;
+  --ring: #E35B52;
+  --edu: #3157A8;
+  --edu-deep: #101B35;
+  --growth: #39B8C8;
+  --admit: #E35B52;
+  --admit-deep: #A83235;
+  --support: #7657B8;
+  --support-deep: #3157A8;
+  --contact: #E35B52;
+  --contact-soft: #F9E5E3;
+  --ok-border: #D5DEEB;
+}
+html { background: #F2F5FA; }
+body {
+  color: #111827;
+  background-color: #F2F5FA;
+  background-image:
+    radial-gradient(ellipse at 4% 0%, rgba(57,184,200,.13), transparent 30rem),
+    radial-gradient(ellipse at 96% 12%, rgba(227,91,82,.10), transparent 27rem),
+    linear-gradient(180deg, #F2F5FA 0%, #FFFFFF 46%, #EAF0F8 100%);
+}
+::selection { background: #E35B52; color: #FFFFFF; }
+:focus-visible { outline-color: #E35B52; }
+.font-display, h1, h2, h3 { letter-spacing: -.04em; }
+.label-caps { color: #3157A8; letter-spacing: .2em; }
+.gradient-wordmark {
+  background: linear-gradient(100deg, #3157A8 0%, #39B8C8 52%, #E35B52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#root > div > nav {
+  background: rgba(8,19,38,.94) !important;
+  border-color: rgba(201,213,232,.18) !important;
+  box-shadow: 0 8px 28px rgba(8,19,38,.16);
+  color: #F2F5FA;
+}
+#root > div > nav a { color: #F2F5FA; }
+#root > div > nav a span { color: #39B8C8 !important; }
+#root > div > nav button { color: #DCE6F5 !important; }
+#root > div > nav button:hover { background: rgba(57,184,200,.13) !important; }
+#root > div > nav button[style*="border-color"] { border-color: #39B8C8 !important; }
+#root > div > nav button[style*="background: var(--ok-ink)"] {
+  background: #E35B52 !important;
+  color: #FFFFFF !important;
+}
+#root > header {
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(57,184,200,.24), transparent 30rem),
+    radial-gradient(ellipse at 88% 70%, rgba(227,91,82,.24), transparent 34rem),
+    linear-gradient(118deg, #07101F 0%, #101B35 54%, #244780 100%) !important;
+  color: #F2F5FA !important;
+}
+#root > header h1 span { color: #39B8C8 !important; }
+#root > header button:first-of-type {
+  background: linear-gradient(110deg, #39B8C8, #DCEAF8) !important;
+  color: #081326 !important;
+}
+#root > header button:nth-of-type(2) { border-color: rgba(227,91,82,.9) !important; }
+#root > header dl dt { color: #39B8C8 !important; }
+#root > header dl > div {
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(57,184,200,.07)) !important;
+  border-color: rgba(201,213,232,.25) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.12), 0 16px 38px rgba(0,0,0,.16);
+}
+#root > header [data-depth] { filter: saturate(1.12); }
+#root > div > section:not(.spiral-gallery-section) { border-color: #D5DEEB; }
+#story { background: linear-gradient(180deg, #F2F5FA, #EAF0F8) !important; }
+#careers {
+  background: linear-gradient(135deg, #E6EDF8 0%, #F2F5FA 58%, #F9E5E3 100%) !important;
+}
+#careers > div > div.rounded-3xl {
+  background: rgba(255,255,255,.9) !important;
+  border: 1px solid #D5DEEB;
+  box-shadow: 0 18px 48px rgba(8,19,38,.07);
+}
+#careers button[aria-pressed="true"] {
+  background: #3157A8 !important;
+  border-color: #3157A8 !important;
+  box-shadow: 0 5px 14px rgba(49,87,168,.2);
+}
+#careers input:focus, #careers select:focus {
+  outline: 2px solid #39B8C8;
+  border-color: #39B8C8;
+}
+.section-tint-edu { background: linear-gradient(130deg, #E5ECF8, #F2F5FA 65%, #F8E8E7) !important; }
+.section-tint-admit { background: linear-gradient(130deg, #E8EFFA, #F9E5E3) !important; }
+.section-tint-support { background: linear-gradient(130deg, rgba(49,87,168,.13), rgba(118,87,184,.12)) !important; }
+.section-tint-contact { background: linear-gradient(130deg, #F2F5FA, #F9E5E3) !important; }
+.spiral-gallery-section {
+  --spiral-midnight: #081326;
+  --spiral-midnight-soft: #14284A;
+  --spiral-cloud: #F2F5FA;
+  --spiral-cloud-dim: #C9D5E8;
+  --spiral-ice: #39B8C8;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(49,87,168,.48), transparent 34rem),
+    radial-gradient(ellipse at 92% 48%, rgba(227,91,82,.24), transparent 32rem),
+    linear-gradient(145deg, #07101F 0%, #101B35 55%, #172D52 100%) !important;
+  color: #F2F5FA !important;
+}
+.spiral-gallery-eyebrow { color: #8EDDE5 !important; }
+.spiral-gallery-stage {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(57,184,200,.24), transparent 55%),
+    radial-gradient(ellipse at 84% 82%, rgba(227,91,82,.28), transparent 45%),
+    linear-gradient(145deg, #14284A, #081326) !important;
+  border: 1px solid rgba(201,213,232,.18);
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 22px 50px rgba(0,0,0,.2);
+}
+.spiral-gallery-panel {
+  background: linear-gradient(155deg, #FFFFFF, #EDF2FA) !important;
+  border: 1px solid rgba(158,185,233,.72) !important;
+  color: #111827 !important;
+  box-shadow: 0 20px 54px rgba(4,12,28,.24) !important;
+}
+.spiral-gallery-total { color: #14284A !important; background: #DCEAF8 !important; border-color: #B8CBE5 !important; }
+.spiral-gallery-cta { background: #3157A8 !important; color: #FFFFFF !important; }
+.spiral-gallery-cta:hover { background: #203F83 !important; }
+.spiral-gallery-control { background: #E7EDF7 !important; color: #14284A !important; border-color: #C5D2E5 !important; }
+.spiral-gallery-control:hover { background: #D5E1F2 !important; }
+.spiral-gallery-kind { background: rgba(8,19,38,.84) !important; border-color: rgba(227,91,82,.72) !important; color: #FFFFFF !important; }
+.spiral-orbit-card.is-selected { outline-color: #E35B52 !important; }
+#root > div > section:not(.spiral-gallery-section) .rounded-3xl,
+#root > div > section:not(.spiral-gallery-section) article {
+  border-color: #D5DEEB;
+}
+#root footer {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(49,87,168,.36), transparent 30rem),
+    linear-gradient(135deg, #07101F, #101B35 68%, #172D52) !important;
+}
+#root footer button { background: #E35B52 !important; color: #FFFFFF !important; }
+#root footer .label-caps { color: #8EDDE5 !important; }
+#root footer [aria-hidden="true"] {
+  background: linear-gradient(95deg, #39B8C8, #8EB9E9 46%, #E35B52) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+@media (max-width: 767px) {
+  #root > div > nav { box-shadow: 0 5px 18px rgba(8,19,38,.2); }
+  .spiral-gallery-panel { border-radius: 1.25rem !important; }
+}
