@@ -54,7 +54,7 @@ try {
   const prompt = capturedRequest.messages[0].content
   assert.ok(!prompt.includes('83.37'), 'Learner marks must not enter model context without consent')
   assert.ok(!prompt.includes('"grade":"12"'), 'Saved learner grade must not enter model context without consent')
-  assert.ok(!prompt.includes('\'"total":999\''), 'Forged client APS data must not enter model context without consent')
+  assert.ok(!prompt.includes('"total":999'), 'Forged client APS data must not enter model context without consent')
   assert.ok(!prompt.includes('"total":31'), 'Server APS is not passed when consent is off')
   assert.ok(prompt.includes('pending') && prompt.includes('VERIFIED_CONTEXT_JSON'))
   assert.deepEqual(capturedRequest.messages.slice(1).map((m) => m.role), ['user'], 'Prior turns are withheld when consent is off because they may contain marks')
