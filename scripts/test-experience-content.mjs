@@ -58,7 +58,7 @@ assert.ok(helixSource.includes('max-width: 1023px'), 'Phone and tablet layouts u
 assert.ok(helixSource.includes('Career options') && helixSource.includes('Universities'), 'Two distinct galleries are presented')
 assert.ok(helixSource.includes('UniversityLogo') && helixSource.includes('logo unavailable'), 'University slides render accessible logos with a text fallback')
 assert.ok(accordionSource.includes('aria-expanded') && accordionSource.includes('ArrowRight') && accordionSource.includes('BOKAMOSO is more than a platform.'))
-assert.ok(cssSource.includes('--spiral-midnight: #081227') && cssSource.includes('--spiral-cloud: #F4F7FC'), 'Spiral galleries use the midnight navy and cloud white palette')
+assert.ok(cssSource.includes('--spiral-midnight: #32163F') && cssSource.includes('--spiral-cloud: #FFF7EA'), 'Spiral galleries use the Japanese Swiss plum and warm ivory palette')
 assert.ok(cssSource.includes('.spiral-gallery-mobile-card'), 'Mobile carousel styles are present')
 
 console.log('Experience checks passed: BOKAMOSO story, separate career/university spirals, all 26 universities, mobile swipe controls, keyboard access and reduced-motion support.')
