@@ -26,7 +26,7 @@ function apsCompletionGaps(uni: University, profile: LearnerProfile, aps: ApsRes
       ? (courseMethod === 'mut-best-six' ? 6 : 5)
       : uni.method === 'smu' && courseMethod === 'smu-six-excl-lo'
         ? 6
-        : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' || uni.method === 'ufh' || uni.method === 'spu' || uni.method === 'ump' || (uni.method === 'smu' && courseMethod !== 'smu-six-excl-lo') ? 7 : 6
+        : uni.method === 'wits' || uni.method === 'uwc' || uni.method === 'univen' || uni.method === 'spu' || uni.method === 'ump' || (uni.method === 'smu' && courseMethod !== 'smu-six-excl-lo') ? 7 : 6
   const gaps: string[] = []
   const completedCount = uni.method === 'cut'
     ? aps.counted.filter((item) => item.subject !== 'life-orientation').length
