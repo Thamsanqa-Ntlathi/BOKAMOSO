@@ -40,6 +40,8 @@ assert.equal(new Set(CAREER_SPIRAL_ITEMS.map((row) => row.id)).size, CAREER_SPIR
 assert.equal(new Set(UNIVERSITY_SPIRAL_ITEMS.map((row) => row.id)).size, UNIVERSITY_SPIRAL_ITEMS.length)
 assert.ok(CAREER_SPIRAL_ITEMS.every((row) => row.kind === 'Career' && row.targetId === 'careers'))
 assert.ok(UNIVERSITY_SPIRAL_ITEMS.every((row) => row.kind === 'University' && row.targetId === 'wizard'))
+assert.ok(UNIVERSITY_SPIRAL_ITEMS.every((row) => row.logo?.startsWith('https://www.universityandcollegeapp.co.za/Icons/University%20logos/')), 'Every university slide has an institutional logo asset')
+assert.equal(new Set(UNIVERSITY_SPIRAL_ITEMS.map((row) => row.logo)).size, 26, 'All 26 universities use distinct logo assets')
 
 for (const item of [...SPIRAL_ITEMS, ...CAREER_SPIRAL_ITEMS, ...UNIVERSITY_SPIRAL_ITEMS, ...BOKAMOSO_STORY]) {
   assert.ok(['wizard', 'careers', 'tvet', 'nsc-planner', 'planner', 'spiral', 'story'].includes(item.targetId), `Target #${item.targetId} is a mounted section`)
@@ -54,6 +56,7 @@ assert.ok(helixSource.includes('prefers-reduced-motion') && helixSource.includes
 assert.ok(helixSource.includes('onPointerDown') && helixSource.includes('onPointerUp'), 'Mobile galleries support swipe navigation')
 assert.ok(helixSource.includes('max-width: 1023px'), 'Phone and tablet layouts use a compact carousel')
 assert.ok(helixSource.includes('Career options') && helixSource.includes('Universities'), 'Two distinct galleries are presented')
+assert.ok(helixSource.includes('UniversityLogo') && helixSource.includes('logo unavailable'), 'University slides render accessible logos with a text fallback')
 assert.ok(accordionSource.includes('aria-expanded') && accordionSource.includes('ArrowRight') && accordionSource.includes('BOKAMOSO is more than a platform.'))
 assert.ok(cssSource.includes('--spiral-midnight: #081227') && cssSource.includes('--spiral-cloud: #F4F7FC'), 'Spiral galleries use the midnight navy and cloud white palette')
 assert.ok(cssSource.includes('.spiral-gallery-mobile-card'), 'Mobile carousel styles are present')
