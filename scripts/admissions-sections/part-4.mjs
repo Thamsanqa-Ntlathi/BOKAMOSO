@@ -199,6 +199,17 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
     'UFH pending programme cards must not display an APS shortfall')
   assert.ok(ufhAccMatch.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
     'UFH programme cards must explain that published thresholds are reference information only')
+  const ufhCompleteProfile = profile([
+    ['english-hl', 80], ['english-fal', 75], ['maths', 70], ['life-orientation', 90],
+    ['physical-sciences', 70], ['life-sciences', 65], ['geography', 60], ['history', 55],
+  ])
+  for (const course of ufhCourses) {
+    const match = evaluateCourse(course, ufh, ufhCompleteProfile)
+    assert.equal(match.status, 'review', `${course.id} must remain review-only while UFH's method is pending`)
+    assert.equal(match.aps.total, 0, `${course.id} must not display a calculated UFH APS`)
+    assert.equal(match.aps.max, 0, `${course.id} must not display a numeric UFH score maximum`)
+    assert.equal(match.aps.counted.length, 0, `${course.id} must not claim any UFH subjects were counted`)
+  }
 
 
   const smu = UNIVERSITY_MAP.smu
