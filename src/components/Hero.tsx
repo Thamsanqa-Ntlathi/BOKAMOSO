@@ -16,12 +16,12 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
     <header
       ref={heroRef}
       className="relative overflow-hidden"
-      style={{ background: 'radial-gradient(ellipse at 78% 18%, rgba(229,179,76,.38), transparent 32%), radial-gradient(ellipse at 88% 70%, rgba(198,90,119,.42), transparent 38%), linear-gradient(135deg, #24152F 0%, #32163F 58%, #56336E 100%)', color: '#FFF7EA' }}
+      style={{ background: 'radial-gradient(ellipse at 78% 18%, rgba(229,179,76,.38), transparent 32%), radial-gradient(ellipse at 88% 70%, rgba(198,90,119,.42), transparent 38%), linear-gradient(135deg, #101B35 0%, #081326 58%, #3157A8 100%)', color: '#F2F5FA' }}
     >
       {/* Layered parallax backdrop: light orbs + contour rings (depth 0.15–0.3) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div data-depth="0.25" className="absolute -top-28 -left-28 h-[30rem] w-[30rem] rounded-full opacity-30 blur-3xl will-change-transform" style={{ background: '#9D286F' }} />
-        <div data-depth="-0.2" className="absolute top-24 right-[12%] h-[26rem] w-[26rem] rounded-full opacity-25 blur-3xl will-change-transform" style={{ background: '#E5B34C' }} />
+        <div data-depth="0.25" className="absolute -top-28 -left-28 h-[30rem] w-[30rem] rounded-full opacity-30 blur-3xl will-change-transform" style={{ background: '#7657B8' }} />
+        <div data-depth="-0.2" className="absolute top-24 right-[12%] h-[26rem] w-[26rem] rounded-full opacity-25 blur-3xl will-change-transform" style={{ background: '#E35B52' }} />
         <div data-depth="0.15" className="absolute inset-0 opacity-[0.12] will-change-transform">
           <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
             {Array.from({ length: 9 }).map((_, i) => (
@@ -33,8 +33,8 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-24 md:px-8 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pt-20 lg:pb-28">
         <div className="lg:col-span-7">
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase" style={{ color: '#E5B34C' }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: '#E5B34C' }} aria-hidden />
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase" style={{ color: '#E35B52' }}>
+            <span className="h-2 w-2 rounded-full" style={{ background: '#E35B52' }} aria-hidden />
             For South African learners · Grades 10–12 &amp; matriculants
           </p>
           <h1 className="font-display animate-rise mt-6 leading-[0.92] font-semibold tracking-tight" style={{ fontSize: 'clamp(3.8rem, 11vw, 8.8rem)' }}>
@@ -89,9 +89,9 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
         {/* 3D Parallax layered cards (Feature 9) — desktop stage */}
         <div className="relative hidden h-[520px] lg:col-span-5 lg:block" style={{ perspective: '1100px' }} aria-hidden="true">
           <div data-depth="0.3" className="absolute top-4 left-8 w-[330px] will-change-transform">
-            <div className="rounded-3xl border border-white/20 p-6 text-[#081227] shadow-2xl" style={{ background: '#FFF7EA', transform: 'rotate(-6deg)' }}>
+            <div className="rounded-3xl border border-white/20 p-6 text-[#081227] shadow-2xl" style={{ background: '#F2F5FA', transform: 'rotate(-6deg)' }}>
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider" style={{ color: '#24385C' }}>
-                <span>University APS</span><span className="rounded-full px-2.5 py-0.5 text-white" style={{ background: '#287C70' }}>Verified engine</span>
+                <span>University APS</span><span className="rounded-full px-2.5 py-0.5 text-white" style={{ background: '#39B8C8' }}>Verified engine</span>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
                 <span className="font-display text-6xl font-bold" style={{ color: '#24385C' }}>36</span>
@@ -106,7 +106,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
           </div>
 
           <div data-depth="0.55" className="absolute top-[210px] right-2 w-[290px] will-change-transform">
-            <div className="rounded-3xl border border-white/30 p-5 shadow-2xl" style={{ background: '#C7D5EA', color: '#24152F', transform: 'rotate(7deg)' }}>
+            <div className="rounded-3xl border border-white/30 p-5 shadow-2xl" style={{ background: '#C7D5EA', color: '#101B35', transform: 'rotate(7deg)' }}>
               <p className="text-xs font-bold uppercase tracking-wider">National NSC pattern</p>
               <p className="font-display mt-2 text-2xl leading-tight font-bold">Bachelor’s Degree pass pattern met</p>
               <p className="mt-3 inline-block rounded-full bg-[#081227] px-3 py-1 text-[11px] font-semibold text-white">Estimate · not an official certificate</p>
@@ -146,7 +146,7 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
       {/* Soft wave edge into the story section */}
       <div aria-hidden className="relative -mb-px leading-none">
         <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block h-8 w-full md:h-14">
-          <path d="M0,32 C360,72 1080,-8 1440,32 L1440,64 L0,64 Z" fill="#FFF7EA" />
+          <path d="M0,32 C360,72 1080,-8 1440,32 L1440,64 L0,64 Z" fill="#F2F5FA" />
         </svg>
       </div>
     </header>

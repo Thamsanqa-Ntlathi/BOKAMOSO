@@ -190,16 +190,20 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
  * - every structured career profile is represented in the Career Options spiral;
  * - every public university is represented in the Universities spiral.
  */
-const CAREER_GALLERY_IMAGES = [
-  'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
-  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=75',
-]
+const CAREER_GALLERY_IMAGES: Record<string, string> = {
+  'IT & Digital': 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=75',
+  'Engineering & Industrial': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
+  'Artisan & Technical Trades': 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
+  'Health & Medicine': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
+  'Nursing, Allied & Mental Health': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
+  'Business, Finance & Law': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=75',
+  'Education & Social Services': 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=75',
+  'Built Environment & Design': 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
+  'Media, Design & Hospitality': 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=75',
+  'Agriculture, Environment & Life Sciences': 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=75',
+  'Hospitality & Tourism': 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=75',
+}
+
 
 const UNIVERSITY_GALLERY_IMAGES = [
   'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=75',
@@ -217,7 +221,7 @@ export const CAREER_SPIRAL_ITEMS: SpiralItem[] = CAREERS.map((career, index) => 
   subtitle: career.summary,
   metric: String(index + 1).padStart(2, '0'),
   metricLabel: `of ${CAREERS.length} career options`,
-  image: CAREER_GALLERY_IMAGES[index % CAREER_GALLERY_IMAGES.length],
+  image: CAREER_GALLERY_IMAGES[career.category] || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=75',
   targetId: 'careers',
   actionLabel: 'Explore this career',
   accent: '#C7D5EA',
