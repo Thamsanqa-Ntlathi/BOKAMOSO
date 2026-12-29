@@ -177,16 +177,29 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
 
   const ufh = UNIVERSITY_MAP.ufh
   const ufhCourses = COURSES.filter((course) => course.uni === 'ufh')
-  assert.equal(ufh.method, 'ufh')
-  assert.equal(ufh.max, 52)
+  assert.equal(ufh.method, 'pending',
+    'UFH must remain unscored until its 2027 conversion and subject-selection rules are confirmed')
+  assert.equal(ufh.max, 0)
   assert.equal(ufhCourses.length, 43, 'UFH 2027 Study Guide programme records must all remain present')
-  assert.ok(ufhCourses.every((course) => course.minAps > 0 && course.sourceYear === 2027), 'All 43 UFH records have numeric 2027 Study Guide floors')
+  assert.ok(ufhCourses.every((course) => course.minAps > 0 && course.sourceYear === 2027),
+    'All 43 UFH records must retain their published 2027 programme floors as reference data')
   const ufhAcc = COURSES.find((course) => course.id === 'ufh-bcom-accounting')
   const ufhAccMatch = evaluateCourse(ufhAcc, ufh, profile([
     ['english-hl', 60], ['maths', 60], ['accounting', 60], ['economics', 60], ['geography', 50], ['history', 50], ['life-orientation', 50],
   ]))
-  assert.equal(ufhAccMatch.aps.total, 32, 'UFH BCom Accounting minimum profile must reproduce its published 32 APS floor')
-  assert.equal(ufhAccMatch.status, 'qualify', 'UFH BCom Accounting profile meeting all minima must qualify')
+  assert.equal(ufhAccMatch.aps.total, 0,
+    'UFH programme thresholds must not be used to reverse-engineer an APS conversion')
+  assert.equal(ufhAccMatch.aps.max, 0,
+    'UFH programme cards must not display a numeric APS maximum while pending')
+  assert.equal(ufhAccMatch.aps.counted.length, 0,
+    'UFH pending programme cards must not claim any subjects were counted')
+  assert.equal(ufhAccMatch.status, 'review',
+    'A learner meeting a published UFH programme floor must still receive a review-only outcome')
+  assert.equal(ufhAccMatch.apsShort, 0,
+    'UFH pending programme cards must not display an APS shortfall')
+  assert.ok(ufhAccMatch.gaps.some((gap) => gap.includes('No APS or eligibility decision is calculated')),
+    'UFH programme cards must explain that published thresholds are reference information only')
+
 
   const smu = UNIVERSITY_MAP.smu
   const smuCourses = COURSES.filter((course) => course.uni === 'smu')
@@ -540,7 +553,7 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: all 26 public universities use configured APS/AP methods (0 pending); verified UFH/SPU/SMU/VUT/UNIZULU/MUT/UMP scales, LO and bonus rules, faculty overrides and review flags; UCT 28 selection-review routes; TUT 47 routes; DUT 32 dated 2027 routes; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: 26 public universities represented, 25 configured APS/AP methods and UFH pending; verified MUT/SPU/SMU/VUT/UNIZULU/UMP scales, LO and bonus rules, faculty overrides and review flags; UCT 28 selection-review routes; TUT 47 routes; DUT 32 dated 2027 routes; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
   return {}
 }
 
