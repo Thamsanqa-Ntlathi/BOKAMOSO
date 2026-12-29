@@ -14,6 +14,6 @@ const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
 const admissions = await import(pathToFileURL(path.join(here, 'dist/admissions.mjs')).href)
 const port = Number(process.env.PORT || 8787)
 const server = createGuideServer({ snapshot, admissions })
-server.listen(port, process.env.HOST || '127.0.0.1', () => {
-  console.log(`Bokamoso Guide & data API listening on http://${process.env.HOST || '127.0.0.1'}:${port} (AI key configured: ${Boolean(process.env.AI_API_KEY)}; snapshot ${snapshot.dataRevision})`)
+server.listen(port, process.env.HOST || '0.0.0.0', () => {
+  console.log(`Bokamoso Guide & data API listening on http://${process.env.HOST || '0.0.0.0'}:${port} (AI key configured: ${Boolean(process.env.AI_API_KEY)}; snapshot ${snapshot.dataRevision})`)
 })
