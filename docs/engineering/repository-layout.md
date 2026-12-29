@@ -1,6 +1,6 @@
 # Repository layout and legacy folder status
 
-The single production web codebase is the root folder (`package.json` named `bokamoso`). Active mobile applications are the separate Expo projects under `mobile/explorer` and `mobile/planner` with shared code in `mobile/shared`.
+The single production web codebase is the root folder (`package.json` named `bokamoso`). Active mobile development is one unified Expo project under `mobile/app` (Android package and iOS bundle ID `com.bokamoso.app`) with shared engine and UI code in `mobile/shared`. The earlier `mobile/explorer` and `mobile/planner` projects were retired after feature migration (ADR-003).
 
 `Bokamoso_Updated_Project 2/` is an older nested Vite/React snapshot retained in git history for reference. It is **archived and non-production**:
 

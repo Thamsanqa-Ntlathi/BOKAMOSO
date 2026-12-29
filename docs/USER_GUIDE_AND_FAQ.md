@@ -17,8 +17,7 @@
 
 ## Mobile apps
 
-- **Bokamoso Explorer** is designed for career and institution discovery, with interest pathways, university/TVET search, saved ideas and Guide access.
-- **Bokamoso Planner** adds subject mark entry, SecureStore local persistence, shared server-calculated APS, shortlists and Guide planning. Configure `EXPO_PUBLIC_API_URL` for the hosted API. On Android emulator local development, `10.0.2.2` points to the host computer’s localhost.
+- **BOKAMOSO mobile app** (`mobile/app`, one Android/iOS installation) combines Explorer and Planner in five tabs — Home, Explore, My Plan, Guide and Profile. It includes career/university/course/TVET discovery, SecureStore private marks, shared server-calculated APS, national NSC estimation, shortlists, comparison, a personal application tracker, reminders and Guide planning with an offline verified fallback. Configure `EXPO_PUBLIC_API_URL` for the hosted API. On Android emulator local development, `10.0.2.2` points to the host computer’s localhost.
 
 ## FAQ
 
@@ -38,7 +37,7 @@ No. It means the title appeared in a cited source. Source status, source edition
 Not in this release. Profiles are stored locally on one browser/device (SecureStore on mobile) to minimise data exposure. Export a summary for your own records — remember marks are omitted by default.
 
 **How do I delete my data?**  
-Click **Start over** on the website, or **Clear all local data** in the mobile Marks screen. You can also clear browser site data or uninstall the mobile app. Deleting a downloaded summary is done through your file manager.
+Click **Start over** on the website, or use **Clear my marks only** / **Delete all my private data** in the mobile **Profile** tab. You can also clear browser site data or uninstall the mobile app. Deleting a downloaded summary is done through your file manager.
 
 **How do I report an incorrect requirement?**  
 Use the repository issue link with the institution, programme code, official source URL and exact discrepancy. Do not post your ID number or full marksheet publicly.
