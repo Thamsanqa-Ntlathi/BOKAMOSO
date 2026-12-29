@@ -38,6 +38,7 @@ assert.ok(CAREER_SPIRAL_ITEMS.length >= 35, 'Every structured career should appe
 assert.ok(UNIVERSITY_SPIRAL_ITEMS.length === 26, 'All 26 public universities should appear in the university spiral')
 assert.equal(new Set(CAREER_SPIRAL_ITEMS.map((row) => row.id)).size, CAREER_SPIRAL_ITEMS.length)
 assert.equal(new Set(CAREER_SPIRAL_ITEMS.map((row) => row.image)).size, CAREER_SPIRAL_ITEMS.length, 'Every career must have its own image; careers must never share a photo')
+assert.equal(new Set(CAREER_SPIRAL_ITEMS.map((row) => row.imageAlt)).size, CAREER_SPIRAL_ITEMS.length, 'Every career has its own descriptive image text')
 const careerPhotoIds = CAREER_SPIRAL_ITEMS.map((row) => row.image.match(/\/photos\/(\d+)\//)?.[1])
 assert.ok(careerPhotoIds.every(Boolean), 'Every career photo has a distinct Pexels asset ID')
 assert.equal(new Set(careerPhotoIds).size, CAREER_SPIRAL_ITEMS.length, 'No two careers can point to the same underlying photograph')
@@ -67,6 +68,7 @@ assert.ok(cssSource.includes('--spiral-midnight: #32163F') && cssSource.includes
 assert.ok(cssSource.includes('.spiral-gallery-mobile-card'), 'Mobile carousel styles are present')
 const footerSource = fs.readFileSync('src/components/Sections.tsx', 'utf8')
 assert.ok(footerSource.includes("signaturePhase === 'scattering'") && footerSource.includes("signaturePhase === 'reassembling'") && footerSource.includes('activateSignature'), 'Footer exposes and triggers both animation phases through its button state')
+assert.ok(footerSource.includes("prefers-reduced-motion: reduce") && footerSource.includes('disabled={signaturePhase !== \'idle\'}'), 'Footer interaction respects reduced-motion settings and prevents repeat activation')
 assert.ok(cssSource.includes('@keyframes signature-disassemble') && cssSource.includes('@keyframes signature-reassemble'), 'Footer signature can scatter apart and reassemble')
 assert.ok(cssSource.includes('prefers-reduced-motion: reduce') && cssSource.includes('signature-letter'), 'Signature animation respects reduced-motion preferences')
 
