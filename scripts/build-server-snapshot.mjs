@@ -31,7 +31,8 @@ try {
       maxAps: c.maxAps, minApsBySubject: c.minApsBySubject, programmeCode: c.programmeCode,
       qualificationLevel: c.faculty, sourceYear: c.sourceYear, applicationDeadline: c.applicationDeadline,
       thresholdDescription: c.thresholdDescription, scoreType: c.scoreType ?? 'aps',
-      campuses: c.campuses, programmeSourceUrl: c.programmeSourceUrl ?? c.supportingSources?.[0]?.url ?? UNIVERSITIES.find((u) => u.id === c.uni)?.website,
+      campuses: c.campuses, pathway: c.pathway ?? false, note: c.note,
+      admissionAlternatives: c.admissionAlternatives, programmeSourceUrl: c.programmeSourceUrl ?? c.supportingSources?.[0]?.url ?? UNIVERSITIES.find((u) => u.id === c.uni)?.website,
       requirements: c.requirements.map((r) => ({ label: r.label, anyOf: r.anyOf, min: r.min, minimumBySubject: r.minimumBySubject, publishedThresholdText: r.publishedThresholdText })),
       admissionReview: c.admissionReview,
     })),
@@ -43,7 +44,8 @@ try {
       intakeStatus: o.intakeStatus ?? 'not-confirmed', entryRequirements: o.entryRequirements,
       durationLabel: o.durationLabel, statusNote: o.statusNote,
     })),
-    careers: CAREERS.map((c) => ({ id: c.id, title: c.title, category: c.category, summary: c.summary, subjects: c.subjects, qualificationPathways: c.qualificationPathways, sources: c.sources })),
+    careers: CAREERS.map((c) => ({ id: c.id, title: c.title, category: c.category, summary: c.summary, subjects: c.subjects, qualificationPathways: c.qualificationPathways, interests: c.interests,
+      courseKeywords: c.courseKeywords, tvetProgrammeNames: c.tvetProgrammeNames, alternativeRoutes: c.alternativeRoutes, sources: c.sources })),
   }
   const target = path.join(root, 'server/data/verified-snapshot.json')
   await fs.mkdir(path.dirname(target), { recursive: true })

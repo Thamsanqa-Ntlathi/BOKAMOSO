@@ -122,7 +122,7 @@ function createCanvas(hex) {
   return { pixels, rect, circle, poly, line, clear }
 }
 
-function explorerIcon(transparentBg = false) {
+function bokamosoIcon(transparentBg = false) {
   const cv = createCanvas('#0F4C5C')
   if (transparentBg) cv.clear()
   cv.circle(512, 512, 330, transparentBg ? '#0F4C5C' : '#136379')
@@ -144,30 +144,10 @@ function explorerIcon(transparentBg = false) {
   return encodePng(cv.pixels)
 }
 
-function plannerIcon(transparentBg = false) {
-  const cv = createCanvas('#14213D')
-  if (transparentBg) cv.clear()
-  cv.circle(512, 512, 330, transparentBg ? '#14213D' : '#1D305C')
-  // Planner card and binding clip
-  cv.rect(284, 248, 740, 804, '#FBF8EF', 36)
-  cv.rect(392, 206, 632, 292, '#FCA311', 26)
-  // Three completed rows
-  for (const y of [360, 492, 624]) {
-    cv.rect(344, y, 412, y + 68, '#E6E9F2', 12)
-    cv.line(356, y + 36, 374, y + 54, 13, '#0F4C5C')
-    cv.line(374, y + 54, 404, y + 18, 13, '#0F4C5C')
-    cv.rect(444, y + 18, 680, y + 36, '#14213D', 6)
-    cv.rect(444, y + 46, 612, y + 60, '#8D99AE', 5)
-  }
-  return encodePng(cv.pixels)
-}
-
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputs = [
-  ['explorer/assets/icon.png', explorerIcon(false)],
-  ['explorer/assets/adaptive-icon.png', explorerIcon(true)],
-  ['planner/assets/icon.png', plannerIcon(false)],
-  ['planner/assets/adaptive-icon.png', plannerIcon(true)],
+  ['app/assets/icon.png', bokamosoIcon(false)],
+  ['app/assets/adaptive-icon.png', bokamosoIcon(true)],
 ]
 for (const [rel, bytes] of outputs) {
   const target = path.join(root, 'mobile', rel)
