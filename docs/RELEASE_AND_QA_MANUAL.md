@@ -9,7 +9,7 @@ Safe release sequence:
 1. Open the pull request from `completion/full-product-integration-2026-12-27` to `main` and confirm exact-head GitHub Actions (`Bokamoso build check`) passes. Do not use `npm audit fix --force` or overwrite conflicted files with old `main` versions.
 2. Review the consolidated PR (and reconcile PR #3, which is a subset of its history). Confirm unresolved APS methods remain unscored, confirm programme completeness caveats are still displayed, and check source links and package identity (`bokamoso`).
 3. Merge PR #3 into `main` only with maintainer approval. The current `ci.yml` and `deploy.yml` files are unchanged on this branch because the connected GitHub OAuth token lacks the `workflow` scope required to edit workflow YAML. To keep CI coverage strong without bypassing that scope, root `test:admissions` (already run by the existing `Bokamoso build check` workflow) now chains `test:nsc`, `test:platform`, `test:guide`, `test:mobile-api` and `test:mobile-core` after the admissions suite. Once a GitHub OAuth connection with `workflow` scope is available, also add `npm run typecheck:mobile` (after `npm install --prefix mobile --no-package-lock` on Node 24), `npm audit --prefix mobile --audit-level=high`, the Android and iOS `expo export` checks for `mobile/app` and the Playwright E2E (`npm run test:e2e`) to `ci.yml` and `deploy.yml` before relying on them as hosted merge gates.
-4. Test the deployed GitHub Pages URL after Actions finishes: wizard marks and local persistence, invalid mark handling, results counted/excluded display, all seven pending university cards, NSC planner non-English LOIT, career expansion links, TVET search filters and pagination limits, planner compare/export/print, and Guide fallback or live API mode.
+4. Test the deployed GitHub Pages URL after Actions finishes: wizard marks and local persistence, invalid mark handling, results counted/excluded display, all 26 configured university method cards (including programme-specific review notes and non-APS selection routes), NSC planner non-English LOIT, career expansion links, TVET search filters and pagination limits, planner compare/export/print, and Guide fallback or live API mode.
 5. Link checking: run an automated HTTP link sample plus manual checks of CAO, NSFAS, university application portals and all external sources opened from the top course cards. HTTP 403 from bot protection is not proof a human-facing link is broken; inspect manually.
 
 ## 2. Automated and manual QA matrix
@@ -50,3 +50,31 @@ Run EAS and store steps **once** inside the single unified project at `mobile/ap
 7. **One App Store Connect app record:** register one bundle ID/app for `com.bokamoso.app` with matching App Privacy nutrition labels (education/profile data stored on-device and optional user content sent only with consent), age rating, screenshots, support URL and privacy URL. Review through TestFlight before App Review submission.
 
 No `.aab`, signed `.ipa` or store approval can be truthfully produced in a Linux CI sandbox without owner signing, paid Apple/Google developer accounts and external service credentials. This repository supplies buildable Expo projects and exact submission gates, not fabricated store artifacts.
+
+
+### Adding explicit mobile gates to hosted CI (requires a token with `workflow` scope)
+
+The OAuth connector used for this release cannot write `.github/workflows` files (GitHub enforces `workflow` scope). To add the two hosted gates, paste these steps after `Type-check and build` in `.github/workflows/ci.yml` via the GitHub web UI:
+
+```yaml
+      - name: Install unified mobile workspace dependencies
+        run: npm --prefix mobile install --no-audit --no-fund
+
+      - name: Run explicit unified mobile type-checking
+        run: npm run typecheck:mobile
+
+      - name: Verify Android and iOS Expo bundle exports
+        working-directory: mobile/app
+        run: npx expo export --platform android --platform ios --output-dir ${{ runner.temp }}/bokamoso-expo-export
+```
+
+Both commands and the dual-platform Expo export were executed and verified on Node 24 before this release.
+
+## Release verification record — v1.0.0 (29 December 2026, Node v24.13.0)
+
+Verified locally on the release branch before merging to `main`:
+- `npm run test:all` — data validation (26 universities, 519 programme records, 50 TVET colleges, 3,106 TVET rows), ESLint, admissions/NSC/integrity, career/planner + `test-experience-content.mjs` (exact 8-letter BOKAMOSO titles/stories and spiral targets), Guide service (forged APS rejection, consent/history gating, server recomputation, rate limits), mobile API contract, mobile core, service worker, TVET directory and source-monitoring tests — **all passed**.
+- `npm run typecheck:mobile` — strict `tsc --noEmit` for `@bokamoso/mobile-shared` and `@bokamoso/app` — **passed**.
+- `cd mobile/app && npx expo export --platform android --platform ios` — Android and iOS Hermes bundles compiled — **passed**.
+- `npm run build` — `tsc -b && vite build` production website build — **passed**.
+- `npm run test:e2e` and dedicated Playwright browser checks for parallax motion and reduced-motion fallback, accordion keyboard/touch interaction, spiral carousel controls, career save + comparison, planner tracker and milestone persistence after reload, marks-free default export and zero horizontal overflow at 375/390/768/1024/1440px — **all passed**.
