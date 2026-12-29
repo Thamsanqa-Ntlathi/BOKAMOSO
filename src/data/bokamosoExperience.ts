@@ -115,6 +115,7 @@ export interface SpiralItem {
   metric: string
   metricLabel: string
   image: string
+  logo?: string
   targetId: string
   actionLabel: string
   accent: string
@@ -222,6 +223,37 @@ export const CAREER_SPIRAL_ITEMS: SpiralItem[] = CAREERS.map((career, index) => 
   accent: '#C7D5EA',
 }))
 
+// Public university logo references from the 26-institution directory:
+// https://www.universityandcollegeapp.co.za/List_of_Universities.html
+const UNIVERSITY_LOGOS: Record<string, string> = {
+  "uct": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/uct_icon.png",
+  "wits": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/wits_icon.png",
+  "up": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/up_icon.jpg",
+  "uj": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/uj_icon.png",
+  "ukzn": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/ukzn_icon.png",
+  "nwu": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/nwu_icon.png",
+  "uwc": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/uwc_icon.jpg",
+  "maties": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/stellies_icon.png",
+  "cput": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/cput_icon.png",
+  "cut": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/cut.jpg",
+  "dut": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/dut_icon.png",
+  "mut": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/mut_icon.png",
+  "nmu": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/nmu_icon.png",
+  "ru": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/rhodes_icon.png",
+  "smu": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/smu_icon.png",
+  "spu": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/spu_icon.png",
+  "tut": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/tut_icon.png",
+  "unisa": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/unisa_icon.png",
+  "ufs": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/ufs_icon.png",
+  "ufh": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/ufh_icon.png",
+  "ul": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/ul_icon.png",
+  "ump": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/ump_icon.png",
+  "univen": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/univen_icon.png",
+  "uzulu": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/uzl_icon.png",
+  "vut": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/vut_icon.png",
+  "wsu": "https://www.universityandcollegeapp.co.za/Icons/University%20logos/wsu_icon.png"
+}
+
 export const UNIVERSITY_SPIRAL_ITEMS: SpiralItem[] = UNIVERSITIES.map((university, index) => ({
   id: `university-${university.id}`,
   kind: 'University',
@@ -230,6 +262,7 @@ export const UNIVERSITY_SPIRAL_ITEMS: SpiralItem[] = UNIVERSITIES.map((universit
   metric: university.short,
   metricLabel: [university.city, university.province].filter(Boolean).join(' · '),
   image: UNIVERSITY_GALLERY_IMAGES[index % UNIVERSITY_GALLERY_IMAGES.length],
+  logo: UNIVERSITY_LOGOS[university.id],
   targetId: 'wizard',
   actionLabel: 'Explore university options',
   accent: '#C7D5EA',
