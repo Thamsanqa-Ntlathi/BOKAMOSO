@@ -210,8 +210,14 @@ const pendingBoardText = readFileSync(
   'utf8',
 )
 const pendingBoardRows = pendingBoardText.split('\n').flatMap((line) => {
-  const match = line.match(/^\|\s*([A-Z][A-Z0-9]*)\s*\|\s*(\d+)\s*\|/)
-  return match ? [{ short: match[1], programmeLeads: Number(match[2]) }] : []
+  const cells = line.split('|').map((cell) => cell.trim()).filter(Boolean)
+  if (
+    cells.length < 5 ||
+    !/^[A-Z][A-Z0-9]*$/.test(cells[0]) ||
+    !/^\d+$/.test(cells[1]) ||
+    !/^Pending(?:\b|\s*[—;-])/i.test(cells[cells.length - 1])
+  ) return []
+  return [{ short: cells[0], programmeLeads: Number(cells[1]) }]
 })
 const pendingBoardShorts = pendingBoardRows.map((row) => row.short)
 if (pendingUniversities.length === 0) {
@@ -233,10 +239,12 @@ if (pendingUniversities.length === 0) {
   const boardLeadTotal = pendingBoardRows.reduce((total, row) => total + row.programmeLeads, 0)
   const boardSummaryLine = pendingBoardText.split('\n').find((line) => line.startsWith('**Total:**'))
   const countWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
-  const pendingInstitutionCountLabel = countWords[pendingUniversities.length] ?? String(pendingUniversities.length)
+  const pendingInstitutionCountLabel = pendingUniversities.length === 1
+    ? 'one pending institution'
+    : `${countWords[pendingUniversities.length] ?? String(pendingUniversities.length)} pending institutions`
   assert(Boolean(boardSummaryLine),
     'Pending APS board must publish its total programme-lead and institution counts.')
-  assert(boardSummaryLine?.includes(`${boardLeadTotal} programme research leads across ${pendingInstitutionCountLabel} pending institutions`),
+  assert(boardSummaryLine?.includes(`${boardLeadTotal} programme research leads across ${pendingInstitutionCountLabel}`),
     `Pending APS board total must match ${boardLeadTotal} programme leads across ${pendingUniversities.length} pending institutions.`)
 }
 const releaseAuditText = readFileSync(
