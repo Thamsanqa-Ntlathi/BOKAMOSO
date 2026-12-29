@@ -1,3 +1,6 @@
+import { UNIVERSITIES } from './universities'
+import { CAREERS } from './careers'
+
 /** Confirmed BOKAMOSO story and spiral showcase content (Plan Part C). */
 
 export interface BokamosoStoryPanel {
