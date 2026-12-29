@@ -1,21 +1,106 @@
 export interface ApiUniversity { id: string; short: string; name: string; province?: string; method?: string; methodNote?: string; website?: string; max?: number; scaleLabel?: string }
 export interface ApiCourse { id: string; uni: string; name: string; faculty?: string; minAps?: number; programmeCode?: string; sourceYear?: number; programmeSourceUrl?: string; scoreType?: string; thresholdDescription?: string; university?: string; institution?: string }
 export interface ApiTvet { id: string; college: string; programme: string; system: string; levelLabel: string; campus?: string; sourceUrl: string; listingStatus?: string; intakeStatus?: string }
-export interface ApiCareer { id: string; title: string; category?: string; summary?: string; qualificationPathways?: string[]; sources?: { label: string; url: string }[] }
+export interface ApiCareer {
+  id: string; title: string; category?: string; summary?: string; qualificationPathways?: string[];
+  interests?: string[]; subjects?: string[]; courseKeywords?: string[]; tvetProgrammeNames?: string[];
+  alternativeRoutes?: string; sources?: { label: string; url: string }[];
+}
+export type SchoolGrade = '8' | '9' | '10' | '11' | '12' | 'matriculated';
+export const SCHOOL_GRADES: { value: SchoolGrade; label: string }[] = [
+  { value: '8', label: 'Grade 8' }, { value: '9', label: 'Grade 9' }, { value: '10', label: 'Grade 10' },
+  { value: '11', label: 'Grade 11' }, { value: '12', label: 'Grade 12' }, { value: 'matriculated', label: 'Matriculated (completed NSC)' },
+];
 export interface SubjectRow { subject: string; mark: string }
-export interface MobileLearner { grade: '11' | '12' | 'matriculated'; subjects: SubjectRow[] }
-export interface LearnerProfile extends MobileLearner { targetUniversity: string; interests: string[] }
+export interface MobileLearner { grade: SchoolGrade; subjects: SubjectRow[] }
+export interface LearnerProfile extends MobileLearner { targetUniversity: string; interests: string[]; province?: string }
 
 export interface SecureStoreLike { getItemAsync(key: string): Promise<string | null>; setItemAsync(key: string, value: string): Promise<void>; deleteItemAsync(key: string): Promise<void> }
 export interface CacheStorageLike { getItem(key: string): Promise<string | null>; setItem(key: string, value: string): Promise<void> }
 export type FetchLike = (url: string, init?: RequestInit) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>
 
-export const SUBJECT_OPTIONS: { key: string; label: string }[] = [{"key": "english-hl", "label": "English Home Language"}, {"key": "english-fal", "label": "English First Additional Language"}, {"key": "afrikaans-hl", "label": "Afrikaans Home Language"}, {"key": "afrikaans-fal", "label": "Afrikaans First Additional Language"}, {"key": "isizulu-hl", "label": "isiZulu Home Language"}, {"key": "isizulu-fal", "label": "isiZulu First Additional Language"}, {"key": "isixhosa-hl", "label": "isiXhosa Home Language"}, {"key": "isixhosa-fal", "label": "isiXhosa First Additional Language"}, {"key": "sesotho-hl", "label": "Sesotho Home Language"}, {"key": "sesotho-fal", "label": "Sesotho First Additional Language"}, {"key": "sepedi-hl", "label": "Sepedi Home Language"}, {"key": "sepedi-fal", "label": "Sepedi First Additional Language"}, {"key": "setswana-hl", "label": "Setswana Home Language"}, {"key": "setswana-fal", "label": "Setswana First Additional Language"}, {"key": "siswati-hl", "label": "siSwati Home Language"}, {"key": "siswati-fal", "label": "siSwati First Additional Language"}, {"key": "tshivenda-hl", "label": "Tshivenda Home Language"}, {"key": "tshivenda-fal", "label": "Tshivenda First Additional Language"}, {"key": "isindebele-hl", "label": "isiNdebele Home Language"}, {"key": "isindebele-fal", "label": "isiNdebele First Additional Language"}, {"key": "xitsonga-hl", "label": "XiTsonga Home Language"}, {"key": "xitsonga-fal", "label": "XiTsonga First Additional Language"}, {"key": "maths", "label": "Mathematics"}, {"key": "maths-lit", "label": "Mathematical Literacy"}, {"key": "tech-maths", "label": "Technical Mathematics"}, {"key": "physical-sciences", "label": "Physical Sciences"}, {"key": "tech-sciences", "label": "Technical Sciences"}, {"key": "life-sciences", "label": "Life Sciences"}, {"key": "agricultural-sciences", "label": "Agricultural Sciences"}, {"key": "accounting", "label": "Accounting"}, {"key": "business-studies", "label": "Business Studies"}, {"key": "hospitality-studies", "label": "Hospitality Studies"}, {"key": "economics", "label": "Economics"}, {"key": "geography", "label": "Geography"}, {"key": "history", "label": "History"}, {"key": "tourism", "label": "Tourism"}, {"key": "cat", "label": "Computer Applications Technology"}, {"key": "it", "label": "Information Technology"}, {"key": "egd", "label": "Engineering Graphics & Design"}, {"key": "life-orientation", "label": "Life Orientation"}, {"key": "dramatic-arts", "label": "Dramatic Arts"}, {"key": "visual-arts", "label": "Visual Arts"}, {"key": "music", "label": "Music"}, {"key": "consumer-studies", "label": "Consumer Studies"}, {"key": "religion-studies", "label": "Religion Studies"}, {"key": "civil-tech", "label": "Civil Technology"}, {"key": "mechanical-tech", "label": "Mechanical Technology"}, {"key": "electrical-tech", "label": "Electrical Technology"}];
+export const SUBJECT_OPTIONS: { key: string; label: string }[] = [
+  {"key": "english-hl", "label": "English Home Language"},
+  {"key": "english-fal", "label": "English First Additional Language"},
+  {"key": "afrikaans-hl", "label": "Afrikaans Home Language"},
+  {"key": "afrikaans-fal", "label": "Afrikaans First Additional Language"},
+  {"key": "isizulu-hl", "label": "isiZulu Home Language"},
+  {"key": "isizulu-fal", "label": "isiZulu First Additional Language"},
+  {"key": "isixhosa-hl", "label": "isiXhosa Home Language"},
+  {"key": "isixhosa-fal", "label": "isiXhosa First Additional Language"},
+  {"key": "sesotho-hl", "label": "Sesotho Home Language"},
+  {"key": "sesotho-fal", "label": "Sesotho First Additional Language"},
+  {"key": "sepedi-hl", "label": "Sepedi Home Language"},
+  {"key": "sepedi-fal", "label": "Sepedi First Additional Language"},
+  {"key": "setswana-hl", "label": "Setswana Home Language"},
+  {"key": "setswana-fal", "label": "Setswana First Additional Language"},
+  {"key": "siswati-hl", "label": "siSwati Home Language"},
+  {"key": "siswati-fal", "label": "siSwati First Additional Language"},
+  {"key": "tshivenda-hl", "label": "Tshivenda Home Language"},
+  {"key": "tshivenda-fal", "label": "Tshivenda First Additional Language"},
+  {"key": "isindebele-hl", "label": "isiNdebele Home Language"},
+  {"key": "isindebele-fal", "label": "isiNdebele First Additional Language"},
+  {"key": "xitsonga-hl", "label": "XiTsonga Home Language"},
+  {"key": "xitsonga-fal", "label": "XiTsonga First Additional Language"},
+  {"key": "maths", "label": "Mathematics"},
+  {"key": "maths-lit", "label": "Mathematical Literacy"},
+  {"key": "tech-maths", "label": "Technical Mathematics"},
+  {"key": "physical-sciences", "label": "Physical Sciences"},
+  {"key": "tech-sciences", "label": "Technical Sciences"},
+  {"key": "life-sciences", "label": "Life Sciences"},
+  {"key": "agricultural-sciences", "label": "Agricultural Sciences"},
+  {"key": "accounting", "label": "Accounting"},
+  {"key": "business-studies", "label": "Business Studies"},
+  {"key": "hospitality-studies", "label": "Hospitality Studies"},
+  {"key": "economics", "label": "Economics"},
+  {"key": "geography", "label": "Geography"},
+  {"key": "history", "label": "History"},
+  {"key": "tourism", "label": "Tourism"},
+  {"key": "cat", "label": "Computer Applications Technology"},
+  {"key": "it", "label": "Information Technology"},
+  {"key": "egd", "label": "Engineering Graphics & Design"},
+  {"key": "life-orientation", "label": "Life Orientation"},
+  {"key": "dramatic-arts", "label": "Dramatic Arts"},
+  {"key": "visual-arts", "label": "Visual Arts"},
+  {"key": "music", "label": "Music"},
+  {"key": "consumer-studies", "label": "Consumer Studies"},
+  {"key": "religion-studies", "label": "Religion Studies"},
+  {"key": "civil-tech", "label": "Civil Technology"},
+  {"key": "mechanical-tech", "label": "Mechanical Technology"},
+  {"key": "electrical-tech", "label": "Electrical Technology"}
+];
 const SUBJECT_KEYS = new Set(SUBJECT_OPTIONS.map((item) => item.key));
 const SUBJECT_LABELS = new Map(SUBJECT_OPTIONS.map((item) => [item.key, item.label]));
 export const subjectLabel = (key: string) => SUBJECT_LABELS.get(key) ?? key;
 
-export const UNIVERSITY_FALLBACK: ApiUniversity[] = [{"id": "uct", "short": "UCT", "name": "University of Cape Town"}, {"id": "wits", "short": "Wits", "name": "University of the Witwatersrand"}, {"id": "up", "short": "UP", "name": "University of Pretoria"}, {"id": "uj", "short": "UJ", "name": "University of Johannesburg"}, {"id": "ukzn", "short": "UKZN", "name": "University of KwaZulu-Natal"}, {"id": "nwu", "short": "NWU", "name": "North-West University"}, {"id": "uwc", "short": "UWC", "name": "University of the Western Cape"}, {"id": "maties", "short": "Stellenbosch", "name": "Stellenbosch University"}, {"id": "cput", "short": "CPUT", "name": "Cape Peninsula University of Technology"}, {"id": "cut", "short": "CUT", "name": "Central University of Technology, Free State"}, {"id": "dut", "short": "DUT", "name": "Durban University of Technology"}, {"id": "mut", "short": "MUT", "name": "Mangosuthu University of Technology"}, {"id": "nmu", "short": "NMU", "name": "Nelson Mandela University"}, {"id": "ru", "short": "Rhodes", "name": "Rhodes University"}, {"id": "smu", "short": "SMU", "name": "Sefako Makgatho Health Sciences University"}, {"id": "spu", "short": "SPU", "name": "Sol Plaatje University"}, {"id": "tut", "short": "TUT", "name": "Tshwane University of Technology"}, {"id": "unisa", "short": "UNISA", "name": "University of South Africa"}, {"id": "ufs", "short": "UFS", "name": "University of the Free State"}, {"id": "ufh", "short": "UFH", "name": "University of Fort Hare"}, {"id": "ul", "short": "UL", "name": "University of Limpopo"}, {"id": "ump", "short": "UMP", "name": "University of Mpumalanga"}, {"id": "univen", "short": "UNIVEN", "name": "University of Venda"}, {"id": "uzulu", "short": "UNIZULU", "name": "University of Zululand"}, {"id": "vut", "short": "VUT", "name": "Vaal University of Technology"}, {"id": "wsu", "short": "WSU", "name": "Walter Sisulu University"}];
+export const UNIVERSITY_FALLBACK: ApiUniversity[] = [
+  {"id": "uct", "short": "UCT", "name": "University of Cape Town"},
+  {"id": "wits", "short": "Wits", "name": "University of the Witwatersrand"},
+  {"id": "up", "short": "UP", "name": "University of Pretoria"},
+  {"id": "uj", "short": "UJ", "name": "University of Johannesburg"},
+  {"id": "ukzn", "short": "UKZN", "name": "University of KwaZulu-Natal"},
+  {"id": "nwu", "short": "NWU", "name": "North-West University"},
+  {"id": "uwc", "short": "UWC", "name": "University of the Western Cape"},
+  {"id": "maties", "short": "Stellenbosch", "name": "Stellenbosch University"},
+  {"id": "cput", "short": "CPUT", "name": "Cape Peninsula University of Technology"},
+  {"id": "cut", "short": "CUT", "name": "Central University of Technology, Free State"},
+  {"id": "dut", "short": "DUT", "name": "Durban University of Technology"},
+  {"id": "mut", "short": "MUT", "name": "Mangosuthu University of Technology"},
+  {"id": "nmu", "short": "NMU", "name": "Nelson Mandela University"},
+  {"id": "ru", "short": "Rhodes", "name": "Rhodes University"},
+  {"id": "smu", "short": "SMU", "name": "Sefako Makgatho Health Sciences University"},
+  {"id": "spu", "short": "SPU", "name": "Sol Plaatje University"},
+  {"id": "tut", "short": "TUT", "name": "Tshwane University of Technology"},
+  {"id": "unisa", "short": "UNISA", "name": "University of South Africa"},
+  {"id": "ufs", "short": "UFS", "name": "University of the Free State"},
+  {"id": "ufh", "short": "UFH", "name": "University of Fort Hare"},
+  {"id": "ul", "short": "UL", "name": "University of Limpopo"},
+  {"id": "ump", "short": "UMP", "name": "University of Mpumalanga"},
+  {"id": "univen", "short": "UNIVEN", "name": "University of Venda"},
+  {"id": "uzulu", "short": "UNIZULU", "name": "University of Zululand"},
+  {"id": "vut", "short": "VUT", "name": "Vaal University of Technology"},
+  {"id": "wsu", "short": "WSU", "name": "Walter Sisulu University"}
+];
 
 export const EMPTY_PROFILE: LearnerProfile = {
   grade: '12',
@@ -40,7 +125,7 @@ export function validateMobileLearner(value: unknown): LearnerProfile {
   const fallback = freshEmptyProfile();
   if (!value || typeof value !== 'object') return fallback;
   const raw = value as Partial<LearnerProfile>;
-  const grade = raw.grade === '11' || raw.grade === 'matriculated' ? raw.grade : '12';
+  const grade: SchoolGrade = SCHOOL_GRADES.some((item) => item.value === raw.grade) ? (raw.grade as SchoolGrade) : '12';
   const seen = new Set<string>();
   const subjects: SubjectRow[] = [];
   if (Array.isArray(raw.subjects)) for (const row of raw.subjects) {
@@ -52,9 +137,10 @@ export function validateMobileLearner(value: unknown): LearnerProfile {
   }
   return {
     grade,
-    subjects: subjects.length ? subjects.slice(0, 14) : fallback.subjects,
+    subjects: subjects.length ? subjects.slice(0, 20) : fallback.subjects,
     targetUniversity: typeof raw.targetUniversity === 'string' ? raw.targetUniversity.slice(0, 30) : '',
     interests: Array.isArray(raw.interests) ? [...new Set(raw.interests.filter((item): item is string => typeof item === 'string' && item.length < 60))].slice(0, 10) : [],
+    province: typeof raw.province === 'string' ? raw.province.slice(0, 40) : '',
   };
 }
 
@@ -118,7 +204,7 @@ export interface MobileNscCategory { id: string; label: string; status: 'pattern
 export function buildNscProjection(rows: SubjectRow[], loitSubject: string, packageSubjects?: string[]) {
   const learner = validateMobileLearner({ grade: '12', subjects: rows });
   const marked = new Map<string, number>();
-  for (const row of learner.subjects) {
+  for (const row of rows) {
     const check = validateMarkText(row.mark);
     if (check.valid && check.mark !== undefined) marked.set(row.subject, check.mark);
   }
@@ -209,6 +295,7 @@ export function compareOffers(items: ComparableOffer[]) {
 }
 
 export interface MobileApsView {
+  uniId: string;
   status: string;
   statusLabel: string;
   university: string;
@@ -241,6 +328,7 @@ export function mapServerApsResponse(uniId: string, payload: unknown): MobileAps
   if (typeof body.error === 'string') notes.unshift(body.error);
   if (!canShowScore && status === 'pending-unverified') notes.unshift('This university’s APS method is unverified in Bokamoso. No learner APS or eligibility decision is generated.');
   return {
+    uniId,
     status,
     statusLabel: canShowScore
       ? 'Estimated score — confirm programme subject rules'
@@ -303,3 +391,5 @@ export async function cachedPublicGet<T>(options: {
     throw new Error(error instanceof Error ? `Could not reach Bokamoso server (${error.message}). Connect to the internet to refresh.` : 'Network unavailable. Connect to refresh.');
   }
 }
+
+export * from './plannerCore';

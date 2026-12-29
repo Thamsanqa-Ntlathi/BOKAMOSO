@@ -1,26 +1,26 @@
 {
   "expo": {
-    "name": "Bokamoso Planner",
-    "slug": "bokamoso-planner",
+    "name": "BOKAMOSO",
+    "slug": "bokamoso",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "bokamoso-planner",
+    "scheme": "bokamoso",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#14213D",
+    "backgroundColor": "#0F4C5C",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bokamoso.planner",
+      "bundleIdentifier": "com.bokamoso.app",
       "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.bokamoso.planner",
+      "package": "com.bokamoso.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#14213D"
+        "backgroundColor": "#0F4C5C"
       }
     },
     "plugins": [
@@ -28,7 +28,8 @@
     ],
     "icon": "./assets/icon.png",
     "splash": {
-      "backgroundColor": "#14213D",
+      "image": "./assets/icon.png",
+      "backgroundColor": "#0F4C5C",
       "resizeMode": "contain"
     }
   }

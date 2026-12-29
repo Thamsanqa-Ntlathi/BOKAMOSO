@@ -3,11 +3,10 @@
   "private": true,
   "workspaces": [
     "shared",
-    "explorer",
-    "planner"
+    "app"
   ],
   "scripts": {
-    "typecheck": "npm run typecheck --workspace=@bokamoso/mobile-shared && npm run typecheck --workspace=@bokamoso/explorer && npm run typecheck --workspace=@bokamoso/planner",
+    "typecheck": "npm run typecheck --workspace=@bokamoso/mobile-shared && npm run typecheck --workspace=@bokamoso/app",
     "postinstall": "node ../scripts/generate-mobile-icons.mjs"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@bokamoso/planner",
+  "name": "@bokamoso/app",
   "version": "1.0.0",
   "private": true,
   "main": "index.ts",

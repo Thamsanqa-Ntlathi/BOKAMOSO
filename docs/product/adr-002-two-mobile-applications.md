@@ -1,6 +1,6 @@
 # ADR-002: Two distinct mobile applications on one verified backend
 
-**Status:** Accepted for implementation (27 December 2026)
+**Status:** Superseded by [ADR-003](adr-003-one-unified-mobile-application.md) on 29 December 2026 (historical record only — do not create two store listings).
 
 ## Product distinction
 

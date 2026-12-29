@@ -108,7 +108,21 @@ try {
   assert.ok(compared.every((row) => !row.thresholdLabel.includes('APS 0')), 'Mobile comparison never displays APS 0')
   assert.match(core.mapServerGuideResponse({}).text, /no text/i)
 
-  console.log('Mobile API contract checks passed: live /api/v1/aps complete/incomplete/invalid mapping, Guide consent boundary and source citations, TVET status filters, local reference/NSC/projection/comparison fail-closed rules.')
+  // Unified mobile directory and programme filter endpoints.
+  const collegesRes = await fetch(`${baseUrl}/api/v1/tvet-colleges?province=Gauteng&limit=100`)
+  assert.equal(collegesRes.status, 200)
+  const collegesBody = await collegesRes.json()
+  assert.ok(Array.isArray(collegesBody.data) && collegesBody.data.length > 0, 'TVET colleges directory returns province-filtered rows')
+  assert.ok(collegesBody.data.every((row) => row.province === 'Gauteng' && typeof row.name === 'string'), 'Every returned college belongs to the requested province')
+
+  const gpProgRes = await fetch(`${baseUrl}/api/v1/programmes?province=Gauteng&limit=100`)
+  assert.equal(gpProgRes.status, 200)
+  const gpProgBody = await gpProgRes.json()
+  assert.ok(Array.isArray(gpProgBody.data) && gpProgBody.data.length > 0, 'Programme province filter returns Gauteng courses')
+  const gpUniIds = new Set(snapshot.universities.filter((u) => u.province === 'Gauteng').map((u) => u.id))
+  assert.ok(gpProgBody.data.every((row) => gpUniIds.has(row.uni)), 'Programme province filter resolves university provinces correctly')
+
+  console.log('Mobile API contract checks passed: TVET college directory and programme province filters, live /api/v1/aps complete/incomplete/invalid mapping, Guide consent boundary and source citations, TVET status filters, local reference/NSC/projection/comparison fail-closed rules.')
 } finally {
   await new Promise((resolve) => server.close(resolve))
 }

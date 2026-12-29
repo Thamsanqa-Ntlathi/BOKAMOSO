@@ -35,7 +35,8 @@ export function createGuideServer({ snapshot, apiKey, fetchImpl, baseUrl, model,
       let rows = []
       let total = 0
       if (url.pathname === '/api/v1/universities') rows = snapshot.universities.filter((row) => `${row.name} ${row.short} ${row.province}`.toLowerCase().includes(query))
-      else if (url.pathname === '/api/v1/programmes') rows = snapshot.courses.filter((row) => (!url.searchParams.get('uni') || row.uni === url.searchParams.get('uni')) && `${row.name} ${row.faculty} ${row.programmeCode || ''}`.toLowerCase().includes(query))
+      else if (url.pathname === '/api/v1/programmes') rows = snapshot.courses.filter((row) => (!url.searchParams.get('uni') || row.uni === url.searchParams.get('uni')) && (!url.searchParams.get('province') || snapshot.universities.find((u) => u.id === row.uni)?.province === url.searchParams.get('province')) && `${row.name} ${row.faculty} ${row.programmeCode || ''}`.toLowerCase().includes(query))
+      else if (url.pathname === '/api/v1/tvet-colleges') rows = (snapshot.tvetColleges || []).filter((row) => `${row.name} ${row.province || ''} ${(row.campuses || []).join(' ')}`.toLowerCase().includes(query) && (!url.searchParams.get('province') || row.province === url.searchParams.get('province')))
       else if (url.pathname === '/api/v1/tvet') rows = snapshot.tvetOfferings.filter((row) => {
         const listingStatus = row.listingStatus || 'officially-listed'
         const statusFilter = url.searchParams.get('status') || 'non-discovery'
