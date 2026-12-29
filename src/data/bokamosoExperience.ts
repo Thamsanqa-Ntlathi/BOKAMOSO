@@ -115,6 +115,8 @@ export interface SpiralItem {
   metric: string
   metricLabel: string
   image: string
+  imageAlt?: string
+  imageSourceUrl?: string
   logo?: string
   targetId: string
   actionLabel: string
@@ -190,19 +192,268 @@ export const SPIRAL_ITEMS: SpiralItem[] = [
  * - every structured career profile is represented in the Career Options spiral;
  * - every public university is represented in the Universities spiral.
  */
-const CAREER_GALLERY_IMAGES: Record<string, string> = {
-  'IT & Digital': 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=75',
-  'Engineering & Industrial': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
-  'Artisan & Technical Trades': 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
-  'Health & Medicine': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
-  'Nursing, Allied & Mental Health': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
-  'Business, Finance & Law': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=75',
-  'Education & Social Services': 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=75',
-  'Built Environment & Design': 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
-  'Media, Design & Hospitality': 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=75',
-  'Agriculture, Environment & Life Sciences': 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=75',
-  'Hospitality & Tourism': 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=75',
+interface CareerGalleryPhoto {
+  image: string
+  imageAlt: string
+  imageSourceUrl: string
 }
+
+const pexelsImage = (photoId: string) =>
+  `https://images.pexels.com/photos/${photoId}/pexels-photo-${photoId}.jpeg?auto=compress&cs=tinysrgb&w=1200`
+
+/** One individually selected, career-specific photograph per profile.
+ * Photo source pages are retained for attribution and verification.
+ * Keep every photo ID unique so no two careers can share an image.
+ */
+const CAREER_GALLERY_PHOTOS: Record<string, CareerGalleryPhoto> = {
+  'software-developer': {
+    image: pexelsImage('35184837'),
+    imageAlt: 'Software developer writing code at a laptop in a modern office',
+    imageSourceUrl: 'https://www.pexels.com/photo/professional-web-developer-at-work-in-office-35184837/',
+  },
+  'data-scientist': {
+    image: pexelsImage('36950633'),
+    imageAlt: 'Data analyst studying charts and data visualisations on a tablet',
+    imageSourceUrl: 'https://www.pexels.com/photo/analyst-using-tablet-for-data-visualization-36950633/',
+  },
+  'cybersecurity-analyst': {
+    image: pexelsImage('5380655'),
+    imageAlt: 'Cybersecurity analysts examining a computer system together',
+    imageSourceUrl: 'https://www.pexels.com/photo/man-and-woman-hacking-a-computer-system-5380655/',
+  },
+  'network-cloud-engineer': {
+    image: pexelsImage('442150'),
+    imageAlt: 'Network engineer connecting and maintaining server rack cables',
+    imageSourceUrl: 'https://www.pexels.com/photo/electronics-engineer-fixing-cables-on-server-442150/',
+  },
+  'electrical-engineer': {
+    image: pexelsImage('9242271'),
+    imageAlt: 'Electrical engineer assembling and testing an electronic circuit board',
+    imageSourceUrl: 'https://www.pexels.com/photo/an-electrical-engineer-working-on-a-circuit-board-9242271/',
+  },
+  'mechatronic-engineer': {
+    image: pexelsImage('34194567'),
+    imageAlt: 'Mechatronics engineer working with an automated industrial robotic arm',
+    imageSourceUrl: 'https://www.pexels.com/photo/industrial-robotic-arm-in-automated-setup-34194567/',
+  },
+  'mechanical-engineer': {
+    image: pexelsImage('9242202'),
+    imageAlt: 'Mechanical engineer operating precision workshop machinery',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-machine-in-a-workshop-9242202/',
+  },
+  'civil-engineer': {
+    image: pexelsImage('8961153'),
+    imageAlt: 'Civil engineers inspecting a construction site in hard hats',
+    imageSourceUrl: 'https://www.pexels.com/photo/men-wearing-hard-hats-8961153/',
+  },
+  'chemical-engineer': {
+    image: pexelsImage('8326470'),
+    imageAlt: 'Chemical laboratory professional carrying out an experiment with glassware',
+    imageSourceUrl: 'https://www.pexels.com/photo/man-in-white-coat-doing-an-experiment-8326470/',
+  },
+  'electrician': {
+    image: pexelsImage('27928762'),
+    imageAlt: 'Electrician inspecting and working inside an electrical distribution panel',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-man-is-working-on-an-electrical-panel-27928762/',
+  },
+  'boilermaker-welder': {
+    image: pexelsImage('7650512'),
+    imageAlt: 'Welder joining metal components in a fabrication workshop',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-welder-working-7650512/',
+  },
+  'millwright': {
+    image: pexelsImage('7568415'),
+    imageAlt: 'Millwright dismantling and inspecting industrial mechanical equipment',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-mechanic-working-on-a-dismantle-engine-7568415/',
+  },
+  'plumber': {
+    image: pexelsImage('32588548'),
+    imageAlt: 'Plumber repairing a water pipe with a wrench',
+    imageSourceUrl: 'https://www.pexels.com/photo/plumber-repairing-pipe-with-wrench-indoors-32588548/',
+  },
+  'automotive-technician': {
+    image: pexelsImage('8985725'),
+    imageAlt: 'Automotive technician inspecting a vehicle engine in a workshop',
+    imageSourceUrl: 'https://www.pexels.com/photo/mechanic-looking-at-an-engine-8985725/',
+  },
+  'solar-energy-technician': {
+    image: pexelsImage('8853502'),
+    imageAlt: 'Solar PV technician installing a rooftop solar panel',
+    imageSourceUrl: 'https://www.pexels.com/photo/solar-technician-installing-solar-panel-8853502/',
+  },
+  'medical-doctor': {
+    image: pexelsImage('8460100'),
+    imageAlt: 'Doctor consulting with and examining a patient',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-doctor-checking-a-man-8460100/',
+  },
+  'professional-nurse': {
+    image: pexelsImage('6129680'),
+    imageAlt: 'Nurse taking a clinical sample from a patient',
+    imageSourceUrl: 'https://www.pexels.com/photo/nurse-taking-sample-from-a-patient-6129680/',
+  },
+  'pharmacist': {
+    image: pexelsImage('8657301'),
+    imageAlt: 'Pharmacist reviewing and preparing medicines in a pharmacy',
+    imageSourceUrl: 'https://www.pexels.com/photo/pharmacist-with-medicament-8657301/',
+  },
+  'physiotherapist': {
+    image: pexelsImage('20860593'),
+    imageAlt: 'Physiotherapist guiding a patient through a rehabilitation exercise',
+    imageSourceUrl: 'https://www.pexels.com/photo/physiotherapist-instructing-a-patient-on-how-to-exercise-20860593/',
+  },
+  'biomedical-technologist': {
+    image: pexelsImage('4149040'),
+    imageAlt: 'Biomedical laboratory technologist examining a sample under a microscope',
+    imageSourceUrl: 'https://www.pexels.com/photo/person-using-microscope-while-holding-test-tube-4149040/',
+  },
+  'dentist': {
+    image: pexelsImage('3845736'),
+    imageAlt: "Dentist conducting a patient's dental check-up",
+    imageSourceUrl: 'https://www.pexels.com/photo/dental-check-up-3845736/',
+  },
+  'chartered-accountant': {
+    image: pexelsImage('8297220'),
+    imageAlt: 'Chartered accountant reviewing financial statements and calculations',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-person-working-on-the-documents-using-a-calculator-8297220/',
+  },
+  'financial-analyst': {
+    image: pexelsImage('38808472'),
+    imageAlt: 'Financial analyst studying market charts on computer monitors',
+    imageSourceUrl: 'https://www.pexels.com/photo/financial-trading-chart-on-a-monitor-screen-38808472/',
+  },
+  'tax-practitioner': {
+    image: pexelsImage('6964119'),
+    imageAlt: 'Tax practitioner preparing and checking tax documentation at a desk',
+    imageSourceUrl: 'https://www.pexels.com/photo/preparing-documents-inside-the-office-6964119/',
+  },
+  'actuary': {
+    image: pexelsImage('6779344'),
+    imageAlt: 'Actuary modelling financial risk using calculations and data',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-person-using-calculator-6779344/',
+  },
+  'economist': {
+    image: pexelsImage('36598869'),
+    imageAlt: 'Economist analysing economic and market data at a workstation',
+    imageSourceUrl: 'https://www.pexels.com/photo/detailed-stock-market-analysis-workspace-36598869/',
+  },
+  'business-manager': {
+    image: pexelsImage('36765719'),
+    imageAlt: 'Business manager leading a team strategy meeting',
+    imageSourceUrl: 'https://www.pexels.com/photo/business-meeting-with-professional-team-in-office-36765719/',
+  },
+  'human-resources-practitioner': {
+    image: pexelsImage('36733328'),
+    imageAlt: 'Human resources practitioner conducting a professional job interview',
+    imageSourceUrl: 'https://www.pexels.com/photo/professional-job-interview-in-modern-office-setting-36733328/',
+  },
+  'marketing-manager': {
+    image: pexelsImage('17724742'),
+    imageAlt: 'Marketing team planning a campaign using a strategy board',
+    imageSourceUrl: 'https://www.pexels.com/photo/people-making-a-plan-on-a-board-17724742/',
+  },
+  'lawyer': {
+    image: pexelsImage('7841443'),
+    imageAlt: 'Lawyer reviewing a legal document in a professional office',
+    imageSourceUrl: 'https://www.pexels.com/photo/an-attorney-in-blue-suit-holding-a-document-7841443/',
+  },
+  'teacher-primary': {
+    image: pexelsImage('8923154'),
+    imageAlt: 'Primary school teacher teaching learners in a classroom',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-teacher-teaching-in-the-classroom-8923154/',
+  },
+  'teacher-stem': {
+    image: pexelsImage('8923042'),
+    imageAlt: 'Mathematics and science teacher explaining a lesson to learners',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-teacher-teaching-the-students-in-the-classroom-8923042/',
+  },
+  'architect': {
+    image: pexelsImage('9618126'),
+    imageAlt: 'Architect building a detailed architectural scale model',
+    imageSourceUrl: 'https://www.pexels.com/photo/architect-building-architectural-model-at-home-9618126/',
+  },
+  'town-planner': {
+    image: pexelsImage('19000417'),
+    imageAlt: 'Aerial view of an urban area used for town and regional planning',
+    imageSourceUrl: 'https://www.pexels.com/photo/aerial-view-of-a-town-19000417/',
+  },
+  'quantity-surveyor': {
+    image: pexelsImage('7937752'),
+    imageAlt: 'Quantity surveyor reviewing building plans and construction measurements',
+    imageSourceUrl: 'https://www.pexels.com/photo/architect-looking-at-the-floor-plan-7937752/',
+  },
+  'journalist-media-producer': {
+    image: pexelsImage('10464798'),
+    imageAlt: 'Journalist reporting on location with a microphone',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-reporter-holding-a-microphone-near-a-red-van-10464798/',
+  },
+  'graphic-ux-designer': {
+    image: pexelsImage('9414330'),
+    imageAlt: 'Graphic and UX designer creating a digital design using a pen tablet',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-person-drawing-on-a-graphics-tablet-9414330/',
+  },
+  'social-worker': {
+    image: pexelsImage('9870154'),
+    imageAlt: 'Social worker meeting with and supporting a client',
+    imageSourceUrl: 'https://www.pexels.com/photo/social-worker-shaking-mans-hand-9870154/',
+  },
+  'agricultural-scientist': {
+    image: pexelsImage('34411658'),
+    imageAlt: 'Agricultural scientist examining crops during fieldwork',
+    imageSourceUrl: 'https://www.pexels.com/photo/nigerian-farmer-examining-crops-in-field-34411658/',
+  },
+  'veterinarian': {
+    image: pexelsImage('7469233'),
+    imageAlt: 'Veterinarian examining a dog during an animal health consultation',
+    imageSourceUrl: 'https://www.pexels.com/photo/doctor-checking-on-a-dog-7469233/',
+  },
+  'environmental-scientist': {
+    image: pexelsImage('30824856'),
+    imageAlt: 'Environmental scientist collecting and examining water samples in the field',
+    imageSourceUrl: 'https://www.pexels.com/photo/hydrology-fieldwork-in-leningrad-oblast-swamp-30824856/',
+  },
+  'chef-hospitality': {
+    image: pexelsImage('36242484'),
+    imageAlt: 'Professional chef preparing food in a restaurant kitchen',
+    imageSourceUrl: 'https://www.pexels.com/photo/professional-chefs-cooking-in-a-restaurant-kitchen-36242484/',
+  },
+  'psychologist': {
+    image: pexelsImage('7579315'),
+    imageAlt: 'Psychologist conducting a counselling session with a client',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-psychologist-giving-psychotherapy-session-7579315/',
+  },
+  'industrial-engineer': {
+    image: pexelsImage('36692505'),
+    imageAlt: 'Industrial engineer supervising automated machinery on a factory floor',
+    imageSourceUrl: 'https://www.pexels.com/photo/engineer-supervises-robotic-machinery-in-factory-36692505/',
+  },
+  'supply-chain-logistics': {
+    image: pexelsImage('6170405'),
+    imageAlt: 'Supply chain professional inspecting parcels and warehouse inventory',
+    imageSourceUrl: 'https://www.pexels.com/photo/a-man-inspecting-parcels-on-a-shelves-6170405/',
+  },
+  'cartographer-gis': {
+    image: pexelsImage('10349587'),
+    imageAlt: 'Field mapping professional using a laptop for geospatial surveying and navigation',
+    imageSourceUrl: 'https://www.pexels.com/photo/volunteer-search-party-10349587/',
+  },
+}
+
+export const CAREER_SPIRAL_ITEMS: SpiralItem[] = CAREERS.map((career, index) => {
+  const photo = CAREER_GALLERY_PHOTOS[career.id]
+  if (!photo) throw new Error(`Missing career-specific gallery photo for ${career.id}`)
+  return {
+    id: `career-${career.id}`,
+    kind: 'Career',
+    title: career.title,
+    subtitle: career.summary,
+    metric: String(index + 1).padStart(2, '0'),
+    metricLabel: `of ${CAREERS.length} career options`,
+    ...photo,
+    targetId: 'careers',
+    actionLabel: 'Explore this career',
+    accent: '#E5B34C',
+  }
+})
 
 
 const UNIVERSITY_GALLERY_IMAGES = [
@@ -213,19 +464,6 @@ const UNIVERSITY_GALLERY_IMAGES = [
   'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=75',
   'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=800&q=75',
 ]
-
-export const CAREER_SPIRAL_ITEMS: SpiralItem[] = CAREERS.map((career, index) => ({
-  id: `career-${career.id}`,
-  kind: 'Career',
-  title: career.title,
-  subtitle: career.summary,
-  metric: String(index + 1).padStart(2, '0'),
-  metricLabel: `of ${CAREERS.length} career options`,
-  image: CAREER_GALLERY_IMAGES[career.category] || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=75',
-  targetId: 'careers',
-  actionLabel: 'Explore this career',
-  accent: '#E5B34C',
-}))
 
 // Public university logo references from the 26-institution directory:
 // https://www.universityandcollegeapp.co.za/List_of_Universities.html

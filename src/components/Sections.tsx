@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+
 const HOW_STEPS = [
   {
     n: '01',
@@ -42,7 +44,32 @@ export function HowItWorks() {
 }
 
 
+const SIGNATURE_TEXT = 'THAMSANQA THAMI NTLATHI'
+
 export function Footer({ onChat }: { onChat: () => void }) {
+  const [signaturePhase, setSignaturePhase] = useState<'idle' | 'scattering' | 'reassembling'>('idle')
+  const signatureBusy = useRef(false)
+  const signatureTimers = useRef<number[]>([])
+
+  useEffect(() => () => {
+    signatureTimers.current.forEach((timer) => window.clearTimeout(timer))
+  }, [])
+
+  const activateSignature = () => {
+    if (signatureBusy.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    signatureBusy.current = true
+    setSignaturePhase('scattering')
+    const scatterTimer = window.setTimeout(() => setSignaturePhase('reassembling'), 850)
+    const resetTimer = window.setTimeout(() => {
+      setSignaturePhase('idle')
+      signatureBusy.current = false
+      signatureTimers.current = []
+    }, 1800)
+    signatureTimers.current.push(scatterTimer, resetTimer)
+  }
+
+  const signatureCharacters = Array.from(SIGNATURE_TEXT)
+
   return (
     <footer className="overflow-hidden" style={{ background: 'var(--ok-ink)' }}>
       <div className="mx-auto max-w-6xl px-5 pt-16 pb-8 md:px-8">
@@ -102,12 +129,28 @@ export function Footer({ onChat }: { onChat: () => void }) {
         </p>
         <button
           type="button"
-          className="thamsanqa-signature mt-5 mx-auto block text-center font-display font-bold tracking-[0.13em]"
-          aria-label="Made by Thamsanqa Thami Ntlathi, established 2026. Tap to activate the 3D signature effect."
-          aria-pressed="false"
-          onClick={(event) => event.currentTarget.classList.toggle('is-active')}
+          className={`thamsanqa-signature mt-5 mx-auto block text-center font-display font-bold tracking-[0.13em] ${signaturePhase === 'scattering' ? 'is-scattering' : signaturePhase === 'reassembling' ? 'is-reassembling' : ''}`}
+          aria-label="Made by Thamsanqa Thami Ntlathi, established 2026. Activate the playful letter scatter and reassemble animation."
+          aria-pressed={signaturePhase !== 'idle'}
+          onClick={activateSignature}
+          disabled={signaturePhase !== 'idle'}
         >
-          <span className="thamsanqa-signature-name">THAMSANQA THAMI NTLATHI</span>
+          <span className={`thamsanqa-signature-name ${signaturePhase === 'scattering' ? 'is-scattering' : signaturePhase === 'reassembling' ? 'is-reassembling' : ''}`} aria-hidden="true">
+            {signatureCharacters.map((character, index) => {
+              const angle = (index / signatureCharacters.length) * Math.PI * 2
+              const distance = 24 + (index % 4) * 9
+              const style = {
+                '--letter-index': index,
+                '--reverse-index': signatureCharacters.length - index,
+                '--scatter-x': `${Math.round(Math.cos(angle) * distance)}px`,
+                '--scatter-y': `${Math.round(Math.sin(angle) * distance - (index % 3) * 8)}px`,
+                '--scatter-rotate': `${Math.round(Math.sin(angle * 1.7) * 165)}deg`,
+              } as CSSProperties
+              return character === ' '
+                ? <span key={`space-${index}`} className="signature-letter-space">{' '}</span>
+                : <span key={`letter-${index}`} className="signature-letter" style={style}>{character}</span>
+            })}
+          </span>
           <span className="thamsanqa-signature-est">EST. 2026</span>
         </button>
       </div>
