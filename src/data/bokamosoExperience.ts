@@ -1,0 +1,181 @@
+/** Confirmed BOKAMOSO story and spiral showcase content (Plan Part C). */
+
+export interface BokamosoStoryPanel {
+  key: string
+  letter: string
+  title: string
+  story: string
+  detail: string
+  targetId: string
+  ctaLabel: string
+  image: string
+  accent: string
+}
+
+export const BOKAMOSO_STORY: BokamosoStoryPanel[] = [
+  {
+    key: 'begin',
+    letter: 'B',
+    title: 'Begin with a Dream',
+    story: 'Every great future starts with a dream.',
+    detail: 'Picture the life you want to build — whether that means a university degree, a technical trade, or creating something of your own.',
+    targetId: 'spiral',
+    ctaLabel: 'Explore inspiring paths',
+    image: 'https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=1400&q=80',
+    accent: '#f6dd38',
+  },
+  {
+    key: 'open',
+    letter: 'O',
+    title: 'Open Your Mind',
+    story: 'Discover possibilities you may never have considered.',
+    detail: 'Look beyond the handful of careers you already know. Browse 46 career profiles, 519 university programme records and thousands of TVET routes.',
+    targetId: 'careers',
+    ctaLabel: 'Open the Career Explorer',
+    image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=80',
+    accent: '#82eda6',
+  },
+  {
+    key: 'know',
+    letter: 'K',
+    title: 'Know Your Potential',
+    story: 'Understand your strengths, subjects and academic results.',
+    detail: 'Enter your Grade 11 or matric marks once and see what they unlock using tested NSC patterns and 26 configured university scoring methods.',
+    targetId: 'wizard',
+    ctaLabel: 'Calculate my APS and NSC',
+    image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1400&q=80',
+    accent: '#fdc068',
+  },
+  {
+    key: 'access',
+    letter: 'A',
+    title: 'Access Opportunities',
+    story: 'Explore universities, TVET colleges and qualifications.',
+    detail: 'Compare all 26 public universities and 50 public TVET colleges, with official source links and clear distinction between listings and open intakes.',
+    targetId: 'tvet',
+    ctaLabel: 'Browse TVET colleges',
+    image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80',
+    accent: '#f6dd38',
+  },
+  {
+    key: 'make',
+    letter: 'M',
+    title: 'Make Informed Choices',
+    story: 'Compare courses, requirements and career pathways.',
+    detail: 'Compare up to four qualifications side by side, check subject minimums and Life Orientation rules, and see alternative routes when a threshold is not met yet.',
+    targetId: 'planner',
+    ctaLabel: 'Compare qualifications',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80',
+    accent: '#82eda6',
+  },
+  {
+    key: 'organise',
+    letter: 'O',
+    title: 'Organise Your Future',
+    story: 'Build a personalised study and application plan.',
+    detail: 'Keep your shortlist, application progress stages, personal milestones and closing-date calendar together in one private planner stored on your device.',
+    targetId: 'planner',
+    ctaLabel: 'Build my plan',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80',
+    accent: '#fdc068',
+  },
+  {
+    key: 'step',
+    letter: 'S',
+    title: 'Step Forward',
+    story: 'Take action towards your educational and career goals.',
+    detail: 'Follow official application links, check NSFAS funding dates, and ask the Guide to explain requirements in plain language — never guarantees.',
+    targetId: 'wizard',
+    ctaLabel: 'Start with my subjects',
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80',
+    accent: '#f6dd38',
+  },
+  {
+    key: 'own',
+    letter: 'O',
+    title: 'Own Your Future',
+    story: 'Turn your ambitions into opportunities.',
+    detail: 'You are more than a single score. Walk into the next chapter with clear information, verified sources and a plan you built yourself.',
+    targetId: 'planner',
+    ctaLabel: 'Review my action plan',
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80',
+    accent: '#82eda6',
+  },
+]
+
+
+export interface SpiralItem {
+  id: string
+  kind: 'University' | 'Career' | 'TVET route' | 'Planner tool'
+  title: string
+  subtitle: string
+  metric: string
+  metricLabel: string
+  image: string
+  targetId: string
+  actionLabel: string
+  accent: string
+}
+
+export const SPIRAL_ITEMS: SpiralItem[] = [
+  {
+    id: 'spiral-uct', kind: 'University', title: 'University of Cape Town', subtitle: 'Faculty of Science, Engineering & Built Environment routes',
+    metric: '26', metricLabel: 'public universities to compare', image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=75',
+    targetId: 'wizard', actionLabel: 'Calculate university APS', accent: '#f6dd38',
+  },
+  {
+    id: 'spiral-software', kind: 'Career', title: 'Software Developer', subtitle: 'Design, build and test the systems people rely on',
+    metric: '46', metricLabel: 'career profiles to explore', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=75',
+    targetId: 'careers', actionLabel: 'Explore software & IT careers', accent: '#82eda6',
+  },
+  {
+    id: 'spiral-engineering', kind: 'Career', title: 'Engineering & Trades', subtitle: 'From professional degrees to artisan trades',
+    metric: '50', metricLabel: 'public TVET colleges listed', image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
+    targetId: 'careers', actionLabel: 'Compare engineering paths', accent: '#fdc068',
+  },
+  {
+    id: 'spiral-health', kind: 'Career', title: 'Nursing & Health Sciences', subtitle: 'Care, clinical science and community health routes',
+    metric: '519', metricLabel: 'university programme records', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75',
+    targetId: 'careers', actionLabel: 'Explore health careers', accent: '#f6dd38',
+  },
+  {
+    id: 'spiral-tvet', kind: 'TVET route', title: 'NC(V) & NATED Routes', subtitle: 'Technical and vocational study with workplace progression',
+    metric: '3,106', metricLabel: 'source-linked TVET rows', image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75',
+    targetId: 'tvet', actionLabel: 'Find TVET programmes', accent: '#82eda6',
+  },
+  {
+    id: 'spiral-wits', kind: 'University', title: 'University of the Witwatersrand', subtitle: 'Science, commerce, engineering and humanities pathways',
+    metric: '26', metricLabel: 'configured APS/AP methods', image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=75',
+    targetId: 'wizard', actionLabel: 'Test my marks against Wits', accent: '#fdc068',
+  },
+  {
+    id: 'spiral-design', kind: 'Career', title: 'Architecture & Design', subtitle: 'Shape spaces, products and sustainable environments',
+    metric: '2+', metricLabel: 'pathways per career (uni + TVET)', image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=75',
+    targetId: 'careers', actionLabel: 'Explore design careers', accent: '#f6dd38',
+  },
+  {
+    id: 'spiral-nsc', kind: 'Planner tool', title: 'NSC Results Estimator', subtitle: 'Higher Certificate, Diploma and Bachelor’s patterns',
+    metric: '7', metricLabel: 'package subjects + LOIT', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=75',
+    targetId: 'nsc-planner', actionLabel: 'Open the NSC estimator', accent: '#82eda6',
+  },
+  {
+    id: 'spiral-construction', kind: 'TVET route', title: 'Artisan & Trade Pathways', subtitle: 'Electrical, mechanical and construction opportunities',
+    metric: '45', metricLabel: 'colleges with current listings', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=75',
+    targetId: 'tvet', actionLabel: 'Browse trade routes', accent: '#fdc068',
+  },
+  {
+    id: 'spiral-data', kind: 'Career', title: 'Data & Digital Careers', subtitle: 'Analytics, geospatial systems and digital innovation',
+    metric: '0', metricLabel: 'scores shared without consent', image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=75',
+    targetId: 'careers', actionLabel: 'Discover digital careers', accent: '#f6dd38',
+  },
+  {
+    id: 'spiral-plan', kind: 'Planner tool', title: 'My Personal Planner', subtitle: 'Shortlist, compare, track deadlines and milestones',
+    metric: '4', metricLabel: 'qualifications side by side', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=75',
+    targetId: 'planner', actionLabel: 'Open my planner', accent: '#82eda6',
+  },
+  {
+    id: 'spiral-community', kind: 'University', title: 'Every Public University', subtitle: 'From UNISA to Rhodes, UJ, UKZN, UFS and beyond',
+    metric: '100%', metricLabel: 'official-source linked data', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=75',
+    targetId: 'wizard', actionLabel: 'Choose my universities', accent: '#fdc068',
+  },
+]
