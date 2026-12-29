@@ -114,8 +114,6 @@ function improveTips(ctx: ChatContext, input: string): string {
         return 'WSU Category 1 counts English plus one other language subject. Category 2 adds the best four remaining subjects and must include programme-required subjects. English also needs at least 30% for general admission. Some teaching programmes add Life Orientation as Category 3. Some diploma APS thresholds differ between Mathematics and Mathematical Literacy routes.'
       case 'univen':
         return 'UNIVEN uses the best seven subjects, excludes Life Orientation, and divides each included percentage by ten. A selected mark below 40% earns no APS points. General degree entry also needs a minimum APS of 26 and four recognised 20-credit subjects at 50% or higher; diploma entry has a four-subject 40% baseline. Check the exact programme requirements too.'
-      case 'ufh':
-        return 'UFH adds six 20-credit subjects plus Life Orientation (capped at 4 points) on its 0–8 scale (90%+ earns 8). Reaching 90% in your best non-LO subjects is worth an extra point over 80–89%, and keeping LO at 50%+ secures the full 4-point LO cap.'
       case 'spu':
         return 'SPU rewards Mathematics and Home Languages with bonus points: +2 from 60% and +1 from 40%, on top of its 8–1 base scale. Life Orientation uses its own 0–4 scale (1 point starts at 60%). Push Maths and HL across 60% and 70% band lines.'
       case 'smu':
