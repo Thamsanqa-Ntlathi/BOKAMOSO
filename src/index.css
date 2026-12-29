@@ -408,3 +408,50 @@ body {
 .spiral-gallery-control { background: #F2E8F0; color: #32163F; }
 .spiral-gallery-control:hover { background: #EADFED; }
 .spiral-gallery-kind { background: rgba(36,21,47,.78); }
+
+
+/* Space Age identity: deep orbital blues, crisp silver and restrained signal red */
+:root {
+ --ok-cream:#F2F5FA; --ok-paper:#FFFFFF; --ok-ink:#111827; --ok-ink-soft:#536176;
+ --ok-teal:#3157A8; --ok-teal-deep:#101B35; --ok-green:#39B8C8; --ok-amber:#E35B52;
+ --ok-amber-deep:#A83235; --ok-indigo:#3157A8; --ok-violet:#7657B8; --ok-coral:#E35B52;
+ --ok-coral-soft:#F9E5E3; --background:#F2F5FA; --foreground:#111827; --card:#FFFFFF;
+ --card-foreground:#111827; --primary:#3157A8; --primary-foreground:#FFFFFF;
+ --secondary:#E7EDF7; --secondary-foreground:#14213D; --muted:#E7EDF7;
+ --muted-foreground:#536176; --accent:#E35B52; --accent-foreground:#FFFFFF;
+ --border:#D5DEEB; --input:#D5DEEB; --ring:#E35B52;
+ --edu:#3157A8; --edu-deep:#101B35; --growth:#39B8C8; --admit:#E35B52;
+ --admit-deep:#A83235; --support:#7657B8; --support-deep:#3157A8;
+ --contact:#E35B52; --contact-soft:#F9E5E3; --ok-border:#D5DEEB;
+}
+body {
+ background-color:#F2F5FA;
+ background-image:radial-gradient(ellipse at 8% 4%,rgba(49,87,168,.10),transparent 32rem),
+ radial-gradient(ellipse at 94% 18%,rgba(227,91,82,.08),transparent 28rem);
+}
+.gradient-wordmark { background:linear-gradient(100deg,#3157A8 0%,#39B8C8 52%,#E35B52 100%); }
+.section-tint-edu {background:linear-gradient(130deg,#E5ECF8,#F2F5FA 65%,#F8E8E7);}
+.section-tint-admit {background:linear-gradient(130deg,#E8EFFA,#F9E5E3);}
+.section-tint-support {background:linear-gradient(130deg,rgba(49,87,168,.12),rgba(118,87,184,.12));}
+.section-tint-contact {background:linear-gradient(130deg,#F2F5FA,#F9E5E3);}
+.spiral-gallery-section {
+ --spiral-midnight:#081326; --spiral-midnight-soft:#14284A; --spiral-cloud:#F2F5FA;
+ --spiral-cloud-dim:#C9D5E8; --spiral-ice:#39B8C8;
+ background:radial-gradient(ellipse at 12% 0%,rgba(49,87,168,.45),transparent 35rem),
+ radial-gradient(ellipse at 90% 48%,rgba(227,91,82,.22),transparent 32rem),
+ linear-gradient(145deg,#07101F 0%,#101B35 55%,#172D52 100%);
+}
+.spiral-gallery-eyebrow{color:#9EB9E9;}
+.spiral-gallery-stage {
+ background:radial-gradient(ellipse at 50% 8%,rgba(57,184,200,.22),transparent 55%),
+ radial-gradient(ellipse at 84% 82%,rgba(227,91,82,.25),transparent 45%),
+ linear-gradient(145deg,#14284A,#081326);
+}
+.spiral-gallery-panel{background:rgba(248,250,255,.97);border-color:rgba(158,185,233,.65);box-shadow:0 20px 54px rgba(4,12,28,.2);}
+.spiral-gallery-total{color:#14284A;background:#E7EDF7;}
+.spiral-gallery-cta{background:#3157A8;color:white;}
+.spiral-gallery-cta:hover{background:#203F83;}
+.spiral-gallery-control{background:#E7EDF7;color:#14284A;}
+.spiral-gallery-control:hover{background:#D5E1F2;}
+.spiral-gallery-kind{background:rgba(8,19,38,.78);border-color:rgba(227,91,82,.6);}
+.spiral-orbit-card.is-selected{outline-color:#E35B52;}
