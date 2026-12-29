@@ -465,19 +465,6 @@ const UNIVERSITY_GALLERY_IMAGES = [
   'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=800&q=75',
 ]
 
-export const CAREER_SPIRAL_ITEMS: SpiralItem[] = CAREERS.map((career, index) => ({
-  id: `career-${career.id}`,
-  kind: 'Career',
-  title: career.title,
-  subtitle: career.summary,
-  metric: String(index + 1).padStart(2, '0'),
-  metricLabel: `of ${CAREERS.length} career options`,
-  image: CAREER_GALLERY_IMAGES[career.category] || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=75',
-  targetId: 'careers',
-  actionLabel: 'Explore this career',
-  accent: '#E5B34C',
-}))
-
 // Public university logo references from the 26-institution directory:
 // https://www.universityandcollegeapp.co.za/List_of_Universities.html
 const UNIVERSITY_LOGOS: Record<string, string> = {
