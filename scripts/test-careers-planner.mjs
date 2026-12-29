@@ -41,6 +41,14 @@ try {
   assert.deepEqual(planner.universityIds, ['uct'])
   assert.deepEqual(planner.tvetColleges, ['Orbit TVET College'])
   assert.equal(parsePlannerState('{bad json').programmeIds.length, 0)
+  const extended = parsePlannerState(JSON.stringify({
+    programmeIds: ['prog-a', 'prog-b'], careerIds: ['fake-career'],
+    applicationStages: { 'prog-a': 4, 'prog-b': 99, 'not-saved': 3 },
+    milestones: [{ id: 'ms-valid', title: 'Certify report', date: '2027-01-15' }, { id: 'BAD ID!', title: '', date: 'soon' }],
+  }))
+  assert.deepEqual(extended.applicationStages, { 'prog-a': 4 }, 'Stages clamp to saved programmes and valid 0..6 indices')
+  assert.equal(extended.milestones.length, 1)
+  assert.equal(extended.milestones[0].title, 'Certify report')
 
   const calendar = buildApplicationCalendar(new Date('2026-12-27T12:00:00'))
   assert.ok(calendar.length > 20)

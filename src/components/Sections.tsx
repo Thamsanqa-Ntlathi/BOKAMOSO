@@ -8,7 +8,7 @@ const HOW_STEPS = [
   {
     n: '02',
     title: 'Choose your institutions',
-    body: 'Compare South Africa’s 26 public universities. Where an official APS method has been verified, we calculate it; where it has not, we clearly direct you to the official prospectus instead of guessing.',
+    body: 'Compare South Africa’s 26 public universities, all with institution-wide APS/AP scoring methods configured. Qualifications with non-APS selection or programme-specific review notes are clearly labelled instead of guessed.',
     tint: 'var(--ok-amber)',
   },
   {
@@ -69,6 +69,15 @@ export function Footer({ onChat }: { onChat: () => void }) {
             </p>
             <p className="max-w-xs leading-relaxed">
               APS methods and entry requirements are indicative and must be checked against each institution’s latest official prospectus before applying.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/85">
+              {[
+                ['story', 'The Story'], ['spiral', 'Spiral Gallery'], ['wizard', 'APS & Universities'],
+                ['careers', 'Careers'], ['tvet', 'TVET'], ['nsc-planner', 'NSC'], ['planner', 'My Plan'],
+              ].map(([id, label]) => <a key={id} href={`#${id}`} className="underline underline-offset-4 hover:text-white">{label}</a>)}
+            </div>
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-white/60">
+              One unified BOKAMOSO mobile app for Android &amp; iOS (Home, Explore, My Plan, Guide, Profile) lives in this repository under <code>mobile/app</code>.
             </p>
           </div>
         </div>

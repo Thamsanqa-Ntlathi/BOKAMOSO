@@ -14,7 +14,3 @@ artifacts/
 .DS_Store
 server/dist/
 docs/research/source-registry.json
-mobile/explorer/assets/icon.png
-mobile/explorer/assets/adaptive-icon.png
-mobile/planner/assets/icon.png
-mobile/planner/assets/adaptive-icon.png

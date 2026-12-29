@@ -1,0 +1,9 @@
+node_modules
+mobile/node_modules
+mobile/*/node_modules
+dist
+.git
+server/data/verified-snapshot.json
+server/dist
+docs
+Bokamoso_Updated_Project 2

@@ -1,7 +1,7 @@
 {
   "name": "bokamoso",
   "private": true,
-  "version": "0.9.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "server": "npm run build:server-snapshot && node server/index.mjs",
     "test:guide": "npm run build:server-snapshot && node scripts/test-guide-service.mjs",
     "test:nsc": "node scripts/test-nsc-and-integrity.mjs",
-    "test:platform": "node scripts/test-careers-planner.mjs",
+    "test:platform": "node scripts/test-careers-planner.mjs && node scripts/test-experience-content.mjs",
     "test:mobile-core": "node scripts/generate-mobile-icons.mjs && node scripts/test-mobile-core.mjs",
     "test:maintenance": "npm run build:source-registry && node scripts/test-maintenance-and-quality.mjs",
     "typecheck:mobile": "node scripts/generate-mobile-icons.mjs && npm --prefix mobile run typecheck",

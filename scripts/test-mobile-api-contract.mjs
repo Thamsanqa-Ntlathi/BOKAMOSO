@@ -67,9 +67,11 @@ try {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         message: 'Explain my APS options and TVET alternatives',
-        history: [{ role: 'user', text: 'Earlier question' }, { role: 'assistant', text: 'Earlier reply' }],
+        history: [{ role: 'user', text: 'Earlier I entered 83.25% in Mathematics' }, { role: 'assistant', text: 'Earlier reply' }],
         consentToUseMarks,
         profile: { grade: '12', interests: ['IT & Computers'], subjects: consentToUseMarks ? [{ subject: 'maths', mark: 83.25 }] : [] },
+        selectedUniversityIds: consentToUseMarks ? ['up'] : [],
+        verifiedAps: consentToUseMarks ? [{ uni: 'up', total: 999, max: 999, counted: [] }] : [],
       }),
     })
     assert.equal(response.status, 200)
@@ -78,9 +80,11 @@ try {
   const noConsentReply = await guideAsk(false)
   assert.equal(noConsentReply.mode, 'ai-model')
   assert.ok(!globalThis.__lastModelPrompt.includes('83.25'), 'Mobile marks must not reach model prompt without consent')
+  assert.ok(!globalThis.__lastModelPrompt.includes('"grade":"12"'), 'Mobile saved grade must not reach model prompt without consent')
   assert.ok(noConsentReply.sources.every((s) => s.url.startsWith('https://')))
   const withConsentReply = await guideAsk(true)
   assert.ok(globalThis.__lastModelPrompt.includes('83.25'), 'Mobile marks with explicit consent can ground the AI explanation')
+  assert.ok(!globalThis.__lastModelPrompt.includes('"total":999'), 'Mobile client APS totals are never trusted')
   assert.match(withConsentReply.text, /grounded explanation/)
 
   // TVET status filtering contract used by mobile filters.
