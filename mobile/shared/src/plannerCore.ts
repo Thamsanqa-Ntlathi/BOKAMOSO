@@ -1,16 +1,26 @@
 import type { ApiCareer, ApiUniversity, LearnerProfile, MobileApsView, SchoolGrade } from './core';
 import { learnerForAps, subjectLabel } from './core';
 
-export type MainTabId = 'home' | 'explore' | 'plan' | 'guide' | 'profile';
+export type MainTabId = 'home' | 'explore' | 'saved' | 'plan' | 'guide' | 'profile';
+export type MobileAppMode = 'explorer' | 'planner';
 
-/** The five primary navigation sections of the single unified BOKAMOSO app. */
-export const MAIN_TABS: { id: MainTabId; label: string }[] = [
+export const EXPLORER_TABS: { id: MainTabId; label: string }[] = [
+  { id: 'explore', label: 'Explore' },
+  { id: 'saved', label: 'Saved ideas' },
+  { id: 'guide', label: 'Guide' },
+  { id: 'profile', label: 'Profile' },
+];
+
+export const PLANNER_TABS: { id: MainTabId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'explore', label: 'Explore' },
   { id: 'plan', label: 'My Plan' },
   { id: 'guide', label: 'Guide' },
   { id: 'profile', label: 'Profile' },
 ];
+
+/** Backward-compatible alias for the Planner tab set. */
+export const MAIN_TABS = PLANNER_TABS;
 
 export const PROVINCES = [
   'Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo',
