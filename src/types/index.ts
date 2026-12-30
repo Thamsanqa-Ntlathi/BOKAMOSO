@@ -20,7 +20,7 @@ export type ApsMethod = 'unisa' | 'tut' | 'standard7' | 'standard8' | 'nwu' | 'n
 export type CputApsMethod = 'method1' | 'method2' | 'method3'
 
 /** Programme/faculty-specific APS overrides where a verified qualification uses a distinct published formula. */
-export type CourseApsMethod = CputApsMethod | 'smu-six-excl-lo' | 'uzulu-six-band7' | 'mut-best-six'
+export type CourseApsMethod = CputApsMethod | 'smu-six-excl-lo' | 'uzulu-six-band7' | 'mut-best-six' | 'ump-foundation-phase-half-lo'
 
 export interface University {
   id: string
