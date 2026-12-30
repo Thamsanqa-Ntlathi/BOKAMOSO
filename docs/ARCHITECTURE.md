@@ -37,12 +37,13 @@ It handles multiple Home Languages, non-LO 20-credit counts, designated Bachelor
 
 ## 4. AI Guide flow and trust boundary
 
-1. Browser or mobile app sends a question, bounded conversation history, optional marks (only with explicit consent) and verified APS summaries computed by the local test engine when consent is granted.
-2. Server validates payload size, field types, marks and character limits, and applies CORS allow-listing and per-IP rate limiting.
-3. Retrieval ranks relevant verified universities, programme records, non-discovery TVET listings and careers. The full snapshot is never pasted into the model prompt — only selected context and method-gap notes are included.
-4. System instructions prohibit invented formulas, eligibility promises and conflating source years or open intakes.
-5. OpenAI-compatible Chat Completions request runs with a timeout and temperature 0.2. Credentials are read from `AI_API_KEY` on the server and never returned. Output gets an explicit correction if it contains guaranteed-admission language.
-6. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client also falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` is absent or unreachable. Both mobile apps compute a local verified-record offline Guide answer when the server is unreachable, labelled clearly as an offline fallback.
+1. Browser or mobile app sends a question, bounded conversation history and optional learner profile data. Marks, interests, grade, selected university IDs and prior chat history are included only when the learner explicitly consents to use marks.
+2. The server validates payload size, field types, mark boundaries, allowed university IDs and character limits, and applies CORS allow-listing and per-IP rate limiting. Without consent, prior messages are also withheld because they may contain marks or other profile information.
+3. Retrieval ranks relevant universities, programme records, non-discovery TVET listings and careers. The initial prompt contains only selected verified context, not the full snapshot.
+4. The server independently recalculates any consented APS using the shared admissions engine. Client-submitted APS totals are ignored; pending, incomplete and review-required outcomes are not presented as numeric eligibility decisions.
+5. The server calls the OpenAI Responses API with a configurable model (default `gpt-6.3-astra`), `store: false`, a bounded output budget and four strict, read-only function tools for university programmes, TVET routes, careers and university scoring methods. Tool calls query only the generated verified snapshot; the model cannot write learner records, change application data or calculate APS. Credentials are read from server-only `AI_API_KEY` and never returned to clients.
+6. Tool execution is limited to six calls across at most three model turns and shares a server-side deadline. TVET discovery-only leads are excluded and source/listing/intake status remains explicit. Tool-discovered sources are returned with the answer.
+7. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` and the secret-free public runtime `guideApiUrl` are absent or unreachable.
 
 ### Server APS completeness statuses (`POST /api/v1/aps`)
 
