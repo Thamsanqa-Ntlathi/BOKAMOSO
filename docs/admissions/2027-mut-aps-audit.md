@@ -3,7 +3,7 @@
 > **Current status (28 December 2026): CONFIGURED — method activated.** MUT (`mut`) is no longer `pending`. best-five subjects on the published 40–100% = 3–8 scale (maximum 40), excluding Life Orientation consistent with CAO excluding-LO wording. Marks below 40% are omitted in MUT’s published table and provisionally score 0 with `reviewNotes`. All 29 MUT programme records remain `review` pending MUT’s confirmation of the 0–39% bands and general LO rule. Sections below preserve the pre-resolution audit trail for provenance.
 **Review date:** 26 December 2026  
 **Institution:** Mangosuthu University of Technology (MUT)  
-**Calculator status:** Pending — do not calculate a university-wide MUT score.
+**Historical calculator status (26 December 2026, before the 28 December configuration):** Pending — the later configured method uses the published best-five 40–100% table and flags below-40% marks for confirmation. Do not read this historical line as the current runtime state.
 
 ## Official live-page recheck — 26 December 2026
 
