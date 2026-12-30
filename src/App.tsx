@@ -19,12 +19,13 @@ const TvetSection = lazy(() => import('@/components/TvetSection'))
 const PlanningWorkspace = lazy(() => import('@/components/PlanningWorkspace'))
 
 const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties', 'ufs', 'ru', 'wsu', 'univen']
-type Page = 'home' | 'apply' | 'explore' | 'plan'
+type Page = 'home' | 'story' | 'apply' | 'explore' | 'plan'
 const NAV_ITEMS: { id: Page; label: string; number: string; description: string }[] = [
   { id: 'home', label: 'Home', number: '01', description: 'Your starting point' },
-  { id: 'apply', label: 'APS & universities', number: '02', description: 'Enter marks and compare courses' },
-  { id: 'explore', label: 'Explore options', number: '03', description: 'Careers and TVET colleges' },
-  { id: 'plan', label: 'My plan', number: '04', description: 'Prepare your next steps' },
+  { id: 'story', label: 'Our story', number: '02', description: 'Discover the Bokamoso journey' },
+  { id: 'apply', label: 'APS & universities', number: '03', description: 'Enter marks and compare courses' },
+  { id: 'explore', label: 'Explore options', number: '04', description: 'Careers and TVET colleges' },
+  { id: 'plan', label: 'My plan', number: '05', description: 'Prepare your next steps' },
 ]
 const SectionFallback = () => <p className="mx-auto max-w-6xl px-5 py-8 text-sm" style={{ color: 'var(--ok-ink-soft)' }} aria-live="polite">Loading your workspace…</p>
 
@@ -95,10 +96,8 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
 
       {page === 'home' && (
         <main>
-          <Hero onStart={() => navigate('apply')} onChat={openChat} onExploreSpiral={() => document.getElementById('spiral')?.scrollIntoView({ behavior: 'smooth' })} hasResults={showResults} />
+          <Hero onStart={() => navigate('apply')} onChat={openChat} onExploreSpiral={() => navigate('story')} hasResults={showResults} />
           <Marquee />
-          <BokamosoAccordion />
-          <SpiralGallery />
           <HowItWorks />
           <div className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
             <div className="rounded-3xl p-7 md:flex md:items-center md:justify-between md:gap-8 md:p-10" style={{ background: 'var(--ok-ink)', color: 'var(--ok-paper)' }}>
@@ -110,6 +109,14 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
               <button type="button" onClick={() => navigate('apply')} className="mt-6 min-h-12 shrink-0 rounded-full px-7 py-3 text-sm font-bold md:mt-0" style={{ background: 'var(--ok-amber)', color: 'var(--ok-ink)' }}>Start my profile →</button>
             </div>
           </div>
+        </main>
+      )}
+
+      {page === 'story' && (
+        <main>
+          <PageIntro eyebrow="01 / Our story" title="Every future starts somewhere." description="See how Bokamoso connects learners to study choices, careers and practical next steps." />
+          <BokamosoAccordion />
+          <SpiralGallery />
         </main>
       )}
 
