@@ -84,7 +84,7 @@ try {
   assert.deepEqual(firstRequest.tools.map((tool) => tool.name), ['search_university_programmes', 'search_tvet_routes', 'search_careers', 'get_university_admission_method'])
   assert.ok(firstRequest.tools.every((tool) => tool.strict && tool.parameters.additionalProperties === false), 'Every retrieval tool uses a strict closed JSON schema')
   assert.equal(capturedRequests.length, 2, 'Tool calls complete before the final answer turn')
-  assert.ok(body.sources.some((source) => /\\.ac\\.za/.test(source.url)), 'Tool-discovered official sources are returned with the model answer')
+  assert.ok(body.sources.some((source) => /\.ac\.za/.test(source.url)), 'Tool-discovered official sources are returned with the model answer')
 } finally { await close(liveServer) }
 
 // With consent, the server independently computes APS for the requested configured university.
