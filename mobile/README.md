@@ -1,72 +1,81 @@
-# BOKAMOSO mobile application (Expo SDK 58 — one unified app)
+# BOKAMOSO mobile applications (Expo SDK 58)
 
-BOKAMOSO ships as **one native mobile project** in `mobile/app`, shared with Android and iOS through one configuration, one icon/splash system and one store identity per platform:
+BOKAMOSO has **two distinct native applications** for Android and iOS. They share one verified-data API and a common tested TypeScript codebase, but use different application identities, navigation and purpose.
 
-- **App name:** `BOKAMOSO`
-- **Android package:** `com.bokamoso.app`
-- **iOS bundle identifier:** `com.bokamoso.app`
-- **URL scheme:** `bokamoso`
-- **Single EAS configuration:** `mobile/app/eas.json`
+| | BOKAMOSO Explorer | BOKAMOSO Planner |
+|---|---|---|
+| Audience | Grades 8–11 learners and school leavers exploring possibilities | Grade 11/12 learners and matriculants actively planning applications |
+| Main purpose | Discover careers, subjects, public universities and TVET routes | Enter marks, calculate verified APS, compare programmes and organise applications |
+| Main navigation | Explore · Saved ideas · Guide · Profile | Home · Explore · My Plan · Guide · Profile |
+| Android package | `com.bokamoso.explorer` | `com.bokamoso.planner` |
+| iOS bundle ID | `com.bokamoso.explorer` | `com.bokamoso.planner` |
+| URL scheme | `bokamoso-explorer` | `bokamoso-planner` |
+| Expo project | `mobile/explorer` | `mobile/planner` |
 
-The former separate `mobile/explorer` and `mobile/planner` projects and their `com.bokamoso.explorer` / `com.bokamoso.planner` identities have been retired after migrating their features into the unified experience. Do not create separate Explorer or Planner store listings (see `docs/product/adr-003-one-unified-mobile-application.md`, superseding ADR-002).
+The applications use a shared component and domain layer under `mobile/shared`; they do not duplicate the APS calculation engine or programme catalogue. They are two installable apps with independent store identities and app data storage.
+
+## 1. BOKAMOSO Explorer
+
+Explorer is for discovery, not marks-based admission calculations. It provides career matching and pathways, public university and programme discovery, TVET colleges and programme listings, CAPS subject exploration, locally saved ideas and a consent-aware Guide. Its course cards direct learners to BOKAMOSO Planner for marks-based APS checks. Explorer does not show the My Plan marks/APS interface.
+
+## 2. BOKAMOSO Planner
+
+Planner is the application-preparation workspace. It provides private marks entry, institution-specific server-verified APS, counted/excluded subject explanations, review flags, national NSC pattern estimation, programme shortlist, up-to-four comparison, seven-stage personal application tracker, deadline classification, personal reminders, export and the Guide. It does not submit applications automatically.
 
 ## Privacy and terms
 
-The unified app's Profile tab links to the public [Privacy](https://thamsanqa-ntlathi.github.io/BOKAMOSO/privacy.html) and [Terms of use](https://thamsanqa-ntlathi.github.io/BOKAMOSO/terms.html) release-draft pages. The pages are marked as drafts pending the operating organisation's legal/contact and hosting-provider review.
+Both apps link to the public [Privacy](https://thamsanqa-ntlathi.github.io/BOKAMOSO/privacy.html) and [Terms of use](https://thamsanqa-ntlathi.github.io/BOKAMOSO/terms.html) release-draft pages. The policies remain drafts until the operating organisation supplies its legal identity, privacy contact/Information Officer, hosting and processor details, and completes South African legal/privacy review.
 
-## Five main tabs and one shared profile
+## Shared technical boundaries
 
-All five sections render from `UnifiedBokamosoApp` in `mobile/shared/src/unifiedApp.tsx`, backed by pure, unit-tested helpers in `mobile/shared/src/core.ts` and `plannerCore.ts`:
-
-1. **Home** — grade-adaptive welcome and guidance (Grades 8–10, Grade 11, Grade 12 and matriculants; the grade changes guidance emphasis and never locks features), APS/career/Guide shortcuts, saved shortlist snapshot, routes to research next (never presented as guaranteed admission), upcoming milestones and non-sensitive recent activity.
-2. **Explore** — Universities, Courses, TVET colleges, TVET programmes, Careers and Subjects in one catalogue browser. Careers show why they matched selected interests/subjects and link to related programme searches and official sources. University courses can be saved, compared or sent straight to the institutional APS checker with their published threshold attached. TVET cards separate source-listing status from intake status so a listing never reads as an open intake.
-3. **My Plan** — private marks entry (0% and 100% valid, out-of-range and duplicates rejected), server-verified institutional APS using the exact shared backend engine with counted-subject points and review notes, local 7-point reference clearly labelled as non-APS, explicit seven-subject national NSC estimator with explicit LOIT (never assumes English; Grade 11 and school-level marks labelled provisional), shortlist, up-to-four qualification comparison matrix, seven-stage personal application tracker, classified deadline calendar with personal reminders and PDF export (marks omitted by default). Personal tracking never submits applications automatically.
-4. **Guide** — consent-gated `POST /api/guide` requests (marks, grade and interests omitted unless the learner switches consent on for that request; API keys stay on the server) plus a clearly labelled offline verified-data fallback grounded in platform records.
-5. **Profile** — grade, optional preferred province, interests, transparent “what is stored on this device” summary, clear marks only, delete-all private data with confirmation, and summary export.
-
-Android hardware back navigation unwinds cross-section links back to the originating tab/section and then Home. Secure local profile storage uses `expo-secure-store`; public catalogue responses and exact-fingerprint last-verified APS responses cache in `AsyncStorage` with stale/offline warnings. Changing marks offline never invents a fresh institutional APS score.
+- Both applications call the same read-only `/api/v1/*` catalogue endpoints and optional `/api/guide` service.
+- Both keep private profile information on the device using `expo-secure-store`; public catalogue responses are cached separately in AsyncStorage.
+- The Guide consent control defaults off. Marks/profile data should only be transmitted when the learner deliberately enables the consent control.
+- AI provider credentials stay on the server and must never be placed in an `EXPO_PUBLIC_*` variable or app bundle.
+- Explorer and Planner have distinct package IDs and app-local storage. Profiles and saved ideas do not automatically synchronise between the two apps or across devices.
+- GitHub Pages hosts only the website. The Guide API needs separate HTTPS hosting and server-only secrets.
 
 ## Install and type-check
 
-Requirements: **Node.js 24** recommended (Expo SDK 58 requires Node `^22.13.0 || ^24.3.0 || >=26`). Following the repository convention, `mobile/package-lock.json` is gitignored and mobile dependencies install into the `shared` + `app` workspace with `npm install --prefix mobile`.
+Requirements: Node.js 24 (Expo SDK 58 requires Node `^22.13.0 || ^24.3.0 || >=26`). From the repository root:
 
 ```bash
-# From the repository root:
-node scripts/generate-mobile-icons.mjs   # writes mobile/app/assets/icon.png and adaptive-icon.png
 npm install --prefix mobile
-npm run typecheck:mobile                 # strict tsc --noEmit on shared and mobile/app
+npm run typecheck:mobile
 ```
 
-## Run in Expo
+The workspace's postinstall script generates separate icon and adaptive-icon assets for Explorer and Planner.
 
-Set `EXPO_PUBLIC_API_URL` to your deployed `server/` origin (Android emulator uses `http://10.0.2.2:8787` to reach host localhost; physical devices need your LAN IP or an HTTPS server URL):
+## Run either app locally
+
+Set `EXPO_PUBLIC_API_URL` to the deployed BOKAMOSO API origin. For local Android emulator development, `http://10.0.2.2:8787` reaches the host machine's localhost.
 
 ```bash
-# Repository root terminal: build snapshot and start API (port 8787)
-# npm run build:server-snapshot && PORT=8787 ALLOWED_ORIGINS=http://localhost:3000 node server/index.mjs
+# Explorer
+cd mobile/explorer
+EXPO_PUBLIC_API_URL=https://your-api-domain npx expo start
 
-cd mobile/app && EXPO_PUBLIC_API_URL=http://localhost:8787 npx expo start
+# Planner (in a second terminal)
+cd mobile/planner
+EXPO_PUBLIC_API_URL=https://your-api-domain npx expo start
 ```
 
-Without `EXPO_PUBLIC_API_URL`, the app still opens cleanly with a visible local/offline notice, the bundled 26-university name list, private profile editing, shortlist/tracker storage and the offline Guide fallback; it never invents programme, TVET or career catalogue rows.
+Without an API URL both apps open in clearly labelled local/offline mode; they do not invent catalogue records or fresh institutional APS scores.
 
-## Verify native JS/Hermes bundles without signing credentials
+## Verify Android and iOS bundles without signing credentials
 
 ```bash
-cd mobile/app
-EXPO_PUBLIC_API_URL=https://your-api-domain npx expo export --platform android --output-dir /tmp/expo-android
-EXPO_PUBLIC_API_URL=https://your-api-domain npx expo export --platform ios --output-dir /tmp/expo-ios
+cd mobile/explorer
+npx expo export --platform android --platform ios --output-dir /tmp/bokamoso-explorer
+
+cd ../planner
+npx expo export --platform android --platform ios --output-dir /tmp/bokamoso-planner
 ```
 
-Strict TypeScript checks and Metro Hermes exports for **both Android and iOS** pass on Node 24. The deterministic brand icon generator writes one icon set into `mobile/app/assets/` and is verified by `scripts/test-mobile-core.mjs`.
+The exact-head CI run is configured to type-check the shared library and both apps, and export Android/iOS Hermes bundles for each app. Bundle export is not a signed store release.
 
-## Privacy, offline and API contract
+## EAS build and store submission
 
-- Private profile, shortlist/tracker stages and personal reminders live in `expo-secure-store` (Keychain / Keystore-backed on device). Public catalogue responses cache in `AsyncStorage` with request timeouts and visible offline/out-of-date warnings. A separate storage-warning flag is used when secure persistence is unavailable (for example in web previews) so it never overwrites action feedback.
-- Institutional APS requests send `{ uniId, profile: { grade, subjects: [{ subject, mark }] } }` to `POST /api/v1/aps`. Only `status === "estimated"` displays a numeric score; `incomplete`, `pending-unverified`, `review-required` and `invalid` never display a score. Offline cached results are only shown for the exact matching profile fingerprint and university and are labelled cached.
-- Public endpoints consumed by the unified app: `GET /api/v1/universities`, `/api/v1/programmes` (supports `q`, `uni`, `province`, `page`, `limit`), `/api/v1/tvet-colleges` (supports `q`, `province`), `/api/v1/tvet` (supports `q`, `status`, `province`; defaults to `status=non-discovery`), `/api/v1/careers` and `GET /api/health`.
-- Guide requests use `POST /api/guide` with `consentToUseMarks` (default `false`) and empty `subjects` when consent is off, and render `{ text, mode, sources }` with official source links.
+Run `eas init` separately in `mobile/explorer` and `mobile/planner` using the owner's Expo account, creating a distinct EAS project for each. Then create internal preview builds before production builds. iOS device distribution requires Apple Developer credentials; Android Play release requires a Google Play developer account.
 
-## Store submission (owner steps)
-
-One app means **one Google Play listing** and **one App Store Connect app record** for `com.bokamoso.app`, built from **one Expo/EAS project ID** initialized inside `mobile/app`. Follow `docs/RELEASE_AND_QA_MANUAL.md`. Signing `.aab` / `.ipa` files, EAS project creation on your Expo account, physical-device testing and store review require the owner's Expo/EAS, Apple Developer and Google Play accounts.
+A signed `.aab` and signed iOS `.ipa`, real-device review, TestFlight/Play testing and store approval are external owner-controlled steps. They are not fabricated by this repository or CI.
