@@ -2,7 +2,7 @@
 
 ## 1. Branch and release procedure
 
-`main` is the GitHub Pages production branch. The 29 December 2026 release merged PR #34 at commit `369df27afd0b1a2d0b8df11380982a09e456658a`. GitHub Actions run [52640703109](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52640703109) completed successfully, including the Pages deployment job. This verifies publication of the static website; it does **not** deploy the separate Guide API or publish signed Android/iOS store binaries.
+`main` is the GitHub Pages production branch. The latest deployed website release is main commit `5286898ed9342cee476f0a64808a7abfb714a6e0`. GitHub Actions run [52650824178](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52650824178) completed successfully, including the Pages deploy job. This verifies publication of the static website; it does **not** deploy the separate Guide API or publish signed Android/iOS store binaries.
 
 Safe release sequence:
 
@@ -10,18 +10,19 @@ Safe release sequence:
 2. Open a pull request to `main`. Confirm the exact pull-request head has a successful `Bokamoso build check`; review its file list, source changes and learner-facing limitations.
 3. For admissions changes, verify the official source date, intake year, full subject basket, conversion boundaries, exclusions, compulsory subjects, bonus rules and affected course overrides. Keep unresolved routes in `review`.
 4. Merge only after the exact head has passed checks. After the merge, confirm the Pages workflow for the resulting `main` commit completes both build and deploy jobs.
-5. Smoke-test the live site, update the release record and check the deployed commit against `main`.
+5. Smoke-test the live site on supported desktop/mobile layouts, update the release record and check the deployed commit against `main`.
 
-Hosted workflow scope as of 29 December 2026:
+Hosted workflow coverage as of 30 December 2026:
 
-- `.github/workflows/ci.yml` runs on pull requests targeting `main` and pushes to `development/aps-accuracy-and-tvet-programmes`. It performs dependency auditing, data validation, ESLint, `test:admissions`, service-worker tests, TVET directory tests and the production web build.
-- `test:admissions` chains the admissions, NSC/integrity, platform, Guide service, mobile API contract and mobile core suites.
-- `.github/workflows/deploy.yml` runs on pushes to `main` and builds/deploys GitHub Pages. Its build job currently uses Node 20, while the CI and documented release verification use Node 24; align those runtimes before relying on the deployment build as an equivalent CI gate.
-- The hosted workflows do not currently run `npm run test:maintenance`, `npm run typecheck:mobile`, Android/iOS Expo exports or the Playwright browser E2E suite. Those must be run as separate release checks until dedicated hosted workflow steps are added.
+- `.github/workflows/ci.yml` runs on pull requests targeting `main` and pushes to `main` and `development/aps-accuracy-and-tvet-programmes`. It uses Node 24 and a 30-minute job limit.
+- The hosted build check runs `npm audit --audit-level=moderate`, institutional/TVET data validation, ESLint, the chained admissions/NSC/platform/Guide/mobile API/mobile core tests, service-worker tests, TVET directory tests and maintenance/source-monitor checks.
+- It also installs the unified mobile workspace, runs strict `npm run typecheck:mobile`, exports Android and iOS Hermes bundles, runs the Chromium `npm run test:e2e` browser journey and performs a final `npm run build`.
+- `.github/workflows/deploy.yml` runs on pushes to `main`, uses Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`, then builds and deploys the static GitHub Pages site.
+- Neither workflow deploys `server/` or publishes signed mobile-store binaries. Those remain separate owner-controlled releases requiring external hosting/secrets and Expo/EAS, Apple Developer and Google Play credentials.
 
 ## 2. Automated and manual QA matrix
 
-The hosted CI scope is listed in Section 1. The separate release qualification command `npm run test:all` adds the maintenance/source-monitor tests to the data, lint, admissions, NSC/integrity, platform, Guide, mobile API/core, service-worker and TVET checks. The manual browser suite (`npm run test:e2e`) exercises the Chromium user journey across 375/768/1024/1440px viewports, including the six-subject/English wizard gates, invalid and boundary marks, programme-level review states, Results-to-Planner shortlisting, reload persistence, Guide consent/fallback behaviour, career pathways, NSC LOIT selection and TVET filters. `npm run typecheck:mobile` and Android/iOS Expo bundle exports are separate native release checks. Do not describe these separate commands as hosted CI gates until the workflow YAML actually invokes them. Manual assistive-technology screen-reader testing and physical touch-device testing remain human steps.
+The hosted CI workflow now runs the automated data, lint, admissions, NSC/integrity, career/planner, Guide, mobile API/core, service-worker, TVET directory, maintenance/source-monitor, native type-check, Android/iOS export and Chromium browser journey suites on each pull-request head and main push. The browser suite exercises the six-subject/English wizard gates, invalid and boundary marks, programme-level review states, Results-to-Planner shortlisting, reload persistence, Guide consent/fallback behaviour, career pathways, NSC LOIT selection and TVET filters across supported viewport sizes. The remaining release gates are human: physical-device review, screen-reader/accessibility review, moderated learner usability sessions and live API/load testing.
 
 Required human QA before a public consumer release:
 
