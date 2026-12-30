@@ -593,6 +593,61 @@ const profile = (subjects) => ({
     'WSU 2027 Education example must display the seven-subject 56-point maximum')
   assert.equal(wsuOfficialExampleTwo.counted.filter((item) => item.subject === 'life-orientation').length, 1,
     'WSU 2027 worked example 2 must count Life Orientation exactly once in Category 3')
+
+  // TUT 2027: Life Orientation and NSC Level 1 marks are excluded from APS.
+  // The official guide does not state how to choose six when more than six
+  // eligible subjects are entered, so the provisional top-six estimate must
+  // remain review-only rather than becoming a confirmed admission result.
+  const tutUniversity = UNIVERSITY_MAP.tut
+  const tutSevenEligibleProfile = profile([
+    ['english-hl', 85], ['sepedi-fal', 70], ['maths', 80],
+    ['physical-sciences', 75], ['life-sciences', 65], ['geography', 60],
+    ['business-studies', 90], ['life-orientation', 100],
+  ])
+  const tutSevenEligibleAps = computeAps(tutUniversity, tutSevenEligibleProfile)
+  assert.equal(tutSevenEligibleAps.counted.length, 6,
+    'TUT must provisionally calculate from six eligible subjects when more than six are entered')
+  assert.equal(tutSevenEligibleAps.total, 38,
+    'TUT must use NSC levels 1–7 for the provisional highest-six calculation')
+  assert.ok(!tutSevenEligibleAps.counted.some((item) => item.subject === 'life-orientation'),
+    'TUT must exclude Life Orientation even when its mark is the highest')
+  assert.ok(tutSevenEligibleAps.reviewNotes?.some((note) =>
+    note.includes('does not explicitly say how the six APS subjects are selected')),
+    'TUT scores with more than six eligible subjects must disclose the unresolved selection rule')
+  const tutTestCourse = {
+    id: 'test-tut-selection-uncertainty',
+    uni: 'tut',
+    name: 'TUT subject-selection uncertainty test',
+    faculty: 'Test',
+    minAps: 30,
+    requirements: [],
+    careers: [],
+  }
+  assert.equal(evaluateCourse(tutTestCourse, tutUniversity, tutSevenEligibleProfile).status, 'review',
+    'TUT must keep a provisional top-six score in Review while subject selection remains unpublished')
+
+  const tutFiveEligibleProfile = profile([
+    ['english-hl', 70], ['sepedi-fal', 60], ['maths', 60],
+    ['physical-sciences', 60], ['life-sciences', 60], ['economics', 29],
+    ['life-orientation', 85],
+  ])
+  const tutFiveEligibleAps = computeAps(tutUniversity, tutFiveEligibleProfile)
+  assert.equal(tutFiveEligibleAps.counted.length, 5,
+    'TUT must exclude a Level 1 (0–29%) subject rather than assigning it APS points')
+  assert.ok(tutFiveEligibleAps.notes.some((note) => note.includes('Only 5 eligible subjects')),
+    'TUT must disclose when fewer than six eligible APS subjects are available')
+  const tutIncompleteCourse = {
+    id: 'test-tut-incomplete-aps',
+    uni: 'tut',
+    name: 'TUT incomplete APS test',
+    faculty: 'Test',
+    minAps: 24,
+    requirements: [],
+    careers: [],
+  }
+  assert.equal(evaluateCourse(tutIncompleteCourse, tutUniversity, tutFiveEligibleProfile).status, 'review',
+    'A partial TUT APS must never become a definite qualification or rejection')
+
   return { profile, uwc, wits }
 }
 
