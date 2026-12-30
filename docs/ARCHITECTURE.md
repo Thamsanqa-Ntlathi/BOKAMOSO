@@ -13,7 +13,7 @@ Bokamoso has four runtime parts and one research pipeline:
 
 ## 2. Data and admission decision model
 
-- `src/data/universities.ts`: all 26 public universities. All **26 institution-wide APS/AP scoring methods are configured** (`0` institution-wide `pending` methods after PR #15). Programme-level non-APS selection methods and unresolved faculty/subject conflicts are still explicitly marked `review-required` or non-calculated rather than guessed.
+- `src/data/universities.ts`: all 26 public universities. All **26 institution-wide APS/AP scoring methods are configured**, with zero `pending` entries in the 29 December 2026 main release. Programme-level non-APS selection methods and unresolved faculty/subject conflicts remain explicitly marked `review-required` or non-calculated rather than guessed. Future universities must remain unscored until their official scoring method and matching calculation branch are verified.
 - `src/data/courses.ts`: 519 programme records. Fields with missing official evidence remain undefined; the generated completeness report records coverage of each field.
 - `src/data/tvet.ts` plus `src/data/tvet-additional/`: the curated 376-row tranche remains separately testable; `ALL_TVET_OFFERINGS` combines it with 2,730 additional rows for 3,106 unique listings. Status fields distinguish official-source listings, older/profile listings and unverified discovery leads. Intake status is separate from listing status.
 - `src/data/careers.ts`: 46 structured careers linking interests, subjects, tasks, alternative routes, university keyword mappings, TVET mappings and contextual official/professional-body sources. Career links are suggestions, never employment forecasts or guaranteed outcomes.

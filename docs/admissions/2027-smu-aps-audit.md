@@ -4,7 +4,7 @@
 **Reviewed:** 27 December 2026  
 **Institution:** Sefako Makgatho Health Sciences University  
 **Current application cycle:** 2027 (application notice checked separately)  
-**Decision:** Institution-wide APS remains pending; all 20 programme leads remain review-only and unscored.
+**Historical decision (27 December 2026, before the 28 December configuration):** Institution-wide APS was pending; all 20 programme leads were review-only and unscored. The current configured status and unresolved route-level conflicts are stated in the notice above.
 
 ## Executive finding
 
