@@ -230,6 +230,24 @@ const profile = (subjects) => ({
   assert.equal(witsBcomMatch.aps.max, 56, 'Wits seven-subject APS maximum should be 56')
   assert.equal(witsBcomMatch.status, 'qualify', 'A profile meeting the Wits BCom APS and subject minima should meet the listed minimums')
 
+  // Wits must rank the basket by the points each subject contributes. With
+  // eight tied 100% marks, pure Mathematics must displace an ordinary subject
+  // because the official Wits table gives Mathematics an extra two points.
+  const witsBonusSelection = computeAps(wits, profile([
+    ['english-hl', 100], ['life-orientation', 100],
+    ['afrikaans-hl', 100], ['afrikaans-fal', 100],
+    ['isizulu-hl', 100], ['isizulu-fal', 100],
+    ['sesotho-hl', 100], ['maths', 100],
+  ]))
+  assert.equal(witsBonusSelection.total, 56, 'Wits must include pure Mathematics when its two-point bonus makes it part of the best seven')
+  assert.ok(witsBonusSelection.counted.some((item) => item.subject === 'maths'), 'Wits best-seven selection must not drop bonus-bearing Mathematics in a tied-mark profile')
+  const witsMathsLitOnly = computeAps(wits, profile([
+    ['english-hl', 100], ['maths-lit', 100], ['life-orientation', 100],
+    ['afrikaans-hl', 100], ['isizulu-hl', 100], ['sepedi-hl', 100], ['geography', 100],
+  ]))
+  assert.equal(witsMathsLitOnly.max, 54, 'Wits maximum must reflect the absence of the pure-Mathematics bonus on a Maths Literacy-only profile')
+  assert.equal(getApsScaleDisplayLabel(wits, witsMathsLitOnly.max, null), 'out of 54', 'Wits result labels must show the profile-specific maximum, not a generic 56-point ceiling')
+
   for (const course of witsHealth) {
     const match = evaluateCourse(course, wits, perfectWitsProfile)
     assert.equal(match.status, 'review', `${course.id} must remain review-only because CI/NBT are not modelled`)
@@ -461,6 +479,41 @@ const profile = (subjects) => ({
     ]))
     assert.ok(spuTwoHl.reviewNotes?.length, 'SPU must flag multi-HL bonus stacking for review')
 
+    // SPU ranks the six-subject basket after Mathematics/Home Language bonuses;
+    // raw-mark selection can otherwise leave a perfect profile at 52/56.
+    const spuBonusSelection = computeAps(UNIVERSITY_MAP.spu, profile([
+      ['english-fal', 100], ['afrikaans-fal', 100], ['isizulu-fal', 100],
+      ['sesotho-fal', 100], ['sepedi-fal', 100], ['setswana-fal', 100],
+      ['maths', 100], ['sepedi-hl', 100], ['life-orientation', 100],
+    ]))
+    assert.equal(spuBonusSelection.total, 56, 'SPU must include available Mathematics and Home Language bonuses when choosing its best six subjects')
+    assert.equal(spuBonusSelection.max, 56, 'SPU maximum must reflect the bonuses available in the selected six-subject basket')
+    assert.ok(spuBonusSelection.counted.some((item) => item.subject === 'maths'), 'SPU must retain Mathematics in the basket when its bonus lifts the score')
+    assert.ok(spuBonusSelection.counted.some((item) => item.subject === 'sepedi-hl'), 'SPU must retain a Home Language in the basket when its bonus lifts the score')
+
+    // A cross-university ceiling regression: give one realistic NSC profile
+    // full marks in every entered subject and verify each configured general
+    // calculator reaches the maximum allowed by that profile's subject mix.
+    // This catches subject selection that accidentally drops a compulsory or
+    // bonus-bearing component despite every mark being 100%.
+    const universalPerfectProfile = {
+      ...profile([
+        ['english-hl', 100], ['sepedi-fal', 100], ['maths', 100],
+        ['life-orientation', 100], ['physical-sciences', 100], ['life-sciences', 100],
+        ['geography', 100], ['history', 100], ['accounting', 100],
+        ['business-studies', 100], ['economics', 100], ['cat', 100], ['it', 100], ['egd', 100],
+      ]),
+      schoolQuintile: 'q1-q3',
+    }
+    for (const university of Object.values(UNIVERSITY_MAP)) {
+      const ceiling = computeAps(university, universalPerfectProfile)
+      assert.equal(
+        ceiling.total,
+        ceiling.max,
+        `${university.short} must reach its displayed APS maximum when all entered eligible marks are 100% (counted: ${ceiling.counted.map((item) => item.subject).join(', ')})`,
+      )
+    }
+
     // SMU: 1–7 scale on 7 named subjects incl. LO vs BSc 6-subject excl. LO override.
     const smuSeven = computeAps(UNIVERSITY_MAP.smu, profile([
       ['english-hl', 70], ['maths', 70], ['physical-sciences', 70], ['life-sciences', 70], ['accounting', 60], ['geography', 50], ['life-orientation', 60],
@@ -519,16 +572,19 @@ const profile = (subjects) => ({
     assert.equal(mutLow.total, 8 + 7 + 6 + 5, 'MUT omitted below-40% band provisionally scores 0 on the selected 35% subject')
     assert.ok(mutLow.reviewNotes?.some((note) => note.includes('below 40%')), 'MUT below-40% omission must be review-flagged')
 
-    // UMP: four compulsories (English, second language, Maths/ML, LO) plus three best electives; LO halved.
+    // UMP's seven-subject basket is general, but half-LO weighting is explicitly
+    // verified only for the Foundation Phase BEd route; general estimates stay under review.
     const umpMax = computeAps(UNIVERSITY_MAP.ump, profile([
       ['english-hl', 100], ['afrikaans-fal', 100], ['maths', 100], ['geography', 100], ['history', 100], ['accounting', 100], ['life-orientation', 100],
     ]))
-    assert.equal(umpMax.total, 45.5, 'UMP maximum APS must be 45.5 with LO achievement rating 7 halved to 3.5')
+    assert.equal(umpMax.total, 45.5, 'UMP reference calculation must show the seven-subject estimate with half LO points')
     assert.equal(umpMax.max, 45.5)
+    assert.ok(umpMax.reviewNotes?.some((note) => note.includes('half-Life Orientation weighting is explicitly published on the Foundation Phase BEd page only')),
+      'A general UMP APS estimate must be review-flagged because the half-LO rule is only verified on the Foundation Phase BEd page')
     const umpP = computeAps(UNIVERSITY_MAP.ump, profile([
       ['english-hl', 80], ['afrikaans-fal', 60], ['maths', 70], ['geography', 50], ['history', 50], ['accounting', 50], ['life-orientation', 70],
     ]))
-    assert.equal(umpP.total, 33, 'UMP 7+5+6 plus three electives 12 plus half LO (6/2=3) must equal 33')
+    assert.equal(umpP.total, 33, 'UMP seven-subject estimate: 7+5+6 plus three electives 12 plus half LO (6/2=3) equals 33')
   }
 
   // SPU's 13 source-backed programme records scored on the verified 2027 SPU scale.
@@ -590,6 +646,61 @@ const profile = (subjects) => ({
     'WSU 2027 Education example must display the seven-subject 56-point maximum')
   assert.equal(wsuOfficialExampleTwo.counted.filter((item) => item.subject === 'life-orientation').length, 1,
     'WSU 2027 worked example 2 must count Life Orientation exactly once in Category 3')
+
+  // TUT 2027: Life Orientation and NSC Level 1 marks are excluded from APS.
+  // The official guide does not state how to choose six when more than six
+  // eligible subjects are entered, so the provisional top-six estimate must
+  // remain review-only rather than becoming a confirmed admission result.
+  const tutUniversity = UNIVERSITY_MAP.tut
+  const tutSevenEligibleProfile = profile([
+    ['english-hl', 85], ['sepedi-fal', 70], ['maths', 80],
+    ['physical-sciences', 75], ['life-sciences', 65], ['geography', 60],
+    ['business-studies', 90], ['life-orientation', 100],
+  ])
+  const tutSevenEligibleAps = computeAps(tutUniversity, tutSevenEligibleProfile)
+  assert.equal(tutSevenEligibleAps.counted.length, 6,
+    'TUT must provisionally calculate from six eligible subjects when more than six are entered')
+  assert.equal(tutSevenEligibleAps.total, 38,
+    'TUT must use NSC levels 1–7 for the provisional highest-six calculation')
+  assert.ok(!tutSevenEligibleAps.counted.some((item) => item.subject === 'life-orientation'),
+    'TUT must exclude Life Orientation even when its mark is the highest')
+  assert.ok(tutSevenEligibleAps.reviewNotes?.some((note) =>
+    note.includes('does not explicitly say how the six APS subjects are selected')),
+    'TUT scores with more than six eligible subjects must disclose the unresolved selection rule')
+  const tutTestCourse = {
+    id: 'test-tut-selection-uncertainty',
+    uni: 'tut',
+    name: 'TUT subject-selection uncertainty test',
+    faculty: 'Test',
+    minAps: 30,
+    requirements: [],
+    careers: [],
+  }
+  assert.equal(evaluateCourse(tutTestCourse, tutUniversity, tutSevenEligibleProfile).status, 'review',
+    'TUT must keep a provisional top-six score in Review while subject selection remains unpublished')
+
+  const tutFiveEligibleProfile = profile([
+    ['english-hl', 70], ['sepedi-fal', 60], ['maths', 60],
+    ['physical-sciences', 60], ['life-sciences', 60], ['economics', 29],
+    ['life-orientation', 85],
+  ])
+  const tutFiveEligibleAps = computeAps(tutUniversity, tutFiveEligibleProfile)
+  assert.equal(tutFiveEligibleAps.counted.length, 5,
+    'TUT must exclude a Level 1 (0–29%) subject rather than assigning it APS points')
+  assert.ok(tutFiveEligibleAps.notes.some((note) => note.includes('Only 5 eligible subjects')),
+    'TUT must disclose when fewer than six eligible APS subjects are available')
+  const tutIncompleteCourse = {
+    id: 'test-tut-incomplete-aps',
+    uni: 'tut',
+    name: 'TUT incomplete APS test',
+    faculty: 'Test',
+    minAps: 24,
+    requirements: [],
+    careers: [],
+  }
+  assert.equal(evaluateCourse(tutIncompleteCourse, tutUniversity, tutFiveEligibleProfile).status, 'review',
+    'A partial TUT APS must never become a definite qualification or rejection')
+
   return { profile, uwc, wits }
 }
 

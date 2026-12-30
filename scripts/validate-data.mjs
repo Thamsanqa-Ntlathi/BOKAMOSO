@@ -308,6 +308,7 @@ for (const row of courseRows) {
       smu: ['smu-six-excl-lo'],
       uzulu: ['uzulu-six-band7'],
       mut: ['mut-best-six'],
+      ump: ['ump-foundation-phase-half-lo'],
     }
     assert(allowedByUniversity[row.uni]?.includes(row.apsMethod), `Course ${row.id} has an invalid or misplaced APS method "${row.apsMethod}" for ${row.uni}.`)
   }

@@ -2,7 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import type { LearnerProfile, SubjectMark } from '@/types'
 import { INTERESTS, PROVINCES, SUBJECTS } from '@/data/subjects'
 
-const KEY = 'bokamoso-profile-v1'
+export const PROFILE_STORAGE_KEY = 'bokamoso-profile-v1'
+
+export function profileStorageKey(scope = 'guest'): string {
+  return scope === 'guest' ? PROFILE_STORAGE_KEY : `${PROFILE_STORAGE_KEY}:${scope}`
+}
 const SUBJECT_KEYS = new Set(SUBJECTS.map((subject) => subject.key))
 const INTEREST_KEYS = new Set(INTERESTS)
 const GRADES = ['11', '12', 'matriculated'] as const
@@ -94,31 +98,35 @@ export function parseStoredProfile(raw: string | null): LearnerProfile {
   }
 }
 
-function load(): LearnerProfile {
+function load(key: string): LearnerProfile {
   try {
-    return parseStoredProfile(localStorage.getItem(KEY))
+    return parseStoredProfile(localStorage.getItem(key))
   } catch {
     // Storage can be unavailable in private browsing or restricted contexts.
     return freshEmptyProfile()
   }
 }
 
-export function useProfile() {
-  const [profile, setProfile] = useState<LearnerProfile>(load)
+export function useProfile(scope = 'guest') {
+  const key = profileStorageKey(scope)
+  const [profile, setProfile] = useState<LearnerProfile>(() => load(key))
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(profile))
+      localStorage.setItem(key, JSON.stringify(profile))
     } catch {
       /* storage may be unavailable; the app still works in-memory */
     }
-  }, [profile])
+  }, [profile, key])
 
   const update = useCallback((patch: Partial<LearnerProfile>) => {
     setProfile((p) => ({ ...p, ...patch }))
   }, [])
 
   const reset = useCallback(() => setProfile(freshEmptyProfile()), [])
+  const replace = useCallback((next: LearnerProfile) => {
+    setProfile(parseStoredProfile(JSON.stringify(next)))
+  }, [])
 
-  return { profile, update, reset }
+  return { profile, update, reset, replace }
 }

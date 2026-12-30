@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { ArrowUpRight, Compass, Sparkles } from 'lucide-react'
 import { useParallaxScope } from '@/hooks/useParallax'
 
 interface Props {
@@ -8,142 +9,181 @@ interface Props {
   hasResults?: boolean
 }
 
+const REACH = [
+  ['26', 'public universities'],
+  ['519', 'university programme records'],
+  ['50', 'public TVET colleges'],
+  ['46', 'career profiles'],
+]
+
 export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: Props) {
   const heroRef = useRef<HTMLElement>(null)
-  useParallaxScope(heroRef, 1)
+  useParallaxScope(heroRef, 0.7)
 
   return (
-    <header
-      ref={heroRef}
-      className="bokamoso-hero relative overflow-hidden"
-    >
-      {/* Layered parallax backdrop: light orbs + contour rings (depth 0.15–0.3) */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div data-depth="0.25" className="bokamoso-hero-orb bokamoso-hero-orb--amber absolute -top-28 -left-28 h-[30rem] w-[30rem] rounded-full opacity-30 blur-3xl will-change-transform" />
-        <div data-depth="-0.2" className="bokamoso-hero-orb bokamoso-hero-orb--rose absolute top-24 right-[12%] h-[26rem] w-[26rem] rounded-full opacity-25 blur-3xl will-change-transform" />
-        <div data-depth="0.15" className="absolute inset-0 opacity-[0.12] will-change-transform">
-          <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <ellipse key={i} cx="900" cy="380" rx={160 + i * 95} ry={110 + i * 62} stroke="var(--ok-paper)" strokeWidth="1.2" transform={`rotate(-18 900 380)`} />
-            ))}
-          </svg>
-        </div>
+    <header ref={heroRef} className="bokamoso-hero relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          data-depth="0.12"
+          className="absolute -left-40 -top-48 h-[38rem] w-[38rem] rounded-full opacity-25 blur-3xl will-change-transform"
+          style={{ background: 'radial-gradient(circle, #9BB7D4, transparent 68%)' }}
+        />
+        <div
+          data-depth="-0.1"
+          className="absolute -right-32 top-0 h-[35rem] w-[35rem] rounded-full opacity-25 blur-3xl will-change-transform"
+          style={{ background: 'radial-gradient(circle, var(--ok-coral), transparent 70%)' }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+            maskImage: 'linear-gradient(to bottom, black, transparent 90%)',
+          }}
+        />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-24 md:px-8 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pt-20 lg:pb-28">
-        <div className="lg:col-span-7">
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase" style={{ color: 'var(--ok-amber)' }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: 'var(--ok-amber)' }} aria-hidden />
-            For South African learners · Grades 10–12 &amp; matriculants
+      <div className="relative mx-auto max-w-7xl px-5 pt-12 pb-9 sm:px-7 sm:pt-16 md:px-8 lg:pt-20">
+        <div className="relative z-10">
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.08] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/85 shadow-lg backdrop-blur-md sm:text-[11px]">
+            <span className="h-2 w-2 rounded-full shadow-[0_0_14px_var(--ok-amber)]" style={{ background: 'var(--ok-amber)' }} aria-hidden="true" />
+            Your South African post-school compass
           </p>
-          <h1 className="font-display animate-rise mt-6 leading-[0.92] font-semibold tracking-tight" style={{ fontSize: 'clamp(3.8rem, 11vw, 8.8rem)' }}>
-            Boka<span style={{ color: 'var(--ok-amber)' }}>moso</span>
+
+          <h1
+            className="font-display animate-rise mt-6 max-w-full font-bold uppercase leading-[0.82] tracking-[-0.09em]"
+            style={{ fontSize: 'clamp(3.5rem, 11.5vw, 9.25rem)' }}
+          >
+            <span className="text-white">BOKA</span><span style={{ color: 'var(--ok-amber)' }}>MOSO</span>
           </h1>
-          <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
-            <em className="font-display text-2xl text-white">Your future, mapped.</em> Enter your marks once — compare 26 public universities with configured APS/AP methods, national NSC pass patterns, 50 TVET colleges and 46 career routes.
+          <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.34em] text-white/55 sm:text-xs">
+            A future with more than one direction
           </p>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/65">
-            Programme-specific rules that need manual confirmation are clearly labelled. Recommendations are guidance, never guarantees of admission or employment.
-          </p>
+        </div>
 
-          <div className="animate-rise mt-9 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={onStart}
-              className="min-h-12 cursor-pointer rounded-full px-8 py-4 text-base font-bold text-[var(--ok-ink)] shadow-xl transition-transform hover:-translate-y-0.5 active:translate-y-0"
-              style={{ background: 'linear-gradient(110deg, var(--ok-amber), #FFF0C8)' }}
-            >
-              {hasResults ? 'Review my results' : 'Explore my options'}
-            </button>
-            <button
-              type="button"
-              onClick={onChat}
-              className="min-h-12 cursor-pointer rounded-full border-2 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10"
-              style={{ borderColor: 'var(--ok-coral)' }}
-            >
-              Ask the guide
-            </button>
-            {onExploreSpiral && (
-              <button type="button" onClick={onExploreSpiral} className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-[var(--ok-paper)] underline decoration-2 underline-offset-8 hover:text-white">
-                Spin the opportunity spiral ↓
+        <div className="mt-8 grid items-center gap-5 md:mt-10 lg:grid-cols-12 lg:gap-8">
+          <div className="relative z-10 lg:col-span-5">
+            <h2 className="font-display max-w-xl text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl">
+              Your future is bigger than one result.
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/78 sm:text-lg">
+              Start with your marks and interests. Explore university courses, TVET routes and careers, then shape a plan for the next chapter.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onStart}
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-[var(--ok-ink)] shadow-[0_14px_36px_rgba(229,179,76,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(229,179,76,.3)] active:translate-y-0 sm:text-base"
+                style={{ background: 'linear-gradient(110deg, var(--ok-amber), #FFF0C8)' }}
+              >
+                {hasResults ? 'Review my results' : 'Explore my options'}
+                <ArrowUpRight size={18} strokeWidth={2.4} aria-hidden="true" />
               </button>
-            )}
+              <button
+                type="button"
+                onClick={onChat}
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/50 px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:border-[var(--ok-amber)] hover:bg-white/10 active:translate-y-0 sm:text-base"
+              >
+                <Sparkles size={17} aria-hidden="true" />
+                Ask the guide
+              </button>
+              {onExploreSpiral && (
+                <button
+                  type="button"
+                  onClick={onExploreSpiral}
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 text-sm font-semibold text-[var(--ok-amber)] underline decoration-1 underline-offset-8 transition-colors hover:text-white"
+                >
+                  <Compass size={15} aria-hidden="true" />
+                  Explore the journey
+                </button>
+              )}
+            </div>
+
+            <p className="mt-5 max-w-lg text-xs leading-relaxed text-white/55 sm:text-sm">
+              Programme rules that still need confirmation are clearly labelled. Results are guidance, not admission guarantees.
+            </p>
           </div>
 
-          <dl className="animate-rise mt-12 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            {[
-              ['26', 'public universities · 26 configured APS/AP methods'],
-              ['519', 'source-linked university programme records'],
-              ['50', 'public TVET colleges in the directory'],
-              ['46', 'career profiles with uni & TVET links'],
-            ].map(([num, label]) => (
-              <div key={label} className="rounded-2xl border border-white/15 bg-white/[0.08] p-4 backdrop-blur-sm">
-                <dt className="font-display text-3xl font-semibold md:text-4xl" style={{ color: 'var(--ok-amber)' }}>{num}</dt>
-                <dd className="mt-1.5 text-xs leading-snug text-white/80">{label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+          {/* An original, locally-inspired mountain illustration: a calm horizon and one learner looking ahead. */}
+          <div
+            className="relative mx-auto h-[310px] w-full max-w-[680px] sm:h-[390px] lg:col-span-7 lg:h-[485px]"
+            aria-hidden="true"
+          >
+            <div data-depth="0.12" className="absolute inset-x-0 bottom-0 top-2 overflow-hidden rounded-[2rem] border border-white/15 shadow-[0_35px_90px_rgba(10,8,25,.28)] will-change-transform sm:rounded-[2.5rem]">
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #8FAFD0 0%, #C0C9D8 38%, #F0CDAA 72%, #5A456C 100%)' }} />
+              <div className="absolute inset-0 opacity-35" style={{ background: 'radial-gradient(ellipse at 72% 27%, rgba(255,239,197,.9), transparent 28%), linear-gradient(125deg, transparent 48%, rgba(40,31,67,.14) 100%)' }} />
+              <svg className="absolute inset-0 h-full w-full" viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" fill="none">
+                <defs>
+                  <linearGradient id="bokamoso-ridge-back" x1="380" y1="150" x2="380" y2="450" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#F1E6E0" />
+                    <stop offset="1" stopColor="#8C7899" />
+                  </linearGradient>
+                  <linearGradient id="bokamoso-ridge-mid" x1="350" y1="245" x2="350" y2="530" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#746789" />
+                    <stop offset="1" stopColor="#473451" />
+                  </linearGradient>
+                  <linearGradient id="bokamoso-ridge-front" x1="360" y1="335" x2="360" y2="540" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#4D385B" />
+                    <stop offset="1" stopColor="#21192F" />
+                  </linearGradient>
+                  <radialGradient id="bokamoso-sun-glow">
+                    <stop stopColor="#FFF0C8" stopOpacity=".95" />
+                    <stop offset="1" stopColor="#E5B34C" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
 
-        {/* 3D Parallax layered cards (Feature 9) — desktop stage */}
-        <div className="relative hidden h-[520px] lg:col-span-5 lg:block" style={{ perspective: '1100px' }} aria-hidden="true">
-          <div data-depth="0.3" className="absolute top-4 left-8 w-[330px] will-change-transform">
-            <div className="rounded-3xl border border-white/20 p-6 text-[var(--ok-ink)] shadow-2xl" style={{ background: 'var(--ok-paper)', transform: 'rotate(-6deg)' }}>
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ok-ink-soft)' }}>
-                <span>University APS</span><span className="rounded-full px-2.5 py-0.5 text-white" style={{ background: 'var(--ok-green)' }}>Verified engine</span>
+                <circle cx="565" cy="145" r="116" fill="url(#bokamoso-sun-glow)" />
+                <circle cx="565" cy="145" r="43" fill="#FFEBC2" fillOpacity=".9" />
+                <path d="M72 130c31-24 66-24 97 0 20-17 48-17 67 0" stroke="#FFF9F0" strokeOpacity=".48" strokeWidth="2" strokeLinecap="round" />
+                <path d="M420 82c27-19 57-19 84 0 18-13 39-13 57 0" stroke="#FFF9F0" strokeOpacity=".38" strokeWidth="2" strokeLinecap="round" />
+
+                <path d="M0 350 105 263 157 305 259 157 335 252 423 177 505 274 590 197 760 337V540H0V350Z" fill="url(#bokamoso-ridge-back)" />
+                <path d="m211 225 48-68 37 47-25-9-16-19-18 32-26 17Zm211-48 81 97-47-31-34-66Zm168 20 31 37-40-22-20-18 29 3Z" fill="#FFF9F2" fillOpacity=".68" />
+                <path d="M0 400 92 330 171 370 285 245 363 330 470 250 554 344 650 266 760 374V540H0V400Z" fill="url(#bokamoso-ridge-mid)" />
+                <path d="m285 245 78 85-58-29-24-56-31 41 35-41Zm185 5 84 94-59-39-25-55-28 36 28-36Z" fill="#DCCBD8" fillOpacity=".42" />
+                <path d="m0 454 116-80 90 55 125-91 89 74 115-66 105 70 120-44v168H0V454Z" fill="url(#bokamoso-ridge-front)" />
+                <path d="M0 500c122-42 208-34 300-2 98 34 182 31 273-4 74-29 125-26 187 0v46H0v-40Z" fill="#20182D" fillOpacity=".75" />
+
+                {/* A winding golden route leading toward the open horizon. */}
+                <path d="M120 540c69-75 97-98 164-108 49-7 64-27 91-56 29-32 59-47 93-59 24-9 42-29 55-52" stroke="#F8D98F" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 10" strokeOpacity=".85" />
+                <circle cx="523" cy="265" r="5" fill="#FFF0C8" />
+
+                {/* Small hiker silhouette, standing on the ridge and looking out. */}
+                <g transform="translate(554 328)" fill="#21192F">
+                  <circle cx="0" cy="0" r="9" />
+                  <path d="M-7 12c5-5 12-4 16 1l7 43-10 4-5-27-4 29h-11l4-33-7-13 6-4Z" />
+                  <path d="m-8 15-14 24 5 4 17-19 3-8-11-1Zm17 1 13 18-5 4-15-14-2-7 9-1Z" />
+                  <path d="m-12 52-5 37h8l9-32 5 32h8L10 52H-12Z" />
+                  <path d="M-10 16c-3-8-1-12 5-15l10 2c5 4 7 9 6 17l-5 3-13-2-3-5Z" fill="#563A60" />
+                </g>
+                <path d="M0 540h760" stroke="#E5B34C" strokeOpacity=".32" />
+              </svg>
+
+              <div className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-[#24152F]/35 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.2em] text-white/85 backdrop-blur-md sm:bottom-5 sm:left-5 sm:px-4 sm:text-[10px]">
+                Find your own way forward
               </div>
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="font-display text-6xl font-bold" style={{ color: 'var(--ok-ink-soft)' }}>36</span>
-                <span className="font-display text-2xl text-black/50">/ 42</span>
-              </div>
-              <div className="mt-4 space-y-2 text-xs font-semibold">
-                <div className="flex justify-between rounded-xl bg-black/[0.05] px-3 py-2"><span>Mathematics · 78%</span><span>7 pts</span></div>
-                <div className="flex justify-between rounded-xl bg-black/[0.05] px-3 py-2"><span>English HL · 82%</span><span>7 pts</span></div>
-              </div>
-              <p className="mt-3 text-[11px] text-black/55">Illustrative example · method scale varies by university</p>
+            </div>
+            <div data-depth="0.45" className="absolute right-0 top-0 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[9px] font-bold uppercase tracking-[0.2em] text-white/85 shadow-lg backdrop-blur-lg will-change-transform sm:text-[10px]">
+              Explore · Compare · Plan
             </div>
           </div>
-
-          <div data-depth="0.55" className="absolute top-[210px] right-2 w-[290px] will-change-transform">
-            <div className="rounded-3xl border border-white/30 p-5 shadow-2xl" style={{ background: 'var(--ok-coral-soft)', color: 'var(--ok-ink)', transform: 'rotate(7deg)' }}>
-              <p className="text-xs font-bold uppercase tracking-wider">National NSC pattern</p>
-              <p className="font-display mt-2 text-2xl leading-tight font-bold">Bachelor’s Degree pass pattern met</p>
-              <p className="mt-3 inline-block rounded-full bg-[var(--ok-ink)] px-3 py-1 text-[11px] font-semibold text-white">Estimate · not an official certificate</p>
-            </div>
-          </div>
-
-          <div data-depth="0.8" className="absolute top-[360px] left-0 w-[280px] will-change-transform">
-            <div className="rounded-3xl border border-white/20 p-5 text-white shadow-2xl backdrop-blur-xl" style={{ background: 'rgba(36,21,47,.88)', transform: 'rotate(-3deg)' }}>
-              <p className="text-xs font-bold tracking-wider uppercase" style={{ color: 'var(--ok-amber)' }}>One plan, every route</p>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-white/15 px-3 py-1">University</span>
-                <span className="rounded-full bg-white/15 px-3 py-1">TVET college</span>
-                <span className="rounded-full bg-white/15 px-3 py-1">Career</span>
-              </div>
-              <p className="mt-3 text-xs text-white/75">7-stage personal application tracker</p>
-            </div>
-          </div>
         </div>
 
-        {/* Mobile layered parallax strip */}
-        <div className="relative -mt-4 flex gap-3 overflow-hidden pb-2 lg:hidden" aria-hidden="true">
-          <div data-depth="0.3" className="min-w-[210px] flex-1 rounded-2xl p-4 text-[var(--ok-ink)] shadow-lg will-change-transform" style={{ background: 'var(--ok-paper)' }}>
-            <p className="text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--ok-ink-soft)' }}>APS comparison</p>
-            <p className="font-display mt-1 text-2xl font-bold">26 methods</p>
-          </div>
-          <div data-depth="0.5" className="min-w-[210px] flex-1 rounded-2xl p-4 text-[var(--ok-ink)] shadow-lg will-change-transform" style={{ background: 'var(--ok-coral-soft)' }}>
-            <p className="text-[10px] font-bold tracking-wider uppercase">NSC estimator</p>
-            <p className="font-display mt-1 text-2xl font-bold">7 subjects</p>
-          </div>
-          <div data-depth="0.7" className="min-w-[190px] flex-1 rounded-2xl bg-white/10 p-4 text-white shadow-lg will-change-transform">
-            <p className="text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--ok-amber)' }}>My Plan</p>
-            <p className="font-display mt-1 text-xl font-bold">Track goals</p>
-          </div>
-        </div>
+        <dl className="mt-8 grid grid-cols-2 border-t border-white/15 pt-5 sm:grid-cols-4 lg:mt-10">
+          {REACH.map(([number, label], index) => (
+            <div
+              key={label}
+              className={`px-3 py-2 sm:px-5 ${index > 0 ? 'border-l border-white/15' : ''}`}
+            >
+              <dt className="font-display text-3xl font-semibold tracking-tight text-[var(--ok-amber)] sm:text-4xl">{number}</dt>
+              <dd className="mt-1 text-[10px] leading-snug text-white/65 sm:text-xs">{label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      {/* Soft wave edge into the story section */}
-      <div aria-hidden className="relative -mb-px leading-none">
+      <div aria-hidden="true" className="relative -mb-px leading-none">
         <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block h-8 w-full md:h-14">
           <path d="M0,32 C360,72 1080,-8 1440,32 L1440,64 L0,64 Z" fill="var(--ok-cream)" />
         </svg>

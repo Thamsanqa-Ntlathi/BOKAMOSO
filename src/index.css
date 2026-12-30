@@ -353,7 +353,7 @@ body{color:var(--ok-ink)!important;background-color:var(--ok-cream)!important;
 #root>div>nav button:hover{background:var(--secondary)!important}
 #root>div>nav button[style*="border-color"]{border-color:var(--ok-green)!important}
 #root>div>nav button[style*="background: var(--ok-ink)"]{background:var(--ok-teal)!important;color:var(--ok-cream)!important}
-.bokamoso-hero,#root>header{background:radial-gradient(ellipse at 12% 8%,rgba(229,179,76,.30),transparent 30rem),radial-gradient(ellipse at 88% 74%,rgba(198,90,119,.28),transparent 34rem),linear-gradient(125deg,#24152F 0%,#32163F 54%,#56336E 100%)!important;color:var(--ok-cream)!important}
+.bokamoso-hero,#root>header{background:radial-gradient(ellipse at 76% 12%,rgba(229,179,76,.22),transparent 34rem),radial-gradient(ellipse at 12% 68%,rgba(143,175,208,.20),transparent 34rem),linear-gradient(135deg,#1E2E4A 0%,#3F5277 48%,#62466F 100%)!important;color:var(--ok-cream)!important}
 .bokamoso-hero-orb--amber{background:var(--ok-amber)}
 .bokamoso-hero-orb--rose{background:var(--ok-coral)}
 #root>header h1 span{color:var(--ok-amber)!important}

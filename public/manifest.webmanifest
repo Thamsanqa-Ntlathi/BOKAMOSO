@@ -1,7 +1,7 @@
 {
-  "name": "Bokamoso — Plan Your Future ",
+  "name": "Bokamoso",
   "short_name": "Bokamoso",
-  "description": "Calculate your APS across South African universities, find courses you qualify for, and plan your career route.",
+  "description": "Explore South African universities, APS requirements, TVET colleges and careers. Plan what comes after matric.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

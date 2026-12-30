@@ -140,7 +140,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
               </div>
               <div>
                 <label htmlFor="w-province" className="label-caps">
-                  Province
+                  Province (optional)
                 </label>
                 <select
                   id="w-province"
@@ -157,26 +157,27 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                   ))}
                 </select>
               </div>
-              <div>
-                <label htmlFor="w-school-quintile" className="label-caps">
-                  Public school quintile (optional)
-                </label>
-                <select
-                  id="w-school-quintile"
-                  value={profile.schoolQuintile ?? 'unknown'}
-                  onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
-                  className="mt-2 w-full cursor-pointer rounded-xl border bg-white/70 px-4 py-3 text-base outline-none"
-                  style={{ borderColor: 'var(--ok-border)' }}
-                >
-                  <option value="unknown">I’m not sure</option>
-                  <option value="q1-q3">Public school — Quintile 1, 2 or 3</option>
-                  <option value="q4-q5">Public school — Quintile 4 or 5</option>
-                  <option value="private-or-other">Independent school / other</option>
-                </select>
-                <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
-                  NMU adds 7 Applicant Score points only for public ordinary-school Quintile 1–3 applicants with 50% or higher in Life Orientation. Leave this as “not sure” unless you know your school’s official quintile.
-                </p>
-              </div>
+              <details className="rounded-2xl border bg-white/45 p-4" style={{ borderColor: 'var(--ok-border)' }}>
+                <summary className="cursor-pointer text-sm font-semibold">Optional: extra admission information</summary>
+                <div className="mt-4">
+                  <label htmlFor="w-school-quintile" className="label-caps">Public school quintile</label>
+                  <select
+                    id="w-school-quintile"
+                    value={profile.schoolQuintile ?? 'unknown'}
+                    onChange={(e) => update({ schoolQuintile: e.target.value as LearnerProfile['schoolQuintile'] })}
+                    className="mt-2 w-full cursor-pointer rounded-xl border bg-white px-4 py-3 text-base outline-none"
+                    style={{ borderColor: 'var(--ok-border)' }}
+                  >
+                    <option value="unknown">I’m not sure / Skip this</option>
+                    <option value="q1-q3">Public school — Quintile 1, 2 or 3</option>
+                    <option value="q4-q5">Public school — Quintile 4 or 5</option>
+                    <option value="private-or-other">Independent school / other</option>
+                  </select>
+                  <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                    This is only used for a specific NMU Applicant Score adjustment. If you are unsure, leave the default.
+                  </p>
+                </div>
+              </details>
             </div>
             <div>
               <span className="label-caps">What excites you? (pick any)</span>
@@ -216,77 +217,57 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
         {/* ── Step 1: Marks ── */}
         {step === 1 && (
           <div className="animate-rise mt-10">
-            <p className="max-w-2xl" style={{ color: 'var(--ok-ink-soft)' }}>
-              Enter your subject percentages as they appear on your report. Include Life Orientation — some
-              universities count it. English is required for every calculation.
-            </p>
-            <div className="mt-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4" style={{ background: 'rgba(255,255,255,.72)', border: '1px solid var(--ok-border)' }}>
+              <div>
+                <p className="text-sm font-semibold">Your subject results</p>
+                <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Choose each subject and type the percentage from your report.</p>
+              </div>
+              <span className="rounded-full px-3 py-1.5 text-xs font-bold" style={{ background: 'var(--ok-ink)', color: 'var(--ok-paper)' }}>{marksCount} / 6 marks entered</span>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {profile.subjects.map((row, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col gap-3 rounded-2xl bg-white/70 p-4 shadow-sm sm:flex-row sm:items-center"
-                >
-                  <select
-                    aria-label="Subject"
-                    value={row.subject}
-                    onChange={(e) => setSubject(i, { subject: e.target.value })}
-                    className="min-w-0 flex-1 cursor-pointer rounded-lg border bg-white px-3 py-2.5 text-sm outline-none sm:text-base"
-                    style={{ borderColor: 'var(--ok-border)' }}
-                  >
-                    {SUBJECTS.filter(
-                      (s) => s.key === row.subject || !profile.subjects.some((r, j) => j !== i && r.subject === s.key),
-                    ).map((s) => (
-                      <option key={s.key} value={s.key}>
-                        {s.label}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="range"
-                      min={0}
-                      max={100}
-                      aria-label={`${subjectLabel(row.subject)} mark`}
-                      value={typeof row.mark === 'number' ? row.mark : 0}
-                      onChange={(e) => setSubject(i, { mark: Number(e.target.value) })}
-                      className="w-32 accent-[var(--ok-teal-deep)] sm:w-40"
-                    />
-                    <div className="relative w-24">
+                <div key={row.subject} className="rounded-2xl border bg-white/80 p-4 shadow-sm" style={{ borderColor: 'var(--ok-border)' }}>
+                  <label htmlFor={`subject-${i}`} className="mb-2 block text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>Subject {i + 1}</label>
+                  <div className="flex items-center gap-2">
+                    <select
+                      aria-label={`Subject ${i + 1}`}
+                      value={row.subject}
+                      onChange={(e) => setSubject(i, { subject: e.target.value })}
+                      className="min-w-0 flex-1 rounded-xl border bg-white px-3 py-3 text-sm outline-none"
+                      style={{ borderColor: 'var(--ok-border)' }}
+                    >
+                      {SUBJECTS.filter((subject) => subject.key === row.subject || !profile.subjects.some((r, j) => j !== i && r.subject === subject.key)).map((subject) => (
+                        <option key={subject.key} value={subject.key}>{subject.label}</option>
+                      ))}
+                    </select>
+                    <div className="relative w-24 shrink-0">
                       <input
+                        id={`subject-${i}`}
                         type="number"
+                        inputMode="numeric"
                         min={0}
                         max={100}
+                        step={1}
                         aria-label={`${subjectLabel(row.subject)} mark in percent`}
                         value={row.mark === '' ? '' : row.mark}
-                        placeholder="—"
+                        placeholder="%"
                         onChange={(e) => {
-                          const v = e.target.value
-                          // Preserve what the learner entered. The APS validation
-                          // layer must be able to flag an invalid value instead
-                          // of silently converting it into a different mark.
-                          setSubject(i, { mark: v === '' ? '' : Number(v) })
+                          const value = e.target.value
+                          setSubject(i, { mark: value === '' ? '' : Number(value) })
                         }}
-                        className="w-full rounded-lg border bg-white px-3 py-2.5 text-center text-sm outline-none"
+                        className="w-full rounded-xl border bg-white px-3 py-3 pr-7 text-center text-base font-semibold outline-none focus:ring-2"
                         style={{ borderColor: 'var(--ok-border)' }}
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-                        %
-                      </span>
+                      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>%</span>
                     </div>
                     {profile.subjects.length > 1 && (
-                      <button
-                        onClick={() => removeSubject(i)}
-                        aria-label={`Remove ${subjectLabel(row.subject)}`}
-                        className="cursor-pointer rounded-full p-2 text-lg leading-none transition-colors hover:bg-black/10"
-                        style={{ color: 'var(--ok-ink-soft)' }}
-                      >
-                        ×
-                      </button>
+                      <button type="button" onClick={() => removeSubject(i)} aria-label={`Remove ${subjectLabel(row.subject)}`} className="rounded-full px-2 py-2 text-lg hover:bg-black/5" style={{ color: 'var(--ok-ink-soft)' }}>×</button>
                     )}
                   </div>
                 </div>
               ))}
             </div>
+            <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Tip: enter a whole percentage from 0 to 100. Life Orientation is included because some institutions count it and others do not.</p>
             {profile.subjects.length < SUBJECTS.length && (
               <button
                 onClick={addSubject}

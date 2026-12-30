@@ -4,7 +4,11 @@ import { TVET_COLLEGE_NAMES } from '@/data/tvetCollegeNames'
 import { UNIVERSITIES } from '@/data/universities'
 import { CAREERS } from '@/data/careers'
 
-const STORAGE_KEY = 'bokamoso-planner-v1'
+export const PLANNER_STORAGE_KEY = 'bokamoso-planner-v1'
+
+export function plannerStorageKey(scope = 'guest'): string {
+  return scope === 'guest' ? PLANNER_STORAGE_KEY : `${PLANNER_STORAGE_KEY}:${scope}`
+}
 
 export interface PersonalMilestone {
   id: string
@@ -83,13 +87,18 @@ export function parsePlannerState(raw: string | null): PlannerState {
 const toggle = (items: string[], item: string, cap = 100) =>
   items.includes(item) ? items.filter((entry) => entry !== item) : items.length < cap ? [...items, item] : items
 
-export function usePlanner() {
+export function usePlanner(scope = 'guest') {
+  const key = plannerStorageKey(scope)
   const [state, setState] = useState<PlannerState>(() => {
-    try { return parsePlannerState(localStorage.getItem(STORAGE_KEY)) } catch { return EMPTY }
+    try { return parsePlannerState(localStorage.getItem(key)) } catch { return EMPTY }
   })
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) } catch { /* private browsing or quota limits */ }
-  }, [state])
+    try { localStorage.setItem(key, JSON.stringify(state)) } catch { /* private browsing or quota limits */ }
+  }, [state, key])
+
+  const replaceState = useCallback((next: PlannerState) => {
+    setState(parsePlannerState(JSON.stringify(next)))
+  }, [])
 
   const toggleProgramme = useCallback((id: string) => {
     if (!SAFE_ID(id)) return
@@ -138,6 +147,6 @@ export function usePlanner() {
   const clearPlanner = useCallback(() => setState(EMPTY), [])
   return {
     state, toggleProgramme, toggleCompare, toggleTvetOffering, toggleUniversity, toggleTvetCollege,
-    toggleCareer, setApplicationStage, addMilestone, removeMilestone, clearPlanner,
+    toggleCareer, setApplicationStage, addMilestone, removeMilestone, clearPlanner, replaceState,
   }
 }

@@ -580,6 +580,34 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
   assert.equal(umpCourses.length, 7)
   const umpFp = COURSES.find((course) => course.id === 'ump-bed-foundation-phase')
   assert.equal(umpFp?.minApsBySubject?.['maths-lit'], 27)
+  assert.equal(umpFp?.apsMethod, 'ump-foundation-phase-half-lo',
+    'Only the UMP Foundation Phase BEd route explicitly verifies half-weighted Life Orientation')
+  const umpProfile = profile([
+    ['english-hl', 100], ['afrikaans-fal', 100], ['maths', 100], ['geography', 100],
+    ['history', 100], ['accounting', 100], ['life-orientation', 100],
+  ])
+  const umpFpMatch = evaluateCourse(umpFp, ump, umpProfile)
+  assert.equal(umpFpMatch.aps.reviewNotes?.length ?? 0, 0,
+    'The official Foundation Phase BEd route should use its verified half-LO formula without an APS-method review flag')
+  const umpOtherRoute = evaluateCourse({
+    id: 'test-ump-unverified-general-route', uni: 'ump', name: 'UMP unverified general route',
+    faculty: 'Test', minAps: 1, requirements: [], careers: [],
+  }, ump, umpProfile)
+  assert.equal(umpOtherRoute.status, 'review',
+    'Other UMP programme routes must remain review-only until the general LO weighting is confirmed')
+  assert.ok(umpOtherRoute.aps.reviewNotes?.some((note) => note.includes('half-Life Orientation weighting is explicitly published')),
+    'Other UMP programmes must explain why the seven-subject score remains an estimate')
+  assert.ok(umpOtherRoute.gaps.some((gap) => gap.includes('not published the half-Life Orientation weighting')),
+    'Non-Foundation Phase UMP matches must display the unresolved weighting in their learner-facing review gaps')
+  const umpLowEstimate = evaluateCourse({
+    id: 'test-ump-unverified-low-route', uni: 'ump', name: 'UMP unverified low-score route',
+    faculty: 'Test', minAps: 42, requirements: [], careers: [],
+  }, ump, profile([
+    ['english-hl', 10], ['afrikaans-fal', 10], ['maths', 10], ['geography', 10],
+    ['history', 10], ['accounting', 10], ['life-orientation', 10],
+  ]))
+  assert.equal(umpLowEstimate.status, 'review',
+    'An unverified UMP APS method must not be presented as a firm miss below a programme floor')
   const umpHcert = COURSES.find((course) => course.id === 'ump-higher-certificate-ict-user-support')
   assert.equal(evaluateCourse(umpHcert, ump, profile([
     ['english-hl', 60], ['maths', 60], ['afrikaans-fal', 50], ['geography', 50], ['history', 50], ['accounting', 50], ['life-orientation', 60],
@@ -732,6 +760,40 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
     'One failed subject can meet the six-of-seven NSC endorsement threshold, but a below-30 APS band still requires source confirmation')
   assert.ok(!cutOneFail.gaps.some((gap) => gap.includes('at least 6 of the 7 subjects')),
     'Exactly one failed subject must not violate CUT’s six-of-seven endorsement rule')
+
+  // UKZN's 2027 prospectus requires English and Mathematics/Maths Literacy
+  // in the six-subject APS basket when more than seven subjects were taken.
+  // A high provisional top-six total must not conceal either missing core mark.
+  const ukznUniversity = UNIVERSITY_MAP.ukzn
+  const ukznMissingCoreProfile = profile([
+    ['afrikaans-hl', 88], ['sepedi-fal', 87], ['geography', 86],
+    ['history', 85], ['accounting', 84], ['business-studies', 83],
+    ['economics', 82], ['life-sciences', 81],
+  ])
+  const ukznMissingCoreAps = computeAps(ukznUniversity, ukznMissingCoreProfile)
+  assert.equal(ukznMissingCoreAps.counted.length, 6,
+    'UKZN may display a provisional six-subject estimate while the core marks are absent')
+  assert.ok(ukznMissingCoreAps.notes.some((note) => note.includes('UKZN requires English')),
+    'UKZN must explain when English is missing from a more-than-seven-subject basket')
+  assert.ok(ukznMissingCoreAps.notes.some((note) => note.includes('UKZN requires Mathematics')),
+    'UKZN must explain when Mathematics or Mathematical Literacy is missing from a more-than-seven-subject basket')
+  const ukznCoreTestCourse = {
+    id: 'test-ukzn-missing-core-basket',
+    uni: 'ukzn',
+    name: 'UKZN missing core APS basket test',
+    faculty: 'Test',
+    minAps: 30,
+    requirements: [],
+    careers: [],
+  }
+  const ukznMissingCoreMatch = evaluateCourse(ukznCoreTestCourse, ukznUniversity, ukznMissingCoreProfile)
+  assert.equal(ukznMissingCoreMatch.aps.total, 42,
+    'The deliberately partial UKZN basket should expose why an apparently strong provisional total needs review')
+  assert.equal(ukznMissingCoreMatch.status, 'review',
+    'UKZN must not show a confirmed qualification when its compulsory six-subject core basket is incomplete')
+  assert.ok(ukznMissingCoreMatch.gaps.some((gap) => gap.includes('UKZN’s 2027 rule requires English and Mathematics')),
+    'UKZN results must explain which compulsory APS basket rule is still incomplete')
+
   return { cut, cutNscOnlyCourse, cutRadiography }
 }
 

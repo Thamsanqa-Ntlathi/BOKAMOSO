@@ -5148,6 +5148,7 @@ COURSES.push(
     uni: 'ump',
     name: 'Bachelor of Education in Foundation Phase Teaching',
     faculty: 'Faculty of Education',
+    apsMethod: 'ump-foundation-phase-half-lo',
     minAps: 26,
     minApsBySubject: { maths: 26, 'maths-lit': 27 },
     nscEndorsement: 'bachelor',
