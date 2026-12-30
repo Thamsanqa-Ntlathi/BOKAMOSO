@@ -248,7 +248,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         min={0}
                         max={100}
                         step={1}
-                        aria-label={`${subjectLabel(row.subject)} percentage`}
+                        aria-label={`${subjectLabel(row.subject)} mark in percent`}
                         value={row.mark === '' ? '' : row.mark}
                         placeholder="%"
                         onChange={(e) => {
