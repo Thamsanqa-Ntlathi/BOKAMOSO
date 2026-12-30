@@ -1,6 +1,6 @@
 # Central University of Technology (CUT) admissions audit
 
-**Checked:** 26 December 2026  
+**Checked:** 30 December 2026  
 **Primary APS source:** [CUT Admission Points](https://www.cut.ac.za/admission-points-ap)  
 **Calendar cross-check:** [CUT Calendar 2026](https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf)  
 **Programme sources:** direct official links are recorded on each course in the registry.
@@ -20,7 +20,7 @@ CUT's current Admission Points page and 2026 Calendar describe a score based on 
 | 30–39% | 2 |
 | Below 30% | Not stated in the published table |
 
-The 2026 Calendar, printed page 157, section 3.11.9.5, begins the NSC table at 30%. It does not publish a value for 0–29%. Bokamoso provisionally assigns zero to a selected mark below 30% and puts the result into **Confirm with institution**. The separate official points page also begins at 30%; an older 2019 calendar has a 0–29%=0 band, but that historical table is not treated as proof of the current rule.
+The 2026 Calendar, printed page 157, section 3.11.9.5, begins the NSC table at 30%. It does not publish a value for 0–29%. The separate current official points page also begins at 30%. Historical corroboration only: earlier official CUT reference guides for 2016–2017, 2017–2018 and 2018–2019 explicitly show 0–29%=0 ([2016–2017 guide](https://www.cut.ac.za/wp-content/uploads/2013/04/Study-Reference-Guide-2016-2017.pdf), [2017–2018 guide](https://www.cut.ac.za/wp-content/uploads/2013/04/CUT-Reference-Guide-2017-2018.pdf), [2018–2019 guide](https://cms.cut.ac.za/Files/Froala/3027ee78-0471-40d0-b56d-3314730745ce.pdf)). These older guides do not override the current 2026 Calendar or points page. Bokamoso therefore provisionally assigns zero to a selected mark below 30% and puts the result into **Confirm with institution**; the lower-band treatment remains unconfirmed for the current intake.
 
 Section 3.11.9.6 states that an applicant scoring 22–26 points must undergo a selection test and must have at least NSC Level 4 (50–59%) in Life Orientation; even a higher LO mark contributes only one point. The current Admission Points webpage describes the 22–26 selection test as something candidates may be required to undergo, subject to programme vacancies. Bokamoso therefore keeps 22–26 outcomes in review rather than treating them as automatic eligibility.
 
@@ -61,7 +61,7 @@ CUT's current programme pages use the label **Computer Science** for some school
 
 ## Regression coverage
 
-The test suite checks the CUT conversion boundaries, best-six plus one LO point, provisional handling of the unpublished below-30 band, APS maximum, 22–26 selection-test review, below-22 published rule, Dean discretion review, Mathematics-only engineering rule, diploma endorsement checks, IT/Computer Science manual-review mapping, ECP score bounds and Radiography subject requirements.
+The test suite checks the published 30% lower boundary, the provisional 29% score and review flag, best-six plus one LO point, provisional handling of the unpublished below-30 band, APS maximum, 22–26 selection-test review, below-22 published rule, Dean discretion review, Mathematics-only engineering rule, diploma endorsement checks, IT/Computer Science manual-review mapping, ECP score bounds and Radiography subject requirements.
 
 
 ## Official Calendar clause reconciliation — 26 December 2026
@@ -75,3 +75,8 @@ The 2026 Calendar, printed page 157, gives more detail than the current Admissio
 The current official [Admission Points page](https://www.cut.ac.za/admission-points-ap) repeats the scale from 30%, 27-point general minimum, 1-point LO cap and 22–26 selection possibility, but phrases the selection test as “may be required” subject to vacancies. Bokamoso preserves the Calendar's stronger wording by keeping scores from 22–26 in review; it does not show a qualifying status without the selection decision.
 
 Primary source: [CUT Calendar 2026](https://cms.cut.ac.za/Files/Froala/eb2a99cd-f346-42c9-9aae-3598ecd7dfab.pdf), printed page 157, clauses 3.11.9.5–3.11.9.8.
+
+
+## Historical published lower-band cross-check — 30 December 2026
+
+The official CUT reference guides for 2016–2017, 2017–2018 and 2018–2019 include a 0–29%=0 NSC band. This historical evidence supports Bokamoso's provisional zero fallback, but it does not establish the rule for the current intake: the 2026 Calendar and the current Admission Points page both omit a below-30 entry. No scoring certainty is inferred from the older guides. The calculator continues to assign zero provisionally and puts every result with a selected subject below 30% into institutional review until CUT publishes or confirms the current boundary.
