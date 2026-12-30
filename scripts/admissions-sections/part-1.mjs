@@ -490,6 +490,29 @@ const profile = (subjects) => ({
     assert.ok(spuBonusSelection.counted.some((item) => item.subject === 'maths'), 'SPU must retain Mathematics in the basket when its bonus lifts the score')
     assert.ok(spuBonusSelection.counted.some((item) => item.subject === 'sepedi-hl'), 'SPU must retain a Home Language in the basket when its bonus lifts the score')
 
+    // A cross-university ceiling regression: give one realistic NSC profile
+    // full marks in every entered subject and verify each configured general
+    // calculator reaches the maximum allowed by that profile's subject mix.
+    // This catches subject selection that accidentally drops a compulsory or
+    // bonus-bearing component despite every mark being 100%.
+    const universalPerfectProfile = {
+      ...profile([
+        ['english-hl', 100], ['sepedi-fal', 100], ['maths', 100],
+        ['life-orientation', 100], ['physical-sciences', 100], ['life-sciences', 100],
+        ['geography', 100], ['history', 100], ['accounting', 100],
+        ['business-studies', 100], ['economics', 100], ['cat', 100], ['it', 100], ['egd', 100],
+      ]),
+      schoolQuintile: 'q1-q3',
+    }
+    for (const university of Object.values(UNIVERSITY_MAP)) {
+      const ceiling = computeAps(university, universalPerfectProfile)
+      assert.equal(
+        ceiling.total,
+        ceiling.max,
+        `${university.short} must reach its displayed APS maximum when all entered eligible marks are 100% (counted: ${ceiling.counted.map((item) => item.subject).join(', ')})`,
+      )
+    }
+
     // SMU: 1–7 scale on 7 named subjects incl. LO vs BSc 6-subject excl. LO override.
     const smuSeven = computeAps(UNIVERSITY_MAP.smu, profile([
       ['english-hl', 70], ['maths', 70], ['physical-sciences', 70], ['life-sciences', 70], ['accounting', 60], ['geography', 50], ['life-orientation', 60],
