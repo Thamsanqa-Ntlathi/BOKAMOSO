@@ -32,21 +32,26 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-24 md:px-8 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pt-20 lg:pb-28">
         <div className="lg:col-span-7">
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase" style={{ color: 'var(--ok-amber)' }}>
-            <span className="h-2 w-2 rounded-full" style={{ background: 'var(--ok-amber)' }} aria-hidden />
-            For South African learners · Grades 10–12 &amp; matriculants
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.16em] uppercase shadow-lg backdrop-blur-md" style={{ color: 'var(--ok-amber)' }}>
+            <span className="h-2 w-2 rounded-full shadow-[0_0_14px_var(--ok-amber)]" style={{ background: 'var(--ok-amber)' }} aria-hidden />
+            A clearer path after school · Built for South African learners
           </p>
           <h1 className="font-display animate-rise mt-6 leading-[0.92] font-semibold tracking-tight" style={{ fontSize: 'clamp(3.8rem, 11vw, 8.8rem)' }}>
             Boka<span style={{ color: 'var(--ok-amber)' }}>moso</span>
           </h1>
-          <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
-            <em className="font-display text-2xl text-white">Your future, mapped.</em> Enter your marks once — compare 26 public universities with configured APS/AP methods, national NSC pass patterns, 50 TVET colleges and 46 career routes.
-          </p>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/65">
-            Programme-specific rules that need manual confirmation are clearly labelled. Recommendations are guidance, never guarantees of admission or employment.
+          <div className="animate-rise mt-7 max-w-2xl">
+            <p className="font-display text-3xl font-semibold leading-tight text-white md:text-4xl">
+              Your future is bigger than one result.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+              Turn your school marks into a clearer picture of what comes next. Explore university courses, TVET routes and careers — all in one place.
+            </p>
+          </div>
+          <p className="mt-4 max-w-xl text-xs leading-relaxed text-white/60 md:text-sm">
+            Start with what you know. Discover what is possible. Programme-specific rules that need confirmation are clearly labelled; results are guidance, not admission guarantees.
           </p>
 
-          <div className="animate-rise mt-9 flex flex-wrap items-center gap-4">
+          <div className="animate-rise mt-8 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onStart}
@@ -86,9 +91,12 @@ export default function Hero({ onStart, onChat, onExploreSpiral, hasResults }: P
         </div>
 
         {/* 3D Parallax layered cards (Feature 9) — desktop stage */}
-        <div className="relative hidden h-[520px] lg:col-span-5 lg:block" style={{ perspective: '1100px' }} aria-hidden="true">
+        <div className="relative hidden h-[560px] lg:col-span-5 lg:block" style={{ perspective: '1100px' }} aria-hidden="true">
+          <div data-depth="0.18" className="absolute top-0 right-0 z-20 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/85 shadow-xl backdrop-blur-lg">
+            Explore · Compare · Plan
+          </div>
           <div data-depth="0.3" className="absolute top-4 left-8 w-[330px] will-change-transform">
-            <div className="rounded-3xl border border-white/20 p-6 text-[var(--ok-ink)] shadow-2xl" style={{ background: 'var(--ok-paper)', transform: 'rotate(-6deg)' }}>
+            <div className="rounded-3xl border border-white/30 p-6 text-[var(--ok-ink)] shadow-[0_30px_90px_rgba(0,0,0,.38)]" style={{ background: 'linear-gradient(145deg,var(--ok-paper),#F4E9D7)', transform: 'rotate(-6deg)' }}>
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ok-ink-soft)' }}>
                 <span>University APS</span><span className="rounded-full px-2.5 py-0.5 text-white" style={{ background: 'var(--ok-green)' }}>Verified engine</span>
               </div>
