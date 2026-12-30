@@ -243,8 +243,10 @@ export function useStudentCloudSync({
   }, [replaceProfile, replacePlanner])
 
   const useCloudBackup = useCallback(() => {
-    if (pendingCloud?.profile) replaceProfile(pendingCloud.profile)
-    if (pendingCloud?.planner) replacePlanner(pendingCloud.planner)
+    // Restore the cloud snapshot exactly. A missing row represents an empty
+    // copy, so clear that part of the device state rather than merging stale data.
+    replaceProfile(pendingCloud?.profile ?? parseStoredProfile(null))
+    replacePlanner(pendingCloud?.planner ?? parsePlannerState(null))
     setPendingCloud(null)
     setChoiceMode(null)
     setSyncEnabled(true)
