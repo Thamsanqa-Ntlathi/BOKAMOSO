@@ -140,7 +140,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
               </div>
               <div>
                 <label htmlFor="w-province" className="label-caps">
-                  Province
+                  Province (optional)
                 </label>
                 <select
                   id="w-province"
