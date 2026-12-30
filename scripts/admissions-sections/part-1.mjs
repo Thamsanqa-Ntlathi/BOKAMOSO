@@ -230,6 +230,23 @@ const profile = (subjects) => ({
   assert.equal(witsBcomMatch.aps.max, 56, 'Wits seven-subject APS maximum should be 56')
   assert.equal(witsBcomMatch.status, 'qualify', 'A profile meeting the Wits BCom APS and subject minima should meet the listed minimums')
 
+  // Wits must rank the basket by the points each subject contributes. With
+  // eight tied 100% marks, pure Mathematics must displace an ordinary subject
+  // because the official Wits table gives Mathematics an extra two points.
+  const witsBonusSelection = computeAps(wits, profile([
+    ['english-hl', 100], ['life-orientation', 100],
+    ['afrikaans-hl', 100], ['afrikaans-fal', 100],
+    ['isizulu-hl', 100], ['isizulu-fal', 100],
+    ['sesotho-hl', 100], ['maths', 100],
+  ]))
+  assert.equal(witsBonusSelection.total, 56, 'Wits must include pure Mathematics when its two-point bonus makes it part of the best seven')
+  assert.ok(witsBonusSelection.counted.some((item) => item.subject === 'maths'), 'Wits best-seven selection must not drop bonus-bearing Mathematics in a tied-mark profile')
+  const witsMathsLitOnly = computeAps(wits, profile([
+    ['english-hl', 100], ['maths-lit', 100], ['life-orientation', 100],
+    ['afrikaans-hl', 100], ['isizulu-hl', 100], ['sepedi-hl', 100], ['geography', 100],
+  ]))
+  assert.equal(witsMathsLitOnly.max, 54, 'Wits maximum must reflect the absence of the pure-Mathematics bonus on a Maths Literacy-only profile')
+
   for (const course of witsHealth) {
     const match = evaluateCourse(course, wits, perfectWitsProfile)
     assert.equal(match.status, 'review', `${course.id} must remain review-only because CI/NBT are not modelled`)
@@ -460,6 +477,18 @@ const profile = (subjects) => ({
       ['english-hl', 70], ['afrikaans-hl', 70], ['maths', 70], ['geography', 70], ['history', 70], ['accounting', 70], ['life-orientation', 70],
     ]))
     assert.ok(spuTwoHl.reviewNotes?.length, 'SPU must flag multi-HL bonus stacking for review')
+
+    // SPU ranks the six-subject basket after Mathematics/Home Language bonuses;
+    // raw-mark selection can otherwise leave a perfect profile at 52/56.
+    const spuBonusSelection = computeAps(UNIVERSITY_MAP.spu, profile([
+      ['english-fal', 100], ['afrikaans-fal', 100], ['isizulu-fal', 100],
+      ['sesotho-fal', 100], ['sepedi-fal', 100], ['setswana-fal', 100],
+      ['maths', 100], ['sepedi-hl', 100], ['life-orientation', 100],
+    ]))
+    assert.equal(spuBonusSelection.total, 56, 'SPU must include available Mathematics and Home Language bonuses when choosing its best six subjects')
+    assert.equal(spuBonusSelection.max, 56, 'SPU maximum must reflect the bonuses available in the selected six-subject basket')
+    assert.ok(spuBonusSelection.counted.some((item) => item.subject === 'maths'), 'SPU must retain Mathematics in the basket when its bonus lifts the score')
+    assert.ok(spuBonusSelection.counted.some((item) => item.subject === 'sepedi-hl'), 'SPU must retain a Home Language in the basket when its bonus lifts the score')
 
     // SMU: 1–7 scale on 7 named subjects incl. LO vs BSc 6-subject excl. LO override.
     const smuSeven = computeAps(UNIVERSITY_MAP.smu, profile([
