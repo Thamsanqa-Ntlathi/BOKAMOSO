@@ -61,6 +61,15 @@ student_plans stores saved programme, university, TVET, career, comparison, appl
 
 Both tables are keyed by Clerk's user ID as text. RLS policies compare that key to the verified JWT sub claim. The student_plans row depends on the corresponding profile row and is written after it.
 
+## Additional verification — 30 December 2026
+
+- Web production build: passed (TypeScript and Vite).
+- Full repository test suite: passed.
+- Browser end-to-end suite: passed after installing Chromium's system libraries in the test sandbox. Covered wizard validation, APS display, planner persistence, malformed/quota storage, Guide consent boundaries, careers, NSC checks, TVET filters, responsive layouts and console/overflow checks.
+- Mobile TypeScript checks: passed for the shared library, Explorer and Planner.
+- Expo export: both Explorer and Planner successfully bundled for Android and iOS. These are JavaScript/native asset exports, not signed installable store packages.
+- Mobile dependency audit: three moderate findings remain through Expo's transitive `@expo/fingerprint → minimatch` dependency. The available automated fix proposes downgrading Expo to 52, which is a breaking change; that downgrade was not applied. Review a compatible upstream Expo/fingerprint update before store release.
+
 ## Verification still outstanding
 
 - Push a commit after linking GitHub and confirm Vercel creates a preview deployment automatically.
