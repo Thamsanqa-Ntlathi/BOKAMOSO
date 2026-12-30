@@ -104,7 +104,7 @@ The DHET occupational programme list is a dated source snapshot, not a guarantee
 ## Technology
 
 - React 19, TypeScript, Vite, Tailwind CSS and shadcn/ui / Radix UI (web)
-- Node HTTP API server (`server/`) with esbuild-bundled shared APS engine and OpenAI-compatible chat provider
+- Node HTTP API server (`server/`) with esbuild-bundled shared APS engine and OpenAI Responses API function calling against verified, read-only retrieval tools
 - Expo SDK 58 / React Native workspaces for two native mobile apps (`mobile/explorer`, `mobile/planner`, `mobile/shared`)
 - GitHub Pages deployment through GitHub Actions after full CI and release gates
 
@@ -232,6 +232,6 @@ The pull-request CI runs clean dependency installation, the blocking moderate+ n
 
 The service worker uses network-first navigation and stores the last successful application HTML for later offline launches. This is a last-known-good fallback after at least one successful online visit; it is not an offline-first first-install experience. Static resources are also cached for network-failure fallback.
 
-The Guide supports a server-side OpenAI-compatible model path (`server/` `/api/guide` with `AI_API_KEY`) grounded in retrieved verified records with anti-invention instructions, and falls back to clearly labelled, source-linked verified retrieval answers when no server URL/key is configured or the API is unreachable. Marks are excluded from model prompts unless the learner explicitly enables consent.
+The Guide supports the OpenAI Responses API through the server-only `AI_API_KEY`, with four strict, read-only tools for university programmes, TVET routes, career profiles and institution APS methods. It queries the verified data snapshot, disables provider response storage, enforces a small tool-call/time budget, strips marks/interests/precomputed APS unless the learner consents, and falls back to clearly labelled source-linked retrieval when the model is not configured or unreachable. The website still needs the deployed API URL in `VITE_GUIDE_API_URL`; the API key must never be placed in a browser or mobile build.
 
 The latest verified branch-head CI run is recorded in the pull request. Production deployment and PR merge remain separate release decisions.

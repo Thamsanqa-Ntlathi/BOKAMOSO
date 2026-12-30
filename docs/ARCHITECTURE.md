@@ -41,8 +41,9 @@ It handles multiple Home Languages, non-LO 20-credit counts, designated Bachelor
 2. Server validates payload size, field types, marks and character limits, and applies CORS allow-listing and per-IP rate limiting.
 3. Retrieval ranks relevant verified universities, programme records, non-discovery TVET listings and careers. The full snapshot is never pasted into the model prompt — only selected context and method-gap notes are included.
 4. System instructions prohibit invented formulas, eligibility promises and conflating source years or open intakes.
-5. OpenAI-compatible Chat Completions request runs with a timeout and temperature 0.2. Credentials are read from `AI_API_KEY` on the server and never returned. Output gets an explicit correction if it contains guaranteed-admission language.
-6. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client also falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` is absent or unreachable.
+5. The server calls the OpenAI Responses API with a configurable model (default `gpt-6.3-astra`), response storage disabled, a bounded output budget and four strict, read-only function tools for university programmes, TVET routes, careers and university scoring methods. Tools query only the generated verified snapshot; the model cannot write learner records, change application data or calculate APS. Credentials are read from `AI_API_KEY` on the server and never returned. Output gets an explicit correction if it contains guaranteed-admission language.
+6. Tool execution is limited to six calls across at most three model turns and shares a server-side deadline. TVET discovery-only leads are excluded and source/intake status remains explicit. Learner marks, interests and precomputed APS results are stripped server-side unless consent is true.
+7. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client also falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` is absent or unreachable.
 
 ### Server APS completeness statuses (`POST /api/v1/aps`)
 

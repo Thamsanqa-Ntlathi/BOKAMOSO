@@ -16,7 +16,7 @@ services:
       - key: ALLOWED_ORIGINS
         value: https://thamsanqa-ntlathi.github.io
       - key: AI_MODEL
-        value: gpt-5.4-mini
+        value: gpt-6.3-astra
       - key: AI_BASE_URL
         value: https://api.openai.com/v1
       - key: AI_TIMEOUT_MS
