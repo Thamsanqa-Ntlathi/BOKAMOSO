@@ -48,10 +48,14 @@ const modelPrompts = []
 const aiApi = createGuideServer({
   snapshot, admissions, apiKey: 'E2E_SECRET_KEY',
   allowedOrigins: allowed,
-  fetchImpl: async (_url, init) => {
+  fetchImpl: async (url, init) => {
+    assert.ok(url.endsWith('/responses'), 'Browser Guide integration must exercise the Responses API')
     const body = JSON.parse(init.body)
-    modelPrompts.push(body.messages.map((m) => m.content).join('\n'))
-    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Grounded E2E model answer: compare the published subject minimums and confirm them on the official programme source.' } }] }) }
+    modelPrompts.push(body.instructions + '\n' + JSON.stringify(body.input))
+    assert.equal(body.store, false, 'Guide Responses API storage must be disabled')
+    return { ok: true, json: async () => ({
+      output_text: 'Grounded E2E model answer: compare the published subject minimums and confirm them on the official programme source.',
+    }) }
   },
 })
 await new Promise((resolve) => aiApi.listen(0, '127.0.0.1', resolve))
