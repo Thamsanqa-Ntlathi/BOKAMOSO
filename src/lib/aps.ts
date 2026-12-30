@@ -977,9 +977,10 @@ export function computeAps(
     }
 
     case 'ump': {
-      // UMP official FP BEd page & 2026 Almanac G.2.2: four compulsories (English,
-      // one other recognised language, Maths/ML, LO) plus three best electives.
-      // Scale 1–7; LO achievement rating divided by 2 (max 3.5 LO; max 45.5 total).
+      // UMP's 2026 Almanac confirms the seven-subject basket (four compulsories
+      // plus three electives). The half-LO weighting is explicitly published on
+      // the Foundation Phase BEd page only; other routes remain review-only until
+      // UMP confirms whether that weighting applies across programmes.
       const english = bestIn(marks, ENGLISH)
       const otherLanguage = bestIn(marks.filter((m) => LANGUAGES.includes(m.subject) && !isEnglish(m.subject)), LANGUAGES)
       const maths = bestIn(marks, MATHS_ANY)
@@ -1003,7 +1004,11 @@ export function computeAps(
       if (!maths) res.notes.push('Add Mathematics or Mathematical Literacy to complete UMP’s compulsory subjects.')
       if (!lo) res.notes.push('Add Life Orientation to complete UMP’s prescribed seven subjects (LO is scored at half its achievement rating).')
       if (electives.length < 3) res.notes.push(`Only ${electives.length} of the three elective subjects for UMP are entered. Add more elective subject marks for a complete UMP APS estimate.`)
-      res.notes.push('UMP publishes the seven-subject basket (four compulsories plus three best electives) and 1–7 scale with Life Orientation’s achievement rating divided by 2 (maximum 3.5 from LO, 45.5 overall) on its Foundation Phase BEd page. Other UMP programme pages publish APS floors and subject minima without restating LO weighting, so cross-programme confirmation is advised.')
+      res.notes.push('UMP’s 2026 Almanac confirms the prescribed seven-subject basket: English, another recognised language, Mathematics or Mathematical Literacy, Life Orientation, and three electives. The Foundation Phase BEd page explicitly divides the Life Orientation achievement rating by two (maximum 45.5 overall). Other UMP programme pages do not restate that weighting.')
+      if (courseMethod !== 'ump-foundation-phase-half-lo') {
+        res.reviewNotes ??= []
+        res.reviewNotes.push('UMP’s general seven-subject basket is confirmed in its 2026 Almanac, but the half-Life Orientation weighting is explicitly published on the Foundation Phase BEd page only. Bokamoso displays this seven-subject score as an estimate for this other programme; keep the match under review until UMP confirms the correct Life Orientation weighting and programme-specific APS method.')
+      }
       for (const m of marks.filter((mark) => !res.counted.some((c) => c.subject === mark.subject))) {
         res.excluded.push({ subject: m.subject, mark: m.mark, reason: isAP(m.subject) ? 'Advanced Programme subject is not counted' : isLO(m.subject) ? 'Duplicate Life Orientation row is not counted twice' : 'Outside UMP’s four compulsories plus three best electives' })
       }
