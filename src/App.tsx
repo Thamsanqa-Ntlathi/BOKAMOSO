@@ -114,7 +114,7 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
 
       {page === 'story' && (
         <main>
-          <PageIntro eyebrow="01 / Our story" title="Every future starts somewhere." description="See how Bokamoso connects learners to study choices, careers and practical next steps." />
+          <PageIntro eyebrow="02 / Our story" title="Every future starts somewhere." description="See how Bokamoso connects learners to study choices, careers and practical next steps." />
           <BokamosoAccordion />
           <SpiralGallery />
         </main>
@@ -122,7 +122,7 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
 
       {page === 'apply' && (
         <main>
-          <PageIntro eyebrow="01 / Admissions workspace" title="Your marks. Your options." description="A short guided setup, then a clear comparison of courses and admission requirements. You can return and edit your information at any time." />
+          <PageIntro eyebrow="03 / Admissions workspace" title="Your marks. Your options." description="A short guided setup, then a clear comparison of courses and admission requirements. You can return and edit your information at any time." />
           <Wizard key={wizardInstance} profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
           {showResults && (
             <div id="results" className="scroll-mt-28">
@@ -136,7 +136,7 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
 
       {page === 'explore' && (
         <main>
-          <PageIntro eyebrow="02 / Discover" title="There is more than one way forward." description="Explore careers that match your interests, discover public TVET colleges and compare different study routes." />
+          <PageIntro eyebrow="04 / Discover" title="There is more than one way forward." description="Explore careers that match your interests, discover public TVET colleges and compare different study routes." />
           <Suspense fallback={<SectionFallback />}>
             <CareerExplorer
               profile={profile}
@@ -159,7 +159,7 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
 
       {page === 'plan' && (
         <main>
-          <PageIntro eyebrow="03 / Prepare" title="Build a plan you can act on." description="Keep track of your NSC progress, saved courses, colleges, career ideas and application milestones in one place." />
+          <PageIntro eyebrow="05 / Prepare" title="Build a plan you can act on." description="Keep track of your NSC progress, saved courses, colleges, career ideas and application milestones in one place." />
           <Suspense fallback={<SectionFallback />}>
             <NscEstimator profile={profile} />
             <PlanningWorkspace
