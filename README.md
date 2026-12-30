@@ -4,7 +4,7 @@
 
 The guiding principle is simple: show learners useful possibilities without presenting an estimate as an admission offer.
 
-## Current release status (29 December 2026 release verification)
+## Current release status (30 December 2026 release verification)
 
 **Verified catalogue and method counts (checked by `npm run validate:data`):**
 - **26 public universities** in the directory: **26 configured APS/AP/AS methods** and **0 pending methods** (MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT were configured on 28 December 2026 from official prospectus/handbook tables). Faculty-specific baskets and unresolved source conflicts are handled transparently: programme-specific `apsMethod` overrides for SMU BSc and UNIZULU FSAE, `reviewNotes` for unpublished boundary cases (such as MUT below 40%), and `admissionReview` flags on routes where official sources still conflict.
