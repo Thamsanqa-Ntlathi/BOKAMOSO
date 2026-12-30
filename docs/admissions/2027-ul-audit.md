@@ -1,6 +1,6 @@
 # University of Limpopo 2027 admissions audit
 
-**Checked:** 26 December 2026  
+**Checked:** 30 December 2026  
 **Primary source:** [UL 2027 Undergraduate Prospectus](https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf)  
 **Current official cross-check:** [UL undergraduate admission requirements](https://www.ul.ac.za/admissions/undergraduate-studies/)
 
@@ -69,3 +69,13 @@ The admission test suite now checks:
 - four recognised 20-credit subjects at 50% for degree entry;
 - the presence of all 28 UL records and a manual-review flag on the Health Sciences records.
 
+
+
+## Official-site prospectus link-path recheck — 30 December 2026
+
+The University of Limpopo's official [Undergraduate Studies page](https://www.ul.ac.za/admissions/undergraduate-studies/) was rechecked and its “2027 Undergraduate Prospectus” entry was opened from the institution's own page. The link resolves to the official UL-hosted 2027 prospectus PDF:
+https://www.ul.ac.za/wp-content/uploads/2025/03/Undergraduate-Prospectus-2027.pdf
+
+The PDF reconfirms the existing implementation basis: six recognised 20-credit subjects, faculty/programme-specific subject selection, Life Orientation excluded from the NSC APS, and a top NSC band of 80–99% = 7. Its separate “APS Conversion Table for Non-NSC examinations” contains an NSC 90–100% equivalence, but that table is explicitly for conversion of other examination systems and does not amend the preceding general NSC table.
+
+**Decision unchanged:** exactly 100% remains unspecified in the general NSC APS table. Bokamoso continues to provisionally assign 7 points and attach the institutional-review warning; do not silently award 8 or remove the review flag. This recheck strengthens the official source path but does not resolve the boundary.
