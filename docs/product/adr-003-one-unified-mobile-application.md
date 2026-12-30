@@ -1,6 +1,6 @@
 # ADR-003: One unified BOKAMOSO mobile application
 
-**Status:** Accepted (29 December 2026) — supersedes ADR-002
+**Status:** Superseded on 30 December 2026 by [ADR-004](adr-004-two-distinct-mobile-applications.md). This decision is retained as a historical record.
 
 ## Context
 
