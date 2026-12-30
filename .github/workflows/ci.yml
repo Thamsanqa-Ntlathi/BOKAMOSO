@@ -8,6 +8,7 @@ on:
     branches:
       - main
       - development/aps-accuracy-and-tvet-programmes
+      - development/guide-ai-responses-mainline
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
