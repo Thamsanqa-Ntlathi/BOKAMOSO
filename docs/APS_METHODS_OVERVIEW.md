@@ -1,6 +1,6 @@
 # APS calculation methods, sources and verification state
 
-**Current code snapshot:** 29 December 2026  
+**Current code snapshot:** 30 December 2026  
 **Runtime source of truth:** `src/data/universities.ts` and `src/lib/aps.ts`  
 **Validation command:** `npm run validate:data`
 
@@ -81,3 +81,15 @@ See:
 `npm run validate:data` verifies the 26 university records, uniqueness, positive configured maxima, the correspondence between each configured university method and a `computeAps` switch case, and a fail-closed default for unknown methods. `npm run test:admissions` runs the institution and course-matching regression suite, then the chained NSC/integrity, platform, Guide, mobile API and mobile core tests. `npm run test:all` adds the service-worker, TVET directory and maintenance/source-monitor checks.
 
 Do not re-enable a pending method in future without an authoritative, intake-relevant source defining the scale, subject basket, exclusions, Life Orientation treatment and applicable faculty/programme variants. When public sources do not settle a rule, preserve a visible review state rather than guessing.
+
+
+## Engineering verification addendum — 30 December 2026
+
+The 30 December release includes additional calculator safeguards and regression coverage:
+
+- **Wits:** subject-basket selection ranks candidates by the Wits point contribution, so a pure Mathematics subject is not displaced by a tied raw percentage when its bonus changes the total. The displayed theoretical maximum is profile-specific: 56 when pure Mathematics is entered; 54 for a Maths-Literacy-only profile. This remains a Wits APS estimate, not a Health Sciences selection score.
+- **SPU:** the six non-Life-Orientation subjects are selected after the Mathematics and Home Language bonus contributions are applied. The displayed maximum is derived from the selected bonus-bearing subjects plus the separate Life Orientation scale; the regression fixture reaches 56/56 for its perfect seven-subject profile. Multiple Home Languages remain review-flagged because the source does not expressly define bonus stacking.
+- **Mark correction:** learners can edit percentage marks directly from Results without restarting the wizard. Updates recalculate the result and persist to the local learner profile.
+- **Regression coverage:** perfect eligible profiles are tested against the displayed ceiling for all 26 configured university entries. This verifies internal score/maximum consistency for that fixture; it does not independently prove that every institution's method is fully documented or institution-confirmed.
+
+The 30 December CI run passed the admissions/APS, lint, data-validation, mobile workspace/type checks, browser journeys and production build on the release candidate. Residual policy and boundary questions below remain review-only until supported by authoritative institutional evidence.
