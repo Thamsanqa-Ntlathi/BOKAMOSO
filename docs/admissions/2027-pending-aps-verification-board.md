@@ -2,6 +2,8 @@
 
 **Last reviewed:** 28 December 2026
 **Scope:** historical board for the seven public universities whose calculators were pending before the 28 December 2026 verification pass. **Current state: 0 pending institutions.**
+
+> The table below is retained as an audit trail of the blockers at the time each row was written. Its `Pending` status wording is historical. The 28 December closure section records the configured methods now present in the runtime; programme-specific conflicts remain review-only where noted. For the current university-by-university method list, use [the APS method overview](../APS_METHODS_OVERVIEW.md).
 **Rule:** a programme's published APS minimum is not enough to activate a university-wide calculator. A method is enabled only when the current official source establishes the scale, counted subject set, bonus treatment, Life Orientation treatment and any route-specific deviations.
 
 ## Current coverage

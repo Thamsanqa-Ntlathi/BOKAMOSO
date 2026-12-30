@@ -1,32 +1,83 @@
 # APS calculation methods, sources and verification state
 
-Bokamoso has **26 public universities**, **19 configured institution-level APS/AP/AS methods** and **seven intentionally pending/unscored methods**. (`npm run validate:data` counts UMP’s pending record and the configured methods precisely; DUT’s general 2027 method is among the configured ones and UMP’s programme-specific BEd/HC rules are retained as reference evidence only.) Always use `scripts/validate-data.mjs` output and `src/data/universities.ts` as runtime authority rather than stale prose counts in old PR notes.
+**Current code snapshot:** 29 December 2026  
+**Runtime source of truth:** `src/data/universities.ts` and `src/lib/aps.ts`  
+**Validation command:** `npm run validate:data`
 
-## Configured method families
+BOKAMOSO contains **26 public-university directory entries and 26 configured institution-level APS/AP/AS methods**. There are **zero institutions with `method: 'pending'`** in the current directory. The data validator checks that every configured directory method has a corresponding calculation branch and a positive maximum.
 
-Each implementation lives in `src/lib/aps.ts` and is paired with university-specific notes in `src/data/universities.ts`, individual audits under `docs/admissions/` and assertions in `scripts/test-admissions.mjs`. The 19 configured institutions are UCT, Wits, UP, UJ, UKZN, NWU, UWC, Stellenbosch, CPUT, CUT, DUT, NMU, Rhodes, TUT, UNISA, UFS, UL, UNIVEN and WSU, implemented through the method types in `src/types/index.ts` and institution-specific branches in `src/lib/aps.ts`.
+This is an implementation-status statement, not a claim that every university's full admission-selection process is settled. Several methods contain provisional boundaries, faculty-specific variants or limited source scope. The course matcher must retain `review` status whenever programme rules are incomplete or conflicting; a configured base score is not an admission offer.
 
-The 19-method status does **not** mean every faculty’s complete selection score is calculated. Examples of intentionally separate scores include:
+## Current university method register
 
-- UCT school-subject APS/FPS components versus full WPS/NBT-based faculty scores and restricted Band criteria;
-- Wits Health Sciences non-APS selection (unscored);
-- Stellenbosch general average versus faculty selection scores;
-- CUT selection-test/LO conditions and source-specific below-30% uncertainty;
-- TUT selection ambiguity when more than six eligible subjects are entered;
-- UKZN 90% printed-table conflict, UL exact-100% table endpoint and WSU exact-30% overlap, which carry explicit review notes and review outcomes where relevant.
+| Institution | Directory ID | Calculation method | Maximum shown in directory |
+|---|---|---:|---:|
+| University of Cape Town | `uct` | `uct` | 600 |
+| University of the Witwatersrand | `wits` | `wits` | 56 |
+| University of Pretoria | `up` | `standard7` | 42 |
+| University of Johannesburg | `uj` | `standard7` | 42 |
+| University of KwaZulu-Natal | `ukzn` | `standard8` | 48 |
+| North-West University | `nwu` | `nwu` | 48 |
+| University of the Western Cape | `uwc` | `uwc` | 65 |
+| Stellenbosch University | `maties` | `maties` | 100 |
+| Cape Peninsula University of Technology | `cput` | `cput` | 80 |
+| Central University of Technology | `cut` | `cut` | 49 |
+| Durban University of Technology | `dut` | `standard7` | 42 |
+| Mangosuthu University of Technology | `mut` | `mut` | 40 |
+| Nelson Mandela University | `nmu` | `nmu` | 607 |
+| Rhodes University | `ru` | `rhodes` | 60 |
+| Sefako Makgatho Health Sciences University | `smu` | `smu` | 49 |
+| Sol Plaatje University | `spu` | `spu` | 56 |
+| Tshwane University of Technology | `tut` | `tut` | 42 |
+| University of South Africa | `unisa` | `unisa` | 42 |
+| University of the Free State | `ufs` | `ufs` | 49 |
+| University of Fort Hare | `ufh` | `ufh` | 52 |
+| University of Limpopo | `ul` | `ul` | 42 |
+| University of Mpumalanga | `ump` | `ump` | 45.5 |
+| University of Venda | `univen` | `univen` | 70 |
+| University of Zululand | `uzulu` | `uzulu` | 48 |
+| Vaal University of Technology | `vut` | `vut` | 48 |
+| Walter Sisulu University | `wsu` | `wsu` | 48 |
 
-## Seven pending institutions — deliberately unscored
+There are **24 non-pending method branches** in the calculator switch. Some method families are shared by more than one institution (for example, `standard7` is used by UP, UJ and DUT), while course-level overrides can select a different basket for a particular programme.
 
-- **MUT:** general best-five wording conflicts with ICT best-six routes; general 0–39% conversion and universal Life Orientation treatment are missing; ICT mainstream 24 versus 25 and HRM/Public Management scope/code conflicts remain. Seven access-course records and other routes are alternative/reference routes, not NSC points formulas.
-- **SMU:** school-specific methods differ; Pharmacy current 8-point table omits 0–49% and code BPRA01/BPHA01 conflict is documented (BPHA01 used from two official operational sources); Nursing publishes different constructions. Medicine/Dentistry pre-selection scores are kept separate from APS. No general SMU calculator is enabled.
-- **SPU:** official 2027-labelled short-link/edition provenance and scoring basket/bonus aggregation cannot be verified from an inspectable official source; historical 2026 records and undated page leads remain unscored.
-- **UFH:** seven labelled calculator fields do not establish conversion or the last-three slot selection for learners with more than seven subjects; cross-faculty Life Orientation points versus entry minimums and calculator site differences remain unresolved.
-- **UMP:** general 2027 conversion, compulsory/remaining selection and general LO treatment are not confirmed. Half-LO and specific tables remain restricted to the programme pages that publish them; seven records are review-only.
-- **UNIZULU:** faculty-specific scoring conflicts (FCAL/FSAE/FHSS), missing 0–9% band and provenance issues in externally hosted 2027-labelled material, and Computer Science 28/30-point and 50%/60% Mathematics discrepancies remain unresolved. The exact 80% boundary in the FSAE “above 80%” wording is also flagged.
-- **VUT:** Management Sciences bonus stacking/aggregation, Accounting/Maths bonus application, Engineering subject selection and Human Sciences current 2027 method rules remain incomplete. Separate NC(V) entry routes are stored without converting them to NSC APS.
+## Known limitations that must remain visible
 
-Each pending university’s `universities.ts` entry links its official website and explains these caveats to learners. Official written confirmation of intake-2027 policy plus second-person verification is required before enabling a method — never use a third-party calculator or published minimum to infer the formula.
+- **UCT:** the calculated school-subject APS is not the full faculty selection score where WPS, NBTs, portfolios, auditions or other assessments are required. Health Sciences includes NBT components that BOKAMOSO does not calculate.
+- **Wits:** Health Sciences selection is not represented as a normal APS result.
+- **UP and TUT:** subject-selection rules are provisional when a learner enters more eligible subjects than the source explicitly explains.
+- **UKZN:** the 2027 prose and current official calculator support the 90–100% eight-point band, but the printed table still conflicts at the upper boundary.
+- **NWU:** the calculation follows the Council-approved 2025 policy and 2027 online calculator; subsequent policy amendments must be checked.
+- **Stellenbosch:** the general result is an average percentage, not a universal faculty selection score.
+- **CPUT:** the method is course-dependent; the selected qualification must determine the formula.
+- **CUT:** the published lower boundary and selection-test rules require review in affected cases.
+- **MUT:** the published points table omits 0–39%; those marks are provisionally assigned zero with a review note. Programme cards remain review-only where the general basket or Life Orientation scope is not established.
+- **Rhodes:** the 2027 percentage-divided-by-ten method is used provisionally, with below-40% marks flagged for source confirmation.
+- **SMU:** school-specific baskets and source conflicts remain separate; Nursing, MBChB-ECP and Oral Hygiene variants remain review-only.
+- **SPU:** compound Mathematics/Accounting alternatives and bonus aggregation remain review-only where the official rules are not complete.
+- **UFS and UFH:** the configured methods use their cited official point tables; programme-specific subject minima and selection rules are still checked separately.
+- **UL:** exactly 100% is provisionally handled and flagged because the general 2027 NSC table ends at 99%.
+- **UMP:** the half-Life-Orientation weighting is documented on the Foundation Phase BEd page; other routes retain review flags where its application is not explicit.
+- **UNIZULU:** the FSAE route uses a distinct six-subject seven-point basket; FHSS, Computer Science and certain CAO-only routes remain review-only.
+- **VUT:** the six-subject base score is configured, but faculty/programme bonus aggregation is not automatically applied. Its programme routes remain review-only where the bonus/selection rule is incomplete.
+- **WSU:** the printed conversion table overlaps at exactly 30%; the provisional band choice is flagged. The Foundation Phase BEd Life Orientation addition is handled as a course-specific rule.
 
-## Testing coverage
+The limitations above are not equivalent to seven pending university methods. They are residual method-boundary, faculty or programme-level review items on top of configured institution-level calculations.
 
-`scripts/test-admissions.mjs` contains the institution and programme regression suite (including worked examples and formula routes). `scripts/test-nsc-and-integrity.mjs` additionally tests all 26 university records across the 17 specified boundary marks and verifies that empty, one-mark and two-mark profiles never return `qualify`, pending methods always return zero maximum/total, malformed marks/subject IDs fail and cross-institution associations are rejected.
+## Programme catalogue status
+
+The current catalogue contains **519 university programme records across all 26 institutions**. It is a source-backed sample, not a complete transcription of every qualification and specialisation offered nationally. The generated completeness report records missing information explicitly; for example, official programme codes, SAQA IDs, campus details, source dates and closing dates are not present on every record.
+
+Programme routes with conflicting or incomplete requirements must stay `review` / **Confirm with institution**. A score estimate must not be promoted into a definitive eligibility conclusion solely because an institutional method exists.
+
+See:
+- [2027 university APS verification register](admissions/2027-university-aps-verification-register.md)
+- [2027 APS method release audit](admissions/2027-university-aps-method-release-audit.md)
+- [Programme catalogue completeness report](admissions/programme-catalogue-completeness.md)
+- [Historical pending-method board and 28 December closure record](admissions/2027-pending-aps-verification-board.md)
+
+## Validation and regression tests
+
+`npm run validate:data` verifies the 26 university records, uniqueness, positive configured maxima, the correspondence between each configured university method and a `computeAps` switch case, and a fail-closed default for unknown methods. `npm run test:admissions` runs the institution and course-matching regression suite, then the chained NSC/integrity, platform, Guide, mobile API and mobile core tests. `npm run test:all` adds the service-worker, TVET directory and maintenance/source-monitor checks.
+
+Do not re-enable a pending method in future without an authoritative, intake-relevant source defining the scale, subject basket, exclusions, Life Orientation treatment and applicable faculty/programme variants. When public sources do not settle a rule, preserve a visible review state rather than guessing.

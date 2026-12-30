@@ -3,6 +3,8 @@
 Checked: 26 December 2026  
 Scope: public-university NSC scoring methods only. This register distinguishes an official source that states a programme minimum from a source that fully defines a reusable institutional scoring formula.
 
+> **Current-state correction (29 December 2026):** This is a time-ordered research register and deliberately preserves earlier snapshots. Any later paragraph below that describes a university as `pending` records the status at the date of that audit; it is not the current runtime status. As of the 28 December verification pass, all 26 university directory entries have configured, non-pending calculation methods. Use [the current APS method overview](../APS_METHODS_OVERVIEW.md) and [the 2027 method release audit](2027-university-aps-method-release-audit.md) for the current 26/26 state. Programme-level review flags and the outstanding source questions remain active; this correction does not certify every programme as admission-verified.
+
 ## Completed source review: University of Cape Town (UCT) — 2027 programme routes
 
 **Status: configured UCT six-subject NSC score; 28 2027 programme references, all flagged for faculty selection review. Rechecked 16 December 2026.**

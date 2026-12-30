@@ -1,6 +1,6 @@
 # 2027 public-university APS method release audit
 
-**Review date:** 26 December 2026  
+**Review date:** 29 December 2026  
 **Scope:** the NSC school-mark scoring methods configured in Bokamoso for all 26 South African public universities. This is an APS-method audit, not a programme catalogue or application-status audit.
 
 ## Release standard
@@ -47,20 +47,23 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 | VUT | Configured base score; programme bonus and faculty selection review-only | 2027 FMS Table 1 eight-point scale excl. LO (max base 48 over six subjects). Faculty/programme bonus points are not added automatically because bonus subject rules differ by faculty and programme; VUT courses stay review-only. See [VUT audit](2027-vut-audit.md). |
 | WSU | Configured; exact-30 boundary unresolved; Education LO exception source-verified | General APS: English plus another language and the best four remaining subjects; LO excluded. The official 2027 brochure's Category 3 example explicitly adds the full LO band points for Foundation Phase BEd only; Bokamoso applies that as a course-specific extra subject, with a 56-point maximum, while ordinary routes remain out of 48. The printed table still overlaps at exactly 30% (Level 1 says 00–30; Level 2 says 30–39); Bokamoso provisionally uses Level 2 and flags affected results. Automated regression fixtures reproduce all three worked examples printed in the official 2027 brochure (totals 33, 35 with Education Category 3 Life Orientation, and 28). |
 
-## Current completion assessment
+## Current completion assessment — 29 December 2026
 
 - **26/26** public universities are represented in the directory.
-- **19/26** have a configured general or programme-specific scoring method.
-- **7/26** remain safely unscored: MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT.
-- The 19 configured methods are **not all release-clean**. Explicitly documented provisional or scope limitations remain for UCT, UP, UKZN, NWU, Stellenbosch, CUT, TUT, UL and WSU, among other programme-specific limitations.
-- Therefore, “19 configured” must not be described as “19 fully verified.” A method's presence in the calculator is an implementation fact, not proof that every intake, faculty and qualification variant is settled.
+- **26/26** directory entries have a configured, non-pending APS/AP/AS method and positive score maximum.
+- **0/26** institutional methods are marked pending in the current runtime data.
+- **23** non-pending method branches are implemented in `src/lib/aps.ts`; common scoring families are shared by multiple institutions, and programme-level overrides remain available.
+- **519** university programme records are represented. This is a source-backed sample, not a complete national catalogue.
+- Configured does **not** mean fully verified for every programme. Faculty selection scores, boundary rules, bonus aggregation and programme prerequisites remain provisional or review-only where the official evidence does not settle them.
 
-## Work required to reach 100%
+The 28 December configuration pass brought the seven formerly pending directory entries (MUT, SMU, SPU, UFH, UMP, UNIZULU and VUT) onto configured calculation branches. The historical research log and [pending-method board](2027-pending-aps-verification-board.md) preserve the evidence and caveats that led to those decisions. Route-specific review flags remain active.
 
-1. Obtain authoritative written or published clarification for each of the seven pending universities; do not infer missing bands, subject baskets or LO treatment.
-2. Close the explicit boundary/selection issues in the configured methods: UP and TUT subject selection; UKZN's 90% band; CUT below-30 treatment; UL at 100%; WSU exactly 30%; Rhodes below-40 treatment; and NWU's applicable policy version.
-3. Confirm faculty/programme variants for UCT, Stellenbosch, CPUT, SMU and VUT without collapsing different selection scores into one institutional APS.
-4. For each resolved rule, add exact boundary tests, missing/extra-subject tests, LO tests, required-subject tests and programme-specific exceptions.
-5. Run the full admission test suite and production build on the final branch head; review the resulting learner-facing score labels and caveats.
+## Work required to reach release-grade admissions coverage
 
-**Stop condition:** University APS work is 100% complete only when every one of the 26 universities has a current, authoritative method or an explicitly documented institution-confirmed non-APS route, every relevant faculty/programme exception is modelled or clearly excluded, all boundary tests pass, and no learner receives a score or eligibility conclusion based on an unresolved rule.
+1. Resolve or obtain authoritative confirmation for the outstanding method boundaries: UP/TUT extra-subject selection, UKZN's printed 90% band discrepancy, CUT below-30 treatment and selection-test range, Rhodes below-40 treatment, UL exactly 100%, WSU exactly 30%, NWU policy-year applicability, and any other boundary noted in the institution record.
+2. Confirm faculty and programme variants without collapsing separate scores into one generic APS: UCT NBT/WPS and portfolio routes, Stellenbosch faculty scores, CPUT method selection, SMU school-specific routes, SPU bonus aggregation, UNIZULU faculty baskets, UMP half-LO scope and VUT bonus aggregation.
+3. Keep incomplete or conflicting course requirements in `review` status and expand the programme catalogue from official, intake-dated sources. Do not describe the current 519 records as the full national qualification catalogue.
+4. Obtain written confirmation from institutions where public sources remain incomplete or contradictory. A configured calculation branch is not a substitute for an institutional policy confirmation.
+5. Add a regression fixture whenever a source rule changes; rerun `npm run validate:data`, `npm run test:admissions` and the production build on the exact release candidate.
+
+**Stop condition:** University APS work is release-grade only when every directory method is supported by an authoritative, intake-relevant source; the complete subject basket, conversion boundaries, exclusions and bonuses are established or explicitly scoped; faculty/programme exceptions are modelled or held in review; and the full regression suite passes. Even then, programme eligibility must remain separate from an admission offer.
