@@ -63,9 +63,13 @@ jobs:
       - name: Strict TypeScript check for Android and iOS app sources
         run: npm run typecheck:mobile
 
-      - name: Export Android and iOS Hermes bundles
-        working-directory: mobile/app
-        run: npx expo export --platform android --platform ios --output-dir ${{ runner.temp }}/bokamoso-expo-export
+      - name: Export Explorer Android and iOS Hermes bundles
+        working-directory: mobile/explorer
+        run: npx expo export --platform android --platform ios --output-dir ${{ runner.temp }}/bokamoso-explorer-export
+
+      - name: Export Planner Android and iOS Hermes bundles
+        working-directory: mobile/planner
+        run: npx expo export --platform android --platform ios --output-dir ${{ runner.temp }}/bokamoso-planner-export
 
       - name: Run Chromium browser journey tests
         run: npm run test:e2e
