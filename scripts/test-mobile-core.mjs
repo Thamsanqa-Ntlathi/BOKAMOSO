@@ -59,6 +59,10 @@ assert.equal(appCfg.android.package, 'com.bokamoso.app')
 assert.equal(appCfg.ios.bundleIdentifier, appCfg.android.package)
 assert.ok(appCfg.plugins.includes('expo-secure-store'))
 assert.equal(appCfg.ios.infoPlist.ITSAppUsesNonExemptEncryption, false)
+assert.equal(appCfg.backgroundColor, '#32163F', 'Native app splash background follows the deep-plum brand')
+assert.equal(appCfg.android.adaptiveIcon.backgroundColor, '#32163F', 'Android adaptive icon uses the deep-plum brand')
+const generatedIconSource = fs.readFileSync('scripts/generate-mobile-icons.mjs', 'utf8')
+for (const brandColor of ['#32163F', '#FFF7EA', '#F4E9D7', '#E5B34C']) assert.ok(generatedIconSource.includes(brandColor), `Native icon artwork includes brand color ${brandColor}`)
 for (const iconRel of [appCfg.icon, appCfg.android.adaptiveIcon.foregroundImage, appCfg.splash.image]) {
   const img = fs.readFileSync(`${appDir}/${iconRel}`)
   assert.ok(img.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])), `Valid PNG signature for ${appDir}/${iconRel}`)
@@ -70,6 +74,8 @@ for (const file of ['mobile/shared/src/unifiedApp.tsx', 'mobile/shared/src/core.
   assert.ok(!source.includes('AI_API_KEY') && !source.includes('Bearer '), `No AI secret belongs in client mobile code: ${file}`)
 }
 const uiSource = fs.readFileSync('mobile/shared/src/unifiedApp.tsx', 'utf8')
+const nativeStyleBlock = uiSource.slice(uiSource.indexOf('const styles = StyleSheet.create'))
+for (const brandColor of ['#FFF7EA', '#32163F', '#287C70', '#E5B34C']) assert.ok(nativeStyleBlock.includes(brandColor), `Native UI uses brand color ${brandColor}`)
 assert.ok(uiSource.includes('hardwareBackPress'), 'Unified app handles Android hardware back navigation')
 assert.ok(!fs.existsSync('mobile/shared/src/mobileApp.tsx'), 'Old two-variant MobileExperience wrapper removed')
 
