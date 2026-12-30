@@ -1,6 +1,6 @@
 # University of Pretoria 2027 APS audit
 
-**Checked:** 26 December 2026  
+**Checked:** 30 December 2026  
 **Current programme source:** [UP 2027 undergraduate admission requirements tables](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf)  
 **APS method cross-checks:** [UP Undergraduate Prospectus 2026 — NSC/IEB](https://www.up.ac.za/media/shared/368/2025/up_ug-prospectus-2026_nsc-ieb_devv4_web.zp260601.pdf), [UP Faculty of Economic and Management Sciences brochure 2026](https://www.up.ac.za/media/shared/368/Faculty%20Brochures/2026/up_fb-ems-2026_devv6_web.zp260329.pdf), and [UP student recruitment explainer](https://www.up.ac.za/media/shared/434/ZP_Files/become-a-proud-tuks-student.zp70841.pdf)
 
@@ -48,3 +48,12 @@ The national programme tables are programme requirement sources, not proof that 
 The official [Faculty of Economic and Management Sciences 2026 brochure](https://www.up.ac.za/media/shared/368/Faculty%20Brochures/2026/up_fb-ems-2026_devv6_web.zp260329.pdf) states that the APS is based on **“any SIX recognised NSC 20-credit subjects”** and excludes Life Orientation. This is more current than the older FAQ already cited, but it is still a faculty brochure for the 2026 intake, not an explicit 2027 university-wide clarification. The general 2027 admissions material continues to say six recognised 20-credit subjects without specifying that the highest six are to be selected.
 
 **Implementation remains deliberately provisional:** if more than six eligible marks are entered, Bokamoso shows its highest-six estimate with an institutional-review warning and prevents a firm qualify/miss outcome. The 2026 “any six” wording is not silently rewritten as “highest six”.
+
+
+## Official 2027 programme-table recheck — 30 December 2026
+
+The official [UP 2027 Application Requirements for Undergraduate Programmes](https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf) was re-opened. It publishes current 2027 APS floors alongside programme-specific subject achievement minima for the listed faculties, including Engineering, Health Sciences, Humanities, Law, Natural and Agricultural Sciences, and Economic and Management Sciences.
+
+The table is programme-requirement evidence, not a general APS calculation policy. It does not specify whether a learner with more than six eligible 20-credit subjects must use the six highest, nor does it replace the earlier 2026 faculty wording “any SIX” with a 2027 university-wide selection rule. It also does not instruct Bokamoso to force every programme prerequisite into the general six-subject APS basket; the published prerequisite marks continue to be checked independently.
+
+**Decision unchanged:** keep the normal six-subject calculation, exclude Life Orientation, and retain the institutional-review warning whenever more than six eligible marks are entered. Do not present the provisional highest-six result as an officially confirmed UP selection rule. Programme APS floors and subject minima remain separate, and selection/capacity requirements are not implied to be satisfied.
