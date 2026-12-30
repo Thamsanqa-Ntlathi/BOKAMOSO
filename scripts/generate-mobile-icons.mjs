@@ -134,12 +134,12 @@ function bokamosoIcon(transparentBg = false) {
   cv.circle(512, 288, 56, '#E5B34C')
   for (let a = 0; a < 8; a++) {
     const angle = (Math.PI / 4) * a
-    cv.line(512 + Math.cos(angle) * 84, 288 + Math.sin(angle) * 84, 512 + Math.cos(angle) * 122, 288 + Math.sin(angle) * 122, 18, '#F4A261')
+    cv.line(512 + Math.cos(angle) * 84, 288 + Math.sin(angle) * 84, 512 + Math.cos(angle) * 122, 288 + Math.sin(angle) * 122, 18, '#E5B34C')
   }
   // Page lines
   for (const y of [476, 536, 596]) {
     cv.rect(280, y, 456, y + 16, '#32163F')
-    cv.rect(568, y, 744, y + 16, '#0F4C5C')
+    cv.rect(568, y, 744, y + 16, '#32163F')
   }
   return encodePng(cv.pixels)
 }
