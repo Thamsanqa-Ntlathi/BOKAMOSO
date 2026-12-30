@@ -519,16 +519,19 @@ const profile = (subjects) => ({
     assert.equal(mutLow.total, 8 + 7 + 6 + 5, 'MUT omitted below-40% band provisionally scores 0 on the selected 35% subject')
     assert.ok(mutLow.reviewNotes?.some((note) => note.includes('below 40%')), 'MUT below-40% omission must be review-flagged')
 
-    // UMP: four compulsories (English, second language, Maths/ML, LO) plus three best electives; LO halved.
+    // UMP's seven-subject basket is general, but half-LO weighting is explicitly
+    // verified only for the Foundation Phase BEd route; general estimates stay under review.
     const umpMax = computeAps(UNIVERSITY_MAP.ump, profile([
       ['english-hl', 100], ['afrikaans-fal', 100], ['maths', 100], ['geography', 100], ['history', 100], ['accounting', 100], ['life-orientation', 100],
     ]))
-    assert.equal(umpMax.total, 45.5, 'UMP maximum APS must be 45.5 with LO achievement rating 7 halved to 3.5')
+    assert.equal(umpMax.total, 45.5, 'UMP reference calculation must show the seven-subject estimate with half LO points')
     assert.equal(umpMax.max, 45.5)
+    assert.ok(umpMax.reviewNotes?.some((note) => note.includes('half-Life Orientation weighting is explicitly published on the Foundation Phase BEd page only')),
+      'A general UMP APS estimate must be review-flagged because the half-LO rule is only verified on the Foundation Phase BEd page')
     const umpP = computeAps(UNIVERSITY_MAP.ump, profile([
       ['english-hl', 80], ['afrikaans-fal', 60], ['maths', 70], ['geography', 50], ['history', 50], ['accounting', 50], ['life-orientation', 70],
     ]))
-    assert.equal(umpP.total, 33, 'UMP 7+5+6 plus three electives 12 plus half LO (6/2=3) must equal 33')
+    assert.equal(umpP.total, 33, 'UMP seven-subject estimate: 7+5+6 plus three electives 12 plus half LO (6/2=3) equals 33')
   }
 
   // SPU's 13 source-backed programme records scored on the verified 2027 SPU scale.
