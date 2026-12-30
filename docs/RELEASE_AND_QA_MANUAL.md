@@ -16,7 +16,7 @@ Hosted workflow coverage as of 30 December 2026:
 
 - `.github/workflows/ci.yml` runs on pull requests targeting `main` and pushes to `main` and `development/aps-accuracy-and-tvet-programmes`. It uses Node 24 and a 30-minute job limit.
 - The hosted build check runs `npm audit --audit-level=moderate`, institutional/TVET data validation, ESLint, the chained admissions/NSC/platform/Guide/mobile API/mobile core tests, service-worker tests, TVET directory tests and maintenance/source-monitor checks.
-- It also installs the unified mobile workspace, runs strict `npm run typecheck:mobile`, exports Android and iOS Hermes bundles, runs the Chromium `npm run test:e2e` browser journey and performs a final `npm run build`.
+- It also installs the unified mobile workspace, blocks high/critical mobile dependency advisories with `npm audit --prefix mobile --audit-level=high`, runs strict `npm run typecheck:mobile`, exports Android and iOS Hermes bundles, runs the Chromium `npm run test:e2e` browser journey and performs a final `npm run build`. Three moderate advisories in Expo's native build/fingerprint tooling remain documented and risk-scoped in `docs/security/issue-9-dependency-audit.md`; no forced cross-major override is applied.
 - `.github/workflows/deploy.yml` runs on pushes to `main`, uses Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`, then builds and deploys the static GitHub Pages site.
 - Neither workflow deploys `server/` or publishes signed mobile-store binaries. Those remain separate owner-controlled releases requiring external hosting/secrets and Expo/EAS, Apple Developer and Google Play credentials.
 

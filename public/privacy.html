@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#32163F">
+  <meta name="description" content="Privacy policy for BOKAMOSO, a South African university, TVET and career planning platform.">
+  <title>Privacy policy · BOKAMOSO</title>
+  <style>
+    :root{color-scheme:light;--paper:#FFF7EA;--paper2:#F4E9D7;--plum:#32163F;--plum2:#24152F;--jade:#287C70;--gold:#E5B34C;--rose:#C65A77;--ink:#2D2333;--muted:#716778;--line:#E4D8C8}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(150deg,var(--paper),var(--paper2));color:var(--ink);font:16px/1.7 "DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--jade);text-underline-offset:3px}
+    a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+    header{background:linear-gradient(120deg,var(--plum2),var(--plum));color:var(--paper);padding:24px max(24px,calc((100vw - 900px)/2))}
+    .brand{display:inline-flex;align-items:center;gap:10px;color:var(--paper);font-weight:800;letter-spacing:.14em;text-decoration:none}
+    .brand-mark{width:34px;height:34px;border:1px solid rgba(229,179,76,.75);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-weight:700}
+    main{max-width:900px;margin:0 auto;padding:48px 24px 72px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:var(--jade)}
+    h1,h2,h3{color:var(--plum);line-height:1.18}
+    h1{font-size:clamp(2.4rem,7vw,4.5rem);letter-spacing:-.055em;margin:.45rem 0 .7rem}
+    h2{font-size:1.45rem;margin:2.4rem 0 .7rem}
+    h3{font-size:1.08rem;margin:1.6rem 0 .4rem}
+    .subtitle{color:var(--muted);font-size:1.05rem;max-width:680px}
+    .notice{margin:26px 0;padding:18px 20px;border:1px solid rgba(229,179,76,.8);border-left:5px solid var(--gold);border-radius:14px;background:rgba(255,255,255,.68)}
+    .notice strong{color:var(--plum)}
+    .panel{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:20px 0;box-shadow:0 14px 36px rgba(36,21,47,.05)}
+    ul{padding-left:1.3rem}
+    li{padding-left:.2rem;margin:.35rem 0}
+    .meta{font-size:.9rem;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;color:var(--muted);font-size:.88rem}
+    footer a{margin:0 8px}
+    @media(max-width:600px){main{padding:34px 18px 54px}.panel{padding:18px}header{padding:18px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./" aria-label="BOKAMOSO home"><span class="brand-mark" aria-hidden="true">B</span><span>BOKAMOSO</span></a></header>
+  <main>
+    <p class="eyebrow">BOKAMOSO · Your information, device storage and Guide consent</p>
+    <h1>Privacy policy</h1>
+    <p class="subtitle">Your information, device storage and Guide consent</p>
+    <div class="notice"><strong>Publication status: release draft.</strong> This page is published to make the current privacy and use information easy to find. The operating organisation must review it, fill in its responsible contact and hosting/processor details, and obtain appropriate South African legal/privacy review before relying on it as a final policy.</div>
+    
+    <p class="meta">Applies to the BOKAMOSO website, Guide service and unified Android/iOS application. This is a public-facing draft of the repository privacy policy.</p>
+    <section class="panel">
+      <h2>1. Information that may be processed</h2>
+      <ul>
+        <li><strong>Learner profile:</strong> school grade/status, optional preferred province, selected interests and subject marks entered for planning.</li>
+        <li><strong>Planning activity:</strong> saved universities, courses, careers, TVET colleges/listings, comparison choices, personal milestones and application-tracker stages.</li>
+        <li><strong>Guide requests:</strong> questions and the limited conversation context sent to the Guide service. Individual marks and profile details are only included when the learner enables the separate consent control for that request.</li>
+        <li><strong>Technical connection data:</strong> hosting infrastructure may process IP addresses, request times and similar connection metadata for delivery, rate limiting and abuse prevention.</li>
+      </ul>
+      <h2>2. Where information is stored</h2>
+      <ul>
+        <li><strong>Website:</strong> learner profiles and planner data are stored in that browser's local storage. They are not connected to a Bokamoso account and are not synchronised between devices.</li>
+        <li><strong>Mobile application:</strong> private learner data is stored using device SecureStore (iOS Keychain / Android Keystore-backed storage). Public catalogue responses are cached separately for offline browsing.</li>
+        <li><strong>Guide service:</strong> when a learner asks the Guide a question, the question and necessary context are processed by the configured service. The model provider and hosting operator may process technical information under their own service arrangements. API credentials are kept on the server and are not placed in the website or app bundle.</li>
+      </ul>
+      <h2>3. Guide consent</h2>
+      <p>The Guide consent control defaults to off. When it remains off, individual subject marks and private learner profile details should not be sent with the request. Turning it on permits the specific request to include the profile or marks described by the consent notice. A learner can use the rest of BOKAMOSO without enabling that option.</p>
+      <h2>4. Why information is used</h2>
+      <p>Information is used to calculate planning estimates, compare entered marks with selected published requirements, retrieve related study routes, keep on-device shortlists and respond to Guide questions. BOKAMOSO is not an admissions authority, and a score estimate is not an offer of admission.</p>
+      <h2>5. Sharing and service providers</h2>
+      <p>BOKAMOSO does not sell learner profile data. Website hosting, API hosting and any configured AI provider may process information needed to provide the service. Before public operation, the site operator must identify the actual providers, confirm their processing and retention terms, publish the hosting region, and put appropriate data-processing safeguards in place. Links to university, college or other external websites are governed by those organisations' own policies.</p>
+      <h2>6. Choices and deletion</h2>
+      <ul>
+        <li>Use <strong>Start over</strong> on the website or <strong>Delete all my private data</strong> in the mobile Profile tab to remove locally stored planning information from that browser/device.</li>
+        <li>Use the separate clear-marks control when only subject marks should be removed.</li>
+        <li>Do not enter identity numbers, full unredacted school reports, passwords, financial credentials or other confidential information into the Guide.</li>
+        <li>Downloaded summaries are saved by the learner; marks are omitted by default. Check a file before sharing it.</li>
+      </ul>
+      <h2>7. Children and South African privacy requirements</h2>
+      <p>BOKAMOSO is intended for learners, some of whom may be under 18. The operator must provide age-appropriate explanations and obtain any consent or guardian involvement required for the particular processing. Before launch, the operating organisation must publish its legal identity, an accountable privacy/Information Officer contact, hosting location, relevant service providers, retention approach and process for privacy requests or complaints. Those operator details have not been supplied in this repository and are not invented here.</p>
+      <h2>8. Security and limitations</h2>
+      <p>The application is designed to keep private learner data on the device by default, validate inputs, restrict Guide API requests and avoid application logs containing prompt bodies or marks. No internet-connected service can promise absolute security. The final operator must verify its production configuration, retention, incident response and processor arrangements before public launch.</p>
+      <h2>9. Questions and corrections</h2>
+      <p>For a source or product-data correction, use the <a href="https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/issues/new">BOKAMOSO project issue page</a> and share only the non-sensitive source information needed to explain the issue. Do not post learner marks or personal records publicly. A separate privacy-request contact must be published by the operator before the policy is treated as final.</p>
+      <p class="meta">This release draft is not a substitute for a privacy impact assessment or legal advice. The operator should review it against the final hosting, AI provider, retention and consent configuration before launch.</p>
+    </section>
+
+  </main>
+  <footer>Last updated: 30 December 2026 · <a href="./">BOKAMOSO home</a> · <a href="./terms.html">Terms of use</a> · <a href="./privacy.html">Privacy</a></footer>
+</body>
+</html>

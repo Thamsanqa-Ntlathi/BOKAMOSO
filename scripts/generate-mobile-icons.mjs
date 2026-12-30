@@ -123,23 +123,23 @@ function createCanvas(hex) {
 }
 
 function bokamosoIcon(transparentBg = false) {
-  const cv = createCanvas('#0F4C5C')
+  const cv = createCanvas('#32163F')
   if (transparentBg) cv.clear()
-  cv.circle(512, 512, 330, transparentBg ? '#0F4C5C' : '#136379')
+  cv.circle(512, 512, 330, transparentBg ? '#32163F' : '#56336E')
   // Open book pages
-  cv.poly([[232, 380], [488, 424], [488, 736], [232, 692]], '#FBF8EF')
-  cv.poly([[792, 380], [536, 424], [536, 736], [792, 692]], '#F3EFE3')
-  cv.rect(502, 414, 522, 746, '#D8CFB8')
+  cv.poly([[232, 380], [488, 424], [488, 736], [232, 692]], '#FFF7EA')
+  cv.poly([[792, 380], [536, 424], [536, 736], [792, 692]], '#F4E9D7')
+  cv.rect(502, 414, 522, 746, '#E4D8C8')
   // Rising sun / aspiration star above the book
-  cv.circle(512, 288, 56, '#F4A261')
+  cv.circle(512, 288, 56, '#E5B34C')
   for (let a = 0; a < 8; a++) {
     const angle = (Math.PI / 4) * a
-    cv.line(512 + Math.cos(angle) * 84, 288 + Math.sin(angle) * 84, 512 + Math.cos(angle) * 122, 288 + Math.sin(angle) * 122, 18, '#F4A261')
+    cv.line(512 + Math.cos(angle) * 84, 288 + Math.sin(angle) * 84, 512 + Math.cos(angle) * 122, 288 + Math.sin(angle) * 122, 18, '#E5B34C')
   }
   // Page lines
   for (const y of [476, 536, 596]) {
-    cv.rect(280, y, 456, y + 16, '#0F4C5C')
-    cv.rect(568, y, 744, y + 16, '#0F4C5C')
+    cv.rect(280, y, 456, y + 16, '#32163F')
+    cv.rect(568, y, 744, y + 16, '#32163F')
   }
   return encodePng(cv.pixels)
 }

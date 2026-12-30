@@ -19,13 +19,14 @@
     "test:nsc": "node scripts/test-nsc-and-integrity.mjs",
     "test:platform": "node scripts/test-careers-planner.mjs && node scripts/test-experience-content.mjs",
     "test:mobile-core": "node scripts/generate-mobile-icons.mjs && node scripts/test-mobile-core.mjs",
-    "test:maintenance": "npm run build:source-registry && node scripts/test-maintenance-and-quality.mjs",
+    "test:maintenance": "npm run build:source-registry && node scripts/test-maintenance-and-quality.mjs && npm run test:legal-pages",
     "typecheck:mobile": "node scripts/generate-mobile-icons.mjs && npm --prefix mobile run typecheck",
     "test:all": "npm run validate:data && npm run lint && npm run test:admissions && npm run test:service-worker && npm run test:tvet-directory && npm run test:maintenance",
     "report:audit": "node scripts/report-audit.mjs",
     "report:catalogue": "node scripts/report-programme-completeness.mjs",
     "test:mobile-api": "npm run build:server-snapshot && node scripts/test-mobile-api-contract.mjs",
-    "test:e2e": "npm install --no-save --no-package-lock playwright && playwright install chromium && npm run build && node scripts/test-browser-e2e.mjs"
+    "test:e2e": "npm install --no-save --no-package-lock playwright && playwright install chromium && npm run build && node scripts/test-browser-e2e.mjs",
+    "test:legal-pages": "node scripts/test-legal-pages.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

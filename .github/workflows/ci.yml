@@ -57,6 +57,9 @@ jobs:
       - name: Install unified native workspace dependencies
         run: npm install --prefix mobile --no-audit --no-fund
 
+      - name: Check mobile workspace for high and critical vulnerabilities
+        run: npm audit --prefix mobile --audit-level=high
+
       - name: Strict TypeScript check for Android and iOS app sources
         run: npm run typecheck:mobile
 
