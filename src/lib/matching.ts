@@ -539,6 +539,11 @@ export function evaluateCourse(
     result.reviewNotes?.some((note) => note.includes('does not explicitly say how the six APS subjects are selected'))
   const ukznTopBandUncertain = uni.id === 'ukzn' &&
     result.reviewNotes?.some((note) => note.includes('printed conversion table still places 80–100% in the 7-point row'))
+  // UKZN's 2027 rule requires English and Mathematics/Maths Literacy in the
+  // six-subject basket when more than seven subjects were taken. If either
+  // mark is absent, the apparent top-six total is partial, not a firm result.
+  const ukznRequiredCoreMissing = uni.method === 'standard8' &&
+    result.notes.some((note) => note.startsWith('When more than seven subjects are taken, UKZN requires '))
   const upSubjectSelectionUncertain = uni.id === 'up' &&
     result.reviewNotes?.some((note) => note.includes('does not confirm a highest-six rule'))
   const cutBelowThirtyUncertain = uni.method === 'cut' &&
@@ -562,6 +567,7 @@ export function evaluateCourse(
     (status !== 'miss' && result.reviewNotes?.length) ||
     tutSelectionUncertain ||
     ukznTopBandUncertain ||
+    ukznRequiredCoreMissing ||
     upSubjectSelectionUncertain ||
     cutBelowThirtyUncertain ||
     cutDeanDiscretion ||
@@ -569,6 +575,9 @@ export function evaluateCourse(
     wsuThirtyBoundaryUncertain ||
     umpGeneralLoWeightingUncertain
   ) status = 'review'
+  if (ukznRequiredCoreMissing && !gaps.some((gap) => gap.includes('UKZN’s required six-subject basket is incomplete'))) {
+    gaps.push('UKZN’s 2027 rule requires English and Mathematics or Mathematical Literacy in the six-subject APS basket when more than seven subjects were taken. One or both required marks are missing, so this score is only a partial estimate; enter the missing mark and confirm the result with UKZN.')
+  }
   if (umpGeneralLoWeightingUncertain && !gaps.some((gap) => gap.includes('half-Life Orientation weighting is not confirmed'))) {
     gaps.push('UMP has not published the half-Life Orientation weighting in its general admission rule. This seven-subject APS is an estimate only; confirm the programme-specific basket and LO weighting with UMP before relying on the match.')
   }
