@@ -552,6 +552,11 @@ export function evaluateCourse(
     result.reviewNotes?.some((note) => note.includes('does not state how exactly 100% is treated'))
   const wsuThirtyBoundaryUncertain = uni.method === 'wsu' &&
     result.reviewNotes?.some((note) => note.includes('overlaps the Level 1 and Level 2 bands at exactly 30%'))
+  // UMP's half-Life Orientation weighting is published for Foundation Phase BEd,
+  // but not stated in the general 2026 Almanac rule. Other UMP programmes must
+  // remain review-only even when a provisional total is below their published floor.
+  const umpGeneralLoWeightingUncertain = uni.method === 'ump' &&
+    course.apsMethod !== 'ump-foundation-phase-half-lo'
   if (
     course.admissionReview ||
     (status !== 'miss' && result.reviewNotes?.length) ||
@@ -561,8 +566,12 @@ export function evaluateCourse(
     cutBelowThirtyUncertain ||
     cutDeanDiscretion ||
     ulHundredBoundaryUncertain ||
-    wsuThirtyBoundaryUncertain
+    wsuThirtyBoundaryUncertain ||
+    umpGeneralLoWeightingUncertain
   ) status = 'review'
+  if (umpGeneralLoWeightingUncertain && !gaps.some((gap) => gap.includes('half-Life Orientation weighting is not confirmed'))) {
+    gaps.push('UMP has not published the half-Life Orientation weighting in its general admission rule. This seven-subject APS is an estimate only; confirm the programme-specific basket and LO weighting with UMP before relying on the match.')
+  }
 
   // A missing numeric programme floor must never become a zero-point offer. Keep
   // the institutional score visible, but label the course as review-only until
