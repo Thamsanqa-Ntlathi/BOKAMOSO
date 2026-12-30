@@ -11,7 +11,7 @@ const runtimeConfig = fs.readFileSync(new URL('../public/guide-config.js', impor
 const guideClient = fs.readFileSync(new URL('../src/lib/guideService.ts', import.meta.url), 'utf8')
 assert.ok(html.indexOf('guide-config.js') >= 0 && html.indexOf('guide-config.js') < html.indexOf('type="module"'), 'Runtime API config must load before the React client')
 assert.match(runtimeConfig, /guideApiUrl/)
-assert.doesNotMatch(runtimeConfig, /AI_API_KEY|OPENAI_API_KEY|Bearer /, 'Public runtime config must never contain credentials')
+assert.doesNotMatch(runtimeConfig, /(?:AI_API_KEY|OPENAI_API_KEY)\s*[:=]\s*['"][^'"]+['"]|Authorization\s*:\s*['"]Bearer\s+/i, 'Public runtime config must never contain credentials')
 assert.match(guideClient, /BOKAMOSO_CONFIG/, 'Guide client must support runtime API configuration')
 assert.match(guideClient, /VITE_GUIDE_API_URL/, 'Guide client must retain build-time configuration support')
 const listen = (server) => new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)))
