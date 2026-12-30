@@ -1,9 +1,12 @@
 # VUT 2027 programme requirements audit
 
 > **Current status (28 December 2026): CONFIGURED — method activated.** VUT (`vut`) is no longer `pending`. Senate-approved 2027 FMS prospectus Table 1 eight-point scale excluding LO (1–8, max 48 base) over six non-LO subjects. Bonus points are not added to the base estimate because programme-named bonus subjects and faculty bonus notes differ; all VUT course cards remain review-only. Sections below preserve the pre-resolution audit trail for provenance.
-**Evidence checked:** 27 December 2026  
-**Primary source:** VUT, *2027 Undergraduate Minimum Admission Requirements*  
-**Implementation:** 46 programme research leads; institution APS remains pending.
+**Evidence checked:** 30 December 2026  
+**Primary source:** VUT, *Faculty of Management Sciences Prospectus*, 17th edition (2027 intake; Senate-approved 6 November 2026).  
+**Implementation:** the six-subject NSC base score is configured (1–8 points; maximum 48; Life Orientation excluded). All 46 programme records remain review-only where faculty-specific selection or bonus rules are unresolved.
+
+> **Current implementation note (30 December 2026):** The current branch's `src/lib/aps.ts` VUT case calculates a six-subject, Life-Orientation-excluded base score using the 2027 FMS 1–8 conversion, with a maximum of 48. It does not add faculty or programme bonus points. The exact subject-selection order and bonus aggregation remain unresolved, so all 46 VUT programme matches stay review-only. The older “pending” and “calculator disabled” statements in the dated audit trail below describe earlier review stages and are superseded by this current status.
+
 
 ## 2027 first-time entrant registration and application status — 27 December 2026
 
@@ -294,3 +297,30 @@ Sources:
 - [Current VUT Engineering and Technology Programmes page](https://vut.ac.za/engineering-programmes-vaal-university-of-technology/), NC(V) Table 4.
 - [VUT Faculty of Engineering & Technology Prospectus 2026](https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf), DI0823 programme identity.
 - [VUT Electrical Engineering Department](https://vut.ac.za/en_gb/electrical-engineering-department/), current department scope.
+
+
+## Historical 2026 FET score-table cross-check — 30 December 2026
+
+A fresh check of VUT's official *Faculty of Engineering & Technology Prospectus 2026* found a historical NSC score table on printed page 15 (PDF page 21). Its “VUT Score” column assigns:
+
+| NSC percentage | NSC achievement rating | 2026 VUT score |
+|---|---:|---:|
+| 90–100% | 7 | 8 |
+| 80–89% | 7 | 7 |
+| 70–79% | 6 | 6 |
+| 60–69% | 5 | 5 |
+| 50–59% | 4 | 4 |
+| 40–49% | 3 | 3 |
+| 30–39% | 2 | 2 |
+| 0–29% | 1 | 0 |
+
+The 2026 FET table also lists separate bonus columns for Mathematics and Physical/Natural Science and English, and states that Life Orientation is excluded from all points and bonus calculations. This is a **2026 faculty prospectus**, not a 2027 FET scoring rule.
+
+The lower band differs from the Senate-approved 2027 Faculty of Management Sciences Table 1 used for the current base calculator: the 2027 FMS table assigns **1 point** to 0–29%, whereas the 2026 FET table assigns **0**. This is a source-year and faculty-scope discrepancy, not permission to blend the two tables. Bokamoso retains the 2027 FMS conversion for its configured base estimate and does not apply the historical 2026 FET table to 2027 Engineering & Technology applicants.
+
+This cross-check reinforces the remaining release gate: obtain the current 2027 FET faculty conversion and confirm whether its lower-band treatment and bonus rules match the 2027 FMS table. Until then, the base estimate remains explicitly provisional and programme matches remain review-only; no faculty bonus is inferred.
+
+Sources:
+- [VUT Faculty of Engineering & Technology Prospectus 2026](https://vut.ac.za/wp-content/uploads/2026/01/Prospectus-2026-FET-FINAL_20-Jan-2026.pdf), printed page 15 / PDF page 21.
+- [VUT Faculty of Management Sciences Prospectus 2027, 17th edition](https://vut.ac.za/wp-content/uploads/2026/11/FMS-Prospectus-2027-Approved-at-Senate-06-Nov-2026.pdf), Table 1.
+- [VUT 2027 Undergraduate Minimum Admission Requirements](https://vut.ac.za/wp-content/uploads/2026/03/2027-Undergraduate-Minimum-Admission-Requirements.pdf), programme-level requirements; not a complete cross-faculty scoring specification.
