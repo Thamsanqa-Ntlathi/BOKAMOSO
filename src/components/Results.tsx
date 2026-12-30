@@ -269,14 +269,22 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
   const profileInputIssue = getProfileInputIssue(profile)
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const matchesByUni = useMemo(
-    () => new Map(unis.map((u) => [u.id, matchesForUniversity(u, profile)])),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selected.join(','), profile],
+    () => new Map(
+      selected
+        .map((id) => UNIVERSITY_MAP[id])
+        .filter((uni): uni is University => Boolean(uni))
+        .map((uni) => [uni.id, matchesForUniversity(uni, profile)]),
+    ),
+    [selected, profile],
   )
   const apsByUni = useMemo(
-    () => new Map(unis.map((u) => [u.id, computeAps(u, profile)])),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selected.join(','), profile],
+    () => new Map(
+      selected
+        .map((id) => UNIVERSITY_MAP[id])
+        .filter((uni): uni is University => Boolean(uni))
+        .map((uni) => [uni.id, computeAps(uni, profile)]),
+    ),
+    [selected, profile],
   )
 
   if (unis.length === 0) return null

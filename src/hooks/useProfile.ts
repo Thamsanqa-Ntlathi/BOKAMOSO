@@ -42,4 +42,91 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  * localStorage can contain stale, manually edited or malformed JSON; it must
  * never be trusted as a correctly typed LearnerProfile.
  */
-export function parseStoredProfile(raw: string | ¶»§q«^
+export function parseStoredProfile(raw: string | null): LearnerProfile {
+  const fallback = freshEmptyProfile()
+  if (!raw) return fallback
+
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!isRecord(parsed)) return fallback
+
+    const subjects: SubjectMark[] = []
+    const seenSubjects = new Set<string>()
+    if (Array.isArray(parsed.subjects)) {
+      for (const candidate of parsed.subjects) {
+        if (!isRecord(candidate)) continue
+        const subject = candidate.subject
+        const mark = candidate.mark
+        if (typeof subject !== 'string' || !SUBJECT_KEYS.has(subject) || seenSubjects.has(subject)) continue
+        if (mark !== '' && (
+          typeof mark !== 'number' ||
+          !Number.isFinite(mark) ||
+          mark < 0 ||
+          mark > 100
+        )) continue
+
+        seenSubjects.add(subject)
+        subjects.push({ subject, mark: mark as number | '' })
+      }
+    }
+
+    const grade = typeof parsed.grade === 'string' &&
+      (GRADES as readonly string[]).includes(parsed.grade)
+      ? parsed.grade as LearnerProfile['grade']
+      : '12'
+    const schoolQuintile = typeof parsed.schoolQuintile === 'string' &&
+      (QUINTILES as readonly string[]).includes(parsed.schoolQuintile)
+      ? parsed.schoolQuintile as NonNullable<LearnerProfile['schoolQuintile']>
+      : 'unknown'
+
+    return {
+      name: typeof parsed.name === 'string' ? parsed.name.slice(0, 80) : '',
+      grade,
+      province: typeof parsed.province === 'string' && PROVINCES.includes(parsed.province)
+        ? parsed.province
+        : '',
+      interests: Array.isArray(parsed.interests)
+        ? [...new Set(parsed.interests.filter((item): item is string =>
+            typeof item === 'string' && INTEREST_KEYS.has(item),
+          ))]
+        : [],
+      schoolQuintile,
+      subjects: subjects.length ? subjects : fallback.subjects,
+    }
+  } catch {
+    return fallback
+  }
+}
+
+function load(key: string): LearnerProfile {
+  try {
+    return parseStoredProfile(localStorage.getItem(key))
+  } catch {
+    // Storage can be unavailable in private browsing or restricted contexts.
+    return freshEmptyProfile()
+  }
+}
+
+export function useProfile(scope = 'guest') {
+  const key = profileStorageKey(scope)
+  const [profile, setProfile] = useState<LearnerProfile>(() => load(key))
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(profile))
+    } catch {
+      /* storage may be unavailable; the app still works in-memory */
+    }
+  }, [profile, key])
+
+  const update = useCallback((patch: Partial<LearnerProfile>) => {
+    setProfile((p) => ({ ...p, ...patch }))
+  }, [])
+
+  const reset = useCallback(() => setProfile(freshEmptyProfile()), [])
+  const replace = useCallback((next: LearnerProfile) => {
+    setProfile(parseStoredProfile(JSON.stringify(next)))
+  }, [])
+
+  return { profile, update, reset, replace }
+}

@@ -38,4 +38,23 @@ function ClerkAppBridge() {
 
   return (
     <PlatformContext.Provider value={platform}>
-      <App key={platform.userId ?? 'gues¶»§q«^
+      <App key={platform.userId ?? 'guest'} storageScope={platform.userId ? `account-${platform.userId}` : 'guest'} />
+    </PlatformContext.Provider>
+  )
+}
+
+export default function PlatformRoot() {
+  if (!clerkPublishableKey) {
+    return (
+      <PlatformContext.Provider value={defaultPlatformState}>
+        <App storageScope="guest" />
+      </PlatformContext.Provider>
+    )
+  }
+
+  return (
+    <ClerkProvider publishableKey={clerkPublishableKey}>
+      <ClerkAppBridge />
+    </ClerkProvider>
+  )
+}
