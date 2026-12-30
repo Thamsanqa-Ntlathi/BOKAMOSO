@@ -597,7 +597,7 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
     'Other UMP programme routes must remain review-only until the general LO weighting is confirmed')
   assert.ok(umpOtherRoute.aps.reviewNotes?.some((note) => note.includes('half-Life Orientation weighting is explicitly published')),
     'Other UMP programmes must explain why the seven-subject score remains an estimate')
-  assert.ok(umpOtherRoute.gaps.some((gap) => gap.includes('half-Life Orientation weighting is not confirmed')),
+  assert.ok(umpOtherRoute.gaps.some((gap) => gap.includes('not published the half-Life Orientation weighting')),
     'Non-Foundation Phase UMP matches must display the unresolved weighting in their learner-facing review gaps')
   const umpLowEstimate = evaluateCourse({
     id: 'test-ump-unverified-low-route', uni: 'ump', name: 'UMP unverified low-score route',
