@@ -1,0 +1,8 @@
+# Local Supabase CLI configuration for BOKAMOSO.
+# The hosted Supabase project still needs the Clerk provider added in its Dashboard.
+
+project_id = "klhkbfssibdrnfxikjry"
+
+[auth.third_party.clerk]
+enabled = true
+domain = "glad-hen-3654.clerk.accounts.dev"
