@@ -1069,7 +1069,7 @@ export function BokamosoMobileApp({ apiUrl = '', mode }: BokamosoMobileProps) {
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <View style={styles.header}>
+        <View style={[styles.header, isExplorer && styles.explorerHeader]}>
           <Text style={styles.brand}>BOKAMOSO {isExplorer ? 'EXPLORER' : 'PLANNER'}</Text>
           <Text style={styles.tagline}>{isExplorer ? 'Explore careers, subjects and study routes.' : 'Check APS, compare options and plan applications.'}</Text>
           <View style={styles.headerMetaRow}>
@@ -1243,6 +1243,7 @@ function GuidePanel({ apiUrl, profile, universities, lastAps }: {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#FFF7EA' },
   header: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 14, backgroundColor: '#32163F' },
+  explorerHeader: { backgroundColor: '#287C70' },
   brand: { color: '#FFF7EA', fontSize: 22, fontWeight: '800', letterSpacing: 1.2 },
   tagline: { color: '#EADFED', fontSize: 12, marginTop: 3 },
   headerMetaRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 },
