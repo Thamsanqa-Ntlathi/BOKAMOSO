@@ -3,7 +3,7 @@ import type { CourseMatch, LearnerProfile, University } from '@/types'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import { computeAps, getApsScaleDisplayLabel, getProfileInputIssue } from '@/lib/aps'
 import { getApsCompletionWarning, hasPublishedApsFloor, matchesForUniversity } from '@/lib/matching'
-import { subjectLabel } from '@/data/subjects'
+import { SUBJECTS, subjectLabel } from '@/data/subjects'
 import { getApplicationDeadlineStatus, getCalendarEventStatus } from '@/lib/deadlines'
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
   selected: string[]
   onChat: () => void
   onEdit: () => void
+  onUpdateProfile: (patch: Partial<LearnerProfile>) => void
   savedProgrammeIds?: string[]
   onToggleProgramme?: (id: string) => void
   onOpenPlanner?: () => void
@@ -265,8 +266,29 @@ function MatchCard({ match, saved = false, onToggleSave }: { match: CourseMatch;
   )
 }
 
-export default function Results({ profile, selected, onChat, onEdit, savedProgrammeIds = [], onToggleProgramme, onOpenPlanner }: Props) {
+export default function Results({ profile, selected, onChat, onEdit, onUpdateProfile, savedProgrammeIds = [], onToggleProgramme, onOpenPlanner }: Props) {
+  const [quickMarksOpen, setQuickMarksOpen] = useState(false)
   const profileInputIssue = getProfileInputIssue(profile)
+
+  const updateSubject = (index: number, patch: Partial<LearnerProfile['subjects'][number]>) => {
+    onUpdateProfile({
+      subjects: profile.subjects.map((subject, rowIndex) =>
+        rowIndex === index ? { ...subject, ...patch } : subject,
+      ),
+    })
+  }
+
+  const addSubject = () => {
+    const used = new Set(profile.subjects.map((subject) => subject.subject))
+    const next = SUBJECTS.find((subject) => !used.has(subject.key))
+    if (next) {
+      onUpdateProfile({ subjects: [...profile.subjects, { subject: next.key, mark: '' }] })
+    }
+  }
+
+  const removeSubject = (index: number) => {
+    onUpdateProfile({ subjects: profile.subjects.filter((_, rowIndex) => rowIndex !== index) })
+  }
   const unis: University[] = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
   const matchesByUni = useMemo(
     () => new Map(
@@ -311,14 +333,131 @@ export default function Results({ profile, selected, onChat, onEdit, savedProgra
               </button>
             )}
             <button
+              type="button"
+              aria-expanded={quickMarksOpen}
+              aria-controls="quick-marks-editor"
+              onClick={() => setQuickMarksOpen((open) => !open)}
+              className="min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:brightness-110"
+              style={{ background: 'var(--ok-teal-deep)' }}
+            >
+              {quickMarksOpen ? 'Close mark editor' : 'Edit marks'}
+            </button>
+            <button
+              type="button"
               onClick={onEdit}
               className="min-h-11 cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/60"
               style={{ borderColor: 'rgba(0,0,0,0.2)', color: 'var(--ok-ink)' }}
             >
-              Edit marks or universities
+              Edit universities
             </button>
           </div>
         </div>
+
+        {quickMarksOpen && (
+          <section
+            id="quick-marks-editor"
+            aria-label="Quickly edit your subject marks"
+            className="mt-6 rounded-3xl border p-4 shadow-sm sm:p-6"
+            style={{ borderColor: 'var(--ok-border)', background: 'rgba(255,255,255,0.9)' }}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="label-caps">Quick edit</p>
+                <h3 className="font-display mt-1 text-xl font-semibold">Change your marks</h3>
+                <p className="mt-1 max-w-2xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                  Change a percentage here and every university score and course match recalculates automatically.
+                  You do not need to restart the setup.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setQuickMarksOpen(false)}
+                className="min-h-10 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold"
+                style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink)' }}
+              >
+                Done
+              </button>
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {profile.subjects.map((row, index) => (
+                <div key={row.subject} className="rounded-2xl border p-3" style={{ borderColor: 'var(--ok-border)', background: 'rgba(247,248,250,0.8)' }}>
+                  <label htmlFor={`quick-subject-${index}`} className="mb-2 block text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
+                    {subjectLabel(row.subject)}
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      id={`quick-subject-${index}`}
+                      aria-label={`${subjectLabel(row.subject)} mark in percent`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={100}
+                      step={1}
+                      value={row.mark === '' ? '' : row.mark}
+                      placeholder="%"
+                      onChange={(event) => {
+                        const value = event.target.value
+                        updateSubject(index, { mark: value === '' ? '' : Number(value) })
+                      }}
+                      className="min-h-11 min-w-0 flex-1 rounded-xl border bg-white px-3 py-2 text-base font-semibold outline-none focus:ring-2"
+                      style={{ borderColor: 'var(--ok-border)' }}
+                    />
+                    <span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>%</span>
+                    {profile.subjects.length > 1 && (
+                      <button
+                        type="button"
+                        aria-label={`Remove ${subjectLabel(row.subject)}`}
+                        onClick={() => removeSubject(index)}
+                        className="min-h-10 min-w-10 cursor-pointer rounded-full text-xl hover:bg-black/5"
+                        style={{ color: 'var(--ok-ink-soft)' }}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                  <label htmlFor={`quick-subject-select-${index}`} className="sr-only">Change {subjectLabel(row.subject)}</label>
+                  <select
+                    id={`quick-subject-select-${index}`}
+                    aria-label={`Subject for mark row ${index + 1}`}
+                    value={row.subject}
+                    onChange={(event) => updateSubject(index, { subject: event.target.value })}
+                    className="mt-2 min-h-10 w-full rounded-xl border bg-white px-3 py-2 text-xs outline-none"
+                    style={{ borderColor: 'var(--ok-border)' }}
+                  >
+                    {SUBJECTS.filter((subject) =>
+                      subject.key === row.subject ||
+                      !profile.subjects.some((other, otherIndex) => otherIndex !== index && other.subject === subject.key),
+                    ).map((subject) => (
+                      <option key={subject.key} value={subject.key}>{subject.label}</option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              {profile.subjects.length < SUBJECTS.length && (
+                <button
+                  type="button"
+                  onClick={addSubject}
+                  className="min-h-11 cursor-pointer rounded-full border-2 border-dashed px-5 py-2 text-sm font-semibold transition-colors hover:bg-white"
+                  style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink)' }}
+                >
+                  + Add a subject
+                </button>
+              )}
+              <p className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                Changes save automatically on this device. A valid mark is any whole percentage from 0 to 100.
+              </p>
+            </div>
+            {profileInputIssue && (
+              <p role="alert" className="mt-3 rounded-xl px-3 py-2 text-sm" style={{ color: 'var(--ok-coral)', background: 'rgba(201,91,80,0.08)' }}>
+                {profileInputIssue}
+              </p>
+            )}
+          </section>
+        )}
 
         {/* Clear distinction between guidance and an official admission decision */}
         <div className="mt-8 rounded-2xl border p-5" style={{ borderColor: 'rgba(0,0,0,0.09)', background: 'rgba(255,255,255,0.72)' }}>
