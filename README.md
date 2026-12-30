@@ -4,6 +4,8 @@
 
 The guiding principle is simple: show learners useful possibilities without presenting an estimate as an admission offer.
 
+**Public policies (release drafts):** [Privacy](./privacy.html) · [Terms of use](./terms.html). These pages are deliberately labelled as drafts until the operating organisation completes its contact/hosting details and review.
+
 ## Current release status (30 December 2026 release verification)
 
 **Verified catalogue and method counts (checked by `npm run validate:data`):**
