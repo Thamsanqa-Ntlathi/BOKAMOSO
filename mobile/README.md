@@ -10,6 +10,10 @@ BOKAMOSO ships as **one native mobile project** in `mobile/app`, shared with And
 
 The former separate `mobile/explorer` and `mobile/planner` projects and their `com.bokamoso.explorer` / `com.bokamoso.planner` identities have been retired after migrating their features into the unified experience. Do not create separate Explorer or Planner store listings (see `docs/product/adr-003-one-unified-mobile-application.md`, superseding ADR-002).
 
+## Privacy and terms
+
+The unified app's Profile tab links to the public [Privacy](https://thamsanqa-ntlathi.github.io/BOKAMOSO/privacy.html) and [Terms of use](https://thamsanqa-ntlathi.github.io/BOKAMOSO/terms.html) release-draft pages. The pages are marked as drafts pending the operating organisation's legal/contact and hosting-provider review.
+
 ## Five main tabs and one shared profile
 
 All five sections render from `UnifiedBokamosoApp` in `mobile/shared/src/unifiedApp.tsx`, backed by pure, unit-tested helpers in `mobile/shared/src/core.ts` and `plannerCore.ts`:
