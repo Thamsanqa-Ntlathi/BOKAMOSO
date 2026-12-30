@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: bokamoso-api
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: off
+    buildCommand: npm ci && npm run build:server-snapshot
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.3.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOWED_ORIGINS
+        value: https://thamsanqa-ntlathi.github.io
+      - key: AI_MODEL
+        value: gpt-6.3-astra
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_TIMEOUT_MS
+        value: "25000"
+      - key: AI_API_KEY
+        sync: false
