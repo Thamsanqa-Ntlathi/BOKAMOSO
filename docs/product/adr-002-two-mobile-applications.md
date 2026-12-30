@@ -1,6 +1,6 @@
 # ADR-002: Two distinct mobile applications on one verified backend
 
-**Status:** Superseded by [ADR-003](adr-003-one-unified-mobile-application.md) on 29 December 2026 (historical record only — do not create two store listings).
+**Status:** The two-app direction is re-adopted in part by [ADR-004](adr-004-two-distinct-mobile-applications.md) on 30 December 2026; ADR-004 is the current implementation decision and updates the tab split.
 
 ## Product distinction
 
