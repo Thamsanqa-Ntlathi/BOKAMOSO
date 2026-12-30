@@ -2,7 +2,7 @@
 
 ## 1. Branch and release procedure
 
-`main` is the GitHub Pages production branch. The latest deployed website release on the base branch is main commit `9229ea7898a8459c10a156f17ceda2c15bddb308`. GitHub Actions run [52652808547](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52652808547) completed successfully, including the Pages deploy job. This verifies publication of the static website; it does **not** deploy the separate Guide API or publish signed Android/iOS store binaries.
+`main` is the GitHub Pages production branch. The two-app release PR #40 is merged at main commit `dfffd396f8ae6c09414117f1f38283574d448a93`. The push-to-main full CI run [52654931788](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52654931788) passed, including the separate Explorer/Planner Android+iOS exports, high/critical mobile dependency audit and Chromium browser journey. GitHub Pages build and deploy both passed for this commit in run [52654931780](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52654931780). This verifies publication of the static website; it does **not** deploy the separate Guide API or publish signed Android/iOS store binaries.
 
 Safe release sequence:
 
@@ -19,6 +19,21 @@ Hosted workflow coverage as of 30 December 2026:
 - It also installs both native app workspaces, blocks high/critical mobile dependency advisories with `npm audit --prefix mobile --audit-level=high`, runs strict `npm run typecheck:mobile`, exports Android and iOS Hermes bundles, runs the Chromium `npm run test:e2e` browser journey and performs a final `npm run build`. Three moderate advisories in Expo's native build/fingerprint tooling remain documented and risk-scoped in `docs/security/issue-9-dependency-audit.md`; no forced cross-major override is applied.
 - `.github/workflows/deploy.yml` runs on pushes to `main`, uses Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`, then builds and deploys the static GitHub Pages site.
 - Neither workflow deploys `server/` or publishes signed mobile-store binaries. Those remain separate owner-controlled releases requiring external hosting/secrets and Expo/EAS, Apple Developer and Google Play credentials.
+
+## Verified two-app release record — 30 December 2026
+
+PR #40 re-established the two separately installable mobile products:
+
+- Explorer: `mobile/explorer`, Android package / iOS bundle ID `com.bokamoso.explorer`, Jade visual identity, Explore / Saved ideas / Guide / Profile.
+- Planner: `mobile/planner`, Android package / iOS bundle ID `com.bokamoso.planner`, Plum visual identity, Home / Explore / My Plan / Guide / Profile.
+- Both use the shared mobile domain and UI layer, verified catalogue/API, and the same institution-specific APS engine. The apps have independent app identities and local data stores.
+
+Verification evidence:
+- PR exact-head CI: [52654541075](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52654541075) — all checks passed, including both native app type-check/export and web browser E2E.
+- Main push CI: [52654931788](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52654931788) — all checks passed on merged commit `dfffd396`.
+- GitHub Pages build + deploy: [52654931780](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52654931780) — success.
+
+The two Expo projects are buildable, but their EAS project IDs must be initialized by the owner and signed Android/iOS store builds, real-device testing and store approval remain external release steps.
 
 ## 2. Automated and manual QA matrix
 
