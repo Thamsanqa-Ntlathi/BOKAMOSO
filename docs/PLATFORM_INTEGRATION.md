@@ -6,8 +6,8 @@ This branch adds the account/cloud-storage foundation to the existing React/Vite
 
 - **Brand:** The public site title and installed-app name are now simply **Bokamoso**.
 - **Vercel:** The project is linked to Thamsanqa-Ntlathi/BOKAMOSO on GitHub. A push after linking triggered preview deployments automatically.
-- **Deployment verification:** Git-triggered preview deployment for commit 765af9cd49d61cee65ed53310e7d4aaf6c00129e reached READY after lint, TypeScript build, account-sync checks, platform checks, data validation, service-worker checks and TVET-directory checks passed. The feature branch has not been merged. The current production deployment remains separate.
-- **Clean temporary URL:** bokamoso-za.vercel.app is verified and currently assigned to the latest reviewed feature-branch preview. The previous generated URL bokamoso-nine.vercel.app remains attached as a separate project domain.
+- **Deployment verification:** The latest feature-branch preview for commit `c720b1c80880109e2aeb5dc1380848de7c9b969c` reached READY. GitHub Actions run 2194 passed all 19 build-check steps, including root dependency audit, data validation, ESLint, the complete test suite, Explorer and Planner TypeScript checks and Expo exports, Chromium browser journeys and the production web build. The feature branch has not been merged; production remains separate.
+- **Preview URL and access:** `https://bokamoso-za.vercel.app` is assigned to the latest feature-branch preview. Vercel Deployment Protection is still enabled for preview deployments, so this is not yet a permanently public learner launch URL; the shareable access link is temporary. The previous generated URL bokamoso-nine.vercel.app remains attached as a separate project domain.
 - **Custom domain research:** bokamoso.com and bokamoso.co.za were unavailable in the registry lookup. bokamoso.app and getbokamoso.com were reported available on 30 December 2026; neither has been registered or purchased. A paid custom domain can be connected later, once the project owner has arranged registration.
 - **Supabase:** The active project is klhkbfssibdrnfxikjry in eu-west-2. It still has its default project name.
 - **Database:** public.student_profiles and public.student_plans exist, both have Row Level Security enabled, and both were empty at the last check.
@@ -72,17 +72,18 @@ Both tables are keyed by Clerk's user ID as text. RLS policies compare that key 
 
 ## Vercel Guide API — deployed verification
 
-- Added a Vercel catch-all serverless function at `api/[...path].js`, reusing the same tested Guide/API server implementation instead of duplicating business logic.
+- Added a shared serverless adapter at `server/vercel-api.mjs` and explicit Vercel filesystem routes for `/api/health`, `/api/guide`, `/api/v1/aps`, `/api/v1/universities`, `/api/v1/programmes`, `/api/v1/tvet-colleges`, `/api/v1/tvet` and `/api/v1/careers`. These routes reuse the same tested Guide/API server implementation instead of duplicating business logic. The catch-all route remains only as a compatibility fallback.
 - Vercel build now generates the verified catalogue snapshot and shared APS module before building the site.
 - The Guide client defaults to the same-origin `/api/guide` endpoint on Vercel. Static hosts without that route retain the safe local fallback.
 - The deployed `/api/health` endpoint returned HTTP 200 and reported the expected catalogue revision. The deployment currently reports `liveModelConfigured: false` because no AI provider credential is configured.
-- A local integration test exercises the Vercel function adapter through HTTP: health route, POST Guide fallback, source payload, no secret exposure and shared APS endpoint. It passes alongside lint and the Vercel build.
-- The fallback API is live; **live generative AI is not yet activated**. Configure an approved AI Gateway/provider credential and verify a real response before describing the Guide as AI-model powered.
+- The integration test exercises the explicit Vercel route handlers through HTTP. The deployed preview was also checked directly: homepage, health, all five catalogue routes, POST Guide and POST APS each returned HTTP 200; partial APS input correctly returned `incomplete` and the Guide clearly reported its verified-data fallback. GitHub Actions and Vercel both passed for this commit.
+- The fallback API is live; **live generative AI is not yet activated**. The Vercel team currently has no AI Gateway key, virtual model or configured spend budget, and the project reports `liveModelConfigured: false`. Do not enable paid model usage or add billing credentials without explicit approval from the account owner.
 
 ## Verification still outstanding
 
-- Configure Clerk and connect its issuer/domain to Supabase Third-Party Auth.
+- Configure the Clerk application for Supabase compatibility, add its issuer/domain under Supabase Authentication → Third-Party Auth, and add only the Clerk publishable key to Vercel. No secret key should be placed in browser-visible variables.
 - Run live account tests with two separate test users to verify isolation and switching.
 - Test offline/failed-network behavior and the guest/cloud conflict choices in a browser.
 - Add an account-data deletion flow and review privacy notices/consent requirements before opening account creation to school-age learners.
+- Configure an approved AI Gateway authentication path and model, with an owner-approved spend policy, before any live AI test.
 - Confirm the production deployment and the separate Android/iOS app release pipelines independently.
