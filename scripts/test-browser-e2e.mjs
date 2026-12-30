@@ -101,13 +101,16 @@ try {
   await page.goto(devUrl, { waitUntil: 'networkidle' })
 
   const mainNav = page.getByRole('navigation', { name: 'Main navigation' })
-  for (const label of ['Home', 'APS & universities', 'Explore options', 'My plan']) {
+  for (const label of ['Home', 'Our story', 'APS & universities', 'Explore options', 'My plan']) {
     const navBtn = mainNav.getByRole('button', { name: label, exact: true })
     assert.ok(await navBtn.isVisible(), `Nav button ${label} visible`)
     const box = await navBtn.boundingBox()
     assert.ok(box.height >= 44, `Nav button ${label} has >=44px touch height`)
   }
 
+  await mainNav.getByRole('button', { name: 'Our story', exact: true }).click()
+  assert.equal(new URL(page.url()).hash, '#story', 'Story and gallery have their own page')
+  await page.getByRole('heading', { name: 'Every future starts somewhere.' }).waitFor()
   await mainNav.getByRole('button', { name: 'APS & universities', exact: true }).click()
   assert.equal(new URL(page.url()).hash, '#apply', 'Admissions workspace has its own navigable page state')
   await page.getByRole('button', { name: 'Continue →' }).click()
@@ -276,7 +279,7 @@ try {
     await rctx.close()
   }
 
-  console.log('Browser E2E checks passed: four-page navigation, sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
+  console.log('Browser E2E checks passed: five-page navigation, sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
 } finally {
   await browser.close()
   await vite.close()
