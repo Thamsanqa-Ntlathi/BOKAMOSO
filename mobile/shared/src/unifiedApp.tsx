@@ -1061,7 +1061,7 @@ export function BokamosoMobileApp({ apiUrl = '', mode }: BokamosoMobileProps) {
       <View style={styles.card}>
         <Text style={styles.h3}>Connection & app details</Text>
         <Text style={styles.body}>Server connection: {serverReachable === null ? (baseUrl ? 'Checking…' : 'Not configured (local mode)') : serverReachable ? 'Reachable' : 'Unreachable — offline features still available'}</Text>
-        <Text style={styles.muted}>BOKAMOSO unified app · Android package & iOS bundle ID: com.bokamoso.app · Core exploration, marks storage, shortlists, tracker and offline fallback work without accounts.</Text>
+        <Text style={styles.muted}>BOKAMOSO {isExplorer ? 'Explorer' : 'Planner'} · Android package & iOS bundle ID: {isExplorer ? 'com.bokamoso.explorer' : 'com.bokamoso.planner'} · This app stores its local profile and saved work separately; no account or cross-device sync is created.</Text>
       </View>
     </View>
   );
