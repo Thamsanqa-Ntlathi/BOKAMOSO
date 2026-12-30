@@ -61,6 +61,14 @@ const profile = (subjects) => ({
     'UFH must display a pending status instead of a numeric scale')
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.ufh, 0, 'Correct your marks'), 'method pending',
     'An unverified UFH method must stay pending even when the profile also has an input issue')
+
+  const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8')
+  const ufhReadmeSummary = readme.split(/\r?\n/).find((line) => line.startsWith("- UFH's 43 programme records"))
+  assert.ok(ufhReadmeSummary, 'README must describe the 43 UFH programme research leads')
+  assert.match(ufhReadmeSummary, /remain \*\*unscored research leads\*\*/i,
+    'README must keep UFH programme records labelled as unscored while the APS method is pending')
+  assert.doesNotMatch(ufhReadmeSummary, /are scored with|verified rule/i,
+    'README must not describe UFH programme records as using the withdrawn 2026 scoring rule')
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, 'Correct your marks'), 'score paused',
     'Configured institutions must still explain when an invalid profile pauses score display')
   assert.equal(getApsScaleDisplayLabel(UNIVERSITY_MAP.uwc, 65, null), 'out of 65',
