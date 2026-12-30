@@ -79,7 +79,7 @@ export const band8 = (pct: number): number => (pct >= 90 ? 8 : band7(pct))
 export const bandUl = (pct: number): number =>
   pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 1
 
-/** CUT's published NSC scale. The 2026 Calendar omits a band below 30%, so 0 is provisional there. */
+/** CUT's current 2026 NSC sources begin at 30%; older official guides show 0–29% = 0. Keep 0 provisional and require review because current sources omit that band. */
 export const bandCut = (pct: number): number =>
   pct >= 90 ? 8 : pct >= 80 ? 7 : pct >= 70 ? 6 : pct >= 60 ? 5 : pct >= 50 ? 4 : pct >= 40 ? 3 : pct >= 30 ? 2 : 0
 
