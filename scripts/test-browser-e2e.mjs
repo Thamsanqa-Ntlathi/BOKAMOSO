@@ -109,7 +109,9 @@ try {
   }
 
   await mainNav.getByRole('button', { name: 'APS & universities', exact: true }).click()
+  assert.equal(new URL(page.url()).hash, '#apply', 'Admissions workspace has its own navigable page state')
   await page.getByRole('button', { name: 'Continue →' }).click()
+  assert.equal(await page.locator('input[type="range"]').count(), 0, 'Marks are entered with simple percentage fields, not competing slider controls')
   const institutionsTab = page.getByRole('tab', { name: 'Institutions' })
   assert.equal(await institutionsTab.isDisabled(), true, 'Cannot jump straight to Institutions from marks step')
 
