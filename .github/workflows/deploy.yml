@@ -29,6 +29,9 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          # Public API origin only; the OpenAI key must remain server-side on the API host.
+          VITE_GUIDE_API_URL: ${{ vars.VITE_GUIDE_API_URL }}
         run: npm run build
 
       - name: Upload artifact
