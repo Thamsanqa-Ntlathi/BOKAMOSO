@@ -46,7 +46,7 @@ export function HowItWorks() {
 
 const SIGNATURE_TEXT = 'THAMSANQA THAMI NTLATHI'
 
-export function Footer({ onChat, onNavigate }: { onChat: () => void; onNavigate?: (page: 'home' | 'apply' | 'explore' | 'plan') => void }) {
+export function Footer({ onChat, onNavigate }: { onChat: () => void; onNavigate?: (page: 'home' | 'story' | 'apply' | 'explore' | 'plan') => void }) {
   const [signaturePhase, setSignaturePhase] = useState<'idle' | 'scattering' | 'reassembling'>('idle')
   const signatureBusy = useRef(false)
   const signatureTimers = useRef<number[]>([])
@@ -99,9 +99,9 @@ export function Footer({ onChat, onNavigate }: { onChat: () => void; onNavigate?
             </p>
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/85">
               {[
-                ['home', 'The Story'], ['home', 'Spiral Gallery'], ['apply', 'APS & Universities'],
+                ['story', 'The Story'], ['story', 'Spiral Gallery'], ['apply', 'APS & Universities'],
                 ['explore', 'Careers & TVET'], ['plan', 'NSC & My Plan'],
-              ].map(([target, label]) => <button key={label} type="button" onClick={() => onNavigate?.(target as 'home' | 'apply' | 'explore' | 'plan')} className="underline underline-offset-4 hover:text-white">{label}</button>)}
+              ].map(([target, label]) => <button key={label} type="button" onClick={() => onNavigate?.(target as 'home' | 'story' | 'apply' | 'explore' | 'plan')} className="underline underline-offset-4 hover:text-white">{label}</button>)}
             </div>
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/85" aria-label="Policies">
               <a href="./privacy.html" className="underline underline-offset-4 hover:text-white">Privacy</a>
