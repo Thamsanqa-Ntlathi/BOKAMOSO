@@ -1,5 +1,7 @@
 # Bokamoso terms of use
 
+> **Publication status: release draft.** A public-facing page is available at [BOKAMOSO Terms of Use](../terms.html) (production URL: https://thamsanqa-ntlathi.github.io/BOKAMOSO/terms.html). The operating organisation must complete its legal identity, contact, governing-law and dispute details and obtain appropriate South African legal review before treating this as final.
+
 1. **Purpose.** Bokamoso provides South African university, TVET and career planning guidance. It is an independent educational planning tool and is not an admissions office, awarding body, bursary authority or career-placement guarantee.
 2. **Not an offer or guarantee.** APS/AP/AS estimates, national NSC endorsement patterns and “listed minimums met” badges compare entered marks against selected published rules. They are not admission offers, scholarships, bursaries, visas or guarantees of a place. Institutions can apply higher faculty selection scores, limited capacity, NBTs, portfolios, interviews, placement tests and discretion.
 3. **Unverified institutions.** Universities whose complete current scoring formula is unresolved are deliberately unscored. Their programme cards show published reference requirements only and require confirmation with the institution.
