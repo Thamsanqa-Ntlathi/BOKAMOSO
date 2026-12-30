@@ -597,6 +597,17 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
     'Other UMP programme routes must remain review-only until the general LO weighting is confirmed')
   assert.ok(umpOtherRoute.aps.reviewNotes?.some((note) => note.includes('half-Life Orientation weighting is explicitly published')),
     'Other UMP programmes must explain why the seven-subject score remains an estimate')
+  assert.ok(umpOtherRoute.gaps.some((gap) => gap.includes('half-Life Orientation weighting is not confirmed')),
+    'Non-Foundation Phase UMP matches must display the unresolved weighting in their learner-facing review gaps')
+  const umpLowEstimate = evaluateCourse({
+    id: 'test-ump-unverified-low-route', uni: 'ump', name: 'UMP unverified low-score route',
+    faculty: 'Test', minAps: 42, requirements: [], careers: [],
+  }, ump, profile([
+    ['english-hl', 10], ['afrikaans-fal', 10], ['maths', 10], ['geography', 10],
+    ['history', 10], ['accounting', 10], ['life-orientation', 10],
+  ]))
+  assert.equal(umpLowEstimate.status, 'review',
+    'An unverified UMP APS method must not be presented as a firm miss below a programme floor')
   const umpHcert = COURSES.find((course) => course.id === 'ump-higher-certificate-ict-user-support')
   assert.equal(evaluateCourse(umpHcert, ump, profile([
     ['english-hl', 60], ['maths', 60], ['afrikaans-fal', 50], ['geography', 50], ['history', 50], ['accounting', 50], ['life-orientation', 60],
