@@ -251,7 +251,7 @@ try {
     const overflow = await rpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     assert.ok(overflow <= 1, `No horizontal overflow at ${width}px (overflow=${overflow}px)`)
     const responsiveNav = rpage.getByRole('navigation', { name: 'Main navigation' })
-    for (const label of ['Home', 'APS & universities', 'Explore options', 'My plan']) {
+    for (const label of ['Home', 'Our story', 'APS & universities', 'Explore options', 'My plan']) {
       const btn = responsiveNav.getByRole('button', { name: label, exact: true })
       assert.ok(await btn.isVisible(), `${label} nav reachable on ${width}px screen`)
       const box = await btn.boundingBox()
