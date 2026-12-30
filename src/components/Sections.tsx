@@ -103,6 +103,10 @@ export function Footer({ onChat }: { onChat: () => void }) {
                 ['careers', 'Careers'], ['tvet', 'TVET'], ['nsc-planner', 'NSC'], ['planner', 'My Plan'],
               ].map(([id, label]) => <a key={id} href={`#${id}`} className="underline underline-offset-4 hover:text-white">{label}</a>)}
             </div>
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/85" aria-label="Policies">
+              <a href="./privacy.html" className="underline underline-offset-4 hover:text-white">Privacy</a>
+              <a href="./terms.html" className="underline underline-offset-4 hover:text-white">Terms of use</a>
+            </div>
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-white/60">
               One unified BOKAMOSO mobile app for Android &amp; iOS (Home, Explore, My Plan, Guide, Profile) lives in this repository under <code>mobile/app</code>.
             </p>
