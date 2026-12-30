@@ -150,6 +150,14 @@ try {
   await page.getByText('out of 52').first().waitFor()
   await page.screenshot({ path: `${shotDir}/desktop-results.png` })
 
+  // Save a programme from Results -> shortlist updates Planner.
+  // Do this before changing marks: a mark edit can legitimately change the
+  // eligible programme set, so the save-flow assertion should use the baseline.
+  await page.locator('#results button[aria-expanded]').filter({ has: page.locator('h4') }).first().click()
+  const saveBtn = page.getByRole('button', { name: '+ Save programme to my plan' }).first()
+  await saveBtn.click()
+  await page.getByRole('button', { name: /Saved to my plan/ }).first().waitFor()
+
   // Quick mark editing is available directly beside Results; no wizard restart
   // is required, and profile persistence follows the same saved mark state.
   await page.getByRole('button', { name: 'Edit marks', exact: true }).click()
