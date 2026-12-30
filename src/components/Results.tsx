@@ -556,7 +556,7 @@ export default function Results({ profile, selected, onChat, onEdit, onUpdatePro
                 <h3 className="font-display text-2xl font-semibold">
                   {uni.name}
                   <span className="ml-3 text-base font-normal" style={{ color: 'var(--ok-ink-soft)' }}>
-                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : aps.max === 0 ? 'not calculated — correct marks' : uni.method === 'nmu' || uni.method === 'uwc' ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
+                    your {uni.method === 'nmu' ? 'Applicant Score (AS)' : uni.method === 'ufs' ? 'AP' : 'APS'}: {uni.method === 'pending' ? 'not verified' : aps.max === 0 ? 'not calculated — correct marks' : uni.method === 'nmu' || uni.method === 'uwc' || aps.max !== uni.max ? `${aps.total} / ${aps.max}` : `${aps.total} ${uni.scaleLabel}`}
                   </span>
                 </h3>
                 <a
