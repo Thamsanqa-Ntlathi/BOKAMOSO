@@ -70,9 +70,17 @@ Both tables are keyed by Clerk's user ID as text. RLS policies compare that key 
 - Expo export: both Explorer and Planner successfully bundled for Android and iOS. These are JavaScript/native asset exports, not signed installable store packages.
 - Mobile dependency audit: three moderate findings remain through Expo's transitive `@expo/fingerprint → minimatch` dependency. The available automated fix proposes downgrading Expo to 52, which is a breaking change; that downgrade was not applied. Review a compatible upstream Expo/fingerprint update before store release.
 
+## Vercel Guide API — deployed verification
+
+- Added a Vercel catch-all serverless function at `api/[...path].js`, reusing the same tested Guide/API server implementation instead of duplicating business logic.
+- Vercel build now generates the verified catalogue snapshot and shared APS module before building the site.
+- The Guide client defaults to the same-origin `/api/guide` endpoint on Vercel. Static hosts without that route retain the safe local fallback.
+- The deployed `/api/health` endpoint returned HTTP 200 and reported the expected catalogue revision. The deployment currently reports `liveModelConfigured: false` because no AI provider credential is configured.
+- A local integration test exercises the Vercel function adapter through HTTP: health route, POST Guide fallback, source payload, no secret exposure and shared APS endpoint. It passes alongside lint and the Vercel build.
+- The fallback API is live; **live generative AI is not yet activated**. Configure an approved AI Gateway/provider credential and verify a real response before describing the Guide as AI-model powered.
+
 ## Verification still outstanding
 
-- Push a commit after linking GitHub and confirm Vercel creates a preview deployment automatically.
 - Configure Clerk and connect its issuer/domain to Supabase Third-Party Auth.
 - Run live account tests with two separate test users to verify isolation and switching.
 - Test offline/failed-network behavior and the guest/cloud conflict choices in a browser.
