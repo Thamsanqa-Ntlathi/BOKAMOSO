@@ -100,13 +100,15 @@ try {
   const consoleErrors = attachErrorTracking(page, 'live-dev', failures)
   await page.goto(devUrl, { waitUntil: 'networkidle' })
 
-  for (const label of ['Careers', 'TVET', 'NSC', 'Planner']) {
-    const navBtn = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: label, exact: true })
+  const mainNav = page.getByRole('navigation', { name: 'Main navigation' })
+  for (const label of ['Home', 'APS & universities', 'Explore options', 'My plan']) {
+    const navBtn = mainNav.getByRole('button', { name: label, exact: true })
     assert.ok(await navBtn.isVisible(), `Nav button ${label} visible`)
     const box = await navBtn.boundingBox()
     assert.ok(box.height >= 44, `Nav button ${label} has >=44px touch height`)
   }
 
+  await mainNav.getByRole('button', { name: 'APS & universities', exact: true }).click()
   await page.getByRole('button', { name: 'Continue →' }).click()
   const institutionsTab = page.getByRole('tab', { name: 'Institutions' })
   assert.equal(await institutionsTab.isDisabled(), true, 'Cannot jump straight to Institutions from marks step')
@@ -208,7 +210,7 @@ try {
   await page.reload({ waitUntil: 'networkidle' })
 
   // Career Explorer search, pathway expansion, source links and clear filter.
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Careers', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Explore options', exact: true }).click()
   await page.getByLabel('Search careers').fill('electrician')
   const careerCard = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Electrician (Electrical Trade Artisan)' }) })
   await careerCard.waitFor()
@@ -219,13 +221,13 @@ try {
   await page.getByRole('button', { name: 'Clear career filters' }).click()
 
   // NSC estimator requires explicit LOIT and respects 7-subject package cap.
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'NSC', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'My plan', exact: true }).click()
   await page.locator('#nsc-planner').getByText(/does not assume English/).first().waitFor()
   await page.locator('#nsc-loit').selectOption('english-hl')
   await page.locator('#nsc-planner').getByRole('heading', { name: 'Bachelor’s Degree' }).waitFor()
 
   // TVET search and province filter return official source links.
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'TVET', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Explore options', exact: true }).click()
   await page.getByLabel('Filter TVET by province').selectOption('KwaZulu-Natal')
   await page.getByLabel('Search TVET programmes by name or field').fill('electrical')
   await page.getByLabel('Search TVET programmes by name or field').press('Tab')
@@ -243,24 +245,26 @@ try {
     await rpage.goto(staticWeb.url, { waitUntil: 'networkidle' })
     const overflow = await rpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     assert.ok(overflow <= 1, `No horizontal overflow at ${width}px (overflow=${overflow}px)`)
-    for (const label of ['Careers', 'TVET', 'NSC', 'Planner']) {
-      const btn = rpage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: label, exact: true })
+    const responsiveNav = rpage.getByRole('navigation', { name: 'Main navigation' })
+    for (const label of ['Home', 'APS & universities', 'Explore options', 'My plan']) {
+      const btn = responsiveNav.getByRole('button', { name: label, exact: true })
       assert.ok(await btn.isVisible(), `${label} nav reachable on ${width}px screen`)
       const box = await btn.boundingBox()
       assert.ok(box.height >= 44, `Nav touch target >=44px on ${width}px screen`)
     }
     if (width === 375) {
       await rpage.screenshot({ path: `${shotDir}/mobile-375-home.png`, fullPage: false })
+      await responsiveNav.getByRole('button', { name: 'My plan', exact: true }).click()
       await rpage.locator('#nsc-loit').evaluate((el) => { el.scrollIntoView({ block: 'start', behavior: 'instant' }) })
       await rpage.screenshot({ path: `${shotDir}/mobile-375-nsc.png` })
-      await rpage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Careers', exact: true }).click()
+      await responsiveNav.getByRole('button', { name: 'Explore options', exact: true }).click()
       await rpage.getByLabel('Search careers').fill('electrician')
       await rpage.waitForTimeout(100)
       await rpage.locator('#careers h2').evaluate((el) => { el.scrollIntoView({ block: 'start', behavior: 'instant' }) })
       await rpage.screenshot({ path: `${shotDir}/mobile-375-careers.png` })
       assert.equal(await rpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth <= 1), true)
       // Static build without VITE_GUIDE_API_URL falls back honestly with sources.
-      await rpage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Guide', exact: true }).click()
+      await responsiveNav.getByRole('button', { name: 'Guide', exact: true }).click()
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByLabel('Message the guide').fill('What is happening with my UFH APS?')
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByRole('button', { name: 'Send message' }).click()
       await rpage.getByText('Verified-data fallback').first().waitFor({ timeout: 15000 })
@@ -270,7 +274,7 @@ try {
     await rctx.close()
   }
 
-  console.log('Browser E2E checks passed: sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
+  console.log('Browser E2E checks passed: four-page navigation, sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
 } finally {
   await browser.close()
   await vite.close()
