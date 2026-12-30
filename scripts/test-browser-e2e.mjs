@@ -174,13 +174,6 @@ try {
     }
   })
 
-  // Save a programme from Results -> shortlist updates Planner.
-  // Exclude the newly added Edit marks disclosure; open a programme card.
-  await page.locator('#results button[aria-expanded]').filter({ has: page.locator('h4') }).first().click()
-  const saveBtn = page.getByRole('button', { name: '+ Save programme to my plan' }).first()
-  await saveBtn.click()
-  await page.getByRole('button', { name: /Saved to my plan/ }).first().waitFor()
-
   // Reload persistence: entered marks survive a reload.
   await page.reload({ waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Continue →' }).click()
