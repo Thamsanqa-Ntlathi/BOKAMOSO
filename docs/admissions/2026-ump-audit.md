@@ -4,9 +4,9 @@
 **Review date:** 27 December 2026  
 **Scope:** official NSC scoring and programme-entry evidence reviewed for the 2027 cycle. The evidence below does not establish a complete 2027 institution-wide scoring method.
 
-## Decision
+## Historical decision (27 December 2026, before the 28 December configuration)
 
-**Keep UMP pending and unscored.** The live Foundation Phase BEd page publishes a complete route-specific seven-point table and halves Life Orientation, but it does not state the intake year. The 2026 Almanac is expressly valid for 2026 and does not contain a complete general conversion or universal LO rule. A current Higher Certificate ICT page publishes two programme-specific APS floors but no reusable conversion. Neither source can safely be elevated into the 2027 university-wide method.
+**At the time of this review, UMP was kept pending and unscored.** The live Foundation Phase BEd page publishes a complete route-specific seven-point table and halves Life Orientation, but it does not state the intake year. The 2026 Almanac is expressly valid for 2026 and does not contain a complete general conversion or universal LO rule. A current Higher Certificate ICT page publishes two programme-specific APS floors but no reusable conversion. Neither source can safely be elevated into the 2027 university-wide method.
 
 ## Evidence and what it proves
 
