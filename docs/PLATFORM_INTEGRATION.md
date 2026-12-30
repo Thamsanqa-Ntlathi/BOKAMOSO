@@ -6,8 +6,8 @@ This branch adds the account/cloud-storage foundation to the existing React/Vite
 
 - **Brand:** The public site title and installed-app name are now simply **Bokamoso**.
 - **Vercel:** The project is linked to Thamsanqa-Ntlathi/BOKAMOSO on GitHub. A push after linking triggered preview deployments automatically.
-- **Deployment verification:** Git-triggered preview deployment for commit 4fad9a7967c739ef5fbcde1f6b302a8ae8995526 reached READY. The feature branch is 10 commits ahead of main and has not been merged. The current production deployment has not yet been updated from the feature branch.
-- **Clean temporary URL:** bokamoso-za.vercel.app has been added to the Vercel project and verified. The previous generated URL remains attached during transition.
+- **Deployment verification:** Git-triggered preview deployment for commit 765af9cd49d61cee65ed53310e7d4aaf6c00129e reached READY after lint, TypeScript build, account-sync checks, platform checks, data validation, service-worker checks and TVET-directory checks passed. The feature branch has not been merged. The current production deployment remains separate.
+- **Clean temporary URL:** bokamoso-za.vercel.app is verified and currently assigned to the latest reviewed feature-branch preview. The previous generated URL bokamoso-nine.vercel.app remains attached as a separate project domain.
 - **Custom domain research:** bokamoso.com and bokamoso.co.za were unavailable in the registry lookup. bokamoso.app and getbokamoso.com were reported available on 30 December 2026; neither has been registered or purchased. A paid custom domain can be connected later, once the project owner has arranged registration.
 - **Supabase:** The active project is klhkbfssibdrnfxikjry in eu-west-2. It still has its default project name.
 - **Database:** public.student_profiles and public.student_plans exist, both have Row Level Security enabled, and both were empty at the last check.
@@ -24,6 +24,8 @@ This branch adds the account/cloud-storage foundation to the existing React/Vite
 - Account-scoped local profile and planner keys, so a signed-in learner does not overwrite the guest profile on the same browser.
 - Cloud reads and writes for learner profiles and saved plans, with per-user Row Level Security.
 - An explicit import decision when a guest plan exists but the new account has no cloud copy.
+- A deliberate fresh start that resets the account's local plan before syncing.
+- Exact cloud restore behavior: a missing profile or planner row is restored as an empty/default copy instead of accidentally retaining stale device data.
 - A conflict decision when both a device copy and cloud copy contain learner data. The application does not silently choose one.
 - Local browser storage remains available if Clerk or Supabase is not configured or cloud sync fails.
 
