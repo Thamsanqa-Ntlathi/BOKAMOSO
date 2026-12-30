@@ -122,21 +122,20 @@ function createCanvas(hex) {
   return { pixels, rect, circle, poly, line, clear }
 }
 
-function bokamosoIcon(transparentBg = false) {
-  const cv = createCanvas('#32163F')
+function explorerIcon(transparentBg = false) {
+  const cv = createCanvas('#287C70')
   if (transparentBg) cv.clear()
-  cv.circle(512, 512, 330, transparentBg ? '#32163F' : '#56336E')
-  // Open book pages
+  cv.circle(512, 512, 330, transparentBg ? '#287C70' : '#3B9386')
+  // Open book: discovery and learning.
   cv.poly([[232, 380], [488, 424], [488, 736], [232, 692]], '#FFF7EA')
   cv.poly([[792, 380], [536, 424], [536, 736], [792, 692]], '#F4E9D7')
   cv.rect(502, 414, 522, 746, '#E4D8C8')
-  // Rising sun / aspiration star above the book
+  // Rising sun.
   cv.circle(512, 288, 56, '#E5B34C')
   for (let a = 0; a < 8; a++) {
     const angle = (Math.PI / 4) * a
     cv.line(512 + Math.cos(angle) * 84, 288 + Math.sin(angle) * 84, 512 + Math.cos(angle) * 122, 288 + Math.sin(angle) * 122, 18, '#E5B34C')
   }
-  // Page lines
   for (const y of [476, 536, 596]) {
     cv.rect(280, y, 456, y + 16, '#32163F')
     cv.rect(568, y, 744, y + 16, '#32163F')
@@ -144,10 +143,30 @@ function bokamosoIcon(transparentBg = false) {
   return encodePng(cv.pixels)
 }
 
+function plannerIcon(transparentBg = false) {
+  const cv = createCanvas('#32163F')
+  if (transparentBg) cv.clear()
+  cv.circle(512, 512, 330, transparentBg ? '#32163F' : '#56336E')
+  // Clipboard and structured study plan.
+  cv.rect(280, 220, 744, 820, '#FFF7EA', 48)
+  cv.rect(405, 180, 619, 292, '#E5B34C', 34)
+  cv.rect(450, 218, 574, 254, '#32163F', 18)
+  // Three completed steps.
+  for (const y of [390, 535, 680]) {
+    cv.circle(385, y + 23, 36, '#287C70')
+    cv.line(365, y + 22, 379, y + 38, 12, '#FFF7EA')
+    cv.line(379, y + 38, 406, y + 7, 12, '#FFF7EA')
+    cv.rect(460, y + 14, 672, y + 30, '#32163F', 8)
+  }
+  return encodePng(cv.pixels)
+}
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputs = [
-  ['app/assets/icon.png', bokamosoIcon(false)],
-  ['app/assets/adaptive-icon.png', bokamosoIcon(true)],
+  ['explorer/assets/icon.png', explorerIcon(false)],
+  ['explorer/assets/adaptive-icon.png', explorerIcon(true)],
+  ['planner/assets/icon.png', plannerIcon(false)],
+  ['planner/assets/adaptive-icon.png', plannerIcon(true)],
 ]
 for (const [rel, bytes] of outputs) {
   const target = path.join(root, 'mobile', rel)
