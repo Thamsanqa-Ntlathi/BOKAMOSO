@@ -151,6 +151,37 @@ function chooseSubjects(pool: Mark[], limit: number, requiredGroups: string[][] 
 }
 
 /**
+ * Select an institution's best subject basket using the points each subject
+ * actually contributes, not only its raw percentage. This matters where a
+ * university grants bonus points to selected subjects (for example Wits Maths
+ * and SPU Mathematics/Home Languages). Required subject groups are reserved
+ * first, then the remaining places are filled by highest awarded points.
+ */
+function chooseSubjectsByScore(
+  pool: Mark[],
+  limit: number,
+  requiredGroups: string[][],
+  score: (mark: Mark) => number,
+): Mark[] {
+  const ranked = [...pool].sort((a, b) =>
+    score(b) - score(a) || b.mark - a.mark,
+  )
+  const chosen: Mark[] = []
+  for (const group of requiredGroups) {
+    const best = ranked.find((mark) =>
+      group.includes(mark.subject) &&
+      !chosen.some((item) => item.subject === mark.subject),
+    )
+    if (best && chosen.length < limit) chosen.push(best)
+  }
+  for (const mark of ranked) {
+    if (chosen.length >= limit) break
+    if (!chosen.some((item) => item.subject === mark.subject)) chosen.push(mark)
+  }
+  return chosen
+}
+
+/**
  * NWU's Council-approved APS reserves three compulsory NSC subjects:
  * two different official languages, and Mathematics or Mathematical Literacy.
  * The next three highest eligible subjects complete the six-subject score.
@@ -285,12 +316,21 @@ export function computeAps(
     }
 
     case 'wits': {
-      // Wits uses the best seven, including LO; English and faculty-specific
-      // subjects must be included. Additional entered subjects do not all count.
-      const chosen = chooseSubjects(sortedByMark, 7, [ENGLISH, ['life-orientation'], ...requiredSubjectGroups])
+      // Wits selects the best seven and assigns different values to English,
+      // pure Mathematics, Life Orientation and other subjects. Rank by the
+      // actual Wits points contribution so a lower raw Mathematics mark is
+      // not displaced by an ordinary subject that contributes fewer points.
+      const witsPoints = (mark: Mark) =>
+        witsScale(mark.mark, isEnglish(mark.subject) || isMaths(mark.subject) ? 'core' : isLO(mark.subject) ? 'lo' : 'other')
+      const chosen = chooseSubjectsByScore(
+        sortedByMark,
+        7,
+        [ENGLISH, ['life-orientation'], ...requiredSubjectGroups],
+        witsPoints,
+      )
+      res.max = marks.some((mark) => mark.subject === 'maths') ? 56 : 54
       for (const m of chosen) {
-        const kind = isEnglish(m.subject) || isMaths(m.subject) ? 'core' : isLO(m.subject) ? 'lo' : 'other'
-        res.counted.push({ subject: m.subject, mark: m.mark, points: witsScale(m.mark, kind) })
+        res.counted.push({ subject: m.subject, mark: m.mark, points: witsPoints(m) })
       }
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosen.length < 7) res.notes.push(`Only ${chosen.length} of the seven Wits subjects are entered. Add your remaining subjects, including Life Orientation, for a complete estimate.`)
@@ -833,14 +873,27 @@ export function computeAps(
       // SPU base points 8..1, additional points for Mathematics and any HL (+2/+1),
       // and separate Life Orientation points 4..0. Bokamoso sums 6 non-LO + LO (max 56).
       const pool = sortedByMark.filter((m) => !isLO(m.subject) && !isAP(m.subject))
-      const chosenNonLo = chooseSubjects(pool, 6, nonLoOnlyGroups(requiredSubjectGroups))
+      const spuSubjectPoints = (mark: Mark) =>
+        bandSpuBase(mark.mark) + (mark.subject === 'maths' || mark.subject.endsWith('-hl') ? spuBonus(mark.mark) : 0)
+      // The SPU basket must be selected after its Mathematics/Home Language
+      // bonuses are applied; picking the six highest raw percentages can omit
+      // a bonus-bearing subject and leave a perfect learner below the maximum.
+      const chosenNonLo = chooseSubjectsByScore(
+        pool,
+        6,
+        nonLoOnlyGroups(requiredSubjectGroups),
+        spuSubjectPoints,
+      )
       const lo = bestIn(marks, ['life-orientation'])
       for (const m of chosenNonLo) {
-        const bonus = m.subject === 'maths' || m.subject.endsWith('-hl') ? spuBonus(m.mark) : 0
-        res.counted.push({ subject: m.subject, mark: m.mark, points: bandSpuBase(m.mark) + bonus })
+        res.counted.push({ subject: m.subject, mark: m.mark, points: spuSubjectPoints(m) })
       }
       if (lo) res.counted.push({ subject: lo.subject, mark: lo.mark, points: spuLoPoints(lo.mark) })
-      res.max = 56
+      const maximumBonus = chosenNonLo.reduce(
+        (sum, mark) => sum + (mark.subject === 'maths' || mark.subject.endsWith('-hl') ? 2 : 0),
+        0,
+      )
+      res.max = (6 * 8) + maximumBonus + 4
       res.total = res.counted.reduce((sum, item) => sum + item.points, 0)
       if (chosenNonLo.length < 6) res.notes.push(`Only ${chosenNonLo.length} of six non-Life Orientation subjects are entered for SPU. Add more subject marks for a complete SPU estimate.`)
       if (!lo) res.notes.push('Add Life Orientation to complete the seven-subject SPU estimate (Life Orientation uses its own 0–4 scale).')
