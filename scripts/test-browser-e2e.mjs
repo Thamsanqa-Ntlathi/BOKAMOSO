@@ -177,6 +177,7 @@ try {
     Storage.prototype.setItem = function () { throw new DOMException('Quota full', 'QuotaExceededError') }
   })
   await quotaPage.goto(devUrl, { waitUntil: 'networkidle' })
+  await quotaPage.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'APS & universities', exact: true }).click()
   await quotaPage.getByRole('button', { name: 'Continue →' }).click()
   await quotaPage.getByLabel('English Home Language mark in percent').fill('85')
   assert.equal(await quotaPage.getByLabel('English Home Language mark in percent').inputValue(), '85')
