@@ -2,7 +2,7 @@
 
 ## 1. Branch and release procedure
 
-`main` is the GitHub Pages production branch. The latest deployed website release is main commit `5286898ed9342cee476f0a64808a7abfb714a6e0`. GitHub Actions run [52650824178](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52650824178) completed successfully, including the Pages deploy job. This verifies publication of the static website; it does **not** deploy the separate Guide API or publish signed Android/iOS store binaries.
+`main` is the GitHub Pages production branch. The latest deployed website release on the base branch is main commit `9229ea7898a8459c10a156f17ceda2c15bddb308`. GitHub Actions run [52652808547](https://github.com/Thamsanqa-Ntlathi/BOKAMOSO/actions/runs/52652808547) completed successfully, including the Pages deploy job. This verifies publication of the static website; it does **not** deploy the separate Guide API or publish signed Android/iOS store binaries.
 
 Safe release sequence:
 
@@ -16,7 +16,7 @@ Hosted workflow coverage as of 30 December 2026:
 
 - `.github/workflows/ci.yml` runs on pull requests targeting `main` and pushes to `main` and `development/aps-accuracy-and-tvet-programmes`. It uses Node 24 and a 30-minute job limit.
 - The hosted build check runs `npm audit --audit-level=moderate`, institutional/TVET data validation, ESLint, the chained admissions/NSC/platform/Guide/mobile API/mobile core tests, service-worker tests, TVET directory tests and maintenance/source-monitor checks.
-- It also installs the unified mobile workspace, blocks high/critical mobile dependency advisories with `npm audit --prefix mobile --audit-level=high`, runs strict `npm run typecheck:mobile`, exports Android and iOS Hermes bundles, runs the Chromium `npm run test:e2e` browser journey and performs a final `npm run build`. Three moderate advisories in Expo's native build/fingerprint tooling remain documented and risk-scoped in `docs/security/issue-9-dependency-audit.md`; no forced cross-major override is applied.
+- It also installs both native app workspaces, blocks high/critical mobile dependency advisories with `npm audit --prefix mobile --audit-level=high`, runs strict `npm run typecheck:mobile`, exports Android and iOS Hermes bundles, runs the Chromium `npm run test:e2e` browser journey and performs a final `npm run build`. Three moderate advisories in Expo's native build/fingerprint tooling remain documented and risk-scoped in `docs/security/issue-9-dependency-audit.md`; no forced cross-major override is applied.
 - `.github/workflows/deploy.yml` runs on pushes to `main`, uses Node 24 with `actions/checkout@v5` and `actions/setup-node@v5`, then builds and deploys the static GitHub Pages site.
 - Neither workflow deploys `server/` or publishes signed mobile-store binaries. Those remain separate owner-controlled releases requiring external hosting/secrets and Expo/EAS, Apple Developer and Google Play credentials.
 
@@ -60,33 +60,17 @@ Run EAS and store steps **separately** inside `mobile/explorer` and `mobile/plan
 No `.aab`, signed `.ipa` or store approval can be truthfully produced in a Linux CI sandbox without owner signing, paid Apple/Google developer accounts and external service credentials. This repository supplies buildable Expo projects and exact submission gates, not fabricated store artifacts.
 
 
-### Adding explicit mobile gates to hosted CI (requires a token with `workflow` scope)
+### Current hosted mobile gates
 
-The OAuth connector used for this release cannot write `.github/workflows` files (GitHub enforces `workflow` scope). To add the two hosted gates, paste these steps after `Type-check and build` in `.github/workflows/ci.yml` via the GitHub web UI:
+The current `.github/workflows/ci.yml` already installs both native app workspaces, runs `npm audit --prefix mobile --audit-level=high`, type-checks the shared library plus Explorer and Planner, and separately exports Android/iOS Hermes bundles from `mobile/explorer` and `mobile/planner`. These are merge-gated checks, not future steps.
 
-```yaml
-      - name: Install unified mobile workspace dependencies
-        run: npm --prefix mobile install --no-audit --no-fund
+## Historical single-app release verification record — v1.0.0 (29 December 2026, Node v24.13.0)
 
-      - name: Run explicit unified mobile type-checking
-        run: npm run typecheck:mobile
+> This record documents the preceding single-app release and is retained as historical evidence. It does not verify the current two-app candidate.
 
-      - name: Verify Explorer Android and iOS Expo bundle exports
-        working-directory: mobile/explorer
-        run: npx expo export --platform android --platform ios --output-dir ${{ runner.temp }}/bokamoso-explorer-export
-
-      - name: Verify Planner Android and iOS Expo bundle exports
-        working-directory: mobile/planner
-        run: npx expo export --platform android --platform ios --output-dir ${{ runner.temp }}/bokamoso-planner-export
-```
-
-Both commands and the dual-platform Expo export were executed and verified on Node 24 before this release.
-
-## Release verification record — v1.0.0 (29 December 2026, Node v24.13.0)
-
-Verified locally on the release branch before merging to `main`:
+Verified locally on the prior release branch before merging to `main`:
 - `npm run test:all` — data validation (26 universities, 519 programme records, 50 TVET colleges, 3,106 TVET rows), ESLint, admissions/NSC/integrity, career/planner + `test-experience-content.mjs` (exact 8-letter BOKAMOSO titles/stories and spiral targets), Guide service (forged APS rejection, consent/history gating, server recomputation, rate limits), mobile API contract, mobile core, service worker, TVET directory and source-monitoring tests — **all passed**.
-- `npm run typecheck:mobile` — strict `tsc --noEmit` for `@bokamoso/mobile-shared`, `@bokamoso/explorer` and `@bokamoso/planner` — run on the two-app release candidate.
-- `cd mobile/explorer && npx expo export --platform android --platform ios` and `cd mobile/planner && npx expo export --platform android --platform ios` — separate Android/iOS Hermes exports are required for the two-app release candidate.
+- `npm run typecheck:mobile` — strict `tsc --noEmit` for `@bokamoso/mobile-shared` and the former `@bokamoso/app` workspace — **passed on the historical one-app release**.
+- `cd mobile/app && npx expo export --platform android --platform ios` — Android and iOS Hermes bundles compiled for the historical one-app release — **passed**.
 - `npm run build` — `tsc -b && vite build` production website build — **passed**.
 - `npm run test:e2e` and dedicated Playwright browser checks for parallax motion and reduced-motion fallback, accordion keyboard/touch interaction, spiral carousel controls, career save + comparison, planner tracker and milestone persistence after reload, marks-free default export and zero horizontal overflow at 375/390/768/1024/1440px — **all passed**.
