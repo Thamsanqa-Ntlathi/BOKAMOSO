@@ -580,6 +580,23 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
   assert.equal(umpCourses.length, 7)
   const umpFp = COURSES.find((course) => course.id === 'ump-bed-foundation-phase')
   assert.equal(umpFp?.minApsBySubject?.['maths-lit'], 27)
+  assert.equal(umpFp?.apsMethod, 'ump-foundation-phase-half-lo',
+    'Only the UMP Foundation Phase BEd route explicitly verifies half-weighted Life Orientation')
+  const umpProfile = profile([
+    ['english-hl', 100], ['afrikaans-fal', 100], ['maths', 100], ['geography', 100],
+    ['history', 100], ['accounting', 100], ['life-orientation', 100],
+  ])
+  const umpFpMatch = evaluateCourse(umpFp, ump, umpProfile)
+  assert.equal(umpFpMatch.aps.reviewNotes?.length ?? 0, 0,
+    'The official Foundation Phase BEd route should use its verified half-LO formula without an APS-method review flag')
+  const umpOtherRoute = evaluateCourse({
+    id: 'test-ump-unverified-general-route', uni: 'ump', name: 'UMP unverified general route',
+    faculty: 'Test', minAps: 1, requirements: [], careers: [],
+  }, ump, umpProfile)
+  assert.equal(umpOtherRoute.status, 'review',
+    'Other UMP programme routes must remain review-only until the general LO weighting is confirmed')
+  assert.ok(umpOtherRoute.aps.reviewNotes?.some((note) => note.includes('half-Life Orientation weighting is explicitly published')),
+    'Other UMP programmes must explain why the seven-subject score remains an estimate')
   const umpHcert = COURSES.find((course) => course.id === 'ump-higher-certificate-ict-user-support')
   assert.equal(evaluateCourse(umpHcert, ump, profile([
     ['english-hl', 60], ['maths', 60], ['afrikaans-fal', 50], ['geography', 50], ['history', 50], ['accounting', 50], ['life-orientation', 60],
