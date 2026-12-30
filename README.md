@@ -124,7 +124,7 @@ decisions.
 ## Technology
 
 - React 19, TypeScript, Vite, Tailwind CSS and shadcn/ui / Radix UI (web)
-- Node HTTP API server (`server/`) with esbuild-bundled shared APS engine and OpenAI-compatible chat provider
+- Node HTTP API server (`server/`) with the shared APS engine, OpenAI Responses API and four strict read-only catalogue tools
 - Expo SDK 58 / React Native workspaces for two native apps (`mobile/explorer`, `mobile/planner`) using shared code (`mobile/shared`)
 - GitHub Pages deployment through GitHub Actions after full CI and release gates
 
@@ -267,6 +267,6 @@ The pull-request CI runs clean dependency installation, the blocking moderate+ n
 
 The service worker uses network-first navigation and stores the last successful application HTML for later offline launches. This is a last-known-good fallback after at least one successful online visit; it is not an offline-first first-install experience. Static resources are also cached for network-failure fallback.
 
-The Guide supports a server-side OpenAI-compatible model path (`server/` `/api/guide` with `AI_API_KEY`) grounded in retrieved verified records with anti-invention instructions, and falls back to clearly labelled, source-linked verified retrieval answers when no server URL/key is configured or the API is unreachable. Marks are excluded from model prompts unless the learner explicitly enables consent.
+The Guide uses the OpenAI Responses API through a separate server (`server/` `/api/guide`). Four strict, read-only tools retrieve university programmes, TVET routes, careers and university APS methods from Bokamoso’s verified snapshot; the model cannot edit records or calculate APS. The server independently recalculates any consented APS using the shared admissions engine, strips marks and chat history unless consent is enabled, and disables response storage. The public site can receive its API origin through secret-free `public/guide-config.js` or `VITE_GUIDE_API_URL`; provider credentials stay only in the server’s `AI_API_KEY`. Without a configured endpoint/key, or when the model is unavailable, the Guide uses a clearly labelled, source-linked fallback.
 
 The latest verified branch-head CI run is recorded in the pull request. Production deployment and PR merge remain separate release decisions.
