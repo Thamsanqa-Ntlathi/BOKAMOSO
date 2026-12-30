@@ -16,9 +16,10 @@ export interface GuideApiResponse {
 }
 
 const endpoint = () => {
-  const runtimeApiUrl = typeof window === 'undefined'
-    ? ''
-    : (window as Window & { BOKAMOSO_CONFIG?: { guideApiUrl?: string } }).BOKAMOSO_CONFIG?.guideApiUrl || ''
+  // Relative browser routes cannot be fetched by Node-based tests or server-side callers.
+  // In the browser, an unset URL intentionally means the same-origin Vercel API.
+  if (typeof window === 'undefined') return ''
+  const runtimeApiUrl = (window as Window & { BOKAMOSO_CONFIG?: { guideApiUrl?: string } }).BOKAMOSO_CONFIG?.guideApiUrl || ''
   const raw = String(import.meta.env.VITE_GUIDE_API_URL || runtimeApiUrl || '').trim().replace(/\/+$/, '')
   // On Vercel the Guide API is same-origin, so it needs no separate public API URL.
   // Static hosts without this route still fall back safely when the request returns 404.
