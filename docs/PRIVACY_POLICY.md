@@ -1,6 +1,9 @@
 # Bokamoso privacy policy (release candidate)
 
-**Effective date:** 27 December 2026 · Applies to the Bokamoso web application, Guide service and Expo mobile applications.
+**Effective date:** 30 December 2026 · Applies to the Bokamoso web application, Guide service and Expo mobile applications.
+
+> **Publication status: release draft.** A public-facing page is available at [BOKAMOSO Privacy](../privacy.html) (production URL: https://thamsanqa-ntlathi.github.io/BOKAMOSO/privacy.html). The operating organisation must review the wording, publish its responsible contact and hosting/processor details, and obtain appropriate South African legal/privacy review before treating it as final.
+
 
 ## 1. Information processed
 
