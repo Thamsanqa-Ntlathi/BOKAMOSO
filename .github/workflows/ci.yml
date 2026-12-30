@@ -54,13 +54,13 @@ jobs:
       - name: Test maintenance and source-monitor safeguards
         run: npm run test:maintenance
 
-      - name: Install unified native workspace dependencies
+      - name: Install Explorer and Planner native workspace dependencies
         run: npm install --prefix mobile --no-audit --no-fund
 
       - name: Check mobile workspace for high and critical vulnerabilities
         run: npm audit --prefix mobile --audit-level=high
 
-      - name: Strict TypeScript check for Android and iOS app sources
+      - name: Strict TypeScript check for shared code, Explorer and Planner
         run: npm run typecheck:mobile
 
       - name: Export Explorer Android and iOS Hermes bundles
