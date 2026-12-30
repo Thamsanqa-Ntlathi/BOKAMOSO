@@ -127,7 +127,7 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
           {showResults && (
             <div id="results" className="scroll-mt-28">
               <Suspense fallback={<SectionFallback />}>
-                <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => window.scrollTo({ top: 0, behavior: 'smooth' })} savedProgrammeIds={planner.state.programmeIds} onToggleProgramme={planner.toggleProgramme} onOpenPlanner={() => navigate('plan')} />
+                <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => window.scrollTo({ top: 0, behavior: 'smooth' })} onUpdateProfile={update} savedProgrammeIds={planner.state.programmeIds} onToggleProgramme={planner.toggleProgramme} onOpenPlanner={() => navigate('plan')} />
               </Suspense>
             </div>
           )}
