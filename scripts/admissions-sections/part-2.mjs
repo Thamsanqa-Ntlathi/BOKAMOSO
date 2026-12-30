@@ -760,6 +760,40 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
     'One failed subject can meet the six-of-seven NSC endorsement threshold, but a below-30 APS band still requires source confirmation')
   assert.ok(!cutOneFail.gaps.some((gap) => gap.includes('at least 6 of the 7 subjects')),
     'Exactly one failed subject must not violate CUT’s six-of-seven endorsement rule')
+
+  // UKZN's 2027 prospectus requires English and Mathematics/Maths Literacy
+  // in the six-subject APS basket when more than seven subjects were taken.
+  // A high provisional top-six total must not conceal either missing core mark.
+  const ukznUniversity = UNIVERSITY_MAP.ukzn
+  const ukznMissingCoreProfile = profile([
+    ['afrikaans-hl', 88], ['sepedi-fal', 87], ['geography', 86],
+    ['history', 85], ['accounting', 84], ['business-studies', 83],
+    ['economics', 82], ['life-sciences', 81],
+  ])
+  const ukznMissingCoreAps = computeAps(ukznUniversity, ukznMissingCoreProfile)
+  assert.equal(ukznMissingCoreAps.counted.length, 6,
+    'UKZN may display a provisional six-subject estimate while the core marks are absent')
+  assert.ok(ukznMissingCoreAps.notes.some((note) => note.includes('UKZN requires English')),
+    'UKZN must explain when English is missing from a more-than-seven-subject basket')
+  assert.ok(ukznMissingCoreAps.notes.some((note) => note.includes('UKZN requires Mathematics')),
+    'UKZN must explain when Mathematics or Mathematical Literacy is missing from a more-than-seven-subject basket')
+  const ukznCoreTestCourse = {
+    id: 'test-ukzn-missing-core-basket',
+    uni: 'ukzn',
+    name: 'UKZN missing core APS basket test',
+    faculty: 'Test',
+    minAps: 30,
+    requirements: [],
+    careers: [],
+  }
+  const ukznMissingCoreMatch = evaluateCourse(ukznCoreTestCourse, ukznUniversity, ukznMissingCoreProfile)
+  assert.equal(ukznMissingCoreMatch.aps.total, 42,
+    'The deliberately partial UKZN basket should expose why an apparently strong provisional total needs review')
+  assert.equal(ukznMissingCoreMatch.status, 'review',
+    'UKZN must not show a confirmed qualification when its compulsory six-subject core basket is incomplete')
+  assert.ok(ukznMissingCoreMatch.gaps.some((gap) => gap.includes('UKZN’s 2027 rule requires English and Mathematics')),
+    'UKZN results must explain which compulsory APS basket rule is still incomplete')
+
   return { cut, cutNscOnlyCourse, cutRadiography }
 }
 
