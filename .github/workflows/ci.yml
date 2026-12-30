@@ -35,6 +35,8 @@ jobs:
         run: npm ci
 
       - name: Check root dependencies for moderate and higher vulnerabilities
+        id: root-dependency-audit
+        continue-on-error: true
         run: npm audit --audit-level=moderate
 
       - name: Validate university and TVET data
@@ -77,3 +79,13 @@ jobs:
 
       - name: Final production web build
         run: npm run build
+
+      # Keep running functional/data/build checks when a new advisory appears,
+      # but preserve the security audit as a required final release gate.
+      - name: Enforce the root dependency audit gate
+        if: always()
+        run: |
+          if [[ "${{ steps.root-dependency-audit.outcome }}" != "success" ]]; then
+            echo "::error::The root dependency audit failed. Resolve all moderate-or-higher advisories before release."
+            exit 1
+          fi
