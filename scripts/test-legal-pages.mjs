@@ -28,6 +28,6 @@ assert.match(footer, /\.\/terms\.html/, 'Website footer must link to terms of us
 assert.match(mobile, /BOKAMOSO\/privacy\.html/, 'Mobile Profile must link to the privacy policy')
 assert.match(mobile, /BOKAMOSO\/terms\.html/, 'Mobile Profile must link to terms of use')
 assert.match(policy, /release draft/i, 'Repository privacy policy must retain its draft status')
-assert.match(usage, /BOKAMOSO provides South African university/i, 'Repository terms must remain available for review')
+assert.match(usage, /Bokamoso provides South African university/i, 'Repository terms must remain available for review')
 
 console.log('Legal-page checks passed: static pages, draft notices, local-storage/consent disclosures, operator review warnings and website/mobile navigation links.')
