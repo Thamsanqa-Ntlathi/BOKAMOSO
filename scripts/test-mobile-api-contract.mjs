@@ -5,10 +5,11 @@ import { createGuideServer } from '../server/app.mjs'
 
 const snapshot = JSON.parse(fs.readFileSync(new URL('../server/data/verified-snapshot.json', import.meta.url), 'utf8'))
 const admissions = await import('../server/dist/admissions.mjs')
-const server = createGuideServer({ snapshot, admissions, apiKey: 'MOBILE_CONTRACT_SECRET', fetchImpl: async (_url, init) => {
+const server = createGuideServer({ snapshot, admissions, apiKey: 'MOBILE_CONTRACT_SECRET', fetchImpl: async (url, init) => {
+  assert.ok(url.endsWith('/responses'), 'Mobile Guide contract must exercise the Responses API')
   const body = JSON.parse(init.body)
-  globalThis.__lastModelPrompt = body.messages.map((m) => m.content).join('\n')
-  return { ok: true, json: async () => ({ choices: [{ message: { content: 'Here is a grounded explanation based on the supplied verified context.' } }] }) }
+  globalThis.__lastModelPrompt = body.instructions + '\n' + JSON.stringify(body.input)
+  return { ok: true, json: async () => ({ output_text: 'Here is a grounded explanation based on the supplied verified context.' }) }
 } })
 const baseUrl = await new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)))
 
