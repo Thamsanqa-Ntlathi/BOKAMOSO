@@ -1,7 +1,7 @@
 import type { University } from '@/types'
 
 // Public university directory cross-checked against Universities South Africa and CHE listings.
-// APS methods for newly added institutions remain pending until prospectus rules are verified.
+// All 26 current directory entries have configured, non-pending methods. Keep future additions unscored until their official method and calculation branch are verified.
 
 export const UNIVERSITIES: University[] = [
   {
