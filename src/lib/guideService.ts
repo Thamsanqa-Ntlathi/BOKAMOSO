@@ -16,8 +16,17 @@ export interface GuideApiResponse {
 }
 
 const endpoint = () => {
-  const raw = String(import.meta.env.VITE_GUIDE_API_URL || '').trim().replace(/\/+$/, '')
+  const runtimeApiUrl = typeof window === 'undefined'
+    ? ''
+    : (window as Window & { BOKAMOSO_CONFIG?: { guideApiUrl?: string } }).BOKAMOSO_CONFIG?.guideApiUrl || ''
+  const raw = String(import.meta.env.VITE_GUIDE_API_URL || runtimeApiUrl || '').trim().replace(/\/+$/, '')
   if (!raw) return ''
+  try {
+    const parsed = new URL(raw)
+    if (parsed.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(parsed.hostname)) return ''
+  } catch {
+    return ''
+  }
   return raw.endsWith('/api/guide') ? raw : `${raw}/api/guide`
 }
 
