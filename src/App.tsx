@@ -19,7 +19,14 @@ const TvetSection = lazy(() => import('@/components/TvetSection'))
 const PlanningWorkspace = lazy(() => import('@/components/PlanningWorkspace'))
 
 const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'maties', 'ufs', 'ru', 'wsu', 'univen']
-const SectionFallback = () => <p className="mx-auto max-w-6xl px-5 py-8 text-sm" style={{ color: 'var(--ok-ink-soft)' }} aria-live="polite">Loading planning tools…</p>
+type Page = 'home' | 'apply' | 'explore' | 'plan'
+const NAV_ITEMS: { id: Page; label: string; number: string; description: string }[] = [
+  { id: 'home', label: 'Home', number: '01', description: 'Your starting point' },
+  { id: 'apply', label: 'APS & universities', number: '02', description: 'Enter marks and compare courses' },
+  { id: 'explore', label: 'Explore options', number: '03', description: 'Careers and TVET colleges' },
+  { id: 'plan', label: 'My plan', number: '04', description: 'Prepare your next steps' },
+]
+const SectionFallback = () => <p className="mx-auto max-w-6xl px-5 py-8 text-sm" style={{ color: 'var(--ok-ink-soft)' }} aria-live="polite">Loading your workspace…</p>
 
 export default function App({ storageScope = 'guest' }: { storageScope?: string }) {
   const { profile, update, reset, replace } = useProfile(storageScope)
@@ -29,109 +36,160 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
   const [chatOpen, setChatOpen] = useState(false)
   const [chatSession, setChatSession] = useState(0)
   const [showResults, setShowResults] = useState(false)
+  const [page, setPage] = useState<Page>(() => {
+    const initial = window.location.hash.replace('#', '')
+    return NAV_ITEMS.some((item) => item.id === initial) ? initial as Page : 'home'
+  })
 
   const openChat = () => {
     if (!chatOpen) setChatSession((current) => current + 1)
     setChatOpen(true)
   }
-  const scrollBehavior = (): ScrollBehavior => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior() })
+  const navigate = (next: Page) => {
+    setPage(next)
+    window.history.replaceState(null, '', `#${next}`)
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
   const finishWizard = () => {
     setShowResults(true)
-    window.setTimeout(() => scrollTo('results'), 60)
+    navigate('apply')
+    window.setTimeout(() => document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
   }
   const selectedUnis = selected.map((id) => UNIVERSITY_MAP[id]).filter(Boolean)
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <nav aria-label="Main navigation" className="sticky top-0 z-40 border-b bg-[var(--ok-cream)]/92 backdrop-blur-md" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
+      <nav aria-label="Main navigation" className="sticky top-0 z-40 border-b bg-[var(--ok-cream)]/95 backdrop-blur-xl" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 md:px-8">
           <div className="flex items-center justify-between gap-4">
-            <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: scrollBehavior() }) }} className="font-display text-xl font-bold tracking-tight">
+            <button type="button" onClick={() => navigate('home')} className="font-display text-xl font-bold tracking-tight" aria-label="Bokamoso home">
               Boka<span style={{ color: 'var(--ok-green)' }}>moso</span>
-            </a>
+            </button>
+            <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] lg:hidden" style={{ background: 'var(--ok-secondary, #F2E8F0)', color: 'var(--ok-ink-soft)' }}>
+              {NAV_ITEMS.find((item) => item.id === page)?.label}
+            </span>
           </div>
-          <div className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 lg:flex-wrap lg:justify-end lg:gap-1.5 lg:overflow-visible">
-            {[
-              ['story', 'Story'], ['spiral', 'Spiral'], ['wizard', 'Universities'],
-              ...(showResults ? [['results', 'Results']] : []),
-              ['careers', 'Careers'], ['tvet', 'TVET'], ['nsc-planner', 'NSC'], ['planner', 'Planner'],
-            ].map(([id, label]) => (
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto pb-0.5 lg:justify-end lg:gap-1.5">
+            {NAV_ITEMS.map((item) => (
               <button
                 type="button"
-                key={id}
-                onClick={() => scrollTo(id)}
-                className="min-h-11 shrink-0 cursor-pointer rounded-full px-3 py-2 text-xs font-semibold whitespace-nowrap hover:bg-black/[0.05]"
-                style={{ color: 'var(--ok-ink-soft)' }}
+                key={item.id}
+                aria-current={page === item.id ? 'page' : undefined}
+                onClick={() => navigate(item.id)}
+                className="min-h-11 shrink-0 cursor-pointer rounded-full px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all"
+                style={{
+                  color: page === item.id ? 'var(--ok-paper)' : 'var(--ok-ink-soft)',
+                  background: page === item.id ? 'var(--ok-ink)' : 'transparent',
+                }}
               >
-                {label}
+                {item.label}
               </button>
             ))}
-            <button type="button" onClick={openChat} className="min-h-11 shrink-0 cursor-pointer rounded-full border-2 px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:bg-white/70" style={{ borderColor: 'var(--ok-teal)' }}>Guide</button>
+            <button type="button" onClick={openChat} className="min-h-11 shrink-0 cursor-pointer rounded-full border-2 px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:bg-white/70" style={{ borderColor: 'var(--ok-teal)', color: 'var(--ok-ink)' }}>Guide</button>
             <AccountControls />
-            <button type="button" onClick={() => { reset(); setSelected(DEFAULT_SELECTED); setShowResults(false); setChatOpen(false); planner.clearPlanner(); setWizardInstance((current) => current + 1); window.setTimeout(() => scrollTo('wizard'), 60) }} className="min-h-11 shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold text-white" style={{ background: 'var(--ok-ink)' }}>Start over</button>
+            <button type="button" onClick={() => { reset(); setSelected(DEFAULT_SELECTED); setShowResults(false); setChatOpen(false); planner.clearPlanner(); setWizardInstance((current) => current + 1); navigate('apply') }} className="min-h-11 shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold text-white" style={{ background: 'var(--ok-ink)' }}>Start over</button>
           </div>
         </div>
       </nav>
-      <AccountSyncNotice
-        profile={profile}
-        planner={planner.state}
-        replaceProfile={replace}
-        replacePlanner={planner.replaceState}
-      />
+      <AccountSyncNotice profile={profile} planner={planner.state} replaceProfile={replace} replacePlanner={planner.replaceState} />
 
-      <Hero onStart={() => scrollTo(showResults ? 'results' : 'wizard')} onChat={openChat} onExploreSpiral={() => scrollTo('spiral')} hasResults={showResults} />
-      <Marquee />
-      <BokamosoAccordion />
-      <SpiralGallery />
-      <HowItWorks />
-      <Wizard key={wizardInstance} profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
-
-      {showResults && (
-        <div id="results" className="scroll-mt-28">
-          <Suspense fallback={<SectionFallback />}>
-            <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => scrollTo('wizard')} savedProgrammeIds={planner.state.programmeIds} onToggleProgramme={planner.toggleProgramme} onOpenPlanner={() => scrollTo('planner')} />
-          </Suspense>
-        </div>
+      {page === 'home' && (
+        <main>
+          <Hero onStart={() => navigate('apply')} onChat={openChat} onExploreSpiral={() => document.getElementById('spiral')?.scrollIntoView({ behavior: 'smooth' })} hasResults={showResults} />
+          <Marquee />
+          <BokamosoAccordion />
+          <SpiralGallery />
+          <HowItWorks />
+          <div className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
+            <div className="rounded-3xl p-7 md:flex md:items-center md:justify-between md:gap-8 md:p-10" style={{ background: 'var(--ok-ink)', color: 'var(--ok-paper)' }}>
+              <div className="max-w-xl">
+                <p className="label-caps" style={{ color: 'var(--ok-amber)' }}>Your next step</p>
+                <h2 className="font-display mt-2 text-3xl font-semibold md:text-4xl">Turn your marks into a direction.</h2>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">Add your subjects once. Bokamoso will compare your results against the institutions you choose and help you explore other routes.</p>
+              </div>
+              <button type="button" onClick={() => navigate('apply')} className="mt-6 min-h-12 shrink-0 rounded-full px-7 py-3 text-sm font-bold md:mt-0" style={{ background: 'var(--ok-amber)', color: 'var(--ok-ink)' }}>Start my profile →</button>
+            </div>
+          </div>
+        </main>
       )}
-      <Suspense fallback={<SectionFallback />}>
-        <NscEstimator profile={profile} />
-        <CareerExplorer
-          profile={profile}
-          onUpdateInterests={(interests) => update({ interests })}
-          savedProgrammeIds={planner.state.programmeIds}
-          onToggleSaveProgramme={planner.toggleProgramme}
-          savedCareerIds={planner.state.careerIds}
-          onToggleCareer={planner.toggleCareer}
-          onOpenPlanner={() => scrollTo('planner')}
-        />
-        <TvetSection
-          savedOfferingIds={planner.state.tvetOfferingIds}
-          savedColleges={planner.state.tvetColleges}
-          onToggleSaveOffering={planner.toggleTvetOffering}
-          onToggleSaveCollege={planner.toggleTvetCollege}
-        />
-        <PlanningWorkspace
-          profile={profile}
-          planner={planner.state}
-          onToggleProgramme={planner.toggleProgramme}
-          onToggleCompare={planner.toggleCompare}
-          onToggleUniversity={planner.toggleUniversity}
-          onToggleTvetCollege={planner.toggleTvetCollege}
-          onToggleCareer={planner.toggleCareer}
-          onSetApplicationStage={planner.setApplicationStage}
-          onAddMilestone={planner.addMilestone}
-          onRemoveMilestone={planner.removeMilestone}
-          onClear={planner.clearPlanner}
-        />
-      </Suspense>
-      <Footer onChat={openChat} />
 
+      {page === 'apply' && (
+        <main>
+          <PageIntro eyebrow="01 / Admissions workspace" title="Your marks. Your options." description="A short guided setup, then a clear comparison of courses and admission requirements. You can return and edit your information at any time." />
+          <Wizard key={wizardInstance} profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
+          {showResults && (
+            <div id="results" className="scroll-mt-28">
+              <Suspense fallback={<SectionFallback />}>
+                <Results profile={profile} selected={selected} onChat={openChat} onEdit={() => window.scrollTo({ top: 0, behavior: 'smooth' })} savedProgrammeIds={planner.state.programmeIds} onToggleProgramme={planner.toggleProgramme} onOpenPlanner={() => navigate('plan')} />
+              </Suspense>
+            </div>
+          )}
+        </main>
+      )}
+
+      {page === 'explore' && (
+        <main>
+          <PageIntro eyebrow="02 / Discover" title="There is more than one way forward." description="Explore careers that match your interests, discover public TVET colleges and compare different study routes." />
+          <Suspense fallback={<SectionFallback />}>
+            <CareerExplorer
+              profile={profile}
+              onUpdateInterests={(interests) => update({ interests })}
+              savedProgrammeIds={planner.state.programmeIds}
+              onToggleSaveProgramme={planner.toggleProgramme}
+              savedCareerIds={planner.state.careerIds}
+              onToggleCareer={planner.toggleCareer}
+              onOpenPlanner={() => navigate('plan')}
+            />
+            <TvetSection
+              savedOfferingIds={planner.state.tvetOfferingIds}
+              savedColleges={planner.state.tvetColleges}
+              onToggleSaveOffering={planner.toggleTvetOffering}
+              onToggleSaveCollege={planner.toggleTvetCollege}
+            />
+          </Suspense>
+        </main>
+      )}
+
+      {page === 'plan' && (
+        <main>
+          <PageIntro eyebrow="03 / Prepare" title="Build a plan you can act on." description="Keep track of your NSC progress, saved courses, colleges, career ideas and application milestones in one place." />
+          <Suspense fallback={<SectionFallback />}>
+            <NscEstimator profile={profile} />
+            <PlanningWorkspace
+              profile={profile}
+              planner={planner.state}
+              onToggleProgramme={planner.toggleProgramme}
+              onToggleCompare={planner.toggleCompare}
+              onToggleUniversity={planner.toggleUniversity}
+              onToggleTvetCollege={planner.toggleTvetCollege}
+              onToggleCareer={planner.toggleCareer}
+              onSetApplicationStage={planner.setApplicationStage}
+              onAddMilestone={planner.addMilestone}
+              onRemoveMilestone={planner.removeMilestone}
+              onClear={planner.clearPlanner}
+            />
+          </Suspense>
+        </main>
+      )}
+
+      <Footer onChat={openChat} onNavigate={(target) => navigate(target)} />
       {chatOpen && (
         <Suspense fallback={null}>
           <ChatDrawer key={`${wizardInstance}-${chatSession}`} open={chatOpen} onClose={() => setChatOpen(false)} profile={profile} selected={selected} unis={selectedUnis} />
         </Suspense>
       )}
     </div>
+  )
+}
+
+function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+  return (
+    <section className="border-b px-5 py-12 md:px-8 md:py-16" style={{ borderColor: 'var(--ok-border)', background: 'linear-gradient(125deg, rgba(50,22,63,.08), rgba(229,179,76,.10), rgba(40,124,112,.08))' }}>
+      <div className="mx-auto max-w-6xl">
+        <p className="label-caps">{eyebrow}</p>
+        <h1 className="font-display mt-3 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">{title}</h1>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{description}</p>
+      </div>
+    </section>
   )
 }
