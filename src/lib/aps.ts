@@ -61,7 +61,7 @@ export function getApsScaleDisplayLabel(
 ): string {
   if (uni.method === 'pending') return 'method pending'
   if (profileInputIssue) return 'score paused'
-  return uni.method === 'uwc' ? `out of ${max}` : uni.scaleLabel
+  return uni.method === 'uwc' || max !== uni.max ? `out of ${max}` : uni.scaleLabel
 }
 
 /** Standard NSC 7-point band. A mark of 0–29 receives 1 point. */
