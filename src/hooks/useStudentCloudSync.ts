@@ -259,11 +259,15 @@ export function useStudentCloudSync({
   }, [])
 
   const startFresh = useCallback(() => {
+    // A deliberate fresh start must clear this account's current device state
+    // before the empty/default plan is allowed to sync over any cloud copy.
+    replaceProfile(parseStoredProfile(null))
+    replacePlanner(parsePlannerState(null))
     setPendingCloud(null)
     setChoiceMode(null)
     setSyncEnabled(true)
     setStatus('ready')
-  }, [])
+  }, [replaceProfile, replacePlanner])
 
   const retry = useCallback(() => {
     setErrorMessage('')
