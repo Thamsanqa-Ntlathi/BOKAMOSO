@@ -246,6 +246,7 @@ const profile = (subjects) => ({
     ['afrikaans-hl', 100], ['isizulu-hl', 100], ['sepedi-hl', 100], ['geography', 100],
   ]))
   assert.equal(witsMathsLitOnly.max, 54, 'Wits maximum must reflect the absence of the pure-Mathematics bonus on a Maths Literacy-only profile')
+  assert.equal(getApsScaleDisplayLabel(wits, witsMathsLitOnly.max, null), 'out of 54', 'Wits result labels must show the profile-specific maximum, not a generic 56-point ceiling')
 
   for (const course of witsHealth) {
     const match = evaluateCourse(course, wits, perfectWitsProfile)
