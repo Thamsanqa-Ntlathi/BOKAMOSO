@@ -150,6 +150,22 @@ try {
   await page.getByText('out of 52').first().waitFor()
   await page.screenshot({ path: `${shotDir}/desktop-results.png` })
 
+  // Quick mark editing is available directly beside Results; no wizard restart
+  // is required, and profile persistence follows the same saved mark state.
+  await page.getByRole('button', { name: 'Edit marks', exact: true }).click()
+  const quickMarks = page.locator('#quick-marks-editor')
+  await quickMarks.waitFor({ state: 'visible' })
+  const quickMathsMark = quickMarks.getByLabel('Mathematics mark in percent')
+  await quickMathsMark.fill('82')
+  assert.equal(await quickMathsMark.inputValue(), '82', 'Inline mark editing must immediately accept the revised Mathematics result')
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('bokamoso-profile-v1') || '{}')
+    if (saved.subjects?.find((subject) => subject.subject === 'maths')?.mark !== 82) {
+      throw new Error('Inline mark edits must update the locally saved learner profile')
+    }
+  })
+
   // Save a programme from Results -> shortlist updates Planner.
   await page.locator('#results button[aria-expanded]').first().click()
   const saveBtn = page.getByRole('button', { name: '+ Save programme to my plan' }).first()
