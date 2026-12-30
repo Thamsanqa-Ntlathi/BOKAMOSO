@@ -632,6 +632,17 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
   ]))
   assert.ok(cutBelowThirty.reviewNotes?.some((note) => note.includes('does not state the points')),
     'A selected subject below 30% must be flagged because CUT does not publish that band')
+  assert.equal(cutBelowThirty.counted.find((item) => item.subject === 'geography')?.points, 0,
+    'CUT provisionally assigns zero to a selected 29% mark while current documents omit that band')
+  const cutAtThirty = computeAps(cut, profile([
+    ['english-hl',70], ['maths',80], ['physical-sciences',70],
+    ['life-sciences',60], ['accounting',60], ['geography',30],
+    ['life-orientation',50],
+  ]))
+  assert.equal(cutAtThirty.counted.find((item) => item.subject === 'geography')?.points, 2,
+    'CUT’s published 30–39% band includes exactly 30% and awards two points')
+  assert.equal(cutAtThirty.reviewNotes?.some((note) => note.includes('does not state the points')), false,
+    'Exactly 30% is inside CUT’s current published 30–39% band and does not trigger the below-30 gap')
 
   const cutBelowBandCourse = {
     id: 'test-cut-unpublished-lower-band',
