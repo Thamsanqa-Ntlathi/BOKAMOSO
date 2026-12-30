@@ -1031,6 +1031,10 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
         <Text style={styles.muted}>Public university, programme and TVET catalogue responses are cached separately in ordinary app storage so offline browsing still works with an out-of-date warning.</Text>
         <Text style={styles.muted}>Guide privacy: your marks and profile details are only sent to the Guide when you switch consent on for that request. AI credentials live only on the server, never inside this app.</Text>
         <View style={styles.inlineButtons}>
+          <Pressable style={styles.outlineButton} onPress={() => void openExternal('https://thamsanqa-ntlathi.github.io/BOKAMOSO/privacy.html')}><Text style={styles.secondaryButtonText}>Privacy policy</Text></Pressable>
+          <Pressable style={styles.outlineButton} onPress={() => void openExternal('https://thamsanqa-ntlathi.github.io/BOKAMOSO/terms.html')}><Text style={styles.secondaryButtonText}>Terms of use</Text></Pressable>
+        </View>
+        <View style={styles.inlineButtons}>
           <Pressable style={styles.outlineButton} onPress={clearMarksOnly}><Text style={styles.secondaryButtonText}>Clear my marks only</Text></Pressable>
           <Pressable style={styles.primaryButton} onPress={exportPdf}><Text style={styles.primaryButtonText}>Export summary (marks omitted)</Text></Pressable>
         </View>
