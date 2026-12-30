@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 // Admission test section 1 — invoked by scripts/test-admissions.mjs with shared engine modules.
 export function runAdmissionsPart1(deps) {
   const { COURSES, UNIVERSITY_MAP, assert, computeAps, evaluateCourse, getApplicationDeadlineStatus, getApsCompletionWarning, getApsScaleDisplayLabel, getCalendarEventStatus, matchesForUniversity, parseStoredProfile } = deps
