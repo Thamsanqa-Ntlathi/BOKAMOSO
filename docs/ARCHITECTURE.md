@@ -42,7 +42,7 @@ It handles multiple Home Languages, non-LO 20-credit counts, designated Bachelor
 3. Retrieval ranks relevant verified universities, programme records, non-discovery TVET listings and careers. The full snapshot is never pasted into the model prompt — only selected context and method-gap notes are included.
 4. System instructions prohibit invented formulas, eligibility promises and conflating source years or open intakes.
 5. OpenAI-compatible Chat Completions request runs with a timeout and temperature 0.2. Credentials are read from `AI_API_KEY` on the server and never returned. Output gets an explicit correction if it contains guaranteed-admission language.
-6. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client also falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` is absent or unreachable. The unified mobile Guide additionally computes a local verified-record offline answer when the server is unreachable, labelled clearly as an offline fallback.
+6. Without a key, on timeout or on upstream failure, the service returns a labelled retrieval fallback using verified records and official HTTPS links. The static GitHub Pages client also falls back to its rule-checked local Guide when `VITE_GUIDE_API_URL` is absent or unreachable. Both mobile apps compute a local verified-record offline Guide answer when the server is unreachable, labelled clearly as an offline fallback.
 
 ### Server APS completeness statuses (`POST /api/v1/aps`)
 
