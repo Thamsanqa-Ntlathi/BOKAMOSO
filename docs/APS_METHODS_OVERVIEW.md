@@ -39,7 +39,7 @@ This is an implementation-status statement, not a claim that every university's 
 | Vaal University of Technology | `vut` | `vut` | 48 |
 | Walter Sisulu University | `wsu` | `wsu` | 48 |
 
-There are **23 non-pending method branches** in the calculator switch. Some method families are shared by more than one institution (for example, `standard7` is used by UP, UJ and DUT), while course-level overrides can select a different basket for a particular programme.
+There are **24 non-pending method branches** in the calculator switch. Some method families are shared by more than one institution (for example, `standard7` is used by UP, UJ and DUT), while course-level overrides can select a different basket for a particular programme.
 
 ## Known limitations that must remain visible
 
