@@ -167,7 +167,8 @@ try {
   })
 
   // Save a programme from Results -> shortlist updates Planner.
-  await page.locator('#results button[aria-expanded]').first().click()
+  // Exclude the newly added Edit marks disclosure; open a programme card.
+  await page.locator('#results button[aria-expanded]').filter({ has: page.locator('h4') }).first().click()
   const saveBtn = page.getByRole('button', { name: '+ Save programme to my plan' }).first()
   await saveBtn.click()
   await page.getByRole('button', { name: /Saved to my plan/ }).first().waitFor()
@@ -175,7 +176,7 @@ try {
   // Reload persistence: entered marks survive a reload.
   await page.reload({ waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Continue →' }).click()
-  assert.equal(await page.getByLabel('Mathematics mark in percent').inputValue(), '75')
+  assert.equal(await page.getByLabel('Mathematics mark in percent').inputValue(), '82', 'Inline mark changes must survive a reload')
 
   // Malformed/corrupt localStorage never crashes the app or trusts invalid marks.
   await page.evaluate(() => localStorage.setItem('bokamoso-profile-v1', JSON.stringify({ subjects: [{ subject: 'maths', mark: 120 }, { subject: 'maths', mark: 50 }, { subject: 'fake-subject', mark: 90 }], interests: ['Bad interest'] })))
