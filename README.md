@@ -20,12 +20,12 @@ The guiding principle is simple: show learners useful possibilities without pres
 - **Career Explorer & Planner:** interest/subject/search matching with clear explanations of why careers and courses are suggested, alternative/articulation routes, official sources, and shortlist integration from both Results cards and Career Explorer. Planner provides course comparison (up to four), shortlists, a published-deadline/calendar view (never infers that an open date means applications are open), and a private downloadable summary that omits marks by default.
 - **Guide with real AI server path + grounded fallback:** `server/` exposes `/api/guide` and read-only `/api/v1/*` endpoints. With `AI_API_KEY` configured on the server, an OpenAI-compatible model answers from retrieved verified context with strict anti-invention prompts and an anti-guarantee correction. Without a key or when the API is unreachable, the client returns clearly labelled, source-linked verified fallback answers. Marks are excluded from AI requests unless the learner switches consent on.
 - **PWA & mobile web accessibility:** service worker uses network-first navigation with last-known-good shell fallback, fonts keep system fallbacks, `prefers-reduced-motion` disables smooth scroll/entry motion, and touch targets/navigation pass real-browser checks at 375–1440px.
-- **One unified Expo native app:** BOKAMOSO (`com.bokamoso.app` on both Android and iOS, scheme `bokamoso`) in `mobile/app` combines Explorer and Planner with five tabs — **Home, Explore, My Plan, Guide, Profile** — one grade-adaptive SecureStore profile, shared server-verified APS, explicit 7-subject national NSC estimation, shortlists, four-way comparison, seven-stage application tracker, classified deadlines, PDF export and an offline Guide fallback. The old separate Explorer/Planner Expo projects and store identities are retired (ADR-003). Strict TypeScript checks and Metro Hermes exports for Android and iOS were verified on Node 24; mobile core and API contract suites run in the existing CI workflow.
+- **Two distinct Android/iOS native apps:** BOKAMOSO Explorer (`com.bokamoso.explorer`) focuses on career/subject/university/TVET discovery and Saved ideas; BOKAMOSO Planner (`com.bokamoso.planner`) focuses on marks, verified APS, programme comparison, shortlists, deadlines and personal application preparation. They have separate app identities, icons, navigation and local app storage, while sharing `mobile/shared` and the same verified backend. Strict TypeScript checks and Android/iOS Hermes exports for both apps are part of hosted CI. The decision and app boundaries are documented in [ADR-004](docs/product/adr-004-two-distinct-mobile-applications.md).
 
 **What still requires external credentials or unresolved official policy (not faked):**
 1. **Residual faculty/bonus and source-conflict confirmations on configured methods:** All 26 universities now have configured APS/AP methods, but not every sub-rule is published uniformly. VUT faculty/programme bonus points are excluded from its base score and VUT programmes stay review-only; MUT omits 0–39% conversion values and a general LO statement (provisional 0 below 40% with review flags, programme cards review-only); UMP’s half-LO wording is published on its Foundation Phase BEd page and generalised transparently; specific SMU (Nursing, MBChB-ECP bullets, Oral Hygiene ML route), SPU (compound Maths/Accounting alternatives), UNIZULU (FHSS, Computer Science, CAO-index-only BEd routes) and UMP Higher Certificate ICT routes stay review-only. Formal university confirmation remains an institutional process, not something code can assert.
 2. **Cross-device cloud accounts:** web profiles are stored locally in the browser (and mobile profiles in device SecureStore); they are not synced across devices. Adding secure multi-device accounts requires a managed identity provider and managed database with backups (documented in `docs/ARCHITECTURE.md`); ad-hoc password tables are intentionally avoided.
-3. **Store-ready signed Android/iOS binaries and live AI hosting:** Local verification compiles the unified app's Android and iOS Hermes bundles and type-checks the TypeScript shared across Android/iOS, but `.aab`/`.ipa` signing and App Store / Play submission require the owner's Apple Developer, Google Play and Expo/EAS credentials and physical-device review. Hosting `server/` with `AI_API_KEY` and setting `VITE_GUIDE_API_URL` / `EXPO_PUBLIC_API_URL` on production builds enables live AI in the browser and mobile apps.
+3. **Store-ready signed Android/iOS binaries and live AI hosting:** CI compiles Android and iOS Hermes bundles for both Explorer and Planner and type-checks their shared/native TypeScript, but signed `.aab`/`.ipa` creation and Play/App Store submission require the owner's Expo/EAS, Apple Developer and Google Play credentials and physical-device review. Hosting `server/` with `AI_API_KEY` and setting `VITE_GUIDE_API_URL` / `EXPO_PUBLIC_API_URL` on production builds enables live AI in the browser and both apps.
 4. **Hosted CI and release boundaries:** The `Bokamoso build check` runs on pull requests targeting `main` and pushes to `main` / the development integration branch. It includes root dependency auditing, a high/critical mobile dependency gate, data validation, ESLint, admissions/NSC/platform/Guide/mobile API/core tests, service-worker and TVET tests, maintenance/source-monitor checks, strict native TypeScript checking, Android and iOS Expo exports, Chromium browser E2E and a final production build. The known moderate Expo build-tool advisories are documented and risk-scoped in `docs/security/issue-9-dependency-audit.md`. The Pages deployment workflow uses Node 24 and publishes the static website only; it does not deploy the Guide API or publish signed Android/iOS store apps. The external owner credentials and human device checks in `docs/RELEASE_AND_QA_MANUAL.md` remain required.
 
 
@@ -125,7 +125,7 @@ decisions.
 
 - React 19, TypeScript, Vite, Tailwind CSS and shadcn/ui / Radix UI (web)
 - Node HTTP API server (`server/`) with esbuild-bundled shared APS engine and OpenAI-compatible chat provider
-- Expo SDK 58 / React Native workspaces for one unified mobile app (`mobile/app`, `mobile/shared`)
+- Expo SDK 58 / React Native workspaces for two native apps (`mobile/explorer`, `mobile/planner`) using shared code (`mobile/shared`)
 - GitHub Pages deployment through GitHub Actions after full CI and release gates
 
 ## Run locally
@@ -164,14 +164,16 @@ PORT=8787 ALLOWED_ORIGINS=http://localhost:3000 npm run server
 # VITE_GUIDE_API_URL=http://localhost:8787 npm run dev
 ```
 
-Unified mobile app (following the repository's lockfile-free mobile workspace convention on Node 24):
+Two native apps (following the repository's lockfile-free mobile workspace convention on Node 24):
 
 ```bash
 node scripts/generate-mobile-icons.mjs
 npm install --prefix mobile
 npm run typecheck:mobile
-# Expo Go / dev client for the single unified BOKAMOSO app:
-cd mobile/app && EXPO_PUBLIC_API_URL=http://localhost:8787 npx expo start
+# Start each application in a separate terminal:
+cd mobile/explorer && EXPO_PUBLIC_API_URL=http://localhost:8787 npx expo start
+# In another terminal:
+cd mobile/planner && EXPO_PUBLIC_API_URL=http://localhost:8787 npx expo start
 ```
 
 Preview the production web build:
@@ -193,7 +195,7 @@ npm run preview
 - `src/lib/careers.ts` — career matching, linked qualification lookup and recommendation explanations
 - `src/lib/chat.ts`, `src/lib/guideService.ts` — grounded local Guide and API-backed Guide client
 - `server/` — HTTP API, input consent/sanitisation, retrieval context, model adapter with safe fallback
-- `mobile/` — one unified Expo app (`app/`) and shared core/UI (`shared/`)
+- `mobile/` — separate Explorer and Planner Expo applications (`explorer/`, `planner/`) with shared core/UI (`shared/`)
 - `scripts/` — data validators, regression suites, browser E2E, snapshot builders, audit reports and source monitor
 
 ## Source references

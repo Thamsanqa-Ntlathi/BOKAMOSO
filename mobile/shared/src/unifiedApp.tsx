@@ -9,7 +9,7 @@ import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
 import type { ApiCareer, ApiUniversity, LearnerProfile, MobileApsView, SchoolGrade } from './core';
 import {
-  EMPTY_PROFILE, MAIN_TABS, MOBILE_INTERESTS, PROVINCES, SCHOOL_GRADES, SUBJECT_OPTIONS,
+  EMPTY_PROFILE, EXPLORER_TABS, PLANNER_TABS, MOBILE_INTERESTS, PROVINCES, SCHOOL_GRADES, SUBJECT_OPTIONS,
   UNIVERSITY_FALLBACK, APPLICATION_STAGES,
   applicationStageLabel, buildComparisonMatrix, buildNscProjection, buildOfflineGuideReply,
   cachedPublicGet, classifyDeadline, collectMilestones, computeMobileAps,
@@ -116,11 +116,14 @@ function sanitizeSavedList(value: unknown): SavedOption[] {
     .map((row) => ({ ...row, stage: isApplicationStage(row.stage) ? row.stage : 'interested' }));
 }
 
-export interface UnifiedBokamosoProps { apiUrl?: string }
+export interface BokamosoMobileProps { apiUrl?: string; mode: 'explorer' | 'planner' }
 
-export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
+export function BokamosoMobileApp({ apiUrl = '', mode }: BokamosoMobileProps) {
   const baseUrl = apiUrl.trim().replace(/\/$/, '');
-  const [tab, setTab] = useState<MainTabId>('home');
+  const isExplorer = mode === 'explorer';
+  const visibleTabs = isExplorer ? EXPLORER_TABS : PLANNER_TABS;
+  const startTab: MainTabId = isExplorer ? 'explore' : 'home';
+  const [tab, setTab] = useState<MainTabId>(startTab);
   const [exploreSection, setExploreSection] = useState<ExploreSection>('careers');
   const [planSection, setPlanSection] = useState<PlanSection>('marks');
   const [navHistory, setNavHistory] = useState<NavSnapshot[]>([]);
@@ -312,30 +315,31 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
     return [...merged.values()];
   }, [remoteUnis]);
 
-  // Android hardware back navigation: unwind cross-section history, then section -> Home, then exit.
+  // Hardware back unwinds in-app links, then returns to this app's first tab.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (navHistory.length) {
         const previous = navHistory[navHistory.length - 1];
         setNavHistory((h) => h.slice(0, -1));
-        setTab(previous.tab);
+        setTab(visibleTabs.some((item) => item.id === previous.tab) ? previous.tab : startTab);
         if (previous.exploreSection) setExploreSection(previous.exploreSection);
         if (previous.planSection) setPlanSection(previous.planSection);
         return true;
       }
-      if (tab !== 'home') { setTab('home'); return true; }
+      if (tab !== startTab) { setTab(startTab); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [navHistory, tab]);
+  }, [navHistory, tab, startTab, visibleTabs]);
 
   const navigate = (nextTab: MainTabId, options?: { explore?: ExploreSection; plan?: PlanSection; query?: string; remember?: boolean }) => {
-    if (options?.remember !== false && (nextTab !== tab || options?.explore || options?.plan)) {
+    const targetTab = visibleTabs.some((item) => item.id === nextTab) ? nextTab : startTab;
+    if (options?.remember !== false && (targetTab !== tab || options?.explore || options?.plan)) {
       setNavHistory((h) => [...h.slice(-9), { tab, exploreSection, planSection }]);
     }
-    setTab(nextTab);
+    setTab(targetTab);
     if (options?.explore) setExploreSection(options.explore);
-    if (options?.plan) setPlanSection(options.plan);
+    if (options?.plan && !isExplorer) setPlanSection(options.plan);
     if (options && 'query' in options) setQuery(options.query ?? '');
   };
 
@@ -618,16 +622,16 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
       <View>
         {mode === 'shortlist' ? (
           <View style={styles.card}>
-            <Text style={styles.h2}>My shortlist ({savedOptions.length})</Text>
-            <Text style={styles.muted}>Saved privately on this device. Universities, TVET colleges, courses and careers all live in one shared My Plan area.</Text>
+            <Text style={styles.h2}>{isExplorer ? 'Saved ideas' : 'My shortlist'} ({savedOptions.length})</Text>
+            <Text style={styles.muted}>{isExplorer ? 'Save careers, universities and study routes to revisit while you explore. Marks and application planning live in the separate BOKAMOSO Planner app.' : 'Saved privately on this device. Your selected programmes, universities, TVET options and careers stay together in My Plan.'}</Text>
             {savedOptions.length === 0 ? <Text style={styles.body}>Nothing saved yet. Open Explore to save courses, universities, TVET options or careers.</Text> : null}
             {savedOptions.map((item) => (
               <View key={item.id} style={styles.subjectRow}>
                 <Text style={styles.h3}>{item.title}</Text>
                 <Text style={styles.muted}>{item.subtitle} · Stage: {applicationStageLabel(item.stage)}</Text>
                 <View style={styles.inlineButtons}>
-                  <Pressable onPress={() => toggleCompare(item.id)} style={styles.outlineButton}><Text style={styles.link}>{compareIds.includes(item.id) ? 'Comparing ✓' : 'Compare'}</Text></Pressable>
-                  {item.kind === 'course' ? <Pressable onPress={() => openCourseForAps(item)} style={styles.outlineButton}><Text style={styles.link}>Check APS</Text></Pressable> : null}
+                  {!isExplorer ? <Pressable onPress={() => toggleCompare(item.id)} style={styles.outlineButton}><Text style={styles.link}>{compareIds.includes(item.id) ? 'Comparing ✓' : 'Compare'}</Text></Pressable> : null}
+                  {!isExplorer && item.kind === 'course' ? <Pressable onPress={() => openCourseForAps(item)} style={styles.outlineButton}><Text style={styles.link}>Check APS</Text></Pressable> : null}
                   {item.url ? <Pressable onPress={() => void openExternal(item.url)} style={styles.outlineButton}><Text style={styles.link}>Source ↗</Text></Pressable> : null}
                   <Pressable onPress={() => toggleSave(item)} style={styles.outlineButton}><Text style={[styles.link, { color: '#b23b3b' }]}>Remove</Text></Pressable>
                 </View>
@@ -660,11 +664,11 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
           </View>
         )}
         <View style={styles.card}>
-          <Text style={styles.h3}>Private report export</Text>
-          <Pressable accessibilityRole="switch" accessibilityState={{ checked: includeMarksInPdf }} onPress={() => setIncludeMarksInPdf((v) => !v)} style={styles.toggleRow}>
+          <Text style={styles.h3}>{isExplorer ? 'Export saved ideas' : 'Private planning report'}</Text>
+          {!isExplorer ? <Pressable accessibilityRole="switch" accessibilityState={{ checked: includeMarksInPdf }} onPress={() => setIncludeMarksInPdf((v) => !v)} style={styles.toggleRow}>
             <Text style={styles.body}>Include individual marks in PDF: {includeMarksInPdf ? 'Yes (opted in)' : 'No (default, private)'}</Text>
-          </Pressable>
-          <Pressable style={styles.primaryButton} onPress={exportPdf}><Text style={styles.primaryButtonText}>Export planning summary PDF</Text></Pressable>
+          </Pressable> : <Text style={styles.muted}>The Explorer report contains saved items only. Marks and APS results belong in BOKAMOSO Planner.</Text>}
+          <Pressable style={styles.primaryButton} onPress={exportPdf}><Text style={styles.primaryButtonText}>{isExplorer ? 'Export ideas summary PDF' : 'Export planning summary PDF'}</Text></Pressable>
         </View>
       </View>
     );
@@ -846,7 +850,9 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
             <View key={sub.key} style={styles.card}>
               <Text style={styles.h3}>{sub.label}</Text>
               <Text style={styles.muted}>{existing ? `In your profile${existing.mark !== '' ? ` with ${existing.mark}%` : ' (mark not entered)'} · Already added to NSC/APS input list` : 'Not yet in your marks profile'}</Text>
-              <Pressable style={styles.outlineButton} onPress={() => { setPickedSubject(sub.key); navigate('plan', { plan: 'marks' }); }}><Text style={styles.secondaryButtonText}>Enter / update mark</Text></Pressable>
+              {isExplorer
+                ? <Pressable style={styles.outlineButton} onPress={() => setStatusMessage('Subject exploration is here in BOKAMOSO Explorer. Enter marks and calculate APS in the separate BOKAMOSO Planner app.')}><Text style={styles.secondaryButtonText}>Marks & APS are in Planner</Text></Pressable>
+                : <Pressable style={styles.outlineButton} onPress={() => { setPickedSubject(sub.key); navigate('plan', { plan: 'marks' }); }}><Text style={styles.secondaryButtonText}>Enter / update mark</Text></Pressable>}
             </View>
           );
         })}
@@ -913,7 +919,8 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
               <Pressable onPress={() => setExpandedId(expanded ? null : saved.id)} style={styles.outlineButton}><Text style={styles.secondaryButtonText}>{expanded ? 'Hide details' : 'Details'}</Text></Pressable>
               <Pressable onPress={() => toggleSave(saved)} style={styles.secondaryButton}><Text style={styles.secondaryButtonText}>{isSaved ? 'Saved ✓ (remove)' : '+ Save to My Plan'}</Text></Pressable>
               {(kind === 'course' || kind === 'tvet') ? <Pressable onPress={() => toggleCompare(saved.id)} style={styles.outlineButton}><Text style={styles.secondaryButtonText}>{compareIds.includes(saved.id) ? 'Comparing ✓' : 'Compare'}</Text></Pressable> : null}
-              {kind === 'course' ? <Pressable onPress={() => openCourseForAps(saved)} style={styles.outlineButton}><Text style={styles.secondaryButtonText}>Check APS</Text></Pressable> : null}
+              {kind === 'course' && !isExplorer ? <Pressable onPress={() => openCourseForAps(saved)} style={styles.outlineButton}><Text style={styles.secondaryButtonText}>Check APS</Text></Pressable> : null}
+              {kind === 'course' && isExplorer ? <Text style={styles.muted}>For marks-based APS checks, use BOKAMOSO Planner.</Text> : null}
               {kind === 'career' ? (
                 <Pressable onPress={() => navigate('explore', { explore: 'courses', query: (Array.isArray(item.courseKeywords) && item.courseKeywords.length ? String(item.courseKeywords[0]) : saved.title.split(' ').slice(-1)[0]) })} style={styles.outlineButton}>
                   <Text style={styles.secondaryButtonText}>Find related courses</Text>
@@ -1024,7 +1031,7 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
         <Text style={styles.h2}>Privacy & what is saved</Text>
         <Text style={styles.body}>Saved on this device in encrypted SecureStore:</Text>
         <Text style={styles.muted}>• Grade, province, target university and {profile.interests.length} interest(s)</Text>
-        <Text style={styles.muted}>• {markedSubjects.length} subject mark(s)</Text>
+        {!isExplorer ? <Text style={styles.muted}>• {markedSubjects.length} subject mark(s)</Text> : null}
         <Text style={styles.muted}>• {savedOptions.length} shortlisted item(s) and {events.length} personal reminder(s)</Text>
         <Text style={styles.muted}>• {activity.length} recent activity label(s) (no mark values recorded)</Text>
         {storageWarning ? <Text style={styles.warning}>Secure auto-save is unavailable on this platform or browser session. Changes remain in memory until the app closes; on Android and iOS, SecureStore persists them automatically.</Text> : null}
@@ -1035,7 +1042,7 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
           <Pressable style={styles.outlineButton} onPress={() => void openExternal('https://thamsanqa-ntlathi.github.io/BOKAMOSO/terms.html')}><Text style={styles.secondaryButtonText}>Terms of use</Text></Pressable>
         </View>
         <View style={styles.inlineButtons}>
-          <Pressable style={styles.outlineButton} onPress={clearMarksOnly}><Text style={styles.secondaryButtonText}>Clear my marks only</Text></Pressable>
+          {!isExplorer ? <Pressable style={styles.outlineButton} onPress={clearMarksOnly}><Text style={styles.secondaryButtonText}>Clear my marks only</Text></Pressable> : null}
           <Pressable style={styles.primaryButton} onPress={exportPdf}><Text style={styles.primaryButtonText}>Export summary (marks omitted)</Text></Pressable>
         </View>
         {confirmDelete === 'profile' ? (
@@ -1054,7 +1061,7 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
       <View style={styles.card}>
         <Text style={styles.h3}>Connection & app details</Text>
         <Text style={styles.body}>Server connection: {serverReachable === null ? (baseUrl ? 'Checking…' : 'Not configured (local mode)') : serverReachable ? 'Reachable' : 'Unreachable — offline features still available'}</Text>
-        <Text style={styles.muted}>BOKAMOSO unified app · Android package & iOS bundle ID: com.bokamoso.app · Core exploration, marks storage, shortlists, tracker and offline fallback work without accounts.</Text>
+        <Text style={styles.muted}>BOKAMOSO {isExplorer ? 'Explorer' : 'Planner'} · Android package & iOS bundle ID: {isExplorer ? 'com.bokamoso.explorer' : 'com.bokamoso.planner'} · This app stores its local profile and saved work separately; no account or cross-device sync is created.</Text>
       </View>
     </View>
   );
@@ -1062,9 +1069,9 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <View style={styles.header}>
-          <Text style={styles.brand}>BOKAMOSO</Text>
-          <Text style={styles.tagline}>One connected post-school planning platform</Text>
+        <View style={[styles.header, isExplorer && styles.explorerHeader]}>
+          <Text style={styles.brand}>BOKAMOSO {isExplorer ? 'EXPLORER' : 'PLANNER'}</Text>
+          <Text style={styles.tagline}>{isExplorer ? 'Explore careers, subjects and study routes.' : 'Check APS, compare options and plan applications.'}</Text>
           <View style={styles.headerMetaRow}>
             <Text style={styles.headerMeta}>{SCHOOL_GRADES.find((g) => g.value === profile.grade)?.label}</Text>
             <Text style={styles.headerMeta}>{serverReachable === false ? 'Offline / server unreachable' : baseUrl ? 'Connected catalogue' : 'Local mode'}</Text>
@@ -1076,15 +1083,16 @@ export function UnifiedBokamosoApp({ apiUrl = '' }: UnifiedBokamosoProps) {
           </View>
         ) : null}
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          {tab === 'home' ? renderHome() : null}
+          {tab === 'home' && !isExplorer ? renderHome() : null}
           {tab === 'explore' ? renderExplore() : null}
-          {tab === 'plan' ? renderPlan() : null}
+          {tab === 'saved' && isExplorer ? renderShortlistAndCompare('shortlist') : null}
+          {tab === 'plan' && !isExplorer ? renderPlan() : null}
           {tab === 'guide' ? <GuidePanel apiUrl={baseUrl} profile={profile} universities={universities} lastAps={apsView} /> : null}
           {tab === 'profile' ? renderProfileTab() : null}
         </ScrollView>
         {statusMessage ? <View style={styles.toastFixed}><Text style={styles.statusLine} numberOfLines={2}>{statusMessage}</Text></View> : null}
         <View style={styles.tabBar} accessibilityRole="tablist">
-          {MAIN_TABS.map((t) => (
+          {visibleTabs.map((t) => (
             <Pressable key={t.id} onPress={() => { setTab(t.id); setNavHistory([]); }} style={[styles.tabItem, tab === t.id && styles.tabActive]} accessibilityRole="tab" accessibilityLabel={t.label} accessibilityState={{ selected: tab === t.id }}>
               <Text style={[styles.tabLabel, tab === t.id && styles.tabLabelActive]}>{t.label}</Text>
             </Pressable>
@@ -1235,6 +1243,7 @@ function GuidePanel({ apiUrl, profile, universities, lastAps }: {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#FFF7EA' },
   header: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 14, backgroundColor: '#32163F' },
+  explorerHeader: { backgroundColor: '#287C70' },
   brand: { color: '#FFF7EA', fontSize: 22, fontWeight: '800', letterSpacing: 1.2 },
   tagline: { color: '#EADFED', fontSize: 12, marginTop: 3 },
   headerMetaRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 },

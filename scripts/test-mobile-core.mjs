@@ -43,40 +43,59 @@ assert.equal(typeof core.buildNscProjection, 'function')
 assert.equal(typeof core.compareOffers, 'function')
 assert.equal(typeof core.mapServerApsResponse, 'function')
 assert.equal(core.SUBJECT_OPTIONS.length >= 48, true)
-// Single unified Expo application identity and assets.
-const appDir = 'mobile/app'
-assert.ok(!fs.existsSync('mobile/explorer') && !fs.existsSync('mobile/planner'), 'Legacy separate Explorer/Planner Expo projects must be retired')
-assert.deepEqual(JSON.parse(fs.readFileSync('mobile/package.json', 'utf8')).workspaces, ['shared', 'app'])
-const appPkg = JSON.parse(fs.readFileSync(`${appDir}/package.json`, 'utf8'))
-assert.ok(appPkg.dependencies['expo-print'] && appPkg.dependencies['expo-sharing'], `${appDir} must declare native print/share modules`)
-assert.ok(appPkg.dependencies['expo-secure-store'], `${appDir} must declare SecureStore`)
-const appCfg = JSON.parse(fs.readFileSync(`${appDir}/app.json`, 'utf8')).expo
-assert.equal(appCfg.name, 'BOKAMOSO')
-assert.equal(appCfg.slug, 'bokamoso')
-assert.equal(appCfg.scheme, 'bokamoso')
-assert.equal(appCfg.ios.bundleIdentifier, 'com.bokamoso.app')
-assert.equal(appCfg.android.package, 'com.bokamoso.app')
-assert.equal(appCfg.ios.bundleIdentifier, appCfg.android.package)
-assert.ok(appCfg.plugins.includes('expo-secure-store'))
-assert.equal(appCfg.ios.infoPlist.ITSAppUsesNonExemptEncryption, false)
-assert.equal(appCfg.backgroundColor, '#32163F', 'Native app splash background follows the deep-plum brand')
-assert.equal(appCfg.android.adaptiveIcon.backgroundColor, '#32163F', 'Android adaptive icon uses the deep-plum brand')
-const generatedIconSource = fs.readFileSync('scripts/generate-mobile-icons.mjs', 'utf8')
-for (const brandColor of ['#32163F', '#FFF7EA', '#F4E9D7', '#E5B34C']) assert.ok(generatedIconSource.includes(brandColor), `Native icon artwork includes brand color ${brandColor}`)
-for (const iconRel of [appCfg.icon, appCfg.android.adaptiveIcon.foregroundImage, appCfg.splash.image]) {
-  const img = fs.readFileSync(`${appDir}/${iconRel}`)
-  assert.ok(img.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])), `Valid PNG signature for ${appDir}/${iconRel}`)
+// Two distinct Expo applications, sharing the tested catalogue/planner core.
+const mobileWorkspace = JSON.parse(fs.readFileSync('mobile/package.json', 'utf8'))
+assert.deepEqual(mobileWorkspace.workspaces, ['shared', 'explorer', 'planner'])
+const appDefinitions = [
+  { mode: 'explorer', dir: 'mobile/explorer', id: 'com.bokamoso.explorer', name: 'BOKAMOSO Explorer', scheme: 'bokamoso-explorer', background: '#287C70' },
+  { mode: 'planner', dir: 'mobile/planner', id: 'com.bokamoso.planner', name: 'BOKAMOSO Planner', scheme: 'bokamoso-planner', background: '#32163F' },
+]
+const appConfigs = {}
+for (const definition of appDefinitions) {
+  const appPkg = JSON.parse(fs.readFileSync(`${definition.dir}/package.json`, 'utf8'))
+  assert.equal(appPkg.name, `@bokamoso/${definition.mode}`)
+  for (const dependency of ['expo-print', 'expo-sharing', 'expo-secure-store']) assert.ok(appPkg.dependencies[dependency], `${definition.dir} must declare ${dependency}`)
+  const appCfg = JSON.parse(fs.readFileSync(`${definition.dir}/app.json`, 'utf8')).expo
+  appConfigs[definition.mode] = appCfg
+  assert.equal(appCfg.name, definition.name)
+  assert.equal(appCfg.slug, `bokamoso-${definition.mode}`)
+  assert.equal(appCfg.scheme, definition.scheme)
+  assert.equal(appCfg.ios.bundleIdentifier, definition.id)
+  assert.equal(appCfg.android.package, definition.id)
+  assert.ok(appCfg.plugins.includes('expo-secure-store'))
+  assert.equal(appCfg.ios.infoPlist.ITSAppUsesNonExemptEncryption, false)
+  assert.equal(appCfg.backgroundColor, definition.background)
+  assert.equal(appCfg.android.adaptiveIcon.backgroundColor, definition.background)
+  for (const iconRel of [appCfg.icon, appCfg.android.adaptiveIcon.foregroundImage, appCfg.splash.image]) {
+    const img = fs.readFileSync(`${definition.dir}/${iconRel}`)
+    assert.ok(img.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])), `Valid PNG signature for ${definition.dir}/${iconRel}`)
+  }
 }
-assert.deepEqual(core.MAIN_TABS.map((t) => t.id), ['home', 'explore', 'plan', 'guide', 'profile'])
-assert.deepEqual(core.MAIN_TABS.map((t) => t.label), ['Home', 'Explore', 'My Plan', 'Guide', 'Profile'])
-for (const file of ['mobile/shared/src/unifiedApp.tsx', 'mobile/shared/src/core.ts', 'mobile/shared/src/plannerCore.ts', 'mobile/app/App.tsx']) {
+assert.notEqual(appConfigs.explorer.ios.bundleIdentifier, appConfigs.planner.ios.bundleIdentifier)
+assert.notEqual(
+  crypto.createHash('sha256').update(fs.readFileSync('mobile/explorer/assets/icon.png')).digest('hex'),
+  crypto.createHash('sha256').update(fs.readFileSync('mobile/planner/assets/icon.png')).digest('hex'),
+  'Explorer and Planner have distinct icon artwork',
+)
+const iconGenerator = fs.readFileSync('scripts/generate-mobile-icons.mjs', 'utf8')
+for (const brandColor of ['#287C70', '#32163F', '#FFF7EA', '#F4E9D7', '#E5B34C']) assert.ok(iconGenerator.includes(brandColor), `Native icon artwork includes brand color ${brandColor}`)
+assert.deepEqual(core.EXPLORER_TABS.map((t) => t.id), ['explore', 'saved', 'guide', 'profile'])
+assert.deepEqual(core.EXPLORER_TABS.map((t) => t.label), ['Explore', 'Saved ideas', 'Guide', 'Profile'])
+assert.deepEqual(core.PLANNER_TABS.map((t) => t.id), ['home', 'explore', 'plan', 'guide', 'profile'])
+assert.deepEqual(core.PLANNER_TABS.map((t) => t.label), ['Home', 'Explore', 'My Plan', 'Guide', 'Profile'])
+for (const file of ['mobile/shared/src/unifiedApp.tsx', 'mobile/shared/src/core.ts', 'mobile/shared/src/plannerCore.ts', 'mobile/explorer/App.tsx', 'mobile/planner/App.tsx']) {
   const source = fs.readFileSync(file, 'utf8')
   assert.ok(!source.includes('AI_API_KEY') && !source.includes('Bearer '), `No AI secret belongs in client mobile code: ${file}`)
 }
 const uiSource = fs.readFileSync('mobile/shared/src/unifiedApp.tsx', 'utf8')
 const nativeStyleBlock = uiSource.slice(uiSource.indexOf('const styles = StyleSheet.create'))
 for (const brandColor of ['#FFF7EA', '#32163F', '#287C70', '#E5B34C']) assert.ok(nativeStyleBlock.includes(brandColor), `Native UI uses brand color ${brandColor}`)
-assert.ok(uiSource.includes('hardwareBackPress'), 'Unified app handles Android hardware back navigation')
+assert.ok(uiSource.includes("mode === 'explorer'"), 'Shared shell supports distinct Explorer and Planner modes')
+assert.ok(uiSource.includes("explorerHeader: { backgroundColor: '#287C70' }"), 'Explorer gets a jade header distinct from Planner plum')
+assert.ok(uiSource.includes("tab === 'saved' && isExplorer"), 'Explorer exposes Saved ideas without the Planner tab')
+assert.ok(uiSource.includes("!isExplorer ? <Pressable") || uiSource.includes("!isExplorer && item.kind === 'course'"), 'Marks-based APS actions remain in Planner')
+assert.ok(uiSource.includes('hardwareBackPress'), 'Both apps handle Android hardware back navigation')
+assert.ok(!fs.existsSync('mobile/app/App.tsx'), 'The superseded unified mobile app entry point is retired')
 assert.ok(!fs.existsSync('mobile/shared/src/mobileApp.tsx'), 'Old two-variant MobileExperience wrapper removed')
 
 // Grade-adaptive guidance never locks features and marks Grade 11 provisional.
@@ -154,4 +173,4 @@ assert.match(offUni.text, /University of Cape Town/)
 assert.ok(offUni.sources.some((s) => s.url === 'https://uct.ac.za'))
 assert.equal(core.mapServerApsResponse('up', { status: 'estimated', result: { total: 30, max: 42, counted: [] } }).uniId, 'up')
 
-console.log('Mobile core checks passed: unified five-tab single app identity, retired legacy Expo projects, 0–100 marks, offline cache/timeout safety, grade-adaptive guidance, explicit 7-subject NSC package, 7-stage tracker, max-4 comparison matrix, verified deadline classification, reasoned career matching, offline Guide fallback and zero embedded AI secrets.')
+console.log('Mobile core checks passed: distinct Explorer/Planner app identities and navigation, shared tested domain core, retired unified app entry point, 0–100 marks, offline cache/timeout safety, grade-adaptive guidance, explicit 7-subject NSC package, 7-stage tracker, max-4 comparison matrix, verified deadline classification, reasoned career matching, offline Guide fallback and zero embedded AI secrets.')

@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "BOKAMOSO Explorer",
+    "slug": "bokamoso-explorer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bokamoso-explorer",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#287C70",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bokamoso.explorer",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.bokamoso.explorer",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#287C70"
+      }
+    },
+    "plugins": [
+      "expo-secure-store"
+    ],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/icon.png",
+      "backgroundColor": "#287C70",
+      "resizeMode": "contain"
+    }
+  }
+}
