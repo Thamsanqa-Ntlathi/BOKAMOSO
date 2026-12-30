@@ -1270,7 +1270,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 12, color: '#2D2333' },
   chipTextActive: { fontSize: 12, color: '#FFF7EA', fontWeight: '600' },
   subNavRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 },
-  subChip: { borderWidth: 1, borderColor: '#DCCDBD', borderRadius: 18, paddingHorizontal: 11, minHeight: 40, justifyContent: 'center', backgroundColor: '#fff' },
+  subChip: { borderWidth: 1, borderColor: '#DCCDBD', borderRadius: 18, paddingHorizontal: 11, minHeight: 40, justifyContent: 'center', backgroundColor: '#FFFCF6' },
   subChipActive: { backgroundColor: '#32163F', borderColor: '#32163F' },
   statusLine: { fontSize: 12, lineHeight: 18, color: '#716778', marginVertical: 6, fontStyle: 'italic' },
   toastFixed: { backgroundColor: '#EADFED', borderTopWidth: 1, borderTopColor: '#D8C8D8', paddingHorizontal: 14, paddingVertical: 6 },
