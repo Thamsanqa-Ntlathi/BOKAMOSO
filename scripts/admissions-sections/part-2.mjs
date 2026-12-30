@@ -641,7 +641,7 @@ const wsuOfficialExampleThree = computeAps(UNIVERSITY_MAP.wsu, profile([
   ]))
   assert.equal(cutAtThirty.counted.find((item) => item.subject === 'geography')?.points, 2,
     'CUT’s published 30–39% band includes exactly 30% and awards two points')
-  assert.equal(cutAtThirty.reviewNotes?.some((note) => note.includes('does not state the points')), false,
+  assert.ok(!cutAtThirty.reviewNotes?.some((note) => note.includes('does not state the points')),
     'Exactly 30% is inside CUT’s current published 30–39% band and does not trigger the below-30 gap')
 
   const cutBelowBandCourse = {
