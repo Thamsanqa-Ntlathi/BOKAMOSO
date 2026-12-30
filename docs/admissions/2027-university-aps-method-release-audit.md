@@ -1,6 +1,6 @@
 # 2027 public-university APS method release audit
 
-**Review date:** 29 December 2026  
+**Review date:** 30 December 2026  
 **Scope:** the NSC school-mark scoring methods configured in Bokamoso for all 26 South African public universities. This is an APS-method audit, not a programme catalogue or application-status audit.
 
 ## Release standard
@@ -52,7 +52,7 @@ Where any of these is unresolved, the calculator must expose the limitation and 
 - **26/26** public universities are represented in the directory.
 - **26/26** directory entries have a configured, non-pending APS/AP/AS method and positive score maximum.
 - **0/26** institutional methods are marked pending in the current runtime data.
-- **23** non-pending method branches are implemented in `src/lib/aps.ts`; common scoring families are shared by multiple institutions, and programme-level overrides remain available.
+- **24** non-pending method branches are implemented in `src/lib/aps.ts`; common scoring families are shared by multiple institutions, and programme-level overrides remain available.
 - **519** university programme records are represented. This is a source-backed sample, not a complete national catalogue.
 - Configured does **not** mean fully verified for every programme. Faculty selection scores, boundary rules, bonus aggregation and programme prerequisites remain provisional or review-only where the official evidence does not settle them.
 
@@ -67,3 +67,15 @@ The 28 December configuration pass brought the seven formerly pending directory 
 5. Add a regression fixture whenever a source rule changes; rerun `npm run validate:data`, `npm run test:admissions` and the production build on the exact release candidate.
 
 **Stop condition:** University APS work is release-grade only when every directory method is supported by an authoritative, intake-relevant source; the complete subject basket, conversion boundaries, exclusions and bonuses are established or explicitly scoped; faculty/programme exceptions are modelled or held in review; and the full regression suite passes. Even then, programme eligibility must remain separate from an admission offer.
+
+
+## Engineering verification addendum — 30 December 2026
+
+The 30 December production release added regression coverage and two targeted subject-selection corrections:
+
+- Wits now selects the seven-subject basket using Wits point contributions, including the pure Mathematics bonus, and displays a profile-specific maximum (56 with pure Mathematics; 54 for a Maths-Literacy-only profile).
+- SPU now selects its six non-LO subjects after applying the published Mathematics/Home Language bonus contributions, and computes the displayed ceiling from the selected bonus-bearing subjects plus the separate LO component. Multiple-HL bonus stacking remains review-flagged.
+- The Results screen now supports direct mark editing; changed percentages are recalculated and persisted without restarting the learner setup.
+- A cross-university regression fixture checks that a perfect eligible profile reaches the displayed maximum for each of the 26 configured institution entries. This is a consistency test, not proof that all 26 methods and all programme variants are institution-confirmed.
+
+The exact production release commit is `4cf30ff3d87d710fd4da874f6b84a11cb50c7242`. The CI run for the release candidate passed the full configured workflow, including admissions/APS, data validation, lint, mobile workspace checks, browser journeys and production build. The remaining research gates listed above are unchanged: source-year scope, disputed band boundaries, faculty-specific methods, bonus aggregation and programme prerequisites still require authoritative confirmation where indicated.
