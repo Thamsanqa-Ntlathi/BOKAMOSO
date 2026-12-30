@@ -13,8 +13,8 @@ This branch adds the account/cloud-storage foundation to the existing React/Vite
 - **Database:** public.student_profiles and public.student_plans exist, both have Row Level Security enabled, and both were empty at the last check.
 - **Database migrations:** Supabase reports bokamoso_platform_foundation and harden_bokamoso_rls_and_function as applied. The hardening migration is recorded in this repository.
 - **Database security:** The latest Supabase security advisor returned no findings. This is a point-in-time check, not a guarantee that future changes are safe.
-- **Vercel environment:** VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are configured for production, preview and development. No VITE_CLERK_PUBLISHABLE_KEY is configured yet. No Supabase service-role key is used by the browser.
-- **Clerk:** The code integration is present, but no Clerk publishable key or verified Supabase third-party-auth connection has been configured yet.
+- **Vercel environment:** VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are configured for production, preview and development. VITE_CLERK_PUBLISHABLE_KEY is configured for Preview and Development only, using a Clerk `pk_test_` key. Production is deliberately left without the test key; add a Clerk `pk_live_` key only after the live Clerk instance is configured. No Supabase service-role key is used by the browser.
+- **Clerk:** The code integration is present. The supplied test publishable key identifies the Clerk instance domain `glad-hen-3654.clerk.accounts.dev` and is stored in Vercel Preview/Development. The official Clerk Supabase integration and hosted Supabase Third-Party Auth provider are still not verified or activated.
 - **Student data:** Guest data remains in the existing localStorage keys. Account-scoped local keys are separate. No guest data is silently uploaded.
 
 ## What the code now provides
@@ -33,10 +33,10 @@ The account layer is implemented but cannot be activated or fully tested until t
 
 ## Required activation steps
 
-1. Create or select the Clerk application intended for BOKAMOSO.
-2. In Clerk, enable the official Supabase integration for that application.
-3. In Supabase, add that Clerk instance as an Auth → Third-Party Auth provider. Do not use the deprecated shared-JWT-secret/template setup.
-4. Add the Clerk publishable key to the Vercel project as VITE_CLERK_PUBLISHABLE_KEY for production, preview and development, then redeploy.
+1. The BOKAMOSO Clerk test application has been identified from its publishable key; its instance domain is `glad-hen-3654.clerk.accounts.dev`.
+2. In Clerk, enable the official Supabase integration for that application so signed-in session tokens carry the required `role: authenticated` claim.
+3. In the hosted Supabase Dashboard, add Clerk under Authentication → Sign In / Providers → Third-Party Auth and use the domain above. Do not use the deprecated shared-JWT-secret/template setup. This hosted dashboard step remains outstanding.
+4. Vercel Preview and Development now have VITE_CLERK_PUBLISHABLE_KEY set to the `pk_test_` key. Production intentionally has no test key; add a `pk_live_` key only after the live Clerk application is ready, then redeploy.
 5. Test sign-up/sign-in, sign-out, account switching, guest import, cloud restore, conflicting copies, and per-user isolation before enabling this for learners.
 
 Official setup guides:
@@ -81,7 +81,7 @@ Both tables are keyed by Clerk's user ID as text. RLS policies compare that key 
 
 ## Verification still outstanding
 
-- Configure the Clerk application for Supabase compatibility, add its issuer/domain under Supabase Authentication → Third-Party Auth, and add only the Clerk publishable key to Vercel. No secret key should be placed in browser-visible variables.
+- Activate the Clerk Supabase integration and add `glad-hen-3654.clerk.accounts.dev` under the hosted Supabase project's Authentication → Third-Party Auth. The Vercel test publishable key is already configured for Preview/Development only. Never place a Clerk secret key or Supabase service-role key in a browser-visible variable.
 - Run live account tests with two separate test users to verify isolation and switching.
 - Test offline/failed-network behavior and the guest/cloud conflict choices in a browser.
 - Add an account-data deletion flow and review privacy notices/consent requirements before opening account creation to school-age learners.
