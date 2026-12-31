@@ -153,7 +153,13 @@ try {
   // Save a programme from Results -> shortlist updates Planner.
   // Do this before changing marks: a mark edit can legitimately change the
   // eligible programme set, so the save-flow assertion should use the baseline.
-  await page.locator('#results button[aria-expanded]').filter({ has: page.locator('h4') }).first().click()
+  const firstSector = page.locator('#results details[data-course-sector]').first()
+  await firstSector.waitFor({ state: 'visible' })
+  const firstCourseCard = firstSector.locator('button[aria-expanded]').first()
+  assert.equal(await firstCourseCard.isVisible(), false, 'Individual programmes stay hidden until a sector is opened')
+  await firstSector.locator('summary').click()
+  await firstCourseCard.waitFor({ state: 'visible' })
+  await firstCourseCard.click()
   const saveBtn = page.getByRole('button', { name: '+ Save programme to my plan' }).first()
   await saveBtn.click()
   await page.getByRole('button', { name: /Saved to my plan/ }).first().waitFor()
@@ -206,6 +212,13 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Guide', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Bokamoso guide chat' })
   await dialog.waitFor()
+  const desktopGuideBounds = await dialog.evaluate((element) => {
+    const rect = element.getBoundingClientRect()
+    return { width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom }
+  })
+  assert.ok(desktopGuideBounds.width <= 380 && desktopGuideBounds.height <= 540, 'Guide chat opens as a compact floating panel on desktop')
+  assert.ok(desktopGuideBounds.right <= 1440 && desktopGuideBounds.bottom <= 900, 'Guide panel remains within the desktop viewport')
+  await dialog.locator('details > summary').click()
   const consentBox = dialog.getByRole('checkbox')
   assert.equal(await consentBox.isChecked(), false, 'Guide marks consent is off by default')
   await dialog.getByLabel('Message the guide').fill('How does APS work at UP?')
@@ -406,8 +419,17 @@ try {
       assert.match(downloadedPlanHtml, /--purple:/, 'Download contains the project colour system')
       // Static build without VITE_GUIDE_API_URL falls back honestly with sources.
       await responsiveNav.getByRole('button', { name: 'Guide', exact: true }).click()
-      await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByLabel('Message the guide').fill('What is happening with my UFH APS?')
-      await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByRole('button', { name: 'Send message' }).click()
+      const mobileGuide = rpage.getByRole('dialog', { name: 'Bokamoso guide chat' })
+      const mobileGuideBounds = await mobileGuide.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return { width: rect.width, height: rect.height, left: rect.left, right: rect.right, bottom: rect.bottom, viewportWidth: window.innerWidth, viewportHeight: window.innerHeight }
+      })
+      assert.ok(mobileGuideBounds.width <= 355 && mobileGuideBounds.height <= mobileGuideBounds.viewportHeight * 0.63, 'Guide chat stays compact on a phone')
+      assert.ok(mobileGuideBounds.left >= 0 && mobileGuideBounds.right <= mobileGuideBounds.viewportWidth && mobileGuideBounds.bottom <= mobileGuideBounds.viewportHeight, 'Phone Guide panel stays inside the screen')
+      await mobileGuide.locator('details > summary').click()
+      assert.equal(await mobileGuide.getByRole('checkbox').isChecked(), false, 'Guide mark-sharing consent remains off by default')
+      await mobileGuide.getByLabel('Message the guide').fill('What is happening with my UFH APS?')
+      await mobileGuide.getByRole('button', { name: 'Send message' }).click()
       await rpage.getByText('Verified-data fallback').first().waitFor({ timeout: 15000 })
       await rpage.getByText(/unverified|not configured|not connected|could not be reached|server availability/i).first().waitFor()
     }
@@ -415,7 +437,7 @@ try {
     await rctx.close()
   }
 
-  console.log('Browser E2E checks passed: five-page navigation, sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
+  console.log('Browser E2E checks passed: five-page navigation, sequential 6-subject/English wizard gate, 0/100 valid vs -1/101 rejected, compact responsive Guide panel and consent gate, sector-first university course browsing, configured UFH APS card, Results -> Planner save & reload persistence, corrupt localStorage sanitisation, blocked/quota storage resilience, live Guide AI consent-on/off prompt boundary and Escape-to-close, career search/pathway/sources, NSC LOIT gate, TVET filters, static-build Guide fallback and zero overflow/console errors at 375/768/1024/1440px.')
 } finally {
   await browser.close()
   await vite.close()
