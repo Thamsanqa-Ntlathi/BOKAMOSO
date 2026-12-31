@@ -1329,3 +1329,42 @@ body {
   font-size: 8px;
   letter-spacing: .2em;
 }
+
+
+/* Definitive compact footer signature: small label, not a banner. */
+#root footer button.thamsanqa-signature {
+  display: table !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: min(180px, calc(100vw - 32px)) !important;
+  margin: 12px auto 0 !important;
+  padding: 4px 8px !important;
+  border-width: 1px !important;
+  border-radius: 8px !important;
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.16) !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+#root footer button.thamsanqa-signature .thamsanqa-signature-name {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 2px 4px !important;
+  max-width: 100% !important;
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0 !important;
+}
+#root footer button.thamsanqa-signature .signature-word {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+#root footer button.thamsanqa-signature .thamsanqa-signature-est {
+  margin-top: 2px !important;
+  font-size: 7px !important;
+  line-height: 1 !important;
+  letter-spacing: .12em !important;
+}
