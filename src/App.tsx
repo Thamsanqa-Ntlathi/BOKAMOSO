@@ -197,11 +197,31 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
       )}
 
       <Footer onChat={openChat} onNavigate={(target) => navigate(target)} />
+      <PageScrollControls />
       {chatOpen && (
         <Suspense fallback={null}>
           <ChatDrawer key={`${wizardInstance}-${chatSession}`} open={chatOpen} onClose={() => setChatOpen(false)} profile={profile} selected={selected} unis={selectedUnis} />
         </Suspense>
       )}
+    </div>
+  )
+}
+
+function PageScrollControls() {
+  const scrollTo = (edge: 'top' | 'bottom') => {
+    const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+    window.scrollTo({ top: edge === 'top' ? 0 : maxScroll, behavior })
+  }
+
+  return (
+    <div className="page-scroll-controls no-print" role="group" aria-label="Page shortcuts">
+      <button type="button" aria-label="Scroll to top" title="Scroll to top" onClick={() => scrollTo('top')}>
+        <span aria-hidden="true">↑</span><small>Top</small>
+      </button>
+      <button type="button" aria-label="Scroll to bottom" title="Scroll to bottom" onClick={() => scrollTo('bottom')}>
+        <span aria-hidden="true">↓</span><small>Bottom</small>
+      </button>
     </div>
   )
 }
