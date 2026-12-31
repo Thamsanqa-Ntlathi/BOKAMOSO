@@ -9,7 +9,7 @@ export default function Hero({ onStart, onChat, hasResults }: Props) {
     <header className="relative isolate min-h-[680px] overflow-hidden bg-[#18265b] text-white md:min-h-[740px]">
       <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
         <source
-          srcSet="/images/bokamoso-mountain-hero-4k.webp 3840w"
+          srcSet="/images/bokamoso-mountain-hero-4k.webp 4961w"
           sizes="100vw"
           type="image/webp"
         />
