@@ -7,14 +7,20 @@ interface Props {
 export default function Hero({ onStart, onChat, hasResults }: Props) {
   return (
     <header className="relative isolate min-h-[680px] overflow-hidden bg-[#18265b] text-white md:min-h-[740px]">
-      <img
-        src="/images/bokamoso-mountain-hero.jpg"
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.08] contrast-[1.08] saturate-[1.12]"
-      />
+      <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <source
+          srcSet="/images/bokamoso-mountain-hero-4k.webp 3840w"
+          sizes="100vw"
+          type="image/webp"
+        />
+        <img
+          src="/images/bokamoso-mountain-hero.jpg"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-center brightness-[1.08] contrast-[1.08] saturate-[1.12]"
+        />
+      </picture>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-r from-[#111d4b]/95 via-[#1b2b60]/72 to-[#1b2b60]/10" />
