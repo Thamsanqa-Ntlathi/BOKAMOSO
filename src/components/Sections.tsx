@@ -21,7 +21,7 @@ const HOW_STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+    <section id="story" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14 md:px-8 md:py-20">
       <p className="label-caps">How it works</p>
       <h2 className="font-display mt-2 max-w-xl text-3xl font-semibold tracking-tight md:text-5xl">
         Three steps between you and a plan
