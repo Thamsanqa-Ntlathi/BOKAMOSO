@@ -1251,7 +1251,7 @@ body {
   position: fixed;
   right: max(14px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 70;
+  z-index: 45; /* Stay above page content, but beneath the Guide drawer (z-50). */
   display: flex;
   flex-direction: column;
   gap: 9px;
