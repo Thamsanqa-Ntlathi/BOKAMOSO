@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import ApprovedLanding from '@/components/ApprovedLanding'
 import Wizard from '@/components/Wizard'
-import { HowItWorks, Footer } from '@/components/Sections'
+import { BokamosoStory, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { usePlanner } from '@/hooks/usePlanner'
 import { UNIVERSITY_MAP } from '@/data/universities'
@@ -57,7 +57,7 @@ export default function App() {
         onPrepareToApply={() => scrollTo('planner')}
         onOpenPlanner={() => scrollTo('planner')}
       />
-      <HowItWorks />
+      <BokamosoStory />
       <Wizard profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
 
       {showResults && (
