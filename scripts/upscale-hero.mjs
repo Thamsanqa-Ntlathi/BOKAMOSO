@@ -1,4 +1,5 @@
-import sharp from process.env.SHARP_MODULE_URL || 'sharp'
+const sharpModule = await import(process.env.SHARP_MODULE_URL || 'sharp')
+const sharp = sharpModule.default || sharpModule
 import { stat } from 'node:fs/promises'
 
 const input = 'public/images/bokamoso-mountain-hero.jpg'
