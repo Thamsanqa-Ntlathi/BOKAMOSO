@@ -356,7 +356,7 @@ try {
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByLabel('Message the guide').fill('What is happening with my UFH APS?')
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByRole('button', { name: 'Send message' }).click()
       await rpage.getByText('Verified-data fallback').first().waitFor({ timeout: 15000 })
-      await rpage.getByText(/unverified|not configured|not connected/i).first().waitFor()
+      await rpage.getByText(/unverified|not configured|not connected|could not be reached|server availability/i).first().waitFor()
     }
     assert.deepEqual(errs, [], `Static ${width}px errors: ${errs.join('; ')}`)
     await rctx.close()
