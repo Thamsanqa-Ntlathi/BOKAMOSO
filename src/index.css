@@ -547,7 +547,7 @@ body{color:var(--ok-ink)!important;background-color:var(--ok-cream)!important;
   }
   .approved-home-mobile__nav::-webkit-scrollbar { display: none; }
   .approved-home-mobile__nav button {
-    min-height: 40px;
+    min-height: 44px;
     flex: 0 0 auto;
     padding: 0 13px;
     border: 1px solid rgba(86, 51, 110, .15);
