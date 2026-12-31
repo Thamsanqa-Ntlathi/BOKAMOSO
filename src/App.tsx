@@ -116,6 +116,7 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
             onTvet={openTvet}
             onExplore={() => navigate('explore')}
             onSearch={openCareerSearch}
+            onGuide={openChat}
             onGetStarted={() => navigate('apply')}
             onStartPlanning={() => navigate('apply')}
             onWatchVideo={() => navigate('story')}
