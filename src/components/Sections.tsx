@@ -43,6 +43,38 @@ export function HowItWorks() {
   )
 }
 
+export function BokamosoStory() {
+  return (
+    <section id="story" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14 md:px-8 md:py-20">
+      <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+        <div>
+          <p className="label-caps">Our story</p>
+          <h2 className="font-display mt-2 max-w-lg text-3xl font-semibold tracking-tight md:text-5xl">
+            A clearer path after school.
+          </h2>
+        </div>
+        <p className="max-w-2xl text-base leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+          Choosing what comes after matric can feel overwhelming. BOKAMOSO brings reliable
+          admission information, university and TVET pathways, career exploration and practical
+          planning tools together, so learners can make informed decisions with confidence.
+        </p>
+      </div>
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        {[
+          { title: 'Evidence first', text: 'Admission methods and requirements should be traceable to official institutional information.' },
+          { title: 'More than one route', text: 'Explore universities, TVET colleges and career pathways side by side.' },
+          { title: 'Your plan, your pace', text: 'Save options, compare choices and organise the next steps that matter to you.' },
+        ].map((item) => (
+          <article key={item.title} className="rounded-2xl border bg-white/80 p-5" style={{ borderColor: 'var(--ok-border)' }}>
+            <h3 className="font-display text-xl font-semibold">{item.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 
 const SIGNATURE_TEXT = 'THAMSANQA THAMI NTLATHI'
 
