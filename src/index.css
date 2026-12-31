@@ -1160,3 +1160,154 @@ body {
     transform: none !important;
   }
 }
+
+
+/* BOKAMOSO final usability polish — responsive hero, readable marks, footer fit and page shortcuts. */
+@media (min-width: 768px) {
+  .approved-home-desktop {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(125deg, #101B36 0%, #1F3764 52%, #503675 100%) !important;
+  }
+  .approved-home-desktop > div {
+    width: min(100%, 1536px);
+  }
+  .approved-home-desktop img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    image-rendering: auto;
+    filter: none !important;
+    transform: none !important;
+    backface-visibility: visible;
+  }
+}
+
+@media (max-width: 767px) {
+  .approved-home-mobile__hero {
+    min-height: clamp(620px, 170vw, 735px);
+  }
+  .approved-home-mobile__artwork img {
+    top: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 78% 52% !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+  }
+  .approved-home-mobile__artwork::after {
+    background:
+      linear-gradient(90deg, rgba(12, 22, 46, .74) 0%, rgba(12, 22, 46, .43) 52%, rgba(12, 22, 46, .12) 100%),
+      linear-gradient(0deg, rgba(30, 27, 70, .76) 0%, rgba(30, 27, 70, .08) 62%, rgba(12, 22, 46, .10) 100%) !important;
+  }
+}
+
+/* The number is rendered as dark text in its own visible field, never under the % suffix. */
+#wizard input[aria-label$="mark in percent"] {
+  color: #172554 !important;
+  -webkit-text-fill-color: #172554 !important;
+  caret-color: #172554 !important;
+  font-weight: 850 !important;
+  opacity: 1 !important;
+}
+#wizard input[aria-label$="mark in percent"]::placeholder {
+  color: #8992A7 !important;
+  -webkit-text-fill-color: #8992A7 !important;
+  opacity: 1 !important;
+}
+
+/* Let the creator's full name wrap at spaces instead of being enlarged or clipped. */
+.thamsanqa-signature {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100vw - 36px);
+}
+.thamsanqa-signature-name {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .12em .42em;
+  max-width: 100%;
+  white-space: normal !important;
+  font-size: clamp(12px, 3.4vw, 17px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: .04em;
+}
+.signature-word {
+  display: inline-flex;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Persistent, keyboard-accessible top and bottom shortcuts. */
+.page-scroll-controls {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: none;
+}
+.page-scroll-controls button {
+  display: flex;
+  width: 54px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-direction: column;
+  padding: 5px 4px;
+  border: 1px solid rgba(240, 213, 138, .58);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(21, 42, 79, .96), rgba(77, 54, 120, .96));
+  color: #FFF9EC;
+  box-shadow: 0 9px 22px rgba(7, 12, 31, .28), inset 0 1px rgba(255,255,255,.16);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.page-scroll-controls button span {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+}
+.page-scroll-controls button small {
+  color: rgba(255, 249, 236, .88);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .04em;
+}
+.page-scroll-controls button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 26px rgba(7, 12, 31, .34), inset 0 1px rgba(255,255,255,.2);
+}
+.page-scroll-controls button:focus-visible {
+  outline: 3px solid #F0D58A;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .page-scroll-controls {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  .page-scroll-controls button {
+    width: 48px;
+    min-height: 45px;
+    border-radius: 14px;
+  }
+}
+@media print {
+  .page-scroll-controls { display: none !important; }
+}
