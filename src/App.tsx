@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import Hero from '@/components/Hero'
-import Marquee from '@/components/Marquee'
+import ApprovedLanding from '@/components/ApprovedLanding'
 import Wizard from '@/components/Wizard'
 import { HowItWorks, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
@@ -31,7 +30,11 @@ export default function App() {
     setChatOpen(true)
   }
   const scrollBehavior = (): ScrollBehavior => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior() })
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+  const openCareerSearch = () => {
+    scrollTo('careers')
+    window.setTimeout(() => document.querySelector<HTMLInputElement>('input[aria-label="Search careers"]')?.focus(), 500)
+  }
   const finishWizard = () => {
     setShowResults(true)
     window.setTimeout(() => scrollTo('results'), 60)
@@ -40,22 +43,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 md:px-8">
-        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} className="font-display text-xl font-bold tracking-tight">
-          Boka<span className="gradient-wordmark">moso</span>
-        </a>
-        <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:gap-2">
-          {[
-            ...(showResults ? [['results', 'Results']] : []),
-            ['careers', 'Careers'], ['tvet', 'TVET'], ['nsc-planner', 'NSC'], ['planner', 'Planner'],
-          ].map(([id, label]) => <button type="button" key={id} onClick={() => scrollTo(id)} className="min-h-11 rounded-full px-3 py-2 text-xs font-semibold hover:bg-black/[0.04]" style={{ color: 'var(--ok-ink-soft)' }}>{label}</button>)}
-          <button type="button" onClick={openChat} className="cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/60" style={{ borderColor: 'rgba(0,0,0,0.15)', color: 'var(--ok-ink)' }}>Guide</button>
-          <button type="button" onClick={() => { reset(); setSelected(DEFAULT_SELECTED); setShowResults(false); setChatOpen(false); planner.clearPlanner(); setWizardInstance((current) => current + 1); window.setTimeout(() => scrollTo('wizard'), 60) }} className="cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-white" style={{ background: 'var(--ok-ink)' }}>Start over</button>
-        </div>
-      </nav>
-
-      <Hero onStart={() => scrollTo('wizard')} onChat={openChat} hasResults={showResults} />
-      <Marquee />
+      <ApprovedLanding
+        onHome={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
+        onStory={() => scrollTo('story')}
+        onApsAndUniversities={() => scrollTo('wizard')}
+        onTvet={() => scrollTo('tvet')}
+        onExplore={openCareerSearch}
+        onSearch={openCareerSearch}
+        onGetStarted={() => scrollTo('wizard')}
+        onStartPlanning={() => scrollTo('wizard')}
+        onWatchVideo={() => scrollTo('story')}
+        onChooseOptions={() => scrollTo('wizard')}
+        onCompareChoices={() => scrollTo('planner')}
+        onPrepareToApply={() => scrollTo('planner')}
+        onOpenPlanner={() => scrollTo('planner')}
+      />
       <HowItWorks />
       <Wizard key={wizardInstance} profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
 
