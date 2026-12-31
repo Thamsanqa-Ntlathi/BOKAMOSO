@@ -20,6 +20,7 @@ interface Props {
 export default function PlanningWorkspace({
   profile, planner, onToggleProgramme, onToggleCompare, onToggleUniversity, onToggleTvetCollege, onClear,
 }: Props) {
+  const [activeStep, setActiveStep] = useState<'find' | 'compare' | 'calendar'>('find')
   const [query, setQuery] = useState('')
   const [uniFilter, setUniFilter] = useState('all')
   const [calendarScope, setCalendarScope] = useState<'upcoming' | 'all'>('upcoming')
@@ -75,18 +76,38 @@ export default function PlanningWorkspace({
 
         <nav aria-label="Planning steps" className="mt-7 grid gap-3 sm:grid-cols-3">
           {[
-            { number: '01', title: 'Choose options', detail: 'Find and save courses or institutions.', href: '#planner-find', action: 'Build your shortlist' },
-            { number: '02', title: 'Compare choices', detail: 'Review requirements side by side.', href: '#planner-compare', action: 'Compare programmes' },
-            { number: '03', title: 'Prepare to apply', detail: 'Check dates and your next steps.', href: '#planner-calendar', action: 'View deadlines' },
-          ].map((step) => (
-            <a key={step.number} href={step.href} className="group rounded-2xl border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2">
-              <span className="font-display text-sm font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>STEP {step.number}</span>
-              <strong className="mt-1 block text-base">{step.title}</strong>
-              <span className="mt-1 block text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{step.detail}</span>
-              <span className="mt-3 inline-block text-xs font-bold" style={{ color: 'var(--ok-indigo)' }}>{step.action} →</span>
-            </a>
-          ))}
+            { id: 'find' as const, number: '01', title: 'Choose options', detail: 'Search and save programmes.', action: 'Find programmes' },
+            { id: 'compare' as const, number: '02', title: 'Compare choices', detail: 'Review up to four saved programmes.', action: 'Compare options' },
+            { id: 'calendar' as const, number: '03', title: 'Prepare to apply', detail: 'Check official dates and next steps.', action: 'View deadlines' },
+          ].map((step) => {
+            const active = activeStep === step.id
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setActiveStep(step.id)}
+                aria-pressed={active}
+                className="rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2"
+                style={{
+                  borderColor: active ? 'var(--ok-indigo)' : 'rgba(0,0,0,0.1)',
+                  background: active ? 'rgba(88,100,220,0.08)' : 'white',
+                }}
+              >
+                <span className="font-display text-sm font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>
+                  {active ? 'CURRENT STEP' : 'STEP ' + step.number}
+                </span>
+                <strong className="mt-1 block text-base">{step.title}</strong>
+                <span className="mt-1 block text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{step.detail}</span>
+                <span className="mt-3 inline-block text-xs font-bold" style={{ color: 'var(--ok-indigo)' }}>
+                  {active ? 'You are here' : step.action} →
+                </span>
+              </button>
+            )
+          })}
         </nav>
+        <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+          Follow the three steps in order. Your saved choices stay on this device until you clear them.
+        </p>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -110,8 +131,8 @@ export default function PlanningWorkspace({
           {shareStatus && <p role="status" className="mt-3 text-xs" style={{ color: 'var(--ok-teal-deep)' }}>{shareStatus}</p>}
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-          <div id="planner-find" className="scroll-mt-24 rounded-3xl bg-white/85 p-5">
+        <div className="mt-10 grid gap-6">
+          <div id="planner-find" className={activeStep === 'find' ? 'block scroll-mt-24 rounded-3xl bg-white/85 p-5' : 'hidden'}>
             <p className="label-caps">Step 01 · Build your shortlist</p>
             <h3 className="font-display text-xl font-semibold">Find and save programmes</h3>
             <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Search by course, faculty, university or programme code. Save anything you may want to consider.</p>
@@ -131,9 +152,14 @@ export default function PlanningWorkspace({
                 )
               })}
             </ul>
+            <div className="mt-5 flex justify-end">
+              <button type="button" onClick={() => setActiveStep('compare')} className="rounded-full px-5 py-3 text-sm font-semibold text-white" style={{ background: 'var(--ok-indigo)' }}>
+                Next: Compare choices →
+              </button>
+            </div>
           </div>
 
-          <div id="planner-compare" className="scroll-mt-24 rounded-3xl bg-white/85 p-5">
+          <div id="planner-compare" className={activeStep === 'compare' ? 'block scroll-mt-24 rounded-3xl bg-white/85 p-5' : 'hidden'}>
             <p className="label-caps">Step 02 · Make a decision</p>
             <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-display text-xl font-semibold">Compare shortlisted programmes</h3><span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{compareProgrammes.length} / 4 selected for comparison</span></div>
             {compareProgrammes.length === 0 ? <p className="mt-4 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>Save programmes on the left and click “Compare” on up to four of them.</p> : (
@@ -159,10 +185,18 @@ export default function PlanningWorkspace({
                 </table>
               </div>
             )}
+            <div className="mt-5 flex flex-wrap justify-between gap-3">
+              <button type="button" onClick={() => setActiveStep('find')} className="rounded-full border px-4 py-2 text-sm font-semibold" style={{ borderColor: 'var(--ok-indigo)', color: 'var(--ok-indigo)' }}>
+                ← Back to shortlist
+              </button>
+              <button type="button" onClick={() => setActiveStep('calendar')} className="rounded-full px-5 py-3 text-sm font-semibold text-white" style={{ background: 'var(--ok-indigo)' }}>
+                Next: Application dates →
+              </button>
+            </div>
           </div>
         </div>
 
-        <div id="planner-calendar" className="mt-10 scroll-mt-24 rounded-3xl bg-white/85 p-5 md:p-6">
+        <div id="planner-calendar" className={activeStep === 'calendar' ? 'mt-10 block scroll-mt-24 rounded-3xl bg-white/85 p-5 md:p-6' : 'hidden'}>
           <p className="label-caps">Step 03 · Get ready</p>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div><h3 className="font-display text-2xl font-semibold">Application &amp; registration dates</h3><p className="mt-1 max-w-3xl text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Dates come only from stored source-linked programme notices and official institutional calendar events. Opening dates are not guessed; expired dates never imply reopening; registration is never admission.</p></div>
@@ -180,6 +214,11 @@ export default function PlanningWorkspace({
             <p><strong className="block text-black">Common application documents (confirm exact list)</strong>Certified ID, Grade 11/final Grade 12 report or certificate, proof of residence where requested, and qualification documents for mature/international applicants.</p>
             <p><strong className="block text-black">Fees and late applications</strong>Bokamoso shows a fee only where an official source value has been transcribed; otherwise “not stated”. Late dates are omitted unless officially confirmed. Never assume reopening.</p>
             <p><strong className="block text-black">NSFAS funding</strong>Admission and funding are separate. Check current household income, citizenship and prior-funding rules on the <a href="https://www.nsfas.org.za/" target="_blank" rel="noreferrer" className="font-semibold underline">official NSFAS website</a>. Funding is not guaranteed by meeting admission minimums.</p>
+          </div>
+          <div className="mt-5">
+            <button type="button" onClick={() => setActiveStep('compare')} className="rounded-full border px-4 py-2 text-sm font-semibold" style={{ borderColor: 'var(--ok-indigo)', color: 'var(--ok-indigo)' }}>
+              ← Back to compare
+            </button>
           </div>
         </div>
 
