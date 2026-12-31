@@ -94,8 +94,7 @@ const OTHER_SECTOR: CourseSector = {
 function findSector(text: string): CourseSector | undefined {
   const match = SECTORS.find((sector) => sector.pattern.test(text))
   if (!match) return undefined
-  const { pattern: _pattern, ...sector } = match
-  return sector
+  return { key: match.key, label: match.label, description: match.description, order: match.order }
 }
 
 /**
