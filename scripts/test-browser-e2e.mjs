@@ -326,6 +326,59 @@ try {
         textFill: getComputedStyle(element).webkitTextFillColor,
       }))
       assert.deepEqual(markStyle, { value: '83', color: 'rgb(23, 37, 84)', textFill: 'rgb(23, 37, 84)' }, 'Learner mark is visible with strong dark-text contrast')
+
+      // On a phone, the subject selector must take its own row so the mark field
+      // stays visible instead of being squeezed off the right side of the card.
+      const mobileMarkInputs = rpage.locator('#wizard input[aria-label$="mark in percent"]')
+      while (await mobileMarkInputs.count() < 6) {
+        await rpage.getByRole('button', { name: '+ Add a subject' }).click()
+      }
+      for (let index = 0; index < await mobileMarkInputs.count(); index++) {
+        await mobileMarkInputs.nth(index).fill('83')
+      }
+      const mobileMarkLayout = await englishMark.evaluate((element) => {
+        const card = element.closest('.rounded-2xl.border')
+        const subject = card?.querySelector('select')?.getBoundingClientRect()
+        const mark = element.getBoundingClientRect()
+        const bounds = card?.getBoundingClientRect()
+        return {
+          cardRight: bounds?.right ?? 0,
+          subjectRight: subject?.right ?? 0,
+          markRight: mark.right,
+          subjectWidth: subject?.width ?? 0,
+          markWidth: mark.width,
+          subjectTop: subject?.top ?? 0,
+          markTop: mark.top,
+        }
+      })
+      assert.ok(mobileMarkLayout.subjectWidth >= 250, 'Phone subject selector uses a full, readable row')
+      assert.ok(mobileMarkLayout.markWidth >= 70, 'Phone mark field remains large enough to read and enter a percentage')
+      assert.ok(mobileMarkLayout.subjectRight <= mobileMarkLayout.cardRight + 1, 'Subject selector stays inside its card')
+      assert.ok(mobileMarkLayout.markRight <= mobileMarkLayout.cardRight + 1, 'Mark field stays inside its card')
+      assert.ok(mobileMarkLayout.markTop > mobileMarkLayout.subjectTop, 'Phone mark field sits below the subject selector')
+
+      // Complete the six-subject gate and confirm selected university names are
+      // prominent, high-contrast and still visible on a narrow phone viewport.
+      await rpage.getByRole('button', { name: 'Continue →' }).click()
+      await rpage.getByRole('heading', { name: 'Institutions', exact: true }).waitFor()
+      const ufhCard = rpage.getByRole('button').filter({ has: rpage.getByText('University of Fort Hare', { exact: true }) })
+      await ufhCard.click()
+      assert.equal(await ufhCard.getAttribute('aria-pressed'), 'true', 'University can be selected on a phone')
+      const universityTypography = await ufhCard.evaluate((card) => {
+        const shortName = card.querySelector('.font-display')
+        const fullName = [...card.querySelectorAll('p')].find((node) => node.textContent?.trim() === 'University of Fort Hare')
+        return {
+          shortSize: shortName ? parseFloat(getComputedStyle(shortName).fontSize) : 0,
+          shortWeight: shortName ? getComputedStyle(shortName).fontWeight : '0',
+          fullSize: fullName ? parseFloat(getComputedStyle(fullName).fontSize) : 0,
+          fullWeight: fullName ? getComputedStyle(fullName).fontWeight : '0',
+          fullColor: fullName ? getComputedStyle(fullName).color : '',
+          fullName: fullName?.textContent?.trim() ?? '',
+        }
+      })
+      assert.ok(universityTypography.shortSize >= 28 && Number(universityTypography.shortWeight) >= 700, 'University short name is larger and bold')
+      assert.ok(universityTypography.fullSize >= 16 && Number(universityTypography.fullWeight) >= 700, 'Full university name is larger and bold')
+      assert.equal(universityTypography.fullColor, 'rgb(23, 37, 84)', 'Selected university name uses readable dark text')
       await responsiveNav.getByRole('button', { name: 'Home', exact: true }).click()
 
       await responsiveNav.getByRole('button', { name: 'My plan', exact: true }).click()
