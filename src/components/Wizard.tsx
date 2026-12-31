@@ -226,44 +226,46 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {profile.subjects.map((row, i) => (
-                <div key={row.subject} className="rounded-2xl border bg-white/80 p-4 shadow-sm" style={{ borderColor: 'var(--ok-border)' }}>
+                <div key={row.subject} className="min-w-0 rounded-2xl border bg-white/80 p-3 shadow-sm sm:p-4" style={{ borderColor: 'var(--ok-border)' }}>
                   <label htmlFor={`subject-${i}`} className="mb-2 block text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>Subject {i + 1}</label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-col gap-2 md:flex-row md:items-center">
                     <select
                       aria-label={`Subject ${i + 1}`}
                       value={row.subject}
                       onChange={(e) => setSubject(i, { subject: e.target.value })}
-                      className="min-w-0 flex-1 rounded-xl border bg-white px-3 py-3 text-sm outline-none"
-                      style={{ borderColor: 'var(--ok-border)' }}
+                      className="w-full min-w-0 flex-1 rounded-xl border bg-white px-3 py-3 text-base font-semibold outline-none"
+                      style={{ borderColor: 'var(--ok-border)', color: '#172554' }}
                     >
                       {SUBJECTS.filter((subject) => subject.key === row.subject || !profile.subjects.some((r, j) => j !== i && r.subject === subject.key)).map((subject) => (
                         <option key={subject.key} value={subject.key}>{subject.label}</option>
                       ))}
                     </select>
-                    <div className="flex w-28 shrink-0 items-center rounded-xl border bg-white px-3 shadow-sm focus-within:ring-2 focus-within:ring-[var(--ok-indigo)]" style={{ borderColor: 'var(--ok-border)' }}>
-                      <input
-                        id={`subject-${i}`}
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        max={100}
-                        step={1}
-                        aria-label={`${subjectLabel(row.subject)} mark in percent`}
-                        value={row.mark === '' ? '' : row.mark}
-                        placeholder="—"
-                        autoComplete="off"
-                        onChange={(e) => {
-                          const value = e.target.value
-                          setSubject(i, { mark: value === '' ? '' : Number(value) })
-                        }}
-                        className="min-w-0 w-full border-0 bg-transparent px-0 py-3 text-center text-lg font-extrabold outline-none"
-                        style={{ color: '#172554', WebkitTextFillColor: '#172554', caretColor: '#172554', backgroundColor: 'transparent' }}
-                      />
-                      <span className="pl-2 text-sm font-extrabold" style={{ color: '#56336E' }}>%</span>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <div className="flex w-32 shrink-0 items-center rounded-xl border bg-white px-3 shadow-sm focus-within:ring-2 focus-within:ring-[var(--ok-indigo)] md:w-28" style={{ borderColor: 'var(--ok-border)' }}>
+                        <input
+                          id={`subject-${i}`}
+                          type="number"
+                          inputMode="numeric"
+                          min={0}
+                          max={100}
+                          step={1}
+                          aria-label={`${subjectLabel(row.subject)} mark in percent`}
+                          value={row.mark === '' ? '' : row.mark}
+                          placeholder="—"
+                          autoComplete="off"
+                          onChange={(e) => {
+                            const value = e.target.value
+                            setSubject(i, { mark: value === '' ? '' : Number(value) })
+                          }}
+                          className="min-w-0 w-full border-0 bg-transparent px-0 py-3 text-center text-xl font-extrabold outline-none"
+                          style={{ color: '#172554', WebkitTextFillColor: '#172554', caretColor: '#172554', backgroundColor: 'transparent' }}
+                        />
+                        <span className="pl-2 text-sm font-extrabold" style={{ color: '#56336E' }}>%</span>
+                      </div>
+                      {profile.subjects.length > 1 && (
+                        <button type="button" onClick={() => removeSubject(i)} aria-label={`Remove ${subjectLabel(row.subject)}`} className="rounded-full px-2 py-2 text-lg hover:bg-black/5" style={{ color: 'var(--ok-ink-soft)' }}>×</button>
+                      )}
                     </div>
-                    {profile.subjects.length > 1 && (
-                      <button type="button" onClick={() => removeSubject(i)} aria-label={`Remove ${subjectLabel(row.subject)}`} className="rounded-full px-2 py-2 text-lg hover:bg-black/5" style={{ color: 'var(--ok-ink-soft)' }}>×</button>
-                    )}
                   </div>
                   {row.mark !== '' && (
                     <p className="mt-2 text-xs font-bold" style={{ color: '#287C70' }} aria-live="polite">
@@ -318,7 +320,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                     }}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-2xl font-semibold">{uni.short}</span>
+                      <span className="font-display text-3xl font-extrabold leading-tight" style={{ color: '#172554' }}>{uni.short}</span>
                       <span
                         className="rounded-full px-2.5 py-1 text-xs font-bold"
                         style={{
@@ -329,11 +331,11 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         {uni.scaleLabel}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm font-medium">{uni.name}</p>
-                    <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
+                    <p className="mt-1 text-base font-bold leading-snug" style={{ color: '#172554' }}>{uni.name}</p>
+                    <p className="mt-1 text-sm font-semibold" style={{ color: '#475569' }}>
                       {uni.city} · {uni.province}
                     </p>
-                    <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>
+                    <p className="mt-3 text-sm font-medium leading-relaxed" style={{ color: '#475569' }}>
                       {uni.vibe}
                     </p>
                   </button>
