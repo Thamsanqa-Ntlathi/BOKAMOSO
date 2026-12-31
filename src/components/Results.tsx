@@ -607,7 +607,7 @@ export default function Results({ profile, selected, onChat, onEdit, onUpdatePro
                         <details
                           key={group.key}
                           data-course-sector={group.key}
-                          className="group rounded-2xl border bg-white/80 shadow-sm open:sm:col-span-2"
+                          className="group rounded-2xl border bg-white/80 shadow-sm sm:open:col-span-2"
                           style={{ borderColor: 'rgba(0,0,0,0.09)' }}
                         >
                           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-4 transition-colors hover:bg-white">
