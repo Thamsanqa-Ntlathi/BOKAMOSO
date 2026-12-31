@@ -1,0 +1,52 @@
+name: Create 4K BOKAMOSO mountain hero
+
+on:
+  push:
+    branches:
+      - development/aps-accuracy-and-tvet-programmes
+    paths:
+      - public/images/bokamoso-mountain-hero.jpg
+      - scripts/upscale-hero.mjs
+      - .github/workflows/upscale-hero.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upscale-bokamoso-hero-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the current development branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install the image processor outside the project
+        run: npm install --prefix /tmp/bokamoso-image-tools --no-audit --no-fund sharp@0.34.5
+
+      - name: Create and verify the 4K WebP
+        env:
+          SHARP_MODULE_URL: file:///tmp/bokamoso-image-tools/node_modules/sharp/lib/index.js
+        run: node scripts/upscale-hero.mjs
+
+      - name: Commit the generated 4K hero asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/bokamoso-mountain-hero-4k.webp
+          if git diff --cached --quiet; then
+            echo "The 4K hero asset is already up to date."
+            exit 0
+          fi
+          git commit -m "Add 4K BOKAMOSO mountain hero asset"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
