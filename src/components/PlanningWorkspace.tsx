@@ -73,7 +73,22 @@ export default function PlanningWorkspace({
         <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight md:text-5xl">Your application workspace</h2>
         <p className="mt-3 max-w-3xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>Saved locally on this browser and device. Shortlists, preparation drafts and exported summaries are not submitted applications or offers of admission.</p>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-4">
+        <nav aria-label="Planning steps" className="mt-7 grid gap-3 sm:grid-cols-3">
+          {[
+            { number: '01', title: 'Choose options', detail: 'Find and save courses or institutions.', href: '#planner-find', action: 'Build your shortlist' },
+            { number: '02', title: 'Compare choices', detail: 'Review requirements side by side.', href: '#planner-compare', action: 'Compare programmes' },
+            { number: '03', title: 'Prepare to apply', detail: 'Check dates and your next steps.', href: '#planner-calendar', action: 'View deadlines' },
+          ].map((step) => (
+            <a key={step.number} href={step.href} className="group rounded-2xl border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2">
+              <span className="font-display text-sm font-semibold" style={{ color: 'var(--ok-teal-deep)' }}>STEP {step.number}</span>
+              <strong className="mt-1 block text-base">{step.title}</strong>
+              <span className="mt-1 block text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{step.detail}</span>
+              <span className="mt-3 inline-block text-xs font-bold" style={{ color: 'var(--ok-indigo)' }}>{step.action} →</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ['Saved programmes', planner.programmeIds.length], ['Saved universities', planner.universityIds.length],
             ['TVET colleges shortlisted', planner.tvetColleges.length], ['Saved TVET listings', planner.tvetOfferingIds.length],
@@ -81,7 +96,10 @@ export default function PlanningWorkspace({
         </div>
 
         <div className="mt-8 rounded-3xl bg-white/85 p-5 md:p-6">
-          <h3 className="font-display text-xl font-semibold">Personalised next steps</h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div><p className="label-caps">Your checklist</p><h3 className="font-display text-xl font-semibold">Personalised next steps</h3></div>
+            <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: 'var(--ok-green)', color: 'var(--ok-ink)' }}>{nextSteps.length} steps to review</span>
+          </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>{nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => window.print()} className="rounded-full px-4 py-2 text-xs font-bold text-white" style={{ background: 'var(--ok-ink)' }}>Print planner / results</button>
@@ -93,8 +111,10 @@ export default function PlanningWorkspace({
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-          <div className="rounded-3xl bg-white/85 p-5">
+          <div id="planner-find" className="scroll-mt-24 rounded-3xl bg-white/85 p-5">
+            <p className="label-caps">Step 01 · Build your shortlist</p>
             <h3 className="font-display text-xl font-semibold">Find and save programmes</h3>
+            <p className="mt-1 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Search by course, faculty, university or programme code. Save anything you may want to consider.</p>
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all university programme records…" aria-label="Search programmes to save" className="mt-3 w-full rounded-xl border bg-white px-4 py-3 text-sm" />
             <ul className="mt-4 space-y-2">
               {searchResults.map((course) => {
@@ -113,7 +133,8 @@ export default function PlanningWorkspace({
             </ul>
           </div>
 
-          <div className="rounded-3xl bg-white/85 p-5">
+          <div id="planner-compare" className="scroll-mt-24 rounded-3xl bg-white/85 p-5">
+            <p className="label-caps">Step 02 · Make a decision</p>
             <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-display text-xl font-semibold">Compare shortlisted programmes</h3><span className="text-xs" style={{ color: 'var(--ok-ink-soft)' }}>{compareProgrammes.length} / 4 selected for comparison</span></div>
             {compareProgrammes.length === 0 ? <p className="mt-4 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>Save programmes on the left and click “Compare” on up to four of them.</p> : (
               <div className="mt-4 overflow-x-auto">
@@ -141,9 +162,10 @@ export default function PlanningWorkspace({
           </div>
         </div>
 
-        <div className="mt-10 rounded-3xl bg-white/85 p-5 md:p-6">
+        <div id="planner-calendar" className="mt-10 scroll-mt-24 rounded-3xl bg-white/85 p-5 md:p-6">
+          <p className="label-caps">Step 03 · Get ready</p>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><h3 className="font-display text-2xl font-semibold">Central application &amp; registration calendar</h3><p className="mt-1 max-w-3xl text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Dates come only from stored source-linked programme notices and official institutional calendar events. Opening dates are not guessed; expired dates never imply reopening; registration is never admission.</p></div>
+            <div><h3 className="font-display text-2xl font-semibold">Application &amp; registration dates</h3><p className="mt-1 max-w-3xl text-xs" style={{ color: 'var(--ok-ink-soft)' }}>Dates come only from stored source-linked programme notices and official institutional calendar events. Opening dates are not guessed; expired dates never imply reopening; registration is never admission.</p></div>
             <div className="flex flex-wrap gap-2 text-xs">
               <select value={uniFilter} onChange={(e) => setUniFilter(e.target.value)} aria-label="Filter calendar by university" className="rounded-lg border bg-white px-3 py-2"><option value="all">All universities</option>{UNIVERSITIES.map((u) => <option key={u.id} value={u.id}>{u.short}</option>)}</select>
               <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value as typeof categoryFilter)} aria-label="Filter calendar event type" className="rounded-lg border bg-white px-3 py-2"><option value="all">Applications + registration + calendar</option><option value="application">Application closing dates</option><option value="registration">Registration milestones</option></select>
