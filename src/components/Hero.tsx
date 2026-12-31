@@ -19,6 +19,10 @@ export default function Hero({ onStart, onChat, hasResults }: Props) {
           fetchPriority="high"
           decoding="async"
           className="h-full w-full object-cover object-center brightness-[1.08] contrast-[1.08] saturate-[1.12]"
+          onError={(event) => {
+            event.currentTarget.onerror = null
+            event.currentTarget.src = '/images/bokamoso-mountain-hero.jpg'
+          }}
         />
       </picture>
 
