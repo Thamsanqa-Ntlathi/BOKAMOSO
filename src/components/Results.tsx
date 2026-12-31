@@ -759,39 +759,6 @@ export default function Results({ profile, selected, onChat, onEdit, onUpdatePro
                 </div>
               )}
 
-              {close.length > 0 && (
-                <>
-                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    Within reach — one small push
-                  </p>
-                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                    {close.map((m) => (
-                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {review.length > 0 && (
-                <>
-                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    {profileInputIssue ? 'Correct your subject marks' : uni.method === 'pending' ? 'Published programme requirements — not assessed' : `Confirm these programme rules with ${uni.short}`}
-                  </p>
-                  <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {profileInputIssue
-                      ? 'Correct the subject entry shown on the results before Bokamoso calculates an APS or compares programme requirements.'
-                      : uni.method === 'pending'
-                        ? (uni.id === 'vut' ? uni.methodNote : 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.')
-                        : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
-                  </p>
-                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                    {review.map((m) => (
-                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
-                    ))}
-                  </div>
-                </>
-              )}
-
               {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
                 {matches.filter((m) => m.status === 'miss').length} other {uni.short} programmes need a higher
                 score —{' '}
