@@ -123,14 +123,75 @@
   <path d="M3590 2045C3475 1930 3385 1825 3300 1700S3155 1485 3075 1350 2965 1125 2915 955 2840 735 2825 575" stroke="url(#route)" stroke-width="17" stroke-linecap="round" stroke-dasharray="3 40"/>
   <path d="M3590 2045C3475 1930 3385 1825 3300 1700S3155 1485 3075 1350 2965 1125 2915 955 2840 735 2825 575" stroke="#FFF5E5" stroke-opacity=".36" stroke-width="4" stroke-linecap="round"/>
 
-  <g transform="translate(3075 1350) rotate(-28)">
-    <ellipse cx="8" cy="42" rx="47" ry="15" fill="#16172F" fill-opacity=".34"/>
-    <circle cx="1" cy="-55" r="20" fill="#FFE8CF" stroke="#3C2E58" stroke-width="7"/>
-    <path d="m-3-32-5 69" stroke="#F5D8EA" stroke-width="19" stroke-linecap="round"/>
-    <path d="m-9-8-38 25m42-15 34-26" stroke="#F5D8EA" stroke-width="13" stroke-linecap="round"/>
-    <path d="m-8 35-32 44m28-43 36 38" stroke="#8CE5E6" stroke-width="15" stroke-linecap="round"/>
-    <path d="m-47 17-18 17m96-64 19-18" stroke="#FFE8CF" stroke-width="8" stroke-linecap="round"/>
-    <path d="m-18-43 26-8" stroke="#FFE8CF" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(3075 1350) rotate(-28) scale(1.35)">
+    <!-- Ground shadow keeps the climber visually anchored to the rock face. -->
+    <ellipse cx="18" cy="94" rx="58" ry="17" fill="#15152F" fill-opacity=".42"/>
+
+    <!-- A compact climbing pack sits behind the shoulders and torso. -->
+    <path d="M-29-31C-45-30-52-13-48 11L-37 39 1 34 6-4C3-23-11-33-29-31Z"
+      fill="#263A5D" stroke="#242044" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-44-9C-57 2-53 24-39 34L-25 20-30-15Z"
+      fill="#3D5577" stroke="#202044" stroke-width="4"/>
+    <path d="M-40 5-27 27M-35-19-23-30" stroke="#A9DDE3" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Rear leg: bent at the knee, searching for a higher foothold. -->
+    <path d="M-11 26C-27 39-37 52-31 65L-16 73-3 55 12 39 5 26Z"
+      fill="#263D61" stroke="#252044" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-31 64-49 77C-53 82-49 88-41 88L-16 84-9 73Z"
+      fill="#E9D9D5" stroke="#252044" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-46 79-20 78" stroke="#26334E" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Front leg and boot are lifted onto the next ledge. -->
+    <path d="M5 26C17 37 28 49 34 62L24 77 7 72-8 53-20 40-13 25Z"
+      fill="#344C72" stroke="#252044" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M27 61 47 74 57 88 49 96 25 91 12 78Z"
+      fill="#EED8D0" stroke="#252044" stroke-width="6" stroke-linejoin="round"/>
+    <path d="m34 82 18 7" stroke="#26334E" stroke-width="5" stroke-linecap="round"/>
+    <path d="m13 50 14 18" stroke="#9CB9D1" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Jacket: raised shoulder and angled torso show an upward climbing motion. -->
+    <path d="M-19-34C-28-31-34-21-32-8L-23 22-18 39C-3 47 20 39 28 27L20 4 23-12C18-27 7-35-5-38Z"
+      fill="#B8D8E5" stroke="#272047" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-23-22C-12-27 5-25 17-17L26 7 16 23-5 29-17 13Z"
+      fill="#8BB7D0" fill-opacity=".82"/>
+    <path d="M-4-33-1 27M-21-4-8 3M9-9 18 1" stroke="#F1E4E9" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-10 29 13 26 21 34 8 43-14 39Z" fill="#26334F" stroke="#252044" stroke-width="5"/>
+    <path d="M-11 31 9 35" stroke="#FFD89B" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Left arm reaches for the next hold above the climber. -->
+    <path d="M-22-25C-37-29-44-42-48-55L-57-73C-59-80-53-85-47-81L-30-61-19-43-8-31Z"
+      fill="#A7CCDE" stroke="#272047" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-53-75-63-88C-67-94-61-101-54-97L-40-84-35-70Z"
+      fill="#E7C3B5" stroke="#272047" stroke-width="5" stroke-linejoin="round"/>
+    <path d="m-55-82 11 10" stroke="#F6E7D9" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Right arm is bent close to the body, gripping a rock hold. -->
+    <path d="M13-27C29-30 36-19 43-9L51 8 43 20 31 11 20-1 9-10Z"
+      fill="#B8D8E5" stroke="#272047" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M47 4 60-2C68-6 73 0 69 7L57 22 44 20Z"
+      fill="#E7C3B5" stroke="#272047" stroke-width="5" stroke-linejoin="round"/>
+    <path d="m49 8 12-5" stroke="#F8E8DA" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Neck, face and helmet. -->
+    <path d="M-10-48 10-47 11-34-8-28Z" fill="#B97867" stroke="#292044" stroke-width="4"/>
+    <path d="M-19-67C-18-82-5-89 9-83 22-77 24-62 15-49 8-39-6-38-15-49Z"
+      fill="#E8BFA9" stroke="#292044" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-20-68C-18-87 2-96 20-82 27-76 29-67 25-59L12-61-1-69-15-58Z"
+      fill="#F1C36C" stroke="#292044" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-22-62C-9-66 10-65 25-59" stroke="#FFF0CB" stroke-width="5" stroke-linecap="round"/>
+    <path d="M12-55 21-52" stroke="#4D3855" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18-75 23-68" stroke="#FFF3D6" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Harness and small clipped gear make the climber read as properly equipped. -->
+    <path d="M-18 20C-8 29 12 31 24 19M-17 25 0 37 18 27"
+      stroke="#F1C36C" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M18 31 27 42 19 49 11 39Z" fill="none" stroke="#F1C36C" stroke-width="4"/>
+    <path d="M-17 30 2 37" stroke="#F8E9D0" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Fine folds and seams give the clothing depth at wide-screen scale. -->
+    <path d="m-27-16 10 8m23-7 8 14m-10 32-8 8m31-22 5 12"
+      stroke="#F4EDF1" stroke-opacity=".68" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="m-25 44-4 10m42-10 7 11" stroke="#B9C5DD" stroke-width="3.5" stroke-linecap="round"/>
   </g>
 
   <g transform="translate(2825 575)">
