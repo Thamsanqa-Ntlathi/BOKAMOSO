@@ -100,7 +100,8 @@ export function Footer({ onChat, onNavigate }: { onChat: () => void; onNavigate?
     signatureTimers.current.push(scatterTimer, resetTimer)
   }
 
-  const signatureCharacters = Array.from(SIGNATURE_TEXT)
+  const signatureWords = SIGNATURE_TEXT.split(' ')
+  const signatureLetterCount = signatureWords.reduce((total, word) => total + word.length, 0)
 
   return (
     <footer className="overflow-hidden" style={{ background: 'var(--ok-ink)' }}>
@@ -148,7 +149,7 @@ export function Footer({ onChat, onNavigate }: { onChat: () => void; onNavigate?
           aria-hidden
           className="font-display mt-16 text-center leading-[0.85] font-bold tracking-tight select-none"
           style={{
-            fontSize: 'clamp(3.5rem, 14vw, 12rem)',
+            fontSize: 'clamp(2.7rem, 10vw, 8.5rem)',
             background: 'linear-gradient(92deg, var(--ok-green), var(--ok-teal) 30%, var(--ok-indigo) 58%, var(--ok-violet) 78%, var(--ok-amber-deep))',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
@@ -165,27 +166,33 @@ export function Footer({ onChat, onNavigate }: { onChat: () => void; onNavigate?
         </p>
         <button
           type="button"
-          className={`thamsanqa-signature mt-5 mx-auto block text-center font-display font-bold tracking-[0.13em] ${signaturePhase === 'scattering' ? 'is-scattering' : signaturePhase === 'reassembling' ? 'is-reassembling' : ''}`}
+          className={`thamsanqa-signature mt-5 mx-auto block text-center font-display font-bold tracking-[0.04em] ${signaturePhase === 'scattering' ? 'is-scattering' : signaturePhase === 'reassembling' ? 'is-reassembling' : ''}`}
           aria-label="Made by Thamsanqa Thami Ntlathi, established 2026. Activate the playful letter scatter and reassemble animation."
           aria-pressed={signaturePhase !== 'idle'}
           onClick={activateSignature}
           disabled={signaturePhase !== 'idle'}
         >
           <span className={`thamsanqa-signature-name ${signaturePhase === 'scattering' ? 'is-scattering' : signaturePhase === 'reassembling' ? 'is-reassembling' : ''}`} aria-hidden="true">
-            {signatureCharacters.map((character, index) => {
-              const angle = (index / signatureCharacters.length) * Math.PI * 2
-              const distance = 24 + (index % 4) * 9
-              const style = {
-                '--letter-index': index,
-                '--reverse-index': signatureCharacters.length - index,
-                '--scatter-x': `${Math.round(Math.cos(angle) * distance)}px`,
-                '--scatter-y': `${Math.round(Math.sin(angle) * distance - (index % 3) * 8)}px`,
-                '--scatter-rotate': `${Math.round(Math.sin(angle * 1.7) * 165)}deg`,
-              } as CSSProperties
-              return character === ' '
-                ? <span key={`space-${index}`} className="signature-letter-space">{' '}</span>
-                : <span key={`letter-${index}`} className="signature-letter" style={style}>{character}</span>
-            })}
+            {(() => {
+              let letterIndex = 0
+              return signatureWords.map((word, wordIndex) => (
+                <span key={`word-${wordIndex}`} className="signature-word">
+                  {Array.from(word).map((character) => {
+                    const index = letterIndex++
+                    const angle = (index / signatureLetterCount) * Math.PI * 2
+                    const distance = 24 + (index % 4) * 9
+                    const style = {
+                      '--letter-index': index,
+                      '--reverse-index': signatureLetterCount - index,
+                      '--scatter-x': `${Math.round(Math.cos(angle) * distance)}px`,
+                      '--scatter-y': `${Math.round(Math.sin(angle) * distance - (index % 3) * 8)}px`,
+                      '--scatter-rotate': `${Math.round(Math.sin(angle * 1.7) * 165)}deg`,
+                    } as CSSProperties
+                    return <span key={`letter-${index}`} className="signature-letter" style={style}>{character}</span>
+                  })}
+                </span>
+              ))
+            })()}
           </span>
           <span className="thamsanqa-signature-est">EST. 2026</span>
         </button>

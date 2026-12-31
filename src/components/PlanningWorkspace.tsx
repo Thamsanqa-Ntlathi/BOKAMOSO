@@ -4,10 +4,27 @@ import { COURSES } from '@/data/active-courses'
 import { TVET_COLLEGES } from '@/data/tvet'
 import { ALL_TVET_OFFERINGS } from '@/data/tvetExpanded'
 import { UNIVERSITIES, UNIVERSITY_MAP } from '@/data/universities'
-import { buildApplicationCalendar, buildPersonalNextSteps, buildPlannerSummaryText, formatProgrammeThreshold, qualificationTypeLabel } from '@/lib/planner'
+import { buildApplicationCalendar, buildPersonalNextSteps, formatProgrammeThreshold, qualificationTypeLabel } from '@/lib/planner'
 import type { PlannerState } from '@/hooks/usePlanner'
 import { APPLICATION_STAGES } from '@/hooks/usePlanner'
 import { CAREERS } from '@/data/careers'
+
+const escapeExportHtml = (value: unknown): string => {
+  const entities: Record<string, string> = {
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }
+  return String(value ?? '').replace(/[&<>"']/g, (character) => entities[character] ?? character)
+}
+
+const safeExportUrl = (value?: string | null): string => {
+  if (!value) return ''
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : ''
+  } catch {
+    return ''
+  }
+}
 
 interface Props {
   profile: LearnerProfile
@@ -60,20 +77,6 @@ export default function PlanningWorkspace({
     return calendarScope === 'upcoming' ? upcoming : [...upcoming, ...past]
   }, [calendar, uniFilter, calendarScope, categoryFilter])
 
-  const summaryText = () => {
-    const base = buildPlannerSummaryText(profile, savedProgrammes, {
-      universityNames: planner.universityIds.map((id) => UNIVERSITY_MAP[id]?.name ?? id),
-      tvetCollegeNames: planner.tvetColleges,
-      tvetOfferingTitles: savedTvetOfferings.map((offering) => `${offering.programme} — ${offering.college} (${offering.levelLabel})`),
-    }, includeMarks)
-    const trackerLines = savedProgrammes.length
-      ? ['', 'Personal application progress (tracked by you, never submitted by Bokamoso):', ...savedProgrammes.map((course) => `- ${course.name} (${UNIVERSITY_MAP[course.uni]?.short ?? course.uni}): ${APPLICATION_STAGES[planner.applicationStages[course.id] ?? 0]}`)]
-      : []
-    const careerLines = savedCareers.length ? ['', 'Saved careers:', ...savedCareers.map((career) => `- ${career.title} (${career.category})`)] : []
-    const milestoneLines = planner.milestones.length ? ['', 'Personal milestones:', ...planner.milestones.map((m) => `- ${m.date}: ${m.title}`)] : []
-    return [base, ...trackerLines, ...careerLines, ...milestoneLines].join('\n')
-  }
-
   const todayIso = new Date().toISOString().slice(0, 10)
   const submitMilestone = (event: React.FormEvent) => {
     event.preventDefault()
@@ -83,15 +86,174 @@ export default function PlanningWorkspace({
     setMilestoneTitle(''); setMilestoneDate(''); setMilestoneError('')
   }
 
-  const downloadSummary = () => {
-    const blob = new Blob([summaryText()], { type: 'text/plain;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
+  const downloadPlan = () => {
+    const escape = escapeExportHtml
+    const today = new Date()
+    const dateKey = today.toISOString().slice(0, 10)
+    const dateLabel = new Intl.DateTimeFormat('en-ZA', { day: '2-digit', month: 'long', year: 'numeric' }).format(today)
+    const learnerName = profile.name.trim() || 'Your personal study plan'
+    const gradeLabel = profile.grade === 'matriculated' ? 'Already matriculated' : `Grade ${profile.grade}`
+    const section = (eyebrow: string, title: string, content: string) => `
+      <section class="report-section">
+        <div class="section-heading"><span>${escape(eyebrow)}</span><h2>${escape(title)}</h2></div>
+        ${content}
+      </section>`
+    const empty = '<p class="empty">Nothing saved here yet. You can add options in your BOKAMOSO workspace.</p>'
+    const chips = (items: string[]) => items.length
+      ? `<div class="chips">${items.map((item) => `<span class="chip">${escape(item)}</span>`).join('')}</div>`
+      : empty
+    const programmes = savedProgrammes.length
+      ? `<div class="item-grid">${savedProgrammes.map((course) => {
+          const university = UNIVERSITY_MAP[course.uni]
+          const source = safeExportUrl(course.programmeSourceUrl ?? university?.website)
+          return `<article class="item-card">
+            <p class="item-kicker">${escape(university?.name ?? course.uni)}</p>
+            <h3>${escape(course.name)}</h3>
+            <p class="item-detail">${escape(formatProgrammeThreshold(course))}</p>
+            <p class="item-detail">${escape(qualificationTypeLabel(course))}${course.programmeCode ? ` · Code ${escape(course.programmeCode)}` : ''}</p>
+            ${source ? `<a href="${escape(source)}" target="_blank" rel="noreferrer">Check official programme source ↗</a>` : '<span class="item-detail">Check the institution’s official prospectus.</span>'}
+          </article>`
+        }).join('')}</div>`
+      : empty
+    const progress = savedProgrammes.length
+      ? `<div class="item-grid">${savedProgrammes.map((course) => {
+          const university = UNIVERSITY_MAP[course.uni]
+          const stage = planner.applicationStages[course.id] ?? 0
+          return `<article class="item-card compact">
+            <p class="item-kicker">${escape(university?.short ?? course.uni)}</p>
+            <h3>${escape(course.name)}</h3>
+            <p class="status-pill">${escape(APPLICATION_STAGES[stage] ?? APPLICATION_STAGES[0])}</p>
+            ${course.applicationDeadline ? `<p class="item-detail">Closing date on record: ${escape(course.applicationDeadline)}</p>` : ''}
+          </article>`
+        }).join('')}</div>`
+      : empty
+    const tvetRows = savedTvetOfferings.length
+      ? `<div class="item-grid">${savedTvetOfferings.map((offering) => {
+          const source = safeExportUrl(offering.sourceUrl)
+          return `<article class="item-card compact">
+            <p class="item-kicker">TVET programme</p>
+            <h3>${escape(offering.programme)}</h3>
+            <p class="item-detail">${escape(offering.college)} · ${escape(offering.system)} · ${escape(offering.levelLabel)}</p>
+            ${source ? `<a href="${escape(source)}" target="_blank" rel="noreferrer">Official listing ↗</a>` : ''}
+          </article>`
+        }).join('')}</div>`
+      : empty
+    const careers = savedCareers.length
+      ? `<div class="item-grid">${savedCareers.map((career) => {
+          const source = safeExportUrl(career.sources[0]?.url)
+          return `<article class="item-card compact">
+            <p class="item-kicker">${escape(career.category)}</p><h3>${escape(career.title)}</h3>
+            ${source ? `<a href="${escape(source)}" target="_blank" rel="noreferrer">Career information ↗</a>` : ''}
+          </article>`
+        }).join('')}</div>`
+      : empty
+    const milestones = planner.milestones.length
+      ? `<ul class="timeline">${planner.milestones.map((milestone) => `<li><time>${escape(milestone.date)}</time><span>${escape(milestone.title)}</span></li>`).join('')}</ul>`
+      : empty
+    const nextStepList = nextSteps.length
+      ? `<ol class="next-steps">${nextSteps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol>`
+      : empty
+    const marks = includeMarks
+      ? section('PRIVATE PROFILE', 'Your entered subject marks', `<div class="table-wrap"><table><thead><tr><th>Subject</th><th>Mark</th></tr></thead><tbody>${profile.subjects.map((row) => `<tr><td>${escape(row.subject.replaceAll('-', ' '))}</td><td>${row.mark === '' ? 'Not entered' : `${escape(row.mark)}%`}</td></tr>`).join('')}</tbody></table></div>`)
+      : section('PRIVACY', 'Your marks stay private', '<p class="section-copy">Individual subject marks have been left out of this downloaded plan. You can include them from the BOKAMOSO planner export settings when you need a private copy.</p>')
+    const counts = [
+      ['Saved programmes', savedProgrammes.length],
+      ['Universities', planner.universityIds.length],
+      ['TVET colleges', planner.tvetColleges.length],
+      ['Career ideas', savedCareers.length],
+      ['Milestones', planner.milestones.length],
+    ]
+    const report = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOKAMOSO | My Plan</title>
+<style>
+:root{color-scheme:light;--navy:#14213f;--blue:#263d70;--purple:#563b83;--gold:#d9b76e;--ink:#17233e;--muted:#5e6880;--paper:#f6f7fb;--line:#e0e5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.toolbar{position:sticky;top:0;z-index:3;display:flex;justify-content:center;padding:13px;background:rgba(246,247,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toolbar button{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(110deg,var(--gold),#f4e4ba);color:#19233d;font-weight:800;cursor:pointer}
+.sheet{width:min(100% - 32px,980px);margin:28px auto 48px;background:white;border:1px solid #e3e7f0;border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(20,33,63,.11)}
+.cover{position:relative;overflow:hidden;padding:42px clamp(22px,5vw,56px) 38px;color:white;background:radial-gradient(circle at 88% 10%,rgba(217,183,110,.34),transparent 18rem),linear-gradient(120deg,var(--navy),var(--blue) 58%,var(--purple))}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.11);color:var(--gold);font-size:20px}
+.brand small{display:block;color:rgba(255,255,255,.67);font-size:9px;letter-spacing:.24em}
+.cover h1{margin:38px 0 4px;font-size:clamp(34px,7vw,60px);line-height:1.02;letter-spacing:-.055em}
+.cover h1 span{color:#f0d58a}
+.cover-subtitle{margin:10px 0 0;color:rgba(255,255,255,.8);font-size:16px}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cover-meta span{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:20px clamp(18px,4vw,44px);background:#f7f8fc;border-bottom:1px solid var(--line)}
+.metric{padding:12px;border:1px solid var(--line);border-radius:16px;background:white}
+.metric span{display:block;color:var(--muted);font-size:10px;line-height:1.3}.metric b{display:block;margin-top:7px;color:var(--blue);font-size:25px;line-height:1.1}
+.report-content{padding:8px clamp(20px,4.5vw,48px) 38px}
+.report-section{padding:26px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.section-heading span,.item-kicker{color:#887044;font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.section-heading h2{margin:4px 0 12px;font-size:22px;line-height:1.2;letter-spacing:-.035em;color:var(--navy)}
+.section-copy,.item-detail{color:var(--muted);font-size:13px}
+.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#fff,#f9faff);break-inside:avoid}
+.item-card h3{margin:4px 0 7px;font-size:16px;line-height:1.35;color:var(--ink)}
+.item-kicker{margin:0}
+.item-detail{margin:5px 0}
+.item-card a{display:inline-block;margin-top:8px;color:#4b3b7d;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.item-card.compact{padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip,.status-pill{display:inline-flex;padding:7px 11px;border-radius:999px;background:#eeeafa;color:#45356f;font-size:12px;font-weight:750}
+.timeline,.next-steps{display:grid;gap:10px;padding:0;list-style:none}
+.timeline li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:13px}
+.timeline time{min-width:110px;color:#6e5a36;font-size:12px;font-weight:800}
+.timeline span{font-weight:650}
+.next-steps{counter-reset:step}
+.next-steps li{counter-increment:step;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:13px;background:#f5f6fb;color:var(--muted);font-size:13px}
+.next-steps li:before{content:counter(step,decimal-leading-zero);color:#8a7045;font-weight:900}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left}th{background:#f5f6fb;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}
+.empty{margin:0;padding:15px;border:1px dashed #cbd2e0;border-radius:14px;color:var(--muted);font-size:13px}
+.disclaimer{margin-top:24px;padding:17px;border:1px solid #eadfca;border-radius:16px;background:#fffaf0;color:#695c42;font-size:12px}
+.footer{padding:22px clamp(20px,4.5vw,48px);background:#f7f8fc;color:var(--muted);font-size:11px}
+.footer strong{color:var(--blue);letter-spacing:.08em}
+@media(max-width:640px){.sheet{width:min(100% - 18px,980px);margin:10px auto 22px;border-radius:18px}.cover{padding:28px 20px}.cover h1{margin-top:28px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.metric:last-child{grid-column:span 2}.report-content{padding:4px 18px 24px}.item-grid{grid-template-columns:1fr}.report-section{padding:20px 0}}
+@media print{body{background:white}.toolbar{display:none}.sheet{width:100%;margin:0;border:0;border-radius:0;box-shadow:none}.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.metrics,.metric,.item-card,.chip,.status-pill,.disclaimer,.footer{ -webkit-print-color-adjust:exact;print-color-adjust:exact}.report-section,.item-card,.timeline li{break-inside:avoid}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<main class="sheet">
+<header class="cover">
+  <div class="brand"><span class="brand-mark">B</span><span>BOKAMOSO<small>YOUR FUTURE · YOUR DIRECTION</small></span></div>
+  <h1>${escape(learnerName)}<br><span>My future plan.</span></h1>
+  <p class="cover-subtitle">A personal roadmap for the opportunities you want to explore next.</p>
+  <div class="cover-meta"><span>${escape(gradeLabel)}</span><span>Prepared ${escape(dateLabel)}</span><span>Private planning document</span></div>
+</header>
+<div class="metrics">${counts.map(([label,value]) => `<div class="metric"><span>${escape(label)}</span><b>${escape(value)}</b></div>`).join('')}</div>
+<div class="report-content">
+  ${section('YOUR SHORTLIST','University programmes',programmes)}
+  ${section('YOUR SAVED OPTIONS','Universities',chips(planner.universityIds.map((id) => UNIVERSITY_MAP[id]?.name ?? id)))}
+  ${section('VOCATIONAL PATHWAYS','TVET colleges',chips(planner.tvetColleges))}
+  ${section('COURSES & CAMPUSES','Saved TVET programmes',tvetRows)}
+  ${section('FUTURE POSSIBILITIES','Career ideas',careers)}
+  ${section('APPLICATION PREPARATION','Your progress tracker',progress)}
+  ${section('YOUR TARGET DATES','Personal milestones',milestones)}
+  ${section('ONE STEP AT A TIME','Recommended next steps',nextStepList)}
+  ${marks}
+  <div class="disclaimer"><strong>Important:</strong> This is a planning document, not an admission offer or funding decision. Entry requirements, APS methods, course availability and closing dates can change. Confirm every detail with the institution’s current official prospectus and application portal before applying.</div>
+</div>
+<footer class="footer"><strong>BOKAMOSO</strong> · Clear guidance. More than one path forward.<br>Generated locally from your BOKAMOSO planning workspace. Your saved plan is not submitted to any institution.</footer>
+</main>
+</body>
+</html>`
+    const blob = new Blob([report], { type: 'text/html;charset=utf-8' })
+    const objectUrl = URL.createObjectURL(blob)
     const link = document.createElement('a')
-    link.href = url
-    link.download = 'bokamoso-planning-summary.txt'
+    link.href = objectUrl
+    link.download = `BOKAMOSO-My-Plan-${dateKey}.html`
+    document.body.appendChild(link)
     link.click()
-    URL.revokeObjectURL(url)
-    setShareStatus('Summary downloaded. Only people you send the file to can read it; no public share link was created.')
+    link.remove()
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500)
+    setShareStatus('Your branded BOKAMOSO plan has downloaded. Open the file and choose “Print / Save as PDF” to keep a PDF copy.')
   }
 
   return (
@@ -113,10 +275,11 @@ export default function PlanningWorkspace({
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>{nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => window.print()} className="rounded-full px-4 py-2 text-xs font-bold text-white" style={{ background: 'var(--ok-ink)' }}>Print planner / results</button>
-            <button type="button" onClick={downloadSummary} className="rounded-full border px-4 py-2 text-xs font-bold" style={{ borderColor: 'var(--ok-indigo)', color: 'var(--ok-indigo)' }}>Download summary to share privately</button>
-            <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}><input type="checkbox" checked={includeMarks} onChange={(e) => setIncludeMarks(e.target.checked)} /> Include subject marks in exported summary (off by default)</label>
+            <button type="button" onClick={downloadPlan} className="rounded-full border px-4 py-2 text-xs font-bold" style={{ borderColor: 'var(--ok-indigo)', color: 'var(--ok-indigo)' }}>Download my BOKAMOSO plan</button>
+            <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}><input type="checkbox" checked={includeMarks} onChange={(e) => setIncludeMarks(e.target.checked)} /> Include my subject marks in the download (off by default)</label>
             {planner.programmeIds.length + planner.universityIds.length + planner.tvetColleges.length + planner.tvetOfferingIds.length + planner.careerIds.length + planner.milestones.length > 0 && <button type="button" onClick={onClear} className="text-xs font-semibold underline" style={{ color: 'var(--ok-coral)' }}>Clear planner lists</button>}
           </div>
+          <p className="mt-3 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>The download is a branded, print-ready BOKAMOSO document. Open it and select “Print / Save as PDF” for a PDF copy.</p>
           {shareStatus && <p role="status" className="mt-3 text-xs" style={{ color: 'var(--ok-teal-deep)' }}>{shareStatus}</p>}
         </div>
 

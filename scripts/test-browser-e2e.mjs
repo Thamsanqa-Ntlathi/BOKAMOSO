@@ -277,7 +277,57 @@ try {
       assert.ok(box.height >= 44, `Nav touch target >=44px on ${width}px screen`)
     }
     if (width === 375) {
+      const mobileHero = rpage.locator('.approved-home-mobile__hero')
+      await mobileHero.waitFor({ state: 'visible' })
+      assert.equal(await rpage.locator('.approved-home-desktop').isVisible(), false, 'Desktop artwork is replaced by the purpose-built phone layout')
+      assert.equal(await mobileHero.locator('h1').isVisible(), true, 'Mobile hero wordmark is fully rendered')
+      assert.equal(await mobileHero.getByRole('button', { name: /Start planning/i }).isVisible(), true, 'Mobile primary hero action is visible')
+      const mobileArtwork = rpage.locator('.approved-home-mobile__artwork img')
+      const artworkStyle = await mobileArtwork.evaluate((element) => ({
+        filter: getComputedStyle(element).filter,
+        opacity: getComputedStyle(element).opacity,
+        width: element.getBoundingClientRect().width,
+        height: element.getBoundingClientRect().height,
+      }))
+      assert.equal(artworkStyle.filter, 'none', 'Phone artwork must not be blurred or filtered')
+      assert.equal(artworkStyle.opacity, '1', 'Phone artwork must not be dimmed by image opacity')
+      assert.ok(artworkStyle.width >= 320 && artworkStyle.height >= 500, 'Phone mountain artwork fills the hero backdrop')
       await rpage.screenshot({ path: `${shotDir}/mobile-375-home.png`, fullPage: false })
+
+      // The persistent shortcuts must reach both document edges on a real 375px browser viewport.
+      await rpage.getByRole('button', { name: 'Scroll to bottom' }).click()
+      await rpage.waitForTimeout(80)
+      const bottomScroll = await rpage.evaluate(() => window.scrollY)
+      const maxScroll = await rpage.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
+      assert.ok(bottomScroll >= maxScroll - 3, 'Bottom shortcut reaches the document end')
+      await rpage.getByRole('button', { name: 'Scroll to top' }).click()
+      await rpage.waitForTimeout(80)
+      assert.ok(await rpage.evaluate(() => window.scrollY <= 1), 'Top shortcut returns to the document start')
+
+      // The footer name must remain completely inside the phone viewport.
+      const signature = rpage.locator('.thamsanqa-signature')
+      await signature.scrollIntoViewIfNeeded()
+      const signatureBounds = await signature.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return { left: rect.left, right: rect.right, width: rect.width, viewport: window.innerWidth, text: element.innerText }
+      })
+      assert.ok(signatureBounds.left >= 0 && signatureBounds.right <= signatureBounds.viewport, 'Creator signature fits inside the phone screen')
+      assert.match(signatureBounds.text.replaceAll(' ', '').replaceAll('\n', ''), /THAMSANQATHAMINTLATHI/, 'Full creator name remains present and readable')
+
+      // Entered percentages are visible both in the field and as a clear confirmation beneath it.
+      await responsiveNav.getByRole('button', { name: 'APS & universities', exact: true }).click()
+      await rpage.getByRole('button', { name: 'Continue →' }).click()
+      const englishMark = rpage.getByLabel('English Home Language mark in percent')
+      await englishMark.fill('83')
+      await rpage.getByText('Entered: 83%', { exact: true }).waitFor()
+      const markStyle = await englishMark.evaluate((element) => ({
+        value: element.value,
+        color: getComputedStyle(element).color,
+        textFill: getComputedStyle(element).webkitTextFillColor,
+      }))
+      assert.deepEqual(markStyle, { value: '83', color: 'rgb(23, 37, 84)', textFill: 'rgb(23, 37, 84)' }, 'Learner mark is visible with strong dark-text contrast')
+      await responsiveNav.getByRole('button', { name: 'Home', exact: true }).click()
+
       await responsiveNav.getByRole('button', { name: 'My plan', exact: true }).click()
       await rpage.locator('#nsc-loit').evaluate((el) => { el.scrollIntoView({ block: 'start', behavior: 'instant' }) })
       await rpage.screenshot({ path: `${shotDir}/mobile-375-nsc.png` })
@@ -287,12 +337,26 @@ try {
       await rpage.locator('#careers h2').evaluate((el) => { el.scrollIntoView({ block: 'start', behavior: 'instant' }) })
       await rpage.screenshot({ path: `${shotDir}/mobile-375-careers.png` })
       assert.equal(await rpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth <= 1), true)
+
+      // Download a self-contained BOKAMOSO-branded plan and verify its print-ready design.
+      await responsiveNav.getByRole('button', { name: 'My plan', exact: true }).click()
+      const downloadButton = rpage.getByRole('button', { name: 'Download my BOKAMOSO plan' })
+      await downloadButton.waitFor({ state: 'visible' })
+      const [planDownload] = await Promise.all([rpage.waitForEvent('download'), downloadButton.click()])
+      assert.ok(planDownload.suggestedFilename().startsWith('BOKAMOSO-My-Plan-') && planDownload.suggestedFilename().endsWith('.html'), 'Download uses a dated BOKAMOSO plan filename')
+      const downloadedPlanPath = await planDownload.path()
+      assert.ok(downloadedPlanPath, 'Branded plan file is available after download')
+      const downloadedPlanHtml = fs.readFileSync(downloadedPlanPath, 'utf8')
+      assert.ok(downloadedPlanHtml.includes('<title>BOKAMOSO | My Plan</title>'), 'Download includes BOKAMOSO branding')
+      assert.ok(downloadedPlanHtml.includes('Print / Save as PDF'), 'Download includes a print-to-PDF action')
+      assert.match(downloadedPlanHtml, /not an admission offer/i, 'Download preserves the admission disclaimer')
+      assert.match(downloadedPlanHtml, /--purple:/, 'Download contains the project colour system')
       // Static build without VITE_GUIDE_API_URL falls back honestly with sources.
       await responsiveNav.getByRole('button', { name: 'Guide', exact: true }).click()
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByLabel('Message the guide').fill('What is happening with my UFH APS?')
       await rpage.getByRole('dialog', { name: 'Bokamoso guide chat' }).getByRole('button', { name: 'Send message' }).click()
       await rpage.getByText('Verified-data fallback').first().waitFor({ timeout: 15000 })
-      await rpage.getByText(/unverified|not configured|not connected/i).first().waitFor()
+      await rpage.getByText(/unverified|not configured|not connected|could not be reached|server availability/i).first().waitFor()
     }
     assert.deepEqual(errs, [], `Static ${width}px errors: ${errs.join('; ')}`)
     await rctx.close()
