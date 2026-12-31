@@ -7,6 +7,7 @@ interface Props {
   onTvet: () => void
   onExplore: () => void
   onSearch: () => void
+  onGuide: () => void
   onGetStarted: () => void
   onStartPlanning: () => void
   onWatchVideo: () => void
@@ -101,13 +102,14 @@ export default function ApprovedLanding(props: Props) {
           <button type="button" className="approved-home-mobile__guide" onClick={props.onSearch}>Find a career <span aria-hidden="true">↗</span></button>
         </header>
 
-        <nav className="approved-home-mobile__nav" aria-label="Mobile main navigation">
+        <nav className="approved-home-mobile__nav" aria-label="Main navigation">
           <button type="button" aria-current="page" onClick={props.onHome}>Home</button>
           <button type="button" onClick={props.onStory}>Our story</button>
           <button type="button" onClick={props.onApsAndUniversities}>APS &amp; universities</button>
           <button type="button" onClick={props.onTvet}>TVET</button>
-          <button type="button" onClick={props.onExplore}>Explore</button>
+          <button type="button" onClick={props.onExplore}>Explore options</button>
           <button type="button" onClick={props.onOpenPlanner}>My plan</button>
+          <button type="button" onClick={props.onGuide}>Guide</button>
         </nav>
 
         <div className="approved-home-mobile__hero">
