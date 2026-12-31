@@ -6,7 +6,7 @@ on:
       - development/aps-accuracy-and-tvet-programmes
     paths:
       - public/images/bokamoso-mountain-hero.jpg
-      - scripts/upscale-hero.mjs
+      - scripts/upscale-hero.py
       - .github/workflows/upscale-hero.yml
 
 permissions:
@@ -31,13 +31,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install the image processor outside the project
-        run: npm install --prefix /tmp/bokamoso-image-tools --no-audit --no-fund sharp@0.34.5
+      - name: Install Pillow in an isolated environment
+        run: |
+          python3 -m venv /tmp/bokamoso-pillow
+          /tmp/bokamoso-pillow/bin/python -m pip install --quiet Pillow
 
       - name: Create and verify the 4K WebP
-        env:
-          SHARP_MODULE_URL: file:///tmp/bokamoso-image-tools/node_modules/sharp/lib/index.js
-        run: node scripts/upscale-hero.mjs
+        run: /tmp/bokamoso-pillow/bin/python scripts/upscale-hero.py
 
       - name: Commit the generated 4K hero asset
         run: |
