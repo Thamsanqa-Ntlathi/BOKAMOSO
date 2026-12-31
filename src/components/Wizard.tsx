@@ -240,7 +240,7 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         <option key={subject.key} value={subject.key}>{subject.label}</option>
                       ))}
                     </select>
-                    <div className="relative w-24 shrink-0">
+                    <div className="flex w-28 shrink-0 items-center rounded-xl border bg-white px-3 shadow-sm focus-within:ring-2 focus-within:ring-[var(--ok-indigo)]" style={{ borderColor: 'var(--ok-border)' }}>
                       <input
                         id={`subject-${i}`}
                         type="number"
@@ -250,20 +250,26 @@ export default function Wizard({ profile, update, selected, setSelected, onCompl
                         step={1}
                         aria-label={`${subjectLabel(row.subject)} mark in percent`}
                         value={row.mark === '' ? '' : row.mark}
-                        placeholder="%"
+                        placeholder="—"
+                        autoComplete="off"
                         onChange={(e) => {
                           const value = e.target.value
                           setSubject(i, { mark: value === '' ? '' : Number(value) })
                         }}
-                        className="w-full rounded-xl border bg-white px-3 py-3 pr-7 text-center text-base font-semibold outline-none focus:ring-2"
-                        style={{ borderColor: 'var(--ok-border)' }}
+                        className="min-w-0 w-full border-0 bg-transparent px-0 py-3 text-center text-lg font-extrabold outline-none"
+                        style={{ color: '#172554', WebkitTextFillColor: '#172554', caretColor: '#172554', backgroundColor: 'transparent' }}
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>%</span>
+                      <span className="pl-2 text-sm font-extrabold" style={{ color: '#56336E' }}>%</span>
                     </div>
                     {profile.subjects.length > 1 && (
                       <button type="button" onClick={() => removeSubject(i)} aria-label={`Remove ${subjectLabel(row.subject)}`} className="rounded-full px-2 py-2 text-lg hover:bg-black/5" style={{ color: 'var(--ok-ink-soft)' }}>×</button>
                     )}
                   </div>
+                  {row.mark !== '' && (
+                    <p className="mt-2 text-xs font-bold" style={{ color: '#287C70' }} aria-live="polite">
+                      Entered: {row.mark}%
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
