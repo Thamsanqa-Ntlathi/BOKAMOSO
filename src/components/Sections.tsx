@@ -1,24 +1,3 @@
-const HOW_STEPS = [
-  {
-    n: '01',
-    title: 'Enter your marks once',
-    body: 'Your subjects and percentages — from your final Grade 11 or matric report. Grade 11 results are what universities use for provisional offers.',
-    tint: 'var(--ok-green)',
-  },
-  {
-    n: '02',
-    title: 'Choose your institutions',
-    body: 'Compare South Africa’s 26 public universities. Where an official APS method has been verified, we calculate it; where it has not, we clearly direct you to the official prospectus instead of guessing.',
-    tint: 'var(--ok-amber)',
-  },
-  {
-    n: '03',
-    title: 'See courses & careers',
-    body: 'Every course you meet, every course within reach, what’s missing for the rest — and the careers each qualification leads to. Then let the guide help you plan.',
-    tint: 'var(--ok-indigo)',
-  },
-]
-
 export function BokamosoStory() {
   return (
     <section id="story" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14 md:px-8 md:py-20">
