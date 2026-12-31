@@ -879,3 +879,284 @@ body{color:var(--ok-ink)!important;background-color:var(--ok-cream)!important;
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* BOKAMOSO: one continuous blue-to-purple visual identity across every page.
+   Content cards retain light surfaces so forms, comparisons and data stay clear. */
+:root {
+  --ok-page-text: #F7F4FF;
+  --ok-page-muted: rgba(239, 235, 255, 0.82);
+  --ok-page-border: rgba(220, 211, 255, 0.22);
+  --ok-page-gold: #F0D58A;
+}
+
+html {
+  min-height: 100%;
+  background: #14213F !important;
+}
+
+body {
+  min-height: 100%;
+  color: var(--ok-page-text) !important;
+  background-color: #14213F !important;
+  background-image:
+    radial-gradient(ellipse at 9% 5%, rgba(82, 128, 198, 0.28), transparent 36rem),
+    radial-gradient(ellipse at 92% 24%, rgba(126, 83, 174, 0.28), transparent 38rem),
+    radial-gradient(ellipse at 48% 88%, rgba(58, 76, 139, 0.20), transparent 42rem),
+    linear-gradient(128deg, #101B36 0%, #1F3764 43%, #34477A 68%, #503675 100%) !important;
+  background-attachment: fixed !important;
+}
+
+#root,
+#root > div,
+#root main {
+  min-height: 100%;
+  background: transparent !important;
+}
+
+#root main {
+  color: var(--ok-page-text) !important;
+}
+
+#root main > section:not(.approved-home-desktop):not(.approved-home-mobile) {
+  color: var(--ok-page-text) !important;
+  background: transparent !important;
+  border-color: var(--ok-page-border) !important;
+}
+
+#root main > section.border-b {
+  background:
+    linear-gradient(112deg, rgba(18, 35, 68, 0.76), rgba(49, 57, 112, 0.68) 58%, rgba(81, 53, 119, 0.76)) !important;
+  border-color: var(--ok-page-border) !important;
+}
+
+#story,
+#wizard,
+#nsc-planner,
+#results,
+#careers,
+#tvet,
+#planner,
+.section-tint-edu,
+.section-tint-admit,
+.section-tint-support,
+.section-tint-contact {
+  background: transparent !important;
+  color: var(--ok-page-text) !important;
+  border-color: var(--ok-page-border) !important;
+}
+
+#root main .label-caps {
+  color: var(--ok-page-gold) !important;
+}
+
+#root main > section > div > p[style*="ok-ink-soft"],
+#nsc-planner > p[style*="ok-ink-soft"],
+#story > div > div > p[style*="ok-ink-soft"],
+#root main > section.border-b > div > p {
+  color: var(--ok-page-muted) !important;
+}
+
+#root main > section.border-b h1,
+#root main > section > div > h2,
+#root main > section > h2,
+#nsc-planner > h2,
+#story h2,
+#careers > div > h2,
+#tvet > div > h2,
+#planner > div > h2,
+#wizard > div > div:first-child h2 {
+  color: var(--ok-page-text) !important;
+}
+
+/* Light interactive surfaces remain readable against the darker site canvas. */
+#root main .bg-white,
+#root main [class*="bg-white/"],
+#careers > div > div.rounded-3xl {
+  color: #24152F !important;
+}
+
+#root main .bg-white a,
+#root main [class*="bg-white/"] a {
+  color: #56336E !important;
+}
+
+#root main input,
+#root main select,
+#root main textarea {
+  color: #24152F;
+  background-color: #FFFCF6;
+}
+
+#root main option {
+  color: #24152F;
+  background: #FFFCF6;
+}
+
+/* The sticky page navigation now belongs to the same midnight/indigo palette. */
+#root > div > nav {
+  color: var(--ok-page-text) !important;
+  background: rgba(15, 27, 55, 0.94) !important;
+  border-color: rgba(220, 211, 255, 0.20) !important;
+  box-shadow: 0 10px 32px rgba(6, 11, 28, 0.30) !important;
+}
+
+#root > div > nav button {
+  color: rgba(247, 244, 255, 0.86) !important;
+}
+
+#root > div > nav button[aria-current="page"] {
+  color: #24152F !important;
+  background: var(--ok-amber) !important;
+}
+
+#root > div > nav button:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+#root > div > nav button[aria-current="page"]:hover {
+  color: #24152F !important;
+  background: #F4D98F !important;
+}
+
+/* Keep cards and controls on the home page integrated with the new palette. */
+#story {
+  background: transparent !important;
+}
+
+#story blockquote {
+  border: 1px solid rgba(229, 179, 76, 0.22);
+}
+
+#careers > div > div.rounded-3xl,
+#tvet .bg-white,
+#tvet [class*="bg-white/"],
+#planner .bg-white,
+#planner [class*="bg-white/"],
+#nsc-planner .bg-white,
+#nsc-planner [class*="bg-white/"] {
+  border-color: rgba(86, 51, 110, 0.16);
+  box-shadow: 0 16px 42px rgba(6, 11, 28, 0.13);
+}
+
+/* Mobile artwork: use the original crisp desktop source without the artificial blur. */
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll !important;
+    background-image:
+      radial-gradient(ellipse at 8% 4%, rgba(82, 128, 198, 0.28), transparent 28rem),
+      radial-gradient(ellipse at 94% 28%, rgba(126, 83, 174, 0.28), transparent 30rem),
+      linear-gradient(145deg, #101B36 0%, #1F3764 48%, #503675 100%) !important;
+  }
+
+  .approved-home-mobile {
+    color: #F7F4FF !important;
+    background: transparent !important;
+  }
+
+  .approved-home-mobile__header {
+    background: linear-gradient(105deg, rgba(15, 27, 55, 0.98), rgba(43, 48, 99, 0.96), rgba(77, 51, 115, 0.98)) !important;
+    border-bottom-color: rgba(240, 213, 138, 0.22) !important;
+  }
+
+  .approved-home-mobile__brand {
+    color: #F7F4FF !important;
+  }
+
+  .approved-home-mobile__brand span {
+    color: var(--ok-amber) !important;
+  }
+
+  .approved-home-mobile__guide {
+    color: #FFF9E9 !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(240, 213, 138, 0.54) !important;
+  }
+
+  .approved-home-mobile__guide span {
+    color: var(--ok-amber) !important;
+  }
+
+  .approved-home-mobile__nav {
+    background: rgba(18, 31, 61, 0.97) !important;
+    border-bottom-color: rgba(240, 213, 138, 0.20) !important;
+  }
+
+  .approved-home-mobile__nav button {
+    color: rgba(247, 244, 255, 0.90) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(230, 222, 255, 0.20) !important;
+  }
+
+  .approved-home-mobile__nav button[aria-current="page"] {
+    color: #24152F !important;
+    background: var(--ok-amber) !important;
+    border-color: var(--ok-amber) !important;
+  }
+
+  .approved-home-mobile__artwork img {
+    opacity: 0.94 !important;
+    filter: brightness(0.86) contrast(1.07) saturate(1.08) !important;
+    transform: none !important;
+    image-rendering: auto;
+    backface-visibility: hidden;
+  }
+
+  .approved-home-mobile__artwork::after {
+    background:
+      linear-gradient(90deg, rgba(18, 25, 48, 0.84) 0%, rgba(18, 25, 48, 0.60) 48%, rgba(18, 25, 48, 0.18) 100%),
+      linear-gradient(0deg, rgba(40, 27, 76, 0.92) 0%, rgba(40, 27, 76, 0.10) 66%, rgba(18, 30, 57, 0.20) 100%) !important;
+  }
+
+  .approved-home-mobile__stats {
+    background: linear-gradient(105deg, #152849 0%, #2B3D70 56%, #4A3477 100%) !important;
+  }
+
+  .approved-home-mobile__journey {
+    background: linear-gradient(138deg, #172A4D 0%, #2D3F70 54%, #4D3678 100%) !important;
+    color: #F7F4FF !important;
+  }
+
+  .approved-home-mobile__section-heading p {
+    color: var(--ok-amber) !important;
+  }
+
+  .approved-home-mobile__section-heading h2 {
+    color: #FFFFFF !important;
+  }
+
+  .approved-home-mobile__section-heading > span {
+    color: rgba(247, 244, 255, 0.78) !important;
+  }
+
+  .approved-home-mobile__card {
+    background: rgba(255, 252, 246, 0.97) !important;
+    border-color: rgba(240, 213, 138, 0.30) !important;
+    color: #24152F !important;
+    box-shadow: 0 12px 30px rgba(7, 12, 31, 0.22) !important;
+  }
+
+  .approved-home-mobile__card-icon {
+    background: #EAE3F4 !important;
+    color: #49316F !important;
+  }
+
+  .approved-home-mobile__card-copy strong {
+    color: #24152F !important;
+  }
+
+  .approved-home-mobile__card-copy small {
+    color: #594A60 !important;
+  }
+
+  .approved-home-mobile__arrow {
+    color: #56336E !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approved-home-mobile__artwork img {
+    transform: none !important;
+  }
+}
