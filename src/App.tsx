@@ -17,10 +17,9 @@ const DEFAULT_SELECTED = ['uct', 'wits', 'up', 'uj', 'ukzn', 'nwu', 'uwc', 'mati
 const SectionFallback = () => <p className="mx-auto max-w-6xl px-5 py-8 text-sm" style={{ color: 'var(--ok-ink-soft)' }} aria-live="polite">Loading planning tools…</p>
 
 export default function App() {
-  const { profile, update, reset } = useProfile()
+  const { profile, update } = useProfile()
   const planner = usePlanner()
   const [selected, setSelected] = useState<string[]>(DEFAULT_SELECTED)
-  const [wizardInstance, setWizardInstance] = useState(0)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatSession, setChatSession] = useState(0)
   const [showResults, setShowResults] = useState(false)
@@ -59,7 +58,7 @@ export default function App() {
         onOpenPlanner={() => scrollTo('planner')}
       />
       <HowItWorks />
-      <Wizard key={wizardInstance} profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
+      <Wizard profile={profile} update={update} selected={selected} setSelected={setSelected} onComplete={finishWizard} />
 
       {showResults && (
         <div id="results">
@@ -91,7 +90,7 @@ export default function App() {
 
       {chatOpen && (
         <Suspense fallback={null}>
-          <ChatDrawer key={`${wizardInstance}-${chatSession}`} open={chatOpen} onClose={() => setChatOpen(false)} profile={profile} selected={selected} unis={selectedUnis} />
+          <ChatDrawer key={chatSession} open={chatOpen} onClose={() => setChatOpen(false)} profile={profile} selected={selected} unis={selectedUnis} />
         </Suspense>
       )}
     </div>
