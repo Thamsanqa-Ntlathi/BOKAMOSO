@@ -5,6 +5,7 @@ import { computeAps, getApsScaleDisplayLabel, getProfileInputIssue } from '@/lib
 import { getApsCompletionWarning, hasPublishedApsFloor, matchesForUniversity } from '@/lib/matching'
 import { SUBJECTS, subjectLabel } from '@/data/subjects'
 import { getApplicationDeadlineStatus, getCalendarEventStatus } from '@/lib/deadlines'
+import { groupCourseMatchesBySector } from '@/lib/courseSectors'
 
 interface Props {
   profile: LearnerProfile
@@ -547,9 +548,9 @@ export default function Results({ profile, selected, onChat, onEdit, onUpdatePro
         {unis.map((uni) => {
           const matches = matchesByUni.get(uni.id) ?? []
           const aps = apsByUni.get(uni.id)!
-          const qualifying = matches.filter((m) => m.status === 'qualify')
-          const close = matches.filter((m) => m.status === 'close')
-          const review = matches.filter((m) => m.status === 'review')
+          const visibleMatches = matches.filter((match) => match.status !== 'miss')
+          const sectorGroups = groupCourseMatchesBySector(visibleMatches)
+          const reviewCount = matches.filter((match) => match.status === 'review').length
           return (
             <div key={uni.id} className="mt-12">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -570,21 +571,95 @@ export default function Results({ profile, selected, onChat, onEdit, onUpdatePro
                 </a>
               </div>
 
-              {uni.method === 'pending' ? (
+              {uni.method === 'pending' && (
                 <div className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
                   {matches.length > 0
-                    ? 'The entries below are transcribed from an official programme guide. They are unscored research leads, not eligibility matches: Bokamoso does not calculate an APS or compare your marks while this university’s scoring method remains unverified.'
+                    ? 'The sectors below contain programme entries transcribed from an official guide. They are unscored research leads, not eligibility matches: Bokamoso does not calculate an APS or compare your marks while this university’s scoring method remains unverified.'
                     : 'Programme matching will appear once this university’s official APS formula and programme entry requirements have been verified. For now, use the official site above to confirm the latest prospectus.'}
                 </div>
-              ) : qualifying.length > 0 && (
-                <>
-                  <p className="label-caps mt-6">You meet the published minimum for</p>
-                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                    {qualifying.map((m) => (
-                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
-                    ))}
+              )}
+
+              {uni.method !== 'pending' && reviewCount > 0 && (
+                <p role="note" className="mt-5 max-w-4xl rounded-xl border px-4 py-3 text-sm leading-relaxed" style={{ borderColor: 'rgba(113,141,185,0.35)', background: 'rgba(220,228,240,0.62)', color: 'var(--ok-ink-soft)' }}>
+                  Some programmes need manual confirmation because their official entry rules include additional or unclear conditions. Open a sector and look for the “Confirm with institution” label for the relevant details.
+                </p>
+              )}
+
+              {sectorGroups.length > 0 && (
+                <section className="mt-6" aria-label={`${uni.name} study sectors`}>
+                  <div className="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <p className="label-caps">Explore study sectors</p>
+                      <p className="mt-1 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
+                        Choose a sector to see its programmes and admission details.
+                      </p>
+                    </div>
+                    <span className="text-xs font-semibold" style={{ color: 'var(--ok-ink-soft)' }}>
+                      {visibleMatches.length} programme{visibleMatches.length === 1 ? '' : 's'} across {sectorGroups.length} sector{sectorGroups.length === 1 ? '' : 's'}
+                    </span>
                   </div>
-                </>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    {sectorGroups.map((group) => {
+                      const qualifyCount = group.matches.filter((match) => match.status === 'qualify').length
+                      const closeCount = group.matches.filter((match) => match.status === 'close').length
+                      const needsReviewCount = group.matches.filter((match) => match.status === 'review').length
+                      return (
+                        <details
+                          key={group.key}
+                          data-course-sector={group.key}
+                          className="group rounded-2xl border bg-white/80 shadow-sm sm:open:col-span-2"
+                          style={{ borderColor: 'rgba(0,0,0,0.09)' }}
+                        >
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-4 transition-colors hover:bg-white">
+                            <div className="min-w-0">
+                              <h4 className="font-display text-lg font-semibold leading-snug" style={{ color: 'var(--ok-ink)' }}>{group.label}</h4>
+                              <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ok-ink-soft)' }}>{group.description}</p>
+                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                {qualifyCount > 0 && (
+                                  <span className="rounded-full px-2 py-1 text-[10px] font-bold" style={{ background: 'var(--ok-green)', color: 'var(--ok-ink)' }}>
+                                    {qualifyCount} meet minimum
+                                  </span>
+                                )}
+                                {closeCount > 0 && (
+                                  <span className="rounded-full px-2 py-1 text-[10px] font-bold" style={{ background: 'var(--ok-amber)', color: 'var(--ok-ink)' }}>
+                                    {closeCount} within reach
+                                  </span>
+                                )}
+                                {needsReviewCount > 0 && (
+                                  <span className="rounded-full px-2 py-1 text-[10px] font-bold" style={{ background: 'rgba(220,228,240,0.95)', color: 'var(--ok-ink)' }}>
+                                    {needsReviewCount} to confirm
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-2">
+                              <span className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: 'rgba(86,51,110,0.09)', color: 'var(--ok-indigo)' }}>
+                                {group.matches.length}
+                              </span>
+                              <span aria-hidden="true" className="font-bold transition-transform group-open:rotate-180" style={{ color: 'var(--ok-indigo)' }}>⌄</span>
+                            </div>
+                          </summary>
+                          <div className="grid gap-3 border-t p-3 lg:grid-cols-2" style={{ borderColor: 'rgba(0,0,0,0.07)' }}>
+                            {group.matches.map((match) => (
+                              <MatchCard
+                                key={match.course.id}
+                                match={match}
+                                saved={savedProgrammeIds.includes(match.course.id)}
+                                onToggleSave={onToggleProgramme}
+                              />
+                            ))}
+                          </div>
+                        </details>
+                      )
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {visibleMatches.length === 0 && uni.method !== 'pending' && (
+                <p className="mt-5 rounded-2xl border border-dashed bg-white/70 p-5 text-sm" style={{ borderColor: 'var(--ok-border)', color: 'var(--ok-ink-soft)' }}>
+                  No programmes at this university are currently marked as a match or near match for the marks entered. You can still edit your marks or explore the university’s full prospectus.
+                </p>
               )}
 
               {uni.planningNotice && (
@@ -682,39 +757,6 @@ export default function Results({ profile, selected, onChat, onEdit, onUpdatePro
                     ))}
                   </div>
                 </div>
-              )}
-
-              {close.length > 0 && (
-                <>
-                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    Within reach — one small push
-                  </p>
-                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                    {close.map((m) => (
-                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {review.length > 0 && (
-                <>
-                  <p className="label-caps mt-8" style={{ color: 'var(--ok-amber-deep)' }}>
-                    {profileInputIssue ? 'Correct your subject marks' : uni.method === 'pending' ? 'Published programme requirements — not assessed' : `Confirm these programme rules with ${uni.short}`}
-                  </p>
-                  <p className="mt-2 max-w-4xl text-sm" style={{ color: 'var(--ok-ink-soft)' }}>
-                    {profileInputIssue
-                      ? 'Correct the subject entry shown on the results before Bokamoso calculates an APS or compares programme requirements.'
-                      : uni.method === 'pending'
-                        ? (uni.id === 'vut' ? uni.methodNote : 'These are source-backed programme guide entries, not match results. No APS comparison or eligibility outcome is calculated until the university confirms the applicable scoring method.')
-                        : 'An official prospectus and a current programme page contain different or discretionary requirements. These records are not confirmed matches until the institution clarifies the rule.'}
-                  </p>
-                  <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                    {review.map((m) => (
-                      <MatchCard key={m.course.id} match={m} saved={savedProgrammeIds.includes(m.course.id)} onToggleSave={onToggleProgramme} />
-                    ))}
-                  </div>
-                </>
               )}
 
               {uni.method !== 'pending' && <p className="mt-6 text-sm" style={{ color: 'var(--ok-ink-soft)' }}>

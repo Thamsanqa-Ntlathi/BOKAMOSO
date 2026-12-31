@@ -61,25 +61,38 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
 
   return (
     <div className={`fixed inset-0 z-50 transition-opacity ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={!open}>
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div role="dialog" aria-modal="true" aria-label="Bokamoso guide chat" className="absolute top-0 right-0 flex h-full w-full flex-col shadow-2xl transition-transform duration-300 sm:w-[460px]" style={{ background: 'var(--ok-cream)', transform: open ? 'translateX(0)' : 'translateX(100%)' }}>
-        <div className="flex items-center justify-between px-5 py-4" style={{ background: 'var(--ok-indigo)' }}>
+      <div className="absolute inset-0 bg-black/20" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Bokamoso guide chat"
+        className="absolute bottom-3 right-3 flex h-[min(520px,60dvh)] max-h-[calc(100dvh-24px)] w-[min(370px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border shadow-2xl transition-transform duration-300 sm:bottom-5 sm:right-5 sm:h-[min(520px,65dvh)] sm:w-[370px]"
+        style={{
+          background: 'var(--ok-cream)',
+          borderColor: 'rgba(86,51,110,0.22)',
+          transform: open ? 'translateY(0) scale(1)' : 'translateY(12px) scale(0.98)',
+        }}
+      >
+        <div className="flex shrink-0 items-center justify-between px-4 py-3" style={{ background: 'var(--ok-indigo)' }}>
           <div>
-            <p className="font-display text-lg font-semibold text-white">The Guide</p>
-            <p className="text-xs text-white/80">Source-linked planning help · marks private by default</p>
+            <p className="font-display text-base font-semibold text-white">The Guide</p>
+            <p className="text-[11px] text-white/80">Source-linked planning help</p>
           </div>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label="Close chat" className="min-h-11 min-w-11 cursor-pointer rounded-full p-2 text-2xl leading-none text-white transition-colors hover:bg-white/20">×</button>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="Close chat" className="min-h-10 min-w-10 cursor-pointer rounded-full p-2 text-2xl leading-none text-white transition-colors hover:bg-white/20">×</button>
         </div>
 
-        <div className="border-b bg-white/75 px-4 py-2.5 text-xs" style={{ color: 'var(--ok-ink-soft)' }}>
-          <label className="flex cursor-pointer items-start gap-2">
-            <input type="checkbox" className="mt-0.5" checked={consentToUseMarks} onChange={(e) => setConsentToUseMarks(e.target.checked)} />
-            <span>Allow the Guide service to use my saved grade, marks, interests and earlier chat messages as extra context. When unchecked, those saved details and prior messages are not sent. The current question you type is still sent so the Guide can answer it, so do not include marks in that question while consent is off. Live AI mode also depends on the site owner’s server configuration.</span>
+        <details className="shrink-0 border-b bg-white/75 px-4 py-2 text-xs" style={{ color: 'var(--ok-ink-soft)', borderColor: 'rgba(0,0,0,0.08)' }}>
+          <summary className="cursor-pointer font-semibold">Privacy &amp; mark sharing · off by default</summary>
+          <label className="mt-2 flex cursor-pointer items-start gap-2 leading-relaxed">
+            <input type="checkbox" className="mt-0.5 shrink-0" checked={consentToUseMarks} onChange={(e) => setConsentToUseMarks(e.target.checked)} />
+            <span>Allow Guide AI to use your saved grade, marks, interests and earlier chat messages as extra context. When off, those saved details are not sent. Your current question is sent either way, so avoid typing marks while consent is off. Live AI also depends on the site owner’s server configuration.</span>
           </label>
-          <p className="mt-1">Selected universities: {selected.length}. Calculations, when used, come from Bokamoso’s tested engine rather than model-invented formulas.</p>
-        </div>
+        </details>
+        <p className="shrink-0 bg-white/60 px-4 py-1.5 text-[10px]" style={{ color: 'var(--ok-ink-soft)' }}>
+          {selected.length} universities selected · calculations use Bokamoso’s tested engine.
+        </p>
 
-        <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-5" aria-live="polite">
+        <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
           {messages.map((m, i) => (
             <div key={i} className={`animate-rise flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${m.role === 'user' ? 'text-white' : 'bg-white/90 text-black'}`} style={m.role === 'user' ? { background: 'var(--ok-teal)', borderBottomRightRadius: 4 } : { borderBottomLeftRadius: 4 }}>
@@ -100,11 +113,11 @@ export default function ChatDrawer({ open, onClose, profile, selected, unis }: P
           )}
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); void send(input) }} className="flex items-center gap-2 border-t bg-white/70 px-4 py-3" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
-          <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask a question or follow-up…" aria-label="Message the guide" className="min-h-11 min-w-0 flex-1 rounded-full border bg-white px-4 py-3 text-sm outline-none" />
-          <button type="submit" disabled={!input.trim() || typing} aria-label="Send message" className="cursor-pointer rounded-full px-5 py-3 text-sm font-bold text-white disabled:opacity-40" style={{ background: 'var(--ok-indigo)' }}>{typing ? '…' : 'Send'}</button>
+        <form onSubmit={(e) => { e.preventDefault(); void send(input) }} className="flex shrink-0 items-center gap-2 border-t bg-white/70 px-3 py-2" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
+          <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask a question or follow-up…" aria-label="Message the guide" className="min-h-10 min-w-0 flex-1 rounded-full border bg-white px-3 py-2 text-sm outline-none" />
+          <button type="submit" disabled={!input.trim() || typing} aria-label="Send message" className="min-h-10 cursor-pointer rounded-full px-4 py-2 text-sm font-bold text-white disabled:opacity-40" style={{ background: 'var(--ok-indigo)' }}>{typing ? '…' : 'Send'}</button>
         </form>
-        <p className="bg-white/70 px-4 pb-3 text-[11px]" style={{ color: 'var(--ok-ink-soft)' }}>Planning guidance only — not an admission offer, bursary approval or substitute for an official prospectus.</p>
+        <p className="shrink-0 bg-white/70 px-3 pb-2 text-[10px]" style={{ color: 'var(--ok-ink-soft)' }}>Planning guidance only — not an admission offer, bursary approval or substitute for an official prospectus.</p>
       </div>
     </div>
   )
