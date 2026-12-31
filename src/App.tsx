@@ -1,15 +1,14 @@
 import { lazy, Suspense, useState } from 'react'
-import Hero from '@/components/Hero'
-import Marquee from '@/components/Marquee'
 import BokamosoAccordion from '@/components/BokamosoAccordion'
 import SpiralGallery from '@/components/SpiralGallery'
 import Wizard from '@/components/Wizard'
-import { HowItWorks, Footer } from '@/components/Sections'
+import { BokamosoStory, Footer } from '@/components/Sections'
 import { useProfile } from '@/hooks/useProfile'
 import { usePlanner } from '@/hooks/usePlanner'
 import { UNIVERSITY_MAP } from '@/data/universities'
 import AccountControls from '@/components/AccountControls'
 import AccountSyncNotice from '@/components/AccountSyncNotice'
+import ApprovedLanding from '@/components/ApprovedLanding'
 
 const Results = lazy(() => import('@/components/Results'))
 const ChatDrawer = lazy(() => import('@/components/ChatDrawer'))
@@ -46,6 +45,18 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
     if (!chatOpen) setChatSession((current) => current + 1)
     setChatOpen(true)
   }
+  const openCareerSearch = () => {
+    navigate('explore')
+    window.setTimeout(() => {
+      const search = document.querySelector<HTMLInputElement>('input[aria-label="Search careers"]')
+      search?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      search?.focus()
+    }, 350)
+  }
+  const openTvet = () => {
+    navigate('explore')
+    window.setTimeout(() => document.getElementById('tvet')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350)
+  }
   const navigate = (next: Page) => {
     setPage(next)
     window.history.replaceState(null, '', `#${next}`)
@@ -60,7 +71,8 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <nav aria-label="Main navigation" className="sticky top-0 z-40 border-b bg-[var(--ok-cream)]/95 backdrop-blur-xl" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
+      {page !== 'home' && (
+        <nav aria-label="Main navigation" className="sticky top-0 z-40 border-b bg-[var(--ok-cream)]/95 backdrop-blur-xl" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 md:px-8">
           <div className="flex items-center justify-between gap-4">
             <button type="button" onClick={() => navigate('home')} className="font-display text-xl font-bold tracking-tight" aria-label="Bokamoso home">
@@ -91,24 +103,28 @@ export default function App({ storageScope = 'guest' }: { storageScope?: string 
             <button type="button" onClick={() => { reset(); setSelected(DEFAULT_SELECTED); setShowResults(false); setChatOpen(false); planner.clearPlanner(); setWizardInstance((current) => current + 1); navigate('apply') }} className="min-h-11 shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold text-white" style={{ background: 'var(--ok-ink)' }}>Start over</button>
           </div>
         </div>
-      </nav>
+        </nav>
+      )}
       <AccountSyncNotice profile={profile} planner={planner.state} replaceProfile={replace} replacePlanner={planner.replaceState} />
 
       {page === 'home' && (
         <main>
-          <Hero onStart={() => navigate('apply')} onChat={openChat} onExploreSpiral={() => navigate('story')} hasResults={showResults} />
-          <Marquee />
-          <HowItWorks />
-          <div className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
-            <div className="rounded-3xl p-7 md:flex md:items-center md:justify-between md:gap-8 md:p-10" style={{ background: 'var(--ok-ink)', color: 'var(--ok-paper)' }}>
-              <div className="max-w-xl">
-                <p className="label-caps" style={{ color: 'var(--ok-amber)' }}>Your next step</p>
-                <h2 className="font-display mt-2 text-3xl font-semibold md:text-4xl">Turn your marks into a direction.</h2>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">Add your subjects once. Bokamoso will compare your results against the institutions you choose and help you explore other routes.</p>
-              </div>
-              <button type="button" onClick={() => navigate('apply')} className="mt-6 min-h-12 shrink-0 rounded-full px-7 py-3 text-sm font-bold md:mt-0" style={{ background: 'var(--ok-amber)', color: 'var(--ok-ink)' }}>Start my profile →</button>
-            </div>
-          </div>
+          <ApprovedLanding
+            onHome={() => navigate('home')}
+            onStory={() => navigate('story')}
+            onApsAndUniversities={() => navigate('apply')}
+            onTvet={openTvet}
+            onExplore={() => navigate('explore')}
+            onSearch={openCareerSearch}
+            onGetStarted={() => navigate('apply')}
+            onStartPlanning={() => navigate('apply')}
+            onWatchVideo={() => navigate('story')}
+            onChooseOptions={() => navigate('apply')}
+            onCompareChoices={() => navigate('plan')}
+            onPrepareToApply={() => navigate('plan')}
+            onOpenPlanner={() => navigate('plan')}
+          />
+          <BokamosoStory />
         </main>
       )}
 
