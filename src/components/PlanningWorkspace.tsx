@@ -9,10 +9,12 @@ import type { PlannerState } from '@/hooks/usePlanner'
 import { APPLICATION_STAGES } from '@/hooks/usePlanner'
 import { CAREERS } from '@/data/careers'
 
-const escapeExportHtml = (value: unknown): string =>
-  String(value ?? '').replace(/[&<>"']/g, (character) => ({
+const escapeExportHtml = (value: unknown): string => {
+  const entities: Record<string, string> = {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[character] ?? character)
+  }
+  return String(value ?? '').replace(/[&<>"']/g, (character) => entities[character] ?? character)
+}
 
 const safeExportUrl = (value?: string | null): string => {
   if (!value) return ''
