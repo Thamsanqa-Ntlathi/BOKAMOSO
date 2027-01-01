@@ -183,6 +183,13 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.equal(ufhCourses.length, 43, 'UFH 2027 Study Guide programme records must all remain present')
   assert.ok(ufhCourses.every((course) => course.minAps > 0 && course.sourceYear === 2027),
     'All 43 UFH records must retain their published 2027 programme floors as reference data')
+  const ufhReview = ufhCourses[0]?.admissionReview ?? ''
+  assert.match(ufhReview, /production calculator exposes seven input pairs but does not publish a percentage-to-points conversion/i,
+    'UFH programme notes must not claim the production calculator publishes a points conversion')
+  assert.match(ufhReview, /separate official-domain development-site calculator describes an NSC seven-point scale with different field labels/i,
+    'UFH programme notes must distinguish the development-site scale description from production')
+  assert.doesNotMatch(ufhReview, /live 2027 calculator confirms an NSC seven-point scale/i,
+    'UFH programme notes must not attribute the development-site scale to the live production calculator')
   const ufhAcc = COURSES.find((course) => course.id === 'ufh-bcom-accounting')
   const ufhAccMatch = evaluateCourse(ufhAcc, ufh, profile([
     ['english-hl', 60], ['maths', 60], ['accounting', 60], ['economics', 60], ['geography', 50], ['history', 50], ['life-orientation', 50],

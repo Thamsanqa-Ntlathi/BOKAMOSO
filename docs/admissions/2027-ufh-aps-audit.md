@@ -1,6 +1,6 @@
 # University of Fort Hare (UFH) — 2027 APS verification audit
 
-**Reviewed:** 29 December 2026  
+**Reviewed:** 1 January 2027  
 **Current status:** **PENDING — no APS or eligibility result is calculated.**  
 **Scope:** 2027 NSC admission evidence for the university-wide score only. Programme-specific published thresholds are retained separately.
 
@@ -15,7 +15,7 @@ UFH remains in the 26-university directory, but Bokamoso has returned its instit
 
 ## Current official 2027 production admissions page
 
-The official [UFH admissions page](https://www.ufh.ac.za/admission), checked on 29 December 2026, is labelled **2027 Applications Now Open** and links the 2027 Undergraduate Study Guide. Its embedded APS calculator exposes seven input pairs labelled:
+The official [UFH admissions page](https://www.ufh.ac.za/admission), checked on 1 January 2027, is labelled **2027 Applications Now Open** and links the 2027 Undergraduate Study Guide. Its embedded APS calculator exposes seven input pairs labelled:
 
 1. First Language 1
 2. Second Language 1
@@ -23,15 +23,15 @@ The official [UFH admissions page](https://www.ufh.ac.za/admission), checked on 
 4. LO
 5. Three additional subject selectors labelled “Select 1”
 
-The production page does not publish a percentage-to-points table, a named conversion scale, or instructions for selecting the three variable subjects when an applicant has more than seven NSC subjects. The field labels alone do not establish whether those three slots are the highest remaining subjects or whether faculty-specific selection rules apply.
+Rechecked on 1 January 2027, the production page still does not publish a percentage-to-points table, a named conversion scale, or instructions for selecting the three variable subjects when an applicant has more than seven NSC subjects. The field labels alone do not establish whether those three slots are the highest remaining subjects or whether faculty-specific selection rules apply.
 
 The page's general Bachelor-entry wording lists English at Level 4, four subjects at Level 4, one subject at Level 2, Life Orientation at Level 4, and a general APS baseline of 26. These are entry requirements; they do not provide the missing conversion or subject-selection rule.
 
-The same page displays an undergraduate closing date of **31 October 2026** while carrying the “2027 Applications Now Open” banner. As checked on 29 December 2026, that is an internal date/banner inconsistency. The banner alone is not treated as proof that applications have reopened.
+The same page displays an undergraduate closing date of **31 October 2026** while carrying the “2027 Applications Now Open” banner. As checked on 1 January 2027, that is an internal date/banner inconsistency. The banner alone is not treated as proof that applications have reopened.
 
 ## Conflicting official development-site calculator description
 
-The official-domain [UFH development-site admissions page](https://dev.ufh.ac.za/admission/), also checked on 29 December 2026, describes its result as using the **National Senior Certificate seven-point scale**. Its calculator labels the seven fields Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7.
+The official-domain [UFH development-site admissions page](https://dev.ufh.ac.za/admission/), also checked on 1 January 2027, describes its result as using the **National Senior Certificate seven-point scale**. Its calculator labels the seven fields Home Language, First Additional Language, Mathematics, Life Orientation, Subject 5, Subject 6 and Subject 7.
 
 This is not the production page: its field labels differ from the live production calculator. The page does not publish a complete percentage-to-points table or explain how Subject 5–7 are selected when more than seven eligible subjects are available. The development-site statement therefore cannot safely be used to overwrite the production calculator's undocumented conversion.
 
@@ -70,7 +70,7 @@ Application reopening and programme availability must be confirmed separately; n
 
 ## Official sources checked
 
-- UFH live production admissions page (2027 cycle; checked 29 December 2026): https://www.ufh.ac.za/admission
-- UFH official-domain development admissions page (calculator description; checked 29 December 2026): https://dev.ufh.ac.za/admission/
+- UFH live production admissions page (2027 cycle; checked 1 January 2027): https://www.ufh.ac.za/admission
+- UFH official-domain development admissions page (calculator description; checked 1 January 2027): https://dev.ufh.ac.za/admission/
 - UFH *General Prospectus 2026*, rules 3.5.3–3.5.5, Table 1 and Table 2 (historical 2026 conversion): https://dev.ufh.ac.za/wp-content/uploads/2026/01/GENERAL-PROSPECTUS-2026.pdf
 - UFH *Study Guide 2027* (programme thresholds and subject requirements; not a complete university-wide conversion): https://www.ufh.ac.za/wp-content/uploads/2026/06/Study-Guide-2027.pdf

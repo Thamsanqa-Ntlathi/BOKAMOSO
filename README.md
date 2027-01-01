@@ -4,10 +4,10 @@
 
 The guiding principle is simple: show learners useful possibilities without presenting an estimate as an admission offer.
 
-## Current release status (28 December 2026 verification pass)
+## Current release status (1 January 2027 verification pass)
 
 **Verified catalogue and method counts (checked by `npm run validate:data`):**
-- **26 public universities** in the directory: **25 configured APS/AP/AS methods** and **1 pending method (UFH)**. Six of the seven methods reviewed on 28 December remain configured; UFH was returned to pending on 29 December after the current 2027 production calculator, official development-site description and historical 2026 prospectus were found to conflict on the conversion and subject rules.
+- **26 public universities** in the directory: **25 configured APS/AP/AS methods** and **1 pending method (UFH)**. Six of the seven methods reviewed on 28 December remain configured; UFH was returned to pending on 29 December after the current 2027 production calculator, official development-site description and historical 2026 prospectus were found to conflict on the conversion and subject rules. A 1 January 2027 recheck found no new production conversion or cross-faculty Life Orientation clarification.
 - **519 university programme records** across the 26 universities. The six formerly pending institutions now configured account for **137 records**; UFH's **43** official 2027 Study Guide routes remain source-backed reference leads with no APS or eligibility output. VUT, MUT and specific SMU/SPU/UNIZULU/UMP routes remain review-only where faculty bonus, subject-basket or source conflicts prevent a definitive eligibility label. Programme coverage is a verified sample, not a complete transcription of every South African qualification — see [the programme completeness report](docs/admissions/programme-catalogue-completeness.md).
 - **50 public TVET colleges** in the directory and **3,138 source-linked TVET listing rows** covering all 50 colleges (46 with current official-source listings; older/profile rows and 22 discovery leads carry explicit status badges and never imply open intake).
 - **46 source-linked career profiles** spanning professional, engineering, artisan, technical and vocational pathways, linked to matching university programme records and non-discovery TVET listings.
