@@ -1,6 +1,6 @@
 // Admission test section 4 — invoked by scripts/test-admissions.mjs with shared engine modules.
 export function runAdmissionsPart4(deps) {
-  const { COURSES, UNIVERSITY_MAP, assert, computeAps, cut, evaluateCourse, getReply, hasPublishedApsFloor, matchesForUniversity, profile, tut } = deps
+  const { BASE_COURSES, COURSES, UNIVERSITY_MAP, assert, computeAps, cut, evaluateCourse, getReply, hasPublishedApsFloor, matchesForUniversity, profile, tut } = deps
 const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.equal(tutCourses.length, 47, 'TUT catalogue should include forty-seven source-linked 2027 programme routes')
   assert.ok(tutCourses.every((course) => course.sourceYear === 2027 && course.programmeSourceUrl?.includes('First-Year-Course_Information.pdf')),
@@ -183,7 +183,9 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.equal(ufhCourses.length, 43, 'UFH 2027 Study Guide programme records must all remain present')
   assert.ok(ufhCourses.every((course) => course.minAps > 0 && course.sourceYear === 2027),
     'All 43 UFH records must retain their published 2027 programme floors as reference data')
-  const ufhReview = ufhCourses[0]?.admissionReview ?? ''
+  const ufhSourceCourses = BASE_COURSES.filter((course) => course.uni === 'ufh')
+  assert.equal(ufhSourceCourses.length, 43, 'UFH base programme data must retain all 43 source-backed records')
+  const ufhReview = ufhSourceCourses[0]?.admissionReview ?? ''
   assert.match(ufhReview, /production calculator exposes seven input pairs but does not publish a percentage-to-points conversion/i,
     'UFH programme notes must not claim the production calculator publishes a points conversion')
   assert.match(ufhReview, /separate official-domain development-site calculator describes an NSC seven-point scale with different field labels/i,

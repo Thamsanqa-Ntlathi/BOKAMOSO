@@ -20,7 +20,7 @@ import { runAdmissionsPart3 } from './admissions-sections/part-3.mjs'
 import { runAdmissionsPart4 } from './admissions-sections/part-4.mjs'
 
 try {
-  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }] = await Promise.all([
+  const [{ computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs }, { UNIVERSITY_MAP }, { evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor }, { COURSES }, { getReply }, { getApplicationDeadlineStatus, getCalendarEventStatus }, { SUBJECTS }, { parseStoredProfile }, { COURSES: BASE_COURSES }] = await Promise.all([
     server.ssrLoadModule('/src/lib/aps.ts'),
     server.ssrLoadModule('/src/data/universities.ts'),
     server.ssrLoadModule('/src/lib/matching.ts'),
@@ -29,8 +29,9 @@ try {
     server.ssrLoadModule('/src/lib/deadlines.ts'),
     server.ssrLoadModule('/src/data/subjects.ts'),
     server.ssrLoadModule('/src/hooks/useProfile.ts'),
+    server.ssrLoadModule('/src/data/courses.ts'),
   ])
-  let testContext = { assert, computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs, UNIVERSITY_MAP, evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor, COURSES, getReply, getApplicationDeadlineStatus, getCalendarEventStatus, SUBJECTS, parseStoredProfile }
+  let testContext = { assert, computeAps, getApsScaleDisplayLabel, getProfileInputIssue, band7, band8, bandTut, bandUl, bandCut, bandUfs, UNIVERSITY_MAP, evaluateCourse, matchesForUniversity, getApsCompletionWarning, hasPublishedApsFloor, COURSES, getReply, getApplicationDeadlineStatus, getCalendarEventStatus, SUBJECTS, parseStoredProfile, BASE_COURSES }
   testContext = { ...testContext, ...runAdmissionsPart1(testContext) }
   testContext = { ...testContext, ...runAdmissionsPart2(testContext) }
   testContext = { ...testContext, ...runAdmissionsPart3(testContext) }
