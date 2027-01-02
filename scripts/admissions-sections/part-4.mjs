@@ -431,6 +431,52 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
     'DUT Auditing and Taxation ranking must reserve English and then use the next five best eligible subjects, excluding LO')
   assert.equal(dutAuditRanking.status, 'review')
   assert.equal(dutTaxRanking.status, 'review')
+  const dutLibrary = dutCourses.find((course) => course.id === 'dut-diploma-library-information-studies')
+  assert.ok(dutLibrary &&
+    dutLibrary.minAps === 0 &&
+    dutLibrary.programmeCode === 'DUDLS3' &&
+    dutLibrary.saqaId === '111835' &&
+    dutLibrary.sourceYear === 2027 &&
+    dutLibrary.applicationDeadline === '2026-09-30' &&
+    dutLibrary.campuses?.includes('Ritson Campus (Durban)') &&
+    dutLibrary.programmeSourceUrl === 'https://www.dut.ac.za/wp-content/uploads/2026/06/Study-Opportunities-2027.pdf',
+    'DUT Library and Information Studies must retain its official 2027 CAO code, SAQA ID, campus, source and published deadline')
+  assert.ok(dutLibrary?.requirements.some((requirement) =>
+    requirement.anyOf.includes('english-hl') &&
+    requirement.minimumBySubject?.['english-hl'] === 40 &&
+    requirement.minimumBySubject?.['english-fal'] === 50,
+  ) && dutLibrary.requirements.some((requirement) =>
+    requirement.minimumBySubject?.maths === 40 &&
+    requirement.minimumBySubject?.['maths-lit'] === 50,
+  ) && dutLibrary.requirements.some((requirement) =>
+    requirement.minSubjects === 4 &&
+    requirement.min === 40 &&
+    requirement.distinctFromPrevious &&
+    requirement.label.includes('not more than one language'),
+  ), 'DUT Library and Information Studies must preserve the exact English, Mathematics/Maths Literacy and four-additional-subject NSC thresholds')
+  assert.ok(dutLibrary?.thresholdDescription?.includes('no numeric APS minimum') &&
+    dutLibrary.admissionReview?.includes('maximum-one-language restriction') &&
+    dutLibrary.admissionReview.includes('English test') &&
+    dutLibrary.admissionReview.includes('aptitude test') &&
+    dutLibrary.admissionAlternatives?.some((alternative) =>
+      alternative.label === 'NC(V) Level 4 entry' &&
+      alternative.description.includes('50%') &&
+      alternative.description.includes('60%') &&
+      alternative.sourceUrl === dutLibrary.programmeSourceUrl,
+    ), 'DUT Library and Information Studies must retain its non-numeric selection conditions and separate NC(V) route')
+  const dutLibraryMatch = evaluateCourse(dutLibrary, dut, profile([
+    ['english-fal', 50], ['maths', 40], ['sepedi-hl', 40], ['physical-sciences', 40],
+    ['accounting', 40], ['geography', 40], ['life-orientation', 100],
+  ]))
+  assert.equal(dutLibraryMatch.aps.total, 19,
+    'DUT Library and Information Studies must use the general top-six score, not include Life Orientation or invent a programme APS floor')
+  assert.equal(dutLibraryMatch.aps.max, 42)
+  assert.equal(dutLibraryMatch.status, 'review',
+    'DUT Library and Information Studies must remain review-only because its one-language cap and non-mark tests need manual confirmation')
+  assert.ok(!dutLibraryMatch.gaps.some((gap) =>
+    gap.includes('English Home Language') || gap.includes('Mathematics Level 3') ||
+    gap.includes('Four additional recognised 20-credit subjects'),
+  ), 'A learner meeting the published subject minima must not receive a false subject-gap warning')
   const screenArts = dutCourses.find((course) => course.id === 'dut-bachelor-applied-arts-screen-arts')
   assert.ok(screenArts?.scoreType === 'not-calculated' &&
     screenArts.minAps === 0 &&
@@ -546,7 +592,7 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
     ['business-studies', 100], ['tourism', 100], ['it', 100],
     ['life-orientation', 100],
   ]))
-  assert.equal(dutLeads.length, 35, 'All 32 dated DUT routes and three undated departmental references must appear in the results workflow')
+  assert.equal(dutLeads.length, 36, 'All 33 dated DUT routes and three undated departmental references must appear in the results workflow')
   assert.ok(dutLeads.every((match) => match.status === 'review'),
     'DUT course cards remain in review where minimum admission, programme-specific baskets or final selection conditions still need institution confirmation')
   assert.ok(dutLeads.filter((match) => match.course.scoreType !== 'not-calculated').every((match) =>
@@ -573,7 +619,7 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.ok(dutChatReply.text.includes('no numeric APS total stated'),
     'The Guide must show DUT non-numeric NSC entry routes without presenting APS zero as a score')
 
-  console.log('Admission checks passed: 26 public universities represented, 25 configured APS/AP methods and UFH pending; verified MUT/SPU/SMU/VUT/UNIZULU/UMP scales, LO and bonus rules, faculty overrides and review flags; UCT 28 selection-review routes; TUT 47 routes; DUT 32 dated 2027 routes; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
+  console.log('Admission checks passed: 26 public universities represented, 25 configured APS/AP methods and UFH pending; verified MUT/SPU/SMU/VUT/UNIZULU/UMP scales, LO and bonus rules, faculty overrides and review flags; UCT 28 selection-review routes; TUT 47 routes; DUT 33 dated 2027 routes; UNISA six-subject APS; NMU Applicant Score; CPUT Method 1/2/3; CUT, WSU, UNIVEN and UL APS methods; Guide safety and matching regression checks.')
   return {}
 }
 

@@ -193,7 +193,22 @@ The current page states a minimum of **28 points** with Mathematics or **30 poin
 
 The page is explicit about the route-specific six-subject cap and alternate points thresholds, but it does not identify an intake year. Bokamoso shows those figures as source information only; it does not calculate a DUT total while the general 2027 method is now configured; this older, undated route remains unscored.
 
-**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 28 dated 2027 catalogue records plus these three undated references produce 35 DUT entries; only the three undated pages remain fully unscored due to unclear intake/scheme scope. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
+**Implementation decision:** all three routes are stored as undated current-page references with no 2027 source-year tag and no calculated score. DUT's 33 dated 2027 catalogue records plus these three undated references produce 36 DUT entries; only the three undated pages remain fully unscored due to unclear intake/scheme scope. The three live pages are evidence of programme-specific differences, not proof of a single university APS formula.
+
+### Diploma in Library and Information Studies — 2027
+
+The official *Study Opportunities 2027* guide includes this three-year diploma on page 20:
+
+- **DUT qualification code:** DILISI.
+- **CAO code:** DUDLS3.
+- **SAQA ID:** 111835.
+- **Location:** Ritson Campus (Durban).
+- **NSC Diploma entry:** English Home Language Level 3 (40%) or English First Additional Language Level 4 (50%); Mathematics Level 3 (40%) or Mathematical Literacy Level 4 (50%); and four additional recognised 20-credit subjects at Level 3 (40%), with no more than one language.
+- **Additional selection:** pass an English test and complete an aptitude test leading to a one-on-one interview with an academic.
+- **NC(V) Level 4 alternative:** at least 50% in three fundamental subjects including English, plus at least 60% in three compulsory vocational subjects. The guide does not name each accepted subject in that table, so this remains a separately described route.
+- **Published CAO closing date:** 30 September 2026. This date has passed; the record does not imply that applications remain open.
+
+The guide does not print a numeric APS minimum for this programme. Bokamoso therefore records minAps: 0 only as the catalogue's no-fixed-floor placeholder, calculates no qualification outcome, and keeps the card in review. The subject checker can represent the four additional 20-credit subjects, but the current matcher does not enforce the maximum-one-language restriction or the separate English and aptitude tests. Those conditions remain explicit in the review note rather than being silently treated as satisfied.
 
 ## 9. Official sources
 

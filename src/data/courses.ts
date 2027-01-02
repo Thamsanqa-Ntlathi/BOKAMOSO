@@ -214,6 +214,11 @@ const DUT_EBE_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FEB
 const DUT_FAS_REVIEW = 'This is a programme-specific DUT Applied Sciences notice for 2027. Bokamoso now calculates the general DUT NSC APS from the official Study Opportunities 2027 table: 1–7 rating codes, top six subjects excluding Life Orientation. Programme subject requirements and the dated application notice remain separate from that score. Its initial 31 October 2026 deadline has passed; verify any current availability directly with DUT/CAO. Meeting minimum requirements does not guarantee a place.'
 const DUT_EBE_REVIEW = 'This is a programme-specific DUT Engineering and the Built Environment notice for 2027. Bokamoso now calculates the general DUT NSC APS from the official Study Opportunities 2027 table: 1–7 rating codes, top six subjects excluding Life Orientation. This flyer lists NSC degree-entry and subject-level conditions but no numeric programme APS floor. Its programme-specific notice gives 31 December 2026 as the closing date; confirm any current availability with DUT/CAO. Meeting minimum requirements does not guarantee a place.'
 const DUT_OTHER_SUBJECTS = TUT_OTHER_SUBJECTS
+const DUT_LIBRARY_OTHER_SUBJECTS = SUBJECTS
+  .map((subject) => subject.key)
+  .filter((key) => ![
+    ...ENGLISH, 'maths', 'maths-lit', 'life-orientation',
+  ].includes(key))
 const DUT_CURRENT_PAGE_SOURCE_LABEL = 'Current DUT departmental page — intake year not stated'
 const DUT_CURRENT_PAGE_REVIEW =
   'This official DUT departmental webpage does not identify the intake year and the route is not confirmed in the Study Opportunities 2027 programme list. Bokamoso keeps it as undated page evidence, not as a confirmed 2027 offering. The general 2027 DUT NSC score is available, but the qualification’s older route-specific scoring or current availability is not verified; this record is therefore not scored and cannot produce an eligibility decision.'
@@ -1186,6 +1191,43 @@ export const COURSES: Course[] = [
     pathway: true,
     careers: ['Tax practitioner', 'Tax compliance officer', 'Taxation consultant'],
     note: 'The 2027 guide identifies CAO code DU-D-DT6 as the four-year ECP route. Applicants who meet minimum requirements but whose overall points rating places them at risk may be considered for this extended programme. It is not a published lower APS threshold and must not be treated as guaranteed placement.',
+  },
+
+  {
+    id: 'dut-diploma-library-information-studies',
+    uni: 'dut',
+    name: 'Diploma in Library and Information Studies',
+    faculty: 'Accounting and Informatics',
+    minAps: 0,
+    thresholdDescription: 'NSC Diploma entry: English Home Language Level 3 (40%) or English First Additional Language Level 4 (50%); Mathematics Level 3 (40%) or Mathematical Literacy Level 4 (50%); and four additional 20-credit subjects at Level 3 (40%), with no more than one language. A separate English test and aptitude test leading to a one-on-one interview are also required. The guide publishes no numeric APS minimum.',
+    programmeCode: 'DUDLS3',
+    saqaId: '111835',
+    sourceYear: 2027,
+    applicationDeadline: '2026-09-30',
+    campuses: ['Ritson Campus (Durban)'],
+    programmeSourceUrl: DUT_STUDY_OPPORTUNITIES_2027_URL,
+    programmeSourceLabel: 'DUT Study Opportunities 2027 — Faculty of Accounting and Informatics',
+    admissionReview: 'The official 2027 guide lists English Home Language Level 3 or English First Additional Language Level 4, Mathematics Level 3 or Mathematical Literacy Level 4, and four additional 20-credit subjects at Level 3, with no more than one language. It also requires an English test and an aptitude test that grants a one-on-one interview. No numeric APS minimum is published. Bokamoso checks the listed subject minima but does not enforce the maximum-one-language restriction or the non-mark tests, so this route remains review-only; confirm final selection and current availability with DUT.',
+    admissionAlternatives: [
+      {
+        label: 'NC(V) Level 4 entry',
+        description: 'The 2027 guide lists at least 50% in three fundamental subjects including English, plus at least 60% in three compulsory vocational subjects. The table does not name each accepted fundamental or vocational subject, so confirm the exact combination with DUT.',
+        sourceUrl: DUT_STUDY_OPPORTUNITIES_2027_URL,
+      },
+    ],
+    requirements: [
+      dutCaoEnglishHl3Fal4,
+      dutCaoMaths3Literacy4,
+      {
+        anyOf: DUT_LIBRARY_OTHER_SUBJECTS,
+        min: 40,
+        minSubjects: 4,
+        distinctFromPrevious: true,
+        label: 'Four additional recognised 20-credit subjects at Level 3 (not more than one language)',
+      },
+    ],
+    careers: ['Library and information professional', 'Information services professional', 'Information and knowledge services practitioner'],
+    note: 'The 2027 guide lists DUT qualification code DILISI, CAO code DUDLS3 and SAQA ID 111835. The three-year diploma is located at Ritson Campus (Durban). Applicants must also pass an English test and complete an aptitude test leading to a one-on-one interview. Meeting the printed subject requirements does not guarantee a place. The published 30 September 2026 application closing date has passed; confirm any current availability directly with DUT or CAO.',
   },
 
   // ─── UNISA 2027 (official qualification pages) ─────────────────────────────
