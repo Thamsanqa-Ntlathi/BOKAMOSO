@@ -214,11 +214,23 @@ const DUT_EBE_SOURCE_URL = 'https://www.dut.ac.za/wp-content/uploads/2026/10/FEB
 const DUT_FAS_REVIEW = 'This is a programme-specific DUT Applied Sciences notice for 2027. Bokamoso now calculates the general DUT NSC APS from the official Study Opportunities 2027 table: 1–7 rating codes, top six subjects excluding Life Orientation. Programme subject requirements and the dated application notice remain separate from that score. Its initial 31 October 2026 deadline has passed; verify any current availability directly with DUT/CAO. Meeting minimum requirements does not guarantee a place.'
 const DUT_EBE_REVIEW = 'This is a programme-specific DUT Engineering and the Built Environment notice for 2027. Bokamoso now calculates the general DUT NSC APS from the official Study Opportunities 2027 table: 1–7 rating codes, top six subjects excluding Life Orientation. This flyer lists NSC degree-entry and subject-level conditions but no numeric programme APS floor. Its programme-specific notice gives 31 December 2026 as the closing date; confirm any current availability with DUT/CAO. Meeting minimum requirements does not guarantee a place.'
 const DUT_OTHER_SUBJECTS = TUT_OTHER_SUBJECTS
-const DUT_LIBRARY_OTHER_SUBJECTS = SUBJECTS
-  .map((subject) => subject.key)
-  .filter((key) => ![
-    ...ENGLISH, 'maths', 'maths-lit', 'life-orientation',
-  ].includes(key))
+const DUT_LIBRARY_OTHER_SUBJECTS = [
+  'afrikaans-hl', 'afrikaans-fal',
+  'isizulu-hl', 'isizulu-fal',
+  'isixhosa-hl', 'isixhosa-fal',
+  'sesotho-hl', 'sesotho-fal',
+  'sepedi-hl', 'sepedi-fal',
+  'setswana-hl', 'setswana-fal',
+  'siswati-hl', 'siswati-fal',
+  'tshivenda-hl', 'tshivenda-fal',
+  'isindebele-hl', 'isindebele-fal',
+  'xitsonga-hl', 'xitsonga-fal',
+  'tech-maths', 'physical-sciences', 'tech-sciences', 'life-sciences',
+  'agricultural-sciences', 'accounting', 'business-studies', 'hospitality-studies',
+  'economics', 'geography', 'history', 'tourism', 'cat', 'it', 'egd',
+  'dramatic-arts', 'visual-arts', 'music', 'consumer-studies', 'religion-studies',
+  'civil-tech', 'mechanical-tech', 'electrical-tech',
+]
 const DUT_CURRENT_PAGE_SOURCE_LABEL = 'Current DUT departmental page — intake year not stated'
 const DUT_CURRENT_PAGE_REVIEW =
   'This official DUT departmental webpage does not identify the intake year and the route is not confirmed in the Study Opportunities 2027 programme list. Bokamoso keeps it as undated page evidence, not as a confirmed 2027 offering. The general 2027 DUT NSC score is available, but the qualification’s older route-specific scoring or current availability is not verified; this record is therefore not scored and cannot produce an eligibility decision.'
