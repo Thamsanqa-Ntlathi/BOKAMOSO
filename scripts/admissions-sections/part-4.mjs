@@ -335,12 +335,12 @@ const tutCourses = COURSES.filter((course) => course.uni === 'tut')
   assert.deepEqual(dutBandTotals,
     [6, 6, 12, 12, 18, 18, 24, 24, 30, 30, 36, 36, 42, 42],
     'DUT 2027 APS must honour every published 1–7 band boundary, including 0–29% and 80–100%')
-  assert.equal(dutCourses.length, 35,
-    'DUT should expose 32 dated 2027 programmes and three undated departmental-page references')
-  assert.equal(dutCourses.filter((course) => course.sourceYear === 2027).length, 32)
+  assert.equal(dutCourses.length, 36,
+    'DUT should expose 33 dated 2027 programmes and three undated departmental-page references')
+  assert.equal(dutCourses.filter((course) => course.sourceYear === 2027).length, 33)
   assert.equal(dutCourses.filter((course) => course.minAps === 28).length, 4,
     'The three Applied Sciences flyer minima and the BEd Civil Technology CAO minimum should remain the only 28-point DUT routes')
-  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 29,
+  assert.equal(dutCourses.filter((course) => course.minAps === 0 && Boolean(course.thresholdDescription)).length, 30,
     'DUT routes without a numeric course threshold must preserve a descriptive route label rather than invent a minimum')
   const dutNoFloor = dutCourses.find((course) =>
     course.sourceYear === 2027 && course.minAps === 0 && course.thresholdDescription && course.scoreType !== 'not-calculated',
